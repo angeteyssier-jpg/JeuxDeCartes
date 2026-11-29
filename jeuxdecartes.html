@@ -340,6 +340,56 @@
     #sol-finish[hidden] { display: none; }
     .top-btn:disabled { opacity: 0.4; }
     #sol-board.noanim .scard { transition: none; }
+
+    /* ===================== SPIDER ===================== */
+    #spid { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #spid[hidden] { display: none; }
+    #spid-board { flex: 1; position: relative; touch-action: none; min-height: 0; overflow: hidden; }
+    #spid-board.noanim .scard { transition: none; }
+    #spid-board .scard .rk { font-size: calc(var(--scw) * 0.34); letter-spacing: -0.5px; }
+    #spid-foot { flex-shrink: 0; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; padding: 4px 10px 8px; }
+    #spid-msg { flex: 1; font-size: 14px; line-height: 1.3; text-align: center; }
+    #spid-msg.err { color: #ffe082; }
+    #spid-lost { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    #spid-lost[hidden] { display: none; }
+    #spid-lost button { border: none; border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 14px; background: #fff; color: #0b5d2b; }
+    #spid-lost button#spid-undo2 { background: #ffd54f; color: #222; }
+
+    /* ===================== CRAPETTE ===================== */
+    #crap { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #crap[hidden] { display: none; }
+    #crap-board { flex: 1; position: relative; touch-action: none; min-height: 0; overflow: hidden; }
+    #crap-board.noanim .scard { transition: none; }
+    .scard.b1.down { background: repeating-linear-gradient(45deg, #b71c1c 0 4px, #e53935 4px 8px); }   /* jeu du joueur 2 : dos rouge */
+    #crap-board .scard .rk { letter-spacing: -1px; }
+    #crap-board .scard .rk span { display: block; margin-left: 0; letter-spacing: 0; }   /* valeur et symbole l'un sous l'autre : lisibles dans les colonnes étalées */
+    .scard.rr .rk { left: auto; right: 3px; }          /* colonnes de gauche : valeur à droite, côté visible */
+    .scard.handc { box-shadow: 0 0 0 3px #fff, 0 3px 10px rgba(0,0,0,0.5); }   /* carte retournée du talon */
+    #crap-board .scard.hint { box-shadow: 0 0 0 3px #ffd54f, 0 2px 8px rgba(0,0,0,0.5); }
+    .sslot.sm { font-size: calc(var(--scw) * 0.19); font-weight: 700; text-align: center; line-height: 1.1; }
+    .cbadge { position: absolute; z-index: 600; transform: translateX(-100%); min-width: 18px; padding: 0 5px; border-radius: 9px;
+              background: rgba(0,0,0,0.72); color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 16px; pointer-events: none; }
+    .cbadge[hidden] { display: none; }
+    .crtag { position: absolute; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+             border-radius: 12px; background: rgba(0,0,0,0.22); font-size: 14px; font-weight: 800; line-height: 1.25; padding: 2px 6px; pointer-events: none; overflow: hidden; }
+    .crtag small { font-size: 11px; font-weight: 600; opacity: 0.9; }
+    .crtag.turn { background: #ffd54f; color: #222; box-shadow: 0 0 0 2px #fff; }
+    #crap-foot { flex-shrink: 0; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; padding: 4px 10px 8px; }
+    #crap-msg { flex: 1 1 220px; font-size: 14px; line-height: 1.3; text-align: center; }
+    #crap-msg.err { color: #ffe082; }
+    #crap-foot button { border: none; border-radius: 10px; padding: 9px 13px; font-weight: 800; font-size: 14px; background: #ffd54f; color: #222; }
+    #crap-foot button[hidden] { display: none; }
+    #crap-foot #crap-pass { background: #fff; color: #0b5d2b; }
+    #crap-foot #crap-call { background: #e53935; color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+    #crap-ann {
+        position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); z-index: 2000; cursor: pointer;
+        background: #062814; border: 3px solid #ffd54f; border-radius: 16px; padding: 10px 18px 8px;
+        text-align: center; width: 300px; max-width: 88%; box-shadow: 0 8px 24px rgba(0,0,0,0.5); animation: annIn 0.3s ease-out;
+    }
+    #crap-ann[hidden] { display: none; }
+    #crap-ann .what { font-size: 34px; font-weight: 900; color: #ff8a80; line-height: 1.1; margin: 2px 0 6px; }
+    #crap-ann .sub { font-size: 14px; line-height: 1.4; }
+    #crap-ann .tap { font-size: 11px; opacity: 0.6; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -382,6 +432,8 @@
         <button class="game-card" data-game="classique"><b>Belote classique</b>Une carte est retournée : on prend à sa couleur ou on passe, puis 2e tour.</button>
         <button class="game-card" data-game="coinche"><b>Belote coinchée</b>Enchères de 80 à 160 ou capot, sans atout et tout atout, coinche et surcoinche.</button>
         <button class="game-card" data-game="solitaire"><b>Solitaire</b>La réussite classique : 7 colonnes, monter les 4 couleurs de l'As au Roi.</button>
+        <button class="game-card" data-game="spider"><b>Spider</b>2 jeux, 10 colonnes : former 8 suites du Roi à l'As dans une même couleur.</button>
+        <button class="game-card" data-game="crapette"><b>Crapette</b>À deux, chacun son jeu : vider le premier sa crapette, son talon et son écart.</button>
     </div>
     <div class="opt-block" id="sata-block">
         <div class="seg-title">Coinche : valeurs Sans atout / Tout atout</div>
@@ -394,6 +446,27 @@
         <div class="seg-title" style="margin-top:9px">Donnes</div>
         <div class="seg"><button data-winnable="1">Toujours gagnables</button><button data-winnable="0">Au hasard</button></div>
         <div class="vals" id="sol-vals"></div>
+    </div>
+    <div class="opt-block" id="spid-block">
+        <div class="seg-title">Spider : nombre de couleurs</div>
+        <div class="seg"><button data-spsuits="1">1 couleur ♠</button><button data-spsuits="2">2 couleurs ♠♥</button><button data-spsuits="4">4 couleurs ♠♥♦♣</button></div>
+        <div class="vals" id="spid-vals"></div>
+    </div>
+    <div class="opt-block" id="crap-block">
+        <div class="seg-title">Crapette : adversaire</div>
+        <div class="seg"><button data-copp="ai">Contre l'ordinateur</button><button data-copp="hh">À deux sur cet appareil</button></div>
+        <div class="names-grid" style="margin-top:8px">
+            <span>Joueurs</span><input data-name="0" maxlength="12" placeholder="Joueur 1 (en bas)"><input data-name="1" maxlength="12" placeholder="Joueur 2 (en haut)" id="crap-name2"><span id="crap-ordi" style="font-weight:600">Ordinateur (en haut)</span>
+        </div>
+        <div class="seg-title" style="margin-top:9px">Fautes</div>
+        <div class="seg"><button data-cfaute="crapette">« Crapette ! » : l'adversaire prend la main</button><button data-cfaute="aide">Refusées, avec l'explication</button></div>
+        <div id="crap-aif"><div class="seg-title" style="margin-top:9px">L'ordinateur fait des fautes (à toi de crier « Crapette ! »)</div>
+        <div class="seg"><button data-caif="jamais">Jamais</button><button data-caif="parfois">Parfois</button><button data-caif="souvent">Souvent</button></div></div>
+        <div class="seg-title" style="margin-top:9px">Partie en</div>
+        <div class="seg"><button data-cgoal="1">1 manche</button><button data-cgoal="2">2 manches</button><button data-cgoal="3">3 manches</button></div>
+        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
+        <div class="seg"><button data-cspeed="lente">Lente</button><button data-cspeed="normale">Normale</button><button data-cspeed="rapide">Rapide</button></div>
+        <div class="vals" id="crap-vals"></div>
     </div>
     <div class="opt-block" id="names-block">
         <div class="seg-title">Joueurs <small style="font-weight:400;opacity:.8">(laisser vide = « Joueur 1 », etc.)</small></div>
@@ -429,6 +502,32 @@
     <div id="sol-foot"><div id="sol-msg"></div><button id="sol-finish" hidden>Terminer ▸</button>
         <div id="sol-lost" hidden><button id="sol-back" hidden></button><button id="sol-new2">Nouvelle donne</button></div></div>
 </div>
+<div id="spid" hidden>
+    <header>
+        <button class="top-btn" id="spid-menu" title="Menu">☰</button>
+        <span class="title">Spider</span>
+        <div id="spid-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="spid-undo" title="Annuler le dernier coup">↶</button>
+        <button class="top-btn" id="spid-hint" title="Indice">💡</button>
+        <button class="top-btn" id="spid-rules" title="Règles">?</button>
+    </header>
+    <div id="spid-board"></div>
+    <div id="spid-foot"><div id="spid-msg"></div>
+        <div id="spid-lost" hidden><button id="spid-undo2">↶ Annuler</button><button id="spid-replay">Rejouer la donne</button><button id="spid-new">Nouvelle donne</button></div></div>
+</div>
+<div id="crap" hidden>
+    <header>
+        <button class="top-btn" id="crap-menu" title="Menu">☰</button>
+        <span class="title">Crapette</span>
+        <div id="crap-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="crap-undo" title="Annuler mes derniers coups">↶</button>
+        <button class="top-btn" id="crap-hint" title="Indice">💡</button>
+        <button class="top-btn" id="crap-rules" title="Règles">?</button>
+    </header>
+    <div id="crap-board"></div>
+    <div id="crap-foot"><div id="crap-msg"></div><button id="crap-discard" hidden>Écart ▸ fin du tour</button><button id="crap-pass" hidden>Passer mon tour</button><button id="crap-call" hidden>« Crapette ! »</button></div>
+    <div id="crap-ann" hidden></div>
+</div>
 <div id="quit" hidden>
     <h1>À bientôt !</h1>
     <div class="suits" style="font-size:26px;letter-spacing:6px"><span style="color:#ff6b6b">♥</span>♠<span style="color:#ff6b6b">♦</span>♣</div>
@@ -441,7 +540,7 @@
 
 <script>
 'use strict';
-const VERSION = '2.3';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '2.6';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -467,7 +566,7 @@ const VARIANTS = {
 };
 const DEFAULT_RULES = { saTa: 'officiel', annonces: false, annoncesContrat: true };
 const TEAM = ['1/3', '2/4'];
-const GAME_NAME = { classique: 'Belote classique', coinche: 'Belote coinchée', solitaire: 'Solitaire' };
+const GAME_NAME = { classique: 'Belote classique', coinche: 'Belote coinchée', solitaire: 'Solitaire', spider: 'Spider', crapette: 'Crapette' };
 
 const makeDeck = () => SUITS.flatMap(s => RANKS.map(r => ({ s, r, id: r + s })));
 const next = p => (p + 1) % 4;
@@ -1733,14 +1832,19 @@ async function playHand() {
     const over = matchWinner();       // la partie est-elle finie avec cette donne ?
     const banner = over === null ? '' : `<div class="endbanner">🏆 Fin de la ${['partie', 'revanche', 'belle'][G.level - 1]} : l'équipe ${teamLong(over)} gagne\u00a0!<br><b><span class="t0">${G.scores[0]}</span> – <span class="t1">${G.scores[1]}</span></b></div>`;
     await modal(banner + (G.game === 'coinche' ? resultHTMLCoinche(res) : resultHTML(res)),
-                [{ label: over === null ? 'Donne suivante' : 'Voir le résultat', value: 1 }, { label: 'Voir les plis', sec: true, action: showTricks }]);
+                [{ label: over === null ? 'Donne suivante' : 'Voir le résultat', value: 1 }, { label: 'Voir les plis', sec: true, action: showTricks },
+                 { label: '🏠 Écran de départ', sec: true, action: goHome }]);
     collectAfterPlay();
 }
+
+// Retour à l'écran de départ depuis un résultat : la donne terminée est comptée et la partie enregistrée
+function goHome() { saveMatch(); location.reload(); }
 
 async function endOfGame(w) {
     const LV = ['Partie', 'Revanche', 'Belle'];
     const hands = G.history.filter(e => !e.end && e.level === G.level).length;
-    G.history.push({ end: true, level: G.level, winner: w, scores: G.scores.slice() });
+    const lastH = G.history[G.history.length - 1];          // déjà notée si on revient de l'écran de départ
+    if (!(lastH && lastH.end && lastH.level === G.level)) G.history.push({ end: true, level: G.level, winner: w, scores: G.scores.slice() });
     const hs = humans(), me = hs.length === 1 ? hs[0] : null;
     const winTxt = me === null ? `L'équipe ${teamLong(w)} gagne\u00a0!`
                  : team(me) === w ? 'Bravo, votre équipe gagne\u00a0!' : `L'équipe ${teamLong(w)} gagne…`;
@@ -1761,6 +1865,7 @@ async function endOfGame(w) {
     }
     if (G.level === 1) G.firstWinner = w;
     buttons.push({ label: 'Feuille de marque', sec: true, action: showScoreSheet });
+    buttons.push({ label: '🏠 Écran de départ', sec: true, action: goHome });
     saveMatch();
     const again = await modal(`<div class="endgame"><div class="trophy">🏆</div>
         <h3>${LV[G.level - 1]} terminée</h3>
@@ -1901,10 +2006,17 @@ function quitGame(fromGame) {
     HALTED = true;
     $('overlay').hidden = true; $('overlay2').hidden = true; $('start').hidden = true;
     if (SOL.active) solSave();
-    const sv = loadJSON('belote_match', null), ss = loadJSON('solitaire_game', null), lines = [];
-    if ((!SOL.active || !fromGame) && sv && (sv.scores[0] || sv.scores[1] || sv.level > 1))
+    if (CR.active) crSave();
+    if (SP.active) spSave();
+    const sv = loadJSON('belote_match', null), ss = loadJSON('solitaire_game', null), cs = loadJSON('crapette_game', null), sps = loadJSON('spider_game', null), lines = [];
+    const inSol = SOL.active && fromGame, inCr = CR.active && fromGame, inSp = SP.active && fromGame;
+    if ((inSp || !fromGame) && sps && sps.cols && sps.started && !sps.won)
+        lines.push(`Spider enregistré : ${SP_LEVEL[sps.suits] || ''}, <b>${coups(sps.moves)}</b>, ${fmtTime(sps.elapsed || 0)}.`);
+    if (!inSol && !inCr && !inSp && sv && (sv.scores[0] || sv.scores[1] || sv.level > 1))
         lines.push(`Partie enregistrée : ${GAME_NAME[sv.game] || ''}, 1/3 <b>${sv.scores[0]}</b> – 2/4 <b>${sv.scores[1]}</b>.`);
-    if ((SOL.active || !fromGame) && ss && ss.started && !ss.won)
+    if (!inSp && (inCr || !fromGame) && cs && cs.players && !(cs.over && cs.jetons.some(j => j >= cs.goal)))
+        lines.push(`Crapette enregistrée : manche ${cs.manche}, <b>${cs.jetons[0]} – ${cs.jetons[1]}</b>.`);
+    if (!inSp && (inSol || !fromGame) && ss && ss.started && !ss.won)
         lines.push(`Réussite enregistrée : pioche ${ss.draw}, <b>${coups(ss.moves)}</b>, ${fmtTime(ss.elapsed || 0)}.`);
     $('quit-txt').innerHTML = (lines.length ? lines.join('<br>') + '<br>Tu la retrouveras avec le bouton «&nbsp;Reprendre&nbsp;».<br><br>' : '') + 'Tu peux fermer cette page.';
     $('quit').hidden = false;
@@ -2060,6 +2172,13 @@ function showStart() {
     let draw = OPT.solDraw === 3 ? 3 : 1;
     let winnable = OPT.solWinnable !== false;
     const solSv = loadJSON('solitaire_game', null);
+    let copp = OPT.crapVsAI === false ? 'hh' : 'ai', cfaute = OPT.crapFautes === 'aide' ? 'aide' : 'crapette';
+    let caif = ['jamais', 'parfois', 'souvent'].includes(OPT.crapAIFautes) ? OPT.crapAIFautes : 'parfois';
+    let cgoal = [1, 2, 3].includes(OPT.crapGoal) ? OPT.crapGoal : 3, cspeed = OPT.speed in SPEED ? OPT.speed : 'normale';
+    let spsuits = [1, 2, 4].includes(OPT.spSuits) ? OPT.spSuits : 4;   // 4 couleurs par défaut
+    const spSv = loadJSON('spider_game', null), spResume = spSv && spSv.cols && spSv.started && !spSv.won;
+    const crSv = loadJSON('crapette_game', null);
+    const crResume = crSv && crSv.players && Array.isArray(crSv.jetons) && !(crSv.over && crSv.jetons.some(j => j >= crSv.goal));
     const resume = $('btn-resume');
     const beloteResume = sv && Array.isArray(sv.scores) && (sv.scores[0] || sv.scores[1] || sv.level > 1)
         ? `Reprendre : ${GAME_NAME[sv.game] || GAME_NAME.classique}${sv.rules && sv.rules.annonces ? ' avec annonces' : ''} · 1/3 ${sv.scores[0]} – 2/4 ${sv.scores[1]}` : '';
@@ -2071,8 +2190,31 @@ function showStart() {
         $('sata-vals').innerHTML = sataHTML(rules.saTa);
         st.querySelectorAll('[data-ann]').forEach(b => b.classList.toggle('sel', (b.dataset.ann === '1') === rules.annonces));
         $('ann-vals').innerHTML = annHTML(rules, game, true);
-        const so = game === 'solitaire';
-        $('ann-block').hidden = so; $('names-block').hidden = so; $('goals-block').style.display = so ? 'none' : ''; $('sol-block').hidden = !so;
+        const so = game === 'solitaire', cr = game === 'crapette', sp = game === 'spider', solo = so || cr || sp;
+        $('ann-block').hidden = solo; $('names-block').hidden = solo; $('goals-block').style.display = solo ? 'none' : ''; $('sol-block').hidden = !so;
+        $('spid-block').hidden = !sp;
+        st.querySelectorAll('[data-spsuits]').forEach(b => b.classList.toggle('sel', +b.dataset.spsuits === spsuits));
+        const sps = spStats()[spsuits];
+        $('spid-vals').innerHTML = ({ 1: 'Toutes les cartes en pique : on se concentre sur l\'ordre des cartes. Le plus facile.',
+                                      2: 'Pique et cœur : il faut éviter de mélanger les couleurs dans les colonnes.',
+                                      4: 'Les 4 couleurs : beaucoup plus difficile, réservé aux patients !' })[spsuits] +
+            ' On ne distribue une rangée que si aucune colonne n\'est vide.' +
+            (sps.played ? `<br><b>Tes parties</b> : ${sps.won} gagnée${sps.won > 1 ? 's' : ''} sur ${sps.played}${sps.best ? ' · meilleur temps ' + fmtTime(sps.best) : ''}` : '');
+        $('crap-block').hidden = !cr;
+        st.querySelectorAll('[data-copp]').forEach(b => b.classList.toggle('sel', b.dataset.copp === copp));
+        st.querySelectorAll('[data-cfaute]').forEach(b => b.classList.toggle('sel', b.dataset.cfaute === cfaute));
+        st.querySelectorAll('[data-cgoal]').forEach(b => b.classList.toggle('sel', +b.dataset.cgoal === cgoal));
+        st.querySelectorAll('[data-cspeed]').forEach(b => b.classList.toggle('sel', b.dataset.cspeed === cspeed));
+        $('crap-name2').hidden = copp === 'ai'; $('crap-ordi').hidden = copp !== 'ai';
+        $('crap-aif').hidden = copp !== 'ai';
+        st.querySelectorAll('[data-caif]').forEach(b => b.classList.toggle('sel', b.dataset.caif === caif));
+        const cs = crStats();
+        $('crap-vals').innerHTML = (cfaute === 'crapette'
+            ? 'Si tu oublies une obligation (fondations d\'abord, charger l\'adversaire, crapette avant le talon), l\'adversaire crie « Crapette ! » et prend la main.'
+            : 'Une faute est refusée et le jeu t\'explique quelle obligation tu as oubliée : idéal pour apprendre.') +
+            ` Le premier à ${cgoal} manche${cgoal > 1 ? 's gagnées' : ' gagnée'} remporte la partie.` +
+            (cs.manches ? `<br><b>Contre l'ordinateur</b> : ${cs.gagnees} manche${cs.gagnees > 1 ? 's' : ''} gagnée${cs.gagnees > 1 ? 's' : ''} sur ${cs.manches}` +
+                          (cs.parties ? ` · ${cs.partiesGagnees} partie${cs.partiesGagnees > 1 ? 's' : ''} sur ${cs.parties}` : '') : '');
         st.querySelectorAll('[data-draw]').forEach(b => b.classList.toggle('sel', +b.dataset.draw === draw));
         st.querySelectorAll('[data-winnable]').forEach(b => b.classList.toggle('sel', (b.dataset.winnable === '1') === winnable));
         const ss = solStats()[draw];
@@ -2083,7 +2225,13 @@ function showStart() {
                       : '<br>Donnes au hasard : certaines ne peuvent pas se gagner (le jeu te prévient dès qu\'il s\'en rend compte).') +
             (ss.played ? `<br><b>Tes parties</b> : ${ss.won} gagnée${ss.won > 1 ? 's' : ''} sur ${ss.played}${ss.best ? ' · meilleur temps ' + fmtTime(ss.best) : ''}` : '');
         // bouton « Reprendre » : la partie de belote ou la réussite en cours
-        if (so) {
+        if (sp) {
+            resume.hidden = !spResume;
+            if (spResume) resume.textContent = `Reprendre le Spider · ${SP_LEVEL[spSv.suits] || ''} · ${coups(spSv.moves)} · ${fmtTime(spSv.elapsed || 0)}`;
+        } else if (cr) {
+            resume.hidden = !crResume;
+            if (crResume) resume.textContent = `Reprendre la crapette · manche ${crSv.manche} · ${crSv.vsAI === false ? 'J1' : 'Toi'} ${crSv.jetons[0]} – ${crSv.jetons[1]} ${crSv.vsAI === false ? 'J2' : 'Ordi'}`;
+        } else if (so) {
             resume.hidden = !(solSv && solSv.started && !solSv.won);
             if (!resume.hidden) resume.textContent = `Reprendre la réussite · pioche ${solSv.draw} · ${coups(solSv.moves)} · ${fmtTime(solSv.elapsed || 0)}`;
         } else {
@@ -2097,6 +2245,12 @@ function showStart() {
     st.querySelectorAll('[data-ann]').forEach(b => b.addEventListener('click', () => { rules.annonces = b.dataset.ann === '1'; refresh(); }));
     $('ann-vals').addEventListener('change', e => { if (e.target.id === 'ann-contrat') rules.annoncesContrat = e.target.checked; });
     st.querySelectorAll('[data-draw]').forEach(b => b.addEventListener('click', () => { draw = +b.dataset.draw; refresh(); }));
+    st.querySelectorAll('[data-spsuits]').forEach(b => b.addEventListener('click', () => { spsuits = +b.dataset.spsuits; refresh(); }));
+    st.querySelectorAll('[data-copp]').forEach(b => b.addEventListener('click', () => { copp = b.dataset.copp; refresh(); }));
+    st.querySelectorAll('[data-cfaute]').forEach(b => b.addEventListener('click', () => { cfaute = b.dataset.cfaute; refresh(); }));
+    st.querySelectorAll('[data-cgoal]').forEach(b => b.addEventListener('click', () => { cgoal = +b.dataset.cgoal; refresh(); }));
+    st.querySelectorAll('[data-caif]').forEach(b => b.addEventListener('click', () => { caif = b.dataset.caif; refresh(); }));
+    st.querySelectorAll('[data-cspeed]').forEach(b => b.addEventListener('click', () => { cspeed = b.dataset.cspeed; refresh(); }));
     // noms des joueurs : enregistrés dès qu'on les tape
     st.querySelectorAll('[data-name]').forEach(inp => {
         inp.value = pname0(+inp.dataset.name);
@@ -2104,15 +2258,32 @@ function showStart() {
             const players = OPT.players.map((pl, i) => (i === +inp.dataset.name ? Object.assign({}, pl, { name: cleanName(inp.value) }) : pl));
             OPT = Object.assign({}, OPT, { players });
             saveJSON('belote_options', OPT);
+            st.querySelectorAll(`[data-name="${inp.dataset.name}"]`).forEach(o => { if (o !== inp) o.value = inp.value; });
         });
     });
     st.querySelectorAll('[data-winnable]').forEach(b => b.addEventListener('click', () => { winnable = b.dataset.winnable === '1'; refresh(); }));
     resume.addEventListener('click', () => {
         st.hidden = true;
         if (game === 'solitaire') { OPT = Object.assign({}, OPT, { game }); saveJSON('belote_options', OPT); solStart({ resume: true }); }
+        else if (game === 'crapette') { OPT = Object.assign({}, OPT, { game }); saveJSON('belote_options', OPT); crStart({ resume: true }); }
+        else if (game === 'spider') { OPT = Object.assign({}, OPT, { game }); saveJSON('belote_options', OPT); spStart({ resume: true }); }
         else main();
     });
     $('btn-start').addEventListener('click', () => {
+        if (game === 'spider') {
+            OPT = Object.assign({}, OPT, { game, spSuits: spsuits });
+            saveJSON('belote_options', OPT);
+            st.hidden = true;
+            spStart({ suits: spsuits });
+            return;
+        }
+        if (game === 'crapette') {
+            OPT = Object.assign({}, OPT, { game, crapVsAI: copp === 'ai', crapFautes: cfaute, crapGoal: cgoal, speed: cspeed, crapAIFautes: caif });
+            saveJSON('belote_options', OPT);
+            st.hidden = true;
+            crStart({});
+            return;
+        }
         if (game === 'solitaire') {
             OPT = Object.assign({}, OPT, { game, solDraw: draw, solWinnable: winnable });
             saveJSON('belote_options', OPT);
@@ -2138,6 +2309,8 @@ const SRANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R'
 const SRNAME = { A: 'As', V: 'Valet', D: 'Dame', R: 'Roi' };
 const sval = c => SRANKS.indexOf(c.r) + 1;
 const srname = v => SRNAME[SRANKS[v - 1]] || SRANKS[v - 1];
+const leR = v => (v === 12 ? 'la ' : v === 1 ? "l'" : 'le ') + srname(v);                 // le 7, la Dame, l'As
+const unR = (v, coul) => (v === 12 ? 'une ' : 'un ') + srname(v) + (coul ? ' ' + coul + (v === 12 && coul === 'noir' ? 'e' : '') : '');   // un 7 noir, une Dame noire
 const SUITNAME = { H: 'cœur', S: 'pique', D: 'carreau', C: 'trèfle' };
 const isRed = c => c.s === 'H' || c.s === 'D';
 const SOL = {
@@ -2158,7 +2331,7 @@ function canFound(cards, f) {
     const c = cards[0], top = f[f.length - 1];
     if (!top) return c.r === 'A' ? { ok: true } : { ok: false, why: `Une fondation commence toujours par un As (pas par ${cname(c)}).` };
     if (top.s !== c.s) return { ok: false, why: `Sur la fondation ${cname(top)}, on ne met que du ${SUITNAME[top.s]}.` };
-    if (sval(c) !== sval(top) + 1) return { ok: false, why: `Sur ${cname(top)}, il faut le ${srname(sval(top) + 1)} de ${SUITNAME[top.s]} : les fondations montent dans l'ordre.` };
+    if (sval(c) !== sval(top) + 1) return { ok: false, why: `Sur ${cname(top)}, il faut ${leR(sval(top) + 1)} de ${SUITNAME[top.s]} : les fondations montent dans l'ordre.` };
     return { ok: true };
 }
 function canTab(cards, col) {
@@ -2166,7 +2339,7 @@ function canTab(cards, col) {
     if (!top) return c.r === 'R' ? { ok: true } : { ok: false, why: `Seul un Roi (ou une suite qui commence par un Roi) peut aller sur une colonne vide.` };
     if (!top.up) return { ok: false, why: 'Impossible sur une carte cachée.' };
     if (isRed(c) === isRed(top)) return { ok: false, why: `${cname(c)} ne va pas sur ${cname(top)} : il faut alterner rouge et noir.` };
-    if (sval(c) !== sval(top) - 1) return { ok: false, why: `${cname(c)} ne va pas sur ${cname(top)} : il faut une carte juste en dessous (un ${srname(sval(top) - 1)} ${isRed(top) ? 'noir' : 'rouge'}).` };
+    if (sval(c) !== sval(top) - 1) return { ok: false, why: `${cname(c)} ne va pas sur ${cname(top)} : il faut une carte juste en dessous (${unR(sval(top) - 1, isRed(top) ? 'noir' : 'rouge')}).` };
     return { ok: true };
 }
 const canDrop = (cards, dst) => (dst.to === 'found' ? canFound(cards, SOL.found[dst.i]) : canTab(cards, SOL.tab[dst.i]));
@@ -2454,7 +2627,7 @@ async function solWin() {
     await solWait(500);
     const v = await modal(`<h3>Bravo ! 🎉</h3><p>Réussite terminée en <b>${coups(SOL.moves)}</b> et <b>${fmtTime(SOL.elapsed)}</b>.${record}</p>
         <p style="font-size:13px;color:#555">Pioche ${SOL.draw} : ${st.won} gagnée${st.won > 1 ? 's' : ''} sur ${st.played} · meilleur temps ${fmtTime(st.best)} · moins de coups : ${st.bestMoves}</p>`,
-        [{ label: 'Nouvelle donne', value: 'new' }, { label: 'Écran de départ', value: 'home', sec: true }], 2);
+        [{ label: 'Nouvelle donne', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2);
     if (v === 'new') solStartNew();
     else location.reload();
 }
@@ -2872,7 +3045,1325 @@ window.addEventListener('resize', () => { if (SOL.active) solRender(); });
 document.addEventListener('visibilitychange', () => { if (SOL.active) solSave(); });
 window.solitaire = { solStartNew, SOLV, solCheck, SV, svFromGame, svToGame, SOL, canFound, canTab, solMove, solDraw, solUndo, solAutoDest, solHintMove, solLocate, solNewDeal, solRender, solFinish, solCanFinish, solCards, solStats };
 
-if (TEST && !TEST.showStart && TEST.game === 'solitaire') {
+// =====================================================================
+// CRAPETTE : à deux, chacun son jeu de 52 cartes (dos bleu / dos rouge)
+// Joueur 1 en bas (toi), joueur 2 en haut (l'ordinateur ou un 2e joueur)
+// =====================================================================
+const CR = {
+    active: false, busy: false, aiRunning: false, gen: 0, players: [], found: [], tab: [], turn: 0,
+    jetons: [0, 0], goal: 3, manche: 0, over: false, lastWinner: null, overWhy: '',
+    vsAI: true, fautes: 'crapette', turns: 0, idle: 0, passes: 0,
+    undo: [], aiMoved: new Set(), els: {}, slots: {}, badges: {}, tags: [],
+};
+let CL = null;     // dimensions de la table de crapette
+const topc = a => a[a.length - 1];
+const CR_SPEED = { lente: 950, normale: 560, rapide: 230 };
+const crSpeed = () => CR_SPEED[OPT.speed] || 560;
+const crWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const crIsHuman = p => !(TEST && TEST.crapBots) && (p === 0 || !CR.vsAI);
+const crName = p => (p === 1 && CR.vsAI ? 'Ordinateur' : pname0(p) || (CR.vsAI ? 'Toi' : `Joueur ${p + 1}`));
+const crLe = p => (p === 1 && CR.vsAI ? "l'ordinateur" : pname0(p) || `le joueur ${p + 1}`);
+const crDe = p => (p === 1 && CR.vsAI ? "de l'ordinateur" : pname0(p) ? `de ${pname0(p)}` : `du joueur ${p + 1}`);
+const crA = p => (p === 1 && CR.vsAI ? "à l'ordinateur" : pname0(p) ? `à ${pname0(p)}` : `au joueur ${p + 1}`);
+const crShort = p => (p === 1 && CR.vsAI ? 'Ordi' : p === 0 && CR.vsAI && !pname0(0) ? 'Toi' : ps(p));
+const ucf = s => s.charAt(0).toUpperCase() + s.slice(1);
+const crOverlap = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+
+// --- Donne : 13 cartes de crapette (celle du dessus retournée), 4 dans les colonnes, 35 au talon ---
+function crNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    CR.found = [[], [], [], [], [], [], [], []];
+    CR.tab = [[], [], [], [], [], [], [], []];
+    CR.players = [0, 1].map(d => {
+        const deck = [];
+        for (const s of SUITS) for (const r of SRANKS) deck.push({ r, s, d, id: r + s + d, up: false });
+        for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+        const crap = deck.splice(0, 13);
+        crap[12].up = true;
+        return { crap, talon: deck, ecart: [], hand: null };
+    });
+    // colonnes : 0 à 3 à gauche des fondations (joueur 2), 4 à 7 à droite (joueur 1)
+    for (let k = 0; k < 4; k++) for (const d of [0, 1]) {
+        const c = CR.players[d].talon.pop();
+        c.up = true;
+        CR.tab[d === 0 ? 4 + k : k].push(c);
+    }
+}
+
+// --- Règles de pose ---
+function crSrcCard(p, src) {
+    const P = CR.players[p];
+    if (src.from === 'crap') return topc(P.crap) || null;
+    if (src.from === 'hand') return P.hand;
+    if (src.from === 'tab') return topc(CR.tab[src.i]) || null;
+    return null;
+}
+const crOK = { ok: true };
+function crCheck(p, card, src, dst) {
+    const O = CR.players[1 - p];
+    switch (dst.to) {
+        case 'found': {
+            const t = topc(CR.found[dst.i]);
+            if (!t) return card.r === 'A' ? crOK : { ok: false, why: `Une fondation commence toujours par un As (pas par le ${cname(card)}).` };
+            if (t.s !== card.s) return { ok: false, why: `Sur la fondation du ${cname(t)}, on ne met que du ${SUITNAME[t.s]}.` };
+            if (sval(card) !== sval(t) + 1) return { ok: false, why: `Sur le ${cname(t)}, il faut ${leR(sval(t) + 1)} de ${SUITNAME[t.s]} : les fondations montent dans l'ordre.` };
+            return crOK;
+        }
+        case 'tab': {
+            if (src.from === 'tab' && src.i === dst.i) return { ok: false };
+            const t = topc(CR.tab[dst.i]);
+            if (!t) return crOK;
+            if (isRed(card) === isRed(t)) return { ok: false, why: `Le ${cname(card)} ne va pas sur le ${cname(t)} : dans les colonnes, il faut alterner rouge et noir.` };
+            if (sval(card) !== sval(t) - 1) return { ok: false, why: `Sur le ${cname(t)}, il faut une carte juste en dessous : ${unR(sval(t) - 1, isRed(t) ? 'noir' : 'rouge')}.` };
+            return crOK;
+        }
+        case 'ocrap': case 'oecart': {
+            const pile = dst.to === 'ocrap' ? O.crap : O.ecart, t = topc(pile);
+            const nm = dst.to === 'ocrap' ? 'la crapette' : "l'écart";
+            if (!t) return { ok: false, why: `${ucf(nm)} ${crDe(1 - p)} est vide : on ne charge que sur une carte.` };
+            if (t.s !== card.s || Math.abs(sval(card) - sval(t)) !== 1) {
+                const opts = [sval(t) - 1, sval(t) + 1].filter(v => v >= 1 && v <= 13).map(v => 'le ' + SRANKS[v - 1] + SYM[t.s]).join(' ou ');
+                return { ok: false, why: `Pour charger ${nm} ${crDe(1 - p)}, il faut du ${SUITNAME[t.s]} juste au-dessus ou au-dessous du ${cname(t)} (${opts}).` };
+            }
+            return crOK;
+        }
+        case 'ecart': return src.from === 'hand' ? crOK : { ok: false, why: 'Seule la carte retournée du talon va sur ton écart.' };
+    }
+    return { ok: false };
+}
+// Meilleure place, dans l'ordre des priorités : fondation, charger l'adversaire, colonne, colonne vide
+function crBestDst(p, card, src) {
+    for (let i = 0; i < 8; i++) if (crCheck(p, card, src, { to: 'found', i }).ok) return { to: 'found', i };
+    for (const to of ['ocrap', 'oecart']) if (crCheck(p, card, src, { to }).ok) return { to };
+    for (let i = 0; i < 8; i++) if (CR.tab[i].length && crCheck(p, card, src, { to: 'tab', i }).ok) return { to: 'tab', i };
+    if (!(src.from === 'tab' && CR.tab[src.i].length === 1)) {
+        const e = CR.tab.findIndex(col => !col.length);
+        if (e >= 0) return { to: 'tab', i: e };
+    }
+    return null;
+}
+const crChargeDst = (p, card, src) => ['ocrap', 'oecart'].map(to => ({ to })).find(d => crCheck(p, card, src, d).ok) || null;
+// Toutes les cartes qui peuvent monter sur une fondation : crapette, carte retournée, colonnes
+function crAllFoundation(p) {
+    const P = CR.players[p], out = [];
+    const srcs = [{ from: 'crap' }, { from: 'hand' }, ...CR.tab.map((_, i) => ({ from: 'tab', i }))];
+    for (const src of srcs) {
+        const card = crSrcCard(p, src);
+        if (!card) continue;
+        for (let i = 0; i < 8; i++) if (crCheck(p, card, src, { to: 'found', i }).ok) { out.push({ src, dst: { to: 'found', i }, card }); break; }
+    }
+    return out;
+}
+// « ta crapette » / « la crapette de l'ordinateur » selon qui lit
+const crOppPile = (p, kind) => (CR.vsAI && crIsHuman(1 - p) ? (kind === 'crap' ? 'ta crapette' : 'ton écart')
+                                                          : (kind === 'crap' ? `la crapette ${crDe(1 - p)}` : `l'écart ${crDe(1 - p)}`));
+const crOwn = (p, kind) => (crIsHuman(p) ? (kind === 'crap' ? 'ta crapette' : 'ton écart') : (kind === 'crap' ? 'sa crapette' : 'son écart'));
+function crDstTxt(p, dst) {
+    if (dst.to === 'found') return 'sur une fondation';
+    if (dst.to === 'tab') { const t = topc(CR.tab[dst.i]); return t ? `sur le ${cname(t)}` : 'dans une colonne vide'; }
+    if (dst.to === 'ocrap') return 'sur ' + crOppPile(p, 'crap');
+    if (dst.to === 'oecart') return 'sur ' + crOppPile(p, 'ecart');
+    return 'sur ' + crOwn(p, 'ecart');
+}
+// 3e faute, version complète : un déplacement sur la table permettrait-il de placer la crapette ?
+function crCrapPrep(p) {
+    const ct = topc(CR.players[p].crap), O = CR.players[1 - p];
+    if (!ct) return null;
+    const crapOk = () => !!crBestDst(p, ct, { from: 'crap' });
+    for (let i = 0; i < 8; i++) {
+        const col = CR.tab[i], c = topc(col);
+        if (!c) continue;
+        for (let j = 0; j < 8; j++) {
+            if (j === i || !crCheck(p, c, { from: 'tab', i }, { to: 'tab', i: j }).ok) continue;
+            if (!CR.tab[j].length && col.length === 1) continue;
+            col.pop(); CR.tab[j].push(c);
+            const ok = crapOk();
+            CR.tab[j].pop(); col.push(c);
+            if (ok) return { src: { from: 'tab', i }, dst: { to: 'tab', i: j }, card: c };
+        }
+        for (const to of ['ocrap', 'oecart']) {
+            if (!crCheck(p, c, { from: 'tab', i }, { to }).ok) continue;
+            const pile = to === 'ocrap' ? O.crap : O.ecart;
+            col.pop(); pile.push(c);
+            const ok = crapOk();
+            pile.pop(); col.push(c);
+            if (ok) return { src: { from: 'tab', i }, dst: { to }, card: c };
+        }
+    }
+    return null;
+}
+
+// Les obligations : 1) monter sur les fondations, 2) charger l'adversaire plutôt qu'une colonne, 3) la crapette avant le talon
+// a = { kind: 'move', src, dst } | { kind: 'draw' } | { kind: 'discard' } | { kind: 'pass' }
+function crFault(p, a) {
+    const P = CR.players[p];
+    const src = a.kind === 'move' ? a.src : { from: 'hand' };
+    const card = a.kind === 'move' ? crSrcCard(p, a.src) : a.kind === 'discard' ? P.hand : null;
+    if (!(a.kind === 'move' && a.dst.to === 'found')) {
+        const fm = crAllFoundation(p);
+        if (fm.length) {
+            const m = fm[0];
+            const where = m.src.from === 'crap' ? ` (${crOwn(p, 'crap')})` : m.src.from === 'hand' ? ' (la carte retournée)' : '';
+            return { code: 'found', move: m, text: `Le ${cname(m.card)}${where} pouvait monter sur une fondation : on joue toujours d'abord sur les fondations.` };
+        }
+    }
+    if (card && (a.kind === 'discard' || a.dst.to === 'tab')) {
+        const ch = crChargeDst(p, card, src);
+        if (ch) return { code: 'charge', move: { src, dst: ch, card },
+                         text: `Le ${cname(card)} pouvait charger ${crOppPile(p, ch.to === 'ocrap' ? 'crap' : 'ecart')} : charger l'adversaire passe avant ${a.kind === 'discard' ? crOwn(p, 'ecart') : 'les colonnes'}.` };
+    }
+    if (a.kind === 'draw' || a.kind === 'discard' || a.kind === 'pass') {
+        const ct = topc(P.crap), cm = ct && crBestDst(p, ct, { from: 'crap' });
+        const Ta = ucf(crOwn(p, 'crap'));
+        if (cm) return { code: 'crap', move: { src: { from: 'crap' }, dst: cm, card: ct },
+                         text: `${Ta} (le ${cname(ct)}) pouvait se jouer ${crDstTxt(p, cm)} : on joue sa crapette avant le talon.` };
+        const prep = ct && crCrapPrep(p);
+        if (prep) return { code: 'crap', move: prep,
+                           text: `${Ta} (le ${cname(ct)}) pouvait se placer en mettant d'abord le ${cname(prep.card)} ${crDstTxt(p, prep.dst)} : il faut épuiser les coups de la table pour placer sa crapette avant de toucher au talon.` };
+    }
+    return null;
+}
+
+// --- Coups ---
+function crMove(p, src, dst) {
+    const P = CR.players[p], O = CR.players[1 - p];
+    let card;
+    if (src.from === 'crap') card = P.crap.pop();
+    else if (src.from === 'hand') { card = P.hand; P.hand = null; }
+    else card = CR.tab[src.i].pop();
+    card.up = true;
+    const pile = dst.to === 'found' ? CR.found[dst.i] : dst.to === 'tab' ? CR.tab[dst.i]
+               : dst.to === 'ocrap' ? O.crap : dst.to === 'oecart' ? O.ecart : P.ecart;
+    pile.push(card);
+    let revealed = null;
+    if (src.from === 'crap' && P.crap.length) { const t = topc(P.crap); if (!t.up) { t.up = true; revealed = t; } }
+    if (dst.to === 'found') CR.idle = 0;
+    if (!P.crap.length && !P.talon.length && !P.ecart.length && !P.hand) { crFinish(p); return { card, revealed, won: true }; }
+    crSave(); crRender();
+    return { card, revealed };
+}
+// Retourner une carte du talon (ou l'écart quand le talon est vide)
+function crDraw(p) {
+    const P = CR.players[p];
+    if (P.hand) return { ok: false };
+    if (!P.talon.length) {
+        if (!P.ecart.length) return { ok: false };
+        P.talon = P.ecart.reverse().map(c => Object.assign(c, { up: false }));
+        P.ecart = [];
+        return { ok: true, flipped: true };
+    }
+    const c = P.talon.pop();
+    c.up = true;
+    P.hand = c;
+    return { ok: true, card: c };
+}
+function crDiscard(p) {
+    const P = CR.players[p], c = P.hand;
+    P.ecart.push(c); P.hand = null; CR.passes = 0;
+    crEndTurn(p, crIsHuman(p) ? `Le ${cname(c)} va sur ton écart.` : `${ucf(crLe(p))} pose le ${cname(c)} sur son écart.`);
+}
+function crPass(p) {
+    CR.passes++;
+    if (CR.passes >= 2) { crFinish(null, 'Aucun des deux joueurs ne peut plus jouer.'); return; }
+    crEndTurn(p, crIsHuman(p) ? 'Tu passes.' : `${ucf(crLe(p))} passe.`);
+}
+function crEndTurn(p, txt) {
+    CR.turn = 1 - p; CR.undo = []; CR.aiMoved = new Set(); CR.turns++; CR.idle++;
+    if (CR.idle >= 300) { crFinish(null, 'La manche tourne en rond : plus aucune carte ne monte sur les fondations.'); return; }
+    CR.callWindow = CR.vsAI && !crIsHuman(p) && crIsHuman(1 - p);      // on peut encore crier « Crapette ! » avant de jouer
+    const q = CR.turn;
+    if (!crIsHuman(q) && CR.skipAI) {                                    // « Crapette ! » crié trop tard : il perd ce tour
+        CR.skipAI = false;
+        crEndTurn(q, (txt ? txt + ' ' : '') + `${ucf(crLe(q))} perd son tour (« Crapette ! »).`);
+        return;
+    }
+    crSave(); crRender();
+    if (!crIsHuman(q)) { crMsg((txt ? txt + ' ' : '') + `${ucf(crLe(q))} joue…`); setTimeout(crAiTurn, 0); }
+    else crMsg((txt ? txt + ' ' : '') + (CR.vsAI ? 'À toi de jouer.' : `À ${crName(q)} de jouer.`));
+}
+
+// --- L'ordinateur : il respecte toujours les obligations ---
+function crHelps(p) {     // après un déplacement simulé : la crapette ou la carte retournée peut-elle se poser, ou une carte monter ?
+    const P = CR.players[p];
+    if (crAllFoundation(p).length) return true;
+    const ct = topc(P.crap);
+    if (ct && crBestDst(p, ct, { from: 'crap' })) return true;
+    return !!(P.hand && crBestDst(p, P.hand, { from: 'hand' }));
+}
+function crAiAction(p) {
+    const P = CR.players[p];
+    const fm = crAllFoundation(p);                                       // 1. les fondations
+    if (fm.length) return { kind: 'move', src: fm[0].src, dst: fm[0].dst };
+    const ct = topc(P.crap);                                             // 2. la crapette
+    if (ct) { const d = crBestDst(p, ct, { from: 'crap' }); if (d) return { kind: 'move', src: { from: 'crap' }, dst: d }; }
+    if (P.hand) {                                                        // 3. la carte retournée du talon
+        const d = crBestDst(p, P.hand, { from: 'hand' });
+        if (d) return { kind: 'move', src: { from: 'hand' }, dst: d };
+    }
+    for (let i = 0; i < 8; i++) {                                        // 4. charger l'adversaire avec les colonnes
+        const c = topc(CR.tab[i]);
+        const d = c && crChargeDst(p, c, { from: 'tab', i });
+        if (d) return { kind: 'move', src: { from: 'tab', i }, dst: d };
+    }
+    for (let i = 0; i < 8; i++) {                                        // 5. un déplacement de colonne qui débloque quelque chose
+        const col = CR.tab[i], c = topc(col);
+        if (!c) continue;
+        for (let j = 0; j < 8; j++) {
+            if (j === i || !crCheck(p, c, { from: 'tab', i }, { to: 'tab', i: j }).ok) continue;
+            if (!CR.tab[j].length && col.length === 1) continue;
+            col.pop(); CR.tab[j].push(c);
+            const ok = crHelps(p);
+            CR.tab[j].pop(); col.push(c);
+            if (ok) return { kind: 'move', src: { from: 'tab', i }, dst: { to: 'tab', i: j } };
+        }
+    }
+    if (P.hand) return { kind: 'discard' };                              // 6. talon, écart ou passer
+    if (P.talon.length || P.ecart.length) return { kind: 'draw' };
+    return { kind: 'pass' };
+}
+// Une faute « humaine » à la place du bon coup : oublier de monter, oublier de charger, retourner le talon trop tôt
+function crAiFaultAction(p, a) {
+    const P = CR.players[p], opts = [];
+    if (a.kind === 'move' && a.dst.to === 'found') {
+        if (P.hand) opts.push({ kind: 'discard' });
+        else if (P.talon.length) opts.push({ kind: 'draw' });
+    }
+    if (a.kind === 'move' && (a.dst.to === 'ocrap' || a.dst.to === 'oecart')) {
+        const card = crSrcCard(p, a.src);
+        const i = CR.tab.findIndex((col, k) => col.length && crCheck(p, card, a.src, { to: 'tab', i: k }).ok);
+        if (i >= 0) opts.push({ kind: 'move', src: a.src, dst: { to: 'tab', i } });
+        if (a.src.from === 'hand') opts.push({ kind: 'discard' });
+    }
+    if (a.kind === 'move' && a.src.from === 'crap' && !P.hand && P.talon.length) opts.push({ kind: 'draw' });
+    const bad = opts.filter(x => crFault(p, x));
+    return bad.length ? bad[Math.floor(Math.random() * bad.length)] : null;
+}
+function crAiDo(p, a) {
+    const P = CR.players[p], le = ucf(crLe(p));
+    const vsMe = CR.vsAI && crIsHuman(1 - p);
+    if (a.kind === 'move') {
+        const card = crSrcCard(p, a.src);
+        if (a.src.from === 'tab' && a.dst.to === 'tab') CR.aiMoved.add(card.id);
+        const where = crDstTxt(p, a.dst);
+        const r = crMove(p, a.src, a.dst);
+        if (r.won || CR.over) return;
+        let t;
+        if (a.dst.to === 'found') t = `${le} monte le ${cname(card)} sur une fondation.`;
+        else if (a.dst.to === 'ocrap') t = vsMe ? `${le} charge ta crapette avec le ${cname(card)} !` : `${le} charge la crapette ${crDe(1 - p)} avec le ${cname(card)}.`;
+        else if (a.dst.to === 'oecart') t = vsMe ? `${le} charge ton écart avec le ${cname(card)} !` : `${le} charge l'écart ${crDe(1 - p)} avec le ${cname(card)}.`;
+        else t = `${le} pose le ${cname(card)} ${where}.`;
+        crMsg(t);
+    } else if (a.kind === 'draw') {
+        const r = crDraw(p);
+        crSave(); crRender();
+        crMsg(r.flipped ? `${le} retourne son écart : il refait son talon.` : `${le} retourne le ${cname(P.hand)}.`);
+    } else if (a.kind === 'discard') crDiscard(p);
+    else crPass(p);
+}
+async function crAiTurn() {
+    if (CR.aiRunning || CR.callPending || !CR.active || CR.over || crIsHuman(CR.turn)) return;
+    const p = CR.turn, gen = CR.gen;
+    CR.aiRunning = CR.busy = true;
+    CR.aiFault = null; CR.callWindow = false;
+    crRender();
+    try {
+        await crWait(crSpeed() * 1.3);
+        for (let guard = 0; !HALTED && CR.active && !CR.over && CR.turn === p && gen === CR.gen; guard++) {
+            let a = crAiAction(p), voulue = false;
+            if (guard > 400) a = CR.players[p].hand ? { kind: 'discard' } : { kind: 'pass' };   // sécurité
+            else if (!CR.aiFault && CR.aiFautes !== 'jamais' && Math.random() < (CR.aiFautes === 'souvent' ? 0.3 : 0.12)) {
+                const alt = crAiFaultAction(p, a);                                                // une faute volontaire, au plus une par tour
+                if (alt) { a = alt; voulue = true; }
+            }
+            const f = crFault(p, a);
+            if (f && !CR.aiFault) CR.aiFault = f;                                                  // celle qu'on peut lui reprocher
+            if (TEST) {
+                if (f && !voulue) window.crapette.violations.push({ p, a, f: f.code, text: f.text });
+                if (voulue) window.crapette.voulues++;
+            }
+            crAiDo(p, a);
+            if (TEST && TEST.check) TEST.check(CR);
+            if (CR.over || CR.turn !== p) break;
+            await crWait(crSpeed());
+        }
+    } finally {
+        CR.aiRunning = false; CR.busy = false;
+    }
+    if (CR.active && !CR.over) {
+        crRender();
+        if (gen !== CR.gen && !CR.callPending && !crIsHuman(CR.turn)) setTimeout(crAiTurn, 0);
+    }
+}
+
+// --- Fin de manche, partie ---
+function crFinish(winner, why = '') {
+    CR.over = true; CR.lastWinner = winner; CR.overWhy = why; CR.gen++;
+    if (winner !== null) CR.jetons[winner]++;
+    const partie = CR.jetons.some(j => j >= CR.goal);
+    if (CR.vsAI && !(TEST && TEST.crapBots)) crStat(s => {
+        s.manches++; if (winner === 0) s.gagnees++;
+        if (partie) { s.parties++; if (CR.jetons[0] > CR.jetons[1]) s.partiesGagnees++; }
+    });
+    crSave(); crRender();
+    crMsg(winner === null ? 'Manche nulle.' : CR.vsAI ? (winner === 0 ? 'Tu gagnes la manche !' : "L'ordinateur gagne la manche.") : `${crName(winner)} gagne la manche !`);
+    crShowResult();
+}
+async function crShowResult() {
+    const w = CR.lastWinner, partie = CR.jetons.some(j => j >= CR.goal);
+    if (TEST && TEST.crapBots) {
+        hook('onCrapManche', w, CR);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) (partie ? crNewPartie() : crNewManche()); }, 0);
+        return;
+    }
+    const youWin = CR.vsAI && w === 0, youLose = CR.vsAI && w === 1;
+    const head = w === null ? 'Manche nulle' : youWin ? 'Bravo, tu gagnes la manche !' : youLose ? "L'ordinateur gagne la manche…" : `${crName(w)} gagne la manche !`;
+    let det = CR.overWhy;
+    if (!det && w !== null) {
+        const L = CR.players[1 - w], n = L.crap.length + L.talon.length + L.ecart.length + (L.hand ? 1 : 0);
+        det = `${youLose ? 'Il te restait' : 'Il restait'} ${n} carte${n > 1 ? 's' : ''}${youLose ? '' : ' ' + crA(1 - w)} : ` +
+              `crapette ${L.crap.length}, talon ${L.talon.length + (L.hand ? 1 : 0)}, écart ${L.ecart.length}.`;
+    }
+    let next, buttons;
+    if (partie) {
+        const pw = CR.jetons[0] > CR.jetons[1] ? 0 : 1;
+        next = CR.vsAI ? (pw === 0 ? 'Tu remportes la partie !' : "L'ordinateur remporte la partie.") : `${crName(pw)} remporte la partie !`;
+        buttons = [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    } else {
+        next = `Partie en ${CR.goal} manche${CR.goal > 1 ? 's gagnantes' : ' gagnante'}.`;
+        buttons = [{ label: 'Manche suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    }
+    const v = await modal(`<div class="endgame"><div class="trophy">${w === null ? '🤝' : youLose ? '🃏' : '🏆'}</div>
+        <h3>Manche ${CR.manche} terminée</h3><div class="winner">${head}</div><div class="detail">${det}</div>
+        <div class="final"><span class="t0">${crName(0)} ${CR.jetons[0]}</span> – <span class="t1">${CR.jetons[1]} ${crName(1)}</span></div>
+        <div class="next">${next}</div></div>`, buttons, 2);
+    if (v === 'next') crNewManche();
+    else if (v === 'new') crNewPartie();
+    else { crSave(); location.reload(); }
+}
+function crNewPartie() { CR.jetons = [0, 0]; CR.manche = 0; crNewManche(); }
+function crNewManche(seed) {
+    CR.gen++;
+    CR.manche++;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 100000 + (CR.deals = (CR.deals || 0) + 1);   // tests : une donne différente à chaque fois
+    crNewDeal(seed);
+    Object.assign(CR, { over: false, lastWinner: null, overWhy: '', turns: 0, idle: 0, passes: 0, undo: [], aiMoved: new Set(),
+                        aiFault: null, callWindow: false, callPending: false, skipAI: false });
+    // Celui dont la carte de crapette est la plus forte commence (Roi le plus fort ; à égalité : ♠ ♥ ♦ ♣)
+    const a = topc(CR.players[0].crap), b = topc(CR.players[1].crap);
+    const force = c => sval(c) * 10 + { S: 4, H: 3, D: 2, C: 1 }[c.s];
+    const s = force(a) > force(b) ? 0 : force(b) > force(a) ? 1 : (Math.random() < 0.5 ? 0 : 1);
+    CR.turn = s;
+    $('crap-board').classList.add('noanim');
+    crRender();
+    requestAnimationFrame(() => requestAnimationFrame(() => $('crap-board').classList.remove('noanim')));
+    crSave();
+    const why = force(a) === force(b) ? 'mêmes cartes : tirage au sort' : `${cname(s === 0 ? a : b)} contre ${cname(s === 0 ? b : a)}`;
+    const who = s === 0 && CR.vsAI ? 'tu commences' : `${crName(s)} commence`;
+    crMsg(`Manche ${CR.manche} : ${who} (${why}).` + (crIsHuman(s) ? ' Touche une carte pour la jouer, ou fais-la glisser.' : ''));
+    if (!crIsHuman(s)) setTimeout(crAiTurn, TEST && !TEST.realtime ? 0 : 900);
+}
+
+// --- Sauvegarde et statistiques ---
+function crSave() {
+    if (TEST && !TEST.crapSave) return;
+    saveJSON('crapette_game', { players: CR.players, found: CR.found, tab: CR.tab, turn: CR.turn, jetons: CR.jetons, goal: CR.goal,
+        manche: CR.manche, over: CR.over, lastWinner: CR.lastWinner, overWhy: CR.overWhy, vsAI: CR.vsAI, fautes: CR.fautes,
+        turns: CR.turns, idle: CR.idle, passes: CR.passes, aiFautes: CR.aiFautes, skipAI: CR.skipAI });
+}
+function crStats() { return Object.assign({ manches: 0, gagnees: 0, parties: 0, partiesGagnees: 0 }, loadJSON('crapette_stats', {})); }
+function crStat(fn) { const s = crStats(); fn(s); if (!(TEST && !TEST.crapSave)) saveJSON('crapette_stats', s); }
+function crStatsHTML() {
+    const s = crStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+    return `<table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr>
+        <tr><td>Manches</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
+        <tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>
+        <p style="font-size:12px;color:#666">Seules les parties contre l'ordinateur sont comptées.</p>`;
+}
+const crSnap = () => JSON.stringify({ players: CR.players, found: CR.found, tab: CR.tab, idle: CR.idle });
+function crPushUndo() { CR.undo.push(crSnap()); if (CR.undo.length > 200) CR.undo.shift(); }
+function crUndo() {
+    if (!crCanAct() || !CR.undo.length) return;
+    Object.assign(CR, JSON.parse(CR.undo.pop()));
+    crSave(); crRender();
+    crMsg('Coup annulé.');
+}
+
+// --- Affichage ---
+function crLayout() {
+    const b = $('crap-board'), W = b.clientWidth, H = b.clientHeight;
+    const pad = 5;
+    let w = Math.min(84, Math.floor((W - 2 * pad) / 7.3)), h = Math.round(w * 1.42);
+    const maxH = Math.floor((H - 2 * pad) / 6.75);
+    if (h > maxH) { h = maxH; w = Math.round(h / 1.42); }
+    const g = Math.max(3, Math.round(w * 0.09));            // écart horizontal
+    const gR = Math.max(3, Math.round(h * 0.09));           // entre les rangées du milieu
+    const gB = Math.max(6, Math.round(h * 0.24));           // entre les joueurs et le milieu
+    const y0 = Math.max(pad, Math.round((H - (6 * h + 3 * gR + 2 * gB)) / 2));
+    const fx0 = Math.round(W / 2 - g / 2 - w), fx1 = Math.round(W / 2 + g / 2);
+    CL = { W, H, pad, w, h, g, yTop: y0, yRow: r => y0 + h + gB + r * (h + gR), yBot: y0 + 5 * h + 3 * gR + 2 * gB,
+           fx: [fx0, fx1], leftBase: fx0 - g - w, rightBase: fx1 + w + g };
+    b.style.setProperty('--scw', w + 'px');
+    b.style.setProperty('--sch', h + 'px');
+}
+// Tas des joueurs : en bas (joueur 1) talon, carte retournée, écart… crapette à droite ; en haut, l'inverse
+function crPilePos(p, kind) {
+    const { W, pad, w, g } = CL, y = p === 0 ? CL.yBot : CL.yTop;
+    if (kind === 'crap') return { x: p === 0 ? W - pad - w : pad, y };
+    const k = { talon: 0, hand: 1, ecart: 2 }[kind];
+    return { x: p === 0 ? pad + k * (w + g) : W - pad - w - k * (w + g), y };
+}
+// Colonnes : 4 à gauche des fondations (étalées vers la gauche), 4 à droite (vers la droite)
+function crTabPos(i, k, n) {
+    const y = CL.yRow(i % 4), maxOff = CL.w * 0.42;
+    if (i < 4) {
+        const off = n > 1 ? Math.min(maxOff, (CL.leftBase - CL.pad) / (n - 1)) : 0;
+        return { x: Math.round(CL.leftBase - k * off), y };
+    }
+    const off = n > 1 ? Math.min(maxOff, (CL.W - CL.pad - CL.w - CL.rightBase) / (n - 1)) : 0;
+    return { x: Math.round(CL.rightBase + k * off), y };
+}
+const crFoundPos = i => ({ x: CL.fx[i & 1], y: CL.yRow(i >> 1) });
+function crBuild() {
+    const b = $('crap-board');
+    b.innerHTML = '';
+    CR.els = {}; CR.slots = {}; CR.badges = {}; CR.tags = [];
+    const mk = (cls, txt) => { const d = document.createElement('div'); d.className = cls; if (txt) d.textContent = txt; b.appendChild(d); return d; };
+    for (let i = 0; i < 8; i++) { CR.slots['f' + i] = mk('sslot found', 'A'); CR.slots['f' + i].dataset.slot = 'f' + i; }
+    for (let i = 0; i < 8; i++) { CR.slots['t' + i] = mk('sslot tab', ''); CR.slots['t' + i].dataset.slot = 't' + i; }
+    for (const p of [0, 1]) {
+        for (const k of ['talon', 'hand', 'ecart', 'crap']) {
+            const s = mk('sslot sm ' + k, k === 'ecart' ? 'Écart' : k === 'crap' ? 'Crapette' : '');
+            s.dataset.slot = k + p;
+            CR.slots[k + p] = s;
+        }
+        CR.tags[p] = mk('crtag');
+    }
+    for (const d of [0, 1]) for (const s of SUITS) for (const r of SRANKS) {
+        const el = mk('card scard' + (RED[s] ? ' red' : '') + (d ? ' b1' : ''));
+        el.dataset.id = r + s + d;
+        el.innerHTML = `<div class="rk">${r}<span>${SYM[s]}</span></div><div class="mid">${SYM[s]}</div>`;
+        CR.els[r + s + d] = el;
+    }
+    for (const p of [0, 1]) for (const k of ['talon', 'ecart', 'crap']) CR.badges[k + p] = mk('cbadge');
+}
+function crRender() {
+    if (!CR.active || !CR.players.length) return;
+    crLayout();
+    const { w, h } = CL;
+    const pos = (el, x, y, z) => { el.style.left = x + 'px'; el.style.top = y + 'px'; if (z !== undefined) el.style.zIndex = z; };
+    const place = (c, x, y, z, under, extra = '') => {
+        const el = CR.els[c.id];
+        pos(el, x, y, z);
+        el.classList.toggle('down', !c.up);
+        el.classList.toggle('under', !!under);
+        el.classList.toggle('rr', extra === 'rr');
+        el.classList.toggle('handc', extra === 'hand');
+    };
+    for (let i = 0; i < 8; i++) {
+        const f = crFoundPos(i);
+        pos(CR.slots['f' + i], f.x, f.y);
+        CR.found[i].forEach((c, k) => place(c, f.x, f.y, 1 + k, k < CR.found[i].length - 1));
+        const t = crTabPos(i, 0, 1);
+        pos(CR.slots['t' + i], t.x, t.y);
+        const col = CR.tab[i];
+        col.forEach((c, k) => { const q = crTabPos(i, k, col.length); place(c, q.x, q.y, 20 + k, false, i < 4 ? 'rr' : ''); });
+    }
+    for (const p of [0, 1]) {
+        const P = CR.players[p];
+        for (const k of ['talon', 'ecart', 'crap']) {
+            const q = crPilePos(p, k);
+            pos(CR.slots[k + p], q.x, q.y);
+            P[k].forEach((c, i) => place(c, q.x, q.y, 1 + i, i < P[k].length - 1));
+            const bd = CR.badges[k + p];
+            bd.textContent = P[k].length;
+            bd.hidden = !P[k].length;
+            pos(bd, q.x + w - 3, q.y + h - 12);
+        }
+        CR.slots['talon' + p].textContent = P.talon.length ? '' : P.ecart.length ? '↻' : '';
+        CR.slots['talon' + p].classList.toggle('sm', !!P.talon.length || !P.ecart.length);
+        const hq = crPilePos(p, 'hand');
+        pos(CR.slots['hand' + p], hq.x, hq.y);
+        if (P.hand) place(P.hand, hq.x, hq.y, 100, false, 'hand');
+        // nom du joueur dans l'espace libre de sa rangée
+        const tag = CR.tags[p], x1 = p === 0 ? CL.pad + 3 * (w + CL.g) : CL.pad + w + CL.g;
+        const x2 = p === 0 ? CL.W - CL.pad - w - CL.g : CL.W - CL.pad - 3 * w - 3 * CL.g;
+        const y = p === 0 ? CL.yBot : CL.yTop;
+        Object.assign(tag.style, { left: x1 + 'px', top: (y + h * 0.12) + 'px', width: Math.max(40, x2 - x1) + 'px', height: (h * 0.76) + 'px' });
+        const myTurn = CR.turn === p && !CR.over;
+        tag.className = `crtag t${p}${myTurn ? ' turn' : ''}`;
+        const left = P.crap.length + P.talon.length + P.ecart.length + (P.hand ? 1 : 0);
+        tag.innerHTML = `${crName(p)}<small>${myTurn ? (crIsHuman(p) ? 'à toi de jouer' : 'joue…') : `${left} carte${left > 1 ? 's' : ''}`}</small>`;
+    }
+    $('crap-stats').innerHTML = `<span class="chip">Manche ${CR.manche}</span>` +
+        `<span class="chip"><span class="t0">${crShort(0)} ${CR.jetons[0]}</span> – <span class="t1">${CR.jetons[1]} ${crShort(1)}</span></span>` +
+        `<span class="chip">en ${CR.goal}</span>`;
+    const can = crCanAct(), P = CR.players[CR.turn];
+    $('crap-undo').disabled = !(can && CR.undo.length);
+    $('crap-hint').disabled = !can;
+    $('crap-discard').hidden = !(can && P.hand);
+    $('crap-pass').hidden = !(can && !P.hand && !P.talon.length && !P.ecart.length);
+    $('crap-call').hidden = !crCanCall();
+}
+function crMsg(text, err = false) { const m = $('crap-msg'); m.textContent = text; m.className = err ? 'err' : ''; }
+function crDstEl(p, dst) {
+    const last = (arr, key) => (arr.length ? CR.els[topc(arr).id] : CR.slots[key]);
+    if (dst.to === 'found') return last(CR.found[dst.i], 'f' + dst.i);
+    if (dst.to === 'tab') return last(CR.tab[dst.i], 't' + dst.i);
+    if (dst.to === 'ocrap') return last(CR.players[1 - p].crap, 'crap' + (1 - p));
+    if (dst.to === 'oecart') return last(CR.players[1 - p].ecart, 'ecart' + (1 - p));
+    return last(CR.players[p].ecart, 'ecart' + p);
+}
+function crAnnounce(what, sub) {
+    const el = $('crap-ann');
+    el.innerHTML = `<div class="what">${what}</div><div class="sub">${sub}</div><div class="tap">toucher pour continuer</div>`;
+    el.hidden = false;
+    return new Promise(resolve => {
+        const done = () => { clearTimeout(tm); el.removeEventListener('click', done); el.hidden = true; resolve(); };
+        const tm = setTimeout(done, TEST && !TEST.realtime ? 0 : 6500);
+        el.addEventListener('click', done);
+    });
+}
+
+// --- Le joueur humain ---
+const crCanAct = () => CR.active && !CR.busy && !CR.over && CR.players.length > 0 && crIsHuman(CR.turn);
+function crLocate(id) {
+    for (const p of [0, 1]) {
+        const P = CR.players[p];
+        for (const k of ['crap', 'talon', 'ecart']) { const i = P[k].findIndex(c => c.id === id); if (i >= 0) return { from: k, p, top: i === P[k].length - 1 }; }
+        if (P.hand && P.hand.id === id) return { from: 'hand', p, top: true };
+    }
+    for (let i = 0; i < 8; i++) if (CR.found[i].some(c => c.id === id)) return { from: 'found', i };
+    for (let i = 0; i < 8; i++) { const k = CR.tab[i].findIndex(c => c.id === id); if (k >= 0) return { from: 'tab', i, top: k === CR.tab[i].length - 1 }; }
+    return null;
+}
+function crSlotLoc(key) {
+    const m = /^(talon|hand|ecart|crap)(\d)$/.exec(key || '');
+    if (m) return { from: m[1], p: +m[2], slot: true };
+    if (!key) return null;
+    return { from: key[0] === 'f' ? 'found' : 'tab', i: +key.slice(1), slot: true };
+}
+function crTargets(p, src) {
+    const { w, h } = CL, T = [];
+    for (let i = 0; i < 8; i++) T.push({ dst: { to: 'found', i }, ...crFoundPos(i), w, h });
+    for (let i = 0; i < 8; i++) {
+        const y = CL.yRow(i % 4);
+        T.push(i < 4 ? { dst: { to: 'tab', i }, x: CL.pad, y, w: CL.leftBase + w - CL.pad, h }
+                     : { dst: { to: 'tab', i }, x: CL.rightBase, y, w: CL.W - CL.pad - CL.rightBase, h });
+    }
+    T.push({ dst: { to: 'ocrap' }, ...crPilePos(1 - p, 'crap'), w, h }, { dst: { to: 'oecart' }, ...crPilePos(1 - p, 'ecart'), w, h });
+    if (src.from === 'hand') T.push({ dst: { to: 'ecart' }, ...crPilePos(p, 'ecart'), w, h });
+    return T;
+}
+let cdrag = null;
+function crPointerDown(e) {
+    if (!CR.active) return;
+    const el = e.target.closest('.scard, .sslot');
+    if (!el) return;
+    e.preventDefault();
+    if (CR.over) return;
+    if (!crCanAct()) { if (CR.busy && !crIsHuman(CR.turn)) crMsg(`${ucf(crLe(CR.turn))} joue : attends ton tour.`, true); return; }
+    const p = CR.turn;
+    const loc = el.dataset.id ? crLocate(el.dataset.id) : crSlotLoc(el.dataset.slot);
+    if (!loc) return;
+    if ((loc.from === 'talon' || loc.from === 'ecart') && loc.p === p) { cdrag = { pile: loc.from, sx: e.clientX, sy: e.clientY }; return; }
+    let src = null, why = '';
+    if (loc.p !== undefined && loc.p !== p) why = `Ce sont les cartes ${crDe(loc.p)}. Tu peux le charger : pose sur sa crapette ou son écart une carte de même couleur, juste au-dessus ou au-dessous.`;
+    else if (loc.from === 'crap') { if (loc.slot) why = 'Ta crapette est vide.'; else src = { from: 'crap' }; }
+    else if (loc.from === 'hand') { if (loc.slot) why = 'Touche ton talon pour retourner une carte.'; else src = { from: 'hand' }; }
+    else if (loc.from === 'found') why = 'Les cartes montées sur les fondations y restent.';
+    else if (loc.from === 'tab') { if (loc.slot) return; if (!loc.top) why = "Seule la dernière carte d'une colonne se déplace."; else src = { from: 'tab', i: loc.i }; }
+    if (!src) { if (why) crMsg(why, true); return; }
+    const card = crSrcCard(p, src), cel = CR.els[card.id];
+    cdrag = { src, card, el: cel, sx: e.clientX, sy: e.clientY, moved: false, x0: parseFloat(cel.style.left), y0: parseFloat(cel.style.top) };
+    try { $('crap-board').setPointerCapture(e.pointerId); } catch (_) { }
+}
+function crPointerMove(e) {
+    if (!cdrag || cdrag.pile) return;
+    const dx = e.clientX - cdrag.sx, dy = e.clientY - cdrag.sy;
+    if (!cdrag.moved && Math.hypot(dx, dy) < 7) return;
+    if (!cdrag.moved) { cdrag.moved = true; cdrag.el.classList.add('drag'); cdrag.el.style.zIndex = 1000; }
+    cdrag.el.style.transform = `translate(${dx}px, ${dy}px)`;
+    cdrag.dx = dx; cdrag.dy = dy;
+}
+function crPointerUp(e) {
+    const d = cdrag; cdrag = null;
+    if (!d) return;
+    if (d.pile) { if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 12) (d.pile === 'talon' ? crHumanDraw() : crHumanDiscard()); return; }
+    d.el.classList.remove('drag'); d.el.style.transform = '';
+    if (!d.moved) { crTap(d.src); return; }
+    const rect = { x: d.x0 + d.dx, y: d.y0 + d.dy, w: CL.w, h: CL.h };
+    let best = null, bestA = 0;
+    for (const t of crTargets(CR.turn, d.src)) { const a = crOverlap(rect, t); if (a > bestA) { bestA = a; best = t.dst; } }
+    if (!best || (best.to === 'tab' && d.src.from === 'tab' && best.i === d.src.i)) {
+        crRender();
+        if (!best) crMsg("Pose la carte sur une fondation, une colonne, ou sur la crapette ou l'écart de l'adversaire.", true);
+        return;
+    }
+    crHumanMove(d.src, best);
+}
+function crTap(src) {
+    const p = CR.turn, card = crSrcCard(p, src);
+    if (!card) return;
+    const dst = crBestDst(p, card, src);
+    if (!dst) {
+        crMsg(src.from === 'hand' ? `Pas de place pour le ${cname(card)} : pose-le sur ton écart (fin du tour).` : `Pas de place pour le ${cname(card)} pour l'instant.`, true);
+        solFlash([CR.els[card.id]], 'shake', 350);
+        return;
+    }
+    crHumanMove(src, dst);
+}
+function crActed() { if (CR.callWindow) { CR.callWindow = false; CR.aiFault = null; } }   // si personne ne crie, la faute passe
+function crHumanMove(src, dst) {
+    if (!crCanAct()) return;
+    const p = CR.turn, card = crSrcCard(p, src);
+    if (!card) return;
+    const chk = crCheck(p, card, src, dst);
+    if (!chk.ok) { crRender(); if (chk.why) { crMsg(chk.why, true); solFlash([CR.els[card.id]], 'shake', 350); } return; }
+    crActed();
+    const act = dst.to === 'ecart' ? { kind: 'discard' } : { kind: 'move', src, dst };
+    const f = crFault(p, act);
+    if (f) { crOnFault(p, f); return; }
+    if (act.kind === 'discard') { crDiscard(p); return; }
+    crPushUndo();
+    const where = crDstTxt(p, dst);
+    const r = crMove(p, src, dst);
+    if (r.won || CR.over) return;
+    let t = '';
+    if (dst.to === 'ocrap' || dst.to === 'oecart') t = `Le ${cname(card)} va ${where} !`;
+    if (r.revealed) t += (t ? ' ' : '') + `Ta crapette découvre le ${cname(r.revealed)}.`;
+    crMsg(t);
+}
+function crHumanDraw() {
+    if (!crCanAct()) return;
+    const p = CR.turn, P = CR.players[p];
+    if (P.hand) { crMsg(`Joue d'abord le ${cname(P.hand)}, ou pose-le sur ton écart pour finir ton tour.`, true); solFlash([CR.els[P.hand.id]], 'hint', 900); return; }
+    if (!P.talon.length && !P.ecart.length) { crMsg('Ton talon et ton écart sont vides : joue ce que tu peux, sinon passe ton tour.', true); return; }
+    crActed();
+    if (P.talon.length) { const f = crFault(p, { kind: 'draw' }); if (f) { crOnFault(p, f); return; } }
+    const r = crDraw(p);
+    CR.undo = [];
+    crSave(); crRender();
+    if (r.flipped) crMsg('Ton écart est retourné : il refait ton talon. Touche-le pour retourner une carte.');
+    else crMsg(`Tu retournes le ${cname(r.card)}. ` + (crBestDst(p, r.card, { from: 'hand' }) ? 'Touche-le pour le jouer.' : 'Pas de place pour lui : pose-le sur ton écart (fin du tour).'));
+}
+function crHumanDiscard() {
+    if (!crCanAct()) return;
+    if (!CR.players[CR.turn].hand) { crMsg('Ton écart reçoit la carte retournée du talon quand tu ne peux pas (ou ne veux pas) la jouer.', true); return; }
+    crHumanMove({ from: 'hand' }, { to: 'ecart' });
+}
+function crHumanPass() {
+    if (!crCanAct()) return;
+    crActed();
+    const f = crFault(CR.turn, { kind: 'pass' });
+    if (f) { crOnFault(CR.turn, f); return; }
+    crPass(CR.turn);
+}
+// Faute : soit l'adversaire crie « Crapette ! » et prend la main, soit le coup est refusé avec l'explication
+async function crOnFault(p, f) {
+    crRender();
+    const show = f.move ? [CR.els[f.move.card.id], crDstEl(p, f.move.dst)] : [];
+    if (CR.fautes === 'aide') { crMsg('❌ ' + f.text + ' Coup refusé.', true); solFlash(show, 'hint', 2600); return; }
+    const q = 1 - p, gen = CR.gen;
+    CR.busy = true;
+    crRender();
+    solFlash(show, 'hint', 4000);
+    crMsg(`« Crapette ! » ${f.text}`, true);
+    await crAnnounce('« Crapette ! »', `${CR.vsAI ? "L'ordinateur" : crName(q)} a vu une faute.<br>${f.text}<br><b>La main passe ${crA(q)}.</b>`);
+    CR.busy = false;
+    if (gen !== CR.gen || CR.over) return;
+    const P = CR.players[p];
+    if (P.hand) { P.ecart.push(P.hand); P.hand = null; }
+    CR.passes = 0;
+    crEndTurn(p, '« Crapette ! »');
+}
+// « Crapette ! » crié par le joueur contre l'ordinateur : pendant son tour, ou juste après (avant de jouer soi-même)
+const crCanCall = () => CR.active && !CR.over && CR.vsAI && !(TEST && TEST.crapBots) &&
+                        ((CR.turn === 1 && CR.aiRunning) || (CR.turn === 0 && CR.callWindow));
+async function crCall() {
+    if (!crCanCall()) return;
+    const f = CR.aiFault, during = CR.turn === 1;
+    if (!f) {
+        crMsg(during ? "Pas de faute pour l'instant : l'ordinateur respecte les obligations. La partie continue."
+                     : "Pas de faute : l'ordinateur a respecté les obligations pendant son tour. La partie continue.", true);
+        return;
+    }
+    CR.aiFault = null; CR.callWindow = false;
+    if (during) { CR.gen++; CR.callPending = true; }                     // l'ordinateur s'arrête net et ne repart pas
+    const gen = CR.gen;
+    try {
+    crRender();
+    const show = f.move && f.move.card && CR.els[f.move.card.id] ? [CR.els[f.move.card.id], crDstEl(1, f.move.dst)] : [];
+    solFlash(show, 'hint', 4500);
+    await crAnnounce('« Crapette ! »', `Bien vu ! ${f.text}<br><b>${during ? 'Tu prends la main.' : "Son tour était fini : il perd son prochain tour."}</b>`);
+    if (gen !== CR.gen || CR.over) return;
+    if (during) {
+        while (CR.aiRunning) await new Promise(r => setTimeout(r, 30));  // laisser la boucle de l'ordinateur s'arrêter
+        if (gen !== CR.gen || CR.over || CR.turn !== 1) return;
+        const P = CR.players[1];
+        if (P.hand) { P.ecart.push(P.hand); P.hand = null; }
+        CR.passes = 0;
+        CR.callPending = false;
+        crEndTurn(1, '« Crapette ! » :');
+        CR.callWindow = false; crRender();
+    } else {
+        CR.skipAI = true;
+        crMsg('« Crapette ! » : bien vu. L\'ordinateur perdra son prochain tour. À toi de jouer.');
+        crRender();
+    }
+    } finally { CR.callPending = false; }
+}
+function crHint() {
+    if (!crCanAct()) return;
+    const p = CR.turn, P = CR.players[p], a = crAiAction(p);
+    if (a.kind === 'move') {
+        const c = crSrcCard(p, a.src);
+        solFlash([CR.els[c.id], crDstEl(p, a.dst)], 'hint');
+        crMsg(`Indice : le ${cname(c)} ${crDstTxt(p, a.dst)}.`);
+    } else if (a.kind === 'draw') {
+        solFlash([CR.slots['talon' + p], P.talon.length ? CR.els[topc(P.talon).id] : null], 'hint');
+        crMsg(P.talon.length ? 'Indice : retourne une carte de ton talon.' : 'Indice : touche ton talon pour retourner ton écart.');
+    } else if (a.kind === 'discard') {
+        solFlash([CR.els[P.hand.id], crDstEl(p, { to: 'ecart' })], 'hint');
+        crMsg(`Indice : pose le ${cname(P.hand)} sur ton écart (fin du tour).`);
+    } else crMsg('Indice : plus rien à jouer, passe ton tour.');
+}
+
+// --- Démarrage, menu, règles ---
+function crStart(opts) {
+    CR.active = true;
+    $('crap').hidden = false;
+    crBuild();
+    const sv = opts.resume ? loadJSON('crapette_game', null) : null;
+    if (sv && sv.players) {
+        Object.assign(CR, { aiFautes: 'parfois', skipAI: false }, sv, { undo: [], aiMoved: new Set(), busy: false, aiRunning: false, aiFault: null, callWindow: false });
+        $('crap-board').classList.add('noanim');
+        crRender();
+        requestAnimationFrame(() => requestAnimationFrame(() => $('crap-board').classList.remove('noanim')));
+        if (CR.over) { crShowResult(); return; }
+        crMsg('Partie reprise. ' + (crIsHuman(CR.turn) ? (CR.vsAI ? 'À toi de jouer.' : `À ${crName(CR.turn)} de jouer.`) : `${ucf(crLe(CR.turn))} joue…`));
+        if (!crIsHuman(CR.turn)) setTimeout(crAiTurn, 600);
+        return;
+    }
+    CR.aiFautes = TEST ? (TEST.aiFautes || 'jamais') : (['jamais', 'parfois', 'souvent'].includes(OPT.crapAIFautes) ? OPT.crapAIFautes : 'parfois');
+    CR.skipAI = false;
+    Object.assign(CR, { vsAI: OPT.crapVsAI !== false, fautes: OPT.crapFautes === 'aide' ? 'aide' : 'crapette',
+                        goal: [1, 2, 3].includes(OPT.crapGoal) ? OPT.crapGoal : 3, jetons: [0, 0], manche: 0 });
+    if (TEST && TEST.crapFautes) CR.fautes = TEST.crapFautes;
+    crNewManche(opts.seed);
+}
+async function crMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        ${CR.over ? '' : `<button data-v="abandon">🏳 Abandonner la manche<small>${CR.vsAI ? "L'ordinateur la gagne" : "Le joueur dont c'est le tour la perd"}</small></button>`}
+        <button data-v="newp">🃏 Nouvelle partie<small>Les manches repartent à 0 – 0</small></button>
+        <button data-v="stats">📊 Statistiques<small>Manches et parties contre l'ordinateur</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'abandon' && !CR.over) {
+        const loser = CR.vsAI ? 0 : CR.turn;
+        crFinish(1 - loser, CR.vsAI ? 'Tu as abandonné la manche.' : `${crName(loser)} a abandonné la manche.`);
+    } else if (v === 'newp') {
+        if (confirm('Recommencer une nouvelle partie à 0 – 0 ?')) crNewPartie();
+    } else if (v === 'stats') modal(`<h3>Statistiques de la Crapette</h3>${crStatsHTML()}`, [{ label: 'Fermer', value: 1 }], 2);
+    else if (v === 'home') { crSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function crRulesHTML() {
+    return `<h3>Règles : Crapette</h3>
+    <h4>But</h4><p>Être le premier à se débarrasser de toutes ses cartes : sa <b>crapette</b>, son <b>talon</b> et son <b>écart</b>. La partie se joue en <b>${CR.goal} manche${CR.goal > 1 ? 's gagnantes' : ' gagnante'}</b>.</p>
+    <h4>Mise en place</h4><ul>
+        <li>Chaque joueur a son jeu de 52 cartes : dos bleu en bas, dos rouge en haut.</li>
+        <li>13 cartes en paquet, celle du dessus retournée : la <b>crapette</b>.</li>
+        <li>4 cartes retournées dans les <b>colonnes</b> : 8 colonnes en tout, 4 de chaque côté des fondations.</li>
+        <li>Les 35 autres cartes forment le <b>talon</b>, face cachée. L'<b>écart</b> commence vide.</li>
+        <li>Celui dont la carte de crapette est la plus forte commence (le Roi est la plus forte ; à égalité : pique, cœur, carreau, trèfle).</li></ul>
+    <h4>Où poser une carte</h4><ul>
+        <li><b>Fondations</b> (au centre) : on monte dans la même couleur, de l'As au Roi.</li>
+        <li><b>Charger l'adversaire</b> : sur sa crapette ou son écart, une carte de la même couleur juste au-dessus ou au-dessous (sur un 7♥ : le 6♥ ou le 8♥).</li>
+        <li><b>Colonnes</b> : on descend en alternant rouge et noir (un 6♥ sur un 7♠). Une colonne vide prend n'importe quelle carte. On ne déplace que la dernière carte d'une colonne, une à la fois.</li></ul>
+    <h4>Déroulement d'un tour</h4><ul>
+        <li>On joue la carte du dessus de sa crapette, la carte retournée du talon et les dernières cartes des colonnes. On ne joue jamais de son écart.</li>
+        <li>Quand la crapette est bloquée, on retourne une carte du <b>talon</b> : si elle se joue, on la joue et on continue ; sinon elle va sur l'<b>écart</b> et la main passe à l'adversaire.</li>
+        <li>Talon vide : on retourne l'écart, qui refait le talon.</li></ul>
+    <h4>Les obligations</h4><ol style="padding-left:20px;margin:4px 0">
+        <li>Toute carte qui peut monter sur une fondation doit y monter en premier.</li>
+        <li>Une carte qui peut charger l'adversaire ne va ni dans une colonne, ni sur son propre écart.</li>
+        <li>La crapette avant le talon : on ne retourne pas le talon (et on ne finit pas son tour) tant que la crapette peut se poser quelque part, directement ou après un déplacement sur la table (par exemple libérer une colonne pour l'y mettre).</li></ol>
+    <p style="font-size:13px;color:#555">Ce sont les trois fautes de la règle traditionnelle. Libérer une place n'est pas obligatoire en soi : seulement quand cela permet de placer sa crapette.</p>
+    <p style="font-size:14px">${CR.fautes === 'aide' ? "Option choisie : une faute est <b>refusée</b>, et le jeu explique pourquoi."
+        : "Option choisie : si tu oublies une obligation, l'adversaire crie <b>« Crapette ! »</b> et prend la main (ta carte retournée va sur ton écart)."}
+        ${!CR.vsAI ? '' : CR.aiFautes === 'jamais' ? "L'ordinateur respecte toujours les obligations." :
+          `L'ordinateur fait ${CR.aiFautes === 'souvent' ? 'souvent' : 'parfois'} une faute exprès : appuie sur <b>« Crapette ! »</b> pendant son tour pour prendre la main. Si tu ne cries qu'après son tour (avant de jouer), il perd son prochain tour. Crier à tort n'est pas puni : le jeu t'explique pourquoi il n'y avait pas faute.`}</p>
+    <h4>Sur cet écran</h4><ul>
+        <li><b>Toucher</b> une carte la joue à la meilleure place (fondation, puis l'adversaire, puis une colonne) ; on peut aussi la <b>faire glisser</b>.</li>
+        <li>Toucher le <b>talon</b> retourne une carte ; toucher l'<b>écart</b> (ou « Écart ▸ ») y pose la carte retournée et finit le tour.</li>
+        <li>↶ annule tes derniers coups du tour (pas une carte déjà retournée du talon). 💡 propose un coup.</li></ul>`;
+}
+
+$('crap-board').addEventListener('pointerdown', crPointerDown);
+$('crap-board').addEventListener('pointermove', crPointerMove);
+$('crap-board').addEventListener('pointerup', crPointerUp);
+$('crap-board').addEventListener('pointercancel', () => { if (cdrag && cdrag.el) { cdrag.el.classList.remove('drag'); cdrag.el.style.transform = ''; } cdrag = null; crRender(); });
+$('crap-undo').addEventListener('click', crUndo);
+$('crap-hint').addEventListener('click', crHint);
+$('crap-rules').addEventListener('click', () => modal(crRulesHTML(), [{ label: 'Fermer', value: 1 }], 2));
+$('crap-menu').addEventListener('click', crMenu);
+$('crap-discard').addEventListener('click', crHumanDiscard);
+$('crap-pass').addEventListener('click', crHumanPass);
+$('crap-call').addEventListener('click', crCall);
+window.addEventListener('resize', () => { if (CR.active) crRender(); });
+document.addEventListener('visibilitychange', () => { if (CR.active) crSave(); });
+window.crapette = { crCall, crCrapPrep, crAiFaultAction, voulues: 0, CR, crNewDeal, crCheck, crBestDst, crFault, crAiAction, crAllFoundation, crMove, crDraw, crHumanMove, crHumanDraw, crHumanDiscard,
+                    crTap, crHint, crUndo, crRender, crNewManche, crLocate, crStats, violations: [] };
+
+// =====================================================================
+// SPIDER : 2 jeux (104 cartes), 10 colonnes ; former des suites du Roi à l'As dans une même couleur
+// =====================================================================
+const SP = {
+    active: false, suits: 4, cols: [], stock: [], done: [], moves: 0, elapsed: 0, started: false, won: false,
+    undo: [], initial: null, els: {}, slots: {}, busy: false, ids: '',
+};
+let SL = null;   // dimensions de la table
+const SP_SUITS = { 1: ['S'], 2: ['S', 'H'], 4: ['S', 'H', 'D', 'C'] };
+const SP_LEVEL = { 1: '1 couleur', 2: '2 couleurs', 4: '4 couleurs' };
+
+// --- Règles ---
+// Les cartes de k jusqu'en bas forment-elles une suite de même couleur, qui descend ?
+function spRunFrom(col, k) {
+    if (!col[k] || !col[k].up) return false;
+    for (let i = k + 1; i < col.length; i++) if (col[i].s !== col[i - 1].s || sval(col[i]) !== sval(col[i - 1]) - 1) return false;
+    return true;
+}
+function spCanPut(cards, j) {
+    const c = cards[0], t = topc(SP.cols[j]);
+    if (!t) return { ok: true };
+    if (sval(t) === sval(c) + 1) return { ok: true };
+    return { ok: false, why: c.r === 'R' ? `Un Roi ne va que dans une colonne vide.`
+                                          : `Le ${cname(c)} va sur ${unR(sval(c) + 1)} (de n'importe quelle couleur), pas sur le ${cname(t)}.` };
+}
+function spWhyNotRun(col, k) {
+    if (!col[k].up) return 'Cette carte est cachée : elle se retourne quand elle arrive en bas de sa colonne.';
+    for (let i = k + 1; i < col.length; i++) {
+        if (col[i].s !== col[i - 1].s) return `On ne déplace ensemble que des cartes de la même couleur : le ${cname(col[i])} n'est pas du ${SUITNAME[col[i - 1].s]} comme le ${cname(col[i - 1])}.`;
+        if (sval(col[i]) !== sval(col[i - 1]) - 1) return `Ces cartes ne se suivent pas (${cname(col[i - 1])} puis ${cname(col[i])}) : on ne peut pas les déplacer ensemble.`;
+    }
+    return '';
+}
+
+// --- Donne ---
+function spNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const suits = SP_SUITS[SP.suits] || SP_SUITS[1], copies = 8 / suits.length;
+    const deck = [];
+    for (const s of suits) for (let k = 0; k < copies; k++) for (const r of SRANKS) deck.push({ r, s, id: r + s + k, up: false });
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    SP.cols = Array.from({ length: 10 }, () => []);
+    for (let i = 0; i < 54; i++) SP.cols[i % 10].push(deck.pop());      // 6 cartes dans les 4 premières colonnes, 5 dans les autres
+    SP.cols.forEach(col => { topc(col).up = true; });
+    SP.stock = deck;                                                    // 50 cartes : 5 distributions de 10
+    SP.done = [];
+    Object.assign(SP, { moves: 0, elapsed: 0, started: false, won: false, undo: [] });
+    SP.initial = spSnap();
+    spSeenReset();
+}
+const spKey = () => SP.cols.map(col => col.map(c => (c.up ? '' : '_') + c.r + c.s).join(',')).join('|');
+function spSeenReset() { SP.seen = new Set([spKey()]); }
+const spSnap = () => JSON.stringify({ cols: SP.cols, stock: SP.stock, done: SP.done, moves: SP.moves });
+function spRestore(js) { Object.assign(SP, JSON.parse(js)); }
+function spPushUndo() { SP.undo.push(spSnap()); if (SP.undo.length > 600) SP.undo.shift(); }
+
+// --- Coups ---
+function spFlip(i) { const t = topc(SP.cols[i]); if (t && !t.up) { t.up = true; return true; } return false; }
+// Une suite complète (Roi → As, même couleur) en bas de la colonne j part sur les suites terminées
+function spCheckComplete(j) {
+    const col = SP.cols[j], k = col.length - 13;
+    if (k < 0 || col[k].r !== 'R' || !spRunFrom(col, k)) return false;
+    SP.done.push(col.splice(k).reverse());                              // le Roi reste visible sur le tas
+    spFlip(j);
+    return true;
+}
+function spMove(i, k, j) {
+    const col = SP.cols[i];
+    if (i === j || !spRunFrom(col, k)) return { ok: false, why: spWhyNotRun(col, k) };
+    const cards = col.slice(k), chk = spCanPut(cards, j);
+    if (!chk.ok) return chk;
+    spPushUndo();
+    col.splice(k);
+    SP.cols[j].push(...cards);
+    SP.lastId = cards[0].id;                                            // pour ne pas conseiller de la remettre aussitôt
+    const flipped = spFlip(i);
+    const completed = spCheckComplete(j);
+    spAfter();
+    return { ok: true, flipped, completed };
+}
+function spDeal() {
+    if (!SP.stock.length) return { ok: false, why: 'La pioche est vide.' };
+    if (SP.cols.some(col => !col.length)) return { ok: false, why: 'Pour distribuer, chaque colonne doit avoir au moins une carte : remplis d\'abord les colonnes vides.' };
+    spPushUndo();
+    SP.lastId = null;
+    const dealt = [];
+    for (let i = 0; i < 10; i++) { const c = SP.stock.pop(); c.up = true; SP.cols[i].push(c); dealt.push(c); }
+    let completed = false;
+    for (let i = 0; i < 10; i++) if (spCheckComplete(i)) completed = true;
+    SP.seen = new Set();
+    // petite cascade : les cartes partent l'une après l'autre
+    dealt.forEach((c, i) => { const el = SP.els[c.id]; if (el) { el.style.transitionDelay = (i * 45) + 'ms'; setTimeout(() => { el.style.transitionDelay = ''; }, 700); } });
+    spAfter();
+    return { ok: true, completed };
+}
+function spUndo() {
+    if (!SP.undo.length || SP.busy) return false;
+    spRestore(SP.undo.pop());
+    SP.won = false; SP.lastId = null;
+    (SP.seen || (SP.seen = new Set())).add(spKey());
+    spSave(); spRender(); spCheckStuck();
+    return true;
+}
+function spAfter() {
+    SP.moves++;
+    (SP.seen || (SP.seen = new Set())).add(spKey());
+    if (!SP.started) { SP.started = true; spStat(st => { st.played++; }); }
+    spSave(); spRender();
+    if (SP.done.length === 8 && !SP.won) spWin();
+    else spCheckStuck();
+}
+
+// --- Coups utiles (indice) ---
+function spUsefulMoves() {
+    const out = [];
+    const empty = SP.cols.findIndex(col => !col.length);
+    for (let i = 0; i < 10; i++) {
+        const col = SP.cols[i];
+        for (let k = 0; k < col.length; k++) {
+            if (!spRunFrom(col, k)) continue;
+            const c = col[k], below = col[k - 1];
+            const reveals = !!below && !below.up;
+            const onParent = !!below && below.up && sval(below) === sval(c) + 1;     // déjà posée sur un rang au-dessus
+            if (onParent && below.s === c.s) continue;                               // casser une suite : inutile
+            if (k === 0 && c.id === SP.lastId) continue;                             // la remettre d'où elle vient : on tournerait en rond
+            for (let j = 0; j < 10; j++) {
+                if (j === i) continue;
+                const t = topc(SP.cols[j]);
+                if (!t || sval(t) !== sval(c) + 1) continue;
+                const same = t.s === c.s;
+                if (onParent && !same) continue;                                     // simple changement de place
+                if (!reveals && spSeenAfter(i, k, j)) continue;                      // position déjà vue : on tournerait en rond
+                out.push({ i, k, j, score: (same ? 30 : 10) + (reveals ? 20 : 0) + (k === 0 ? 15 : 0) + (col.length - k) });
+            }
+            if (empty >= 0 && k > 0 && (reveals || !onParent) && (reveals || !spSeenAfter(i, k, empty))) out.push({ i, k, j: empty, score: reveals ? 12 : 3 });
+        }
+    }
+    return out.sort((a, b) => b.score - a.score);
+}
+// Le coup ramènerait-il à une position déjà vue depuis la dernière distribution ? (essai puis retour en arrière)
+function spSeenAfter(i, k, j) {
+    if (!SP.seen) return false;
+    const cards = SP.cols[i].splice(k);
+    SP.cols[j].push(...cards);
+    const seen = SP.seen.has(spKey());
+    SP.cols[j].splice(SP.cols[j].length - cards.length);
+    SP.cols[i].push(...cards);
+    return seen;
+}
+// Coup automatique quand on touche une carte : même couleur d'abord, puis n'importe quel rang au-dessus, puis colonne vide
+function spAutoDest(i, k) {
+    const c = SP.cols[i][k];
+    let any = -1;
+    for (let j = 0; j < 10; j++) {
+        if (j === i) continue;
+        const t = topc(SP.cols[j]);
+        if (t && sval(t) === sval(c) + 1) { if (t.s === c.s) return j; if (any < 0) any = j; }
+    }
+    if (any >= 0) return any;
+    if (k > 0) { const e = SP.cols.findIndex(col => !col.length); if (e >= 0) return e; }
+    return -1;
+}
+function spCheckStuck() {
+    const stuck = !SP.won && !SP.stock.length && !spUsefulMoves().length && SP.done.length < 8;
+    $('spid-lost').hidden = !stuck;
+    if (stuck) spMsg('Je ne vois plus de coup utile : tu peux annuler des coups (↶), rejouer la donne ou en prendre une nouvelle.', true);
+}
+
+// --- Sauvegarde et statistiques ---
+function spSave() {
+    if (TEST && !TEST.spSave) return;
+    saveJSON('spider_game', { suits: SP.suits, cols: SP.cols, stock: SP.stock, done: SP.done, moves: SP.moves, elapsed: SP.elapsed,
+                              started: SP.started, won: SP.won, initial: SP.initial });
+}
+function spStats() {
+    const z = () => ({ played: 0, won: 0, best: 0, bestMoves: 0 });
+    return Object.assign({ 1: z(), 2: z(), 4: z() }, loadJSON('spider_stats', {}));
+}
+function spStat(fn) { const all = spStats(); fn(all[SP.suits]); if (!(TEST && !TEST.spSave)) saveJSON('spider_stats', all); }
+function spStatsHTML() {
+    const all = spStats();
+    const row = k => { const s = all[k]; return `<tr><td>${SP_LEVEL[k]}</td><td>${s.played}</td><td>${s.won}</td><td>${s.played ? Math.round(100 * s.won / s.played) + ' %' : '–'}</td><td>${s.best ? fmtTime(s.best) : '–'}</td><td>${s.bestMoves || '–'}</td></tr>`; };
+    return `<table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th><th>Meilleur temps</th><th>Moins de coups</th></tr>${row(1)}${row(2)}${row(4)}</table>
+            <p style="font-size:12px;color:#666">Une partie compte comme jouée dès le premier coup.</p>`;
+}
+
+// --- Affichage ---
+function spLayout() {
+    const b = $('spid-board'), W = b.clientWidth, H = b.clientHeight;
+    const pad = 5, g = Math.max(2, Math.round(W * 0.008));
+    let cw = Math.min(88, Math.floor((W - 2 * pad - 9 * g) / 10)), ch = Math.round(cw * 1.42);
+    const maxCh = Math.floor((H - 2 * pad) / 4.6);
+    if (ch > maxCh) { ch = maxCh; cw = Math.round(ch / 1.42); }
+    const left = Math.round((W - (10 * cw + 9 * g)) / 2);
+    SL = { W, H, pad, g, cw, ch, left, x: i => left + i * (cw + g), yTop: pad, yTab: pad + ch + Math.round(ch * 0.2) };
+    b.style.setProperty('--scw', cw + 'px');
+    b.style.setProperty('--sch', ch + 'px');
+}
+function spColSteps(col) {
+    const nd = col.filter(c => !c.up).length, nu = col.length - nd;
+    let d = Math.max(4, Math.round(SL.ch * 0.12)), u = Math.max(16, Math.round(SL.ch * 0.36));
+    const avail = SL.H - SL.yTab - SL.ch - SL.pad, need = nd * d + Math.max(0, nu - 1) * u;
+    if (need > avail && need > 0) { const f = avail / need; d *= f; u *= f; }
+    return { d, u };
+}
+function spBuild() {
+    const b = $('spid-board');
+    b.innerHTML = '';
+    SP.els = {}; SP.slots = {};
+    const slot = (key, cls, txt) => { const d = document.createElement('div'); d.className = 'sslot ' + cls; d.textContent = txt; d.dataset.slot = key; b.appendChild(d); SP.slots[key] = d; };
+    slot('done', 'sm', 'Suites');
+    slot('stock', 'stock sm', '');
+    for (let i = 0; i < 10; i++) slot('t' + i, 'tab', '');
+    const all = [...SP.cols.flat(), ...SP.stock, ...SP.done.flat()];
+    for (const c of all) {
+        const d = document.createElement('div');
+        d.className = 'card scard' + (RED[c.s] ? ' red' : '');
+        d.dataset.id = c.id;
+        d.innerHTML = `<div class="rk">${c.r}<span>${SYM[c.s]}</span></div><div class="mid">${SYM[c.s]}</div>`;
+        b.appendChild(d);
+        SP.els[c.id] = d;
+    }
+    SP.ids = all.map(c => c.id).sort().join();
+}
+function spRender() {
+    if (!SP.active) return;
+    spLayout();
+    const { cw, ch } = SL;
+    const pos = (el, x, y, z) => { el.style.left = x + 'px'; el.style.top = y + 'px'; if (z !== undefined) el.style.zIndex = z; };
+    const place = (c, x, y, z, under = false) => { const el = SP.els[c.id]; pos(el, x, y, z); el.classList.toggle('down', !c.up); el.classList.toggle('under', under); };
+    // suites terminées à gauche, pioche à droite (un paquet par distribution restante)
+    pos(SP.slots.done, SL.x(0), SL.yTop);
+    const offD = Math.round(cw * 0.42);
+    SP.done.forEach((run, n) => run.forEach((c, m) => place(c, SL.x(0) + n * offD, SL.yTop, 1 + n * 13 + m, m < run.length - 1)));
+    pos(SP.slots.stock, SL.x(9), SL.yTop);
+    const groups = Math.ceil(SP.stock.length / 10), offS = Math.round(cw * 0.3);
+    SP.slots.stock.textContent = SP.stock.length ? '' : 'Vide';
+    SP.stock.forEach((c, idx) => { const gi = Math.floor(idx / 10); place(c, SL.x(9) - (groups - 1 - gi) * offS, SL.yTop, 200 + idx, idx % 10 !== 9); });
+    SP.cols.forEach((col, ci) => {
+        pos(SP.slots['t' + ci], SL.x(ci), SL.yTab);
+        const { d, u } = spColSteps(col);
+        let y = SL.yTab;
+        col.forEach((c, i) => { place(c, SL.x(ci), Math.round(y), 10 + i); y += c.up ? u : d; });
+    });
+    $('spid-stats').innerHTML = `<span class="chip">${coups(SP.moves)}</span><span class="chip">⏱ ${fmtTime(SP.elapsed)}</span>` +
+        `<span class="chip">Suites ${SP.done.length}/8</span><span class="chip">${SP_SUITS[SP.suits].map(s => SYM[s]).join('')}</span>`;
+    $('spid-undo').disabled = !SP.undo.length;
+}
+function spMsg(text, err = false) { const m = $('spid-msg'); m.textContent = text; m.className = err ? 'err' : ''; }
+
+// --- Gestes : toucher (coup automatique) ou glisser ---
+function spLocate(id) {
+    for (let i = 0; i < 10; i++) { const k = SP.cols[i].findIndex(c => c.id === id); if (k >= 0) return { from: 'tab', i, k }; }
+    if (SP.stock.some(c => c.id === id)) return { from: 'stock' };
+    return { from: 'done' };
+}
+let spdrag = null;
+function spPointerDown(e) {
+    if (!SP.active || SP.busy || SP.won) return;
+    const el = e.target.closest('.scard, .sslot');
+    if (!el) return;
+    e.preventDefault();
+    const loc = el.dataset.id ? spLocate(el.dataset.id) : { from: el.dataset.slot === 'stock' ? 'stock' : 'slot' };
+    if (loc.from === 'stock') { spdrag = { stock: true, sx: e.clientX, sy: e.clientY }; return; }
+    if (loc.from === 'done') { spMsg('Les suites terminées restent rangées.', true); return; }
+    if (loc.from !== 'tab') return;
+    const col = SP.cols[loc.i];
+    if (!spRunFrom(col, loc.k)) { spMsg(spWhyNotRun(col, loc.k), true); solFlash([SP.els[col[loc.k].id]], 'shake', 350); return; }
+    const els = col.slice(loc.k).map(c => SP.els[c.id]);
+    spdrag = { i: loc.i, k: loc.k, els, sx: e.clientX, sy: e.clientY, moved: false, x0: parseFloat(els[0].style.left), y0: parseFloat(els[0].style.top) };
+    try { $('spid-board').setPointerCapture(e.pointerId); } catch (_) { }
+}
+function spPointerMove(e) {
+    if (!spdrag || spdrag.stock) return;
+    const dx = e.clientX - spdrag.sx, dy = e.clientY - spdrag.sy;
+    if (!spdrag.moved && Math.hypot(dx, dy) < 7) return;
+    if (!spdrag.moved) { spdrag.moved = true; spdrag.els.forEach((el, n) => { el.classList.add('drag'); el.style.zIndex = 1000 + n; }); }
+    spdrag.els.forEach(el => { el.style.transform = `translate(${dx}px, ${dy}px)`; });
+    spdrag.dx = dx; spdrag.dy = dy;
+}
+function spPointerUp(e) {
+    const d = spdrag; spdrag = null;
+    if (!d) return;
+    if (d.stock) { if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 12) spTapStock(); return; }
+    d.els.forEach(el => { el.classList.remove('drag'); el.style.transform = ''; });
+    if (!d.moved) { spTap(d.i, d.k); return; }
+    const cx = d.x0 + d.dx + SL.cw / 2, cy = d.y0 + d.dy + SL.ch / 2;
+    const j = Math.max(0, Math.min(9, Math.round((cx - SL.left - SL.cw / 2) / (SL.cw + SL.g))));
+    if (cy < SL.yTab - SL.ch * 0.3 || j === d.i) { spRender(); return; }
+    spPlay(d.i, d.k, j, d.els);
+}
+function spTap(i, k) {
+    const j = spAutoDest(i, k), c = SP.cols[i][k];
+    if (j < 0) { spMsg(`Pas de place pour le ${cname(c)} pour l'instant.`, true); solFlash([SP.els[c.id]], 'shake', 350); return; }
+    spPlay(i, k, j);
+}
+function spPlay(i, k, j, els) {
+    const n = SP.cols[i].length - k;
+    const r = spMove(i, k, j);
+    if (!r.ok) { spRender(); if (r.why) spMsg(r.why, true); solFlash(els || [SP.els[SP.cols[i][k].id]], 'shake', 350); return; }
+    if (SP.won) return;
+    if (!$('spid-lost').hidden) return;
+    spMsg(r.completed ? `Suite complète ! Elle part sur les suites terminées (${SP.done.length}/8).` : r.flipped ? 'Une carte cachée se découvre.' : (n > 1 ? '' : ''));
+}
+function spTapStock() {
+    const r = spDeal();
+    if (!r.ok) { spMsg(r.why, true); return; }
+    if (!SP.won && $('spid-lost').hidden) spMsg(r.completed ? `Suite complète ! (${SP.done.length}/8)` : SP.stock.length ? `Nouvelle rangée distribuée : encore ${SP.stock.length / 10} dans la pioche.` : 'Dernière rangée distribuée : la pioche est vide.');
+}
+function spHint() {
+    if (!SP.active || SP.won || SP.busy) return;
+    const m = spUsefulMoves()[0];
+    if (m) {
+        const cards = SP.cols[m.i].slice(m.k), t = topc(SP.cols[m.j]);
+        solFlash([...cards.map(c => SP.els[c.id]), t ? SP.els[t.id] : SP.slots['t' + m.j]], 'hint');
+        spMsg(`Indice : ${cname(cards[0])}${cards.length > 1 ? ' avec sa suite' : ''} → ${t ? `sur le ${cname(t)}` : 'dans la colonne vide'}.`);
+        return;
+    }
+    if (SP.stock.length) {
+        solFlash([SP.slots.stock, SP.els[topc(SP.stock).id]], 'hint');
+        const nEmpty = SP.cols.filter(col => !col.length).length;
+        spMsg(nEmpty ? `Indice : remplis ${nEmpty > 1 ? 'les colonnes vides' : 'la colonne vide'} (n'importe quelle carte), puis distribue une nouvelle rangée.` : 'Indice : distribue une nouvelle rangée (touche la pioche).');
+        return;
+    }
+    spMsg('Je ne vois plus de coup utile : tu peux annuler des coups (↶) ou rejouer la donne (menu ☰).', true);
+}
+
+async function spWin() {
+    SP.won = true;
+    let record = '';
+    spStat(st => {
+        st.won++;
+        if (!st.best || SP.elapsed < st.best) { if (st.best) record = ' Nouveau record de temps !'; st.best = SP.elapsed; }
+        if (!st.bestMoves || SP.moves < st.bestMoves) st.bestMoves = SP.moves;
+    });
+    spSave(); spRender();
+    $('spid-lost').hidden = true;
+    spMsg('Bravo, les 8 suites sont faites !');
+    if (TEST && TEST.spAuto) { hook('onSpiderWin', SP); return; }
+    const st = spStats()[SP.suits];
+    await solWait(500);
+    const v = await modal(`<h3>Bravo ! 🕷️🎉</h3><p>Spider ${SP_LEVEL[SP.suits]} terminé en <b>${coups(SP.moves)}</b> et <b>${fmtTime(SP.elapsed)}</b>.${record}</p>
+        <p style="font-size:13px;color:#555">${SP_LEVEL[SP.suits]} : ${st.won} gagnée${st.won > 1 ? 's' : ''} sur ${st.played} · meilleur temps ${fmtTime(st.best)} · moins de coups : ${st.bestMoves}</p>`,
+        [{ label: 'Nouvelle donne', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2);
+    if (v === 'new') spStartNew();
+    else location.reload();
+}
+
+// --- Démarrage, menu, règles ---
+let spTimer = null, spTicks = 0;
+function spTick() {
+    if (!SP.active || SP.won || !SP.started || document.hidden || HALTED) return;
+    SP.elapsed += 1000;
+    const chips = $('spid-stats').querySelectorAll('.chip');
+    if (chips[1]) chips[1].textContent = '⏱ ' + fmtTime(SP.elapsed);
+    if (++spTicks % 5 === 0) spSave();
+}
+function spShow(intro) {
+    spBuild();
+    $('spid-board').classList.add('noanim');
+    spRender();
+    requestAnimationFrame(() => requestAnimationFrame(() => $('spid-board').classList.remove('noanim')));
+    spMsg(intro);
+    spCheckStuck();
+}
+function spStart(opts) {
+    SP.active = true;
+    $('spid').hidden = false;
+    if (!spTimer) spTimer = setInterval(spTick, 1000);
+    const sv = opts.resume ? loadJSON('spider_game', null) : null;
+    if (sv && sv.cols) {
+        Object.assign(SP, { suits: sv.suits, cols: sv.cols, stock: sv.stock, done: sv.done, moves: sv.moves, elapsed: sv.elapsed || 0,
+                            started: sv.started, won: sv.won, initial: sv.initial, undo: [] });
+        spSeenReset();
+        spShow('Partie reprise.');
+        return;
+    }
+    SP.suits = [1, 2, 4].includes(opts.suits) ? opts.suits : 4;
+    spNewDeal(opts.seed);
+    spSave();
+    spShow('Touche une carte (ou une suite) pour la jouer, ou fais-la glisser. Touche la pioche (en haut à droite) pour distribuer une rangée.');
+}
+function spStartNew() { spNewDeal(); spSave(); spShow('Bonne partie !'); }
+function spReplay() {
+    spRestore(SP.initial);
+    Object.assign(SP, { moves: 0, elapsed: 0, started: false, won: false, undo: [] });
+    spSeenReset();
+    spSave(); spShow('Même donne, on recommence depuis le début.');
+}
+async function spMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="new">🃏 Nouvelle donne<small>Mélanger et redistribuer (${SP_LEVEL[SP.suits]})</small></button>
+        <button data-v="replay">↺ Rejouer cette donne<small>Repartir du début avec les mêmes cartes</small></button>
+        <button data-v="stats">📊 Statistiques<small>Parties jouées, gagnées, records</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée (et le choix des couleurs)</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'new') spStartNew();
+    else if (v === 'replay') spReplay();
+    else if (v === 'stats') modal(`<h3>Statistiques du Spider</h3>${spStatsHTML()}`, [{ label: 'Fermer', value: 1 }], 2);
+    else if (v === 'home') { spSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function spRulesHTML() {
+    return `<h3>Règles : Spider</h3>
+    <h4>But</h4><p>Former <b>8 suites complètes</b>, du Roi à l'As dans une même couleur. Chaque suite complète part toute seule sur le tas des suites terminées (en haut à gauche).</p>
+    <h4>La table</h4><ul>
+        <li>2 jeux, soit 104 cartes${SP.suits === 1 ? ', toutes en pique' : SP.suits === 2 ? ', en pique et en cœur' : ''}.</li>
+        <li>10 <b>colonnes</b> : 6 cartes dans les 4 premières, 5 dans les autres ; seule la dernière est retournée.</li>
+        <li>La <b>pioche</b> (en haut à droite) : 50 cartes, soit 5 distributions d'une carte sur chaque colonne.</li></ul>
+    <h4>Déplacements</h4><ul>
+        <li>On pose une carte sur une carte <b>juste au-dessus</b>, de <b>n'importe quelle couleur</b> : un 6♥ sur un 7♠ ou un 7♥.</li>
+        <li>On peut déplacer plusieurs cartes ensemble seulement si elles sont <b>de la même couleur</b> et se suivent (8♠ 7♠ 6♠).</li>
+        <li>Une colonne vide prend n'importe quelle carte ou suite.</li>
+        <li>Une carte cachée se retourne quand elle arrive en bas de sa colonne.</li>
+        <li>On ne peut <b>distribuer</b> que si aucune colonne n'est vide.</li></ul>
+    <h4>Sur cet écran</h4><ul>
+        <li><b>Toucher</b> une carte la joue avec sa suite à la meilleure place (sur la même couleur d'abord) ; on peut aussi la <b>faire glisser</b>.</li>
+        <li>↶ annule le dernier coup (même une distribution). 💡 propose un coup utile.</li>
+        <li>Niveaux : 1 couleur (le plus facile), 2 couleurs, 4 couleurs (difficile). Le choix se fait sur l'écran de départ.</li></ul>`;
+}
+
+$('spid-board').addEventListener('pointerdown', spPointerDown);
+$('spid-board').addEventListener('pointermove', spPointerMove);
+$('spid-board').addEventListener('pointerup', spPointerUp);
+$('spid-board').addEventListener('pointercancel', () => { if (spdrag && spdrag.els) spdrag.els.forEach(el => { el.classList.remove('drag'); el.style.transform = ''; }); spdrag = null; spRender(); });
+$('spid-undo').addEventListener('click', () => { if (spUndo()) spMsg('Coup annulé.'); });
+$('spid-hint').addEventListener('click', spHint);
+$('spid-rules').addEventListener('click', () => modal(spRulesHTML(), [{ label: 'Fermer', value: 1 }], 2));
+$('spid-menu').addEventListener('click', spMenu);
+$('spid-undo2').addEventListener('click', () => { if (spUndo()) spMsg('Coup annulé.'); });
+$('spid-replay').addEventListener('click', spReplay);
+$('spid-new').addEventListener('click', spStartNew);
+window.addEventListener('resize', () => { if (SP.active) spRender(); });
+document.addEventListener('visibilitychange', () => { if (SP.active) spSave(); });
+window.spider = { SP, spNewDeal, spMove, spDeal, spUndo, spUsefulMoves, spAutoDest, spRunFrom, spCheckComplete, spRender, spHint, spTap, spStartNew };
+
+if (TEST && !TEST.showStart && TEST.game === 'spider') {
+    spStart({ suits: TEST.suits || 1, seed: TEST.seed });
+} else if (TEST && !TEST.showStart && TEST.game === 'crapette') {
+    crStart({ seed: TEST.seed });
+} else if (TEST && !TEST.showStart && TEST.game === 'solitaire') {
     solStart({ draw: TEST.draw || 1, seed: TEST.seed });
 } else if (TEST && !TEST.showStart) {      // tests automatiques : pas d'écran de départ
     resetMatch(TEST.game || 'classique', TEST.goal || (TEST.game === 'coinche' ? 1500 : 1000), TEST.rules);
