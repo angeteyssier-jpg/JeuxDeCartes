@@ -94,6 +94,7 @@
     #start h1 + .suits { margin-top: -10px; }
     .opt-block { width: 100%; background: rgba(0,0,0,0.2); border-radius: 12px; padding: 8px 10px; }
     .opt-block[hidden] { display: none; }
+    #reglages { display: contents; }     /* les réglages du jeu choisi : posés dans la colonne comme les autres blocs */
     .seg-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
     .seg { display: flex; gap: 6px; }
     .names-grid { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px; align-items: center; font-size: 12px; font-weight: 700; }
@@ -1177,235 +1178,7 @@
         <div class="seg-title">Prénoms des ordinateurs <small style="font-weight:400">(vide : « Ordi 1 », « Ordinateur »…)</small></div>
         <div class="names-grid" style="grid-template-columns:1fr 1fr"><input data-ai="1" maxlength="12" placeholder="Ordi 1"><input data-ai="2" maxlength="12" placeholder="Ordi 2"><input data-ai="3" maxlength="12" placeholder="Ordi 3"><input data-ai="4" maxlength="12" placeholder="Ordi 4"></div>
     </div>
-    <div class="opt-block" id="sata-block">
-        <div class="seg-title">Coinche : valeurs Sans atout / Tout atout</div>
-        <div class="seg"><button data-sata="officiel">Officielle</button><button data-sata="mixte">SA off. · TA 258</button><button data-sata="belote">Valeurs belote</button></div>
-        <div class="vals" id="sata-vals"></div>
-    </div>
-    <div class="opt-block" id="sol-block">
-        <div class="seg-title">Solitaire : pioche</div>
-        <div class="seg"><button data-draw="1">1 carte à la fois</button><button data-draw="3">3 cartes à la fois</button></div>
-        <div class="seg-title" style="margin-top:9px">Donnes</div>
-        <div class="seg"><button data-winnable="1">Toujours gagnables</button><button data-winnable="0">Au hasard</button></div>
-        <div class="vals" id="sol-vals"></div>
-    </div>
-    <div class="opt-block" id="skat-block">
-        <div class="seg-title">Skat : partie en</div>
-        <div class="seg"><button data-skn="9">9 donnes</button><button data-skn="18">18 donnes</button><button data-skn="36">36 donnes</button></div>
-        <div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>
-        <div class="seg-title" style="margin-top:9px">Décompte</div>
-        <div class="seg"><button data-sksc="off">Officiel</button><button data-sksc="sf">Tournoi (±50)</button></div>
-        <div class="seg-title" style="margin-top:9px">Cartes</div>
-        <div class="seg"><button data-sk4="0">Classiques</button><button data-sk4="1">4 couleurs (tournoi)</button></div>
-        <div class="seg-title" style="margin-top:9px">Kontra et Re (doubler la mise)</div>
-        <div class="seg"><button data-skk="0">Non</button><button data-skk="1">Oui</button></div>
-        <div class="seg-title" style="margin-top:9px">Si tout le monde passe</div>
-        <div class="seg"><button data-skr="0">On redonne (règle officielle)</button><button data-skr="1">Ramsch (variante)</button></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-skspeed="lente">Lente</button><button data-skspeed="normale">Normale</button><button data-skspeed="rapide">Rapide</button></div>
-        <div class="vals" id="skat-vals"></div>
-    </div>
-    <div class="opt-block" id="sf-block">
-        <div class="seg-title">Schafkopf : partie en</div>
-        <div class="seg"><button data-sfn="8">8 donnes</button><button data-sfn="16">16 donnes</button><button data-sfn="24">24 donnes</button></div>
-        <div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>
-        <div class="seg-title" style="margin-top:9px">Cartes</div>
-        <div class="seg"><button data-sfde="0">Françaises (Dame = Ober, Valet = Unter)</button><button data-sfde="1">Allemandes (bavaroises)</button></div>
-        <div class="seg-title" style="margin-top:9px">Stoß et Re (doubler la mise)</div>
-        <div class="seg"><button data-sfst="0">Non</button><button data-sfst="1">Oui</button></div>
-        <div class="seg-title" style="margin-top:9px">Si tout le monde passe</div>
-        <div class="seg"><button data-sfr="0">On redonne (règle officielle)</button><button data-sfr="1">Ramsch (variante)</button></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-sfspeed="lente">Lente</button><button data-sfspeed="normale">Normale</button><button data-sfspeed="rapide">Rapide</button></div>
-        <div class="vals" id="sf-vals"></div>
-    </div>
-    <div class="opt-block" id="dk-block">
-        <div class="seg-title">Doppelkopf : partie en</div>
-        <div class="seg"><button data-dkn="8">8 donnes</button><button data-dkn="12">12 donnes</button><button data-dkn="24">24 donnes</button></div>
-        <div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>
-        <div class="seg-title" style="margin-top:9px">Cartes</div>
-        <div class="seg"><button data-dk9="1">48 cartes, avec les 9 (règle officielle)</button><button data-dk9="0">40 cartes, sans les 9</button></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-dkspeed="lente">Lente</button><button data-dkspeed="normale">Normale</button><button data-dkspeed="rapide">Rapide</button></div>
-        <div class="vals" id="dk-vals"></div>
-    </div>
-    <div class="opt-block" id="gj-block">
-        <div class="seg-title">Ganjifa : partie en</div>
-        <div class="seg"><button data-gjn="2">2 donnes</button><button data-gjn="4">4 donnes</button><button data-gjn="6">6 donnes</button></div>
-        <div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>
-        <div class="seg-title" style="margin-top:9px">Aide mémoire</div>
-        <div class="seg"><button data-gjaid="1">Maîtresses en évidence</button><button data-gjaid="0">Sans aide</button></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-gjspeed="lente">Lente</button><button data-gjspeed="normale">Normale</button><button data-gjspeed="rapide">Rapide</button></div>
-        <div class="vals" id="gj-vals"></div>
-    </div>
-    <div class="opt-block" id="ck-block">
-        <div class="seg-title">Chkobba : cartes</div>
-        <div class="seg"><button data-ckit="0">Françaises (comme à Tunis)</button><button data-ckit="1">Italiennes</button></div>
-        <div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>
-        <div class="seg-title" style="margin-top:9px">Partie en</div>
-        <div class="seg"><button data-ckgoal="11">11 points</button><button data-ckgoal="21">21 points</button><button data-ckgoal="31">31 points</button></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-ckspeed="lente">Lente</button><button data-ckspeed="normale">Normale</button><button data-ckspeed="rapide">Rapide</button></div>
-        <div class="vals" id="ck-vals"></div>
-    </div>
-    <div class="opt-block" id="tr-block">
-        <div class="seg-title">Tarot : nombre de joueurs</div>
-        <div class="seg"><button data-trn="3">3 joueurs</button><button data-trn="4">4 joueurs</button><button data-trn="5">5 joueurs</button></div>
-        <div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>
-        <div class="seg-title" style="margin-top:9px">Durée de la partie <small style="font-weight:400">(un tour de table : chacun donne une fois)</small></div>
-        <div class="seg"><button data-trt="1">1 tour</button><button data-trt="2">2 tours</button><button data-trt="3">3 tours</button></div>
-        <div class="seg-title" style="margin-top:9px">Chelem annoncé (règle FFT)</div>
-        <div class="seg"><button data-trch="1">Oui</button><button data-trch="0">Non</button></div>
-        <div class="seg-title" style="margin-top:9px">Misères d'atouts et d'honneurs (variante, hors FFT)</div>
-        <div class="seg"><button data-trmi="0">Non</button><button data-trmi="1">Oui</button></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-trspeed="lente">Lente</button><button data-trspeed="normale">Normale</button><button data-trspeed="rapide">Rapide</button></div>
-        <div class="vals" id="tr-vals"></div>
-    </div>
-    <div class="opt-block" id="bd-block">
-        <div class="seg-title">Bridge : nombre de donnes</div>
-        <div class="seg"><button data-bdn="4">4 donnes</button><button data-bdn="8">8 donnes</button><button data-bdn="16">16 donnes</button></div>
-        <div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-bdspeed="lente">Lente</button><button data-bdspeed="normale">Normale</button><button data-bdspeed="rapide">Rapide</button></div>
-        <div class="vals" id="bd-vals"></div>
-    </div>
-    <div class="opt-block" id="br-block">
-        <div class="seg-title">Brisca : cartes</div>
-        <div class="seg"><button data-bres="1">Espagnoles</button><button data-bres="0">Françaises</button></div>
-        <div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>
-        <div class="seg-title" style="margin-top:9px">La partie se gagne en</div>
-        <div class="seg"><button data-brgoal="2">2 donnes</button><button data-brgoal="3">3 donnes</button><button data-brgoal="4">4 donnes</button></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-brspeed="lente">Lente</button><button data-brspeed="normale">Normale</button><button data-brspeed="rapide">Rapide</button></div>
-        <div class="vals" id="br-vals"></div>
-    </div>
-    <div class="opt-block" id="es-block">
-        <div class="seg-title">Escoba : cartes</div>
-        <div class="seg"><button data-eses="1">Espagnoles</button><button data-eses="0">Françaises</button></div>
-        <div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>
-        <div class="seg-title" style="margin-top:9px">Partie en</div>
-        <div class="seg"><button data-esgoal="15">15 points</button><button data-esgoal="21">21 points</button></div>
-        <div class="seg-title" style="margin-top:9px">Points en plus (tous les oros, les quatre 7)</div>
-        <div class="seg"><button data-esbon="1">Oui</button><button data-esbon="0">Non</button></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-esspeed="lente">Lente</button><button data-esspeed="normale">Normale</button><button data-esspeed="rapide">Rapide</button></div>
-        <div class="vals" id="es-vals"></div>
-    </div>
-    <div class="opt-block" id="scopa-block">
-        <div class="seg-title">Scopa : cartes</div>
-        <div class="seg"><button data-scit="1">Italiennes</button><button data-scit="0">Françaises</button></div>
-        <div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>
-        <div class="seg-title" style="margin-top:9px">Partie en</div>
-        <div class="seg"><button data-scgoal="11">11 points</button><button data-scgoal="21">21 points</button></div>
-        <div class="seg-title" style="margin-top:9px">Variantes</div>
-        <div class="seg"><button data-screb="0">Sans re bello</button><button data-screb="1">Avec re bello</button></div>
-        <div class="seg" style="margin-top:6px"><button data-scas="0">As normal</button><button data-scas="1">L'As prend toute la table</button></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-scspeed="lente">Lente</button><button data-scspeed="normale">Normale</button><button data-scspeed="rapide">Rapide</button></div>
-        <div class="vals" id="scopa-vals"></div>
-    </div>
-    <div class="opt-block" id="sq-block">
-        <div class="seg-title">Scopone : version</div>
-        <div class="seg"><button data-sqmode="sci">Scientifique (10 cartes, table vide)</button><button data-sqmode="classic">Classique (9 cartes, 4 sur la table)</button></div>
-        <div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>
-        <div class="seg-title" style="margin-top:9px">Cartes</div>
-        <div class="seg"><button data-sqit="1">Italiennes</button><button data-sqit="0">Françaises</button></div>
-        <div class="seg-title" style="margin-top:9px">Partie en</div>
-        <div class="seg"><button data-sqgoal="11">11 points</button><button data-sqgoal="21">21 points</button><button data-sqgoal="31">31 points</button></div>
-        <div class="seg-title" style="margin-top:9px">Variantes</div>
-        <div class="seg"><button data-sqnap="1">Avec la napola</button><button data-sqnap="0">Sans napola</button></div>
-        <div class="seg" style="margin-top:6px"><button data-sqreb="0">Sans re bello</button><button data-sqreb="1">Avec re bello</button></div>
-        <div class="seg" style="margin-top:6px"><button data-sqas="0">As normal</button><button data-sqas="1">L'As prend toute la table</button></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-sqspeed="lente">Lente</button><button data-sqspeed="normale">Normale</button><button data-sqspeed="rapide">Rapide</button></div>
-        <div class="vals" id="sq-vals"></div>
-    </div>
-    <div class="opt-block" id="yaniv-block">
-        <div class="seg-title">Yaniv : adversaires</div>
-        <div class="seg"><button data-ynn="2">1 ordi</button><button data-ynn="3">2 ordis</button><button data-ynn="4">3 ordis</button><button data-ynn="5">4 ordis</button></div>
-        <div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>
-        <div class="seg-title" style="margin-top:9px">On peut annoncer « Yaniv ! » avec</div>
-        <div class="seg"><button data-ynlim="7">7 points ou moins</button><button data-ynlim="5">5 points ou moins</button></div>
-        <div class="seg-title" style="margin-top:9px">Éliminé au-delà de</div>
-        <div class="seg"><button data-ynelim="100">100 points</button><button data-ynelim="200">200 points</button></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-ynspeed="lente">Lente</button><button data-ynspeed="normale">Normale</button><button data-ynspeed="rapide">Rapide</button></div>
-        <div class="vals" id="yaniv-vals"></div>
-    </div>
-    <div class="opt-block" id="mm-block">
-        <div class="seg-title">Mau-Mau : adversaires</div>
-        <div class="seg"><button data-mmn="1">1 ordi</button><button data-mmn="2">2 ordis</button><button data-mmn="3">3 ordis</button><button data-mmn="4">4 ordis</button></div>
-        <div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>
-        <div class="seg-title" style="margin-top:9px">Le 7</div>
-        <div class="seg"><button data-mm7="1">On peut répondre par un 7 (2, 4, 6…)</button><button data-mm7="0">On pioche 2, c'est tout</button></div>
-        <div class="seg-title" style="margin-top:9px">L'As</div>
-        <div class="seg"><button data-mmace="again">On rejoue</button><button data-mmace="normal">Carte normale</button></div>
-        <div class="seg-title" style="margin-top:9px">Valet sur Valet</div>
-        <div class="seg"><button data-mmjj="1">Permis</button><button data-mmjj="0">Interdit</button></div>
-        <div class="seg-title" style="margin-top:9px">« Mau ! » à l'avant-dernière carte</div>
-        <div class="seg"><button data-mmmau="0">Automatique</button><button data-mmmau="1">À dire soi-même (sinon 1 carte)</button></div>
-        <div class="seg-title" style="margin-top:9px">Fin de la partie à</div>
-        <div class="seg"><button data-mmlim="100">100 points</button><button data-mmlim="200">200 points</button></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-mmspeed="lente">Lente</button><button data-mmspeed="normale">Normale</button><button data-mmspeed="rapide">Rapide</button></div>
-        <div class="vals" id="mm-vals"></div>
-    </div>
-    <div class="opt-block" id="rami-block">
-        <div class="seg-title">Rami : adversaires</div>
-        <div class="seg"><button data-rmn="2">1 ordi</button><button data-rmn="3">2 ordis</button><button data-rmn="4">3 ordis</button><button data-rmn="5">4 ordis</button></div>
-        <div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>
-        <div class="seg-title" style="margin-top:9px">Première pose</div>
-        <div class="seg"><button data-rmseuil="51">Au moins 51 points</button><button data-rmseuil="0">Sans minimum</button></div>
-        <div class="seg-title" style="margin-top:9px">Tierce franche (suite sans joker) dans la première pose</div>
-        <div class="seg"><button data-rmfr="1">Obligatoire</button><button data-rmfr="0">Pas obligatoire</button></div>
-        <div class="seg-title" style="margin-top:9px">Récupérer le joker d'un brelan</div>
-        <div class="seg"><button data-rmjb="deux">Avec les 2 cartes manquantes</button><button data-rmjb="une">Avec 1 seule carte</button></div>
-        <div class="seg-title" style="margin-top:9px">Joueur qui n'a rien posé à la fin de la manche</div>
-        <div class="seg"><button data-rmpen="0">Il compte ses cartes</button><button data-rmpen="1">100 points d'office</button></div>
-        <div class="seg-title" style="margin-top:9px">La partie s'arrête à</div>
-        <div class="seg"><button data-rmgoal="300">300 points</button><button data-rmgoal="500">500 points</button><button data-rmgoal="1000">1000 points</button></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-rmspeed="lente">Lente</button><button data-rmspeed="normale">Normale</button><button data-rmspeed="rapide">Rapide</button></div>
-        <div class="vals" id="rami-vals"></div>
-    </div>
-    <div class="opt-block" id="spid-block">
-        <div class="seg-title">Spider : nombre de couleurs</div>
-        <div class="seg"><button data-spsuits="1">1 couleur ♠</button><button data-spsuits="2">2 couleurs ♠♥</button><button data-spsuits="4">4 couleurs ♠♥♦♣</button></div>
-        <div class="vals" id="spid-vals"></div>
-    </div>
-    <div class="opt-block" id="crap-block">
-        <div class="seg-title">Crapette : adversaire</div>
-        <div class="seg"><button data-copp="ai">Contre l'ordinateur</button><button data-copp="hh">À deux sur cet appareil</button></div>
-        <div class="names-grid" style="margin-top:8px">
-            <span>Joueurs</span><input data-name="0" maxlength="12" placeholder="Joueur 1 (en bas)"><input data-name="1" maxlength="12" placeholder="Joueur 2 (en haut)" id="crap-name2"><span id="crap-ordi" style="font-weight:600">Ordinateur (en haut)</span>
-        </div>
-        <div class="seg-title" style="margin-top:9px">Fautes</div>
-        <div class="seg"><button data-cfaute="crapette">« Crapette ! » : l'adversaire prend la main</button><button data-cfaute="aide">Refusées, avec l'explication</button></div>
-        <div id="crap-aif"><div class="seg-title" style="margin-top:9px">L'ordinateur fait des fautes (à toi de crier « Crapette ! »)</div>
-        <div class="seg"><button data-caif="jamais">Jamais</button><button data-caif="parfois">Parfois</button><button data-caif="souvent">Souvent</button></div></div>
-        <div class="seg-title" style="margin-top:9px">Partie en</div>
-        <div class="seg"><button data-cgoal="1">1 manche</button><button data-cgoal="2">2 manches</button><button data-cgoal="3">3 manches</button></div>
-        <div class="seg-title" style="margin-top:9px">Vitesse de l'ordinateur</div>
-        <div class="seg"><button data-cspeed="lente">Lente</button><button data-cspeed="normale">Normale</button><button data-cspeed="rapide">Rapide</button></div>
-        <div class="vals" id="crap-vals"></div>
-    </div>
-    <div class="opt-block" id="names-block">
-        <div class="seg-title">Joueurs <small style="font-weight:400;opacity:.8">(laisser vide = « Joueur 1 », etc.)</small></div>
-        <div class="names-grid">
-            <span class="t0">Équipe 1/3</span><input data-name="0" maxlength="12" placeholder="Joueur 1 (en bas)"><input data-name="2" maxlength="12" placeholder="Joueur 3 (en face)">
-            <span class="t1">Équipe 2/4</span><input data-name="1" maxlength="12" placeholder="Joueur 2 (à droite)"><input data-name="3" maxlength="12" placeholder="Joueur 4 (à gauche)">
-        </div>
-    </div>
-    <div class="opt-block" id="ann-block">
-        <div class="seg-title">Annonces</div>
-        <div class="seg"><button data-ann="0">Sans annonces</button><button data-ann="1">Avec annonces</button></div>
-        <div class="vals" id="ann-vals"></div>
-    </div>
-    <div class="goals" id="goals-block"><span>Partie en</span>
-        <button class="goal-btn" data-goal="1000">1000</button><button class="goal-btn" data-goal="1500">1500</button><button class="goal-btn" data-goal="2000">2000</button>
-    </div>
+    <div id="reglages"></div>
     <div class="start-bar"><button class="start-btn" id="btn-start">▶ Jouer</button><button class="resume-btn" id="btn-start-rules">📖 Règles</button></div>
     <button class="resume-btn" id="btn-quit-start">Quitter</button>
     <button class="resume-btn" id="btn-install" hidden>📲 Installer comme une appli</button>
@@ -1696,7 +1469,7 @@
 
 <script>
 'use strict';
-const VERSION = '5.77';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '5.78';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -1738,6 +1511,7 @@ const partner = p => (p + 2) % 4;
 const team = p => p % 2;
 const cname = c => c.r + SYM[c.s];
 const suitTxt = s => `${SYM[s]} (${SUIT_NAME[s]})`;
+const RNAME = { A: 'As', '10': '10', R: 'Roi', D: 'Dame', V: 'Valet', '9': '9', '8': '8', '7': '7' };
 
 // =====================================================================
 // LES JEUX : chaque jeu se déclare dans son dossier (fichier declaration.js) avec declareJeu({ … })
@@ -1754,6 +1528,13 @@ const suitTxt = s => `${SYM[s]} (${SUIT_NAME[s]})`;
 //   enregistree(s) la ligne de l'écran « À bientôt » quand on quitte
 //   reprendre()    reprend la partie enregistrée
 //   test(T)        lance le jeu pour les tests automatiques
+// Les réglages de l'écran de départ (voir commun/depart.js) :
+//   reglages       une liste de blocs ; un bloc = { lignes: [...], texte: o => '...' } (le texte sous les boutons)
+//                  une ligne = { titre, cle, choix: [[valeur, libellé], ...], defaut } : une rangée de boutons ;
+//                  la valeur choisie est retenue dans les options sous le nom « cle » (VITESSE et TON_NOM sont des lignes toutes faites)
+//   ordis(o)       le nombre d'ordinateurs (pour leurs prénoms)
+//   lancer(o)      lance une nouvelle partie avec les réglages o
+//   regles(o)      les règles du jeu avec les réglages o
 // Les jeux apparaissent sur l'écran de départ dans l'ordre de src/ordre.txt.
 // =====================================================================
 const FAMILLES = [['plis', 'Jeux de plis'], ['defausse', 'Combinaisons et défausse'], ['peche', 'Ramasser sur la table'], ['duel', 'À deux'], ['reussite', 'Réussites, seul']];
@@ -1900,38 +1681,15 @@ $('btn-reopen').addEventListener('click', () => location.reload());
     }
 })();
 // ---------------- Écran de départ ----------------
-function resetMatch(game, goal, rules) {
-    Object.assign(G, { scores: [0, 0], pat: 0, level: 1, firstWinner: null, dealer: 2, lastWinnerTeam: null,
-                       firstHand: true, deck: makeDeck(), game, goal, rules: Object.assign({}, DEFAULT_RULES, rules || {}), history: [] });
-}
-
-const RNAME = { A: 'As', '10': '10', R: 'Roi', D: 'Dame', V: 'Valet', '9': '9', '8': '8', '7': '7' };
-const fmtVals = (table, order) => order.filter(r => table[r]).map(r => `${RNAME[r]} ${table[r]}`).join(' · ');
-const tableTotal = t => 4 * Object.values(t).reduce((a, b) => a + b, 0) + 10;
-
-// Texte des valeurs SA / TA d'une variante (écran de départ et règles)
-function sataHTML(key) {
-    const v = VARIANTS[key] || VARIANTS.officiel;
-    const sa = tableTotal(v.SA), ta = tableTotal(v.TA);
-    return `<b>Sans atout</b> : ${fmtVals(v.SA, RANKS)} — total ${sa}<br>` +
-           `<b>Tout atout</b> : ${fmtVals(v.TA, TRUMP_ORDER)} — total ${ta}<br>` +
-           `À la couleur (♥ ♠ ♦ ♣) : valeurs de la belote, total 162.<br>` +
-           `Contrat chuté : la défense marque ${floor10(sa)} + contrat en SA, ${floor10(ta)} + contrat en TA (160 + contrat à la couleur). ` +
-           `Capot non annoncé : ${floor10(sa) + 90} en SA, ${floor10(ta) + 90} en TA (250 à la couleur), + contrat.`;
-}
-
-// Texte des annonces (écran de départ et règles)
-function annHTML(rules, game, withCheckbox) {
-    if (!rules.annonces) return 'Seule la belote-rebelote (Roi + Dame d\'atout, 20 points) est comptée.';
-    return `<b>Suites</b> (même couleur, ordre 7 8 9 10 V D R A) : tierce 20 · cinquante 50 · cent 100 (5 cartes et plus)<br>` +
-           `<b>Carrés</b> : valets 200 · neuf 150 · as, dix, rois, dames 100 (7 et 8 : rien)` +
-           (game === 'coinche' ? `<br><b>Carrés en sans atout</b> : as 200 · dix 150 · rois, dames, valets 100 (9, 8, 7 : rien)` : '') +
-           `<br>Seule l'équipe qui a la plus forte annonce marque, avec celles de son partenaire. Égalité : la plus haute carte, puis l'annonce à l'atout, sinon personne. ` +
-           `Si le preneur chute, ses annonces vont à la défense.` +
-           (game === 'coinche' ? (withCheckbox
-               ? `<label><input type="checkbox" id="ann-contrat" ${rules.annoncesContrat ? 'checked' : ''}> Les annonces comptent pour réussir le contrat</label>`
-               : `<br>Les annonces ${rules.annoncesContrat ? 'comptent' : 'ne comptent pas'} pour réussir le contrat.`) : '');
-}
+// Les réglages de chaque jeu sont dans sa déclaration (reglages : des blocs de lignes ; voir commun/jeux.js).
+// Lignes toutes faites, communes à beaucoup de jeux :
+const VITESSE = { titre: 'Vitesse de l\'ordinateur', cle: 'speed', choix: [['lente', 'Lente'], ['normale', 'Normale'], ['rapide', 'Rapide']], defaut: 'normale' };
+const TON_NOM = { html: () => '<div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>' };
+// « Tes résultats » d'un jeu : st = ses statistiques, on = « donne » ou « manche »
+const resultatsHTML = (st, on = 'donne') => (st.manches ? `<br><b>Tes résultats</b> : ${st.gagnees || 0} ${on}${st.gagnees > 1 ? 's' : ''} gagnée${st.gagnees > 1 ? 's' : ''} sur ${st.manches}` +
+    (st.parties ? ` · ${st.partiesGagnees || 0} partie${st.partiesGagnees > 1 ? 's' : ''} sur ${st.parties}` : '') : '');
+// Les règles d'un jeu avec les réglages choisis, sans toucher à une partie en cours
+const avecTemp = (obj, patch, fn) => { const old = {}; for (const k in patch) old[k] = obj[k]; Object.assign(obj, patch); try { return fn(); } finally { Object.assign(obj, old); } };
 
 function showStart() {
     $('version-txt').textContent = 'Version ' + VERSION;
@@ -1945,325 +1703,59 @@ function showStart() {
             g.map(d => `<button class="game-card" data-game="${d.id}"><b>${d.nom}</b><small>${d.sous}</small></button>`).join('') + '</div></div>' : '';
     }).join('');
     let game = OPT.game in JEUX ? OPT.game : 'classique';
-    const goals = Object.assign({ classique: 1000, coinche: 1500 }, OPT.goals || {});
-    let goal = goals[game];
-    const rules = Object.assign({}, DEFAULT_RULES, OPT.rules || {});
-    let draw = OPT.solDraw === 3 ? 3 : 1;
-    let winnable = OPT.solWinnable !== false;
-    let copp = OPT.crapVsAI === false ? 'hh' : 'ai', cfaute = OPT.crapFautes === 'aide' ? 'aide' : 'crapette';
-    let caif = ['jamais', 'parfois', 'souvent'].includes(OPT.crapAIFautes) ? OPT.crapAIFautes : 'parfois';
-    let cgoal = [1, 2, 3].includes(OPT.crapGoal) ? OPT.crapGoal : 3, cspeed = OPT.speed in SPEED ? OPT.speed : 'normale';
-    let spsuits = [1, 2, 4].includes(OPT.spSuits) ? OPT.spSuits : 4;   // 4 couleurs par défaut
-    let rmn = [2, 3, 4, 5].includes(OPT.rmN) ? OPT.rmN : 2, rmseuil = OPT.rmSeuil === 0 ? 0 : 51, rmgoal = [300, 500, 1000].includes(OPT.rmGoal) ? OPT.rmGoal : 500;
-    let rmfr = OPT.rmFranche !== false, rmjb = OPT.rmJB === 'une' ? 'une' : 'deux', rmpen = !!OPT.rmPen;
-    let rmspeed = OPT.speed in SPEED ? OPT.speed : 'normale';
-    let ynn = [2, 3, 4, 5].includes(OPT.ynN) ? OPT.ynN : 3, ynlim = OPT.ynLimit === 5 ? 5 : 7, ynelim = OPT.ynElim === 100 ? 100 : 200;
-    let dkn = [8, 12, 24].includes(OPT.dkN) ? OPT.dkN : 12, dk9 = OPT.dkNines !== false;
-    let sfn = [8, 16, 24].includes(OPT.sfN) ? OPT.sfN : 16, sfde = !!OPT.sfGerman, sfst = OPT.sfStoss !== false, sfr = !!OPT.sfRamsch;
-    let sqmode = OPT.sqMode === 'classic' ? 'classic' : 'sci', sqit = OPT.sqIt !== false, sqgoal = [11, 21, 31].includes(OPT.sqGoal) ? OPT.sqGoal : 11;
-    let sqnap = OPT.sqNapola !== false, sqreb = !!OPT.sqReBello, sqas = !!OPT.sqAsso;
-    let mmn = [1, 2, 3, 4].includes(OPT.mmN) ? OPT.mmN : 2, mm7 = OPT.mmCumul7 !== false, mmace = OPT.mmAce === 'normal' ? 'normal' : 'again', mmjj = OPT.mmJJ !== false;
-    let mmmau = !!OPT.mmMau, mmlim = OPT.mmLimit === 200 ? 200 : 100;
-    let skn = [9, 18, 36].includes(OPT.skN) ? OPT.skN : 18, sksc = OPT.skScoring === 'sf' ? 'sf' : 'off', sk4 = !!OPT.skFour, skk = !!OPT.skKontra, skr = !!OPT.skRamsch;
-    let gjn = [2, 4, 6].includes(OPT.gjN) ? OPT.gjN : 4, gjaid = OPT.gjAid !== false;
-    let ckit = !!OPT.ckIt, ckgoal = [11, 21, 31].includes(OPT.ckGoal) ? OPT.ckGoal : 21;
-    let trn = [3, 4, 5].includes(OPT.trN) ? OPT.trN : 4, trt = [1, 2, 3].includes(OPT.trT) ? OPT.trT : 2, trch = OPT.trCh !== false, trmi = !!OPT.trMi;
-    let bdn = [4, 8, 16].includes(OPT.bdN) ? OPT.bdN : 8;
-    let bres = OPT.brEs !== false, brgoal = [2, 3, 4].includes(OPT.brGoal) ? OPT.brGoal : 2;
-    let eses = OPT.esEs !== false, esgoal = OPT.esGoal === 15 ? 15 : 21, esbon = OPT.esBonus !== false;
-    let scit = OPT.scIt !== false, scgoal = OPT.scGoal === 21 ? 21 : 11, screb = !!OPT.scReBello, scas = !!OPT.scAsso;
+    // les réglages choisis : une valeur par clé (la vitesse et les noms sont partagés par tous les jeux)
+    const E = {};
+    const lignes = d => (d.reglages || []).flatMap(b => [...(b.lignes || []), ...(b.cles || [])]);
+    const ligne = (d, cle) => lignes(d).find(r => r.cle === cle);
+    const etat = d => {
+        for (const r of lignes(d)) {
+            if (!r.cle || r.cle in E) continue;
+            const v = r.lire ? r.lire() : OPT[r.cle];
+            E[r.cle] = !r.choix || r.choix.some(c => c[0] === v) ? v : r.defaut;
+        }
+        return E;
+    };
+    const ligneHTML = (r, i, o) => {
+        if (r.visible && !r.visible(o)) return '';
+        if (r.html) return r.html(o);
+        return (r.titre ? `<div class="seg-title"${i ? ' style="margin-top:9px"' : ''}>${r.titre}</div>` : '') +
+            `<div class="seg"${r.titre ? '' : ' style="margin-top:6px"'}>` +
+            r.choix.map((c, k) => `<button data-r="${r.cle}" data-i="${k}"${c[0] === o[r.cle] ? ' class="sel"' : ''}>${typeof c[1] === 'function' ? c[1](o) : c[1]}</button>`).join('') +
+            '</div>' + (r.vals ? `<div class="vals">${r.vals(o)}</div>` : '');
+    };
+    const blocHTML = (b, o) => (b.visible && !b.visible(o) ? '' : b.html ? b.html(o) :
+        '<div class="opt-block">' + b.lignes.map((r, i) => ligneHTML(r, i, o)).join('') + (b.texte ? `<div class="vals">${b.texte(o)}</div>` : '') + '</div>');
     const resume = $('btn-resume');
     const refresh = () => {
-        $('gp-name').textContent = jeuNom(game);
-        $('gp-desc').textContent = (JEUX[game] || {}).desc || '';
+        const d = JEUX[game], o = etat(d);
+        $('gp-name').textContent = d.nom;
+        $('gp-desc').textContent = d.desc || '';
         st.querySelectorAll('.game-card').forEach(b => b.classList.toggle('sel', b.dataset.game === game));
-        st.querySelectorAll('.goal-btn').forEach(b => b.classList.toggle('sel', +b.dataset.goal === goal));
-        $('sata-block').hidden = game !== 'coinche';
-        st.querySelectorAll('[data-sata]').forEach(b => b.classList.toggle('sel', b.dataset.sata === rules.saTa));
-        $('sata-vals').innerHTML = sataHTML(rules.saTa);
-        st.querySelectorAll('[data-ann]').forEach(b => b.classList.toggle('sel', (b.dataset.ann === '1') === rules.annonces));
-        $('ann-vals').innerHTML = annHTML(rules, game, true);
-        const so = game === 'solitaire', cr = game === 'crapette', sp = game === 'spider', ra = game === 'rami', ya = game === 'yaniv', sc = game === 'scopa', gj = game === 'ganjifa', ska = game === 'skat', mau = game === 'maumau', sqo = game === 'scopone', sfk = game === 'schafkopf', dko = game === 'doppelkopf', esc = game === 'escoba', chk = game === 'chkobba', bri = game === 'brisca', bdg = game === 'bridge', tro = game === 'tarot', solo = so || cr || sp || ra || ya || sc || gj || ska || mau || sqo || sfk || dko || esc || chk || bri || bdg || tro;
-        $('ck-block').hidden = !chk;
-        st.querySelectorAll('[data-ckit]').forEach(b => b.classList.toggle('sel', (b.dataset.ckit === '1') === ckit));
-        st.querySelectorAll('[data-ckgoal]').forEach(b => b.classList.toggle('sel', +b.dataset.ckgoal === ckgoal));
-        st.querySelectorAll('[data-ckspeed]').forEach(b => b.classList.toggle('sel', b.dataset.ckspeed === rmspeed));
-        const cks = loadJSON('chkobba_stats', null) || {};
-        $('ck-vals').innerHTML = (ckit ? 'Deniers, coupes, épées, bâtons ; Valet 8, Cavalier 9, Roi 10.' : 'Jeu français sans 8, 9, 10 : As 1, 2 à 7, Dame 8, Valet 9, Roi 10.') +
-            ` Points : karta (cartes), dinari (${ckit ? 'deniers' : 'carreaux'}), haya (7 de ${ckit ? 'deniers' : 'carreau'}), bermila (les 7), et 1 par chkobba.` +
-            (cks.manches ? `<br><b>Tes résultats</b> : ${cks.gagnees || 0} donne${cks.gagnees > 1 ? 's' : ''} gagnée${cks.gagnees > 1 ? 's' : ''} sur ${cks.manches}` +
-                          (cks.parties ? ` · ${cks.partiesGagnees || 0} partie${cks.partiesGagnees > 1 ? 's' : ''} sur ${cks.parties}` : '') : '');
-        $('tr-block').hidden = !tro;
-        st.querySelectorAll('[data-trn]').forEach(b => b.classList.toggle('sel', +b.dataset.trn === trn));
-        st.querySelectorAll('[data-trt]').forEach(b => b.classList.toggle('sel', +b.dataset.trt === trt));
-        st.querySelectorAll('[data-trt]').forEach(b => { const k = +b.dataset.trt; b.innerHTML = `${k} tour${k > 1 ? 's' : ''}<br><small style="font-weight:500">${trn * k} donnes</small>`; });
-        st.querySelectorAll('[data-trspeed]').forEach(b => b.classList.toggle('sel', b.dataset.trspeed === rmspeed));
-        st.querySelectorAll('[data-trch]').forEach(b => b.classList.toggle('sel', (b.dataset.trch === '1') === trch));
-        st.querySelectorAll('[data-trmi]').forEach(b => b.classList.toggle('sel', (b.dataset.trmi === '1') === trmi));
-        const trst = loadJSON('tarot_stats', null) || {};
-        $('tr-vals').innerHTML = `Toi contre ${trn - 1} ordinateurs, ${trn * trt} donnes (${trt} tour${trt > 1 ? 's' : ''} de table). ${({ 3: 24, 4: 18, 5: 15 })[trn]} cartes chacun, ${trn === 5 ? 3 : 6} au chien` +
-            `${trn === 5 ? ", et le preneur appelle un Roi pour se choisir un partenaire secret" : ''}. Règles FFT : Petite, Garde, Garde sans, Garde contre ; poignées, petit au bout${trch ? ', chelem annoncé' : ''}${trmi ? ' ; et la variante des misères' : ''}.` +
-            (trst.donnes ? `<br><b>Tes résultats</b> : ${trst.reussies || 0} prise${trst.reussies > 1 ? 's' : ''} réussie${trst.reussies > 1 ? 's' : ''} sur ${trst.prises || 0}` +
-                          (trst.parties ? ` · ${trst.gagnees || 0} partie${trst.gagnees > 1 ? 's' : ''} gagnée${trst.gagnees > 1 ? 's' : ''} sur ${trst.parties}` : '') : '');
-        $('bd-block').hidden = !bdg;
-        st.querySelectorAll('[data-bdn]').forEach(b => b.classList.toggle('sel', +b.dataset.bdn === bdn));
-        st.querySelectorAll('[data-bdspeed]').forEach(b => b.classList.toggle('sel', b.dataset.bdspeed === rmspeed));
-        const bdst = loadJSON('bridge_stats', null) || {};
-        $('bd-vals').innerHTML = `Toi et Nord contre Ouest et Est, ${bdn} donnes en marque de tournoi (la vulnérabilité change à chaque donne). Système SEF : majeure cinquième, 1SA 15-17, Stayman, Texas, Blackwood. ` +
-            'Touche une enchère pour voir son sens ; quand ton camp a le contrat, tu joues aussi la main de Nord.' +
-            (bdst.donnes ? `<br><b>Tes résultats</b> : ${bdst.positives || 0} donne${bdst.positives > 1 ? 's' : ''} positive${bdst.positives > 1 ? 's' : ''} sur ${bdst.donnes}` +
-                          (bdst.joues ? ` · ${bdst.reussis || 0} contrat${bdst.reussis > 1 ? 's' : ''} réussi${bdst.reussis > 1 ? 's' : ''} sur ${bdst.joues}` : '') : '');
-        $('br-block').hidden = !bri;
-        st.querySelectorAll('[data-bres]').forEach(b => b.classList.toggle('sel', (b.dataset.bres === '1') === bres));
-        st.querySelectorAll('[data-brgoal]').forEach(b => b.classList.toggle('sel', +b.dataset.brgoal === brgoal));
-        st.querySelectorAll('[data-brspeed]').forEach(b => b.classList.toggle('sel', b.dataset.brspeed === rmspeed));
-        const brst = loadJSON('brisca_stats', null) || {};
-        $('br-vals').innerHTML = (bres ? 'Oros, copas, espadas, bastos ; As, 2 à 7, Sota, Caballo, Rey.' : 'Jeu français sans 8, 9, 10 : carreau = oros, cœur = copas, pique = espadas, trèfle = bastos.') +
-            ` Ordre : As, 3, ${bres ? 'Rey, Caballo, Sota' : 'Roi, Dame, Valet'}, 7 à 2. Points : As 11, 3 = 10, ${bres ? 'Rey 4, Caballo 3, Sota 2' : 'Roi 4, Dame 3, Valet 2'} ; 61 pour gagner la donne. Partie au meilleur des ${2 * brgoal - 1} donnes.` +
-            (brst.manches ? `<br><b>Tes résultats</b> : ${brst.gagnees || 0} donne${brst.gagnees > 1 ? 's' : ''} gagnée${brst.gagnees > 1 ? 's' : ''} sur ${brst.manches}` +
-                          (brst.parties ? ` · ${brst.partiesGagnees || 0} partie${brst.partiesGagnees > 1 ? 's' : ''} sur ${brst.parties}` : '') : '');
-        $('es-block').hidden = !esc;
-        st.querySelectorAll('[data-eses]').forEach(b => b.classList.toggle('sel', (b.dataset.eses === '1') === eses));
-        st.querySelectorAll('[data-esgoal]').forEach(b => b.classList.toggle('sel', +b.dataset.esgoal === esgoal));
-        st.querySelectorAll('[data-esbon]').forEach(b => b.classList.toggle('sel', (b.dataset.esbon === '1') === esbon));
-        st.querySelectorAll('[data-esspeed]').forEach(b => b.classList.toggle('sel', b.dataset.esspeed === rmspeed));
-        const ess = loadJSON('escoba_stats', null) || {};
-        $('es-vals').innerHTML = (eses ? 'Oros, copas, espadas, bastos ; As 1, 2 à 7, Sota 8, Caballo 9, Rey 10.' : 'Jeu français sans 8, 9, 10 : carreau = oros ; Valet 8, Dame 9, Roi 10.') +
-            ` Ta carte prend les cartes qui font 15 avec elle. Points : cartes, ${eses ? 'oros' : 'carreaux'}, 7 d'${eses ? 'oros' : 'carreau'}, setenta, et 1 par escoba${esbon ? ` ; tous les ${eses ? 'oros' : 'carreaux'} ou les quatre 7 rapportent 1 point de plus` : ''}.` +
-            (ess.manches ? `<br><b>Tes résultats</b> : ${ess.gagnees || 0} donne${ess.gagnees > 1 ? 's' : ''} gagnée${ess.gagnees > 1 ? 's' : ''} sur ${ess.manches}` +
-                          (ess.parties ? ` · ${ess.partiesGagnees || 0} partie${ess.partiesGagnees > 1 ? 's' : ''} sur ${ess.parties}` : '') : '');
-        $('dk-block').hidden = !dko;
-        st.querySelectorAll('[data-dkn]').forEach(b => b.classList.toggle('sel', +b.dataset.dkn === dkn));
-        st.querySelectorAll('[data-dk9]').forEach(b => b.classList.toggle('sel', (b.dataset.dk9 === '1') === dk9));
-        st.querySelectorAll('[data-dkspeed]').forEach(b => b.classList.toggle('sel', b.dataset.dkspeed === rmspeed));
-        const dks = dkStats();
-        $('dk-vals').innerHTML = `Contre 3 ordinateurs, ${dk9 ? '12' : '10'} cartes chacun. Les deux Dames de trèfle (Re) contre les deux autres (Kontra) ; Re gagne avec 121 points sur 240. ` +
-            'Annonces « Re » / « Kontra » et « keine 90, 60, 30, schwarz », Hochzeit, Solos ; Fuchs, Doppelkopf et Karlchen.' +
-            (dks.donnes ? `<br><b>Tes résultats</b> : ${dks.gagnees} donne${dks.gagnees > 1 ? 's' : ''} gagnée${dks.gagnees > 1 ? 's' : ''} sur ${dks.donnes}` +
-                          (dks.parties ? ` · ${dks.partiesGagnees} partie${dks.partiesGagnees > 1 ? 's' : ''} sur ${dks.parties}` : '') : '');
-        $('sf-block').hidden = !sfk;
-        st.querySelectorAll('[data-sfn]').forEach(b => b.classList.toggle('sel', +b.dataset.sfn === sfn));
-        st.querySelectorAll('[data-sfde]').forEach(b => b.classList.toggle('sel', (b.dataset.sfde === '1') === sfde));
-        st.querySelectorAll('[data-sfst]').forEach(b => b.classList.toggle('sel', (b.dataset.sfst === '1') === sfst));
-        st.querySelectorAll('[data-sfr]').forEach(b => b.classList.toggle('sel', (b.dataset.sfr === '1') === sfr));
-        st.querySelectorAll('[data-sfspeed]').forEach(b => b.classList.toggle('sel', b.dataset.sfspeed === rmspeed));
-        const sfst2 = sfStats();
-        $('sf-vals').innerHTML = `Contre 3 ordinateurs, 8 cartes chacun. Sauspiel (on appelle un As : 2 contre 2) 10, Wenz et Solo (seul contre 3) 50 ; + Schneider, Schwarz et Laufende. ` +
-            (sfde ? 'Cartes bavaroises : glands, feuilles, cœurs, grelots ; Ober, Unter, König.' : 'Cartes françaises : la Dame fait l\'Ober, le Valet l\'Unter ; trèfle = glands, pique = feuilles, carreau = grelots.') +
-            (sfst ? ' Stoß : un défenseur peut doubler, le joueur répondre Re (× 4).' : '') + (sfr ? ' Si tout le monde passe : Ramsch, celui qui ramasse le plus de points perd.' : '') +
-            (sfst2.joues || sfst2.parties ? `<br><b>Tes résultats</b> : ${sfst2.gagnes} jeu${sfst2.gagnes > 1 ? 'x' : ''} gagné${sfst2.gagnes > 1 ? 's' : ''} sur ${sfst2.joues}` +
-                          (sfst2.parties ? ` · ${sfst2.partiesGagnees} partie${sfst2.partiesGagnees > 1 ? 's' : ''} sur ${sfst2.parties}` : '') : '');
-        $('sq-block').hidden = !sqo;
-        st.querySelectorAll('[data-sqmode]').forEach(b => b.classList.toggle('sel', b.dataset.sqmode === sqmode));
-        st.querySelectorAll('[data-sqit]').forEach(b => b.classList.toggle('sel', (b.dataset.sqit === '1') === sqit));
-        st.querySelectorAll('[data-sqgoal]').forEach(b => b.classList.toggle('sel', +b.dataset.sqgoal === sqgoal));
-        st.querySelectorAll('[data-sqnap]').forEach(b => b.classList.toggle('sel', (b.dataset.sqnap === '1') === sqnap));
-        st.querySelectorAll('[data-sqreb]').forEach(b => b.classList.toggle('sel', (b.dataset.sqreb === '1') === sqreb));
-        st.querySelectorAll('[data-sqas]').forEach(b => b.classList.toggle('sel', (b.dataset.sqas === '1') === sqas));
-        st.querySelectorAll('[data-sqspeed]').forEach(b => b.classList.toggle('sel', b.dataset.sqspeed === rmspeed));
-        const sqst = sqStats();
-        $('sq-vals').innerHTML = `Ton partenaire est en face, les deux adversaires à droite et à gauche. ` +
-            (sqmode === 'sci' ? '10 cartes chacun, rien sur la table au départ. ' : '9 cartes chacun et 4 sur la table. ') +
-            `Points : cartes, ${sqit ? 'deniers' : 'carreaux'}, settebello${sqreb ? ', re bello' : ''}, primiera${sqnap ? `, napola (As-2-3 de ${sqit ? 'deniers' : 'carreau'} et la suite)` : ''}, et 1 par scopa.` +
-            (sqas ? ' Un As ramasse toute la table s\'il n\'y a pas d\'As dessus.' : '') +
-            (sqst.manches ? `<br><b>Tes résultats</b> : ${sqst.gagnees} donne${sqst.gagnees > 1 ? 's' : ''} gagnée${sqst.gagnees > 1 ? 's' : ''} sur ${sqst.manches}` +
-                          (sqst.parties ? ` · ${sqst.partiesGagnees} partie${sqst.partiesGagnees > 1 ? 's' : ''} sur ${sqst.parties}` : '') : '');
-        $('mm-block').hidden = !mau;
-        st.querySelectorAll('[data-mmn]').forEach(b => b.classList.toggle('sel', +b.dataset.mmn === mmn));
-        st.querySelectorAll('[data-mm7]').forEach(b => b.classList.toggle('sel', (b.dataset.mm7 === '1') === mm7));
-        st.querySelectorAll('[data-mmace]').forEach(b => b.classList.toggle('sel', b.dataset.mmace === mmace));
-        st.querySelectorAll('[data-mmjj]').forEach(b => b.classList.toggle('sel', (b.dataset.mmjj === '1') === mmjj));
-        st.querySelectorAll('[data-mmmau]').forEach(b => b.classList.toggle('sel', (b.dataset.mmmau === '1') === mmmau));
-        st.querySelectorAll('[data-mmlim]').forEach(b => b.classList.toggle('sel', +b.dataset.mmlim === mmlim));
-        st.querySelectorAll('[data-mmspeed]').forEach(b => b.classList.toggle('sel', b.dataset.mmspeed === rmspeed));
-        const mms = mmStats();
-        $('mm-vals').innerHTML = `32 cartes, 5 chacun. 8 : le suivant passe son tour. Valet : joker, on choisit la couleur. ` +
-            (mm7 ? '7 : le suivant pioche 2 cartes, sauf s\'il répond par un 7 (alors 4, puis 6…). ' : '7 : le suivant pioche 2 cartes. ') +
-            (mmace === 'again' ? 'As : on rejoue aussitôt. ' : '') + (mmjj ? '' : 'Pas de Valet sur un Valet. ') +
-            `Les perdants comptent leurs cartes (Valet 20, As 11…) ; à ${mmlim} points, le plus petit total gagne.` +
-            (mms.manches ? `<br><b>Tes résultats</b> : ${mms.gagnees} manche${mms.gagnees > 1 ? 's' : ''} gagnée${mms.gagnees > 1 ? 's' : ''} sur ${mms.manches}` +
-                          (mms.parties ? ` · ${mms.partiesGagnees} partie${mms.partiesGagnees > 1 ? 's' : ''} sur ${mms.parties}` : '') : '');
-        $('skat-block').hidden = !ska;
-        st.querySelectorAll('[data-skn]').forEach(b => b.classList.toggle('sel', +b.dataset.skn === skn));
-        st.querySelectorAll('[data-sksc]').forEach(b => b.classList.toggle('sel', b.dataset.sksc === sksc));
-        st.querySelectorAll('[data-sk4]').forEach(b => b.classList.toggle('sel', (b.dataset.sk4 === '1') === sk4));
-        st.querySelectorAll('[data-skk]').forEach(b => b.classList.toggle('sel', (b.dataset.skk === '1') === skk));
-        st.querySelectorAll('[data-skr]').forEach(b => b.classList.toggle('sel', (b.dataset.skr === '1') === skr));
-        st.querySelectorAll('[data-skspeed]').forEach(b => b.classList.toggle('sel', b.dataset.skspeed === rmspeed));
-        const skst = skStats();
-        $('skat-vals').innerHTML = `Contre 2 ordinateurs. ` + (sksc === 'sf' ? 'Décompte de tournoi : un jeu gagné rapporte sa valeur + 50 ; perdu, il coûte 2 fois sa valeur + 50, et chaque adversaire marque 40.'
-            : 'Décompte officiel : un jeu gagné rapporte sa valeur ; perdu, il coûte 2 fois sa valeur.') + (sk4 ? ' Cartes 4 couleurs : ♣ noir, ♠ vert, ♥ rouge, ♦ orange.' : '') +
-            (skk ? ' Kontra : un adversaire du déclarant peut doubler le score avant sa première carte ; le déclarant peut répondre Re (× 4).' : '') +
-            (skr ? ' Si tout le monde passe : Ramsch, chacun pour soi, celui qui prend le plus de points les perd.' : '') +
-            (skst.joues || skst.parties ? `<br><b>Tes résultats</b> : ${skst.gagnes} jeu${skst.gagnes > 1 ? 'x' : ''} gagné${skst.gagnes > 1 ? 's' : ''} sur ${skst.joues}` +
-                          (skst.parties ? ` · ${skst.partiesGagnees} partie${skst.partiesGagnees > 1 ? 's' : ''} sur ${skst.parties}` : '') : '');
-        $('gj-block').hidden = !gj;
-        st.querySelectorAll('[data-gjn]').forEach(b => b.classList.toggle('sel', +b.dataset.gjn === gjn));
-        st.querySelectorAll('[data-gjaid]').forEach(b => b.classList.toggle('sel', (b.dataset.gjaid === '1') === gjaid));
-        st.querySelectorAll('[data-gjspeed]').forEach(b => b.classList.toggle('sel', b.dataset.gjspeed === rmspeed));
-        const gjst = gjStats(), jour = gjDayLead() === 'O';
-        $('gj-vals').innerHTML = `Contre 2 ordinateurs, 32 cartes chacun. En ce moment c'est ${jour ? 'le jour : le Roi des Soleils' : 'la nuit : le Roi des Lunes'} qui ouvre. ` +
-            (gjaid ? 'Tes cartes maîtresses sont entourées d\'or, et le menu montre les cartes encore en jeu.' : 'Sans aide : il faut retenir les cartes tombées pour savoir lesquelles sont maîtresses.') +
-            (gjst.manches ? `<br><b>Tes résultats</b> : ${gjst.gagnees} donne${gjst.gagnees > 1 ? 's' : ''} gagnée${gjst.gagnees > 1 ? 's' : ''} sur ${gjst.manches}` +
-                          (gjst.parties ? ` · ${gjst.partiesGagnees} partie${gjst.partiesGagnees > 1 ? 's' : ''} sur ${gjst.parties}` : '') : '');
-        $('scopa-block').hidden = !sc;
-        st.querySelectorAll('[data-scit]').forEach(b => b.classList.toggle('sel', (b.dataset.scit === '1') === scit));
-        st.querySelectorAll('[data-scgoal]').forEach(b => b.classList.toggle('sel', +b.dataset.scgoal === scgoal));
-        st.querySelectorAll('[data-screb]').forEach(b => b.classList.toggle('sel', (b.dataset.screb === '1') === screb));
-        st.querySelectorAll('[data-scas]').forEach(b => b.classList.toggle('sel', (b.dataset.scas === '1') === scas));
-        st.querySelectorAll('[data-scspeed]').forEach(b => b.classList.toggle('sel', b.dataset.scspeed === rmspeed));
-        const scst = scStats();
-        $('scopa-vals').innerHTML = (scit ? 'Deniers, coupes, épées, bâtons ; As 1, 2 à 7, Valet 8, Cavalier 9, Roi 10.' : 'Jeu français sans 8, 9, 10 : carreau = deniers ; Valet 8, Dame 9, Roi 10.') +
-            ` Points : cartes, ${scit ? 'deniers' : 'carreaux'}, settebello (7 de ${scit ? 'deniers' : 'carreau'})${screb ? `, re bello (Roi de ${scit ? 'deniers' : 'carreau'})` : ''}, primiera, et 1 par scopa.` + (scas ? ' Un As ramasse toute la table s\'il n\'y a pas d\'As dessus.' : '') +
-            (scst.manches ? `<br><b>Tes résultats</b> : ${scst.gagnees} donne${scst.gagnees > 1 ? 's' : ''} gagnée${scst.gagnees > 1 ? 's' : ''} sur ${scst.manches}` +
-                          (scst.parties ? ` · ${scst.partiesGagnees} partie${scst.partiesGagnees > 1 ? 's' : ''} sur ${scst.parties}` : '') : '');
-        $('yaniv-block').hidden = !ya;
-        st.querySelectorAll('[data-ynn]').forEach(b => b.classList.toggle('sel', +b.dataset.ynn === ynn));
-        st.querySelectorAll('[data-ynlim]').forEach(b => b.classList.toggle('sel', +b.dataset.ynlim === ynlim));
-        st.querySelectorAll('[data-ynelim]').forEach(b => b.classList.toggle('sel', +b.dataset.ynelim === ynelim));
-        st.querySelectorAll('[data-ynspeed]').forEach(b => b.classList.toggle('sel', b.dataset.ynspeed === rmspeed));
-        const ys = ynStats();
-        $('yaniv-vals').innerHTML = `Joker 0, As 1, figures 10. Si quelqu'un a autant ou moins que celui qui annonce : « Assaf ! », +30 pour l'annonceur. ` +
-            `Score pile à 100 : retour à 50${ynelim >= 200 ? ', pile à 200 : retour à 100' : ''}.` +
-            (ys.parties || ys.annonces ? `<br><b>Tes résultats</b> : ${ys.reussies} Yaniv réussi${ys.reussies > 1 ? 's' : ''} sur ${ys.annonces}` +
-                          (ys.parties ? ` · ${ys.partiesGagnees} partie${ys.partiesGagnees > 1 ? 's' : ''} gagnée${ys.partiesGagnees > 1 ? 's' : ''} sur ${ys.parties}` : '') : '');
-        $('rami-block').hidden = !ra;
-        st.querySelectorAll('[data-rmn]').forEach(b => b.classList.toggle('sel', +b.dataset.rmn === rmn));
-        st.querySelectorAll('[data-rmseuil]').forEach(b => b.classList.toggle('sel', +b.dataset.rmseuil === rmseuil));
-        st.querySelectorAll('[data-rmfr]').forEach(b => b.classList.toggle('sel', (b.dataset.rmfr === '1') === rmfr));
-        st.querySelectorAll('[data-rmjb]').forEach(b => b.classList.toggle('sel', b.dataset.rmjb === rmjb));
-        st.querySelectorAll('[data-rmpen]').forEach(b => b.classList.toggle('sel', (b.dataset.rmpen === '1') === rmpen));
-        st.querySelectorAll('[data-rmgoal]').forEach(b => b.classList.toggle('sel', +b.dataset.rmgoal === rmgoal));
-        st.querySelectorAll('[data-rmspeed]').forEach(b => b.classList.toggle('sel', b.dataset.rmspeed === rmspeed));
-        const rs = rmStats();
-        $('rami-vals').innerHTML = `${rmn - 1} ordinateur${rmn > 2 ? 's' : ''} contre toi. ` +
-            (rmseuil ? 'Ta première pose doit faire au moins 51 points d\'un coup' : 'Tu peux ouvrir avec une seule combinaison') +
-            (rmfr ? ', avec une tierce franche (suite d\'au moins 3 cartes sans joker).' : '.') +
-            ` Le plus petit total gagne quand quelqu'un atteint ${rmgoal} points.` +
-            (rmpen ? ' Qui n\'a rien posé marque 100 points d\'office (200 en cas de rami sec).' : ' En fin de manche, chacun compte les cartes qui lui restent.') +
-            (rs.manches ? `<br><b>Tes résultats</b> : ${rs.gagnees} manche${rs.gagnees > 1 ? 's' : ''} gagnée${rs.gagnees > 1 ? 's' : ''} sur ${rs.manches}` +
-                          (rs.parties ? ` · ${rs.partiesGagnees} partie${rs.partiesGagnees > 1 ? 's' : ''} sur ${rs.parties}` : '') : '');
-        const nAI = sc || esc || chk || bri || cr ? 1 : ska || gj ? 2 : sfk || dko || sqo ? 3 : tro ? trn - 1 : ra ? rmn - 1 : ya ? ynn - 1 : mau ? mmn : 0;
+        $('reglages').innerHTML = (d.reglages || []).map(b => blocHTML(b, o)).join('');
+        // les noms : ce qui est enregistré
+        st.querySelectorAll('#reglages [data-name]').forEach(inp => { inp.value = pname0(+inp.dataset.name); });
+        // les prénoms des ordinateurs : autant de cases que d'ordinateurs
+        const nAI = d.ordis ? d.ordis(o) : 0;
         $('ainames-block').hidden = !nAI;
         st.querySelectorAll('[data-ai]').forEach(inp => { inp.hidden = +inp.dataset.ai > nAI; inp.placeholder = nAI === 1 ? 'Ordinateur' : 'Ordi ' + inp.dataset.ai; });
-        $('ann-block').hidden = solo; $('names-block').hidden = solo; $('goals-block').style.display = solo ? 'none' : ''; $('sol-block').hidden = !so;
-        $('spid-block').hidden = !sp;
-        st.querySelectorAll('[data-spsuits]').forEach(b => b.classList.toggle('sel', +b.dataset.spsuits === spsuits));
-        const sps = spStats()[spsuits];
-        $('spid-vals').innerHTML = ({ 1: 'Toutes les cartes en pique : on se concentre sur l\'ordre des cartes. Le plus facile.',
-                                      2: 'Pique et cœur : il faut éviter de mélanger les couleurs dans les colonnes.',
-                                      4: 'Les 4 couleurs : beaucoup plus difficile, réservé aux patients !' })[spsuits] +
-            ' On ne distribue une rangée que si aucune colonne n\'est vide.' +
-            (sps.played ? `<br><b>Tes parties</b> : ${sps.won} gagnée${sps.won > 1 ? 's' : ''} sur ${sps.played}${sps.best ? ' · meilleur temps ' + fmtTime(sps.best) : ''}` : '');
-        $('crap-block').hidden = !cr;
-        st.querySelectorAll('[data-copp]').forEach(b => b.classList.toggle('sel', b.dataset.copp === copp));
-        st.querySelectorAll('[data-cfaute]').forEach(b => b.classList.toggle('sel', b.dataset.cfaute === cfaute));
-        st.querySelectorAll('[data-cgoal]').forEach(b => b.classList.toggle('sel', +b.dataset.cgoal === cgoal));
-        st.querySelectorAll('[data-cspeed]').forEach(b => b.classList.toggle('sel', b.dataset.cspeed === cspeed));
-        $('crap-name2').hidden = copp === 'ai'; $('crap-ordi').hidden = copp !== 'ai';
-        $('crap-aif').hidden = copp !== 'ai';
-        st.querySelectorAll('[data-caif]').forEach(b => b.classList.toggle('sel', b.dataset.caif === caif));
-        const cs = crStats();
-        $('crap-vals').innerHTML = (cfaute === 'crapette'
-            ? 'Si tu oublies une obligation (fondations d\'abord, charger l\'adversaire, crapette avant le talon), l\'adversaire crie « Crapette ! » et prend la main.'
-            : 'Une faute est refusée et le jeu t\'explique quelle obligation tu as oubliée : idéal pour apprendre.') +
-            ` Le premier à ${cgoal} manche${cgoal > 1 ? 's gagnées' : ' gagnée'} remporte la partie.` +
-            (cs.manches ? `<br><b>Contre l'ordinateur</b> : ${cs.gagnees} manche${cs.gagnees > 1 ? 's' : ''} gagnée${cs.gagnees > 1 ? 's' : ''} sur ${cs.manches}` +
-                          (cs.parties ? ` · ${cs.partiesGagnees} partie${cs.partiesGagnees > 1 ? 's' : ''} sur ${cs.parties}` : '') : '');
-        st.querySelectorAll('[data-draw]').forEach(b => b.classList.toggle('sel', +b.dataset.draw === draw));
-        st.querySelectorAll('[data-winnable]').forEach(b => b.classList.toggle('sel', (b.dataset.winnable === '1') === winnable));
-        const ss = solStats()[draw];
-        $('sol-vals').innerHTML = (draw === 1 ? 'On retourne les cartes de la pioche une par une : la réussite sort plus souvent.'
-            : 'On retourne 3 cartes à la fois et seule celle du dessus se joue : plus difficile.') +
-            ' Passages dans la pioche illimités.' +
-            (winnable ? '<br>Chaque donne est vérifiée avant d\'être distribuée : il existe toujours une façon de la gagner.'
-                      : '<br>Donnes au hasard : certaines ne peuvent pas se gagner (le jeu te prévient dès qu\'il s\'en rend compte).') +
-            (ss.played ? `<br><b>Tes parties</b> : ${ss.won} gagnée${ss.won > 1 ? 's' : ''} sur ${ss.played}${ss.best ? ' · meilleur temps ' + fmtTime(ss.best) : ''}` : '');
         // bouton « Reprendre » : la partie enregistrée du jeu choisi
-        const part = JEUX[game].partie();
+        const part = d.partie();
         resume.hidden = !part;
-        if (part) resume.textContent = JEUX[game].reprise(part);
+        if (part) resume.textContent = d.reprise(part);
     };
     st.querySelectorAll('.game-card').forEach(b => b.addEventListener('click', () => {
-        game = b.dataset.game; goal = goals[game]; refresh();
+        game = b.dataset.game; refresh();
         const r = $('game-panel').getBoundingClientRect();                 // la description du jeu choisi doit être visible
         if (r.top > innerHeight - 160) $('game-panel').scrollIntoView({ block: 'center', behavior: 'smooth' });
     }));
-    st.querySelectorAll('.goal-btn').forEach(b => b.addEventListener('click', () => { goal = +b.dataset.goal; goals[game] = goal; refresh(); }));
-    st.querySelectorAll('[data-sata]').forEach(b => b.addEventListener('click', () => { rules.saTa = b.dataset.sata; refresh(); }));
-    st.querySelectorAll('[data-ann]').forEach(b => b.addEventListener('click', () => { rules.annonces = b.dataset.ann === '1'; refresh(); }));
-    $('ann-vals').addEventListener('change', e => { if (e.target.id === 'ann-contrat') rules.annoncesContrat = e.target.checked; });
-    st.querySelectorAll('[data-draw]').forEach(b => b.addEventListener('click', () => { draw = +b.dataset.draw; refresh(); }));
-    st.querySelectorAll('[data-spsuits]').forEach(b => b.addEventListener('click', () => { spsuits = +b.dataset.spsuits; refresh(); }));
-    st.querySelectorAll('[data-rmn]').forEach(b => b.addEventListener('click', () => { rmn = +b.dataset.rmn; refresh(); }));
-    st.querySelectorAll('[data-ynn]').forEach(b => b.addEventListener('click', () => { ynn = +b.dataset.ynn; refresh(); }));
-    st.querySelectorAll('[data-ckit]').forEach(b => b.addEventListener('click', () => { ckit = b.dataset.ckit === '1'; refresh(); }));
-    st.querySelectorAll('[data-ckgoal]').forEach(b => b.addEventListener('click', () => { ckgoal = +b.dataset.ckgoal; refresh(); }));
-    st.querySelectorAll('[data-ckspeed]').forEach(b => b.addEventListener('click', () => { rmspeed = b.dataset.ckspeed; refresh(); }));
-    st.querySelectorAll('[data-trn]').forEach(b => b.addEventListener('click', () => { trn = +b.dataset.trn; refresh(); }));
-    st.querySelectorAll('[data-trt]').forEach(b => b.addEventListener('click', () => { trt = +b.dataset.trt; refresh(); }));
-    st.querySelectorAll('[data-trspeed]').forEach(b => b.addEventListener('click', () => { rmspeed = b.dataset.trspeed; refresh(); }));
-    st.querySelectorAll('[data-trch]').forEach(b => b.addEventListener('click', () => { trch = b.dataset.trch === '1'; refresh(); }));
-    st.querySelectorAll('[data-trmi]').forEach(b => b.addEventListener('click', () => { trmi = b.dataset.trmi === '1'; refresh(); }));
-    st.querySelectorAll('[data-bdn]').forEach(b => b.addEventListener('click', () => { bdn = +b.dataset.bdn; refresh(); }));
-    st.querySelectorAll('[data-bdspeed]').forEach(b => b.addEventListener('click', () => { rmspeed = b.dataset.bdspeed; refresh(); }));
-    st.querySelectorAll('[data-bres]').forEach(b => b.addEventListener('click', () => { bres = b.dataset.bres === '1'; refresh(); }));
-    st.querySelectorAll('[data-brgoal]').forEach(b => b.addEventListener('click', () => { brgoal = +b.dataset.brgoal; refresh(); }));
-    st.querySelectorAll('[data-brspeed]').forEach(b => b.addEventListener('click', () => { rmspeed = b.dataset.brspeed; refresh(); }));
-    st.querySelectorAll('[data-eses]').forEach(b => b.addEventListener('click', () => { eses = b.dataset.eses === '1'; refresh(); }));
-    st.querySelectorAll('[data-esgoal]').forEach(b => b.addEventListener('click', () => { esgoal = +b.dataset.esgoal; refresh(); }));
-    st.querySelectorAll('[data-esbon]').forEach(b => b.addEventListener('click', () => { esbon = b.dataset.esbon === '1'; refresh(); }));
-    st.querySelectorAll('[data-esspeed]').forEach(b => b.addEventListener('click', () => { rmspeed = b.dataset.esspeed; refresh(); }));
-    st.querySelectorAll('[data-dkn]').forEach(b => b.addEventListener('click', () => { dkn = +b.dataset.dkn; refresh(); }));
-    st.querySelectorAll('[data-dk9]').forEach(b => b.addEventListener('click', () => { dk9 = b.dataset.dk9 === '1'; refresh(); }));
-    st.querySelectorAll('[data-dkspeed]').forEach(b => b.addEventListener('click', () => { rmspeed = b.dataset.dkspeed; refresh(); }));
-    st.querySelectorAll('[data-sfn]').forEach(b => b.addEventListener('click', () => { sfn = +b.dataset.sfn; refresh(); }));
-    st.querySelectorAll('[data-sfde]').forEach(b => b.addEventListener('click', () => { sfde = b.dataset.sfde === '1'; refresh(); }));
-    st.querySelectorAll('[data-sfst]').forEach(b => b.addEventListener('click', () => { sfst = b.dataset.sfst === '1'; refresh(); }));
-    st.querySelectorAll('[data-sfr]').forEach(b => b.addEventListener('click', () => { sfr = b.dataset.sfr === '1'; refresh(); }));
-    st.querySelectorAll('[data-sfspeed]').forEach(b => b.addEventListener('click', () => { rmspeed = b.dataset.sfspeed; refresh(); }));
-    st.querySelectorAll('[data-sqmode]').forEach(b => b.addEventListener('click', () => { sqmode = b.dataset.sqmode; refresh(); }));
-    st.querySelectorAll('[data-sqit]').forEach(b => b.addEventListener('click', () => { sqit = b.dataset.sqit === '1'; refresh(); }));
-    st.querySelectorAll('[data-sqgoal]').forEach(b => b.addEventListener('click', () => { sqgoal = +b.dataset.sqgoal; refresh(); }));
-    st.querySelectorAll('[data-sqnap]').forEach(b => b.addEventListener('click', () => { sqnap = b.dataset.sqnap === '1'; refresh(); }));
-    st.querySelectorAll('[data-sqreb]').forEach(b => b.addEventListener('click', () => { sqreb = b.dataset.sqreb === '1'; refresh(); }));
-    st.querySelectorAll('[data-sqas]').forEach(b => b.addEventListener('click', () => { sqas = b.dataset.sqas === '1'; refresh(); }));
-    st.querySelectorAll('[data-sqspeed]').forEach(b => b.addEventListener('click', () => { rmspeed = b.dataset.sqspeed; refresh(); }));
-    st.querySelectorAll('[data-mmn]').forEach(b => b.addEventListener('click', () => { mmn = +b.dataset.mmn; refresh(); }));
-    st.querySelectorAll('[data-mm7]').forEach(b => b.addEventListener('click', () => { mm7 = b.dataset.mm7 === '1'; refresh(); }));
-    st.querySelectorAll('[data-mmace]').forEach(b => b.addEventListener('click', () => { mmace = b.dataset.mmace; refresh(); }));
-    st.querySelectorAll('[data-mmjj]').forEach(b => b.addEventListener('click', () => { mmjj = b.dataset.mmjj === '1'; refresh(); }));
-    st.querySelectorAll('[data-mmmau]').forEach(b => b.addEventListener('click', () => { mmmau = b.dataset.mmmau === '1'; refresh(); }));
-    st.querySelectorAll('[data-mmlim]').forEach(b => b.addEventListener('click', () => { mmlim = +b.dataset.mmlim; refresh(); }));
-    st.querySelectorAll('[data-mmspeed]').forEach(b => b.addEventListener('click', () => { rmspeed = b.dataset.mmspeed; refresh(); }));
-    st.querySelectorAll('[data-skn]').forEach(b => b.addEventListener('click', () => { skn = +b.dataset.skn; refresh(); }));
-    st.querySelectorAll('[data-sksc]').forEach(b => b.addEventListener('click', () => { sksc = b.dataset.sksc; refresh(); }));
-    st.querySelectorAll('[data-sk4]').forEach(b => b.addEventListener('click', () => { sk4 = b.dataset.sk4 === '1'; refresh(); }));
-    st.querySelectorAll('[data-skk]').forEach(b => b.addEventListener('click', () => { skk = b.dataset.skk === '1'; refresh(); }));
-    st.querySelectorAll('[data-skr]').forEach(b => b.addEventListener('click', () => { skr = b.dataset.skr === '1'; refresh(); }));
-    st.querySelectorAll('[data-skspeed]').forEach(b => b.addEventListener('click', () => { rmspeed = b.dataset.skspeed; refresh(); }));
-    st.querySelectorAll('[data-gjn]').forEach(b => b.addEventListener('click', () => { gjn = +b.dataset.gjn; refresh(); }));
-    st.querySelectorAll('[data-gjaid]').forEach(b => b.addEventListener('click', () => { gjaid = b.dataset.gjaid === '1'; refresh(); }));
-    st.querySelectorAll('[data-gjspeed]').forEach(b => b.addEventListener('click', () => { rmspeed = b.dataset.gjspeed; refresh(); }));
-    st.querySelectorAll('[data-scit]').forEach(b => b.addEventListener('click', () => { scit = b.dataset.scit === '1'; refresh(); }));
-    st.querySelectorAll('[data-scgoal]').forEach(b => b.addEventListener('click', () => { scgoal = +b.dataset.scgoal; refresh(); }));
-    st.querySelectorAll('[data-screb]').forEach(b => b.addEventListener('click', () => { screb = b.dataset.screb === '1'; refresh(); }));
-    st.querySelectorAll('[data-scas]').forEach(b => b.addEventListener('click', () => { scas = b.dataset.scas === '1'; refresh(); }));
-    st.querySelectorAll('[data-scspeed]').forEach(b => b.addEventListener('click', () => { rmspeed = b.dataset.scspeed; refresh(); }));
-    st.querySelectorAll('[data-ynlim]').forEach(b => b.addEventListener('click', () => { ynlim = +b.dataset.ynlim; refresh(); }));
-    st.querySelectorAll('[data-ynelim]').forEach(b => b.addEventListener('click', () => { ynelim = +b.dataset.ynelim; refresh(); }));
-    st.querySelectorAll('[data-ynspeed]').forEach(b => b.addEventListener('click', () => { rmspeed = b.dataset.ynspeed; refresh(); }));
-    st.querySelectorAll('[data-rmseuil]').forEach(b => b.addEventListener('click', () => { rmseuil = +b.dataset.rmseuil; refresh(); }));
-    st.querySelectorAll('[data-rmfr]').forEach(b => b.addEventListener('click', () => { rmfr = b.dataset.rmfr === '1'; refresh(); }));
-    st.querySelectorAll('[data-rmjb]').forEach(b => b.addEventListener('click', () => { rmjb = b.dataset.rmjb; refresh(); }));
-    st.querySelectorAll('[data-rmpen]').forEach(b => b.addEventListener('click', () => { rmpen = b.dataset.rmpen === '1'; refresh(); }));
-    st.querySelectorAll('[data-rmgoal]').forEach(b => b.addEventListener('click', () => { rmgoal = +b.dataset.rmgoal; refresh(); }));
-    st.querySelectorAll('[data-rmspeed]').forEach(b => b.addEventListener('click', () => { rmspeed = b.dataset.rmspeed; refresh(); }));
-    st.querySelectorAll('[data-copp]').forEach(b => b.addEventListener('click', () => { copp = b.dataset.copp; refresh(); }));
-    st.querySelectorAll('[data-cfaute]').forEach(b => b.addEventListener('click', () => { cfaute = b.dataset.cfaute; refresh(); }));
-    st.querySelectorAll('[data-cgoal]').forEach(b => b.addEventListener('click', () => { cgoal = +b.dataset.cgoal; refresh(); }));
-    st.querySelectorAll('[data-caif]').forEach(b => b.addEventListener('click', () => { caif = b.dataset.caif; refresh(); }));
-    st.querySelectorAll('[data-cspeed]').forEach(b => b.addEventListener('click', () => { cspeed = b.dataset.cspeed; refresh(); }));
+    // un réglage touché : bouton (data-r + data-i : la ligne et le choix ; data-v : une valeur écrite telle quelle) ou case à cocher
+    $('reglages').addEventListener('click', e => {
+        const b = e.target.closest('button[data-r]');
+        if (!b) return;
+        E[b.dataset.r] = 'v' in b.dataset ? JSON.parse(b.dataset.v) : ligne(JEUX[game], b.dataset.r).choix[+b.dataset.i][0];
+        refresh();
+    });
+    $('reglages').addEventListener('change', e => { if (e.target.matches('input[type=checkbox][data-r]')) E[e.target.dataset.r] = e.target.checked; });
     // prénoms des ordinateurs : enregistrés dès qu'on les tape
     st.querySelectorAll('[data-ai]').forEach(inp => {
         inp.value = aiName0(+inp.dataset.ai);
@@ -2275,19 +1767,16 @@ function showStart() {
         });
     });
     // noms des joueurs : enregistrés dès qu'on les tape
-    st.querySelectorAll('[data-name]').forEach(inp => {
-        inp.value = pname0(+inp.dataset.name);
-        inp.addEventListener('input', () => {
-            const players = OPT.players.map((pl, i) => (i === +inp.dataset.name ? Object.assign({}, pl, { name: cleanName(inp.value) }) : pl));
-            OPT = Object.assign({}, OPT, { players });
-            saveJSON('belote_options', OPT);
-            st.querySelectorAll(`[data-name="${inp.dataset.name}"]`).forEach(o => { if (o !== inp) o.value = inp.value; });
-        });
+    st.addEventListener('input', e => {
+        const inp = e.target.closest('[data-name]');
+        if (!inp) return;
+        const players = OPT.players.map((pl, i) => (i === +inp.dataset.name ? Object.assign({}, pl, { name: cleanName(inp.value) }) : pl));
+        OPT = Object.assign({}, OPT, { players });
+        saveJSON('belote_options', OPT);
     });
-    st.querySelectorAll('[data-winnable]').forEach(b => b.addEventListener('click', () => { winnable = b.dataset.winnable === '1'; refresh(); }));
     $('btn-start-rules').addEventListener('click', () => {
-        const html = rulesForStart(game, { draw, spsuits, cgoal, cfaute, copp, caif, rmseuil, rmgoal, rmfr, rmjb, rmpen, ynlim, ynelim, scgoal, scit, screb, scas, gjn, gjaid, skn, sksc, skk, skr, mm7, mmace, mmjj, mmmau, mmlim, sqmode, sqit, sqgoal, sqnap, sqreb, sqas, sfn, sfde, sfst, sfr, dkn, dk9, eses, esgoal, esbon, ckit, ckgoal, bres, brgoal, trn, trch, trmi, goal, rules });
-        showHelp(html + '<p style="font-size:12px;color:#777">Ces règles tiennent compte des options choisies sur l\'écran de départ.</p>');
+        const d = JEUX[game];
+        showHelp(d.regles(etat(d)) + '<p style="font-size:12px;color:#777">Ces règles tiennent compte des options choisies sur l\'écran de départ.</p>');
     });
     resume.addEventListener('click', () => {
         st.hidden = true;
@@ -2296,136 +1785,18 @@ function showStart() {
         d.reprendre();
     });
     $('btn-start').addEventListener('click', () => {
-        if (game === 'tarot') {
-            OPT = Object.assign({}, OPT, { game, trN: trn, trT: trt, trCh: trch, trMi: trmi, speed: rmspeed });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            trStart({ n: trn, tours: trt, chelem: trch, misere: trmi });
-            return;
-        }
-        if (game === 'bridge') {
-            OPT = Object.assign({}, OPT, { game, bdN: bdn, speed: rmspeed });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            bdStart({ n: bdn });
-            return;
-        }
-        if (game === 'brisca') {
-            OPT = Object.assign({}, OPT, { game, brEs: bres, brGoal: brgoal, speed: rmspeed });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            brStart({ goal: brgoal, es: bres });
-            return;
-        }
-        if (game === 'chkobba') {
-            OPT = Object.assign({}, OPT, { game, ckIt: ckit, ckGoal: ckgoal, speed: rmspeed });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            scStart({ variant: 'chkobba', goal: ckgoal, it: ckit });
-            return;
-        }
-        if (game === 'escoba') {
-            OPT = Object.assign({}, OPT, { game, esEs: eses, esGoal: esgoal, esBonus: esbon, speed: rmspeed });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            scStart({ variant: 'escoba', goal: esgoal, it: eses, bonus: esbon });
-            return;
-        }
-        if (game === 'doppelkopf') {
-            OPT = Object.assign({}, OPT, { game, dkN: dkn, dkNines: dk9, speed: rmspeed });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            dkStart({ n: dkn, nines: dk9 });
-            return;
-        }
-        if (game === 'schafkopf') {
-            OPT = Object.assign({}, OPT, { game, sfN: sfn, sfGerman: sfde, sfStoss: sfst, sfRamsch: sfr, speed: rmspeed });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            sfStart({ n: sfn, german: sfde, stoss: sfst, ramsch: sfr });
-            return;
-        }
-        if (game === 'scopone') {
-            OPT = Object.assign({}, OPT, { game, sqMode: sqmode, sqIt: sqit, sqGoal: sqgoal, sqNapola: sqnap, sqReBello: sqreb, sqAsso: sqas, speed: rmspeed });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            sqStart({ mode: sqmode, it: sqit, goal: sqgoal, napola: sqnap, reBello: sqreb, assoPT: sqas });
-            return;
-        }
-        if (game === 'maumau') {
-            OPT = Object.assign({}, OPT, { game, mmN: mmn, mmCumul7: mm7, mmAce: mmace, mmJJ: mmjj, mmMau: mmmau, mmLimit: mmlim, speed: rmspeed });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            mmStart({ nai: mmn, cumul7: mm7, ace: mmace, jackOnJack: mmjj, mauManual: mmmau, limit: mmlim });
-            return;
-        }
-        if (game === 'skat') {
-            OPT = Object.assign({}, OPT, { game, skN: skn, skScoring: sksc, skFour: sk4, skKontra: skk, skRamsch: skr, speed: rmspeed });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            skStart({ n: skn, scoring: sksc, four: sk4, kontra: skk, ramsch: skr });
-            return;
-        }
-        if (game === 'ganjifa') {
-            OPT = Object.assign({}, OPT, { game, gjN: gjn, gjAid: gjaid, speed: rmspeed });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            gjStart({ n: gjn, aid: gjaid });
-            return;
-        }
-        if (game === 'scopa') {
-            OPT = Object.assign({}, OPT, { game, scIt: scit, scGoal: scgoal, scReBello: screb, scAsso: scas, speed: rmspeed });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            scStart({ goal: scgoal, it: scit, reBello: screb, assoPT: scas });
-            return;
-        }
-        if (game === 'yaniv') {
-            OPT = Object.assign({}, OPT, { game, ynN: ynn, ynLimit: ynlim, ynElim: ynelim, speed: rmspeed });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            ynStart({ n: ynn, limit: ynlim, elim: ynelim });
-            return;
-        }
-        if (game === 'rami') {
-            OPT = Object.assign({}, OPT, { game, rmN: rmn, rmSeuil: rmseuil, rmGoal: rmgoal, speed: rmspeed, rmFranche: rmfr, rmJB: rmjb, rmPen: rmpen });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            rmStart({ n: rmn, seuil: rmseuil, goal: rmgoal, franche: rmfr, jb: rmjb, pen: rmpen });
-            return;
-        }
-        if (game === 'spider') {
-            OPT = Object.assign({}, OPT, { game, spSuits: spsuits });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            spStart({ suits: spsuits });
-            return;
-        }
-        if (game === 'crapette') {
-            OPT = Object.assign({}, OPT, { game, crapVsAI: copp === 'ai', crapFautes: cfaute, crapGoal: cgoal, speed: cspeed, crapAIFautes: caif });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            crStart({});
-            return;
-        }
-        if (game === 'solitaire') {
-            OPT = Object.assign({}, OPT, { game, solDraw: draw, solWinnable: winnable });
-            saveJSON('belote_options', OPT);
-            st.hidden = true;
-            solStart({ draw });
-            return;
-        }
-        OPT = Object.assign({}, OPT, { game, goals, rules: Object.assign({}, rules) });
+        const d = JEUX[game], o = etat(d);
+        // on retient le jeu et ses réglages pour la prochaine fois
+        const memo = { game };
+        for (const r of lignes(d)) if (r.cle && !r.lire) memo[r.cle] = o[r.cle];
+        OPT = Object.assign({}, OPT, memo, d.memoriser ? d.memoriser(o) : {});
         saveJSON('belote_options', OPT);
-        resetMatch(game, goal, rules);
-        saveMatch();
         st.hidden = true;
-        main();
+        d.lancer(o);
     });
     refresh();
     st.hidden = false;
 }
-
 // ---------------- État de la partie ----------------
 const G = {
     players: JSON.parse(JSON.stringify(OPT.players)),
@@ -3990,28 +3361,6 @@ function beloteRulesHTML() {
 }
 
 // Règles d'un jeu vues depuis l'écran de départ, avec les options choisies (l'état de chaque jeu est remis comme avant)
-function rulesForStart(game, o) {
-    const tmp = (obj, patch, fn) => { const old = {}; for (const k in patch) old[k] = obj[k]; Object.assign(obj, patch); try { return fn(); } finally { Object.assign(obj, old); } };
-    if (game === 'solitaire') return tmp(SOL, { draw: o.draw }, solRulesHTML);
-    if (game === 'spider') return tmp(SP, { suits: o.spsuits }, spRulesHTML);
-    if (game === 'crapette') return tmp(CR, { goal: o.cgoal, fautes: o.cfaute, vsAI: o.copp === 'ai', aiFautes: o.caif }, crRulesHTML);
-    if (game === 'rami') return tmp(RM, { seuil: o.rmseuil, goal: o.rmgoal, franche: o.rmfr, jokerBrelan: o.rmjb, pen100: !!o.rmpen }, rmRulesHTML);
-    if (game === 'yaniv') return tmp(YN, { limit: o.ynlim, elim: o.ynelim }, ynRulesHTML);
-    if (game === 'doppelkopf') return tmp(DK, { nDonnes: o.dkn, nines: o.dk9 }, dkRulesHTML);
-    if (game === 'schafkopf') return tmp(SF, { nDonnes: o.sfn, german: o.sfde, stoss: o.sfst, ramschOpt: o.sfr }, sfRulesHTML);
-    if (game === 'scopone') return tmp(SQ, { mode: o.sqmode, it: o.sqit, goal: o.sqgoal, napola: o.sqnap, reBello: o.sqreb, assoPT: o.sqas }, sqRulesHTML);
-    if (game === 'maumau') return tmp(MM, { cumul7: o.mm7, ace: o.mmace, jackOnJack: o.mmjj, mauManual: o.mmmau, limit: o.mmlim }, mmRulesHTML);
-    if (game === 'skat') return tmp(SK, { nDonnes: o.skn, scoring: o.sksc, kontraOpt: o.skk, ramschOpt: o.skr }, skRulesHTML);
-    if (game === 'ganjifa') return tmp(GJ, { nDonnes: o.gjn, aid: o.gjaid }, gjRulesHTML);
-    if (game === 'scopa') return tmp(SC, { variant: 'scopa', es: false, goal: o.scgoal, it: o.scit, reBello: o.screb, assoPT: o.scas }, scRulesHTML);
-    if (game === 'tarot') return tmp(TR, { n: o.trn, opts: { chelem: o.trch, misere: o.trmi } }, trRulesHTML);
-    if (game === 'bridge') return tmp(BD, {}, bdRulesHTML);
-    if (game === 'brisca') return tmp(BR, { goal: o.brgoal, es: o.bres }, brRulesHTML);
-    if (game === 'escoba') return tmp(SC, { variant: 'escoba', es: o.eses, goal: o.esgoal, it: o.eses, bonus: o.esbon }, scRulesHTML);
-    if (game === 'chkobba') return tmp(SC, { variant: 'chkobba', es: false, goal: o.ckgoal, it: o.ckit }, scRulesHTML);
-    return tmp(G, { game, goal: o.goal, rules: Object.assign({}, G.rules, o.rules) }, beloteRulesHTML);
-}
-
 async function showOptions() {
     const sel = (p) => `<select data-p="${p}" class="o-type"><option value="h" ${OPT.players[p].human ? 'selected' : ''}>Humain</option><option value="c" ${!OPT.players[p].human ? 'selected' : ''}>Ordinateur</option></select>`;
     const chk = (p) => `<label><input type="checkbox" data-p="${p}" class="o-vis" ${OPT.players[p].visible ? 'checked' : ''}> cartes visibles</label>`;
@@ -4061,6 +3410,38 @@ $('scorebar').addEventListener('click', e => { if (e.target.closest('.sc')) show
 window.belote = { scoresText, scoresFileName, G, askCoincheAction, legalCards, explainIllegal, aiCard, aiBid, scoreHand, trickWinner, isMaster, height, points, makeDeck, violations: [], opt: () => OPT,
                   findAnnonces, cmpAnnonce, resolveAnnonces, scoreCoinche, handTotal, VARIANTS, annonceSummary };
 
+// Belote et coinche : la nouvelle partie, et les textes des valeurs et des annonces (écran de départ et règles)
+function resetMatch(game, goal, rules) {
+    Object.assign(G, { scores: [0, 0], pat: 0, level: 1, firstWinner: null, dealer: 2, lastWinnerTeam: null,
+                       firstHand: true, deck: makeDeck(), game, goal, rules: Object.assign({}, DEFAULT_RULES, rules || {}), history: [] });
+}
+
+const fmtVals = (table, order) => order.filter(r => table[r]).map(r => `${RNAME[r]} ${table[r]}`).join(' · ');
+const tableTotal = t => 4 * Object.values(t).reduce((a, b) => a + b, 0) + 10;
+
+// Texte des valeurs SA / TA d'une variante (écran de départ et règles)
+function sataHTML(key) {
+    const v = VARIANTS[key] || VARIANTS.officiel;
+    const sa = tableTotal(v.SA), ta = tableTotal(v.TA);
+    return `<b>Sans atout</b> : ${fmtVals(v.SA, RANKS)} — total ${sa}<br>` +
+           `<b>Tout atout</b> : ${fmtVals(v.TA, TRUMP_ORDER)} — total ${ta}<br>` +
+           `À la couleur (♥ ♠ ♦ ♣) : valeurs de la belote, total 162.<br>` +
+           `Contrat chuté : la défense marque ${floor10(sa)} + contrat en SA, ${floor10(ta)} + contrat en TA (160 + contrat à la couleur). ` +
+           `Capot non annoncé : ${floor10(sa) + 90} en SA, ${floor10(ta) + 90} en TA (250 à la couleur), + contrat.`;
+}
+
+// Texte des annonces (écran de départ et règles)
+function annHTML(rules, game, withCheckbox) {
+    if (!rules.annonces) return 'Seule la belote-rebelote (Roi + Dame d\'atout, 20 points) est comptée.';
+    return `<b>Suites</b> (même couleur, ordre 7 8 9 10 V D R A) : tierce 20 · cinquante 50 · cent 100 (5 cartes et plus)<br>` +
+           `<b>Carrés</b> : valets 200 · neuf 150 · as, dix, rois, dames 100 (7 et 8 : rien)` +
+           (game === 'coinche' ? `<br><b>Carrés en sans atout</b> : as 200 · dix 150 · rois, dames, valets 100 (9, 8, 7 : rien)` : '') +
+           `<br>Seule l'équipe qui a la plus forte annonce marque, avec celles de son partenaire. Égalité : la plus haute carte, puis l'annonce à l'atout, sinon personne. ` +
+           `Si le preneur chute, ses annonces vont à la défense.` +
+           (game === 'coinche' ? (withCheckbox
+               ? `<label><input type="checkbox" id="ann-contrat" data-r="annoncesContrat" ${rules.annoncesContrat ? 'checked' : ''}> Les annonces comptent pour réussir le contrat</label>`
+               : `<br>Les annonces ${rules.annoncesContrat ? 'comptent' : 'ne comptent pas'} pour réussir le contrat.`) : '');
+}
 // La belote et la coinche : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 // La belote et la coinche partagent la même partie enregistrée
 const BELOTE_JEU = {
@@ -4073,6 +3454,40 @@ const BELOTE_JEU = {
     garderJeu: true,                                        // « Reprendre » ne change pas le jeu choisi sur l'écran de départ
     test: T => { resetMatch(T.game || 'classique', T.goal || (T.game === 'coinche' ? 1500 : 1000), T.rules); main(); },
 };
+// Les réglages de l'écran de départ : les règles (valeurs SA/TA à la coinche, annonces) sont communes aux deux jeux ; le but de la partie, propre à chacun
+const BELOTE_REGLES = () => Object.assign({}, DEFAULT_RULES, OPT.rules || {});
+const BELOTE_BUTS = () => Object.assign({ classique: 1000, coinche: 1500 }, OPT.goals || {});
+const regleChoisie = o => ({ saTa: o.saTa, annonces: o.annonces, annoncesContrat: o.annoncesContrat });
+function beloteReglages(id) {
+    const but = 'but_' + id;
+    return {
+        reglages: [
+            { visible: () => id === 'coinche', lignes: [
+                { titre: 'Coinche : valeurs Sans atout / Tout atout', cle: 'saTa', choix: [['officiel', 'Officielle'], ['mixte', 'SA off. · TA 258'], ['belote', 'Valeurs belote']],
+                  defaut: 'officiel', lire: () => BELOTE_REGLES().saTa },
+              ], texte: o => sataHTML(o.saTa) },
+            { html: () => `<div class="opt-block">
+        <div class="seg-title">Joueurs <small style="font-weight:400;opacity:.8">(laisser vide = « Joueur 1 », etc.)</small></div>
+        <div class="names-grid">
+            <span class="t0">Équipe 1/3</span><input data-name="0" maxlength="12" placeholder="Joueur 1 (en bas)"><input data-name="2" maxlength="12" placeholder="Joueur 3 (en face)">
+            <span class="t1">Équipe 2/4</span><input data-name="1" maxlength="12" placeholder="Joueur 2 (à droite)"><input data-name="3" maxlength="12" placeholder="Joueur 4 (à gauche)">
+        </div>
+    </div>` },
+            { lignes: [
+                { titre: 'Annonces', cle: 'annonces', choix: [[false, 'Sans annonces'], [true, 'Avec annonces']], defaut: false, lire: () => BELOTE_REGLES().annonces },
+              ], cles: [{ cle: 'annoncesContrat', lire: () => BELOTE_REGLES().annoncesContrat }],
+              texte: o => annHTML(regleChoisie(o), id, true) },
+            { cles: [{ cle: but, choix: [[1000], [1500], [2000]], defaut: id === 'coinche' ? 1500 : 1000, lire: () => BELOTE_BUTS()[id] }],
+              html: o => '<div class="goals"><span>Partie en</span>' +
+                  [1000, 1500, 2000].map((g, k) => `<button class="goal-btn${o[but] === g ? ' sel' : ''}" data-r="${but}" data-i="${k}">${g}</button>`).join('') + '</div>' },
+        ],
+        // on retient les règles et le but de chaque jeu
+        memoriser: o => ({ goals: Object.assign(BELOTE_BUTS(), o.but_classique ? { classique: o.but_classique } : {}, o.but_coinche ? { coinche: o.but_coinche } : {}),
+                           rules: regleChoisie(o) }),
+        lancer: o => { resetMatch(id, o[but], regleChoisie(o)); saveMatch(); main(); },
+        regles: o => avecTemp(G, { game: id, goal: o[but], rules: Object.assign({}, G.rules, regleChoisie(o)) }, beloteRulesHTML),
+    };
+}
 declareJeu(Object.assign({
     id: 'classique',
     nom: 'Belote classique',
@@ -4080,7 +3495,7 @@ declareJeu(Object.assign({
     sous: 'à 4, par équipes',
     desc: 'La belote classique : une carte est retournée, on prend à sa couleur ou on passe, puis 2e tour.',
     origine: `Jeu français du début du XX<sup>e</sup> siècle, descendant du klaverjas des Pays-Bas. Ses premières règles sont publiées à Paris ; on le joue au Puy dès 1923, à Strasbourg en 1936, puis dans toute la France. Le nom viendrait de « bel atout » (on l'a longtemps écrit « belotte »).`,
-}, BELOTE_JEU));
+}, BELOTE_JEU, beloteReglages('classique')));
 declareJeu(Object.assign({
     id: 'coinche',
     nom: 'Belote coinchée',
@@ -4088,7 +3503,7 @@ declareJeu(Object.assign({
     sous: 'à 4, enchères',
     desc: 'Enchères de 80 à 160 ou capot, sans atout et tout atout, coinche et surcoinche.',
     origine: `Variante de la belote où l'atout se gagne aux enchères, comme au bridge : d'où son autre nom, « belote bridgée ». On l'appelle aussi belote contrée.`,
-}, BELOTE_JEU));
+}, BELOTE_JEU, beloteReglages('coinche')));
 // =====================================================================
 // TAROT (règles FFT) : 3, 4 ou 5 joueurs, toi contre l'ordinateur ; on joue dans le sens inverse des aiguilles d'une montre
 // Places dans l'ordre du jeu : 0 toi (en bas), 1 à ta droite, … , n-1 à ta gauche
@@ -5125,6 +4540,26 @@ declareJeu({
     reprise: s => `Reprendre le tarot à ${s.n} · donne ${Math.min(s.deals + (s.over ? 0 : 1), s.tours * s.n)}/${s.tours * s.n} · toi ${s.scores[0]}`,
     enregistree: s => `Tarot à ${s.n} enregistré : donne ${Math.min(s.deals + (s.over ? 0 : 1), s.tours * s.n)}/${s.tours * s.n}, toi <b>${s.scores[0]}</b>.`,
     reprendre: () => trStart({ resume: true }),
+    ordis: o => o.trN - 1,
+    reglages: [{
+        lignes: [
+            { titre: 'Tarot : nombre de joueurs', cle: 'trN', choix: [[3, '3 joueurs'], [4, '4 joueurs'], [5, '5 joueurs']], defaut: 4 },
+            TON_NOM,
+            { titre: 'Durée de la partie <small style="font-weight:400">(un tour de table : chacun donne une fois)</small>', cle: 'trT', choix: [1, 2, 3].map(k => [k, o => `${k} tour${k > 1 ? 's' : ''}<br><small style="font-weight:500">${o.trN * k} donnes</small>`]), defaut: 2 },
+            { titre: 'Chelem annoncé (règle FFT)', cle: 'trCh', choix: [[true, 'Oui'], [false, 'Non']], defaut: true },
+            { titre: 'Misères d\'atouts et d\'honneurs (variante, hors FFT)', cle: 'trMi', choix: [[false, 'Non'], [true, 'Oui']], defaut: false },
+            VITESSE,
+        ],
+        texte: o => {
+            const trst = loadJSON('tarot_stats', null) || {};
+            return `Toi contre ${o.trN - 1} ordinateurs, ${o.trN * o.trT} donnes (${o.trT} tour${o.trT > 1 ? 's' : ''} de table). ${({ 3: 24, 4: 18, 5: 15 })[o.trN]} cartes chacun, ${o.trN === 5 ? 3 : 6} au chien` +
+                `${o.trN === 5 ? ", et le preneur appelle un Roi pour se choisir un partenaire secret" : ''}. Règles FFT : Petite, Garde, Garde sans, Garde contre ; poignées, petit au bout${o.trCh ? ', chelem annoncé' : ''}${o.trMi ? ' ; et la variante des misères' : ''}.` +
+                (trst.donnes ? `<br><b>Tes résultats</b> : ${trst.reussies || 0} prise${trst.reussies > 1 ? 's' : ''} réussie${trst.reussies > 1 ? 's' : ''} sur ${trst.prises || 0}` +
+                              (trst.parties ? ` · ${trst.gagnees || 0} partie${trst.gagnees > 1 ? 's' : ''} gagnée${trst.gagnees > 1 ? 's' : ''} sur ${trst.parties}` : '') : '');
+        },
+    }],
+    lancer: o => trStart({ n: o.trN, tours: o.trT, chelem: o.trCh, misere: o.trMi }),
+    regles: o => avecTemp(TR, { n: o.trN, opts: { chelem: o.trCh, misere: o.trMi } }, trRulesHTML),
     test: T => trStart({ n: T.n || 4, tours: T.tours || 2, chelem: T.chelem !== false, misere: !!T.misere }),
 });
 // =====================================================================
@@ -6883,6 +6318,22 @@ declareJeu({
     reprise: s => `Reprendre le bridge · donne ${Math.min(s.done + (s.over ? 0 : 1), s.nBoards)}/${s.nBoards} · Vous ${s.scores[0]} – ${s.scores[1]} Eux`,
     enregistree: s => `Bridge enregistré : donne ${Math.min(s.done + (s.over ? 0 : 1), s.nBoards)}/${s.nBoards}, vous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>.`,
     reprendre: () => bdStart({ resume: true }),
+    reglages: [{
+        lignes: [
+            { titre: 'Bridge : nombre de donnes', cle: 'bdN', choix: [[4, '4 donnes'], [8, '8 donnes'], [16, '16 donnes']], defaut: 8 },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => {
+            const bdst = loadJSON('bridge_stats', null) || {};
+            return `Toi et Nord contre Ouest et Est, ${o.bdN} donnes en marque de tournoi (la vulnérabilité change à chaque donne). Système SEF : majeure cinquième, 1SA 15-17, Stayman, Texas, Blackwood. ` +
+                'Touche une enchère pour voir son sens ; quand ton camp a le contrat, tu joues aussi la main de Nord.' +
+                (bdst.donnes ? `<br><b>Tes résultats</b> : ${bdst.positives || 0} donne${bdst.positives > 1 ? 's' : ''} positive${bdst.positives > 1 ? 's' : ''} sur ${bdst.donnes}` +
+                              (bdst.joues ? ` · ${bdst.reussis || 0} contrat${bdst.reussis > 1 ? 's' : ''} réussi${bdst.reussis > 1 ? 's' : ''} sur ${bdst.joues}` : '') : '');
+        },
+    }],
+    lancer: o => bdStart({ n: o.bdN }),
+    regles: o => avecTemp(BD, {}, bdRulesHTML),
     test: T => bdStart({ n: T.n || 8 }),
 });
 // =====================================================================
@@ -8057,6 +7508,29 @@ declareJeu({
     reprise: s => `Reprendre le Skat · donne ${s.manche} · ${s.scores.map((x, i) => (i ? 'O' + i : 'Toi') + ' ' + x).join(' – ')}`,
     enregistree: s => `Skat enregistré : donne ${s.manche}, ${s.scores.map((x, i) => (i ? 'O' + i : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
     reprendre: () => skStart({ resume: true }),
+    ordis: () => 2,
+    reglages: [{
+        lignes: [
+            { titre: 'Skat : partie en', cle: 'skN', choix: [[9, '9 donnes'], [18, '18 donnes'], [36, '36 donnes']], defaut: 18 },
+            TON_NOM,
+            { titre: 'Décompte', cle: 'skScoring', choix: [['off', 'Officiel'], ['sf', 'Tournoi (±50)']], defaut: 'off' },
+            { titre: 'Cartes', cle: 'skFour', choix: [[false, 'Classiques'], [true, '4 couleurs (tournoi)']], defaut: false },
+            { titre: 'Kontra et Re (doubler la mise)', cle: 'skKontra', choix: [[false, 'Non'], [true, 'Oui']], defaut: false },
+            { titre: 'Si tout le monde passe', cle: 'skRamsch', choix: [[false, 'On redonne (règle officielle)'], [true, 'Ramsch (variante)']], defaut: false },
+            VITESSE,
+        ],
+        texte: o => {
+            const skst = skStats();
+            return `Contre 2 ordinateurs. ` + (o.skScoring === 'sf' ? 'Décompte de tournoi : un jeu gagné rapporte sa valeur + 50 ; perdu, il coûte 2 fois sa valeur + 50, et chaque adversaire marque 40.'
+                : 'Décompte officiel : un jeu gagné rapporte sa valeur ; perdu, il coûte 2 fois sa valeur.') + (o.skFour ? ' Cartes 4 couleurs : ♣ noir, ♠ vert, ♥ rouge, ♦ orange.' : '') +
+                (o.skKontra ? ' Kontra : un adversaire du déclarant peut doubler le score avant sa première carte ; le déclarant peut répondre Re (× 4).' : '') +
+                (o.skRamsch ? ' Si tout le monde passe : Ramsch, chacun pour soi, celui qui prend le plus de points les perd.' : '') +
+                (skst.joues || skst.parties ? `<br><b>Tes résultats</b> : ${skst.gagnes} jeu${skst.gagnes > 1 ? 'x' : ''} gagné${skst.gagnes > 1 ? 's' : ''} sur ${skst.joues}` +
+                              (skst.parties ? ` · ${skst.partiesGagnees} partie${skst.partiesGagnees > 1 ? 's' : ''} sur ${skst.parties}` : '') : '');
+        },
+    }],
+    lancer: o => skStart({ n: o.skN, scoring: o.skScoring, four: o.skFour, kontra: o.skKontra, ramsch: o.skRamsch }),
+    regles: o => avecTemp(SK, { nDonnes: o.skN, scoring: o.skScoring, kontraOpt: o.skKontra, ramschOpt: o.skRamsch }, skRulesHTML),
     test: T => skStart({ n: T.n || 18, scoring: T.scoring, four: T.four, kontra: T.kontra, ramsch: T.ramsch }),
 });
 // =====================================================================
@@ -9029,6 +8503,27 @@ declareJeu({
     reprise: s => `Reprendre le Schafkopf · donne ${s.manche}/${s.nDonnes} · ${s.scores.map((x, i) => (i ? ['', 'G', 'F', 'D'][i] : 'Toi') + ' ' + x).join(' – ')}`,
     enregistree: s => `Schafkopf enregistré : donne ${s.manche}/${s.nDonnes}, ${s.scores.map((x, i) => (i ? ['', 'gauche', 'face', 'droite'][i] : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
     reprendre: () => sfStart({ resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Schafkopf : partie en', cle: 'sfN', choix: [[8, '8 donnes'], [16, '16 donnes'], [24, '24 donnes']], defaut: 16 },
+            TON_NOM,
+            { titre: 'Cartes', cle: 'sfGerman', choix: [[false, 'Françaises (Dame = Ober, Valet = Unter)'], [true, 'Allemandes (bavaroises)']], defaut: false },
+            { titre: 'Stoß et Re (doubler la mise)', cle: 'sfStoss', choix: [[false, 'Non'], [true, 'Oui']], defaut: true },
+            { titre: 'Si tout le monde passe', cle: 'sfRamsch', choix: [[false, 'On redonne (règle officielle)'], [true, 'Ramsch (variante)']], defaut: false },
+            VITESSE,
+        ],
+        texte: o => {
+            const sfst2 = sfStats();
+            return `Contre 3 ordinateurs, 8 cartes chacun. Sauspiel (on appelle un As : 2 contre 2) 10, Wenz et Solo (seul contre 3) 50 ; + Schneider, Schwarz et Laufende. ` +
+                (o.sfGerman ? 'Cartes bavaroises : glands, feuilles, cœurs, grelots ; Ober, Unter, König.' : 'Cartes françaises : la Dame fait l\'Ober, le Valet l\'Unter ; trèfle = glands, pique = feuilles, carreau = grelots.') +
+                (o.sfStoss ? ' Stoß : un défenseur peut doubler, le joueur répondre Re (× 4).' : '') + (o.sfRamsch ? ' Si tout le monde passe : Ramsch, celui qui ramasse le plus de points perd.' : '') +
+                (sfst2.joues || sfst2.parties ? `<br><b>Tes résultats</b> : ${sfst2.gagnes} jeu${sfst2.gagnes > 1 ? 'x' : ''} gagné${sfst2.gagnes > 1 ? 's' : ''} sur ${sfst2.joues}` +
+                              (sfst2.parties ? ` · ${sfst2.partiesGagnees} partie${sfst2.partiesGagnees > 1 ? 's' : ''} sur ${sfst2.parties}` : '') : '');
+        },
+    }],
+    lancer: o => sfStart({ n: o.sfN, german: o.sfGerman, stoss: o.sfStoss, ramsch: o.sfRamsch }),
+    regles: o => avecTemp(SF, { nDonnes: o.sfN, german: o.sfGerman, stoss: o.sfStoss, ramschOpt: o.sfRamsch }, sfRulesHTML),
     test: T => sfStart({ n: T.n || 16, german: T.german, stoss: T.stoss !== false, ramsch: T.ramsch }),
 });
 // =====================================================================
@@ -9978,6 +9473,24 @@ declareJeu({
     reprise: s => `Reprendre le Doppelkopf · donne ${s.manche}/${s.nDonnes} · ${s.scores.map((x, i) => (i ? ['', 'G', 'F', 'D'][i] : 'Toi') + ' ' + x).join(' – ')}`,
     enregistree: s => `Doppelkopf enregistré : donne ${s.manche}/${s.nDonnes}, ${s.scores.map((x, i) => (i ? ['', 'gauche', 'face', 'droite'][i] : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
     reprendre: () => dkStart({ resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Doppelkopf : partie en', cle: 'dkN', choix: [[8, '8 donnes'], [12, '12 donnes'], [24, '24 donnes']], defaut: 12 },
+            TON_NOM,
+            { titre: 'Cartes', cle: 'dkNines', choix: [[true, '48 cartes, avec les 9 (règle officielle)'], [false, '40 cartes, sans les 9']], defaut: true },
+            VITESSE,
+        ],
+        texte: o => {
+            const dks = dkStats();
+            return `Contre 3 ordinateurs, ${o.dkNines ? '12' : '10'} cartes chacun. Les deux Dames de trèfle (Re) contre les deux autres (Kontra) ; Re gagne avec 121 points sur 240. ` +
+                'Annonces « Re » / « Kontra » et « keine 90, 60, 30, schwarz », Hochzeit, Solos ; Fuchs, Doppelkopf et Karlchen.' +
+                (dks.donnes ? `<br><b>Tes résultats</b> : ${dks.gagnees} donne${dks.gagnees > 1 ? 's' : ''} gagnée${dks.gagnees > 1 ? 's' : ''} sur ${dks.donnes}` +
+                              (dks.parties ? ` · ${dks.partiesGagnees} partie${dks.partiesGagnees > 1 ? 's' : ''} sur ${dks.parties}` : '') : '');
+        },
+    }],
+    lancer: o => dkStart({ n: o.dkN, nines: o.dkNines }),
+    regles: o => avecTemp(DK, { nDonnes: o.dkN, nines: o.dkNines }, dkRulesHTML),
     test: T => dkStart({ n: T.n || 12, nines: T.nines !== false }),
 });
 // =====================================================================
@@ -10580,6 +10093,23 @@ declareJeu({
     reprise: s => `Reprendre le Ganjifa · donne ${s.manche} · ${s.scores.map((x, i) => (i ? 'O' + i : 'Toi') + ' ' + (x > 0 ? '+' : '') + x).join(' – ')}`,
     enregistree: s => `Ganjifa enregistré : donne ${s.manche}, ${s.scores.map((x, i) => (i ? 'O' + i : 'toi') + ' <b>' + (x > 0 ? '+' : '') + x + '</b>').join(' – ')}.`,
     reprendre: () => gjStart({ resume: true }),
+    ordis: () => 2,
+    reglages: [{
+        lignes: [
+            { titre: 'Ganjifa : partie en', cle: 'gjN', choix: [[2, '2 donnes'], [4, '4 donnes'], [6, '6 donnes']], defaut: 4 },
+            TON_NOM,
+            { titre: 'Aide mémoire', cle: 'gjAid', choix: [[true, 'Maîtresses en évidence'], [false, 'Sans aide']], defaut: true },
+            VITESSE,
+        ],
+        texte: o => {
+            const gjst = gjStats(), jour = gjDayLead() === 'O';
+            return `Contre 2 ordinateurs, 32 cartes chacun. En ce moment c'est ${jour ? 'le jour : le Roi des Soleils' : 'la nuit : le Roi des Lunes'} qui ouvre. ` +
+                (o.gjAid ? 'Tes cartes maîtresses sont entourées d\'or, et le menu montre les cartes encore en jeu.' : 'Sans aide : il faut retenir les cartes tombées pour savoir lesquelles sont maîtresses.') +
+                resultatsHTML(gjst);
+        },
+    }],
+    lancer: o => gjStart({ n: o.gjN, aid: o.gjAid }),
+    regles: o => avecTemp(GJ, { nDonnes: o.gjN, aid: o.gjAid }, gjRulesHTML),
     test: T => gjStart({ n: T.n || 4, aid: T.aid !== false }),
 });
 // =====================================================================
@@ -11016,6 +10546,23 @@ declareJeu({
     reprise: s => `Reprendre la Brisca · donne ${s.manche} · Toi ${s.scores[0]} – ${s.scores[1]} Ordi`,
     enregistree: s => `Brisca enregistrée : donne ${s.manche}, toi <b>${s.scores[0]}</b> – ordi <b>${s.scores[1]}</b>.`,
     reprendre: () => brStart({ resume: true }),
+    ordis: () => 1,
+    reglages: [{
+        lignes: [
+            { titre: 'Brisca : cartes', cle: 'brEs', choix: [[true, 'Espagnoles'], [false, 'Françaises']], defaut: true },
+            TON_NOM,
+            { titre: 'La partie se gagne en', cle: 'brGoal', choix: [[2, '2 donnes'], [3, '3 donnes'], [4, '4 donnes']], defaut: 2 },
+            VITESSE,
+        ],
+        texte: o => {
+            const brst = loadJSON('brisca_stats', null) || {};
+            return (o.brEs ? 'Oros, copas, espadas, bastos ; As, 2 à 7, Sota, Caballo, Rey.' : 'Jeu français sans 8, 9, 10 : carreau = oros, cœur = copas, pique = espadas, trèfle = bastos.') +
+                ` Ordre : As, 3, ${o.brEs ? 'Rey, Caballo, Sota' : 'Roi, Dame, Valet'}, 7 à 2. Points : As 11, 3 = 10, ${o.brEs ? 'Rey 4, Caballo 3, Sota 2' : 'Roi 4, Dame 3, Valet 2'} ; 61 pour gagner la donne. Partie au meilleur des ${2 * o.brGoal - 1} donnes.` +
+                resultatsHTML(brst);
+        },
+    }],
+    lancer: o => brStart({ goal: o.brGoal, es: o.brEs }),
+    regles: o => avecTemp(BR, { goal: o.brGoal, es: o.brEs }, brRulesHTML),
     test: T => brStart({ goal: T.goal || 2, es: T.es !== false }),
 });
 // =====================================================================
@@ -11953,6 +11500,30 @@ declareJeu({
     reprise: s => `Reprendre le Rami · manche ${s.manche} · ${s.scores.map((x, i) => (i ? 'O' + i : 'Toi') + ' ' + x).join(' – ')}`,
     enregistree: s => `Rami enregistré : manche ${s.manche}, ${s.scores.map((x, i) => (i ? 'O' + i : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
     reprendre: () => rmStart({ resume: true }),
+    ordis: o => o.rmN - 1,
+    reglages: [{
+        lignes: [
+            { titre: 'Rami : adversaires', cle: 'rmN', choix: [[2, '1 ordi'], [3, '2 ordis'], [4, '3 ordis'], [5, '4 ordis']], defaut: 2 },
+            TON_NOM,
+            { titre: 'Première pose', cle: 'rmSeuil', choix: [[51, 'Au moins 51 points'], [0, 'Sans minimum']], defaut: 51 },
+            { titre: 'Tierce franche (suite sans joker) dans la première pose', cle: 'rmFranche', choix: [[true, 'Obligatoire'], [false, 'Pas obligatoire']], defaut: true },
+            { titre: 'Récupérer le joker d\'un brelan', cle: 'rmJB', choix: [['deux', 'Avec les 2 cartes manquantes'], ['une', 'Avec 1 seule carte']], defaut: 'deux' },
+            { titre: 'Joueur qui n\'a rien posé à la fin de la manche', cle: 'rmPen', choix: [[false, 'Il compte ses cartes'], [true, '100 points d\'office']], defaut: false },
+            { titre: 'La partie s\'arrête à', cle: 'rmGoal', choix: [[300, '300 points'], [500, '500 points'], [1000, '1000 points']], defaut: 500 },
+            VITESSE,
+        ],
+        texte: o => {
+            const rs = rmStats();
+            return `${o.rmN - 1} ordinateur${o.rmN > 2 ? 's' : ''} contre toi. ` +
+                (o.rmSeuil ? 'Ta première pose doit faire au moins 51 points d\'un coup' : 'Tu peux ouvrir avec une seule combinaison') +
+                (o.rmFranche ? ', avec une tierce franche (suite d\'au moins 3 cartes sans joker).' : '.') +
+                ` Le plus petit total gagne quand quelqu'un atteint ${o.rmGoal} points.` +
+                (o.rmPen ? ' Qui n\'a rien posé marque 100 points d\'office (200 en cas de rami sec).' : ' En fin de manche, chacun compte les cartes qui lui restent.') +
+                resultatsHTML(rs, 'manche');
+        },
+    }],
+    lancer: o => rmStart({ n: o.rmN, seuil: o.rmSeuil, goal: o.rmGoal, franche: o.rmFranche, jb: o.rmJB, pen: o.rmPen }),
+    regles: o => avecTemp(RM, { seuil: o.rmSeuil, goal: o.rmGoal, franche: o.rmFranche, jokerBrelan: o.rmJB, pen100: !!o.rmPen }, rmRulesHTML),
     test: T => rmStart({ n: T.n || 2, seuil: T.seuil === undefined ? 51 : T.seuil, goal: T.goal || 500, franche: T.franche, jb: T.jb, pen: T.pen }),
 });
 // =====================================================================
@@ -12480,6 +12051,25 @@ declareJeu({
     reprise: s => `Reprendre le Yaniv · manche ${s.manche} · ${s.scores.map((x, i) => (i ? 'O' + i : 'Toi') + ' ' + x).join(' – ')}`,
     enregistree: s => `Yaniv enregistré : manche ${s.manche}, ${s.scores.map((x, i) => (i ? 'O' + i : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
     reprendre: () => ynStart({ resume: true }),
+    ordis: o => o.ynN - 1,
+    reglages: [{
+        lignes: [
+            { titre: 'Yaniv : adversaires', cle: 'ynN', choix: [[2, '1 ordi'], [3, '2 ordis'], [4, '3 ordis'], [5, '4 ordis']], defaut: 3 },
+            TON_NOM,
+            { titre: 'On peut annoncer « Yaniv ! » avec', cle: 'ynLimit', choix: [[7, '7 points ou moins'], [5, '5 points ou moins']], defaut: 7 },
+            { titre: 'Éliminé au-delà de', cle: 'ynElim', choix: [[100, '100 points'], [200, '200 points']], defaut: 200 },
+            VITESSE,
+        ],
+        texte: o => {
+            const ys = ynStats();
+            return `Joker 0, As 1, figures 10. Si quelqu'un a autant ou moins que celui qui annonce : « Assaf ! », +30 pour l'annonceur. ` +
+                `Score pile à 100 : retour à 50${o.ynElim >= 200 ? ', pile à 200 : retour à 100' : ''}.` +
+                (ys.parties || ys.annonces ? `<br><b>Tes résultats</b> : ${ys.reussies} Yaniv réussi${ys.reussies > 1 ? 's' : ''} sur ${ys.annonces}` +
+                              (ys.parties ? ` · ${ys.partiesGagnees} partie${ys.partiesGagnees > 1 ? 's' : ''} gagnée${ys.partiesGagnees > 1 ? 's' : ''} sur ${ys.parties}` : '') : '');
+        },
+    }],
+    lancer: o => ynStart({ n: o.ynN, limit: o.ynLimit, elim: o.ynElim }),
+    regles: o => avecTemp(YN, { limit: o.ynLimit, elim: o.ynElim }, ynRulesHTML),
     test: T => ynStart({ n: T.n || 3, limit: T.limit || 7, elim: T.elim || 200 }),
 });
 // =====================================================================
@@ -12988,6 +12578,29 @@ declareJeu({
     reprise: s => `Reprendre le Mau-Mau · manche ${s.manche} · ${s.scores.map((x, i) => (i ? 'O' + i : 'Toi') + ' ' + x).join(' – ')}`,
     enregistree: s => `Mau-Mau enregistré : manche ${s.manche}, ${s.scores.map((x, i) => (i ? 'O' + i : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
     reprendre: () => mmStart({ resume: true }),
+    ordis: o => o.mmN,
+    reglages: [{
+        lignes: [
+            { titre: 'Mau-Mau : adversaires', cle: 'mmN', choix: [[1, '1 ordi'], [2, '2 ordis'], [3, '3 ordis'], [4, '4 ordis']], defaut: 2 },
+            TON_NOM,
+            { titre: 'Le 7', cle: 'mmCumul7', choix: [[true, 'On peut répondre par un 7 (2, 4, 6…)'], [false, 'On pioche 2, c\'est tout']], defaut: true },
+            { titre: 'L\'As', cle: 'mmAce', choix: [['again', 'On rejoue'], ['normal', 'Carte normale']], defaut: 'again' },
+            { titre: 'Valet sur Valet', cle: 'mmJJ', choix: [[true, 'Permis'], [false, 'Interdit']], defaut: true },
+            { titre: '« Mau ! » à l\'avant-dernière carte', cle: 'mmMau', choix: [[false, 'Automatique'], [true, 'À dire soi-même (sinon 1 carte)']], defaut: false },
+            { titre: 'Fin de la partie à', cle: 'mmLimit', choix: [[100, '100 points'], [200, '200 points']], defaut: 100 },
+            VITESSE,
+        ],
+        texte: o => {
+            const mms = mmStats();
+            return `32 cartes, 5 chacun. 8 : le suivant passe son tour. Valet : joker, on choisit la couleur. ` +
+                (o.mmCumul7 ? '7 : le suivant pioche 2 cartes, sauf s\'il répond par un 7 (alors 4, puis 6…). ' : '7 : le suivant pioche 2 cartes. ') +
+                (o.mmAce === 'again' ? 'As : on rejoue aussitôt. ' : '') + (o.mmJJ ? '' : 'Pas de Valet sur un Valet. ') +
+                `Les perdants comptent leurs cartes (Valet 20, As 11…) ; à ${o.mmLimit} points, le plus petit total gagne.` +
+                resultatsHTML(mms, 'manche');
+        },
+    }],
+    lancer: o => mmStart({ nai: o.mmN, cumul7: o.mmCumul7, ace: o.mmAce, jackOnJack: o.mmJJ, mauManual: o.mmMau, limit: o.mmLimit }),
+    regles: o => avecTemp(MM, { cumul7: o.mmCumul7, ace: o.mmAce, jackOnJack: o.mmJJ, mauManual: o.mmMau, limit: o.mmLimit }, mmRulesHTML),
     test: T => mmStart({ nai: T.n || 2, cumul7: T.cumul7, ace: T.ace, jackOnJack: T.jackOnJack, mauManual: T.mauManual, limit: T.limit || 100 }),
 });
 // =====================================================================
@@ -13593,6 +13206,23 @@ declareJeu({
     reprise: s => `Reprendre la Chkobba · donne ${s.manche} · Toi ${s.scores[0]} – ${s.scores[1]} Ordi`,
     enregistree: s => `Chkobba enregistrée : donne ${s.manche}, toi <b>${s.scores[0]}</b> – ordi <b>${s.scores[1]}</b>.`,
     reprendre: () => scStart({ variant: 'chkobba', resume: true }),
+    ordis: () => 1,
+    reglages: [{
+        lignes: [
+            { titre: 'Chkobba : cartes', cle: 'ckIt', choix: [[false, 'Françaises (comme à Tunis)'], [true, 'Italiennes']], defaut: false },
+            TON_NOM,
+            { titre: 'Partie en', cle: 'ckGoal', choix: [[11, '11 points'], [21, '21 points'], [31, '31 points']], defaut: 21 },
+            VITESSE,
+        ],
+        texte: o => {
+            const cks = loadJSON('chkobba_stats', null) || {};
+            return (o.ckIt ? 'Deniers, coupes, épées, bâtons ; Valet 8, Cavalier 9, Roi 10.' : 'Jeu français sans 8, 9, 10 : As 1, 2 à 7, Dame 8, Valet 9, Roi 10.') +
+                ` Points : karta (cartes), dinari (${o.ckIt ? 'deniers' : 'carreaux'}), haya (7 de ${o.ckIt ? 'deniers' : 'carreau'}), bermila (les 7), et 1 par chkobba.` +
+                resultatsHTML(cks);
+        },
+    }],
+    lancer: o => scStart({ variant: 'chkobba', goal: o.ckGoal, it: o.ckIt }),
+    regles: o => avecTemp(SC, { variant: 'chkobba', es: false, goal: o.ckGoal, it: o.ckIt }, scRulesHTML),
     test: T => scStart({ variant: 'chkobba', goal: T.goal || 21, it: !!T.it }),
 });
 declareJeu({
@@ -13608,6 +13238,24 @@ declareJeu({
     reprise: s => `Reprendre l'Escoba · donne ${s.manche} · Toi ${s.scores[0]} – ${s.scores[1]} Ordi`,
     enregistree: s => `Escoba enregistrée : donne ${s.manche}, toi <b>${s.scores[0]}</b> – ordi <b>${s.scores[1]}</b>.`,
     reprendre: () => scStart({ variant: 'escoba', resume: true }),
+    ordis: () => 1,
+    reglages: [{
+        lignes: [
+            { titre: 'Escoba : cartes', cle: 'esEs', choix: [[true, 'Espagnoles'], [false, 'Françaises']], defaut: true },
+            TON_NOM,
+            { titre: 'Partie en', cle: 'esGoal', choix: [[15, '15 points'], [21, '21 points']], defaut: 21 },
+            { titre: 'Points en plus (tous les oros, les quatre 7)', cle: 'esBonus', choix: [[true, 'Oui'], [false, 'Non']], defaut: true },
+            VITESSE,
+        ],
+        texte: o => {
+            const ess = loadJSON('escoba_stats', null) || {};
+            return (o.esEs ? 'Oros, copas, espadas, bastos ; As 1, 2 à 7, Sota 8, Caballo 9, Rey 10.' : 'Jeu français sans 8, 9, 10 : carreau = oros ; Valet 8, Dame 9, Roi 10.') +
+                ` Ta carte prend les cartes qui font 15 avec elle. Points : cartes, ${o.esEs ? 'oros' : 'carreaux'}, 7 d'${o.esEs ? 'oros' : 'carreau'}, setenta, et 1 par escoba${o.esBonus ? ` ; tous les ${o.esEs ? 'oros' : 'carreaux'} ou les quatre 7 rapportent 1 point de plus` : ''}.` +
+                resultatsHTML(ess);
+        },
+    }],
+    lancer: o => scStart({ variant: 'escoba', goal: o.esGoal, it: o.esEs, bonus: o.esBonus }),
+    regles: o => avecTemp(SC, { variant: 'escoba', es: o.esEs, goal: o.esGoal, it: o.esEs, bonus: o.esBonus }, scRulesHTML),
     test: T => scStart({ variant: 'escoba', goal: T.goal || 21, it: T.it !== false, bonus: T.bonus !== false }),
 });
 declareJeu({
@@ -13623,6 +13271,25 @@ declareJeu({
     reprise: s => `Reprendre la Scopa · donne ${s.manche} · Toi ${s.scores[0]} – ${s.scores[1]} Ordi`,
     enregistree: s => `Scopa enregistrée : donne ${s.manche}, toi <b>${s.scores[0]}</b> – ordi <b>${s.scores[1]}</b>.`,
     reprendre: () => scStart({ resume: true }),
+    ordis: () => 1,
+    reglages: [{
+        lignes: [
+            { titre: 'Scopa : cartes', cle: 'scIt', choix: [[true, 'Italiennes'], [false, 'Françaises']], defaut: true },
+            TON_NOM,
+            { titre: 'Partie en', cle: 'scGoal', choix: [[11, '11 points'], [21, '21 points']], defaut: 11 },
+            { titre: 'Variantes', cle: 'scReBello', choix: [[false, 'Sans re bello'], [true, 'Avec re bello']], defaut: false },
+            { cle: 'scAsso', choix: [[false, 'As normal'], [true, 'L\'As prend toute la table']], defaut: false },
+            VITESSE,
+        ],
+        texte: o => {
+            const scst = scStats();
+            return (o.scIt ? 'Deniers, coupes, épées, bâtons ; As 1, 2 à 7, Valet 8, Cavalier 9, Roi 10.' : 'Jeu français sans 8, 9, 10 : carreau = deniers ; Valet 8, Dame 9, Roi 10.') +
+                ` Points : cartes, ${o.scIt ? 'deniers' : 'carreaux'}, settebello (7 de ${o.scIt ? 'deniers' : 'carreau'})${o.scReBello ? `, re bello (Roi de ${o.scIt ? 'deniers' : 'carreau'})` : ''}, primiera, et 1 par scopa.` + (o.scAsso ? ' Un As ramasse toute la table s\'il n\'y a pas d\'As dessus.' : '') +
+                resultatsHTML(scst);
+        },
+    }],
+    lancer: o => scStart({ goal: o.scGoal, it: o.scIt, reBello: o.scReBello, assoPT: o.scAsso }),
+    regles: o => avecTemp(SC, { variant: 'scopa', es: false, goal: o.scGoal, it: o.scIt, reBello: o.scReBello, assoPT: o.scAsso }, scRulesHTML),
     test: T => scStart({ goal: T.goal || 11, it: T.it !== false, reBello: T.reBello, assoPT: T.assoPT }),
 });
 // =====================================================================
@@ -14081,6 +13748,29 @@ declareJeu({
     reprise: s => `Reprendre la Scopone · donne ${s.manche} · Nous ${s.scores[0]} – ${s.scores[1]} Eux`,
     enregistree: s => `Scopone enregistrée : donne ${s.manche}, nous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>.`,
     reprendre: () => sqStart({ resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Scopone : version', cle: 'sqMode', choix: [['sci', 'Scientifique (10 cartes, table vide)'], ['classic', 'Classique (9 cartes, 4 sur la table)']], defaut: 'sci' },
+            TON_NOM,
+            { titre: 'Cartes', cle: 'sqIt', choix: [[true, 'Italiennes'], [false, 'Françaises']], defaut: true },
+            { titre: 'Partie en', cle: 'sqGoal', choix: [[11, '11 points'], [21, '21 points'], [31, '31 points']], defaut: 11 },
+            { titre: 'Variantes', cle: 'sqNapola', choix: [[true, 'Avec la napola'], [false, 'Sans napola']], defaut: true },
+            { cle: 'sqReBello', choix: [[false, 'Sans re bello'], [true, 'Avec re bello']], defaut: false },
+            { cle: 'sqAsso', choix: [[false, 'As normal'], [true, 'L\'As prend toute la table']], defaut: false },
+            VITESSE,
+        ],
+        texte: o => {
+            const sqst = sqStats();
+            return `Ton partenaire est en face, les deux adversaires à droite et à gauche. ` +
+                (o.sqMode === 'sci' ? '10 cartes chacun, rien sur la table au départ. ' : '9 cartes chacun et 4 sur la table. ') +
+                `Points : cartes, ${o.sqIt ? 'deniers' : 'carreaux'}, settebello${o.sqReBello ? ', re bello' : ''}, primiera${o.sqNapola ? `, napola (As-2-3 de ${o.sqIt ? 'deniers' : 'carreau'} et la suite)` : ''}, et 1 par scopa.` +
+                (o.sqAsso ? ' Un As ramasse toute la table s\'il n\'y a pas d\'As dessus.' : '') +
+                resultatsHTML(sqst);
+        },
+    }],
+    lancer: o => sqStart({ mode: o.sqMode, it: o.sqIt, goal: o.sqGoal, napola: o.sqNapola, reBello: o.sqReBello, assoPT: o.sqAsso }),
+    regles: o => avecTemp(SQ, { mode: o.sqMode, it: o.sqIt, goal: o.sqGoal, napola: o.sqNapola, reBello: o.sqReBello, assoPT: o.sqAsso }, sqRulesHTML),
     test: T => sqStart({ mode: T.mode, it: T.it !== false, goal: T.goal || 11, napola: T.napola, reBello: T.reBello, assoPT: T.assoPT }),
 });
 // =====================================================================
@@ -14971,6 +14661,29 @@ declareJeu({
     reprise: s => `Reprendre la crapette · manche ${s.manche} · ${s.vsAI === false ? 'J1' : 'Toi'} ${s.jetons[0]} – ${s.jetons[1]} ${s.vsAI === false ? 'J2' : 'Ordi'}`,
     enregistree: s => `Crapette enregistrée : manche ${s.manche}, <b>${s.jetons[0]} – ${s.jetons[1]}</b>.`,
     reprendre: () => crStart({ resume: true }),
+    ordis: () => 1,
+    reglages: [{
+        lignes: [
+            { titre: 'Crapette : adversaire', cle: 'crapVsAI', choix: [[true, 'Contre l\'ordinateur'], [false, 'À deux sur cet appareil']], defaut: true },
+            { html: o => '<div class="names-grid" style="margin-top:8px"><span>Joueurs</span><input data-name="0" maxlength="12" placeholder="Joueur 1 (en bas)">' +
+                (o.crapVsAI ? '<span style="font-weight:600">Ordinateur (en haut)</span>' : '<input data-name="1" maxlength="12" placeholder="Joueur 2 (en haut)">') + '</div>' },
+            { titre: 'Fautes', cle: 'crapFautes', choix: [['crapette', '« Crapette ! » : l\'adversaire prend la main'], ['aide', 'Refusées, avec l\'explication']], defaut: 'crapette' },
+            { titre: 'L\'ordinateur fait des fautes (à toi de crier « Crapette ! »)', cle: 'crapAIFautes', choix: [['jamais', 'Jamais'], ['parfois', 'Parfois'], ['souvent', 'Souvent']], defaut: 'parfois', visible: o => o.crapVsAI },
+            { titre: 'Partie en', cle: 'crapGoal', choix: [[1, '1 manche'], [2, '2 manches'], [3, '3 manches']], defaut: 3 },
+            VITESSE,
+        ],
+        texte: o => {
+            const cs = crStats();
+            return (o.crapFautes === 'crapette'
+                ? 'Si tu oublies une obligation (fondations d\'abord, charger l\'adversaire, crapette avant le talon), l\'adversaire crie « Crapette ! » et prend la main.'
+                : 'Une faute est refusée et le jeu t\'explique quelle obligation tu as oubliée : idéal pour apprendre.') +
+                ` Le premier à ${o.crapGoal} manche${o.crapGoal > 1 ? 's gagnées' : ' gagnée'} remporte la partie.` +
+                (cs.manches ? `<br><b>Contre l'ordinateur</b> : ${cs.gagnees} manche${cs.gagnees > 1 ? 's' : ''} gagnée${cs.gagnees > 1 ? 's' : ''} sur ${cs.manches}` +
+                              (cs.parties ? ` · ${cs.partiesGagnees} partie${cs.partiesGagnees > 1 ? 's' : ''} sur ${cs.parties}` : '') : '');
+        },
+    }],
+    lancer: o => crStart({}),
+    regles: o => avecTemp(CR, { goal: o.crapGoal, fautes: o.crapFautes, vsAI: o.crapVsAI, aiFautes: o.crapAIFautes }, crRulesHTML),
     test: T => crStart({ seed: T.seed }),
 });
 // =====================================================================
@@ -15761,6 +15474,23 @@ declareJeu({
     reprise: s => `Reprendre la réussite · pioche ${s.draw} · ${coups(s.moves)} · ${fmtTime(s.elapsed || 0)}`,
     enregistree: s => `Réussite enregistrée : pioche ${s.draw}, <b>${coups(s.moves)}</b>, ${fmtTime(s.elapsed || 0)}.`,
     reprendre: () => solStart({ resume: true }),
+    reglages: [{
+        lignes: [
+            { titre: 'Solitaire : pioche', cle: 'solDraw', choix: [[1, '1 carte à la fois'], [3, '3 cartes à la fois']], defaut: 1 },
+            { titre: 'Donnes', cle: 'solWinnable', choix: [[true, 'Toujours gagnables'], [false, 'Au hasard']], defaut: true },
+        ],
+        texte: o => {
+            const ss = solStats()[o.solDraw];
+            return (o.solDraw === 1 ? 'On retourne les cartes de la pioche une par une : la réussite sort plus souvent.'
+                : 'On retourne 3 cartes à la fois et seule celle du dessus se joue : plus difficile.') +
+                ' Passages dans la pioche illimités.' +
+                (o.solWinnable ? '<br>Chaque donne est vérifiée avant d\'être distribuée : il existe toujours une façon de la gagner.'
+                          : '<br>Donnes au hasard : certaines ne peuvent pas se gagner (le jeu te prévient dès qu\'il s\'en rend compte).') +
+                (ss.played ? `<br><b>Tes parties</b> : ${ss.won} gagnée${ss.won > 1 ? 's' : ''} sur ${ss.played}${ss.best ? ' · meilleur temps ' + fmtTime(ss.best) : ''}` : '');
+        },
+    }],
+    lancer: o => solStart({ draw: o.solDraw }),
+    regles: o => avecTemp(SOL, { draw: o.solDraw }, solRulesHTML),
     test: T => solStart({ draw: T.draw || 1, seed: T.seed }),
 });
 // =====================================================================
@@ -16256,6 +15986,21 @@ declareJeu({
     reprise: s => `Reprendre le Spider · ${SP_LEVEL[s.suits] || ''} · ${coups(s.moves)} · ${fmtTime(s.elapsed || 0)}`,
     enregistree: s => `Spider enregistré : ${SP_LEVEL[s.suits] || ''}, <b>${coups(s.moves)}</b>, ${fmtTime(s.elapsed || 0)}.`,
     reprendre: () => spStart({ resume: true }),
+    reglages: [{
+        lignes: [
+            { titre: 'Spider : nombre de couleurs', cle: 'spSuits', choix: [[1, '1 couleur ♠'], [2, '2 couleurs ♠♥'], [4, '4 couleurs ♠♥♦♣']], defaut: 4 },
+        ],
+        texte: o => {
+            const sps = spStats()[o.spSuits];
+            return ({ 1: 'Toutes les cartes en pique : on se concentre sur l\'ordre des cartes. Le plus facile.',
+                                          2: 'Pique et cœur : il faut éviter de mélanger les couleurs dans les colonnes.',
+                                          4: 'Les 4 couleurs : beaucoup plus difficile, réservé aux patients !' })[o.spSuits] +
+                ' On ne distribue une rangée que si aucune colonne n\'est vide.' +
+                (sps.played ? `<br><b>Tes parties</b> : ${sps.won} gagnée${sps.won > 1 ? 's' : ''} sur ${sps.played}${sps.best ? ' · meilleur temps ' + fmtTime(sps.best) : ''}` : '');
+        },
+    }],
+    lancer: o => spStart({ suits: o.spSuits }),
+    regles: o => avecTemp(SP, { suits: o.spSuits }, spRulesHTML),
     test: T => spStart({ suits: T.suits || 1, seed: T.seed }),
 });
 // Lancement : l'écran de départ, ou directement un jeu pour les tests automatiques
