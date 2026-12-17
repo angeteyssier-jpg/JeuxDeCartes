@@ -180,7 +180,7 @@
         border-left: 5px solid #f0a500; text-align: left; justify-content: flex-start;
     }
     #actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; padding: 0 8px 6px; }
-    #actions:empty { display: none; }
+    #actions { min-height: 42px; }              /* la place d'une rangée de boutons reste réservée : la table ne bouge pas */
     .act {
         background: #fff; color: #0b5d2b; border: none; border-radius: 10px; padding: 9px 14px;
         font-size: 15px; font-weight: 700; box-shadow: 0 2px 5px rgba(0,0,0,0.3);
@@ -189,7 +189,10 @@
     .act .r { color: #d32f2f; }
     .act .k { color: #222; }
     #actions input[type=range] { width: 160px; }
-    #mylabel { text-align: center; font-size: 12px; opacity: 0.9; margin-bottom: 8px; }
+    .chip.ghost { visibility: hidden; }
+    #actions.resv2 { min-height: 88px; }
+    @media (min-width: 640px) { #actions.resv2.cl { min-height: 42px; } }
+    #mylabel { text-align: center; font-size: 12px; opacity: 0.9; margin-bottom: 8px; min-height: 31px; }
     #hand { display: flex; justify-content: center; padding: 4px 4px 10px; min-height: calc(var(--ch) + 14px); }
     #hand .card + .card { margin-left: calc(var(--cw) * -0.28); }
     #hand .card { transition: transform 0.12s; }
@@ -200,7 +203,8 @@
 
     /* --- Enchères de la coinche --- */
     .bid-row { display: flex; justify-content: center; align-items: center; gap: 6px; width: 100%; }
-    .bid-val { min-width: 74px; text-align: center; font-size: 22px; font-weight: 800; }
+    .bid-val { min-width: 58px; text-align: center; font-size: 22px; font-weight: 800; }
+    .bid-top .act.alt:not(.bid-step), .bid-top .act.coinche { padding: 8px 10px; }
     .act.bid-step { width: 46px; font-size: 22px; padding: 5px 0; }
     .act.bid-suit { min-width: 46px; padding: 8px 6px; font-size: 18px; }
     .act.coinche { background: #e53935; color: #fff; }
@@ -884,7 +888,9 @@
     #tr-msg { text-align: center; font-size: 14px; line-height: 1.3; padding: 4px 12px; min-height: 2.7em; flex-shrink: 0; }
     #tr-msg.err { color: #ffe082; }
     #tr-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 2px 8px; flex-shrink: 0; }
-    #tr-acts .act { padding: 8px 12px; font-size: 14px; }
+    #tr-acts .act { padding: 8px 9px; font-size: 13.5px; }
+    #tr-acts.bids { gap: 4px; padding: 2px 2px; }
+    #tr-acts.bids .act { padding: 8px 7px; font-size: 13px; }
     #tr-acts .act.go { background: #ffd54f; color: #222; }
     #tr-me { display: block; width: max-content; max-width: 96%; margin: 6px auto 0; text-align: center; white-space: normal; }
     #tr-hand { display: flex; flex-direction: column; align-items: center; padding: 18px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; }
@@ -1114,6 +1120,13 @@
     #crap-ann .what { font-size: 34px; font-weight: 900; color: #ff8a80; line-height: 1.1; margin: 2px 0 6px; }
     #crap-ann .sub { font-size: 14px; line-height: 1.4; }
     #crap-ann .tap { font-size: 11px; opacity: 0.6; margin-top: 6px; }
+    /* ===== La table ne bouge plus quand un message s'allonge ou qu'une rangée de boutons apparaît ===== */
+    #msg { min-height: 4.5em; }
+    #yaniv-msg, #mm-msg, #sk-msg, #sf-msg, #dk-msg, #gj-msg, #scopa-msg, #sq-msg, #tr-msg, #bd-msg, #br-msg { min-height: 4.5em; }
+    #mm-acts, #yaniv-acts, #sk-acts, #sf-acts, #dk-acts, #gj-acts, #scopa-acts, #sq-acts, #tr-acts, #bd-acts, #br-acts, #rami-acts { min-height: 40px; align-content: center; }
+    #sk-opps { min-height: 76px; }
+    #sf-top, #dk-top { min-height: 56px; }
+    #crap-foot { min-height: 48px; }
 </style>
 </head>
 <body>
@@ -1647,7 +1660,7 @@
 
 <script>
 'use strict';
-const VERSION = '5.74';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '5.75';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -2416,7 +2429,16 @@ function render() {
     if (G.contract) sb += `<span class="chip">${valueTxt(G.contract)} <b style="color:${G.contract.type === 'suit' && RED[G.contract.suit] ? '#ff8a80' : '#fff'}">${contractShort(G.contract)}</b> · ${ps(G.taker)}${G.contract.coinche > 1 ? ' · ×' + G.contract.coinche : ''}</span>`;
     else if (G.trump) sb += `<span class="chip">Atout <b class="${RED[G.trump] ? 'r' : ''}" style="color:${RED[G.trump] ? '#ff8a80' : '#fff'}">${SYM[G.trump]}</b> · ${ps(G.taker)}</span>`;
     if (G.pat) sb += `<span class="chip">Litige : ${G.pat}</span>`;
+    if (!G.contract && !G.trump) {
+        const nm = [0, 1, 2, 3].map(ps).sort((a, b) => b.length - a.length)[0];
+        sb += `<span class="chip ghost" aria-hidden="true">${G.game === 'coinche' ? `160 <b>♠</b> · ${nm} · ×2` : `Atout <b>♠</b> · ${nm}`}</span>`;
+    }
     $('scorebar').innerHTML = sb;
+    const hd = $('scorebar').parentNode;
+    if (render.hw !== innerWidth) { render.hw = innerWidth; render.hh = 0; }
+    hd.style.minHeight = '';
+    render.hh = Math.max(render.hh, hd.offsetHeight);
+    hd.style.minHeight = render.hh + 'px';
 
     // Points de la donne en cours, mis à jour à chaque pli
     const hp = $('hand-pts');
@@ -2511,6 +2533,9 @@ function render() {
     }
     if (G.game === 'coinche' && G.phase === 'bid') tu.appendChild(Object.assign(document.createElement('div'), { className: 'bidlbl', textContent: 'Enchères' }));
 
+    // 2 rangées de boutons toujours réservées (enchères de la coinche, annonces, « Belote ? ») : la table ne bouge pas
+    $('actions').classList.add('resv2');
+    $('actions').classList.toggle('cl', G.game !== 'coinche');
     // Message et boutons
     const msg = $('msg');
     msg.textContent = G.msg;
@@ -2714,6 +2739,7 @@ function askCoincheAction(p, cur) {
             minus.addEventListener('click', () => { if (idx > 0) idx--; show(); });
             plus.addEventListener('click', () => { if (idx < allowed.length - 1) idx++; show(); });
             row1.append(minus, val, plus);
+            row1.classList.add('bid-top');
             const row2 = mk('div', 'bid-row');
             for (const c of CONTRACTS) {
                 const lab = c.type === 'suit' ? `<span class="${RED[c.suit] ? 'r' : 'k'}">${SYM[c.suit]}</span>` : c.type;
@@ -2728,16 +2754,17 @@ function askCoincheAction(p, cur) {
             show();
             box.append(row1, row2);
         }
-        const row3 = mk('div', 'bid-row');
+        // Passer et Coincher vont sur la 1re rangée (avec − valeur +) : le panneau tient sur 2 rangées
+        const row3 = box.querySelector('.bid-top') || mk('div', 'bid-row');
         const pass = mk('button', 'act alt', 'Passer');
         pass.addEventListener('click', () => done({ kind: 'pass' }));
         row3.appendChild(pass);
         if (canCoinche) {
-            const co = mk('button', 'act coinche', 'Coincher ×2');
+            const co = mk('button', 'act coinche', 'Coinche ×2');
             co.addEventListener('click', () => done({ kind: 'coinche' }));
             row3.appendChild(co);
         }
-        box.appendChild(row3);
+        if (!row3.parentNode) box.appendChild(row3);
         if (TEST && TEST.auto) done({ kind: 'pass' });
     });
 }
@@ -15519,7 +15546,7 @@ function trAiLead(p, L) {
 // =====================================================================
 // Tarot : le déroulement de la partie et l'écran
 // =====================================================================
-function trNewPartie() { TR.scores = Array(TR.n).fill(0); TR.history = []; TR.deals = 0; TR.partieOver = false; TR.dealer = TR.n - 1; TR.deal = 0; trStartDeal(); }
+function trNewPartie() { TR.hold = {}; TR.scores = Array(TR.n).fill(0); TR.history = []; TR.deals = 0; TR.partieOver = false; TR.dealer = TR.n - 1; TR.deal = 0; trStartDeal(); }
 function trStartDeal(seed) {
     TR.gen++;
     TR.deal++;
@@ -15537,9 +15564,9 @@ function trKick() {
     const say = {
         bid: "<b>À toi de parler</b> : passe, ou annonce un contrat plus fort que les autres.",
         call: "<b>Appelle un Roi</b> : celui qui l'a sera ton partenaire secret.",
-        ecart: `<b>Ton écart</b> : choisis ${trChienN(TR.n)} cartes à mettre de côté (elles compteront pour toi). Ni Roi ni Bout.`,
+        ecart: `<b>Ton écart</b> : ${trChienN(TR.n)} cartes pour toi, ni Roi ni Bout.`,
         play: '<b>À toi de jouer.</b>',
-        chelem: "<b>Le chelem ?</b> Tu peux annoncer que tu feras tous les plis : +400 si tu réussis, −200 sinon (et tu entames). Sans annonce, un chelem rapporte quand même 200.",
+        chelem: "<b>Le chelem ?</b> Tous les plis, annoncé : +400 ou −200 (tu entames). Sans annonce : 200.",
     }[TR.phase] || '';
     trRender();
     trMsgH(TR.lastMsg + (TR.lastMsg ? '<br>' : '') + say);
@@ -15591,7 +15618,7 @@ function trDoCall(p, id) {
     const r = trCall(p, id);
     if (!r.ok) return;
     const c = trDeck().find(x => x.id === id);
-    TR.lastMsg = `${p === 0 ? 'Tu appelles' : trSeatName(p) + ' appelle'} ${trArt(c)} : celui qui l'a est son partenaire (on le saura quand il tombera).` +
+    TR.lastMsg = `${p === 0 ? 'Tu appelles' : trSeatName(p) + ' appelle'} ${trArt(c)} : celui qui l'a est son partenaire (on le saura à sa sortie).` +
         (TR.partner === 0 ? ` <b>C'est toi !</b> Tu joues avec ${trSeatName(p)}, en secret.` : '') +
         (TR.revealed && TR.partner === null ? ` <b>Ce Roi est dans le chien : ${p === 0 ? 'tu joues' : trSeatName(p) + ' joue'} seul contre les quatre autres.</b>` : '');
     trSave(); trRender(); trMsgH(TR.lastMsg); trKick();
@@ -15599,7 +15626,7 @@ function trDoCall(p, id) {
 function trDoEcart(p, ids) {
     const r = trEcart(p, ids);
     if (!r.ok) return false;
-    TR.lastMsg = `${p === 0 ? 'Tu as fait' : trSeatName(p) + ' a fait'} son écart.` + (TR.ecartShown.length ? ` Atout${TR.ecartShown.length > 1 ? 's' : ''} écarté${TR.ecartShown.length > 1 ? 's' : ''} (montré${TR.ecartShown.length > 1 ? 's' : ''}) : ${trCardsTxt(TR.ecartShown)}.` : '') +
+    TR.lastMsg = `${p === 0 ? 'Tu as fait ton' : trSeatName(p) + ' a fait son'} écart.` + (TR.ecartShown.length ? ` Atout${TR.ecartShown.length > 1 ? 's' : ''} écarté${TR.ecartShown.length > 1 ? 's' : ''} (montré${TR.ecartShown.length > 1 ? 's' : ''}) : ${trCardsTxt(TR.ecartShown)}.` : '') +
         (TR.phase === 'chelem' ? '' : ` ${TR.turn === 0 ? 'Tu entames' : trSeatName(TR.turn) + ' entame'}.`);
     trSave(); trRender(); trMsgH(TR.lastMsg); trKick();
     return true;
@@ -15784,7 +15811,9 @@ function trRender() {
     $('tr-stats').innerHTML = `<span class="chip">Donne ${Math.min(TR.deals + (TR.over ? 0 : 1), TR.tours * n)}/${TR.tours * n}</span><span class="chip">Toi ${TR.scores[0] || 0}</span>`;
     const opps = [];
     for (let p = n - 1; p >= 1; p--) opps.push(trOppBox(p));
+    if (!trHeld('tr-opps')) { $('tr-opps').innerHTML = trOppsSample(); trHold($('tr-opps')); }
     $('tr-opps').innerHTML = opps.join('');
+    trHold($('tr-opps'));
     // la ligne d'information
     let info = '';
     if (TR.phase === 'bid') info = `Chien : ${trChienN(n)} cartes cachées · on parle une fois chacun, à partir de ${TR.dealer === n - 1 ? 'toi' : trSeatName((TR.dealer + 1) % n)}`;
@@ -15796,7 +15825,9 @@ function trRender() {
         if (TR.phase === 'play' || TR.over) info += '<br>' + trTrumpCount();
         if (TR.contract <= 2 && TR.chienShown && TR.chienHidden && (TR.phase === 'play' || TR.over)) info += `<br><small>Le chien était : ${trCardsTxt(TR.chienShown)} <span class="bdlink" data-chien="1">le revoir</span></small>`;
     }
+    if (!trHeld('tr-info')) { $('tr-info').innerHTML = trInfoSample(); trHold($('tr-info')); }
     $('tr-info').innerHTML = info;
+    trHold($('tr-info'));
     // le centre : les annonces, le chien, ou le pli
     const cen = $('tr-center');
     cen.innerHTML = '';
@@ -15846,19 +15877,32 @@ function trRender() {
     acts.innerHTML = '';
     const can = trCanAct();
     const btn = (html, data, cls = '') => { const b = document.createElement('button'); b.className = 'act ' + cls; b.innerHTML = html; Object.assign(b.dataset, data); acts.appendChild(b); };
+    acts.classList.toggle('bids', can && TR.phase === 'bid');
     if (can && TR.phase === 'bid') { btn('Passe', { bid: 0 }); for (let k = TR.contract + 1; k <= 4; k++) btn(TR_CN[k + 1], { bid: k }, 'go'); }
     if (can && TR.phase === 'call') trCallable(0).forEach(c => btn(`${TR_FIG[c.r]} de ${SUITNAME[c.s]} <span class="${RED[c.s] ? 'sfr' : ''}">${SYM[c.s]}</span>`, { call: c.id }, 'go'));
     if (can && TR.phase === 'ecart') { const N = trChienN(n); btn(TR.sel.length === N ? `Écarter ces ${N} cartes` : `Écart : ${TR.sel.length} sur ${N}`, { ecart: 1 }, TR.sel.length === N ? 'go' : ''); }
     if (can && TR.phase === 'chelem') { btn('Jouer normalement', { chel: 0 }, 'go'); btn('Annoncer le chelem', { chel: 1 }); }
-    if (can && TR.phase === 'play' && TR.opts.misere && !TR.firstPlayed.includes(0)) trMisereTypes(0).forEach(t => btn(`Annoncer une misère d'${t} (+${10 * (n - 1)})`, { mis: t }));
+    if (can && TR.phase === 'play' && TR.opts.misere && !TR.firstPlayed.includes(0)) trMisereTypes(0).forEach(t => btn(`Misère d'${t} (+${10 * (n - 1)})`, { mis: t }));
     if (can && TR.phase === 'play') {
         if (!TR.firstPlayed.includes(0) && trPoigneeLevel(TR.players[0].hand) && !TR.poignees.some(x => x.p === 0)) {
             const lv = trPoigneeLevel(TR.players[0].hand);
-            btn(`Annoncer une ${['', 'simple', 'double', 'triple'][lv]} poignée (+${[0, 20, 30, 40][lv]})`, { poig: 1 });
+            btn(`Poignée ${['', 'simple', 'double', 'triple'][lv]} (+${[0, 20, 30, 40][lv]})`, { poig: 1 });
         }
         const c = TR.sel.length ? TR.players[0].hand.find(x => x.id === TR.sel[0]) : null;
         if (c) btn(`Jouer ${trArt(c)}`, { play: 1 }, 'go');
     }
+    if (!trHeld('tr-acts')) {
+        const keep = [...acts.childNodes];
+        const was = acts.classList.contains('bids');
+        acts.classList.add('bids');
+        acts.innerHTML = ['Passe', 'Petite', 'Garde', 'Garde sans', 'Garde contre'].map(t => `<button class="act go">${t}</button>`).join('');
+        trHold(acts);
+        acts.classList.toggle('bids', was);
+        acts.innerHTML = '<button class="act">Poignée double (+30)</button><button class="act go">Jouer le Cavalier de carreau</button>';
+        trHold(acts);
+        acts.innerHTML = ''; keep.forEach(x => acts.appendChild(x));
+    }
+    trHold(acts);
     $('tr-hint').disabled = !can;
     // ta main, sur plusieurs rangées si elle est longue
     const H = TR.players[0].hand, h = $('tr-hand');
@@ -15867,7 +15911,9 @@ function trRender() {
     h.innerHTML = '';
     h.classList.toggle('ecart', TR.phase === 'ecart');                      // à l'écart, les cartes choisies ne montent pas (elles cacheraient les autres)
     const W = h.clientWidth - 12, cw = 54 * (W > 600 ? 1.3 : 1), perRow = Math.max(8, Math.floor((W - cw) / 27) + 1);
-    const rows = Math.max(1, Math.ceil(H.length / perRow)), per = Math.ceil(H.length / rows);
+    // pendant l'écart, les cartes du chien se serrent dans les rangées existantes : la main ne prend pas une rangée de plus
+    const nRow = TR.phase === 'ecart' && TR.taker === 0 && TR.chienShown ? H.length - TR.chienShown.length : H.length;
+    const rows = Math.max(1, Math.ceil(nRow / perRow)), per = Math.ceil(H.length / rows);
     for (let r = 0; r < rows; r++) {
         const row = document.createElement('div'); row.className = 'trhrow';
         const part = H.slice(r * per, r * per + per);
@@ -15877,13 +15923,36 @@ function trRender() {
         const step = k > 1 ? Math.min(cw2 + 4, (W - cw2) / (k - 1)) : cw2;
         [...row.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw2) + 'px' : '0'; });
     }
+    trHold(h);
     const me = $('tr-me'), nt = trTrumps(H).length;
     me.className = 'pname t0' + (TR.turn === 0 && !TR.over ? ' turn' : '');
     const role = TR.contract && TR.phase !== 'bid' ? (TR.taker === 0 ? ' · preneur' : TR.partner === 0 ? ' · appelé (en secret)' : ' · en défense') : '';
     me.innerHTML = `${trSeatName(0)}${role} · ${TR.scores[0] || 0} points · ${nt} atout${nt > 1 ? 's' : ''}${H.some(c => c.k === 'x') ? ' + Excuse' : ''}` +
         (TR.phase === 'bid' && TR.players[0].bid !== null && TR.players[0].bid !== undefined ? ` <span class="skbub">${TR_CN[TR.players[0].bid + 1]}</span>` : '');
 }
-function trMsgH(html, err = false) { const m = $('tr-msg'); m.innerHTML = html; m.className = err ? 'err' : ''; }
+// une zone garde sa plus grande hauteur de la donne : quand un texte s'allonge ou que la main rétrécit, la table ne bouge pas
+function trHold(el) {
+    if (TR.holdW !== innerWidth) { TR.holdW = innerWidth; TR.hold = {}; }     // l'écran a changé de largeur : on remesure
+    const H = TR.hold || (TR.hold = {});
+    el.style.minHeight = '';
+    if (el.offsetHeight > (H[el.id] || 0)) H[el.id] = el.offsetHeight;
+    el.style.minHeight = H[el.id] + 'px';
+}
+function trHeld(id) { if (TR.holdW !== innerWidth) { TR.holdW = innerWidth; TR.hold = {}; } return !!(TR.hold && TR.hold[id]); }
+// des contenus « les plus longs possible », mesurés une fois, pour réserver la place dès le début
+function trLongName() { return Array.from({ length: TR.n }, (_, p) => p ? trSeatName(p) : 'toi').sort((a, b) => b.length - a.length)[0]; }
+function trOppsSample() {
+    const nm = trLongName(), box = `<div class="ropp"><b>${nm}</b> <small>-888</small><br><small>18 cartes</small><div class="trtag">preneur · Garde contre</div></div>`;
+    return box.repeat(TR.n - 1);
+}
+function trInfoSample() {
+    const nm = trLongName(), five = TR.n === 5;
+    return `<b>Garde contre</b> de ${nm}${five ? ` · appelé : R<span>♥</span> (${nm})` : ''}` +
+        `<br><span class="trscore">Le preneur (<b>${nm}${five ? ' + ' + nm : ''}</b>) : <b>48,5 points</b> + écart 12,5, 2 bouts → il en faut 41</span>` +
+        `<br><span class="trcount">Atouts : <b>12 tombés</b> · 4 chez toi · <b>au plus 5 chez les autres</b> · Petit : <b>tombé</b> (joué par ${nm}, pris par ${nm}) · Excuse : pas encore jouée</span>` +
+        `<br><small>Le chien était : ${'D<span>♥</span> '.repeat(trChienN(TR.n))}<span class="bdlink">le revoir</span></small>`;
+}
+function trMsgH(html, err = false) { const m = $('tr-msg'); m.innerHTML = html; m.className = err ? 'err' : ''; if (TR.active) trHold(m); }
 
 // --- Le joueur ---
 function trSelect(id) {
