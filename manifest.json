@@ -1,0 +1,17 @@
+{
+  "name": "Jeux de cartes",
+  "short_name": "Cartes",
+  "description": "Belote, coinche, tarot, bridge, rami, solitaire et bien d'autres, contre l'ordinateur.",
+  "lang": "fr",
+  "start_url": "./jeuxdecartes.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b5d2b",
+  "theme_color": "#083d1d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
