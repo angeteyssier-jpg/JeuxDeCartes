@@ -1060,6 +1060,16 @@
     .sheet.mutab td, .sheet.mutab th { text-align: left !important; font-size: 13px; }
     .sheet.mutab td:nth-child(2) { white-space: nowrap; font-weight: 700; }
     .mutab tr.skip td { opacity: 0.45; text-decoration: line-through; }
+    /* la fin de donne détaillée, coup par coup */
+    .mucoup { text-align: left; background: #f7f7f7; border-radius: 8px; padding: 5px 8px; margin: 6px 0; font-size: 12.5px; line-height: 1.45; color: #333; }
+    .mucoup.skip { opacity: 0.5; }
+    .muct { font-size: 14px; display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+    .mupts { font-weight: 800; white-space: nowrap; }
+    .mudit, .mucl { margin-top: 2px; }
+    .mulb { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #999; margin-top: 3px; }
+    .mupq { margin-top: 3px; padding-top: 3px; border-top: 1px dashed #ddd; }
+    .murk { color: #555; }
+    .mut0 { color: #0d6fb0; } .mut1 { color: #c4511a; }
     .mures { text-align: left; font-size: 14px; line-height: 1.45; color: #333; }
     .mutot { font-size: 16px; margin: 6px 0 0; }
     .sheet.mulex td, .sheet.mulex th { text-align: left !important; font-size: 12.5px; vertical-align: top; }
@@ -1197,6 +1207,18 @@
     table.cnres.rgl { width: auto; min-width: 60%; }
     table.cnres.rgl td:last-child { text-align: left; }
     .cnmains { font-size: 12px; color: #555; text-align: left; line-height: 1.45; margin: 6px 0 2px; }
+    /* à 3 joueurs : les combinaisons d'Ouest et d'Est côte à côte ; Est en rose */
+    .cncols { display: flex; gap: 8px; }
+    .cncols > div { flex: 1 1 0; min-width: 0; }
+    .cncols > div + div { border-left: 1px dashed rgba(255,255,255,0.15); padding-left: 6px; }
+    #canasta .t2 { color: #f48fb1; } .cnopp.t2 { border-top-color: #f48fb1; }
+    table.cnres th.t2, .endgame .winner.t2 { color: #ad1457; }
+    /* « Partenaire, puis-je sortir ? » */
+    #cn-acts .act.ask { background: #e1f5fe; color: #01579b; }
+    .cnask { font-size: 19px; font-weight: 800; color: #0d6fb0; margin: 6px 0; text-align: center; }
+    .cnaskmain { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin: 6px 0; --cw: 34px; --ch: 49px; }
+    .cnaskmain .card { width: 34px; height: 49px; --w: 34px; border-radius: 4px; }
+    .cnrgl2 { background: #fff8e1; border-radius: 8px; padding: 6px 8px; font-size: 13px; }
     @media (min-width: 700px) and (min-height: 700px) { #canasta { --cmw: 36px; --cmh: 52px; } }
     /* ===================== YANIV ===================== */
     #yaniv { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
@@ -1843,7 +1865,7 @@
 
 <script>
 'use strict';
-const VERSION = '5.89';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '5.92';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -12928,13 +12950,14 @@ function muNewHand(seed) {
     MU.hands.forEach(muSort);
     MU.handNo++;
     Object.assign(MU, { stock: deck, discards: [], phase: 'mus', turn: MU.mano, votes: [null, null, null, null], changed: [], musRounds: 0, lances: [], li: 0,
-        said: ['', '', '', ''], obs: [], over: false, result: null, sel: [], dealt: MU.hands.map(H => H.slice()), dejes: [], signs: [] });
+        said: ['', '', '', ''], obs: [], over: false, result: null, sel: [], dealt: MU.hands.map(H => H.slice()), dejes: [], signs: [], musLog: [] });
 }
 // --- Le mus : chacun, à partir de la main, dit « mus » (changer des cartes) ou « pas de mus » ; un seul refus et on joue ---
 function muVote(p, yes) {
     if (MU.phase !== 'mus' || MU.turn !== p) return false;
     MU.votes[p] = yes;
     MU.said[p] = yes ? 'Mus' : 'No hay mus';
+    (MU.musLog = MU.musLog || []).push({ r: MU.musRounds, p, yes });            // pour la fin de donne : qui a dit quoi
     if (!yes) { muStartLances(); return true; }
     if (MU.votes.every(v => v)) { MU.phase = 'descarte'; MU.turn = MU.mano; MU.changed = []; MU.musRounds++; }
     else MU.turn = muNextA(p);
@@ -12959,6 +12982,7 @@ function muDiscard(p, ids) {
     muSort(MU.hands[p]);
     MU.changed[p] = out.length;
     MU.said[p] = `Change ${out.length}`;
+    (MU.musLog = MU.musLog || []).push({ r: MU.musRounds, p, change: out.length });
     const nx = muNextA(p);
     if (nx === MU.mano) { MU.phase = 'mus'; MU.turn = MU.mano; MU.votes = [null, null, null, null]; }
     else MU.turn = nx;
@@ -13008,8 +13032,10 @@ function muAct(p, a) {
     if (!mode) return { ok: false };
     const r = { ok: true, p, a, lance: L.id };
     MU.obs.push({ p, lance: L.id, k: a.k });
+    const dit = x => (L.talk = L.talk || []).push(Object.assign({ p, k: a.k }, x));   // pour la fin de donne : qui a dit quoi, dans l'ordre
     if (mode === 'ouvrir') {
         if (a.k === 'paso') {
+            dit({});
             MU.said[p] = 'Paso';
             L.i++;
             if (L.i >= L.elig.length) { L.status = 'paso'; MU.turn = -1; r.closed = true; }
@@ -13018,12 +13044,14 @@ function muAct(p, a) {
         }
         if (a.k !== 'envido' && a.k !== 'ordago') return { ok: false };
         muNewBet(L, p, a.k === 'ordago' ? null : Math.max(2, a.n || 2), 1);
+        dit({ cur: L.bet.cur, ordago: L.bet.ordago });
         MU.said[p] = a.k === 'ordago' ? 'Órdago !' : `Envido ${L.bet.cur}`;
         return r;
     }
     const B = L.bet;
     if (a.k === 'no') {
         MU.said[p] = 'No quiero';
+        dit({ deje: B.ri + 1 >= B.resp.length ? B.last : 0, team: B.team });
         B.ri++;
         if (B.ri < B.resp.length) { MU.turn = B.resp[B.ri]; return r; }
         // toute l'équipe refuse : l'équipe qui a misé gagne le coup et marque tout de suite
@@ -13036,6 +13064,7 @@ function muAct(p, a) {
     }
     if (a.k === 'quiero') {
         MU.said[p] = 'Quiero';
+        dit({ cur: B.cur, ordago: B.ordago });
         MU.turn = -1; r.closed = true;
         if (B.ordago) { L.status = 'ordago'; const w = muTeam(muBest(L.id, MU.hands, L.elig)); L.team = w; r.ordago = w; muEndPartie(w, 'ordago'); return r; }
         L.status = 'vu'; L.stake = B.cur;
@@ -13044,6 +13073,7 @@ function muAct(p, a) {
     if (a.k === 'mas' || a.k === 'ordago') {
         if (B.ordago) return { ok: false };
         muNewBet(L, p, a.k === 'ordago' ? null : B.cur + Math.max(2, a.n || 2), B.cur);
+        dit({ cur: L.bet.cur, ordago: L.bet.ordago, plus: L.bet.cur - B.cur, mas: true });
         MU.said[p] = a.k === 'ordago' ? 'Órdago !' : `${L.bet.cur - B.cur} de plus`;
         return r;
     }
@@ -13342,7 +13372,8 @@ async function muAiTurn() {
 function muDoVote(p, yes) {
     if (!muVote(p, yes)) return;
     if (TEST && TEST.check) TEST.check(MU, { vote: yes, p });
-    muSay(`${muWho(p)} ${p === 0 ? 'dis' : 'dit'} « ${yes ? 'Mus' : 'No hay mus'} »${yes ? ' (je veux changer)' : ' (pas de mus) : on joue avec ces cartes.'}` + (MU.phase === 'descarte' ? ' Tout le monde veut changer : chacun jette de 1 à 4 cartes.' : ''));
+    muSay(`${muWho(p)} ${p === 0 ? 'dis' : 'dit'} « ${yes ? 'Mus' : 'No hay mus'} »${yes ? ' (je veux changer)' : ' (pas de mus) : on joue avec ces cartes.'}` + (MU.phase === 'descarte' ? ' Tout le monde veut changer : chacun jette de 1 à 4 cartes.' : '') +
+          (!yes && p !== 0 && MU.votes[0] === null ? ' <i>Tu n\'as pas à choisir : un seul « no hay mus » suffit.</i>' : ''));
     if (MU.phase === 'lance') { muAiSigns(); muLanceMsg(); }
     muSave(); muKick();
 }
@@ -13393,10 +13424,15 @@ function muLanceMsg() {
     if (L.decl) m += L.decl.map(([q, h]) => `${nm(q)} ${h ? 'oui' : 'non'}`).join(', ') + '.';
     if (L.status === 'solo') m += ` Seuls ${L.team === 0 ? 'vous en avez : vous les marquerez' : 'Ouest et Est en ont : ils les marqueront'} à la fin, sans mise.`;
     if (L.status === 'rien') m += ' Personne : on passe.';
+    if (!L.status && L.decl && !L.elig.includes(0)) m += ` <i>Tu n'as pas ${L.id === 'pares' ? 'de paires' : 'de jeu'} : tu ne parles pas sur ce coup.</i>`;
     muSay(m);
 }
 function muDoAct(p, a) {
-    const L = muCurLance(), prevCur = L && L.bet ? L.bet.cur : 0, r = muAct(p, a);
+    const L = muCurLance(), prevCur = L && L.bet ? L.bet.cur : 0;
+    // avant : toi, tu aurais encore parlé sur ce coup ? (pour expliquer pourquoi on ne te demande rien)
+    const B0 = L && L.bet ? { resp: L.bet.resp.slice(), ri: L.bet.ri } : null;
+    const toiApres = L && !L.bet && L.elig.indexOf(0) > L.i, toiRepond = B0 && B0.resp.indexOf(0) > B0.ri;
+    const r = muAct(p, a);
     if (!r.ok) return;
     if (TEST && TEST.check) TEST.check(MU, r);
     const w = muWho(p), s2 = p === 0 ? 's' : '';
@@ -13407,6 +13443,10 @@ function muDoAct(p, a) {
     else if (a.k === 'ordago') m = `${w} ${p === 0 ? 'dis' : 'dit'} <b>« Órdago ! »</b> (« le voilà ! ») : toute la partie sur ${muLanceArt(L.id)} !`;
     else if (a.k === 'quiero') m = r.ordago !== undefined ? `${w} ${p === 0 ? 'acceptes' : 'accepte'} l'órdago (« quiero ») : on montre les cartes !` : `${w} ${p === 0 ? 'acceptes' : 'accepte'} le pari (« quiero ») : ${L.stake} en jeu, on verra à la fin.`;
     else if (a.k === 'no') m = r.deje ? `${w} ${p === 0 ? 'refuses' : 'refuse'} (« no quiero ») : <b>${muTeamTxt(L.team)} +${r.deje}</b> tout de suite.` : `${w} ${p === 0 ? 'refuses' : 'refuse'}… à ${MU.turn === 0 ? 'toi' : muName(MU.turn)} de répondre.`;
+    // pourquoi tu ne parles pas
+    if (p === 2 && toiRepond && a.k !== 'no') m += ' <i>Nord parle avant toi : il a répondu pour vous deux, tu n\'as pas à parler.</i>';
+    else if (toiApres && (a.k === 'envido' || a.k === 'ordago') && p === 2) m += ' <i>Sa mise vaut pour vous deux : c\'est à Ouest et Est de répondre.</i>';
+    else if (toiApres && (a.k === 'envido' || a.k === 'ordago') && L.bet && L.bet.resp[0] === 2) m += ' <i>Nord parle avant toi : c\'est lui qui répond le premier ; tu ne répondras que s\'il refuse.</i>';
     muSay(m);
     if (MU.over) { muSave(); muRender(); setTimeout(muShowResult, TEST && !TEST.realtime ? 0 : 900); return; }
     muSave(); muKick();
@@ -13424,6 +13464,81 @@ function muAfterLance(gen) {
 const muCardLbl = c => (MU.es ? ({ 10: 'S', 11: 'C', 12: 'R' })[c.n] : ({ 1: 'A', 10: 'V', 11: 'D', 12: 'R' })[c.n]) || String(c.n);
 const muHandLine = H => H.map(c => `<span class="mumini">${muCardLbl(c)}${MU.es ? `<i class="sci">${SC_ICON[c.s]}</i>` : `<span class="${RED[SC_FR[c.s]] ? 'sfr' : ''}">${SYM[SC_FR[c.s]]}</span>`}</span>`).join('');
 const muHandSum = H => { const x = muPares(H), s = muSum(H); return `${x.t ? muParesTxt(H) : 'pas de paire'} · ${s >= 31 ? `jeu de ${s}` : `point : ${s}`}`; };
+// --- La fin de donne détaillée : pour chaque coup, ce que chacun a dit, les 4 mains classées, et pourquoi l'équipe marque ---
+const muNmC = q => `<b class="mut${muTeam(q)}">${q === 0 ? 'Toi' : muName(q)}</b>`;
+const muTeamC = t => `<b class="mut${t}">${muTeamTxt(t)}</b>`;
+const muEq = t => (t === 0 ? '<b class="mut0">vous</b>' : `<b class="mut1">${muName(1)} et ${muName(3)}</b>`);   // « vous » ou « Ouest et Est »
+function muTalkWord(x) {
+    if (x.k === 'paso') return 'paso';
+    if (x.k === 'envido') return `envido ${x.cur}`;
+    if (x.k === 'ordago') return 'órdago !';
+    if (x.k === 'mas') return `${x.plus} más (${x.cur} en tout)`;
+    if (x.k === 'quiero') return x.ordago ? 'quiero (l\'órdago)' : `quiero (${x.cur})`;
+    return 'no quiero';
+}
+// le mus : qui a dit quoi, et qui a changé combien de cartes (les votes du tour k, puis les échanges notés k + 1)
+function muMusTxt() {
+    const log = MU.musLog || [];
+    if (!log.length) return '';
+    const out = [];
+    for (let k = 0; ; k++) {
+        const v = log.filter(x => x.r === k && x.yes !== undefined);
+        if (!v.length) break;
+        let t = v.map(x => `${muNmC(x.p)} ${x.yes ? 'mus' : '<b>no hay mus</b>'}`).join(' · ');
+        if (v.some(x => !x.yes)) t += ' → pas de mus : on joue avec ces cartes' + (v.length < 4 ? ' <small>(les suivants n\'ont pas eu à parler : un seul « no hay mus » suffit)</small>' : '');
+        else {
+            const ch = log.filter(x => x.r === k + 1 && x.change);
+            t += ` → tout le monde change : ${ch.map(x => `${x.p === 0 ? 'toi' : muName(x.p)} ${x.change}`).join(', ')}`;
+        }
+        out.push(t);
+    }
+    return `<div class="mucoup"><div class="muct"><b>Le mus</b> <small>(changer des cartes ?)</small></div><div class="mudit">${out.join('<br>')}</div></div>`;
+}
+// comment une main compte pour un coup
+function muRankTxt(id, H) {
+    if (id === 'grande' || id === 'chica') return H.map(muRk).sort((a, b) => (id === 'grande' ? b - a : a - b)).map(muRkName).join(' ');
+    if (id === 'pares') return muPares(H).t ? muParesTxt(H) : 'pas de paire';
+    if (id === 'juego') return `${muSum(H)} de jeu`;
+    return `${muSum(H)} de point`;
+}
+// les mains classées pour ce coup (à égalité, la plus proche de la main gagne)
+function muClassement(id) {
+    const H = MU.hands, o = muOrder();
+    const ps = id === 'pares' || id === 'juego' ? o.filter(q => muHas(id, H[q])) : o;
+    const S = ps.slice().sort((a, b) => muCmp(id, H[b], H[a]) || o.indexOf(a) - o.indexOf(b));
+    const sans = o.filter(q => !ps.includes(q));
+    const items = S.map((q, i) => `${i + 1}. ${muNmC(q)} <span class="murk">${muRankTxt(id, H[q])}</span>` +
+        (i > 0 && muCmp(id, H[q], H[S[i - 1]]) === 0 ? ' <small>(égalité : la place la plus proche de la main gagne)</small>' : ''));
+    if (sans.length) items.push(`${sans.map(muNmC).join(', ')} : ${id === 'pares' ? 'pas de paire' : 'pas de jeu'}`);
+    return items.join('<br>');
+}
+function muCoupHTML(L, l, d) {
+    const id = L.id, H = MU.hands;
+    const qui = l && l.team !== null && l.team !== undefined ? l.team : L.team;
+    const pts = (l ? l.pts : 0) + (d ? d.pts : 0);
+    const head = `<b>${MU_LBL[id]}</b>` + (l && l.skip ? ' <span class="mupts">ne compte pas</span>' : qui === null || qui === undefined ? ' <span class="mupts">personne</span>' : pts ? ` <span class="mupts mut${qui}">${muTeamTxt(qui)} +${pts}</span>` : '');
+    // ce qu'on a dit
+    const dit = [];
+    if (L.decl) dit.push(`${MU_ES[id]} ? ` + L.decl.map(([q, h]) => `${muNmC(q)} ${h ? 'oui' : 'non'}`).join(' · '));
+    if (L.talk && L.talk.length) dit.push(L.talk.map(x => `${muNmC(x.p)} ${muTalkWord(x)}`).join(' · '));
+    else if (L.status === 'solo') dit.push(`seuls ${muTeamTxt(L.team).toLowerCase()} en avaient : pas de mise`);
+    else if (L.status === 'rien') dit.push('personne n\'en avait');
+    // pourquoi on marque
+    const pq = [];
+    const best = muBest(id, H, L.elig.length ? L.elig : muOrder()), wt = muTeam(best);
+    if (L.status === 'deje') { const n = d ? d.pts : L.deje; pq.push(`Mise refusée (« no quiero ») : l'équipe qui avait misé, ${muEq(L.team)}, gagne le coup sans montrer les cartes : <b>+${n}</b>, marqué tout de suite, pendant la donne (on ne regarde pas qui a la meilleure main).`); }
+    else if (L.status === 'vu') pq.push(`Pari accepté (« quiero ») : la meilleure main, celle de ${muNmC(best)}, fait gagner <b>${L.stake} points</b> à ${muEq(wt)}.`);
+    else if (L.status === 'ordago') pq.push(`Órdago accepté : la meilleure main, celle de ${muNmC(best)}, fait gagner <b>toute la partie</b> à ${muEq(wt)}.`);
+    else if (L.status === 'paso' && (id === 'grande' || id === 'chica')) pq.push(`Tout le monde a passé : la meilleure main, celle de ${muNmC(best)}, prend <b>1 point</b> pour ${muEq(wt)}.`);
+    else if (L.status === 'paso') pq.push(`Tout le monde a passé : pas de mise, mais la meilleure main, celle de ${muNmC(best)}, fait compter ${id === 'punto' ? 'le point' : `${id === 'pares' ? 'les paires' : 'le jeu'} de son équipe`} (${muEq(wt)}).`);
+    else if (L.status === 'solo') pq.push(`Une seule équipe en avait (${muEq(L.team)}) : pas de mise, elle compte ${id === 'pares' ? 'ses paires' : 'son jeu'}.`);
+    if (l && l.pts && (id === 'pares' || id === 'juego' || id === 'punto')) pq.push(`${id === 'pares' ? 'Les paires (paire 1, medias 2, duples 3)' : id === 'juego' ? 'Le jeu (31 : 3 points, les autres : 2)' : 'Le point'} : ${l.txt}.`);
+    if (l && l.skip) pq.push('La partie était déjà gagnée avant ce coup : il ne compte pas.');
+    return `<div class="mucoup${l && l.skip ? ' skip' : ''}"><div class="muct">${head}</div>` +
+        (dit.length ? `<div class="mudit"><div class="mulb">On a dit</div>${dit.join('<br>')}</div>` : '') +
+        (L.status !== 'rien' ? `<div class="mucl"><div class="mulb">Les mains, de la meilleure à la moins bonne</div>${muClassement(id)}</div>` : '') +
+        (pq.length ? `<div class="mupq">${pq.join(' ')}</div>` : '') + '</div>';
+}
 async function muShowResult() {
     const R = MU.result;
     if (!R) return;
@@ -13433,20 +13548,12 @@ async function muShowResult() {
         return;
     }
     const hands = [2, 1, 3, 0].map(p => `<div class="muhx${muTeam(p) === 0 ? ' nous' : ''}"><b>${muName(p)}</b>${p === MU.mano ? ' <small>(main)</small>' : ''}<div>${muHandLine(MU.hands[p])}</div><small>${muHandSum(MU.hands[p])}</small></div>`).join('');
-    let body = '';
-    if (R.how === 'ordago') {
-        const L = muCurLance();
-        body = `<p class="mures"><b>Órdago accepté sur ${muLanceArt(L.id)}</b> : ${muName(muBest(L.id, MU.hands, L.elig))} a ${L.id === 'grande' ? 'la meilleure grande' : L.id === 'chica' ? 'la meilleure petite' : L.id === 'pares' ? 'les meilleures paires' : L.id === 'juego' ? 'le meilleur jeu' : 'le meilleur point'}.</p>`;
-    } else if (R.how === 'deje') body = `<p class="mures">${muTeamTxt(R.won)} ${R.won === 0 ? 'atteignez' : 'atteignent'} ${MU.but} points grâce à une mise refusée.</p>`;
-    else {
-        // une ligne par coup, dans l'ordre : grande, petite, paires, jeu (ou point)
-        const rows = R.lines.map(l => {
-            const d = R.dejes.find(x => x.lance === l.lance), pts = l.pts + (d ? d.pts : 0);
-            const why = [d ? `mise refusée : ${d.pts} (déjà marqué)` : '', l.pts ? (l.best !== null && l.best !== undefined ? `${muName(l.best)} : ` : '') + l.txt : ''].filter(x => x).join(' ; ');
-            return `<tr${l.skip ? ' class="skip"' : ''}><td>${MU_LBL[l.lance]}</td><td>${l.team === null ? '—' : `${muTeamTxt(l.team)} +${pts}`}</td><td>${l.team === null ? 'personne' : why}${l.skip ? ' (la partie est déjà finie)' : ''}</td></tr>`;
-        });
-        body = `<table class="sheet mutab"><tr><th>Coup</th><th>Points</th><th>Pourquoi</th></tr>${rows.join('')}</table>`;
-    }
+    // le détail : le mus, puis chaque coup joué (ce qu'on a dit, les mains classées, pourquoi on marque)
+    let body = muMusTxt() + (MU.reyes8 && MU.hands.some(H => H.some(c => c.n === 3 || c.n === 2)) ? `<p class="mures" style="font-size:12px">Règle des 8 rois : un 3 compte comme un ${MU.es ? 'Rey' : 'Roi'}, un 2 comme un As.</p>` : '');
+    if (R.how === 'ordago' || R.how === 'deje') {
+        const fin = `<p class="mures">${R.how === 'ordago' ? '<b>Órdago accepté</b> : la donne s\'arrête, la meilleure main gagne toute la partie.' : `${muTeamC(R.won)} ${R.won === 0 ? 'atteignez' : 'atteignent'} ${MU.but} points grâce à une mise refusée : la partie s'arrête là.`}</p>`;
+        body += fin + MU.lances.map(L => muCoupHTML(L, null, R.dejes.find(x => x.lance === L.id))).join('');
+    } else body += R.lines.map((l, i) => muCoupHTML(MU.lances[i], l, R.dejes.find(x => x.lance === l.lance))).join('');
     const after = MU.partieOver ? R.partieScores : MU.scores;
     let head, next, btn, good = false;
     if (MU.partieOver) {
@@ -13471,7 +13578,7 @@ function muSave() {
     if (TEST && !TEST.muSave) return;
     const o = {};
     for (const k of ['hands', 'stock', 'discards', 'dealer', 'mano', 'phase', 'turn', 'votes', 'changed', 'musRounds', 'lances', 'li', 'said', 'obs', 'scores', 'parties', 'history', 'handNo',
-                     'but', 'match', 'reyes8', 'es', 'signes', 'signs', 'over', 'partieOver', 'matchOver', 'result', 'log', 'dealt', 'dejes', 'reshuffled']) o[k] = MU[k];
+                     'but', 'match', 'reyes8', 'es', 'signes', 'signs', 'over', 'partieOver', 'matchOver', 'result', 'log', 'dealt', 'dejes', 'reshuffled', 'musLog']) o[k] = MU[k];
     saveJSON('mus_game', o);
 }
 function muStats() { return Object.assign({ manches: 0, gagnees: 0, parties: 0, partiesGagnees: 0, matchs: 0, matchsGagnes: 0 }, loadJSON('mus_stats', {})); }
@@ -13664,7 +13771,7 @@ function muRulesHTML() {
     <li>Pour le jeu, on additionne : ${Rey}, ${Cab}, ${Sota}${R8 ? ' et 3' : ''} valent <b>10</b>, les autres leur valeur${R8 ? ' (le 2 vaut 1, comme l\'As)' : ''}.</li></ul>
     <h4>Une donne, étape par étape</h4>
     <ol><li><b>La distribution.</b> 4 cartes chacun. Le joueur à droite du donneur est « <b>la main</b> » (<i>mano</i>) : il parle toujours en premier, et il <b>gagne les égalités</b>. On joue vers la droite (toi, Est, Nord, Ouest…).</li>
-    <li><b>Le mus.</b> Chacun dit « <b>Mus</b> » (je veux changer des cartes) ou « <b>No hay mus</b> » (pas de mus). Un seul « no hay mus » suffit : on joue avec les cartes qu'on a. Si les 4 disent mus, chacun jette 1 à 4 cartes, en reprend autant, et on refait un tour.</li>
+    <li><b>Le mus.</b> Chacun dit « <b>Mus</b> » (je veux changer des cartes) ou « <b>No hay mus</b> » (pas de mus). Un seul « no hay mus » suffit : on joue avec les cartes qu'on a (si quelqu'un le dit avant toi, on ne te demande rien). Si les 4 disent mus, chacun jette 1 à 4 cartes, en reprend autant, et on refait un tour.</li>
     <li><b>Les paris, sur 4 coups, dans l'ordre</b> (voir plus bas) : la grande, la chica, les pares, le juego (ou le punto). Pour chaque coup, on parie : qui a la meilleure main pour ce coup ?</li>
     <li><b>Le compte.</b> On montre les 4 mains et on compte les points, coup par coup.</li></ol>
     <h4>Les 4 coups</h4>
@@ -13679,13 +13786,15 @@ function muRulesHTML() {
     <li>« Quiero » ne veut pas dire « je vais faire mieux » : les cartes sont déjà là, rien ne change ensuite. Ça veut dire « <b>j'accepte le pari</b> : je pense que mon équipe a déjà la meilleure main (ou que vous bluffez) ».</li><li>À partir de la main, chacun à son tour passe (« <b>paso</b> ») ou mise (« <b>envido</b> »).</li>
     <li>Si les 4 passent, le coup est « <b>en paso</b> » : il vaut quand même 1 point à la fin à l'équipe qui a la meilleure main.</li>
     <li>Dès que quelqu'un mise, <b>l'autre équipe répond</b> : elle accepte le pari (« <b>quiero</b> »), le refuse (« <b>no quiero</b> ») ou relance. Il suffit qu'<b>un des deux partenaires</b> accepte : si le premier refuse, l'autre peut encore accepter.</li>
-    <li>Un pari refusé se paie <b>tout de suite</b> ; un pari accepté se paie <b>à la fin</b>, quand on montre les cartes.</li></ul>
+    <li>Un pari refusé se paie <b>tout de suite</b> ; un pari accepté se paie <b>à la fin</b>, quand on montre les cartes.</li>
+    <li class="rappel"><b>Pourquoi on ne te demande pas toujours ton avis</b> : on parle dans l'ordre, et le premier qui parle décide pour son équipe. Si Nord parle avant toi et accepte ou relance, il a répondu pour vous deux ; s'il refuse, c'est à toi de répondre. Dès que quelqu'un a misé, on ne fait plus que répondre à cette mise : ceux qui n'avaient pas encore parlé ne passent ni ne misent. Aux pares et au juego, ceux qui n'en ont pas ne parlent pas. Le jeu te le dit à chaque fois.</li></ul>
     <h4>Les mots du Mus</h4>
     <table class="sheet mulex"><tr><th>On dit</th><th>Ça veut dire</th><th>Et alors ?</th></tr>${lex.map(([a, b, c]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join('')}</table>
     <h4>Le compte, à la fin</h4>
     <ul><li>Dans l'ordre : grande, chica, pares, juego (ou punto). Pour chaque coup, l'équipe qui a la meilleure main prend : le pari accepté, ou 1 point si le coup était en paso.</li>
     <li>Aux <b>pares</b> et au <b>juego</b>, elle ajoute la valeur des paires ou du jeu de <b>ses deux joueurs</b> (même si l'autre équipe a refusé la mise). Au punto, elle ajoute 1.</li>
-    <li>Dès qu'une équipe atteint ${MU.but} points, elle a gagné, même au milieu du compte.</li></ul>
+    <li>Dès qu'une équipe atteint ${MU.but} points, elle a gagné, même au milieu du compte.</li>
+    <li>La fenêtre de fin de donne montre, coup par coup : ce que chacun a dit, les 4 mains classées (de la meilleure à la moins bonne), et pourquoi l'équipe marque. Un pari refusé y est rappelé avec le coup, mais il a été ajouté au score <b>au moment du refus</b>.</li></ul>
     <h4>Un exemple</h4>
     <ul><li>Tu es la main, avec ${Rey}, ${Rey}, 7, 4. Tu dis « No hay mus » : on joue.</li>
     <li><b>Grande</b> : tu mises (« envido »). Est refuse (« no quiero »), Ouest aussi : vous marquez <b>1 point tout de suite</b>.</li>
@@ -14712,13 +14821,14 @@ declareJeu({
     test: T => rmStart({ n: T.n || 2, seuil: T.seuil === undefined ? 51 : T.seuil, goal: T.goal || 500, franche: T.franche, jb: T.jb, pen: T.pen }),
 });
 // =====================================================================
-// CANASTA classique (règles de Pagat) : 2 jeux + 4 jokers (108 cartes), à 4 en deux équipes.
-// Places : 0 Sud (toi), 1 Ouest, 2 Nord (ton partenaire), 3 Est ; on joue vers la gauche (0 → 1 → 2 → 3).
-// Équipe 0 = Sud et Nord (« vous »), équipe 1 = Ouest et Est (« eux »).
+// CANASTA classique (règles de Pagat) : 2 jeux + 4 jokers (108 cartes).
+// À 4 : places 0 Sud (toi), 1 Ouest, 2 Nord (ton partenaire), 3 Est ; on joue vers la gauche (0 → 1 → 2 → 3) ;
+//       équipe 0 = Sud et Nord (« vous »), équipe 1 = Ouest et Est (« eux »).
+// À 3 (0 toi, 1 Ouest, 2 Est) et à 2 (0 toi, 1 Nord) : chacun pour soi, une « équipe » par joueur ; on pioche 2 cartes.
 // Ce fichier : les cartes, les combinaisons, la défausse, le tour de jeu, le compte des points.
 // =====================================================================
 const CN = {
-    active: false, hands: [[], [], [], []], stock: [], pile: [], frozen: false, frozenCard: null,
+    active: false, n: 4, ask: true, hands: [[], [], [], []], stock: [], pile: [], frozen: false, frozenCard: null,
     melds: [[], []], red3: [[], []], opened: [false, false], melded: [false, false, false, false], mid: 0,
     turn: 0, dealer: 3, phase: 'draw', donne: 0, scores: [0, 0], history: [], goal: 5000,
     over: false, partieOver: false, ts: null, sel: new Set(), said: ['', '', '', ''], discards: [[], [], [], []],
@@ -14731,8 +14841,15 @@ const cnWild = c => c.r === 'JK' || c.r === '2';
 const cnRed3 = c => c.r === '3' && (c.s === 'H' || c.s === 'D');
 const cnBlack3 = c => c.r === '3' && (c.s === 'S' || c.s === 'C');
 const cnVal = c => (c.r === 'JK' ? 50 : c.r === 'A' || c.r === '2' ? 20 : ['R', 'D', 'V', '10', '9', '8'].includes(c.r) ? 10 : cnRed3(c) ? 100 : 5);
-const cnTeam = p => p % 2;
+const cnTeam = p => (CN.n === 4 ? p % 2 : p);                  // à 2 et à 3 : chacun pour soi
+const cnNT = () => (CN.n === 4 ? 2 : CN.n);                     // le nombre d'équipes
+const cnTeams = () => [...Array(cnNT()).keys()];
+const cnMates = t => (CN.n === 4 ? [t, t + 2] : [t]);           // les joueurs d'une équipe
 const cnPart = p => (p + 2) % 4;
+const cnNext = p => (p + 1) % CN.n;
+const cnNeed = () => (CN.n === 2 ? 2 : 1);                      // les canastas qu'il faut pour sortir
+const cnDealN = () => ({ 2: 15, 3: 13, 4: 11 })[CN.n];
+const cnDrawN = () => (CN.n === 4 ? 1 : 2);                     // à 2 et à 3, on pioche 2 cartes (et on en défausse une)
 const cnCn = c => (c.r === 'JK' ? 'Joker' : cname(c));
 const cnList = cards => cards.map(cnCn).join(' ');
 const CN_RN = { A: 'As', R: 'Roi', D: 'Dame', V: 'Valet', JK: 'Joker' };
@@ -14741,9 +14858,13 @@ const cnRk = r => CN_RN[r] || r;                                 // « Roi », �
 const cnRks = r => CN_RNP[r] || r;                               // « Rois », « 7 »
 const cnLes = r => (CN_RNP[r] ? (r === 'A' ? 'les As' : 'les ' + CN_RNP[r]) : 'les ' + r);   // « les Rois », « les 7 »
 const cnDes = r => (r === 'A' ? 'd\'As' : CN_RNP[r] ? 'de ' + CN_RNP[r] : 'de ' + r);         // « de Rois », « d'As », « de 7 »
-const cnName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, ['', 'Ouest', 'Nord', 'Est'][p]));
+const CN_SEATS = { 2: ['', 'Nord'], 3: ['', 'Ouest', 'Est'], 4: ['', 'Ouest', 'Nord', 'Est'] };
+const cnName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, CN_SEATS[CN.n][p]));
 const cnLe = p => (p === 0 ? 'tu' : cnName(p));
-const cnTeamTxt = t => (t === 0 ? 'Vous' : 'Eux');
+const cnTeamTxt = t => (CN.n === 4 ? (t === 0 ? 'Vous' : 'Eux') : t === 0 ? 'Toi' : cnName(t));
+const cnTeamLe = t => (CN.n === 4 ? (t === 0 ? 'vous' : 'eux') : t === 0 ? 'toi' : cnName(t));
+// pourquoi on ne peut pas (encore) sortir
+const cnNeedTxt = t => (CN.n === 2 ? `il te faut 2 canastas pour sortir (tu en as ${cnCanN(t)})` : CN.n === 3 ? 'tu n\'as pas encore de canasta' : 'ton équipe n\'a pas encore de canasta');
 const cnBots = () => !!(TEST && TEST.cnBots);
 const cnIsHuman = p => p === 0 && !cnBots();
 const cnWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
@@ -14756,7 +14877,8 @@ const cnNat = m => m.cards.filter(c => !cnWild(c)).length;
 const cnWil = m => m.cards.filter(cnWild).length;
 const cnIsCan = m => m.cards.length >= 7;
 const cnIsNatCan = m => cnIsCan(m) && !cnWil(m);
-const cnHasCan = t => CN.melds[t].some(cnIsCan);
+const cnCanN = t => CN.melds[t].filter(cnIsCan).length;
+const cnHasCan = t => cnCanN(t) >= cnNeed();                    // l'équipe a ce qu'il faut pour sortir
 const cnSum = cards => cards.reduce((t, c) => t + cnVal(c), 0);
 const cnMeldOf = (t, r) => CN.melds[t].find(m => m.rank === r);
 const cnSortHand = H => H.sort((a, b) => CN_ORDER.indexOf(a.r) - CN_ORDER.indexOf(b.r) || SUITS.indexOf(a.s) - SUITS.indexOf(b.s) || a.id.localeCompare(b.id));
@@ -14794,14 +14916,15 @@ function cnDeck(rnd) {
 function cnNewDeal(seed) {
     const rnd = seed !== undefined ? solRng(seed) : Math.random;
     const deck = cnDeck(rnd);
-    CN.dealer = (CN.dealer + 1) % 4;
-    Object.assign(CN, { hands: [[], [], [], []], melds: [[], []], red3: [[], []], opened: [false, false], melded: [false, false, false, false], mid: 0,
-                        frozen: false, frozenCard: null, phase: 'draw', ts: null, over: false, endInfo: null, said: ['', '', '', ''], discards: [[], [], [], []], lastDrawn: [], touched: [] });
+    CN.dealer = (CN.dealer + 1) % CN.n;
+    const nt = cnNT(), vide = () => Array.from({ length: nt }, () => []);
+    Object.assign(CN, { hands: Array.from({ length: CN.n }, () => []), melds: vide(), red3: vide(), opened: Array(nt).fill(false), melded: Array(CN.n).fill(false), mid: 0,
+                        frozen: false, frozenCard: null, phase: 'draw', ts: null, over: false, endInfo: null, said: Array(CN.n).fill(''), discards: Array.from({ length: CN.n }, () => []), lastDrawn: [], touched: [] });
     CN.sel = new Set();
-    for (let k = 0; k < 11; k++) for (let i = 1; i <= 4; i++) CN.hands[(CN.dealer + i) % 4].push(deck.pop());
+    for (let k = 0; k < cnDealN(); k++) for (let i = 1; i <= CN.n; i++) CN.hands[(CN.dealer + i) % CN.n].push(deck.pop());
     // les 3 rouges reçus vont devant chacun, et on les remplace (en commençant à gauche du donneur)
-    for (let i = 1; i <= 4; i++) {
-        const p = (CN.dealer + i) % 4, H = CN.hands[p];
+    for (let i = 1; i <= CN.n; i++) {
+        const p = (CN.dealer + i) % CN.n, H = CN.hands[p];
         for (let r3; (r3 = H.find(cnRed3));) { H.splice(H.indexOf(r3), 1); CN.red3[cnTeam(p)].push(r3); H.push(deck.pop()); }
     }
     // la première carte de la défausse : un joker, un 2 ou un 3 rouge est recouvert et gèle la défausse
@@ -14811,31 +14934,34 @@ function cnNewDeal(seed) {
     CN.stock = deck;
     if (TEST && TEST.cnStock !== undefined) CN.removedN = CN.stock.splice(0, Math.max(0, CN.stock.length - TEST.cnStock)).length;   // tests : pioche courte
     CN.hands.forEach(cnSortHand);
-    CN.turn = (CN.dealer + 1) % 4;
+    CN.turn = (CN.dealer + 1) % CN.n;
 }
 const cnSnap = () => JSON.stringify({ hands: CN.hands, stock: CN.stock, pile: CN.pile, frozen: CN.frozen, frozenCard: CN.frozenCard, melds: CN.melds, red3: CN.red3,
                                       opened: CN.opened, melded: CN.melded, mid: CN.mid, discards: CN.discards });
 function cnRestore(js) { Object.assign(CN, JSON.parse(js)); }
 
-// --- Prendre une carte : la pioche ---
+// --- Prendre des cartes : la pioche (1 carte à 4, 2 cartes à 2 et à 3) ---
 // Les 3 rouges tirés vont devant le joueur, et il retire. Un 3 rouge tiré en dernière carte de la pioche finit la donne.
+// Quand il ne reste qu'une carte à la pioche, elle compte pour toute la pioche du tour.
 function cnDraw(p) {
     if (CN.phase !== 'draw' || CN.turn !== p) return { ok: false };
     if (!CN.stock.length) return { ok: false, empty: true };
-    const start = cnSnap(), red3s = [], H = CN.hands[p];
+    const start = cnSnap(), red3s = [], H = CN.hands[p], cards = [];
     CN.touched = [];
-    let c = null;
-    while (CN.stock.length) {
+    while (cards.length < cnDrawN() && CN.stock.length) {
         const x = CN.stock.pop();
-        if (cnRed3(x)) { CN.red3[cnTeam(p)].push(x); red3s.push(x); continue; }
-        c = x; break;
+        if (cnRed3(x)) {
+            CN.red3[cnTeam(p)].push(x); red3s.push(x);
+            if (!CN.stock.length) { H.push(...cards); cnSortHand(H); return { ok: true, card: cards[0] || null, cards, red3s, last: true }; }   // le dernier 3 rouge : fin de la donne
+            continue;
+        }
+        cards.push(x);
     }
-    if (!c) return { ok: true, card: null, red3s, last: true };            // le dernier 3 rouge : fin de la donne
-    H.push(c); cnSortHand(H);
-    CN.ts = { start, afterDraw: cnSnap(), from: 'pioche', took: null, newMelds: [], addedOld: false, meldedBefore: CN.melded[p], openedAtStart: CN.opened[cnTeam(p)] };
+    H.push(...cards); cnSortHand(H);
+    CN.ts = { start, afterDraw: cnSnap(), from: 'pioche', took: null, newMelds: [], addedOld: false, meldedBefore: CN.melded[p], openedAtStart: CN.opened[cnTeam(p)], askable: true, perm: null };
     CN.phase = 'play';
-    CN.lastDrawn = [c.id];
-    return { ok: true, card: c, red3s };
+    CN.lastDrawn = cards.map(c => c.id);
+    return { ok: true, card: cards[0], cards, red3s };
 }
 
 // --- Prendre la défausse ---
@@ -14854,7 +14980,8 @@ function cnTakeCheck(p, ids) {
     const W = cards.filter(cnWild), N = cards.filter(c => !cnWild(c));
     if (N.some(cnBlack3)) return { ok: false, why: 'Les 3 noirs ne se posent que pour sortir : enlève-les de ton choix.' };
     const k = N.filter(c => c.r === top.r).length;
-    const gelee = !CN.opened[t] ? `Tant que ton équipe n'a rien posé, la défausse est gelée pour vous` : 'La défausse est gelée (il y a un joker ou un 2 dedans)';
+    const gelee = !CN.opened[t] ? (CN.n === 4 ? 'Tant que ton équipe n\'a rien posé, la défausse est gelée pour vous' : 'Tant que tu n\'as rien posé, la défausse est gelée pour toi')
+                                : 'La défausse est gelée (il y a un joker ou un 2 dedans)';
     if (frozen && k < 2)
         return { ok: false, why: `${gelee} : pour la prendre, il faut 2 cartes naturelles de la même valeur que le ${cnCn(top)} (deux ${cnRks(top.r)}), que tu choisis dans ta main avant de toucher « Prendre la défausse ».` };
     if (!frozen && !old && (k < 1 || k + W.length < 2))
@@ -14881,11 +15008,11 @@ function cnTakeCheck(p, ids) {
     }
     const pts = cnSum(cards) + cnVal(top);
     if (!CN.opened[t] && pts < cnMin(t))
-        return { ok: false, why: `Pour la première pose de ton équipe, il faut au moins ${cnMin(t)} points : le ${cnCn(top)} et les cartes choisies font ${pts}. Ajoute à ton choix d'autres combinaisons de ta main (seule la carte du dessus de la défausse compte).`, pts };
+        return { ok: false, why: `Pour ${CN.n === 4 ? 'la première pose de ton équipe' : 'ta première pose'}, il faut au moins ${cnMin(t)} points : le ${cnCn(top)} et les cartes choisies font ${pts}. Ajoute à ton choix d'autres combinaisons de ta main (seule la carte du dessus de la défausse compte).`, pts };
     // la taille de la main après : il faut pouvoir défausser sans sortir (sauf si l'équipe a une canasta)
     const after = H.length - cards.length + CN.pile.length - 1 - CN.pile.slice(0, -1).filter(cnRed3).length;
-    const canAfter = cnHasCan(t) || groups.some(g => (g.meld ? g.meld.cards.length : 0) + g.cards.length + (g.top ? 1 : 0) >= 7);
-    if (after < 2 && !canAfter) return { ok: false, why: 'Tant que ton équipe n\'a pas de canasta, il faut garder au moins une carte après ta défausse : tu ne peux pas prendre la défausse ainsi.' };
+    const canAfter = cnCanN(t) + groups.filter(g => !(g.meld && cnIsCan(g.meld)) && (g.meld ? g.meld.cards.length : 0) + g.cards.length + (g.top ? 1 : 0) >= 7).length >= cnNeed();
+    if (after < 2 && !canAfter) return { ok: false, why: `${ucf(cnNeedTxt(t))} : il faut garder au moins une carte après ta défausse, tu ne peux pas prendre la défausse ainsi.` };
     return { ok: true, groups, top, pts, forced: false };
 }
 // Pioche vide : faut-il prendre la défausse ? (elle n'est pas gelée et la carte du dessus va sur une combinaison de l'équipe)
@@ -14911,7 +15038,7 @@ function cnTake(p, ids) {
     CN.hands[p].push(...rest.filter(c => !cnRed3(c)));
     cnSortHand(CN.hands[p]);
     CN.pile = []; CN.frozen = false; CN.frozenCard = null;
-    CN.ts = { start, afterDraw: cnSnap(), from: 'defausse', took: top.id, newMelds, addedOld, meldedBefore, openedAtStart, n: rest.length + 1, red3s };
+    CN.ts = { start, afterDraw: cnSnap(), from: 'defausse', took: top.id, newMelds, addedOld, meldedBefore, openedAtStart, n: rest.length + 1, red3s, askable: true, perm: null };
     CN.phase = 'play';
     CN.lastDrawn = rest.filter(c => !cnRed3(c)).map(c => c.id);
     CN.touched = newMelds.concat(ck.groups.filter(g => g.meld).map(g => g.meld.id));
@@ -14922,9 +15049,11 @@ function cnSortMelds(t) { CN.melds[t].sort((a, b) => CN_ORDER.indexOf(a.rank) - 
 // --- Poser, compléter ---
 // Après une pose, peut-on garder si peu de cartes ? Sans canasta dans l'équipe, il faut pouvoir défausser sans sortir.
 function cnLeaveCheck(p, n, canAfter) {
+    if (n <= 1 && CN.ts && CN.ts.perm === 'non') return `${cnName(cnPart(p))} t'a répondu non : tu ne peux pas sortir à ce tour-ci. Garde au moins 2 cartes après avoir posé (une à défausser, une à garder).`;
     if (canAfter) return '';
-    if (n === 0) return 'Ton équipe n\'a pas encore de canasta (7 cartes) : tu ne peux pas sortir, il faut garder des cartes.';
-    if (n === 1) return 'Ton équipe n\'a pas encore de canasta : il faut garder au moins une carte après ta défausse, donc au moins 2 cartes en main après avoir posé. Si tu peux finir une canasta, fais-le d\'abord.';
+    const t = cnTeam(p);
+    if (n === 0) return `${ucf(cnNeedTxt(t))} (7 cartes) : tu ne peux pas sortir, il faut garder des cartes.`;
+    if (n === 1) return `${ucf(cnNeedTxt(t))} : il faut garder au moins une carte après ta défausse, donc au moins 2 cartes en main après avoir posé. Si tu peux finir une canasta, fais-le d'abord.`;
     return '';
 }
 // Poser des cartes de sa main : une nouvelle combinaison, ou des cartes en plus sur une combinaison de son équipe (meldId)
@@ -14943,9 +15072,9 @@ function cnMeldCheck(p, ids, meldId = null) {
         if (!m && N.length === 1 && cards.length < 3) return { ok: false, why: `Il faut au moins 3 cartes pour une nouvelle combinaison, dont 2 naturelles (2 ${cnRks(N[0].r)} et un joker, par exemple).` };
         return ck;
     }
-    if (ck.rank === '3' && (!cnHasCan(t) || after > 1)) return { ok: false, why: 'Les 3 noirs ne se posent que pour sortir, quand ton équipe a une canasta et qu\'il ne te reste plus que cette pose (et une carte à défausser).' };
+    if (ck.rank === '3' && (!cnHasCan(t) || after > 1)) return { ok: false, why: `Les 3 noirs ne se posent que pour sortir, quand ${CN.n === 4 ? 'ton équipe a' : 'tu as'} ${cnNeed() > 1 ? `${cnNeed()} canastas` : 'une canasta'} et qu'il ne te reste plus que cette pose (et une carte à défausser).` };
     const size = (m ? m.cards.length : 0) + cards.length;
-    const why = cnLeaveCheck(p, after, cnHasCan(t) || size >= 7);
+    const why = cnLeaveCheck(p, after, cnCanN(t) + (size >= 7 && !(m && cnIsCan(m)) ? 1 : 0) >= cnNeed());
     if (why) return { ok: false, why };
     return { ok: true, meld: m, rank: ck.rank };
 }
@@ -14958,7 +15087,7 @@ function cnMeld(p, ids, meldId = null) {
     if (m) { m.cards.push(...cards); if (!CN.ts.newMelds.includes(m.id)) CN.ts.addedOld = true; }
     else { m = { id: ++CN.mid, team: t, rank: ck.rank, cards }; CN.melds[t].push(m); CN.ts.newMelds.push(m.id); fresh = true; }
     cnSortMelds(t);
-    CN.melded[p] = true;
+    CN.melded[p] = true; CN.ts.askable = false;                    // « puis-je sortir ? » se demande avant de poser
     if (!CN.touched.includes(m.id)) CN.touched.push(m.id);
     CN.lastDrawn = CN.lastDrawn.filter(id => !ids.includes(id));
     return { ok: true, meld: m, fresh, cards, out: !CN.hands[p].length };
@@ -14974,10 +15103,12 @@ function cnDiscardCheck(p, id) {
     const t = cnTeam(p), H = CN.hands[p], c = H.find(x => x.id === id);
     if (!c) return 'Choisis une carte de ta main.';
     const out = H.length === 1;
-    if (out && !cnHasCan(t)) return 'Ton équipe n\'a pas encore de canasta : tu ne peux pas sortir, donc pas défausser ta dernière carte.';
+    if (out && !cnHasCan(t)) return `${ucf(cnNeedTxt(t))} : tu ne peux pas sortir, donc pas défausser ta dernière carte.`;
+    if (out && CN.ts.perm === 'non') return `${cnName(cnPart(p))} t'a répondu non : tu ne peux pas sortir à ce tour-ci, garde ta dernière carte.`;
+    if (!out && CN.ts.perm === 'oui') return `${cnName(cnPart(p))} t'a dit oui : tu dois sortir à ce tour-ci (pose tes cartes, et défausse la dernière).`;
     if (!CN.opened[t] && CN.melds[t].length && !(out && cnConcealed(p))) {
         const s = cnOpenPts(t);
-        if (s < cnMin(t)) return `Ta première pose fait ${s} points : il en faut au moins ${cnMin(t)} (selon votre score). Pose d'autres combinaisons, ou reprends tes cartes avec « ↶ Reprendre ».`;
+        if (s < cnMin(t)) return `Ta première pose fait ${s} points : il en faut au moins ${cnMin(t)} (selon ${CN.n === 4 ? 'votre' : 'ton'} score). Pose d'autres combinaisons, ou reprends tes cartes avec « ↶ Reprendre ».`;
     }
     return '';
 }
@@ -15007,7 +15138,7 @@ function cnCount(t, winner, concealed) {
     const r3 = CN.red3[t].length, r3pts = (r3 === 4 ? 800 : r3 * 100) * (M.length ? 1 : -1);
     const out = winner !== null && cnTeam(winner) === t ? (concealed ? 200 : 100) : 0;
     const posees = M.reduce((s, m) => s + cnSum(m.cards), 0);
-    const main = [t, t + 2].reduce((s, p) => s + cnSum(CN.hands[p]), 0);
+    const main = cnMates(t).reduce((s, p) => s + cnSum(CN.hands[p]), 0);
     const total = nat * 500 + mix * 300 + r3pts + out + posees - main;
     return { nat, mix, r3, r3pts, out, posees, main, total, rien: !M.length };
 }
@@ -15016,7 +15147,7 @@ function cnCount(t, winner, concealed) {
 function cnEndTurn(p, txt) {
     CN.phase = 'draw'; CN.ts = null; CN.sel = new Set();
     if (p === 0 || cnBots()) CN.lastDrawn = [];
-    CN.turn = (p + 1) % 4;
+    CN.turn = cnNext(p);
     cnSave(); cnRender();
     const q = CN.turn;
     if (cnIsHuman(q)) cnMsg((txt ? txt + ' ' : '') + cnYourTurnTxt());
@@ -15025,33 +15156,34 @@ function cnEndTurn(p, txt) {
 // pourquoi la donne s'arrête : 'sortie' (un joueur sort), 'pioche' (pioche vide), 'r3' (un 3 rouge en dernière carte)
 function cnFinish(winner, concealed, why) {
     CN.over = true; CN.gen++; CN.phase = 'end'; CN.ts = null; CN.sel = new Set();
-    const R = [0, 1].map(t => cnCount(t, winner, concealed));
+    const R = cnTeams().map(t => cnCount(t, winner, concealed));
     CN.scores = CN.scores.map((s, t) => s + R[t].total);
     CN.endInfo = { winner, concealed, why, R };
     CN.history.push({ donne: CN.donne, winner, concealed, why, pts: R.map(x => x.total), totals: CN.scores.slice() });
     CN.lastHands = CN.hands.map(H => H.slice());
-    CN.partieOver = Math.max(...CN.scores) >= CN.goal && CN.scores[0] !== CN.scores[1];
+    const top = Math.max(...CN.scores);
+    CN.partieOver = top >= CN.goal && CN.scores.filter(x => x === top).length === 1;   // égalité en tête : on rejoue une donne
     if (!cnBots()) cnStat(s => {
-        s.manches++; if (R[0].total > R[1].total) s.gagnees++;
-        if (CN.partieOver) { s.parties++; if (CN.scores[0] > CN.scores[1]) s.partiesGagnees++; }
+        s.manches++; if (R[0].total === Math.max(...R.map(x => x.total))) s.gagnees++;
+        if (CN.partieOver) { s.parties++; if (CN.scores[0] === top) s.partiesGagnees++; }
     });
     cnSave(); cnRender();
     cnMsg(why === 'sortie' ? (winner === 0 ? 'Tu sors !' : `${ucf(cnLe(winner))} sort.`) : 'La pioche est vide : la donne s\'arrête.');
     cnShowResult();
 }
-function cnNewPartie() { Object.assign(CN, { scores: [0, 0], history: [], donne: 0, partieOver: false }); cnNewDonne(); }
+function cnNewPartie() { Object.assign(CN, { scores: Array(cnNT()).fill(0), history: [], donne: 0, partieOver: false }); cnNewDonne(); }
 function cnNewDonne(seed) {
     CN.gen++; CN.donne++;
     if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (CN.deals = (CN.deals || 0) + 1);
     cnNewDeal(seed);
     cnSave(); cnRender();
-    const q = CN.turn, r3 = [0, 1].map(t => CN.red3[t].length);
-    const intro = `Donne ${CN.donne}` + (r3[0] + r3[1] ? ` · 3 rouges reçus : vous ${r3[0]}, eux ${r3[1]}` : '') + (CN.frozen ? ' · la défausse commence gelée' : '');
+    const q = CN.turn, r3 = cnTeams().filter(t => CN.red3[t].length).map(t => `${cnTeamLe(t)} ${CN.red3[t].length}`);
+    const intro = `Donne ${CN.donne}` + (r3.length ? ` · 3 rouges reçus : ${r3.join(', ')}` : '') + (CN.frozen ? ' · la défausse commence gelée' : '');
     if (cnIsHuman(q)) cnMsg(`${intro}. ${cnYourTurnTxt()}`);
     else { cnMsg(`${intro}. ${ucf(cnLe(q))} commence.`); setTimeout(cnAiTurn, TEST && !TEST.realtime ? 0 : 700); }
 }
 // --- Enregistrement, statistiques ---
-const CN_SAVE = ['hands', 'stock', 'pile', 'frozen', 'frozenCard', 'melds', 'red3', 'opened', 'melded', 'mid', 'turn', 'dealer', 'phase', 'donne', 'scores', 'history', 'goal',
+const CN_SAVE = ['n', 'ask', 'hands', 'stock', 'pile', 'frozen', 'frozenCard', 'melds', 'red3', 'opened', 'melded', 'mid', 'turn', 'dealer', 'phase', 'donne', 'scores', 'history', 'goal',
                  'over', 'partieOver', 'ts', 'said', 'discards', 'endInfo', 'lastHands', 'lastDrawn'];
 function cnSave() {
     if (cnBots() || (TEST && !TEST.cnSave)) return;
@@ -15099,7 +15231,7 @@ function cnAiOpening(H, t, top = null, need = cnMin(t)) {
     for (const m of melds) while (pts < need && wilds.length && m.filter(cnWild).length < 3) { const w = wilds.shift(); m.push(w); pts += cnVal(w); }
     if (pts < need || !melds.length) return null;
     const n = melds.reduce((s, m) => s + m.length, 0);
-    if (!top && H.length - n < 2 && !melds.some(m => m.length >= 7)) return null;   // il faut garder de quoi défausser
+    if (!top && H.length - n < 2 && melds.filter(m => m.length >= 7).length < cnNeed()) return null;   // il faut garder de quoi défausser
     return { melds, pts };
 }
 // Prendre la défausse ? → les cartes de la main à poser avec la carte du dessus, ou null (piocher)
@@ -15121,10 +15253,11 @@ function cnAiPick(p) {
 }
 // L'autre équipe peut sortir bientôt (elle a une canasta, et un de ses joueurs n'a presque plus de cartes) :
 // on vide sa main sur la table (les cartes restées en main comptent en moins)
+const cnOpps = p => [...Array(CN.n).keys()].filter(q => cnTeam(q) !== cnTeam(p));
 function cnAiDanger(p) {
-    const t = cnTeam(p), o = 1 - t;
-    if ((TEST && TEST.cnNoDump && TEST.cnNoDump[t]) || !cnHasCan(o)) return false;
-    return Math.min(CN.hands[(p + 1) % 4].length, CN.hands[(p + 3) % 4].length) <= 5 || CN.stock.length < 12;
+    const t = cnTeam(p), O = cnOpps(p);
+    if ((TEST && TEST.cnNoDump && TEST.cnNoDump[t]) || !O.some(q => cnHasCan(cnTeam(q)))) return false;
+    return Math.min(...O.map(q => CN.hands[q].length)) <= 5 || CN.stock.length < 12;
 }
 // La prochaine pose (l'équipe a ouvert) → { ids, meldId } ou null ; keep : le nombre de cartes à garder en main (pour ne pas sortir)
 // vider : poser aussi les paires avec un joker, et les jokers sur les combinaisons
@@ -15162,11 +15295,17 @@ function cnAiNextStep(p, keep = 0, vider = false) {
 // sur 150 donnes, un ordinateur « patient » (qui attend 2 canastas, sauf danger) n'a pas fait mieux.
 // (tests : TEST.cnPatient = [équipe 0, équipe 1] pour rejouer la comparaison)
 function cnAiWantsOut(p) {
-    const t = cnTeam(p), o = 1 - t;
+    const t = cnTeam(p), O = cnOpps(p);
     if (!(TEST && TEST.cnPatient && TEST.cnPatient[t])) return true;
-    const mine = CN.melds[t].filter(cnIsCan).length, theirs = CN.melds[o].filter(cnIsCan).length;
-    const opp = Math.min(CN.hands[(p + 1) % 4].length, CN.hands[(p + 3) % 4].length);
-    return mine >= 2 || theirs >= 1 || CN.stock.length < 30 || opp <= 4;
+    const mine = cnCanN(t), theirs = Math.max(...O.map(q => cnCanN(cnTeam(q))));
+    return mine >= cnNeed() + 1 || theirs >= 1 || CN.stock.length < 30 || Math.min(...O.map(q => CN.hands[q].length)) <= 4;
+}
+// « Partenaire, puis-je sortir ? » : la réponse de q (l'ordinateur) à son partenaire.
+// Non s'il a encore beaucoup de points en main et que rien ne presse (les adversaires loin de sortir, la pioche encore grosse).
+function cnAiAnswer(q) {
+    const v = cnSum(CN.hands[q]);
+    if (v < 100 || cnAiDanger(q) || CN.stock.length < 20) return { oui: true, txt: 'Oui, vas-y !' };
+    return { oui: false, txt: `Non, attends : j'ai encore ${v} points en main, laisse-moi en poser.` };
 }
 // Peut-on sortir à ce tour ? → { steps: [{ ids, meldId }], discard } ou null
 // (l'équipe a une canasta, ou en fait une ; toute la main est posée, sauf au plus une carte à défausser)
@@ -15196,8 +15335,8 @@ function cnAiPlanOut(p) {
     }
     left.push(...wilds);
     if (left.length > 1) return null;
-    const canasta = cnHasCan(t) || slots.some(x => x.size() >= 7);
-    if (!canasta) return null;
+    const canN = cnCanN(t) + slots.filter(x => x.size() >= 7 && !(x.s && CN.melds[t].find(m => m.id === x.s.id && cnIsCan(m)))).length;
+    if (canN < cnNeed()) return null;
     if (!CN.opened[t] && CN.ts && CN.ts.meldedBefore) return null;
     // l'ordre : d'abord ce qui fait une canasta, les 3 noirs à la fin
     const steps = [];
@@ -15208,7 +15347,7 @@ function cnAiPlanOut(p) {
 }
 // La carte à défausser
 function cnAiDiscard(p) {
-    const t = cnTeam(p), H = CN.hands[p], nx = (p + 1) % 4, nt = cnTeam(nx), n = CN.pile.length;
+    const t = cnTeam(p), H = CN.hands[p], nx = cnNext(p), nt = cnTeam(nx), n = CN.pile.length;
     if (H.length === 1) return H[0];
     const frozenNx = CN.frozen || !CN.opened[nt], { by } = cnGroups(H);
     const danger = r => {
@@ -15258,9 +15397,9 @@ async function cnAiTurn() {
         }
         if (CN.phase === 'draw') {
             if (!CN.stock.length) { cnMsg(`La pioche est vide et ${cnLe(p)} ne peut pas prendre la défausse.`); cnFinish(null, false, 'pioche'); return; }
-            const r = cnDraw(p);
-            if (r.red3s.length) cnMsg(`${le} tire ${r.red3s.length > 1 ? `${r.red3s.length} 3 rouges` : 'un 3 rouge'} (posé${r.red3s.length > 1 ? 's' : ''} devant ${p === 2 ? 'lui' : 'lui'}) et repioche.`);
-            else cnMsg(`${le} pioche.`);
+            const r = cnDraw(p), deux = cnDrawN() > 1 ? ' 2 cartes' : '';
+            if (r.red3s.length) cnMsg(`${le} tire ${r.red3s.length > 1 ? `${r.red3s.length} 3 rouges` : 'un 3 rouge'}, le${r.red3s.length > 1 ? 's' : ''} pose et repioche.`);
+            else cnMsg(`${le} pioche${deux}.`);
             check('draw');
             if (r.last) { cnFinish(null, false, 'r3'); return; }
             CN.said[p] = 'a pioché';
@@ -15268,6 +15407,17 @@ async function cnAiTurn() {
         cnRender();
         await cnWait(cnSpeed());
         if (!alive()) return;
+        // Nord (ton partenaire) peut sortir : il te demande si tes cartes en main valent plus de 40 points
+        if (CN.n === 4 && p === 2 && CN.ask && cnIsHuman(0) && CN.ts && CN.ts.askable && cnAiPlanOut(p) && cnAiWantsOut(p) && cnSum(CN.hands[0]) >= 40) {
+            CN.ts.askable = false;
+            CN.said[p] = 'te demande…'; cnRender();
+            const oui = await cnAskHuman(p);
+            if (!alive()) return;
+            CN.ts.perm = oui ? 'oui' : 'non';
+            CN.said[p] = oui ? 'sort (tu as dit oui)' : 'ne sort pas (tu as dit non)';
+            cnMsg(oui ? `Tu as dit oui : ${cnName(p)} sort.` : `Tu as dit non : ${cnName(p)} ne sort pas à ce tour-ci.`);
+            cnRender();
+        }
         // 2. poser
         if (await cnAiMelds(p, alive, check)) return;
         if (!alive()) return;
@@ -15304,7 +15454,7 @@ async function cnAiMelds(p, alive, check) {
         return alive() ? true : 'fin';
     };
     if (!CN.opened[t] && !CN.melds[t].length) {
-        const out = cnAiPlanOut(p);                                    // sortir d'un coup (en main) ?
+        const out = CN.ts && CN.ts.perm === 'non' ? null : cnAiPlanOut(p);   // sortir d'un coup (en main) ?
         if (out) {
             for (const st of out.steps) { const r = await pose(st.ids, st.meldId); if (r === 'fin') return true; if (!r) break; }
             return false;
@@ -15315,12 +15465,12 @@ async function cnAiMelds(p, alive, check) {
     const open = () => CN.opened[t] || (CN.melds[t].length > 0 && cnOpenPts(t) >= cnMin(t));
     if (!open()) return false;
     for (let guard = 0; guard < 40; guard++) {
-        const out = cnAiPlanOut(p), sortir = !!out && cnAiWantsOut(p);
+        const perm = CN.ts && CN.ts.perm, out = perm === 'non' ? null : cnAiPlanOut(p), sortir = !!out && (perm === 'oui' || cnAiWantsOut(p));
         if (sortir) {
             for (const st of out.steps) { const r = await pose(st.ids, st.meldId); if (r === 'fin') return true; if (!r) break; }
             return false;
         }
-        const st = cnAiNextStep(p, out ? 2 : 0, cnAiDanger(p));       // on pourrait sortir mais on attend : garder 2 cartes
+        const st = cnAiNextStep(p, out || perm === 'non' ? 2 : 0, cnAiDanger(p));   // on pourrait sortir mais on attend (ou on n'a pas le droit) : garder 2 cartes
         if (!st) break;
         const r = await pose(st.ids, st.meldId);
         if (r === 'fin') return true;
@@ -15332,6 +15482,7 @@ async function cnAiMelds(p, alive, check) {
 // CANASTA : l'écran (la table, ta main en 1 à 3 rangées), tes actions, le 💡, le menu, les règles
 // =====================================================================
 const cnCanAct = () => CN.active && !CN.over && !CN.busy && cnIsHuman(CN.turn);
+const cnVos = () => (CN.n === 4 ? 'vos' : 'tes');
 const cnMoved = () => !!CN.ts && (CN.ts.from === 'defausse' || cnSnap() !== CN.ts.afterDraw);
 // une carte : celle du Rami, avec une étoile sur les 2 (ils servent de jokers)
 function cnCardEl(c, cls = '') {
@@ -15346,14 +15497,15 @@ function cnYourTurnTxt() {
         if (cnForced(0)) return `La pioche est vide : tu dois prendre la défausse (le ${cnCn(top)} va sur tes ${cnRks(top.r)}).`;
         return 'La pioche est vide : prends la défausse si tu peux (choisis d\'abord tes cartes), sinon touche « Arrêter la donne ».';
     }
-    if (!top || cnWild(top) || cnBlack3(top)) return `À toi : pioche une carte${top ? ` (la défausse est bloquée par le ${cnCn(top)})` : ''}.`;
-    return `À toi : pioche une carte, ou prends toute la défausse (choisis d'abord dans ta main les cartes qui vont avec le ${cnCn(top)}).`;
+    const pi = cnDrawN() > 1 ? 'pioche 2 cartes' : 'pioche une carte';
+    if (!top || cnWild(top) || cnBlack3(top)) return `À toi : ${pi}${top ? ` (la défausse est bloquée par le ${cnCn(top)})` : ''}.`;
+    return `À toi : ${pi}, ou prends toute la défausse (choisis d'abord dans ta main les cartes qui vont avec le ${cnCn(top)}).`;
 }
 
 // --- Affichage ---
 function cnSeat(p) {
     const n = CN.hands[p].length;
-    return `<div class="ropp cnopp t${cnTeam(p)}${CN.turn === p && !CN.over ? ' turn' : ''}"><b>${cnName(p)}</b>${p === 2 ? ' <small>partenaire</small>' : ''}<br>${n} carte${n > 1 ? 's' : ''}` +
+    return `<div class="ropp cnopp t${cnTeam(p)}${CN.turn === p && !CN.over ? ' turn' : ''}"><b>${cnName(p)}</b>${CN.n === 4 && p === 2 ? ' <small>partenaire</small>' : ''}<br>${n} carte${n > 1 ? 's' : ''}` +
            `<div class="cnsaid">${CN.said[p] || '·'}</div></div>`;
 }
 function cnZoneHTML(t) {
@@ -15362,8 +15514,8 @@ function cnZoneHTML(t) {
     if (!CN.opened[t]) {
         const enCours = CN.ts && cnTeam(CN.turn) === t && CN.melds[t].length;
         st = enCours ? `première pose : <b>${cnOpenPts(t)}</b> / ${cnMin(t)} points` : `rien posé · première pose : ${cnMin(t)} points`;
-    } else { const nc = CN.melds[t].filter(cnIsCan).length; st = nc ? `<b>${nc} canasta${nc > 1 ? 's' : ''}</b>` : 'pas encore de canasta'; }
-    const who = t ? `${cnName(1)} et ${cnName(3)}` : `${cnName(0)} et ${cnName(2)}`;
+    } else { const nc = cnCanN(t); st = nc ? `<b>${nc} canasta${nc > 1 ? 's' : ''}</b>` : 'pas encore de canasta'; }
+    const who = CN.n !== 4 ? '' : t ? `${cnName(1)} et ${cnName(3)}` : `${cnName(0)} et ${cnName(2)}`;
     const sel = [...CN.sel].map(id => CN.hands[0].find(c => c.id === id)).filter(Boolean);
     const play = t === 0 && cnCanAct() && CN.phase === 'play' && sel.length;
     const chips = CN.melds[t].map(m => {
@@ -15377,14 +15529,17 @@ function cnZoneHTML(t) {
         return `<div class="cnm${cls}" data-mid="${m.id}" data-t="${t}"><div class="cnfan">${fan.map(c => cnCardEl(c, 'cnmc').outerHTML).join('')}</div><div class="cnmi"><b>${m.cards.length}</b>${can ? '' : '<small>/7</small>'}` +
                `${w ? `<i>★${w}</i>` : ''}</div>${can ? `<span class="cnlab">${cnIsNatCan(m) ? '500' : '300'}</span>` : ''}</div>`;
     }).join('');
-    return `<div class="cnzh"><b class="t${t}">${cnTeamTxt(t)}</b> <small>${who}</small> · ${st}${r3 ? ` · ${r3}` : ''}</div>` +
-           `<div class="cnmelds">${chips || `<span class="cnvide">${t ? 'Leurs' : 'Vos'} combinaisons s'afficheront ici.</span>`}</div>`;
+    const vide = CN.n === 4 ? (t ? 'Leurs' : 'Vos') : (t ? 'Ses' : 'Tes');
+    return `<div class="cnzh"><b class="t${t}">${cnTeamTxt(t)}</b>${who ? ` <small>${who}</small>` : ''} · ${st}${r3 ? ` · ${r3}` : ''}</div>` +
+           `<div class="cnmelds">${chips || `<span class="cnvide">${vide} combinaisons s'afficheront ici.</span>`}</div>`;
 }
 function cnRender() {
     if (!CN.active || !CN.hands[0]) return;
-    $('cn-stats').innerHTML = `<span class="chip" title="Partie en ${CN.goal} points"><span class="t0">Vous</span> <b>${CN.scores[0]}</b> – <b>${CN.scores[1]}</b> <span class="t1">Eux</span></span>`;
-    $('cn-opps').innerHTML = [1, 2, 3].map(cnSeat).join('');
-    $('cn-eux').innerHTML = cnZoneHTML(1);
+    $('cn-stats').innerHTML = CN.n === 3
+        ? `<span class="chip" title="Partie en ${CN.goal} points">${cnTeams().map(t => `<span class="t${t}">${t ? aiSh(t, CN_SEATS[3][t]) : 'Toi'}</span> <b>${CN.scores[t]}</b>`).join(' · ')}</span>`
+        : `<span class="chip" title="Partie en ${CN.goal} points"><span class="t0">${cnTeamTxt(0)}</span> <b>${CN.scores[0]}</b> – <b>${CN.scores[1]}</b> <span class="t1">${CN.n === 4 ? 'Eux' : aiSh(1, 'Nord')}</span></span>`;
+    $('cn-opps').innerHTML = [...Array(CN.n).keys()].slice(1).map(cnSeat).join('');
+    $('cn-eux').innerHTML = CN.n === 3 ? `<div class="cncols"><div>${cnZoneHTML(1)}</div><div>${cnZoneHTML(2)}</div></div>` : cnZoneHTML(1);
     $('cn-vous').innerHTML = cnZoneHTML(0);
     // la pioche et la défausse
     const pi = $('cn-piles'), draw = cnCanAct() && CN.phase === 'draw', top = cnTop();
@@ -15411,8 +15566,9 @@ function cnRender() {
         btn('meld', `Poser${CN.sel.size ? ' (' + CN.sel.size + ')' : ''}`, CN.sel.size > 0);
         btn('discard', 'Défausser', CN.sel.size === 1);
         if (cnMoved()) btn('undo', '↶ Reprendre', true, 'putback');
+        if (cnCanAsk()) btn('ask', `${aiSh(2, 'Nord')}, puis-je sortir ?`, true, 'ask');
     }
-    if (CN.sel.size) btn('clear', 'Rien', true, 'alt');
+    if (CN.sel.size && !cnCanAsk()) btn('clear', 'Rien', true, 'alt');
     $('cn-undo').disabled = !(cnCanAct() && CN.phase === 'play' && cnMoved());
     $('cn-hint').disabled = !cnCanAct();
     const me = $('cn-me'), n = CN.hands[0].length;
@@ -15463,6 +15619,36 @@ function cnRenderHand() {
 }
 
 // --- Tes actions ---
+// « Partenaire, puis-je sortir ? » : à 4, juste après avoir pris (avant de poser), quand tu peux sortir
+const cnCanAsk = () => CN.n === 4 && cnCanAct() && CN.phase === 'play' && !!CN.ts && CN.ts.askable && !CN.ts.perm && !!cnAiPlanOut(0);
+function cnHumanAsk() {
+    if (!cnCanAsk()) return;
+    const a = cnAiAnswer(2);
+    CN.ts.askable = false; CN.ts.perm = a.oui ? 'oui' : 'non';
+    CN.said[2] = a.oui ? '« Oui, vas-y ! »' : '« Non, attends »';
+    cnSave(); cnRender();
+    cnMsg(`${cnName(2)} : « ${a.txt} » ` + (a.oui ? 'Tu dois maintenant sortir : pose tes cartes, et défausse la dernière (💡 t\'aide).' : 'Tu ne peux pas sortir à ce tour-ci : garde au moins une carte après ta défausse.'));
+}
+// Nord te demande s'il peut sortir → vrai pour oui
+async function cnAskHuman(p) {
+    const H = CN.hands[0], v = cnSum(H);
+    const r = await modal(`<h3>${cnName(p)} te demande</h3><p class="cnask">« Partenaire, puis-je sortir ? »</p>
+        <p style="font-size:14px;line-height:1.45;color:#333">${cnName(p)} peut sortir à ce tour-ci. S'il sort, la donne s'arrête : vous marquez 100 points pour la sortie, mais les cartes de ta main
+        (<b>${H.length} carte${H.length > 1 ? 's' : ''}, ${v} points</b>) comptent en moins. Si tu dis non, il ne sort pas, et tu pourras encore poser tes cartes à ton tour.</p>
+        <div class="cnaskmain">${H.map(c => cnCardEl(c).outerHTML).join('')}</div>`,
+        [{ label: 'Oui, sors', value: 'oui' }, { label: 'Non, attends', value: 'non', sec: true }], 2);
+    return r === 'oui';
+}
+// Une carte qu'on va peut-être jeter : le joueur suivant pourrait-il ramasser toute la défausse avec ?
+// (la défausse n'est pas gelée pour lui, et son équipe a déjà posé cette valeur) ; et ce que font un joker ou un 3 noir jetés
+function cnDangerTxt(c) {
+    const nx = cnNext(0), nt = cnTeam(nx), n = CN.pile.length + 1;
+    if (cnWild(c)) return CN.frozen ? '' : `Jeter ${c.r === 'JK' ? 'un joker' : 'un 2'} gèle la défausse ❄️ : il faudra deux cartes naturelles pour la prendre.`;
+    if (cnBlack3(c)) return `Le 3 noir bloque la défausse : ${cnName(nx)} ne pourra pas la prendre à ce tour.`;
+    if (CN.frozen || !CN.opened[nt] || !cnMeldOf(nt, c.r)) return '';
+    const qui = CN.n === 4 ? `${cnName(1)} et ${cnName(3)} ont` : `${cnName(nx)} a`;
+    return `⚠️ ${qui} des ${cnRks(c.r)} sur la table : si tu jettes ce ${cnCn(c)}, ${cnName(nx)} le pose dessus et prend toute la défausse (${n} carte${n > 1 ? 's' : ''}).`;
+}
 function cnSelMsg() {
     if (!cnCanAct() || !CN.sel.size) return;
     const ids = [...CN.sel];
@@ -15473,8 +15659,9 @@ function cnSelMsg() {
     }
     const ck = cnMeldCheck(0, ids);
     const cards = ids.map(id => CN.hands[0].find(c => c.id === id));
-    if (ck.ok) cnMsg(ck.meld ? `Touche « Poser » : ces cartes vont avec vos ${cnRks(ck.meld.rank)} (${ck.meld.cards.length + cards.length} cartes).` : `${cards.length} ${cnRks(ck.rank)}${cards.some(cnWild) ? ' avec joker' : ''} : touche « Poser ».`);
-    else if (cards.length === 1) cnMsg(cards[0].r === '2' || cards[0].r === 'JK' ? 'Pour poser un joker ou un 2, touche ensuite la combinaison de ton équipe où il va. Ou « Défausser ».' : 'Une carte : « Défausser », ou touche la combinaison de ton équipe où elle va.');
+    if (cards.length === 1) { const w = cnDangerTxt(cards[0]); if (w) { cnMsg(w, true); return; } }
+    if (ck.ok) cnMsg(ck.meld ? `Touche « Poser » : ces cartes vont avec ${cnVos()} ${cnRks(ck.meld.rank)} (${ck.meld.cards.length + cards.length} cartes).` : `${cards.length} ${cnRks(ck.rank)}${cards.some(cnWild) ? ' avec joker' : ''} : touche « Poser ».`);
+    else if (cards.length === 1) cnMsg(cards[0].r === '2' || cards[0].r === 'JK' ? 'Pour poser un joker ou un 2, touche ensuite la combinaison où il va. Ou « Défausser ».' : 'Une carte : « Défausser », ou touche la combinaison où elle va.');
     else cnMsg(ck.why, true);
 }
 function cnToggleSel(id) {
@@ -15490,10 +15677,11 @@ function cnHumanDraw() {
     const r = cnDraw(0);
     if (!r.ok) return;
     CN.sel = new Set();
-    const r3 = r.red3s.length ? `Tu tires ${r.red3s.length > 1 ? `${r.red3s.length} 3 rouges` : 'un 3 rouge'} : il${r.red3s.length > 1 ? 's vont' : ' va'} devant ton équipe (100 points) et tu repioches. ` : '';
+    const deux = r.cards.map(c => 'le ' + cnCn(c)).join(' et ');
+    const r3 = r.red3s.length ? `Tu tires ${r.red3s.length > 1 ? `${r.red3s.length} 3 rouges` : 'un 3 rouge'} : il${r.red3s.length > 1 ? 's vont' : ' va'} devant ${CN.n === 4 ? 'ton équipe' : 'toi'} (100 points) et tu repioches. ` : '';
     if (r.last) { cnMsg(r3 + 'C\'était la dernière carte de la pioche.'); cnFinish(null, false, 'r3'); return; }
     cnSave(); cnRender();
-    cnMsg(`${r3}Tu pioches le ${cnCn(r.card)} (entouré en bleu). Choisis des cartes pour poser, ou une carte à défausser.`);
+    cnMsg(`${r3}Tu pioches ${r.cards.length > 1 ? deux + ' (entourés' : 'le ' + cnCn(r.card) + ' (entouré'} en bleu). Choisis des cartes pour poser, ou une carte à défausser.`);
 }
 function cnHumanTake() {
     if (!cnCanAct()) return;
@@ -15504,9 +15692,9 @@ function cnHumanTake() {
     cnSave(); cnRender();
     if (!CN.hands[0].length) { const conc = cnConcealed(0); if (cnOutByMeld(0)) { cnFinish(0, conc, 'sortie'); return; } }
     const autres = r.groups.slice(1).map(g => cnList(g.cards));
-    cnMsg(`Tu prends la défausse : ${r.n} carte${r.n > 1 ? 's' : ''}. Le ${cnCn(r.top)} est posé ${r.groups[0].meld ? `sur vos ${cnRks(r.top.r)}` : `avec ${cnList(r.groups[0].cards)}`}` +
+    cnMsg(`Tu prends la défausse : ${r.n} carte${r.n > 1 ? 's' : ''}. Le ${cnCn(r.top)} est posé ${r.groups[0].meld ? `sur ${cnVos()} ${cnRks(r.top.r)}` : `avec ${cnList(r.groups[0].cards)}`}` +
           (autres.length ? `, et tu poses aussi ${autres.join(' et ')}` : '') +
-          (r.red3s.length ? `, et ${r.red3s.length > 1 ? 'les 3 rouges trouvés vont' : 'le 3 rouge trouvé va'} devant ton équipe` : '') + '. Les cartes prises sont entourées en bleu : pose ce que tu peux, puis défausse.');
+          (r.red3s.length ? `, et ${r.red3s.length > 1 ? 'les 3 rouges trouvés vont' : 'le 3 rouge trouvé va'} devant ${CN.n === 4 ? 'ton équipe' : 'toi'}` : '') + '. Les cartes prises sont entourées en bleu : pose ce que tu peux, puis défausse.');
 }
 function cnHumanStop() {
     if (!cnCanAct() || CN.phase !== 'draw' || CN.stock.length || cnForced(0)) return;
@@ -15523,7 +15711,7 @@ function cnHumanMeld(meldId = null) {
     cnSave(); cnRender();
     if (r.out) { const conc = cnConcealed(0); if (cnOutByMeld(0)) { cnFinish(0, conc, 'sortie'); return; } }
     const t = 0, can = cnIsCan(r.meld) && r.meld.cards.length - r.cards.length < 7;
-    cnMsg((r.fresh ? `Tu poses ${cnList(r.cards)}.` : `Tu ajoutes ${cnList(r.cards)} : vos ${cnRks(r.meld.rank)} font ${r.meld.cards.length} cartes.`) +
+    cnMsg((r.fresh ? `Tu poses ${cnList(r.cards)}.` : `Tu ajoutes ${cnList(r.cards)} : ${cnVos()} ${cnRks(r.meld.rank)} font ${r.meld.cards.length} cartes.`) +
           (can ? ` Canasta ${cnIsNatCan(r.meld) ? 'naturelle (500)' : 'sale (300)'} !` : '') +
           (!CN.opened[t] ? (cnOpenPts(t) >= cnMin(t) ? ` Première pose : ${cnOpenPts(t)} points, c'est assez. Défausse une carte pour finir ton tour.` : ` Première pose : ${cnOpenPts(t)} points sur ${cnMin(t)}.`) : ''));
 }
@@ -15568,12 +15756,12 @@ function cnHint() {
         if (ids) {
             select(ids);
             cnMsg(ids.length ? `Indice : prends la défausse (${CN.pile.length} carte${CN.pile.length > 1 ? 's' : ''}) avec ${cnList(ids.map(id => CN.hands[0].find(c => c.id === id)))} (sélectionnées) : touche « Prendre la défausse ».`
-                             : `Indice : prends la défausse : le ${cnCn(top)} va sur vos ${cnRks(top.r)}. Touche « Prendre la défausse ».`);
+                             : `Indice : prends la défausse : le ${cnCn(top)} va sur ${cnVos()} ${cnRks(top.r)}. Touche « Prendre la défausse ».`);
         } else cnMsg(CN.stock.length ? 'Indice : pioche une carte.' : 'Indice : tu ne peux pas prendre la défausse : arrête la donne.');
         return;
     }
     const t = 0, H = CN.hands[0], list = ids => cnList(ids.map(id => H.find(c => c.id === id)));
-    const out = cnAiPlanOut(0);
+    const perm = CN.ts && CN.ts.perm, out = perm === 'non' ? null : cnAiPlanOut(0);
     if (out) {
         if (out.steps.length) { select(out.steps[0].ids); cnMsg(`Indice : tu peux sortir ! Commence par poser ${list(out.steps[0].ids)} (sélectionnées)${out.steps[0].meldId ? ' : touche la combinaison où elles vont' : ' : touche « Poser »'}.`); }
         else { select([out.discard.id]); cnMsg(`Indice : tu peux sortir en défaussant le ${cnCn(out.discard)}.`); }
@@ -15593,8 +15781,8 @@ function cnHint() {
         select([d.id]); cnMsg(`Indice : pas assez pour ta première pose (il faut ${cnMin(t)} points). Garde tes paires et défausse le ${cnCn(d)} (sélectionné).`);
         return;
     }
-    const st = cnAiNextStep(0, 0, cnAiDanger(0));
-    if (st) { select(st.ids); cnMsg(st.meldId ? `Indice : ajoute ${list(st.ids)} à vos ${cnRks(CN.melds[t].find(m => m.id === st.meldId).rank)} (sélectionnées : touche la combinaison).` : `Indice : pose ${list(st.ids)} (sélectionnées : touche « Poser »).`); return; }
+    const st = cnAiNextStep(0, perm === 'non' ? 2 : 0, cnAiDanger(0));
+    if (st) { select(st.ids); cnMsg(st.meldId ? `Indice : ajoute ${list(st.ids)} à ${cnVos()} ${cnRks(CN.melds[t].find(m => m.id === st.meldId).rank)} (sélectionnées : touche la combinaison).` : `Indice : pose ${list(st.ids)} (sélectionnées : touche « Poser »).`); return; }
     const d = cnAiDiscard(0);
     select([d.id]);
     cnMsg(`Indice : défausse le ${cnCn(d)} (sélectionné).${cnBlack3(d) ? ' Le 3 noir empêche le joueur suivant de prendre la défausse.' : ''}`);
@@ -15614,7 +15802,8 @@ async function cnShowResult() {
         : E.why === 'r3' ? 'La dernière carte de la pioche était un 3 rouge : la donne s\'arrête.' : 'La pioche est vide : la donne s\'arrête sans que personne sorte.';
     const pm = v => (v > 0 ? '+' + v : v < 0 ? '−' + (-v) : '0');
     const row = (lbl, f, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}><td>${lbl}</td>${R.map(f).map(v => `<td>${v}</td>`).join('')}</tr>`;
-    const table = `<table class="cnres"><tr><th></th><th class="t0">Vous</th><th class="t1">Eux</th></tr>` +
+    const th = cnTeams().map(t => `<th class="t${t}">${cnTeamTxt(t)}</th>`).join('');
+    const table = `<table class="cnres"><tr><th></th>${th}</tr>` +
         row('Canastas naturelles <small>500</small>', x => (x.nat ? `${x.nat} × 500` : '–')) +
         row('Canastas sales <small>300</small>', x => (x.mix ? `${x.mix} × 300` : '–')) +
         row('3 rouges', x => (x.r3 ? pm(x.r3pts) + (x.rien ? '<br><small>rien posé</small>' : '') : '–')) +
@@ -15622,20 +15811,22 @@ async function cnShowResult() {
         row('Cartes posées', x => '+' + x.posees) +
         row('Cartes en main', x => (x.main ? '−' + x.main : '0')) +
         row('Total de la donne', x => `<b>${pm(x.total)}</b>`, 'tot') +
-        `<tr class="score"><td>Score</td><td>${CN.scores[0]}</td><td>${CN.scores[1]}</td></tr></table>`;
+        `<tr class="score"><td>Score</td>${CN.scores.map(x => `<td>${x}</td>`).join('')}</tr></table>`;
     const mains = (CN.lastHands || []).map((H, p) => (H.length ? `<b>${cnName(p)}</b> : ${cnList(H)} <small>(${cnSum(H)})</small>` : '')).filter(Boolean);
     let next, buttons;
+    const best = Math.max(...CN.scores), gt = CN.scores.indexOf(best);
     if (CN.partieOver) {
-        const g = CN.scores[0] > CN.scores[1] ? 0 : 1;
-        next = `<b>Fin de la partie</b> (${CN.goal} points atteints) : ${g === 0 ? `vous gagnez, ${cnName(0) === 'Toi' ? 'toi' : cnName(0)} et ${cnName(2)} 🎉` : `${cnName(1)} et ${cnName(3)} gagnent`}, ${Math.max(...CN.scores)} à ${Math.min(...CN.scores)}.`;
+        const qui = CN.n === 4 ? (gt === 0 ? `vous gagnez, ${cnName(0) === 'Toi' ? 'toi' : cnName(0)} et ${cnName(2)} 🎉` : `${cnName(1)} et ${cnName(3)} gagnent`)
+                               : gt === 0 ? 'tu gagnes 🎉' : `${cnName(gt)} gagne`;
+        next = `<b>Fin de la partie</b> (${CN.goal} points atteints) : ${qui}, avec ${best} points${CN.n === 3 ? '' : ` contre ${Math.min(...CN.scores)}`}.`;
         buttons = [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
     } else {
-        next = `Partie en ${CN.goal} points. Première pose à la donne suivante : vous ${cnMin(0)}, eux ${cnMin(1)} points.`;
+        next = `Partie en ${CN.goal} points. Première pose à la donne suivante : ${cnTeams().map(t => `${cnTeamLe(t)} ${cnMin(t)}`).join(', ')} points.`;
         buttons = [{ label: 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
     }
-    const g = E.why === 'sortie' ? cnTeam(w) : R[0].total >= R[1].total ? 0 : 1;
+    const g = E.why === 'sortie' ? cnTeam(w) : R.map(x => x.total).indexOf(Math.max(...R.map(x => x.total)));
     const v = await modal(`<div class="endgame"><div class="trophy">${E.why !== 'sortie' ? '🤝' : cnTeam(w) === 0 ? '🏆' : '🃏'}</div><h3>Donne ${CN.donne} terminée</h3>
-        <div class="winner t${g}">${head}</div>${table}${mains.length ? `<div class="cnmains"><b>Les cartes restées en main</b> (comptées en moins)<br>${mains.join('<br>')}</div>` : ''}
+        <div class="winner${E.why === 'sortie' ? ' t' + g : ''}">${head}</div>${table}${mains.length ? `<div class="cnmains"><b>Les cartes restées en main</b> (comptées en moins)<br>${mains.join('<br>')}</div>` : ''}
         <div class="next">${next}</div></div>`, buttons, 2);
     if (v === 'next') cnNewDonne();
     else if (v === 'new') cnNewPartie();
@@ -15643,8 +15834,8 @@ async function cnShowResult() {
 }
 function cnShowSheet() {
     const rows = CN.history.map(h => `<tr><td>${h.donne}</td>${h.pts.map((x, t) => `<td>${x > 0 ? '+' : ''}${x}<br><small>${h.totals[t]}</small></td>`).join('')}<td><small>${h.why === 'sortie' ? `${cnName(h.winner)} sort${h.concealed ? ' en main' : ''}` : 'pioche vide'}</small></td></tr>`).join('');
-    modal(`<h3>Feuille de marque</h3>` + (rows ? `<table class="cnres sheetc"><tr><th>#</th><th class="t0">Vous</th><th class="t1">Eux</th><th></th></tr>${rows}</table>
-        <p style="font-size:12px;color:#666">Les points de chaque donne et, en petit, le total. Partie en ${CN.goal} : la plus grosse équipe gagne.</p>` : '<p>Aucune donne terminée pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 2);
+    modal(`<h3>Feuille de marque</h3>` + (rows ? `<table class="cnres sheetc"><tr><th>#</th>${cnTeams().map(t => `<th class="t${t}">${cnTeamTxt(t)}</th>`).join('')}<th></th></tr>${rows}</table>
+        <p style="font-size:12px;color:#666">Les points de chaque donne et, en petit, le total. Partie en ${CN.goal} : le plus gros total gagne.</p>` : '<p>Aucune donne terminée pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 2);
 }
 async function cnMenu() {
     menuChoice = null;
@@ -15663,8 +15854,8 @@ async function cnMenu() {
         modal(`<h3>Statistiques de la Canasta</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr>
             <tr><td>Donnes</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
             <tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>
-            <p style="font-size:12px;color:#666">Une donne est gagnée quand ton équipe y marque plus de points que l'autre.</p>`, [{ label: 'Fermer', value: 1 }], 2);
-    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie, scores à 0 ?')) { CN.dealer = 2; cnNewPartie(); } }
+            <p style="font-size:12px;color:#666">Une donne est gagnée quand ${CN.n === 4 ? 'ton équipe y marque plus de points que l\'autre' : 'tu y marques le plus de points'}.</p>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie, scores à 0 ?')) { CN.dealer = CN.n - 2; cnNewPartie(); } }
     else if (v === 'home') { cnSave(); location.reload(); }
     else if (v === 'quit') quitGame(true);
 }
@@ -15676,7 +15867,7 @@ function cnStart(opts) {
     CN.errs = [];
     const sv = opts.resume ? loadJSON('canasta_game', null) : null;
     if (sv && sv.hands) {
-        Object.assign(CN, sv, { busy: false, aiRunning: false, sel: new Set(), touched: [] });
+        Object.assign(CN, { n: 4, ask: true }, sv, { busy: false, aiRunning: false, sel: new Set(), touched: [] });   // (avant 5.90 : toujours à 4)
         if (!CN.over && !cnIsHuman(CN.turn) && CN.phase === 'play' && CN.ts) { cnRestore(CN.ts.start); CN.phase = 'draw'; CN.ts = null; }   // l'ordinateur rejoue son tour
         cnRender();
         if (CN.over) { cnShowResult(); return; }
@@ -15684,21 +15875,27 @@ function cnStart(opts) {
         else cnMsg('Partie reprise. ' + (CN.phase === 'draw' ? cnYourTurnTxt() : 'Pose tes combinaisons, ou défausse une carte.'));
         return;
     }
-    CN.goal = opts.goal === 2500 ? 2500 : 5000;
-    CN.dealer = 2;                                       // Est donne la première donne : tu commences
+    CN.n = [2, 3, 4].includes(opts.n) ? opts.n : 4;
+    CN.ask = opts.ask !== false;
+    CN.goal = cnGoalOf(CN.n, opts.goal);
+    CN.dealer = CN.n - 2;                                // le joueur à ta droite donne la première donne : tu commences
     CN.touched = [];
     cnNewPartie();
 }
 
+// la partie en 5000 (ou 2500) ; à 3 joueurs, une fois et demie plus (7500 ou 3750)
+const cnGoalOf = (n, g) => (g === 2500 ? 2500 : 5000) * (n === 3 ? 1.5 : 1);
 // --- Les règles ---
 function cnRulesHTML() {
-    const V = (cartes, pts) => `<tr><td>${cartes}</td><td>${pts}</td></tr>`;
-    return `<h3>Règles : Canasta</h3>${originHTML('canasta')}
+    const V = (cartes, pts) => `<tr><td>${cartes}</td><td>${pts}</td></tr>`, n = CN.n;
+    const qui = n === 4 ? 'Toi et ton partenaire (Nord) jouez contre Ouest et Est' : n === 3 ? 'Tu joues contre Ouest et Est, chacun pour soi' : 'Tu joues contre Nord, en tête-à-tête';
+    return `<h3>Règles : Canasta${n === 4 ? '' : ` à ${n}`}</h3>${originHTML('canasta')}
     <h4>En bref</h4>
-    <p>Toi et ton partenaire (Nord) jouez contre Ouest et Est. On pose sur la table des cartes de <b>même valeur</b> (trois Rois, quatre 7…) ; à 7 cartes, c'est une <b>canasta</b>, qui rapporte une grosse prime. On marque les cartes posées, on perd celles qui restent en main. La partie se joue en <b>${CN.goal} points</b>.</p>
+    <p>${qui}. On pose sur la table des cartes de <b>même valeur</b> (trois Rois, quatre 7…) ; à 7 cartes, c'est une <b>canasta</b>, qui rapporte une grosse prime. On marque les cartes posées, on perd celles qui restent en main. La partie se joue en <b>${CN.goal} points</b>.</p>
+    ${n === 4 ? '' : `<p class="cnrgl2">Les règles ci-dessous sont celles du jeu à 4 ; à ${n}, chacun joue pour soi : là où elles disent « l'équipe », lis « le joueur ». Les différences sont dans la partie « À 2 et à 3 joueurs ».</p>`}
     <h4>Le matériel et la donne</h4><ul>
-        <li>2 jeux de 52 cartes et 4 jokers : 108 cartes. On joue vers la gauche : toi, Ouest, Nord, Est.</li>
-        <li>11 cartes à chacun. Le reste fait la <b>pioche</b> ; sa première carte est retournée et commence la <b>défausse</b>.</li></ul>
+        <li>2 jeux de 52 cartes et 4 jokers : 108 cartes. On joue vers la gauche : ${n === 4 ? 'toi, Ouest, Nord, Est' : n === 3 ? 'toi, Ouest, Est' : 'toi, puis Nord'}.</li>
+        <li>${cnDealN()} cartes à chacun${n === 4 ? '' : ` (à ${n})`}. Le reste fait la <b>pioche</b> ; sa première carte est retournée et commence la <b>défausse</b>.</li></ul>
     <h4>Les cartes spéciales</h4><ul>
         <li><b>Les jokers et les 2</b> (on dit aussi « cartes volantes ») remplacent n'importe quelle valeur. Sur ton écran, les 2 portent une petite étoile ★.</li>
         <li class="rappel"><b>Les 3 rouges</b> (3♥ et 3♦) ne se jouent pas : dès qu'on en reçoit un, il va devant son équipe et on reprend une carte. Chacun vaut <b>100 points</b> (les quatre : 800)… mais <b>moins</b> 100 si l'équipe n'a rien posé à la fin de la donne.</li>
@@ -15713,7 +15910,7 @@ function cnRulesHTML() {
         <li><b>Canasta sale</b> (ou mixte, ou noire), avec 1 à 3 jokers : <b>300 points</b>. Un joker ajouté à une canasta naturelle la rend sale.</li>
         <li>Sur la table, une canasta a une étiquette 500 (fond rouge) ou 300 (fond noir).</li></ul>
     <h4>Un tour</h4><ol style="padding-left:20px;margin:4px 0">
-        <li><b>Prendre</b> : la carte du dessus de la pioche, ou <b>toute la défausse</b> (voir plus bas).</li>
+        <li><b>Prendre</b> : ${cnDrawN() > 1 ? 'les 2 cartes du dessus' : 'la carte du dessus'} de la pioche, ou <b>toute la défausse</b> (voir plus bas).</li>
         <li><b>Poser</b> (si tu veux) : de nouvelles combinaisons, ou des cartes sur celles de ton équipe.</li>
         <li><b>Défausser</b> une carte : le tour passe au joueur suivant.</li></ol>
     <h4>Prendre la défausse</h4><ul>
@@ -15728,9 +15925,19 @@ function cnRulesHTML() {
     <ul><li>En prenant la défausse pour sa première pose, seule sa carte du dessus compte avec les cartes de la main (les autres cartes de la défausse ne comptent pas). Tu peux choisir d'autres combinaisons de ta main pour atteindre le minimum.</li>
         <li>Une fois la première pose faite (par toi ou par Nord), l'équipe pose ce qu'elle veut.</li></ul>
     <h4>Sortir</h4><ul>
-        <li class="rappel">On ne peut sortir (poser ou défausser sa dernière carte) que si son équipe a <b>au moins une canasta</b>. Avant, il faut toujours garder une carte en main après sa défausse.</li>
+        <li class="rappel">On ne peut sortir (poser ou défausser sa dernière carte) que si son équipe a <b>au moins une canasta</b>${n === 2 ? ' (<b>deux</b> à 2 joueurs)' : ''}. Avant, il faut toujours garder une carte en main après sa défausse.</li>
         <li>Sortir rapporte <b>100 points</b> à l'équipe, et arrête la donne. <b>Sortir en main</b> (poser toute sa main d'un coup, avec une canasta, sans avoir rien posé avant ni complété les combinaisons du partenaire) rapporte <b>200</b>.</li>
         <li>Pour sortir, on peut aussi poser 3 ou 4 <b>3 noirs</b> ensemble (sans joker).</li></ul>
+    <h4>Partenaire, puis-je sortir ? (à 4)</h4><ul>
+        <li>Quand on peut sortir, on peut d'abord demander à son partenaire : « Partenaire, puis-je sortir ? ». C'est permis seulement <b>juste après avoir pris</b> (pioche ou défausse), avant de poser autre chose.</li>
+        <li class="rappel">La réponse compte : si le partenaire dit <b>oui</b>, on <b>doit</b> sortir ; s'il dit <b>non</b>, on n'a <b>pas le droit</b> de sortir à ce tour-ci. On n'est pas obligé de demander.</li>
+        <li>Pourquoi demander ? Quand quelqu'un sort, les cartes restées dans la main de son partenaire comptent en moins pour l'équipe : le partenaire peut préférer avoir encore un tour pour les poser.</li>
+        <li>Sur l'écran : le bouton « Nord, puis-je sortir ? » apparaît quand tu peux sortir, juste après avoir pris. ${CN.ask ? 'Et Nord te le demande quand il peut sortir alors que ta main vaut 40 points ou plus.' : 'Réglage choisi : Nord sort sans te demander.'}</li></ul>
+    <h4>À 2 et à 3 joueurs</h4><ul>
+        <li><b>À 2</b> : 15 cartes chacun. À ton tour, tu pioches <b>2 cartes</b> (et tu n'en défausses qu'une). Il faut <b>2 canastas</b> pour sortir. Partie en ${cnGoalOf(2, CN.goal === 2500 || CN.goal === 3750 ? 2500 : 5000)} points.</li>
+        <li><b>À 3</b> : 13 cartes chacun, chacun pour soi. On pioche aussi <b>2 cartes</b> ; une canasta suffit pour sortir. Partie en ${cnGoalOf(3, CN.goal === 2500 || CN.goal === 3750 ? 2500 : 5000)} points.</li>
+        <li>Quand il ne reste qu'une carte à la pioche, elle compte pour toute la pioche du tour.</li>
+        <li>Pas de partenaire : pas de « puis-je sortir ? ». Les 3 rouges, la première pose et le compte sont ceux de chaque joueur.</li></ul>
     <h4>La pioche vide</h4><ul>
         <li>Quand la pioche est vide, on continue tant que chacun prend la défausse. On est obligé de la prendre si elle n'est pas gelée et que sa carte du dessus va sur une combinaison de son équipe. Dès qu'un joueur ne la prend pas, la donne s'arrête (sans prime de sortie).</li>
         <li>Si la dernière carte de la pioche est un 3 rouge, la donne s'arrête aussitôt.</li></ul>
@@ -15746,7 +15953,7 @@ function cnRulesHTML() {
         <tr><td><b>Gelée</b></td><td>la défausse ne se prend qu'avec deux naturelles.</td></tr>
         <tr><td><b>Sortir en main</b></td><td>poser toute sa main d'un coup (200).</td></tr></table>
     <h4>Sur cet écran</h4><ul>
-        <li>En haut, Ouest, Nord (ton partenaire) et Est, avec leur nombre de cartes et ce qu'ils viennent de faire. Au milieu, la pioche et la défausse : sous la défausse, ❄️ quand elle est gelée (avec la carte qui l'a gelée), 🛑 quand un 3 noir la bloque. Au-dessus, les combinaisons d'<b>Eux</b> ; en dessous, les <b>vôtres</b>, avec vos 3 rouges.</li>
+        <li>En haut, ${n === 4 ? 'Ouest, Nord (ton partenaire) et Est' : n === 3 ? 'Ouest et Est' : 'Nord'}, avec leur nombre de cartes et ce qu'ils viennent de faire. Au milieu, la pioche et la défausse : sous la défausse, ❄️ quand elle est gelée (avec la carte qui l'a gelée), 🛑 quand un 3 noir la bloque. Au-dessus, les combinaisons ${n === 4 ? 'd\'<b>Eux</b> ; en dessous, les <b>vôtres</b>, avec vos 3 rouges' : n === 3 ? 'd\'Ouest et d\'Est (côte à côte) ; en dessous, <b>les tiennes</b>, avec tes 3 rouges' : 'de Nord ; en dessous, <b>les tiennes</b>, avec tes 3 rouges'}.</li>
         <li>Chaque combinaison est une petite pile : sa valeur, son nombre de cartes (sur 7), et ★ le nombre de jokers. Touche-la pour voir ses cartes.</li>
         <li>Ta main est rangée par valeur ; quand elle grossit, elle passe sur 2 rangées. Les cartes que tu viens de prendre sont entourées en bleu.</li>
         <li>Touche des cartes pour les choisir (elles montent), puis « Poser ». Pour compléter une combinaison de ton équipe, choisis les cartes puis touche-la : celles qui les acceptent sont entourées de blanc.</li>
@@ -15774,6 +15981,7 @@ $('cn-acts').addEventListener('click', e => {
     else if (a === 'meld') cnHumanMeld();
     else if (a === 'discard') cnHumanDiscard();
     else if (a === 'undo') cnHumanUndo();
+    else if (a === 'ask') cnHumanAsk();
     else if (a === 'clear') { CN.sel = new Set(); cnRender(); }
 });
 $('cn-undo').addEventListener('click', cnHumanUndo);
@@ -15785,33 +15993,43 @@ document.addEventListener('visibilitychange', () => { if (CN.active) cnSave(); }
 window.canasta = { CN, cnCheck, cnTakeCheck, cnTake, cnDraw, cnMeld, cnMeldCheck, cnDiscard, cnDiscardCheck, cnCount, cnMin, cnVal, cnWild, cnRed3, cnBlack3,
                    cnAiPick, cnAiOpening, cnAiNextStep, cnAiPlanOut, cnAiDiscard, cnRender, cnHint, cnToggleSel, cnHumanDraw, cnHumanTake, cnHumanMeld, cnHumanDiscard, cnHumanUndo, cnNewDonne };
 // Canasta : sa carte d'identité (nom, famille, origine…), ses réglages, et comment l'enregistrer, le reprendre, le tester
+const cnScoresTxt = (s, b = false) => {
+    const n = s.n || 4, B = v => (b ? `<b>${v}</b>` : v);
+    if (n === 4) return b ? `vous ${B(s.scores[0])} – eux ${B(s.scores[1])}` : `Vous ${s.scores[0]} – ${s.scores[1]} Eux`;
+    return s.scores.map((x, t) => `${t ? CN_SEATS[n][t] : (b ? 'toi' : 'Toi')} ${B(x)}`).join(n === 2 ? ' – ' : ', ');
+};
 declareJeu({
     id: 'canasta',
     pays: 'Uruguay, Argentine',
     nom: 'Canasta',
     famille: 'defausse',
-    sous: 'à 4, en équipes',
-    desc: 'Toi et ton partenaire Nord contre Ouest et Est, avec 2 jeux et 4 jokers : on pose des cartes de même valeur, et 7 font une canasta. La défausse se ramasse en entier… quand on peut.',
+    sous: 'à 2, 3 ou 4',
+    desc: 'Avec 2 jeux et 4 jokers : on pose des cartes de même valeur, et 7 font une canasta. La défausse se ramasse en entier… quand on peut. À 4 en équipes (toi et Nord contre Ouest et Est), ou à 2 et à 3, chacun pour soi.',
     origine: `La Canasta est née en 1939 à Montevideo, en Uruguay : deux partenaires de bridge, l'avocat Segundo Santos et l'architecte Alberto Serrato, cherchaient un jeu aussi prenant que le bridge, mais plus court. Elle gagne l'Argentine, puis les États-Unis vers 1949, où elle devient une véritable mode ; ses règles « classiques » y sont fixées vers 1950. <i>Canasta</i> veut dire « corbeille » en espagnol.`,
     actif: () => CN.active,
     enregistrer: () => cnSave(),
     partie: () => { const s = loadJSON('canasta_game', null); return s && s.hands && !(s.over && s.partieOver) ? s : null; },
-    reprise: s => `Reprendre la Canasta · Vous ${s.scores[0]} – ${s.scores[1]} Eux · donne ${s.donne}`,
-    enregistree: s => `Canasta enregistrée : vous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>, donne ${s.donne}.`,
+    reprise: s => `Reprendre la Canasta${(s.n || 4) === 4 ? '' : ` à ${s.n}`} · ${cnScoresTxt(s)} · donne ${s.donne}`,
+    enregistree: s => `Canasta${(s.n || 4) === 4 ? '' : ` à ${s.n}`} enregistrée : ${cnScoresTxt(s, true)}, donne ${s.donne}.`,
     reprendre: () => cnStart({ resume: true }),
-    ordis: () => 3,
+    ordis: o => o.cnN - 1,
     reglages: [{
         lignes: [
-            { titre: 'Canasta : la partie s\'arrête à', cle: 'cnGoal', choix: [[5000, '5000 points'], [2500, '2500 points (plus courte)']], defaut: 5000 },
+            { titre: 'Canasta : joueurs', cle: 'cnN', choix: [[4, 'À 4, en équipes'], [3, 'À 3'], [2, 'À 2']], defaut: 4 },
+            { titre: 'La partie s\'arrête à', cle: 'cnGoal', choix: [[5000, o => `${cnGoalOf(o.cnN, 5000)} points`], [2500, o => `${cnGoalOf(o.cnN, 2500)} points (plus courte)`]], defaut: 5000 },
             TON_NOM,
+            { titre: 'Partenaire, puis-je sortir ?', cle: 'cnAsk', choix: [[true, 'Nord te le demande'], [false, 'Nord sort sans demander']], defaut: true, visible: o => o.cnN === 4 },
             VITESSE,
         ],
-        texte: o => `Toi et ton partenaire (Nord) contre Ouest et Est, 11 cartes chacun. Les jokers et les 2 complètent les combinaisons ; 7 cartes de même valeur font une canasta (500 ou 300 points). ` +
-            `Il faut une canasta pour sortir. Partie en ${o.cnGoal} points.` + resultatsHTML(cnStats(), 'donne'),
+        texte: o => (o.cnN === 4 ? 'Toi et ton partenaire (Nord) contre Ouest et Est, 11 cartes chacun. '
+                     : o.cnN === 3 ? 'Toi contre Ouest et Est, chacun pour soi, 13 cartes chacun ; on pioche 2 cartes. '
+                     : 'Toi contre Nord, 15 cartes chacun ; on pioche 2 cartes, et il faut 2 canastas pour sortir. ') +
+            `Les jokers et les 2 complètent les combinaisons ; 7 cartes de même valeur font une canasta (500 ou 300 points). Partie en ${cnGoalOf(o.cnN, o.cnGoal)} points.` +
+            (o.cnN === 4 ? (o.cnAsk ? ' Nord te demande avant de sortir quand ta main vaut des points.' : ' Nord sort sans te demander.') : '') + resultatsHTML(cnStats(), 'donne'),
     }],
-    lancer: o => cnStart({ goal: o.cnGoal }),
-    regles: o => avecTemp(CN, { goal: o.cnGoal }, cnRulesHTML),
-    test: T => cnStart({ goal: T.goal || 5000 }),
+    lancer: o => cnStart({ n: o.cnN, goal: o.cnGoal, ask: o.cnAsk }),
+    regles: o => avecTemp(CN, { n: o.cnN, goal: cnGoalOf(o.cnN, o.cnGoal), ask: o.cnAsk }, cnRulesHTML),
+    test: T => cnStart({ n: T.n || 4, goal: T.goal || 5000, ask: T.ask }),
 });
 // =====================================================================
 // YANIV : 54 cartes (52 + 2 jokers), 5 cartes chacun ; toi (joueur 0) contre 1 à 4 ordinateurs
