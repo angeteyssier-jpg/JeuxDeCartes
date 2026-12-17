@@ -577,6 +577,51 @@
     .whhc { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; }
     .box .whhands .sfr, .box .trick-line .sfr, .box .whres .sfr { color: #d32f2f; }
     .whres { text-align: left; font-size: 13px; line-height: 1.45; margin: 6px 0 0; color: #444; }
+    /* ===================== SPADES ===================== */
+    #spades { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #spades[hidden] { display: none; }
+    #spades .sfr { color: #ff8a80; }
+    #spades .card .sfr, #spades .act.go .sfr, #spades .ropp.turn .sfr { color: #d32f2f; }
+    #pk-stats .chip { font-size: 12px; padding: 2px 7px; }
+    #pk-top { display: flex; justify-content: center; padding: 4px 8px 0; flex-shrink: 0; min-height: 70px; }
+    #pk-top .ropp { max-width: 220px; flex: 0 1 220px; }
+    #pk-info { text-align: center; font-size: 13px; padding: 4px 8px 0; flex-shrink: 0; line-height: 1.4; min-height: 3.1em; }
+    .pkbid { display: inline-block; background: #ffd54f; color: #222; border-radius: 9px; padding: 0 7px; font-weight: 800; font-size: 12px; margin-top: 2px; }
+    .pkbid.nil { background: #ce93d8; }
+    .pkbid.wait { background: rgba(255,255,255,0.16); color: inherit; font-weight: 600; }
+    .ropp.turn .pkbid.wait { background: rgba(0,0,0,0.12); }
+    .pkbid.ko { background: #e53935; color: #fff; }
+    .pkbid.ok { background: #81c784; }
+    #pk-mid { flex: 1; min-height: 0; display: flex; align-items: center; gap: 6px; padding: 6px; }
+    #pk-center { flex: 1; min-width: 0; max-height: 100%; display: flex; align-items: center; justify-content: center; }
+    #pk-trick { display: grid; grid-template-columns: auto auto auto; grid-template-areas: ". s2 ." "s1 . s3" ". s0 ."; justify-content: center; align-content: center; gap: 0 8px; }
+    #pk-trick .pks2 { grid-area: s2; } #pk-trick .pks1 { grid-area: s1; } #pk-trick .pks3 { grid-area: s3; } #pk-trick .pks0 { grid-area: s0; }
+    #pk-trick .pks1, #pk-trick .pks3 { margin: calc(var(--th) * -0.3) 0; }
+    /* les annonces : une grille Nil, 1 à 13, au centre de la table */
+    .pkbids { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .pkbids .t { font-size: 13px; text-align: center; }
+    .pkgrid { display: grid; grid-template-columns: repeat(5, 36px); gap: 5px; }
+    @media (min-width: 600px) { .pkgrid { grid-template-columns: repeat(7, 42px); } }
+    .pkgrid button { height: 38px; border: none; border-radius: 9px; background: rgba(255,255,255,0.92); color: #222; font-size: 16px; font-weight: 800; cursor: pointer; }
+    .pkgrid button.nil { background: #e1bee7; font-size: 13px; }
+    .pkgrid button.sug { box-shadow: 0 0 0 3px #ffd54f; }
+    #pk-msg { text-align: center; font-size: 14px; line-height: 1.3; padding: 4px 12px; min-height: 4.5em; flex-shrink: 0; }
+    #pk-msg.err { color: #ffe082; }
+    #pk-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 2px 8px; flex-shrink: 0; min-height: 40px; align-content: center; }
+    #pk-acts .act { padding: 8px 14px; font-size: 14px; }
+    #pk-acts .act.go { background: #ffd54f; color: #222; }
+    #pk-me { display: block; width: max-content; max-width: 96%; margin: 6px auto 0; text-align: center; white-space: normal; }
+    #pk-hand { display: flex; justify-content: center; padding: 20px 6px calc(12px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 32px); }
+    #pk-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #pk-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
+    #pk-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    /* les 4 mains d'une donne (fenêtre) */
+    .pkhands { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; font-size: 13px; margin-bottom: 8px; }
+    .pkhx { background: #f3f3f3; border-radius: 8px; padding: 4px 6px; text-align: left; line-height: 1.35; }
+    .pkhx small { color: #777; }
+    .pkhc { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; }
+    .box .pkhands .sfr, .box .trick-line .sfr, .box .pkres .sfr { color: #d32f2f; }
+    .pkres { text-align: left; font-size: 13px; line-height: 1.45; margin: 6px 0 0; color: #444; }
     /* ===================== SKAT ===================== */
     #skat { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #skat[hidden] { display: none; }
@@ -1317,6 +1362,22 @@
     <span id="wh-me" class="pname t0"></span>
     <div id="wh-hand"></div>
 </div>
+<div id="spades" hidden>
+    <header>
+        <button class="top-btn" id="pk-menu" title="Menu : feuille de marque, donne précédente, écran de départ">☰</button>
+        <span class="title">Spades</span>
+        <div id="pk-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="pk-hint" title="Indice">💡</button>
+        <button class="top-btn" id="pk-rules" title="Règles">?</button>
+    </header>
+    <div id="pk-top"></div>
+    <div id="pk-info"></div>
+    <div id="pk-mid"><div id="pk-left" class="sqside"></div><div id="pk-center"></div><div id="pk-right" class="sqside"></div></div>
+    <div id="pk-msg"></div>
+    <div id="pk-acts"></div>
+    <span id="pk-me" class="pname t0"></span>
+    <div id="pk-hand"></div>
+</div>
 <div id="skat" hidden>
     <header>
         <button class="top-btn" id="sk-menu" title="Menu : valeurs des jeux, feuille de marque, écran de départ">☰</button>
@@ -1533,7 +1594,7 @@
 
 <script>
 'use strict';
-const VERSION = '5.80';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '5.81';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -1913,8 +1974,9 @@ function p52Deck(rnd = Math.random) {
     return deck;
 }
 // --- Les règles du jeu de la carte : fournir à la couleur demandée si on peut ; le plus fort atout, sinon la plus forte de la couleur demandée, gagne
-function p52Legal(H, trick) {
-    if (!trick.length) return H.slice();
+// interdite : une couleur qu'on ne peut pas entamer (le pique au Spades tant qu'il n'est pas « cassé »), sauf si on n'a plus qu'elle
+function p52Legal(H, trick, interdite = null) {
+    if (!trick.length) { const o = interdite ? H.filter(c => c.s !== interdite) : H; return o.length ? o.slice() : H.slice(); }
     const f = H.filter(c => c.s === trick[0].c.s);
     return f.length ? f : H.slice();
 }
@@ -2127,9 +2189,9 @@ function p52Discard(S, p, L) {
     const s = cand[0].s;
     return p52Low(cand.filter(c => c.s === s));
 }
-function p52Lead(S, p) {
-    const H = S.hands[p], tr = S.trump, pa = p52Part(p), V = p52Voids(S.played);
-    const n = s => H.filter(c => c.s === s).length;
+function p52Lead(S, p, L = S.hands[p]) {
+    const H = L, tr = S.trump, pa = p52Part(p), V = p52Voids(S.played);         // H : les cartes qu'on a le droit d'entamer
+    const n = s => (s === tr ? S.hands[p] : H).filter(c => c.s === s).length;
     const seq = s => { const x = p52In(H, s); return x.length >= 2 && x[0].v >= 10 && x[1].v === x[0].v - 1 ? x[0] : null; };
     const opps = [p52Next(p), p52Next(pa)];
     const ruff = s => !!tr && s !== tr && opps.some(q => V[q].has(s) && !V[q].has(tr));   // un adversaire peut couper cette couleur
@@ -2144,7 +2206,7 @@ function p52Lead(S, p) {
         if (m.length) return m[0];
     }
     // 3) cinq atouts ou plus : les jouer, pour vider ceux des adversaires (le conseil classique du whist)
-    if (tr && n(tr) >= 5 && trOut > 0) { const x = p52In(H, tr); return seq(tr) || (p52Master(S, p, x[0]) ? x[0] : x.length >= 4 ? x[3] : x[x.length - 1]); }
+    if (tr && n(tr) >= 5 && trOut > 0 && H.some(c => c.s === tr)) { const x = p52In(H, tr); return seq(tr) || (p52Master(S, p, x[0]) ? x[0] : x.length >= 4 ? x[3] : x[x.length - 1]); }
     // 4) une séquence de tête (Roi-Dame, Dame-Valet…)
     for (const s of side) if (seq(s) && !ruff(s)) return seq(s);
     // 5) un singleton, pour couper ensuite
@@ -2153,7 +2215,7 @@ function p52Lead(S, p) {
     const pick = side.filter(s => !ruff(s)).sort((a, b) => n(b) - n(a) || p52In(H, a)[0].v - p52In(H, b)[0].v);
     const s = pick[0] || side[0];
     if (s) { const x = p52In(H, s); return x.length >= 4 ? x[3] : x.length === 2 || x[0].v < 11 ? x[0] : x[x.length - 1]; }
-    if (tr && n(tr)) return p52Low(H.filter(c => c.s === tr));
+    if (tr && H.some(c => c.s === tr)) return p52Low(H.filter(c => c.s === tr));
     return p52Low(H);
 }
 // répartit les cartes inconnues entre les mains cachées, en respectant les couleurs où chacun a montré qu'il n'avait plus rien
@@ -2214,16 +2276,18 @@ function p52AiMC(S, p, L, pref, o = {}) {
         } catch (e) { return null; }                                         // trop long : on garde le jeu par règles
     }
     if (!done) return null;
-    const best = Math.max(...sum);
-    const good = cands.filter((cd, i) => sum[i] >= best - 1e-9);
+    // o.min : faire le moins de levées possible (au Spades, quand le contrat est fait : éviter les sacs)
+    const best = o.min ? Math.min(...sum) : Math.max(...sum);
+    const good = cands.filter((cd, i) => Math.abs(sum[i] - best) < 1e-9);
     if (pref && good.some(cd => cd.eq.includes(pref))) return pref;
+    if (o.min) return p52High(good.sort((a, b) => b.v - a.v)[0].eq);     // à égalité, on se débarrasse de la plus forte
     return p52Low(good.sort((a, b) => a.v - b.v)[0].eq);
 }
-// la carte que joue l'ordinateur p ; o : { mc: à partir de combien de cartes en main il calcule (8), samples, ms }
+// la carte que joue l'ordinateur p ; o : { mc: à partir de combien de cartes en main il calcule (8), samples, ms, interdite, min }
 function p52AiCard(S, p, o = {}) {
-    const L = p52Legal(S.hands[p], S.trick);
+    const L = p52Legal(S.hands[p], S.trick, o.interdite);
     if (L.length === 1) return L[0];
-    const h = S.trick.length ? p52Follow(S, p, L) : p52Lead(S, p);
+    const h = S.trick.length ? p52Follow(S, p, L) : p52Lead(S, p, L);
     if (S.hands[p].length <= (o.mc !== undefined ? o.mc : 8)) { const c = p52AiMC(S, p, L, h, o); if (c) return c; }
     return h;
 }
@@ -7045,6 +7109,538 @@ declareJeu({
     lancer: o => whStart({ but: o.whBut, rubber: o.whRubber, honneurs: o.whHon, atout: o.whAtout }),
     regles: o => avecTemp(WH, { but: o.whBut, rubber: o.whRubber, honneurs: o.whHon, atout: o.whAtout }, whRulesHTML),
     test: T => whStart({ but: T.but || 5, rubber: T.rubber !== false, honneurs: !!T.honneurs, atout: T.atout }),
+});
+// =====================================================================
+// SPADES : toi (Sud) et ton partenaire Nord contre Ouest et Est ; 52 cartes, 13 chacun ; le pique est toujours l'atout.
+// Chacun annonce combien de levées il fera (ou « Nil » : aucune) ; le contrat d'une équipe est la somme des annonces.
+// Places et cartes : celles du moteur commun (moteurs/plis52.js) : 0 Sud, 1 Ouest, 2 Nord, 3 Est.
+// =====================================================================
+const PK = {
+    active: false, hands: [[], [], [], []], orig: null, dealer: 3, phase: 'bid', bids: [null, null, null, null], turn: 0, trick: [], lastTrick: null,
+    taken: [0, 0, 0, 0], played: [], broken: false, scores: [0, 0], bags: [0, 0], history: [], dealNo: 0, but: 500, nilOk: true, perte200: false,
+    sel: null, busy: false, aiRunning: false, gen: 0, over: false, partieOver: false, result: null, deals: 0, lastMsg: '',
+};
+const pkSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const pkBots = () => !!(TEST && TEST.pkBots);
+const pkIsHuman = p => p === 0 && !pkBots();
+const pkName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, ['', 'Ouest', 'Nord', 'Est'][p]));
+const pkWho = p => (p === 0 ? 'Tu' : pkName(p));
+const pkSeatTxt = p => { const n = pkName(p), s = ['Sud', 'Ouest', 'Nord', 'Est'][p]; return n === s ? s : `${n} (${s})`; };
+const pkSuitHTML = s => `<span class="${RED[s] ? 'sfr' : ''}">${SYM[s]}</span>`;
+const pkCardTxt = c => `${c.r}${pkSuitHTML(c.s)}`;
+const pkRedHTML = t => String(t).replace(/([♥♦])/g, '<span class="sfr">$1</span>');
+const pkBidTxt = b => (b === 0 ? 'Nil' : `${b} levée${b > 1 ? 's' : ''}`);
+const pkTeam = t => [t, t + 2];
+
+// --- La donne : une carte à la fois, en commençant à gauche du donneur ; puis les annonces, à partir de la gauche du donneur ---
+function pkNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = p52Deck(rnd), d = PK.dealer, hands = [[], [], [], []];
+    deck.forEach((c, i) => hands[(d + 1 + i) % 4].push(c));
+    PK.dealNo++;
+    PK.hands = hands.map(p52Sort);
+    PK.orig = PK.hands.map(H => H.slice());
+    Object.assign(PK, { phase: 'bid', bids: [null, null, null, null], turn: p52Next(d), trick: [], lastTrick: null, taken: [0, 0, 0, 0], played: [], broken: false,
+        over: false, result: null, sel: null });
+}
+function pkBid(p, b) {
+    if (PK.phase !== 'bid' || PK.over || PK.turn !== p || !(b >= (PK.nilOk ? 0 : 1) && b <= 13)) return false;
+    PK.bids[p] = b;
+    PK.turn = p52Next(p);
+    if (PK.bids.every(x => x !== null)) { PK.phase = 'play'; PK.turn = p52Next(PK.dealer); }
+    return true;
+}
+// le contrat d'une équipe : la somme des annonces, sans celles des « Nil » (comptés à part) ; et les levées qui comptent pour lui
+function pkContract(t) {
+    let c = 0, m = 0;
+    for (const p of pkTeam(t)) if (PK.bids[p] !== 0 && PK.bids[p] !== null) { c += PK.bids[p]; m += PK.taken[p]; }
+    return { c, m };
+}
+// --- Le jeu de la carte : on ne peut pas entamer pique tant qu'aucun pique n'a été joué (sauf si on n'a plus que des piques) ---
+const pkLegal = p => p52Legal(PK.hands[p], PK.trick, PK.broken ? null : 'S');
+function pkPlay(p, id) {
+    if (PK.phase !== 'play' || PK.over || PK.turn !== p) return { ok: false };
+    const c = PK.hands[p].find(x => x.id === id);
+    if (!c || !pkLegal(p).includes(c)) return { ok: false };
+    PK.hands[p] = PK.hands[p].filter(x => x !== c);
+    PK.trick.push({ p, c }); PK.played.push({ p, c });
+    const r = { ok: true, p, c };
+    if (c.s === 'S' && !PK.broken) { PK.broken = true; r.broke = true; }
+    if (PK.trick.length < 4) { PK.turn = p52Next(p); return r; }
+    const w = p52Winner(PK.trick, 'S');
+    PK.taken[w]++;
+    PK.lastTrick = { trick: PK.trick.slice(), winner: w };
+    PK.trick = []; PK.turn = w;
+    r.winner = w;
+    if (!PK.hands.some(H => H.length)) { r.end = true; pkFinish(); }
+    return r;
+}
+// --- Le décompte d'une équipe : les « Nil », le contrat, les sacs ---
+function pkTeamScore(t) {
+    const L = [];
+    let pts = 0, bags = 0;
+    for (const p of pkTeam(t)) {
+        if (PK.bids[p] !== 0) continue;
+        if (!PK.taken[p]) { pts += 100; L.push(`${pkName(p)} : Nil réussi, <b>+100</b>.`); }
+        else {
+            pts -= 100 - PK.taken[p]; bags += PK.taken[p];
+            L.push(`${pkName(p)} : Nil raté (${PK.taken[p]} levée${PK.taken[p] > 1 ? 's' : ''}), <b>−100</b> ; ses levées comptent comme sacs (+${PK.taken[p]}).`);
+        }
+    }
+    const { c, m } = pkContract(t);
+    if (c) {
+        if (m >= c) { pts += 10 * c + (m - c); bags += m - c; L.push(`Contrat de ${c} : ${m} levée${m > 1 ? 's' : ''}, réussi : <b>+${10 * c}</b>${m > c ? ` et ${m - c} sac${m - c > 1 ? 's' : ''} (+${m - c})` : ''}.`); }
+        else { pts -= 10 * c; L.push(`Contrat de ${c} : ${m} levée${m > 1 ? 's' : ''} seulement, chuté : <b>−${10 * c}</b>.`); }
+    }
+    return { pts, bags, L, made: !c || m >= c };
+}
+function pkFinish() {
+    const before = PK.scores.slice(), R = { before, teams: [], delta: [0, 0], bids: PK.bids.slice(), taken: PK.taken.slice() };
+    for (const t of [0, 1]) {
+        const T = pkTeamScore(t);
+        PK.bags[t] += T.bags;
+        while (PK.bags[t] >= 10) { PK.bags[t] -= 10; T.pts -= 100; T.L.push('10 sacs accumulés : <b>−100</b>.'); }
+        PK.scores[t] += T.pts;
+        R.delta[t] = T.pts;
+        R.teams.push(T);
+    }
+    R.after = PK.scores.slice(); R.bags = PK.bags.slice();
+    // fin de partie : au but (si les deux y sont, le plus haut gagne) ; en variante, une équipe à −200 a perdu
+    const S = PK.scores, up = [0, 1].filter(t => S[t] >= PK.but), down = PK.perte200 ? [0, 1].filter(t => S[t] <= -200) : [];
+    let win = null;
+    if (up.length === 1) win = up[0];
+    else if (up.length === 2 && S[0] !== S[1]) win = S[0] > S[1] ? 0 : 1;
+    else if (down.length === 1) win = 1 - down[0];
+    else if (down.length === 2 && S[0] !== S[1]) win = S[0] > S[1] ? 0 : 1;
+    R.partie = win;
+    if (win !== null) PK.partieOver = true;
+    PK.result = R;
+    PK.history.push({ n: PK.dealNo, dealer: PK.dealer, bids: PK.bids.slice(), taken: PK.taken.slice(), delta: R.delta.slice(), after: R.after, bags: R.bags,
+                      hands: PK.orig, plays: PK.played.map(x => ({ p: x.p, c: x.c })) });
+    PK.over = true; PK.gen++;
+    if (!pkBots()) pkStat(st => {
+        st.manches++;
+        if (R.delta[0] > R.delta[1]) st.gagnees++;
+        if (win !== null) { st.parties++; if (win === 0) st.partiesGagnees++; }
+    });
+    pkSave();
+}
+// =====================================================================
+// Spades : l'ordinateur. Il annonce d'après les levées qu'il pense faire ; en jouant, il suit un but qui change pendant la donne :
+//   faire son contrat, faire chuter l'adversaire, éviter les sacs, réussir son Nil, protéger le Nil de son partenaire, faire tomber un Nil adverse.
+// Il ne voit que sa main et les cartes jouées. Il s'appuie sur le moteur commun des jeux de plis (moteurs/plis52.js).
+// =====================================================================
+const pkState = () => ({ hands: PK.hands, trick: PK.trick, played: PK.played, trump: 'S', turned: null });
+// --- Les annonces : une estimation des levées de la main ---
+function pkEstimate(H) {
+    const n = s => H.filter(c => c.s === s).length, has = (s, v) => H.some(c => c.s === s && c.v === v);
+    let t = 0;
+    for (const s of ['H', 'D', 'C']) {
+        const L = n(s), A = has(s, 14), K = has(s, 13), Q = has(s, 12);
+        if (A) t += L >= 7 ? 0.6 : 1;                                       // une couleur très longue se fait couper
+        if (K) t += L === 1 ? 0.1 : L >= 6 ? 0.4 : A ? 0.9 : 0.7;
+        if (Q && L >= 3 && L <= 5) t += A || K ? 0.5 : 0.25;
+    }
+    const sp = n('S');
+    if (has('S', 14)) t += 1;
+    if (has('S', 13)) t += sp >= 2 ? 1 : 0.4;
+    if (has('S', 12)) t += sp >= 3 ? 0.8 : 0.3;
+    if (has('S', 11) && sp >= 4) t += 0.3;
+    if (sp >= 4) t += (sp - 3) * 0.85;                                      // les piques de longueur
+    for (const s of ['H', 'D', 'C']) {                                     // les coupes : une chicane, un singleton, avec des piques pour couper
+        const L = n(s), free = Math.max(0, sp - (has('S', 14) ? 1 : 0) - (has('S', 13) ? 1 : 0));
+        if (!free) continue;
+        if (L === 0) t += Math.min(free, 2) * 0.6;
+        else if (L === 1) t += 0.45;
+        else if (L === 2 && free >= 2) t += 0.15;
+    }
+    return t;
+}
+// une main pour dire « Nil » : pas d'As, peu de piques et tous petits, pas d'honneur court
+function pkNilHand(H) {
+    const sp = H.filter(c => c.s === 'S');
+    if (sp.length > 3 || sp.some(c => c.v >= 10) || H.some(c => c.v === 14)) return false;
+    for (const s of ['H', 'D', 'C']) { const x = p52In(H, s); if (x.length && x.length <= 3 && x[0].v >= 12) return false; if (x.length && x[x.length - 1].v >= 9) return false; }
+    return true;
+}
+function pkAiBid(p) {
+    const H = PK.hands[p], est = pkEstimate(H), pa = p52Part(p);
+    if (PK.nilOk && PK.bids[pa] !== 0 && est < 1.2 && pkNilHand(H)) return 0;
+    let b = Math.round(est);
+    if (PK.bids[pa] === 0) b = Math.round(est + 0.4);                       // le partenaire dit Nil : on devra prendre plus de levées
+    return Math.max(1, Math.min(13, b));
+}
+// --- Le jeu de la carte : quel but en ce moment ? ---
+function pkMode(p) {
+    const pa = p52Part(p), t = p52Side(p), B = PK.bids, T = PK.taken, left = PK.hands[p].length;
+    if (B[p] === 0 && !T[p]) return { m: 'nil' };
+    if (B[pa] === 0 && !T[pa]) return { m: 'cover' };
+    const q = [p52Next(p), p52Next(pa)].find(x => B[x] === 0 && !T[x]);
+    if (q !== undefined) return { m: 'setnil', q };
+    const our = pkContract(t), opp = pkContract(1 - t), oppNeed = opp.c - opp.m;
+    if (B[p] !== 0 && our.c - our.m > 0) return { m: 'max' };              // il nous manque des levées
+    if (oppNeed > 0 && oppNeed <= left) return { m: 'max' };               // on peut encore les faire chuter
+    return { m: 'min' };                                                   // contrat fait (ou plus rien à gagner) : éviter les sacs
+}
+const pkBeats = (c, wc) => (c.s === wc.s && c.v > wc.v) || (c.s === 'S' && wc.s !== 'S');
+// ne pas prendre la levée : la plus forte carte qui perd ; obligé de gagner : la plus petite (si d'autres jouent après), sinon la plus forte
+function pkDuck(S, p, L) {
+    const T = S.trick;
+    if (!T.length) { const non = L.filter(c => c.s !== 'S'); return p52Low(non.length ? non : L); }
+    const w = p52Winner(T, 'S'), wc = T.find(t => t.p === w).c;
+    const lose = L.filter(c => !pkBeats(c, wc));
+    if (lose.length) { const non = lose.filter(c => c.s !== 'S'); return p52High(non.length ? non : lose); }
+    return T.length === 3 ? p52High(L) : p52Low(L);
+}
+// protéger le Nil du partenaire : passer au-dessus de lui, ou gagner la levée avant qu'il joue
+function pkCover(S, p, L) {
+    const T = S.trick, pa = p52Part(p);
+    if (!T.length) { const m = L.filter(c => p52Master(S, p, c)); if (m.length) return p52High(m); const non = L.filter(c => c.s !== 'S'); return p52High(non.length ? non : L); }
+    const w = p52Winner(T, 'S'), wc = T.find(t => t.p === w).c, win = L.filter(c => pkBeats(c, wc)).sort((a, b) => a.v - b.v);
+    if (!T.some(t => t.p === pa)) return win.length ? win[win.length - 1] : p52Follow(S, p, L);   // il joue après moi : je prends, le plus haut possible
+    if (w === pa) return win.length ? win[0] : p52Low(L);                    // il est en train de gagner : je passe au-dessus
+    return p52Follow(S, p, L);
+}
+// faire tomber le Nil d'un adversaire q : jouer petit avant lui, ne pas passer au-dessus de lui
+function pkSetNil(S, p, L, q) {
+    const T = S.trick;
+    if (!T.length) { const non = L.filter(c => c.s !== 'S'); return p52Low(non.length ? non : L); }
+    if (!T.some(t => t.p === q)) return p52Low(L);
+    const w = p52Winner(T, 'S'), wc = T.find(t => t.p === w).c;
+    if (w === q) { const lose = L.filter(c => !pkBeats(c, wc)); return lose.length ? p52High(lose) : p52Low(L); }
+    return p52Follow(S, p, L);
+}
+function pkAiCard(p) {
+    const S = pkState(), L = pkLegal(p);
+    if (L.length === 1) return L[0];
+    const md = pkMode(p), mc = TEST && TEST.pkMC !== undefined ? TEST.pkMC : 8, few = PK.hands[p].length <= mc;
+    if (md.m === 'nil') return pkDuck(S, p, L);
+    if (md.m === 'cover') return pkCover(S, p, L);
+    if (md.m === 'setnil') return pkSetNil(S, p, L, md.q);
+    if (md.m === 'min') { const h = pkDuck(S, p, L); return (few && p52AiMC(S, p, L, h, { min: true })) || h; }
+    return p52AiCard(S, p, { interdite: PK.broken ? null : 'S', mc });
+}
+// =====================================================================
+// Spades : le déroulement de la partie et l'écran
+// =====================================================================
+function pkNewPartie() { Object.assign(PK, { scores: [0, 0], bags: [0, 0], history: [], partieOver: false, dealer: 3, dealNo: 0 }); pkStartDeal(); }
+function pkNextDeal() { PK.dealer = p52Next(PK.dealer); pkStartDeal(); }
+function pkStartDeal(seed) {
+    PK.gen++;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (PK.deals = (PK.deals || 0) + 1);
+    pkNewDeal(seed);
+    pkSave(); pkRender();
+    PK.lastMsg = `Donne ${PK.dealNo} : ${PK.dealer === 0 ? 'tu donnes' : pkName(PK.dealer) + ' donne'}. Les annonces commencent à sa gauche.`;
+    pkMsgH(PK.lastMsg);
+    pkKick();
+}
+function pkKick(extra = '') {
+    if (PK.over || !PK.active) return;
+    if (!pkIsHuman(PK.turn)) { setTimeout(pkAiTurn, 0); return; }
+    if (PK.phase === 'bid') { pkRender(); pkMsgH(PK.lastMsg + '<br><b>À toi d\'annoncer</b> : combien de levées vas-tu faire ?' + extra); }
+    else pkMsgH(PK.lastMsg + (PK.lastMsg ? '<br>' : '') + `<b>À toi ${PK.trick.length ? 'de jouer' : 'd\'entamer'}.</b>` + extra);
+}
+async function pkAiTurn() {
+    if (PK.aiRunning || !PK.active || PK.over || pkIsHuman(PK.turn)) return;
+    const p = PK.turn, gen = PK.gen, ph = PK.phase;
+    PK.aiRunning = PK.busy = true;
+    pkRender();
+    try {
+        await rmWait(ph === 'play' && !PK.trick.length && PK.lastTrick ? pkSpeed() * 1.6 : pkSpeed());
+        if (HALTED || !PK.active || PK.over || gen !== PK.gen || PK.turn !== p || PK.phase !== ph) return;
+        if (ph === 'bid') { const b = pkAiBid(p); PK.aiRunning = PK.busy = false; pkDoBid(p, b); }
+        else {
+            const c = pkAiCard(p), r = pkPlay(p, c.id);
+            if (TEST && TEST.check) TEST.check(PK, r);
+            PK.aiRunning = PK.busy = false;
+            pkAfterPlay(r);
+        }
+    } finally { PK.aiRunning = false; PK.busy = false; }
+}
+function pkDoBid(p, b) {
+    if (!pkBid(p, b)) return false;
+    PK.lastMsg = `${pkWho(p)} ${p === 0 ? 'annonces' : 'annonce'} <b>${pkBidTxt(b)}</b>.`;
+    if (PK.phase === 'play') {
+        const c0 = pkContract(0).c, c1 = pkContract(1).c;
+        PK.lastMsg += ` Contrats : vous ${c0}${PK.bids[0] === 0 || PK.bids[2] === 0 ? ' (+ un Nil)' : ''}, eux ${c1}${PK.bids[1] === 0 || PK.bids[3] === 0 ? ' (+ un Nil)' : ''}.`;
+    }
+    pkSave(); pkRender();
+    if (!pkIsHuman(PK.turn)) pkMsgH(PK.lastMsg);
+    pkKick();
+    return true;
+}
+function pkAfterPlay(r) {
+    if (!r || !r.ok) return;
+    PK.sel = null;
+    let m = `${pkWho(r.p)} ${r.p === 0 ? 'joues' : 'joue'} ${pkRedHTML(p52Art(r.c))}.` + (r.broke ? ' Le pique est cassé : on peut maintenant entamer pique.' : '');
+    if (r.winner !== undefined) m += ` ${r.winner === 0 ? 'Tu remportes' : pkName(r.winner) + ' remporte'} la levée.`;
+    PK.lastMsg = m;
+    if (r.end) { pkRender(); pkMsgH(m); setTimeout(pkShowResult, TEST && !TEST.realtime ? 0 : 1300); return; }
+    pkSave(); pkRender();
+    if (!pkIsHuman(PK.turn)) pkMsgH(m);
+    pkKick();
+}
+
+// --- Fin de donne, partie ---
+async function pkShowResult() {
+    const R = PK.result;
+    if (pkBots()) {
+        hook('onSpadesDonne', R, PK);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) (PK.partieOver ? pkNewPartie() : pkNextDeal()); }, 0);
+        return;
+    }
+    let v;
+    do {
+        const sg = d => (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d);
+        const next = PK.partieOver
+            ? `<b>${R.partie === 0 ? 'Vous gagnez la partie !' : 'Est-Ouest gagnent la partie.'}</b> (${R.after[0]} – ${R.after[1]})`
+            : `Partie en ${PK.but} points : vous ${R.after[0]}, eux ${R.after[1]}.`;
+        v = await modal(`<div class="endgame"><div class="trophy">${PK.partieOver ? (R.partie === 0 ? '🏆' : '🃏') : R.delta[0] > R.delta[1] ? '👍' : '🃏'}</div>
+            <h3 style="font-size:16px">Vous ${sg(R.delta[0])} · Eux ${sg(R.delta[1])}</h3>
+            <p class="pkres"><b>Vous</b> : ${R.teams[0].L.join(' ') || 'rien à marquer.'}<br><b>Eux</b> : ${R.teams[1].L.join(' ') || 'rien à marquer.'}</p>
+            <table class="sheet"><tr><th></th><th>Vous (N-S)</th><th>Eux (E-O)</th></tr>
+            <tr><td>Avant la donne</td><td>${R.before[0]}</td><td>${R.before[1]}</td></tr>
+            <tr><td>Cette donne</td><td>${sg(R.delta[0])}</td><td>${sg(R.delta[1])}</td></tr>
+            <tr><td>Total</td><td><b>${R.after[0]}</b></td><td><b>${R.after[1]}</b></td></tr>
+            <tr><td>Sacs</td><td>${R.bags[0]}</td><td>${R.bags[1]}</td></tr></table><div class="next">${next}</div></div>`,
+            [{ label: PK.partieOver ? 'Nouvelle partie' : 'Donne suivante', value: PK.partieOver ? 'new' : 'next' }, { label: '👀 Voir les 4 mains et les levées', value: 'hands', sec: true }, { label: '🏠 Écran de départ', value: 'home', sec: true }]);
+        if (v === 'hands') await pkShowHands(PK.history[PK.history.length - 1]);
+    } while (v === 'hands');
+    if (v === 'next') pkNextDeal();
+    else if (v === 'new') pkNewPartie();
+    else { pkSave(); location.reload(); }
+}
+function pkHandTxt(H) { return P52_SHOW.map(s => `<div>${pkSuitHTML(s)} ${H.filter(c => c.s === s).sort((a, b) => b.v - a.v).map(c => c.r).join(' ') || '—'}</div>`).join(''); }
+function pkShowHands(h) {
+    if (!h) return Promise.resolve();
+    const box = p => `<div class="pkhx"><b>${pkName(p)}</b><br><small>${h.bids[p] === 0 ? 'Nil' : 'annonce ' + h.bids[p]}, ${h.taken[p]} levée${h.taken[p] > 1 ? 's' : ''}</small>${pkHandTxt(h.hands[p])}</div>`;
+    return modal(`<h3>Donne ${h.n}</h3><div class="pkhands"><div></div>${box(2)}<div></div>${box(1)}<div class="pkhc"><div>Atout<br>${pkSuitHTML('S')} pique</div></div>${box(3)}<div></div>${box(0)}<div></div></div>${pkTricksHTML(h)}`,
+        [{ label: 'Fermer', value: 1 }], 3);
+}
+function pkTricksHTML(h) {
+    if (!h.plays || h.plays.length < 4) return '';
+    let out = '<h4>Les levées</h4>';
+    for (let i = 0; i + 4 <= h.plays.length; i += 4) {
+        const T = h.plays.slice(i, i + 4), w = p52Winner(T, 'S');
+        out += `<div class="trick-line"><b>${i / 4 + 1}</b> : ${T.map(t => `${pkName(t.p)} ${pkCardTxt(t.c)}`).join(', ')} → <b>${pkName(w)}</b></div>`;
+    }
+    return out;
+}
+function pkSave() {
+    if (TEST && !TEST.pkSave) return;
+    saveJSON('spades_game', { hands: PK.hands, orig: PK.orig, dealer: PK.dealer, phase: PK.phase, bids: PK.bids, turn: PK.turn, trick: PK.trick, lastTrick: PK.lastTrick,
+        taken: PK.taken, played: PK.played, broken: PK.broken, scores: PK.scores, bags: PK.bags, history: PK.history, dealNo: PK.dealNo, but: PK.but, nilOk: PK.nilOk,
+        perte200: PK.perte200, over: PK.over, partieOver: PK.partieOver, result: PK.result, lastMsg: PK.lastMsg });
+}
+function pkStats() { return Object.assign({ manches: 0, gagnees: 0, parties: 0, partiesGagnees: 0 }, loadJSON('spades_stats', {})); }
+function pkStat(fn) { const s = pkStats(); fn(s); if (!(TEST && !TEST.pkSave)) saveJSON('spades_stats', s); }
+
+// --- Affichage ---
+const pkCanAct = () => PK.active && !PK.over && !PK.busy && pkIsHuman(PK.turn);
+function pkBidBadge(p) {
+    const b = PK.bids[p];
+    if (b === null) return `<span class="pkbid wait">${PK.phase === 'bid' && PK.turn === p ? 'réfléchit…' : 'annonce : …'}</span>`;
+    if (b === 0) return `<span class="pkbid nil${PK.taken[p] ? ' ko' : ''}">Nil${PK.taken[p] ? ' raté' : ''}</span>`;
+    return `<span class="pkbid">annonce ${b}</span>`;
+}
+function pkSeatBox(p) {
+    const turn = PK.turn === p && !PK.over, n = PK.hands[p].length, t = PK.taken[p];
+    return `<div class="ropp${turn ? ' turn' : ''}"><b>${pkName(p)}</b>${p === 2 ? '<small> (partenaire)</small>' : ''}<br><small>${n} carte${n > 1 ? 's' : ''}` +
+        (PK.phase === 'play' || PK.over ? ` · ${t} levée${t > 1 ? 's' : ''}` : '') + (p === PK.dealer ? ' · donneur' : '') + `</small><br>${pkBidBadge(p)}</div>`;
+}
+function pkRender() {
+    if (!PK.active || !PK.hands.length) return;
+    $('pk-stats').innerHTML = `<span class="chip">Vous ${PK.scores[0]} – ${PK.scores[1]} Eux</span><span class="chip">Sacs ${PK.bags[0]}–${PK.bags[1]}</span>`;
+    $('pk-top').innerHTML = pkSeatBox(2);
+    $('pk-left').innerHTML = pkSeatBox(1);
+    $('pk-right').innerHTML = pkSeatBox(3);
+    // la ligne d'information : le pique, les contrats
+    const ct = t => { const { c, m } = pkContract(t), nil = pkTeam(t).some(p => PK.bids[p] === 0); return `${c ? `${m}/${c}` : '—'}${nil ? ' + Nil' : ''}`; };
+    $('pk-info').innerHTML = `Atout <b>${pkSuitHTML('S')} pique</b>, toujours · ${PK.broken ? 'pique cassé : on peut l\'entamer' : 'pique pas encore cassé : on ne peut pas l\'entamer'}<br>` +
+        (PK.phase === 'bid' ? 'Les annonces : chacun dit combien de levées il fera.' : `Levées / contrat : <b>vous ${ct(0)}</b> · <b>eux ${ct(1)}</b>`);
+    // le centre : la grille des annonces à ton tour, sinon la levée en cours (ou la dernière)
+    const cen = $('pk-center'), can = pkCanAct();
+    cen.innerHTML = '';
+    if (PK.phase === 'bid' && can) {
+        const sug = PK.hintBid;
+        let g = '';
+        for (let b = PK.nilOk ? 0 : 1; b <= 13; b++) g += `<button data-pkbid="${b}" class="${b === 0 ? 'nil' : ''}${b === sug ? ' sug' : ''}">${b === 0 ? 'Nil' : b}</button>`;
+        cen.innerHTML = `<div class="pkbids"><div class="t">Combien de levées vas-tu faire ?${PK.bids[2] !== null ? `<br><small>Ton partenaire a annoncé ${pkBidTxt(PK.bids[2])}.</small>` : ''}</div><div class="pkgrid">${g}</div></div>`;
+    } else {
+        const t = document.createElement('div'); t.id = 'pk-trick';
+        const show = PK.trick.length ? PK.trick : PK.lastTrick ? PK.lastTrick.trick : [];
+        const done = !PK.trick.length && PK.lastTrick;
+        for (const p of [2, 1, 3, 0]) {
+            const x = show.find(y => y.p === p), slot = document.createElement('div');
+            slot.className = `skslot pks${p}` + (done ? ' done' : '') + (done && PK.lastTrick.winner === p ? ' win' : '');
+            slot.appendChild(x ? rmCardEl(x.c) : Object.assign(document.createElement('div'), { className: 'card skvide' }));
+            t.appendChild(slot);
+        }
+        cen.appendChild(t);
+    }
+    // les choix
+    const acts = $('pk-acts');
+    acts.innerHTML = '';
+    if (can && PK.phase === 'play' && PK.sel) {
+        const c = PK.hands[0].find(x => x.id === PK.sel);
+        if (c) { const b = document.createElement('button'); b.className = 'act go'; b.dataset.pk = 'play'; b.innerHTML = `Jouer ${pkRedHTML(p52Art(c))}`; acts.appendChild(b); }
+    }
+    $('pk-hint').disabled = !can;
+    // ta main
+    const h = $('pk-hand'), H = PK.hands[0], legal = can && PK.phase === 'play' ? new Set(pkLegal(0).map(c => c.id)) : null;
+    h.innerHTML = '';
+    H.forEach(c => h.appendChild(rmCardEl(c, [PK.sel === c.id ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = H.length;
+    const step = n > 1 ? Math.min(cw + 4, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('pk-me'), b = PK.bids[0], ns = H.filter(c => c.s === 'S').length;
+    me.className = 'pname t0' + (PK.turn === 0 && !PK.over ? ' turn' : '');
+    me.innerHTML = `${pkName(0)}${PK.dealer === 0 ? ' · donneur' : ''} · ${ns} pique${ns > 1 ? 's' : ''}` +
+        (b === null ? '' : b === 0 ? ` · <b>Nil</b>${PK.taken[0] ? ' (raté)' : ''}` : ` · ${PK.taken[0]}/${b} levée${b > 1 ? 's' : ''}`);
+}
+function pkMsgH(html, err = false) { const m = $('pk-msg'); m.innerHTML = html; m.className = err ? 'err' : ''; }
+
+// --- Le joueur ---
+function pkSelectCard(id) {
+    if (!pkCanAct() || PK.phase !== 'play') return;
+    const c = PK.hands[0].find(x => x.id === id);
+    if (!c) return;
+    if (!pkLegal(0).includes(c)) {
+        pkMsgH(PK.trick.length ? `Il faut fournir à ${P52_SN[PK.trick[0].c.s]} : tu en as encore.` : 'Le pique n\'est pas encore cassé : tu ne peux pas l\'entamer tant que tu as d\'autres couleurs.', true);
+        return;
+    }
+    PK.sel = PK.sel === id ? null : id;
+    pkRender();
+}
+function pkHumanPlay() {
+    if (!pkCanAct() || PK.phase !== 'play' || !PK.sel) return;
+    const r = pkPlay(0, PK.sel);
+    if (!r.ok) return;
+    if (TEST && TEST.check) TEST.check(PK, r);
+    pkAfterPlay(r);
+}
+function pkHint() {
+    if (!pkCanAct()) return;
+    if (PK.phase === 'bid') {
+        const b = pkAiBid(0), e = pkEstimate(PK.hands[0]);
+        PK.hintBid = b; pkRender();
+        pkMsgH(`Indice : annonce <b>${pkBidTxt(b)}</b>. <small>Ta main vaut à peu près ${String(Math.round(e * 10) / 10).replace('.', ',')} levée${e >= 2 ? 's' : ''} (As, Rois bien accompagnés, piques, coupes possibles).</small>`);
+        return;
+    }
+    const c = pkAiCard(0);
+    PK.sel = c.id; pkRender();
+    pkMsgH(`Indice : joue ${pkRedHTML(p52Art(c))}.`);
+}
+
+// --- Démarrage, menu, règles ---
+function pkStart(opts) {
+    PK.active = true;
+    $('spades').hidden = false;
+    const sv = opts.resume ? loadJSON('spades_game', null) : null;
+    if (sv && sv.hands) {
+        Object.assign(PK, sv, { busy: false, aiRunning: false, sel: null });
+        pkRender();
+        if (PK.over) { pkShowResult(); return; }
+        pkMsgH('Partie reprise.');
+        pkKick();
+        return;
+    }
+    PK.but = [200, 300, 500].includes(opts.but) ? opts.but : 500;
+    PK.nilOk = opts.nil !== false;
+    PK.perte200 = !!opts.perte200;
+    pkNewPartie();
+}
+async function pkMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Annonces, levées et points de chaque donne</small></button>
+        <button data-v="last">👀 Revoir la donne précédente<small>Les 4 mains et les levées</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les scores repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const bt = (h, t) => pkTeam(t).map(p => `${h.taken[p]}/${h.bids[p] === 0 ? 'Nil' : h.bids[p]}`).join(' + ');
+        const rows = PK.history.map(h => `<tr><td>${h.n}</td><td>${bt(h, 0)}<br><b>${h.delta[0] > 0 ? '+' : ''}${h.delta[0]}</b></td><td>${bt(h, 1)}<br><b>${h.delta[1] > 0 ? '+' : ''}${h.delta[1]}</b></td><td>${h.after[0]} – ${h.after[1]}</td></tr>`).join('');
+        modal('<h3>Feuille de marque</h3>' + (rows ? `<table class="sheet"><tr><th>Donne</th><th>Vous<br><small>levées/annonce</small></th><th>Eux</th><th>Total</th></tr>${rows}</table><p>Sacs : vous ${PK.bags[0]}, eux ${PK.bags[1]}.</p>`
+            : '<p>Aucune donne terminée pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'last') {
+        if (PK.history.length) pkShowHands(PK.history[PK.history.length - 1]); else modal('<p>Aucune donne terminée pour l\'instant.</p>', [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = pkStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Spades</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr>
+            <tr><td>Donnes</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>
+            <p style="font-size:12px;color:#777">Une donne est gagnée quand vous y marquez plus que vos adversaires.</p>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie, scores à 0 ?')) pkNewPartie(); }
+    else if (v === 'home') { pkSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function pkRulesHTML() {
+    return `<h3>Règles : Spades</h3>${originHTML('spades')}
+    <h4>Le jeu</h4>
+    <ul><li>4 joueurs en 2 équipes : toi (Sud) et ton partenaire ${pkSeatTxt(2)}, en face, contre ${pkSeatTxt(1)} et ${pkSeatTxt(3)}. 52 cartes, 13 chacun ; de l'As (la plus forte) au 2.</li>
+    <li>Le <b>pique</b> (spade en anglais) est <b>toujours l'atout</b>.</li></ul>
+    <h4>Les annonces</h4>
+    <ul><li>Une seule fois chacun, à partir de la gauche du donneur : combien de levées tu penses faire, de 1 à 13. Le <b>contrat</b> de l'équipe est la somme des deux annonces.</li>
+    ${PK.nilOk ? '<li><b>Nil</b> : tu annonces que tu ne feras <b>aucune</b> levée. C\'est un pari personnel : ton partenaire doit quand même faire son annonce à lui. On ne peut pas annoncer 0 autrement que par un Nil.</li>' : '<li>Sans Nil (variante) : chacun annonce au moins 1 levée.</li>'}</ul>
+    <h4>Le jeu de la carte</h4>
+    <ul><li>Le joueur à gauche du donneur entame. Il faut <b>fournir</b> à la couleur demandée ; sinon on coupe avec un pique, ou on se défausse.</li>
+    <li>On ne peut pas <b>entamer pique</b> tant qu'un pique n'a pas été joué pour couper (on dit que le pique est « cassé »), sauf si on n'a plus que des piques.</li>
+    <li>La levée va au plus fort pique, sinon à la plus forte carte de la couleur demandée.</li></ul>
+    <h4>Les points</h4>
+    <ul><li>Contrat réussi : <b>10 points par levée annoncée</b>, plus 1 point par levée en trop. Ces levées en trop sont des « <b>sacs</b> » : <b>10 sacs accumulés coûtent 100 points</b>. Il vaut donc mieux faire juste son contrat.</li>
+    <li>Contrat chuté : <b>−10 points par levée annoncée</b>.</li>
+    ${PK.nilOk ? '<li>Nil réussi : <b>+100</b> ; Nil raté : <b>−100</b>. Les levées faites par un Nil raté ne comptent pas pour le contrat du partenaire, mais elles comptent comme sacs.</li>' : ''}
+    <li>La première équipe à <b>${PK.but} points</b> gagne (si les deux y arrivent dans la même donne, la plus haute gagne)${PK.perte200 ? ' ; une équipe qui tombe à <b>−200</b> a perdu' : ''}.</li></ul>
+    <h4>Quelques conseils</h4>
+    <ul><li>Pour annoncer, compte tes As, tes Rois bien accompagnés, tes piques forts et longs, et les coupes que tes couleurs courtes permettent.</li>
+    <li>Une fois ton contrat fait, évite les levées en trop, sauf pour faire chuter les adversaires.</li>
+    <li>Si ton partenaire a dit Nil, joue fort pour prendre les levées à sa place ; si un adversaire a dit Nil, joue petit avant lui pour l'obliger à prendre.</li></ul>`;
+}
+
+$('pk-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) pkSelectCard(el.dataset.id); });
+$('pk-center').addEventListener('click', e => { const b = e.target.closest('[data-pkbid]'); if (b && pkCanAct() && PK.phase === 'bid') { PK.hintBid = null; pkDoBid(0, +b.dataset.pkbid); } });
+$('pk-acts').addEventListener('click', e => { if (e.target.closest('[data-pk="play"]')) pkHumanPlay(); });
+$('pk-hint').addEventListener('click', pkHint);
+$('pk-rules').addEventListener('click', () => showHelp(pkRulesHTML()));
+$('pk-menu').addEventListener('click', pkMenu);
+window.addEventListener('resize', () => { if (PK.active) pkRender(); });
+document.addEventListener('visibilitychange', () => { if (PK.active) pkSave(); });
+window.spades = { PK, pkPlay, pkBid, pkLegal, pkAiCard, pkAiBid, pkEstimate, pkContract, pkTeamScore, pkRender };
+// Spades : sa carte d'identité (nom, famille, origine…), ses réglages, et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'spades',
+    pays: 'États-Unis',
+    nom: 'Spades',
+    famille: 'plis',
+    sous: 'à 4, annonces',
+    desc: 'Le grand jeu de plis américain, contre l\'ordinateur : toi et ton partenaire Nord contre Ouest et Est. Le pique est toujours l\'atout ; chacun annonce ses levées, ou « Nil » pour n\'en faire aucune.',
+    origine: `Né aux États-Unis vers 1930, cousin du whist et du bridge. Les soldats américains l'ont répandu pendant la Seconde Guerre mondiale ; c'est aujourd'hui l'un des jeux de cartes les plus joués en Amérique du Nord, notamment sur Internet.`,
+    actif: () => PK.active,
+    enregistrer: () => pkSave(),
+    partie: () => { const s = loadJSON('spades_game', null); return s && s.hands && !(s.over && s.partieOver) ? s : null; },
+    reprise: s => `Reprendre le Spades · donne ${s.dealNo} · Vous ${s.scores[0]} – ${s.scores[1]} Eux`,
+    enregistree: s => `Spades enregistré : donne ${s.dealNo}, vous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>.`,
+    reprendre: () => pkStart({ resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Spades : partie en', cle: 'pkBut', choix: [[200, '200 points'], [300, '300 points'], [500, '500 points']], defaut: 500 },
+            TON_NOM,
+            { titre: 'Annonce « Nil » (aucune levée)', cle: 'pkNil', choix: [[true, 'Permise'], [false, 'Pas de Nil (variante)']], defaut: true },
+            { titre: 'Une équipe qui tombe à −200', cle: 'pkPerte', choix: [[false, 'Continue de jouer'], [true, 'A perdu (variante)']], defaut: false },
+            VITESSE,
+        ],
+        texte: o => `Toi et ton partenaire (Nord) contre Ouest et Est. Chacun annonce ses levées${o.pkNil ? ' (ou Nil : aucune)' : ''} ; contrat réussi : 10 points par levée annoncée, ` +
+            `+1 par levée en trop, mais 10 levées en trop coûtent 100 points ; chuté : −10 par levée annoncée. Partie en ${o.pkBut} points${o.pkPerte ? ', perdue à −200' : ''}.` + resultatsHTML(pkStats()),
+    }],
+    lancer: o => pkStart({ but: o.pkBut, nil: o.pkNil, perte200: o.pkPerte }),
+    regles: o => avecTemp(PK, { but: o.pkBut, nilOk: o.pkNil, perte200: o.pkPerte }, pkRulesHTML),
+    test: T => pkStart({ but: T.but || 500, nil: T.nil !== false, perte200: !!T.perte200 }),
 });
 // =====================================================================
 // SKAT : 32 cartes, toi contre 2 ordinateurs (règles officielles ISkO)
