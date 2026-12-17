@@ -106,6 +106,14 @@
     .vals b { color: #ffd54f; }
     .vals label { display: flex; gap: 6px; align-items: center; margin-top: 6px; font-size: 13px; font-weight: 600; }
 
+    /* recherche et familles */
+    #jeu-cherche { width: 100%; font-size: 15px; padding: 9px 12px; border-radius: 12px; border: 2px solid transparent; background: rgba(255,255,255,0.92); color: #222; }
+    #jeu-cherche:focus { border-color: #ffd54f; outline: none; }
+    .fam-chips { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-top: -4px; }
+    .fam-chips button { background: rgba(255,255,255,0.12); color: #fff; border: 2px solid transparent; border-radius: 16px; padding: 4px 11px; font-size: 13px; font-weight: 700; }
+    .fam-chips button small { font-size: 11px; opacity: 0.7; font-weight: 600; }
+    .fam-chips button.sel { background: #fff; color: #0b5d2b; border-color: #ffd54f; }
+    .gnone { width: 100%; text-align: center; font-size: 14px; opacity: 0.85; margin: 6px 0; }
     /* --- Fenêtres (résultats, options, règles) --- */
     .overlay {
         position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex;
@@ -1171,6 +1179,8 @@
 <div id="start" hidden><div class="start-inner">
     <h1>Jeux de cartes</h1>
     <div class="suits"><span class="r">♥</span>♠<span class="r">♦</span>♣</div>
+    <input type="search" id="jeu-cherche" placeholder="🔍 Chercher un jeu : nom, pays, type…" autocomplete="off">
+    <div class="fam-chips" id="fam-chips"></div>
     <div class="games" id="games"></div>
     <div class="game-panel" id="game-panel"><b id="gp-name"></b><span id="gp-desc"></span>
         <button class="resume-btn" id="btn-resume" hidden></button></div>
@@ -1469,7 +1479,7 @@
 
 <script>
 'use strict';
-const VERSION = '5.78';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '5.79';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -1518,6 +1528,7 @@ const RNAME = { A: 'As', '10': '10', R: 'Roi', D: 'Dame', V: 'Valet', '9': '9', 
 //   id             le nom court du jeu ('tarot')
 //   nom            son nom affiché ('Tarot')
 //   famille        sa famille sur l'écran de départ (voir FAMILLES)
+//   pays           d'où il vient (pour la recherche sur l'écran de départ)
 //   sous           la petite ligne sous son nom ('à 3, 4 ou 5')
 //   desc           sa description sur l'écran de départ
 //   origine        d'où vient le jeu (en tête de ses règles)
@@ -1537,7 +1548,9 @@ const RNAME = { A: 'As', '10': '10', R: 'Roi', D: 'Dame', V: 'Valet', '9': '9', 
 //   regles(o)      les règles du jeu avec les réglages o
 // Les jeux apparaissent sur l'écran de départ dans l'ordre de src/ordre.txt.
 // =====================================================================
-const FAMILLES = [['plis', 'Jeux de plis'], ['defausse', 'Combinaisons et défausse'], ['peche', 'Ramasser sur la table'], ['duel', 'À deux'], ['reussite', 'Réussites, seul']];
+// les familles : [nom court, titre, nom sur la pastille, mots pour la recherche]
+const FAMILLES = [['plis', 'Jeux de plis', 'Plis', 'levées atout'], ['defausse', 'Combinaisons et défausse', 'Défausse', 'combinaisons suites rami'],
+                  ['peche', 'Ramasser sur la table', 'Pêche', 'pêche ramasser'], ['duel', 'À deux', 'À deux', 'deux joueurs'], ['reussite', 'Réussites, seul', 'Réussites', 'patience solitaire seul']];
 const JEUX = {};
 function declareJeu(d) { JEUX[d.id] = d; }
 const jeuNom = k => (JEUX[k] ? JEUX[k].nom : '');
@@ -1697,12 +1710,30 @@ function showStart() {
     document.querySelectorAll('#c4-block [data-c4]').forEach(b => b.onclick = () => { document.body.classList.toggle('c4', b.dataset.c4 === '1'); saveJSON('cartes_4c', b.dataset.c4 === '1'); c4sel(); });
     c4sel();
     const st = $('start');
-    $('games').innerHTML = FAMILLES.map(([f, title]) => {
-        const g = Object.values(JEUX).filter(d => d.famille === f);
-        return g.length ? `<div class="gfam"><div class="gfam-title">${title}</div><div class="gfam-grid">` +
-            g.map(d => `<button class="game-card" data-game="${d.id}"><b>${d.nom}</b><small>${d.sous}</small></button>`).join('') + '</div></div>' : '';
-    }).join('');
     let game = OPT.game in JEUX ? OPT.game : 'classique';
+    // la liste des jeux : une famille ou toutes (avec les derniers joués en tête), ou ce qu'on cherche
+    let fam = 'tous', cherche = '';
+    const norm = t => String(t || '').replace(/<[^>]+>/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const famDe = f => FAMILLES.find(x => x[0] === f) || [];
+    const tuile = d => `<button class="game-card${d.id === game ? ' sel' : ''}" data-game="${d.id}"><b>${d.nom}</b><small>${d.sous}</small></button>`;
+    const groupe = (titre, jeux) => jeux.length ? `<div class="gfam"><div class="gfam-title">${titre}</div><div class="gfam-grid">${jeux.map(tuile).join('')}</div></div>` : '';
+    const tous = Object.values(JEUX);
+    const listeJeux = () => {
+        let q = norm(cherche).trim();
+        if (q.length > 4) q = q.replace(/(es|e|s)$/, '');                  // « espagne » trouve aussi « espagnol »
+        $('fam-chips').innerHTML = [['tous', 'Tous']].concat(FAMILLES.filter(([f]) => tous.some(d => d.famille === f)))
+            .map(([f, t, court]) => `<button data-fam="${f}"${f === fam && !q ? ' class="sel"' : ''}>${court || t}${f === 'tous' ? '' : ` <small>${tous.filter(d => d.famille === f).length}</small>`}</button>`).join('');
+        if (q) {
+            const L = tous.filter(d => norm([d.nom, d.sous, d.desc, d.origine, d.pays, famDe(d.famille)[1], famDe(d.famille)[3]].join(' ')).includes(q));
+            $('games').innerHTML = L.length ? groupe(`${L.length} jeu${L.length > 1 ? 'x' : ''} pour « ${cherche.trim().replace(/[<>&]/g, '')} »`, L)
+                : `<p class="gnone">Aucun jeu ne correspond à « ${cherche.trim().replace(/[<>&]/g, '')} ».</p>`;
+        } else if (fam === 'tous') {
+            const recents = (OPT.recents || []).filter(k => k in JEUX).slice(0, 4).map(k => JEUX[k]);
+            $('games').innerHTML = groupe('Derniers joués', recents) + FAMILLES.map(([f, t]) => groupe(t, tous.filter(d => d.famille === f))).join('');
+        } else $('games').innerHTML = groupe(famDe(fam)[1], tous.filter(d => d.famille === fam));
+    };
+    $('fam-chips').addEventListener('click', e => { const b = e.target.closest('[data-fam]'); if (!b) return; fam = b.dataset.fam; cherche = $('jeu-cherche').value = ''; listeJeux(); });
+    $('jeu-cherche').addEventListener('input', () => { cherche = $('jeu-cherche').value; listeJeux(); });
     // les réglages choisis : une valeur par clé (la vitesse et les noms sont partagés par tous les jeux)
     const E = {};
     const lignes = d => (d.reglages || []).flatMap(b => [...(b.lignes || []), ...(b.cles || [])]);
@@ -1743,11 +1774,13 @@ function showStart() {
         resume.hidden = !part;
         if (part) resume.textContent = d.reprise(part);
     };
-    st.querySelectorAll('.game-card').forEach(b => b.addEventListener('click', () => {
+    $('games').addEventListener('click', e => {
+        const b = e.target.closest('.game-card');
+        if (!b) return;
         game = b.dataset.game; refresh();
         const r = $('game-panel').getBoundingClientRect();                 // la description du jeu choisi doit être visible
         if (r.top > innerHeight - 160) $('game-panel').scrollIntoView({ block: 'center', behavior: 'smooth' });
-    }));
+    });
     // un réglage touché : bouton (data-r + data-i : la ligne et le choix ; data-v : une valeur écrite telle quelle) ou case à cocher
     $('reglages').addEventListener('click', e => {
         const b = e.target.closest('button[data-r]');
@@ -1781,22 +1814,24 @@ function showStart() {
     resume.addEventListener('click', () => {
         st.hidden = true;
         const d = JEUX[game];
-        if (!d.garderJeu) { OPT = Object.assign({}, OPT, { game }); saveJSON('belote_options', OPT); }
+        OPT = Object.assign({}, OPT, d.garderJeu ? {} : { game }, { recents: recentsAvec(game) }); saveJSON('belote_options', OPT);
         d.reprendre();
     });
     $('btn-start').addEventListener('click', () => {
         const d = JEUX[game], o = etat(d);
         // on retient le jeu et ses réglages pour la prochaine fois
-        const memo = { game };
+        const memo = { game, recents: recentsAvec(game) };
         for (const r of lignes(d)) if (r.cle && !r.lire) memo[r.cle] = o[r.cle];
         OPT = Object.assign({}, OPT, memo, d.memoriser ? d.memoriser(o) : {});
         saveJSON('belote_options', OPT);
         st.hidden = true;
         d.lancer(o);
     });
+    listeJeux();
     refresh();
     st.hidden = false;
 }
+const recentsAvec = k => [k].concat((OPT.recents || []).filter(x => x !== k)).slice(0, 8);
 // ---------------- État de la partie ----------------
 const G = {
     players: JSON.parse(JSON.stringify(OPT.players)),
@@ -3490,6 +3525,7 @@ function beloteReglages(id) {
 }
 declareJeu(Object.assign({
     id: 'classique',
+    pays: 'France',
     nom: 'Belote classique',
     famille: 'plis',
     sous: 'à 4, par équipes',
@@ -3498,6 +3534,7 @@ declareJeu(Object.assign({
 }, BELOTE_JEU, beloteReglages('classique')));
 declareJeu(Object.assign({
     id: 'coinche',
+    pays: 'France',
     nom: 'Belote coinchée',
     famille: 'plis',
     sous: 'à 4, enchères',
@@ -4529,6 +4566,7 @@ window.tarot = { TR, trLegal, trPlay, trBid, trCall, trEcart, trEcartOk, trAiCar
 // Tarot : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'tarot',
+    pays: 'France Italie',
     nom: 'Tarot',
     famille: 'plis',
     sous: 'à 3, 4 ou 5',
@@ -6307,6 +6345,7 @@ window.bridge = { BD, bdChoose, bdMeaning, bdAiCard, bdPlay, bdDoCall, bdLegal, 
 // Bridge : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'bridge',
+    pays: 'Angleterre États-Unis Russie',
     nom: 'Bridge',
     famille: 'plis',
     sous: 'à 4, par équipes, enchères',
@@ -7497,6 +7536,7 @@ window.skat = { SK, skBidTurn, skBidAct, skAiBid, skLegal, skAiPlay, skPlay, skP
 // Skat : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'skat',
+    pays: 'Allemagne',
     nom: 'Skat',
     famille: 'plis',
     sous: 'à 3, enchères',
@@ -8492,6 +8532,7 @@ window.schafkopf = { SF, sfLegal, sfPlay, sfBidAct, sfDeclare, sfAiPlay, sfAiBid
 // Schafkopf : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'schafkopf',
+    pays: 'Allemagne Bavière',
     nom: 'Schafkopf',
     famille: 'plis',
     sous: 'à 4, partenaire appelé',
@@ -9462,6 +9503,7 @@ window.doppelkopf = { DK, dkLegal, dkPlay, dkBidAct, dkDeclare, dkAiPlay, dkAiBi
 // Doppelkopf : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'doppelkopf',
+    pays: 'Allemagne',
     nom: 'Doppelkopf',
     famille: 'plis',
     sous: 'à 4, équipes cachées',
@@ -10082,6 +10124,7 @@ window.ganjifa = { GJ, gjLeadOptions, gjFollowOptions, gjOut, gjIsHukm, gjStr, g
 // Ganjifa : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'ganjifa',
+    pays: 'Inde Perse',
     nom: 'Ganjifa',
     famille: 'plis',
     sous: 'à 3, cartes rondes',
@@ -10535,6 +10578,7 @@ window.brisca = { BR, brPlay, brSwap, brCanSwap, brAiChoice, brSolve, brBeats, b
 // Brisca : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'brisca',
+    pays: 'Espagne',
     nom: 'Brisca',
     famille: 'plis',
     sous: 'à 2, cartes espagnoles',
@@ -11489,6 +11533,7 @@ window.rami = { RM, rmAnalyze, rmCanAdd, rmCanSwap, rmBest, rmCandidates, rmNewD
 // Rami : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'rami',
+    pays: 'Mexique États-Unis',
     nom: 'Rami',
     famille: 'defausse',
     sous: '2 à 4 joueurs',
@@ -12040,6 +12085,7 @@ window.yaniv = { YN, ynAnalyze, ynOptions, ynAiPlan, ynAiCall, ynThrow, ynTake, 
 // Yaniv : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'yaniv',
+    pays: 'Israël',
     nom: 'Yaniv',
     famille: 'defausse',
     sous: '2 à 5 joueurs',
@@ -12567,6 +12613,7 @@ window.maumau = { MM, mmPlay, mmDraw, mmKeep, mmCanPlay, mmLegal, mmAiChoice, mm
 // Mau-Mau : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'maumau',
+    pays: 'Allemagne',
     nom: 'Mau-Mau',
     famille: 'defausse',
     sous: '2 à 5 joueurs',
@@ -13195,6 +13242,7 @@ window.scopa = { SC, scSubsets, scOptions, scPlay, scAiMove, scNewDeal, scScoreH
 // La Scopa, l'Escoba et la Chkobba : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'chkobba',
+    pays: 'Tunisie Maghreb',
     nom: 'Chkobba',
     famille: 'peche',
     sous: 'à 2, Tunisie',
@@ -13227,6 +13275,7 @@ declareJeu({
 });
 declareJeu({
     id: 'escoba',
+    pays: 'Espagne',
     nom: 'Escoba',
     famille: 'peche',
     sous: 'à 2, cartes espagnoles',
@@ -13260,6 +13309,7 @@ declareJeu({
 });
 declareJeu({
     id: 'scopa',
+    pays: 'Italie',
     nom: 'Scopa',
     famille: 'peche',
     sous: 'à 2, 40 cartes',
@@ -13737,6 +13787,7 @@ window.scopone = { SQ, sqOptions, sqPlay, sqAiMove, sqNewDeal, sqScoreHand, sqNa
 // Scopone : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'scopone',
+    pays: 'Italie Naples',
     nom: 'Scopone',
     famille: 'peche',
     sous: 'à 4, par équipes',
@@ -14650,6 +14701,7 @@ window.crapette = { crCall, crCrapPrep, crAiFaultAction, voulues: 0, CR, crNewDe
 // Crapette : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'crapette',
+    pays: 'France',
     nom: 'Crapette',
     famille: 'duel',
     sous: 'à 2',
@@ -15463,6 +15515,7 @@ window.solitaire = { solStartNew, SOLV, solCheck, SV, svFromGame, svToGame, SOL,
 // Solitaire : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'solitaire',
+    pays: 'Canada États-Unis',
     nom: 'Solitaire',
     famille: 'reussite',
     sous: 'la réussite classique',
@@ -15975,6 +16028,7 @@ window.spider = { SP, spNewDeal, spMove, spDeal, spUndo, spUsefulMoves, spAutoDe
 // Spider : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'spider',
+    pays: 'États-Unis',
     nom: 'Spider',
     famille: 'reussite',
     sous: '2 jeux, 10 colonnes',
