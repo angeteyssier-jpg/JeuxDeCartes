@@ -539,6 +539,44 @@
     /* la table ne bouge plus quand un message s'allonge ou qu'une rangée de boutons apparaît */
     #bd-msg { min-height: 4.5em; }
     #bd-acts { min-height: 40px; align-content: center; }
+    /* ===================== WHIST ===================== */
+    #whist { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #whist[hidden] { display: none; }
+    #whist .sfr { color: #ff8a80; }
+    #whist .card .sfr, #whist .skbub .sfr, #whist .act.go .sfr, #whist .ropp.turn .sfr { color: #d32f2f; }
+    #wh-stats .chip { font-size: 12px; padding: 2px 7px; }
+    #wh-top { display: flex; justify-content: center; padding: 4px 8px 0; flex-shrink: 0; min-height: 70px; }
+    #wh-top .ropp { max-width: 220px; flex: 0 1 220px; }
+    #wh-info { text-align: center; font-size: 13px; padding: 4px 8px 0; flex-shrink: 0; line-height: 1.4; min-height: 3.1em; }
+    .whatout { display: inline-block; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 0 8px; font-weight: 700; }
+    .whatout .s { font-size: 15px; }
+    #wh-mid { flex: 1; min-height: 0; display: flex; align-items: center; gap: 6px; padding: 6px; }
+    #wh-center { flex: 1; min-width: 0; max-height: 100%; display: flex; align-items: center; justify-content: center; }
+    #wh-trick { display: grid; grid-template-columns: auto auto auto; grid-template-areas: ". s2 ." "s1 . s3" ". s0 ."; justify-content: center; align-content: center; gap: 0 8px; }
+    #wh-trick .whs2 { grid-area: s2; } #wh-trick .whs1 { grid-area: s1; } #wh-trick .whs3 { grid-area: s3; } #wh-trick .whs0 { grid-area: s0; }
+    #wh-trick .whs1, #wh-trick .whs3 { margin: calc(var(--th) * -0.3) 0; }
+    .whtag { display: inline-block; font-size: 10.5px; background: rgba(255,255,255,0.16); border-radius: 8px; padding: 0 6px; margin-top: 2px; }
+    .ropp.turn .whtag { background: rgba(0,0,0,0.12); }
+    .whret { display: flex; justify-content: center; margin-top: 3px; }
+    .whret .card { width: 34px; height: 48px; --w: 34px; box-shadow: 0 0 0 2px #ffd54f, 0 1px 3px rgba(0,0,0,0.35); }
+    #wh-msg { text-align: center; font-size: 14px; line-height: 1.3; padding: 4px 12px; min-height: 4.5em; flex-shrink: 0; }
+    #wh-msg.err { color: #ffe082; }
+    #wh-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 2px 8px; flex-shrink: 0; min-height: 40px; align-content: center; }
+    #wh-acts .act { padding: 8px 14px; font-size: 14px; }
+    #wh-acts .act.go { background: #ffd54f; color: #222; }
+    #wh-me { display: block; width: max-content; max-width: 96%; margin: 6px auto 0; text-align: center; white-space: normal; }
+    #wh-hand { display: flex; justify-content: center; padding: 20px 6px calc(12px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 32px); }
+    #wh-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #wh-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
+    #wh-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    #wh-hand .card.ret { box-shadow: 0 0 0 3px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
+    /* les 4 mains d'une donne (fenêtre) */
+    .whhands { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; font-size: 13px; margin-bottom: 8px; }
+    .whhx { background: #f3f3f3; border-radius: 8px; padding: 4px 6px; text-align: left; line-height: 1.35; }
+    .whhx small { color: #777; }
+    .whhc { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; }
+    .box .whhands .sfr, .box .trick-line .sfr, .box .whres .sfr { color: #d32f2f; }
+    .whres { text-align: left; font-size: 13px; line-height: 1.45; margin: 6px 0 0; color: #444; }
     /* ===================== SKAT ===================== */
     #skat { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #skat[hidden] { display: none; }
@@ -1263,6 +1301,22 @@
     <span id="bd-me" class="pname t0"></span>
     <div id="bd-hand"></div>
 </div>
+<div id="whist" hidden>
+    <header>
+        <button class="top-btn" id="wh-menu" title="Menu : feuille de marque, donne précédente, écran de départ">☰</button>
+        <span class="title">Whist</span>
+        <div id="wh-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="wh-hint" title="Indice">💡</button>
+        <button class="top-btn" id="wh-rules" title="Règles">?</button>
+    </header>
+    <div id="wh-top"></div>
+    <div id="wh-info"></div>
+    <div id="wh-mid"><div id="wh-left" class="sqside"></div><div id="wh-center"></div><div id="wh-right" class="sqside"></div></div>
+    <div id="wh-msg"></div>
+    <div id="wh-acts"></div>
+    <span id="wh-me" class="pname t0"></span>
+    <div id="wh-hand"></div>
+</div>
 <div id="skat" hidden>
     <header>
         <button class="top-btn" id="sk-menu" title="Menu : valeurs des jeux, feuille de marque, écran de départ">☰</button>
@@ -1479,7 +1533,7 @@
 
 <script>
 'use strict';
-const VERSION = '5.79';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '5.80';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -1832,6 +1886,347 @@ function showStart() {
     st.hidden = false;
 }
 const recentsAvec = k => [k].concat((OPT.recents || []).filter(x => x !== k)).slice(0, 8);
+// =====================================================================
+// MOTEUR COMMUN DES JEUX DE PLIS À 52 CARTES, À QUATRE EN DEUX ÉQUIPES (Whist ; le Bridge s'en sert pour son calcul)
+// Places : 0 Sud (toi, en bas), 1 Ouest, 2 Nord (ton partenaire, en face), 3 Est ; on joue dans le sens des aiguilles d'une montre.
+// Équipes : Nord-Sud (0 et 2) contre Est-Ouest (1 et 3).
+// Une carte : { s: 'S' | 'H' | 'D' | 'C' (♠ ♥ ♦ ♣), v: 2 à 14 (14 = l'As), r: '2'…'10', 'V', 'D', 'R', 'A', id: r + s }
+// Une partie en cours, vue par l'ordinateur (S) : { hands: [4 mains], trick: [{ p, c }…] la levée en cours, played: [{ p, c }…] toutes les cartes jouées,
+//   trump: 'S'…'C' ou null (sans atout), turned: { p, c } une carte que tout le monde a vue dans la main de p (la retourne du whist), ou null }
+// =====================================================================
+const P52_RL = { 14: 'A', 13: 'R', 12: 'D', 11: 'V' };
+const P52_RN = { 14: 'As', 13: 'Roi', 12: 'Dame', 11: 'Valet' };
+const P52_SN = { S: 'pique', H: 'cœur', D: 'carreau', C: 'trèfle' };
+const P52_SHOW = ['S', 'H', 'C', 'D'];                                     // ordre d'affichage d'une main : ♠ ♥ ♣ ♦ (couleurs alternées)
+const P52_SU = ['S', 'H', 'D', 'C'];
+const p52Side = p => p % 2;                                                // 0 = Nord-Sud, 1 = Est-Ouest
+const p52Part = p => (p + 2) % 4;
+const p52Next = p => (p + 1) % 4;
+function p52Card(s, v) { const r = P52_RL[v] || String(v); return { s, v, r, id: r + s }; }
+const p52Cn = c => `${P52_RN[c.v] || c.v} de ${P52_SN[c.s]}`;
+const p52Art = c => (c.v === 14 ? "l'" : c.v === 12 ? 'la ' : 'le ') + p52Cn(c);
+function p52Sort(H) { return H.sort((a, b) => P52_SHOW.indexOf(a.s) - P52_SHOW.indexOf(b.s) || b.v - a.v); }
+function p52Deck(rnd = Math.random) {
+    const deck = [];
+    for (const s of P52_SU) for (let v = 2; v <= 14; v++) deck.push(p52Card(s, v));
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    return deck;
+}
+// --- Les règles du jeu de la carte : fournir à la couleur demandée si on peut ; le plus fort atout, sinon la plus forte de la couleur demandée, gagne
+function p52Legal(H, trick) {
+    if (!trick.length) return H.slice();
+    const f = H.filter(c => c.s === trick[0].c.s);
+    return f.length ? f : H.slice();
+}
+function p52Winner(T, tr) {
+    let w = T[0];
+    for (const t of T.slice(1)) if ((t.c.s === w.c.s && t.c.v > w.c.v) || (tr && t.c.s === tr && w.c.s !== tr)) w = t;
+    return w.p;
+}
+const p52Low = a => a.reduce((m, c) => (c.v < m.v ? c : m));
+const p52High = a => a.reduce((m, c) => (c.v > m.v ? c : m));
+const p52In = (H, s) => H.filter(c => c.s === s).sort((a, b) => b.v - a.v);
+function p52Voids(played) {                                                 // qui n'a plus de cartes dans une couleur (il n'a pas fourni)
+    const V = [0, 1, 2, 3].map(() => new Set());
+    for (let i = 0; i < played.length; i += 4) {
+        const led = played[i].c.s;
+        for (let j = i + 1; j < Math.min(i + 4, played.length); j++) if (played[j].c.s !== led) V[played[j].p].add(led);
+    }
+    return V;
+}
+// =====================================================================
+// LE CALCUL « À CARTES OUVERTES » (double mort) : combien de levées chaque camp fait si tout le monde joue au mieux en voyant tout.
+// Mains en masques de bits : h[p * 4 + s], couleurs 0 ♠, 1 ♥, 2 ♦, 3 ♣ ; rangs 0 (le 2) à 12 (l'As).
+// =====================================================================
+const P52_DDS = ['S', 'H', 'D', 'C'];
+let p52DDNodes = 0;
+function p52DDHands(hands) {                                                 // des mains de cartes vers les masques
+    const h = new Array(16).fill(0);
+    hands.forEach((H, p) => H.forEach(c => { h[p * 4 + P52_DDS.indexOf(c.s)] |= 1 << (c.v - 2); }));
+    return h;
+}
+function p52DDMake(h, trump, limit = 4e6) {
+    // h : masques (modifiés pendant la recherche puis remis en état), trump : 0-3 ou -1, trick : [[p, s, r], ...] la levée en cours
+    // renvoie le nombre de levées que Nord-Sud (places 0 et 2) fera encore, levée en cours comprise
+    const TT = new Map();
+    p52DDNodes = 0;
+    function winner(tr) {
+        let w = tr[0];
+        for (let i = 1; i < 4; i++) {
+            const c = tr[i];
+            if (c[1] === w[1]) { if (c[2] > w[2]) w = c; }
+            else if (c[1] === trump) w = c;
+        }
+        return w[0];
+    }
+    function moves(p, tr) {
+        const out = [];
+        let suits;
+        if (tr.length && h[p * 4 + tr[0][1]]) suits = [tr[0][1]];
+        else suits = [0, 1, 2, 3];
+        for (const s of suits) {
+            const m = h[p * 4 + s];
+            if (!m) continue;
+            const U = h[s] | h[4 + s] | h[8 + s] | h[12 + s];
+            let inSeq = false;
+            for (let r = 12; r >= 0; r--) {
+                const b = 1 << r;
+                if (!(U & b)) continue;
+                if (m & b) { if (!inSeq) out.push([p, s, r]); inSeq = true; }
+                else inSeq = false;
+            }
+        }
+        return out;
+    }
+    function order(p, tr, mv) {
+        if (!tr.length) return mv.sort((a, b) => b[2] - a[2]);
+        // qui gagne la levée pour l'instant
+        let w = tr[0];
+        for (let i = 1; i < tr.length; i++) { const c = tr[i]; if ((c[1] === w[1] && c[2] > w[2]) || (c[1] === trump && w[1] !== trump)) w = c; }
+        const beats = c => (c[1] === w[1] && c[2] > w[2]) || (c[1] === trump && w[1] !== trump);
+        const pw = (w[0] & 1) === (p & 1);
+        const win = mv.filter(beats).sort((a, b) => a[2] - b[2]), lose = mv.filter(c => !beats(c)).sort((a, b) => a[2] - b[2]);
+        return pw ? lose.concat(win) : win.concat(lose);
+    }
+    function quick(p) {
+        const pa = (p + 2) & 3, o1 = (p + 1) & 3, o2 = (p + 3) & 3;
+        const oppTr = trump >= 0 && (h[o1 * 4 + trump] | h[o2 * 4 + trump]);
+        let q = 0;
+        for (let s = 0; s < 4; s++) {
+            const m = h[p * 4 + s];
+            if (!m) continue;
+            if (oppTr && s !== trump && (!h[o1 * 4 + s] || !h[o2 * 4 + s])) continue;     // un adversaire pourrait couper
+            const U = h[s] | h[4 + s] | h[8 + s] | h[12 + s];
+            let k = 0;
+            for (let r = 12; r >= 0; r--) { const b = 1 << r; if (!(U & b)) continue; if (m & b) k++; else break; }
+            if (k) {
+                let lp = 0, l1 = 0, l2 = 0, x;
+                x = m; while (x) { x &= x - 1; lp++; }
+                x = h[o1 * 4 + s]; while (x) { x &= x - 1; l1++; }
+                x = h[o2 * 4 + s]; while (x) { x &= x - 1; l2++; }
+                k = Math.min(k, lp);
+                if (oppTr && s !== trump) k = Math.min(k, l1, l2);
+                q += k;
+            }
+        }
+        return q;
+    }
+    function search(leader, tr, alpha, beta) {
+        p52DDNodes++;
+        if (p52DDNodes > limit) throw new Error('dd-limit');
+        let key = null;
+        if (!tr.length) {
+            let cnt = 0;
+            for (let i = 0; i < 4; i++) { let m = h[leader * 4 + i]; while (m) { m &= m - 1; cnt++; } }
+            if (cnt === 0) return 0;
+            key = h.join(',') + '|' + leader;
+            const e = TT.get(key);
+            if (e) {
+                if (e[0] === e[1]) return e[0];
+                if (e[0] >= beta) return e[0];
+                if (e[1] <= alpha) return e[1];
+                alpha = Math.max(alpha, e[0]); beta = Math.min(beta, e[1]);
+            }
+            if (alpha >= cnt) return alpha;
+            if (beta <= 0) return 0;
+            beta = Math.min(beta, cnt); alpha = Math.max(alpha, 0);
+            // levées sûres du camp qui entame : ses cartes maîtresses qui se suivent
+            const q = quick(leader);
+            if (q) {
+                if ((leader & 1) === 0) { if (q >= beta) return q; if (q > alpha) alpha = q; }
+                else { if (cnt - q <= alpha) return cnt - q; if (cnt - q < beta) beta = cnt - q; }
+            }
+        }
+        const p = tr.length ? (tr[0][0] + tr.length) % 4 : leader;
+        const maxi = (p & 1) === 0;
+        const mv = order(p, tr, moves(p, tr));
+        let best = maxi ? -1 : 99;
+        const a0 = alpha, b0 = beta;
+        for (const c of mv) {
+            const idx = c[0] * 4 + c[1], b = 1 << c[2];
+            h[idx] &= ~b;
+            tr.push(c);
+            let v;
+            if (tr.length === 4) {
+                const w = winner(tr), won = (w & 1) === 0 ? 1 : 0;
+                const saved = tr.splice(0, 4);
+                v = won + search(w, [], alpha - won, beta - won);
+                tr.push(...saved);
+            } else v = search(leader, tr, alpha, beta);
+            tr.pop();
+            h[idx] |= b;
+            if (maxi) { if (v > best) best = v; if (best > alpha) alpha = best; }
+            else { if (v < best) best = v; if (best < beta) beta = best; }
+            if (alpha >= beta) break;
+        }
+        if (key) {
+            const e = TT.get(key) || [0, 13];
+            if (best <= a0) e[1] = Math.min(e[1], best);
+            else if (best >= b0) e[0] = Math.max(e[0], best);
+            else { e[0] = best; e[1] = best; }
+            TT.set(key, e);
+        }
+        return best;
+    }
+    // la valeur (levées de Nord-Sud à partir de la levée en cours) après avoir joué la carte c
+    function after(trick, c) {
+        const tr = trick.slice(), idx = c[0] * 4 + c[1], b = 1 << c[2];
+        h[idx] &= ~b;
+        tr.push(c);
+        let v;
+        if (tr.length === 4) { const w = winner(tr), won = (w & 1) === 0 ? 1 : 0; v = won + search(w, [], -1, 14); }
+        else v = search(tr[0][0], tr, -1, 14);
+        h[idx] |= b;
+        return v;
+    }
+    return { search, after };
+}
+// =====================================================================
+// L'ORDINATEUR AU JEU DE LA CARTE, toutes les mains cachées (comme au whist) : il ne regarde que sa main, les cartes jouées et la retourne.
+// D'abord les règles du bon joueur ; en fin de donne, il imagine les mains cachées et calcule le meilleur coup sur chacune.
+// =====================================================================
+function p52Master(S, p, c) {                                               // plus aucune carte plus forte dans cette couleur, ailleurs que chez p
+    const played = new Set(S.played.map(x => x.c.id)), mine = new Set(S.hands[p].map(x => x.id));
+    for (let v = c.v + 1; v <= 14; v++) { const id = (P52_RL[v] || String(v)) + c.s; if (!played.has(id) && !mine.has(id)) return false; }
+    return true;
+}
+function p52SeqLow(L, c) {                                                  // la plus petite des cartes qui se suivent à partir de c (ex. Roi-Dame : la Dame)
+    let x = c;
+    for (;;) { const n = L.find(y => y.s === x.s && y.v === x.v - 1); if (!n) return x; x = n; }
+}
+function p52Follow(S, p, L) {
+    const T = S.trick, tr = S.trump, led = T[0].c.s, pos = T.length;
+    const w = p52Winner(T, tr), wc = T.find(t => t.p === w).c, pw = p52Side(w) === p52Side(p);
+    const beats = c => (c.s === wc.s && c.v > wc.v) || (!!tr && c.s === tr && wc.s !== tr);
+    if (L[0].s === led) {
+        const win = L.filter(beats).sort((a, b) => a.v - b.v);
+        if (pos === 3) return pw ? p52Low(L) : (win[0] || p52Low(L));          // dernier à jouer : juste assez, ou petit
+        if (pos === 2) {                                                     // 3e à jouer : fort, sauf si le partenaire tient la levée
+            if (pw && p52Master(S, p, wc)) return p52Low(L);
+            if (!win.length) return p52Low(L);
+            return p52SeqLow(L, p52High(win));
+        }
+        if (wc.v >= 11 && win.length && win[0].v >= 12 && win[0].v <= 13) return win[0];   // 2e : couvrir un honneur par un honneur
+        return p52Low(L);                                                    // 2e : petit
+    }
+    // pas de carte dans la couleur demandée : couper, sauf si le partenaire tient sûrement la levée ; sinon défausser
+    const safe = pw && (pos === 3 || (p52Master(S, p, wc) && !(tr && wc.s !== tr)));
+    if (tr && !safe) {
+        const tw = L.filter(c => c.s === tr && beats(c)).sort((a, b) => a.v - b.v);
+        if (tw.length) return tw[0];
+    }
+    return p52Discard(S, p, L);
+}
+function p52Discard(S, p, L) {
+    const tr = S.trump, H = S.hands[p];
+    let cand = L.filter(c => c.s !== tr);
+    if (!cand.length) cand = L;
+    const val = s => H.filter(c => c.s === s).reduce((t, c) => t + Math.max(0, c.v - 10), 0);
+    const mst = s => (H.some(c => c.s === s && p52Master(S, p, c)) ? 1 : 0);
+    cand.sort((a, b) => mst(a.s) - mst(b.s) || val(a.s) - val(b.s) || H.filter(c => c.s === b.s).length - H.filter(c => c.s === a.s).length || a.v - b.v);
+    const s = cand[0].s;
+    return p52Low(cand.filter(c => c.s === s));
+}
+function p52Lead(S, p) {
+    const H = S.hands[p], tr = S.trump, pa = p52Part(p), V = p52Voids(S.played);
+    const n = s => H.filter(c => c.s === s).length;
+    const seq = s => { const x = p52In(H, s); return x.length >= 2 && x[0].v >= 10 && x[1].v === x[0].v - 1 ? x[0] : null; };
+    const opps = [p52Next(p), p52Next(pa)];
+    const ruff = s => !!tr && s !== tr && opps.some(q => V[q].has(s) && !V[q].has(tr));   // un adversaire peut couper cette couleur
+    const trOut = tr ? 13 - S.played.filter(x => x.c.s === tr).length - n(tr) : 0;        // les atouts qui restent chez les autres
+    const side = P52_SU.filter(s => s !== tr && n(s));
+    // 1) revenir dans la couleur que le partenaire a entamée
+    const pdLed = S.played.filter((x, i) => i % 4 === 0 && x.p === pa).map(x => x.c.s).reverse();
+    for (const s of pdLed) if (s !== tr && n(s) && !ruff(s)) { const x = p52In(H, s); return seq(s) || (x.length <= 2 || x[0].v >= 13 ? x[0] : x[x.length - 1]); }
+    // 2) encaisser une maîtresse (pas à la première levée), si personne ne peut la couper
+    if (S.played.length) {
+        const m = H.filter(c => c.s !== tr && !ruff(c.s) && p52Master(S, p, c)).sort((a, b) => b.v - a.v);
+        if (m.length) return m[0];
+    }
+    // 3) cinq atouts ou plus : les jouer, pour vider ceux des adversaires (le conseil classique du whist)
+    if (tr && n(tr) >= 5 && trOut > 0) { const x = p52In(H, tr); return seq(tr) || (p52Master(S, p, x[0]) ? x[0] : x.length >= 4 ? x[3] : x[x.length - 1]); }
+    // 4) une séquence de tête (Roi-Dame, Dame-Valet…)
+    for (const s of side) if (seq(s) && !ruff(s)) return seq(s);
+    // 5) un singleton, pour couper ensuite
+    if (tr && n(tr) && n(tr) <= 4 && trOut) for (const s of side) if (n(s) === 1 && p52In(H, s)[0].v < 13 && !ruff(s)) return p52In(H, s)[0];
+    // 6) la couleur la plus longue : la 4e meilleure ; dans une couleur courte, la plus haute (ou la plus petite sous un honneur)
+    const pick = side.filter(s => !ruff(s)).sort((a, b) => n(b) - n(a) || p52In(H, a)[0].v - p52In(H, b)[0].v);
+    const s = pick[0] || side[0];
+    if (s) { const x = p52In(H, s); return x.length >= 4 ? x[3] : x.length === 2 || x[0].v < 11 ? x[0] : x[x.length - 1]; }
+    if (tr && n(tr)) return p52Low(H.filter(c => c.s === tr));
+    return p52Low(H);
+}
+// répartit les cartes inconnues entre les mains cachées, en respectant les couleurs où chacun a montré qu'il n'avait plus rien
+function p52Sample(sizes, voids, pool, rnd) {
+    let last = null;
+    for (let t = 0; t < 60; t++) {
+        const cards = pool.slice();
+        for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+        const out = sizes.map(() => []);
+        let ok = true;
+        // les cartes les plus contraintes d'abord (celles que peu de mains peuvent avoir)
+        cards.sort((a, b) => voids.filter(V => V.has(b.s)).length - voids.filter(V => V.has(a.s)).length);
+        for (const c of cards) {
+            const cand = [];
+            sizes.forEach((sz, i) => { const room = sz - out[i].length; if (room > 0 && !voids[i].has(c.s)) for (let k = 0; k < room; k++) cand.push(i); });
+            if (!cand.length) { ok = false; break; }
+            out[cand[Math.floor(rnd() * cand.length)]].push(c);
+        }
+        if (ok) return out;
+        last = null;
+    }
+    return last;
+}
+function p52AiMC(S, p, L, pref, o = {}) {
+    const others = [0, 1, 2, 3].filter(q => q !== p && S.hands[q].length);
+    const tc = S.turned && S.turned.p !== p && S.hands[S.turned.p].some(c => c.id === S.turned.c.id) ? S.turned : null;
+    const fixed = others.map(q => (tc && tc.p === q ? [tc.c] : []));
+    const pool = others.flatMap(q => S.hands[q]).filter(c => !(tc && c.id === tc.c.id));
+    const sizes = others.map((q, i) => S.hands[q].length - fixed[i].length);
+    const V = p52Voids(S.played), voids = others.map(q => V[q]);
+    // les cartes équivalentes (qui se suivent, sans carte inconnue entre elles) ne sont essayées qu'une fois
+    const known = new Set([...S.played.map(x => x.c.id), ...S.hands[p].map(c => c.id)]);
+    const cands = [];
+    for (const c of L.slice().sort((a, b) => a.s.localeCompare(b.s) || b.v - a.v)) {
+        const prev = cands.length ? cands[cands.length - 1] : null;
+        if (prev && prev.s === c.s) {
+            let eq = true;
+            for (let v = c.v + 1; v < prev.low.v; v++) if (!known.has((P52_RL[v] || String(v)) + c.s)) { eq = false; break; }
+            if (eq) { prev.eq.push(c); prev.low = c; continue; }
+        }
+        cands.push({ s: c.s, v: c.v, eq: [c], low: c });
+    }
+    if (cands.length === 1) return pref && cands[0].eq.includes(pref) ? pref : p52Low(cands[0].eq);
+    const ti = S.trump ? P52_DDS.indexOf(S.trump) : -1, mySide = p52Side(p), left = S.hands[p].length;
+    const nS = o.samples || 12, ms = o.ms || 700, rnd = Math.random, t0 = Date.now();
+    const sum = cands.map(() => 0);
+    let done = 0;
+    for (let k = 0; k < nS; k++) {
+        if (done >= 4 && Date.now() - t0 > ms) break;                        // pas trop longtemps de réflexion
+        const smp = p52Sample(sizes, voids, pool, rnd);
+        if (!smp) continue;
+        const hands = [0, 1, 2, 3].map(q => { const i = others.indexOf(q); return i >= 0 ? smp[i].concat(fixed[i]) : S.hands[q]; });
+        const h = p52DDHands(hands), trick = S.trick.map(x => [x.p, P52_DDS.indexOf(x.c.s), x.c.v - 2]);
+        try {
+            const D = p52DDMake(h, ti, 3e5);
+            cands.forEach((cd, i) => { const v = D.after(trick, [p, P52_DDS.indexOf(cd.s), cd.v - 2]); sum[i] += mySide === 0 ? v : left - v; });
+            done++;
+        } catch (e) { return null; }                                         // trop long : on garde le jeu par règles
+    }
+    if (!done) return null;
+    const best = Math.max(...sum);
+    const good = cands.filter((cd, i) => sum[i] >= best - 1e-9);
+    if (pref && good.some(cd => cd.eq.includes(pref))) return pref;
+    return p52Low(good.sort((a, b) => a.v - b.v)[0].eq);
+}
+// la carte que joue l'ordinateur p ; o : { mc: à partir de combien de cartes en main il calcule (8), samples, ms }
+function p52AiCard(S, p, o = {}) {
+    const L = p52Legal(S.hands[p], S.trick);
+    if (L.length === 1) return L[0];
+    const h = S.trick.length ? p52Follow(S, p, L) : p52Lead(S, p);
+    if (S.hands[p].length <= (o.mc !== undefined ? o.mc : 8)) { const c = p52AiMC(S, p, L, h, o); if (c) return c; }
+    return h;
+}
 // ---------------- État de la partie ----------------
 const G = {
     players: JSON.parse(JSON.stringify(OPT.players)),
@@ -5657,149 +6052,8 @@ function bdDeclLead(p) {
 // Le calcul « à cartes ouvertes » (double mort) : combien de levées chaque camp fait si tout le monde joue au mieux en voyant tout.
 // Mains en masques de bits : h[p * 4 + s], couleurs 0 ♠, 1 ♥, 2 ♦, 3 ♣ ; rangs 0 (le 2) à 12 (l'As).
 // =====================================================================
-const BD_DDS = ['S', 'H', 'D', 'C'];
-let bdDDNodes = 0;
-function bdDDHands(hands) {                                                 // des mains de cartes vers les masques
-    const h = new Array(16).fill(0);
-    hands.forEach((H, p) => H.forEach(c => { h[p * 4 + BD_DDS.indexOf(c.s)] |= 1 << (c.v - 2); }));
-    return h;
-}
-function bdDDMake(h, trump, limit = 4e6) {
-    // h : masques (modifiés pendant la recherche puis remis en état), trump : 0-3 ou -1, trick : [[p, s, r], ...] la levée en cours
-    // renvoie le nombre de levées que Nord-Sud (places 0 et 2) fera encore, levée en cours comprise
-    const TT = new Map();
-    bdDDNodes = 0;
-    function winner(tr) {
-        let w = tr[0];
-        for (let i = 1; i < 4; i++) {
-            const c = tr[i];
-            if (c[1] === w[1]) { if (c[2] > w[2]) w = c; }
-            else if (c[1] === trump) w = c;
-        }
-        return w[0];
-    }
-    function moves(p, tr) {
-        const out = [];
-        let suits;
-        if (tr.length && h[p * 4 + tr[0][1]]) suits = [tr[0][1]];
-        else suits = [0, 1, 2, 3];
-        for (const s of suits) {
-            const m = h[p * 4 + s];
-            if (!m) continue;
-            const U = h[s] | h[4 + s] | h[8 + s] | h[12 + s];
-            let inSeq = false;
-            for (let r = 12; r >= 0; r--) {
-                const b = 1 << r;
-                if (!(U & b)) continue;
-                if (m & b) { if (!inSeq) out.push([p, s, r]); inSeq = true; }
-                else inSeq = false;
-            }
-        }
-        return out;
-    }
-    function order(p, tr, mv) {
-        if (!tr.length) return mv.sort((a, b) => b[2] - a[2]);
-        // qui gagne la levée pour l'instant
-        let w = tr[0];
-        for (let i = 1; i < tr.length; i++) { const c = tr[i]; if ((c[1] === w[1] && c[2] > w[2]) || (c[1] === trump && w[1] !== trump)) w = c; }
-        const beats = c => (c[1] === w[1] && c[2] > w[2]) || (c[1] === trump && w[1] !== trump);
-        const pw = (w[0] & 1) === (p & 1);
-        const win = mv.filter(beats).sort((a, b) => a[2] - b[2]), lose = mv.filter(c => !beats(c)).sort((a, b) => a[2] - b[2]);
-        return pw ? lose.concat(win) : win.concat(lose);
-    }
-    function quick(p) {
-        const pa = (p + 2) & 3, o1 = (p + 1) & 3, o2 = (p + 3) & 3;
-        const oppTr = trump >= 0 && (h[o1 * 4 + trump] | h[o2 * 4 + trump]);
-        let q = 0;
-        for (let s = 0; s < 4; s++) {
-            const m = h[p * 4 + s];
-            if (!m) continue;
-            if (oppTr && s !== trump && (!h[o1 * 4 + s] || !h[o2 * 4 + s])) continue;     // un adversaire pourrait couper
-            const U = h[s] | h[4 + s] | h[8 + s] | h[12 + s];
-            let k = 0;
-            for (let r = 12; r >= 0; r--) { const b = 1 << r; if (!(U & b)) continue; if (m & b) k++; else break; }
-            if (k) {
-                let lp = 0, l1 = 0, l2 = 0, x;
-                x = m; while (x) { x &= x - 1; lp++; }
-                x = h[o1 * 4 + s]; while (x) { x &= x - 1; l1++; }
-                x = h[o2 * 4 + s]; while (x) { x &= x - 1; l2++; }
-                k = Math.min(k, lp);
-                if (oppTr && s !== trump) k = Math.min(k, l1, l2);
-                q += k;
-            }
-        }
-        return q;
-    }
-    function search(leader, tr, alpha, beta) {
-        bdDDNodes++;
-        if (bdDDNodes > limit) throw new Error('dd-limit');
-        let key = null;
-        if (!tr.length) {
-            let cnt = 0;
-            for (let i = 0; i < 4; i++) { let m = h[leader * 4 + i]; while (m) { m &= m - 1; cnt++; } }
-            if (cnt === 0) return 0;
-            key = h.join(',') + '|' + leader;
-            const e = TT.get(key);
-            if (e) {
-                if (e[0] === e[1]) return e[0];
-                if (e[0] >= beta) return e[0];
-                if (e[1] <= alpha) return e[1];
-                alpha = Math.max(alpha, e[0]); beta = Math.min(beta, e[1]);
-            }
-            if (alpha >= cnt) return alpha;
-            if (beta <= 0) return 0;
-            beta = Math.min(beta, cnt); alpha = Math.max(alpha, 0);
-            // levées sûres du camp qui entame : ses cartes maîtresses qui se suivent
-            const q = quick(leader);
-            if (q) {
-                if ((leader & 1) === 0) { if (q >= beta) return q; if (q > alpha) alpha = q; }
-                else { if (cnt - q <= alpha) return cnt - q; if (cnt - q < beta) beta = cnt - q; }
-            }
-        }
-        const p = tr.length ? (tr[0][0] + tr.length) % 4 : leader;
-        const maxi = (p & 1) === 0;
-        const mv = order(p, tr, moves(p, tr));
-        let best = maxi ? -1 : 99;
-        const a0 = alpha, b0 = beta;
-        for (const c of mv) {
-            const idx = c[0] * 4 + c[1], b = 1 << c[2];
-            h[idx] &= ~b;
-            tr.push(c);
-            let v;
-            if (tr.length === 4) {
-                const w = winner(tr), won = (w & 1) === 0 ? 1 : 0;
-                const saved = tr.splice(0, 4);
-                v = won + search(w, [], alpha - won, beta - won);
-                tr.push(...saved);
-            } else v = search(leader, tr, alpha, beta);
-            tr.pop();
-            h[idx] |= b;
-            if (maxi) { if (v > best) best = v; if (best > alpha) alpha = best; }
-            else { if (v < best) best = v; if (best < beta) beta = best; }
-            if (alpha >= beta) break;
-        }
-        if (key) {
-            const e = TT.get(key) || [0, 13];
-            if (best <= a0) e[1] = Math.min(e[1], best);
-            else if (best >= b0) e[0] = Math.max(e[0], best);
-            else { e[0] = best; e[1] = best; }
-            TT.set(key, e);
-        }
-        return best;
-    }
-    // la valeur (levées de Nord-Sud à partir de la levée en cours) après avoir joué la carte c
-    function after(trick, c) {
-        const tr = trick.slice(), idx = c[0] * 4 + c[1], b = 1 << c[2];
-        h[idx] &= ~b;
-        tr.push(c);
-        let v;
-        if (tr.length === 4) { const w = winner(tr), won = (w & 1) === 0 ? 1 : 0; v = won + search(w, [], -1, 14); }
-        else v = search(tr[0][0], tr, -1, 14);
-        h[idx] |= b;
-        return v;
-    }
-    return { search, after };
-}
+// (le calcul lui-même est dans le moteur commun des jeux de plis à 52 cartes : moteurs/plis52.js)
+const BD_DDS = P52_DDS, bdDDHands = p52DDHands, bdDDMake = p52DDMake;
 function bdDDSolve(h, trump, leader, trick, limit) { return bdDDMake(h, trump, limit).search(leader, trick.slice(), -1, 14); }
 
 // --- L'ordinateur en fin de donne : il imagine les mains cachées et calcule le meilleur coup sur chaque répartition ---
@@ -6374,6 +6628,423 @@ declareJeu({
     lancer: o => bdStart({ n: o.bdN }),
     regles: o => avecTemp(BD, {}, bdRulesHTML),
     test: T => bdStart({ n: T.n || 8 }),
+});
+// =====================================================================
+// WHIST : toi (Sud) et ton partenaire Nord contre Ouest et Est ; 52 cartes, 13 chacun, pas d'enchères.
+// La dernière carte du donneur est retournée et donne l'atout. Chaque levée au-delà de 6 vaut 1 point.
+// Places et cartes : celles du moteur commun (moteurs/plis52.js) : 0 Sud, 1 Ouest, 2 Nord, 3 Est.
+// =====================================================================
+const WH = {
+    active: false, hands: [[], [], [], []], orig: null, dealer: 3, trump: null, turned: null, turnedShown: false, turn: 0, trick: [], lastTrick: null,
+    tricks: [0, 0], played: [], scores: [0, 0], games: [0, 0], history: [], dealNo: 0, but: 5, rubber: true, honneurs: false, atout: 'retourne',
+    sel: null, busy: false, aiRunning: false, gen: 0, over: false, partieOver: false, result: null, deals: 0, lastMsg: '',
+};
+const WH_TOURNANT = ['H', 'D', 'S', 'C', null];                            // l'atout tournant : cœur, carreau, pique, trèfle, puis sans atout
+const whSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const whBots = () => !!(TEST && TEST.whBots);
+const whIsHuman = p => p === 0 && !whBots();
+// les noms : toi, et les prénoms donnés aux ordinateurs (sinon leur place à table)
+const whName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, ['', 'Ouest', 'Nord', 'Est'][p]));
+const whWho = p => (p === 0 ? 'Tu' : whName(p));                           // en début de phrase : « Tu joues », « Ouest joue »
+const whSeatTxt = p => { const n = whName(p), s = ['Sud', 'Ouest', 'Nord', 'Est'][p]; return n === s ? s : `${n} (${s})`; };   // « Bruno (Ouest) »
+const whSideName = sd => (sd === 0 ? 'vous' : 'eux');
+const whSuitHTML = s => `<span class="${RED[s] ? 'sfr' : ''}">${SYM[s]}</span>`;
+const whCardTxt = c => `${c.r}${whSuitHTML(c.s)}`;
+const whRedHTML = t => String(t).replace(/([♥♦])/g, '<span class="sfr">$1</span>');
+const whTrumpTxt = tr => (tr ? `${whSuitHTML(tr)} ${P52_SN[tr]}` : 'sans atout');
+
+// --- La donne : une carte à la fois, en commençant à gauche du donneur ; la dernière (celle du donneur) est retournée ---
+function whNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = p52Deck(rnd), d = WH.dealer;
+    const hands = [[], [], [], []];
+    deck.forEach((c, i) => hands[(d + 1 + i) % 4].push(c));
+    WH.dealNo++;
+    const tour = WH.atout === 'tournant';
+    WH.trump = tour ? WH_TOURNANT[(WH.dealNo - 1) % 5] : deck[51].s;
+    WH.turned = tour ? null : { p: d, c: deck[51] };
+    WH.hands = hands.map(p52Sort);
+    WH.orig = WH.hands.map(H => H.slice());
+    Object.assign(WH, { turnedShown: !tour, turn: p52Next(d), trick: [], lastTrick: null, tricks: [0, 0], played: [], over: false, result: null, sel: null });
+}
+// --- Le jeu de la carte ---
+const whLegal = p => p52Legal(WH.hands[p], WH.trick);
+function whPlay(p, id) {
+    if (WH.over || WH.turn !== p) return { ok: false };
+    const c = WH.hands[p].find(x => x.id === id);
+    if (!c || !whLegal(p).includes(c)) return { ok: false };
+    WH.hands[p] = WH.hands[p].filter(x => x !== c);
+    WH.trick.push({ p, c }); WH.played.push({ p, c });
+    if (p === WH.dealer) WH.turnedShown = false;                            // la retourne reste sur la table jusqu'à ce que le donneur joue
+    const r = { ok: true, p, c };
+    if (WH.trick.length < 4) { WH.turn = p52Next(p); return r; }
+    const w = p52Winner(WH.trick, WH.trump);
+    WH.tricks[p52Side(w)]++;
+    WH.lastTrick = { trick: WH.trick.slice(), winner: w };
+    WH.trick = []; WH.turn = w;
+    r.winner = w;
+    if (!WH.hands.some(H => H.length)) { r.end = true; whFinish(); }
+    return r;
+}
+// les honneurs : As, Roi, Dame, Valet d'atout ; combien chaque équipe en avait au départ
+function whHonours() {
+    const own = [0, 0];
+    if (!WH.trump) return own;
+    for (const v of [14, 13, 12, 11]) {
+        const id = (P52_RL[v] || String(v)) + WH.trump, p = WH.orig.findIndex(H => H.some(c => c.id === id));
+        own[p52Side(p)]++;
+    }
+    return own;
+}
+// --- Le décompte : les levées d'abord (au-delà de 6), puis les honneurs ; une manche se gagne au but (5, 7 ou 10 points) ---
+function whFinish() {
+    const t = WH.tricks, side = t[0] >= 7 ? 0 : 1, odd = t[side] - 6, before = WH.scores.slice();
+    const R = { tricks: t.slice(), side, odd, trump: WH.trump, before, hon: null, honNote: '', game: null, partie: null };
+    WH.scores[side] += odd;
+    let gw = WH.scores[side] >= WH.but ? side : null;
+    if (WH.honneurs && WH.trump) {
+        const own = whHonours(), hs = own[0] >= 3 ? 0 : own[1] >= 3 ? 1 : null;
+        if (hs !== null) {
+            const pts = own[hs] === 4 ? 4 : 2, nm = hs === 0 ? 'Vous aviez' : 'Ils avaient';
+            if (gw !== null) R.honNote = `${nm} ${own[hs]} honneurs, mais la manche est déjà gagnée aux levées (elles comptent d'abord).`;
+            else if (before[hs] >= WH.but - 1) R.honNote = `${nm} ${own[hs]} honneurs, mais à ${before[hs]} point${before[hs] > 1 ? 's' : ''}, à un point du but, ils ne comptent pas.`;
+            else {
+                WH.scores[hs] += pts;
+                R.hon = { side: hs, pts, n: own[hs] };
+                if (WH.scores[hs] >= WH.but) gw = hs;
+            }
+        }
+    }
+    R.after = WH.scores.slice();
+    if (gw !== null) {
+        R.game = gw;
+        WH.games[gw]++;
+        WH.scores = [0, 0];                                                 // une nouvelle manche repart de zéro
+        if (!WH.rubber || WH.games[gw] >= 2) { R.partie = gw; WH.partieOver = true; }
+    }
+    R.games = WH.games.slice();
+    WH.result = R;
+    WH.history.push({ n: WH.dealNo, dealer: WH.dealer, trump: WH.trump, turned: WH.turned, tricks: t.slice(), side, odd, hon: R.hon, game: R.game, after: R.after,
+                      hands: WH.orig, plays: WH.played.map(x => ({ p: x.p, c: x.c })) });
+    WH.over = true; WH.gen++;
+    if (!whBots()) whStat(st => {
+        st.manches++;
+        if (side === 0) st.gagnees++;
+        if (R.partie !== null) { st.parties++; if (R.partie === 0) st.partiesGagnees++; }
+    });
+    whSave();
+}
+// =====================================================================
+// Whist : l'ordinateur joue avec le moteur commun des jeux de plis (règles du bon joueur, puis calcul en fin de donne).
+// Il ne voit que sa main, les cartes jouées et la retourne.
+// =====================================================================
+const whState = () => ({ hands: WH.hands, trick: WH.trick, played: WH.played, trump: WH.trump, turned: WH.turned });
+function whAiCard(p) { return p52AiCard(whState(), p, { mc: TEST && TEST.whMC !== undefined ? TEST.whMC : 8 }); }
+// =====================================================================
+// Whist : le déroulement de la partie et l'écran
+// =====================================================================
+function whNewPartie() { Object.assign(WH, { scores: [0, 0], games: [0, 0], history: [], partieOver: false, dealer: 3, dealNo: 0 }); whStartDeal(); }
+function whNextDeal() { WH.dealer = p52Next(WH.dealer); whStartDeal(); }
+function whStartDeal(seed) {
+    WH.gen++;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (WH.deals = (WH.deals || 0) + 1);
+    whNewDeal(seed);
+    whSave(); whRender();
+    const d = WH.dealer;
+    WH.lastMsg = `${d === 0 ? 'Tu donnes' : whName(d) + ' donne'}. ` + (WH.turned
+        ? `${d === 0 ? 'Ta' : 'Sa'} dernière carte, ${p52Art(WH.turned.c)}, est retournée : l'atout est <b>${whTrumpTxt(WH.trump)}</b>.`
+        : WH.trump ? `Atout tournant : <b>${whTrumpTxt(WH.trump)}</b> pour cette donne.` : 'Atout tournant : cette donne se joue <b>sans atout</b>.');
+    whMsgH(WH.lastMsg);
+    whKick();
+}
+// après chaque carte : à qui le tour ?
+function whKick(extra = '') {
+    if (WH.over || !WH.active) return;
+    if (!whIsHuman(WH.turn)) { setTimeout(whAiTurn, 0); return; }
+    whMsgH(WH.lastMsg + (WH.lastMsg ? '<br>' : '') + `<b>À toi ${WH.trick.length ? 'de jouer' : 'd\'entamer'}.</b>` + extra);
+}
+async function whAiTurn() {
+    if (WH.aiRunning || !WH.active || WH.over || whIsHuman(WH.turn)) return;
+    const p = WH.turn, gen = WH.gen;
+    WH.aiRunning = WH.busy = true;
+    whRender();
+    try {
+        await rmWait(!WH.trick.length && WH.lastTrick ? whSpeed() * 1.6 : whSpeed());
+        if (HALTED || !WH.active || WH.over || gen !== WH.gen || WH.turn !== p) return;
+        const c = whAiCard(p), r = whPlay(p, c.id);
+        if (TEST && TEST.check) TEST.check(WH, r);
+        WH.aiRunning = WH.busy = false;
+        whAfterPlay(r);
+    } finally { WH.aiRunning = false; WH.busy = false; }
+}
+function whAfterPlay(r) {
+    if (!r || !r.ok) return;
+    WH.sel = null;
+    let m = `${whWho(r.p)} ${r.p === 0 ? 'joues' : 'joue'} ${whRedHTML(p52Art(r.c))}.`;
+    if (r.winner !== undefined) {
+        const sd = p52Side(r.winner);
+        m += ` ${r.winner === 0 ? 'Tu remportes' : whName(r.winner) + ' remporte'} la levée${sd === 0 && r.winner !== 0 ? ' pour vous' : ''}. Levées : vous ${WH.tricks[0]}, eux ${WH.tricks[1]}.`;
+    }
+    WH.lastMsg = m;
+    if (r.end) { whRender(); whMsgH(m); setTimeout(whShowResult, TEST && !TEST.realtime ? 0 : 1300); return; }
+    whSave(); whRender();
+    if (!whIsHuman(WH.turn)) whMsgH(m);
+    whKick();
+}
+
+// --- Fin de donne, manche, partie ---
+function whResultLines(R) {
+    const L = [];
+    L.push(`Levées : vous <b>${R.tricks[0]}</b>, eux <b>${R.tricks[1]}</b>. ${R.side === 0 ? 'Vous marquez' : 'Ils marquent'} <b>${R.odd} point${R.odd > 1 ? 's' : ''}</b> (les levées au-delà de 6).`);
+    if (R.hon) L.push(`Honneurs : ${R.hon.side === 0 ? 'vous aviez' : 'ils avaient'} ${R.hon.n === 4 ? 'les 4 honneurs' : '3 honneurs'} d'atout (As, Roi, Dame, Valet) : <b>+${R.hon.pts}</b>.`);
+    if (R.honNote) L.push(R.honNote);
+    return L;
+}
+async function whShowResult() {
+    const R = WH.result;
+    if (whBots()) {
+        hook('onWhistDonne', R, WH);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) (WH.partieOver ? whNewPartie() : whNextDeal()); }, 0);
+        return;
+    }
+    let v;
+    do {
+        const good = R.side === 0, gameTxt = R.game !== null ? `<b>${R.game === 0 ? 'Vous gagnez la manche' : 'Ils gagnent la manche'}</b> (${R.after[0]} – ${R.after[1]}).` : '';
+        const next = WH.partieOver
+            ? `<b>${R.partie === 0 ? 'Vous gagnez la partie !' : 'Est-Ouest gagnent la partie.'}</b>${WH.rubber ? ` Manches : ${R.games[0]} – ${R.games[1]}.` : ''}`
+            : R.game !== null ? `${gameTxt} Manches gagnées : vous ${R.games[0]}, eux ${R.games[1]}. La manche suivante repart de 0.`
+            : `Manche en ${WH.but} points : vous ${R.after[0]}, eux ${R.after[1]}.`;
+        const head = `${good ? 'Vous' : 'Est-Ouest'} ${R.tricks[R.side] === 13 ? 'faites toutes les levées' : `${good ? 'faites' : 'font'} ${R.tricks[R.side]} levées`} : <b>+${R.odd}</b>${R.hon ? ` et ${R.hon.pts} d'honneurs` : ''}${good ? '' : ' pour eux'}`;
+        v = await modal(`<div class="endgame"><div class="trophy">${WH.partieOver ? (R.partie === 0 ? '🏆' : '🃏') : good ? '👍' : '🃏'}</div><h3 style="font-size:16px">${head}</h3>
+            <p class="whres">${whResultLines(R).join('<br>')}</p>
+            <table class="sheet"><tr><th></th><th>Vous (N-S)</th><th>Eux (E-O)</th></tr>
+            <tr><td>Avant la donne</td><td>${R.before[0]}</td><td>${R.before[1]}</td></tr>
+            <tr><td>Maintenant</td><td><b>${R.after[0]}</b></td><td><b>${R.after[1]}</b></td></tr>
+            ${WH.rubber ? `<tr><td>Manches gagnées</td><td><b>${R.games[0]}</b></td><td><b>${R.games[1]}</b></td></tr>` : ''}</table><div class="next">${next}</div></div>`,
+            [{ label: WH.partieOver ? 'Nouvelle partie' : 'Donne suivante', value: WH.partieOver ? 'new' : 'next' }, { label: '👀 Voir les 4 mains et les levées', value: 'hands', sec: true }, { label: '🏠 Écran de départ', value: 'home', sec: true }]);
+        if (v === 'hands') await whShowHands(WH.history[WH.history.length - 1]);
+    } while (v === 'hands');
+    if (v === 'next') whNextDeal();
+    else if (v === 'new') whNewPartie();
+    else { whSave(); location.reload(); }
+}
+// les 4 mains d'une donne jouée, et ses levées
+function whHandTxt(H) { return P52_SHOW.map(s => `<div>${whSuitHTML(s)} ${H.filter(c => c.s === s).sort((a, b) => b.v - a.v).map(c => c.r).join(' ') || '—'}</div>`).join(''); }
+function whShowHands(h) {
+    if (!h) return Promise.resolve();
+    const box = p => `<div class="whhx"><b>${whName(p)}${p === h.dealer ? ' · donneur' : ''}</b>${whHandTxt(h.hands[p])}</div>`;
+    const mid = `<div class="whhc"><div>Atout<br>${whTrumpTxt(h.trump)}${h.turned ? `<br><small>retourne : ${whCardTxt(h.turned.c)}</small>` : ''}</div></div>`;
+    return modal(`<h3>Donne ${h.n}</h3><div class="whhands"><div></div>${box(2)}<div></div>${box(1)}${mid}${box(3)}<div></div>${box(0)}<div></div></div>${whTricksHTML(h)}`, [{ label: 'Fermer', value: 1 }], 3);
+}
+function whTricksHTML(h) {
+    if (!h.plays || h.plays.length < 4) return '';
+    let out = '<h4>Les levées</h4>';
+    for (let i = 0; i + 4 <= h.plays.length; i += 4) {
+        const T = h.plays.slice(i, i + 4), w = p52Winner(T, h.trump);
+        out += `<div class="trick-line"><b>${i / 4 + 1}</b> : ${T.map(t => `${whName(t.p)} ${whCardTxt(t.c)}`).join(', ')} → <b>${whName(w)}</b></div>`;
+    }
+    return out;
+}
+function whSave() {
+    if (TEST && !TEST.whSave) return;
+    saveJSON('whist_game', { hands: WH.hands, orig: WH.orig, dealer: WH.dealer, trump: WH.trump, turned: WH.turned, turnedShown: WH.turnedShown, turn: WH.turn, trick: WH.trick,
+        lastTrick: WH.lastTrick, tricks: WH.tricks, played: WH.played, scores: WH.scores, games: WH.games, history: WH.history, dealNo: WH.dealNo, but: WH.but, rubber: WH.rubber,
+        honneurs: WH.honneurs, atout: WH.atout, over: WH.over, partieOver: WH.partieOver, result: WH.result, lastMsg: WH.lastMsg });
+}
+function whStats() { return Object.assign({ manches: 0, gagnees: 0, parties: 0, partiesGagnees: 0 }, loadJSON('whist_stats', {})); }
+function whStat(fn) { const s = whStats(); fn(s); if (!(TEST && !TEST.whSave)) saveJSON('whist_stats', s); }
+
+// --- Affichage ---
+const whCanAct = () => WH.active && !WH.over && !WH.busy && whIsHuman(WH.turn);
+function whSeatBox(p) {
+    const turn = WH.turn === p && !WH.over, n = WH.hands[p].length;
+    const ret = WH.turnedShown && WH.turned && WH.turned.p === p ? `<div class="whret">${rmCardEl(WH.turned.c, '').outerHTML}</div>` : '';
+    return `<div class="ropp${turn ? ' turn' : ''}"><b>${whName(p)}</b>${p === 2 ? '<small> (partenaire)</small>' : ''}<br><small>${n} carte${n > 1 ? 's' : ''}</small>` +
+        (p === WH.dealer ? '<br><span class="whtag">donneur</span>' : '') + ret + '</div>';
+}
+function whRender() {
+    if (!WH.active || !WH.hands.length) return;
+    $('wh-stats').innerHTML = `<span class="chip">Vous ${WH.scores[0]} – ${WH.scores[1]} Eux</span>` +
+        (WH.rubber ? `<span class="chip">Manches ${WH.games[0]}–${WH.games[1]}</span>` : '');
+    $('wh-top').innerHTML = whSeatBox(2);
+    $('wh-left').innerHTML = whSeatBox(1);
+    $('wh-right').innerHTML = whSeatBox(3);
+    // la ligne d'information : l'atout, les levées, la manche
+    const gone = WH.trump ? WH.played.filter(x => x.c.s === WH.trump).length : 0, mine = WH.trump ? WH.hands[0].filter(c => c.s === WH.trump).length : 0;
+    $('wh-info').innerHTML = `Atout <span class="whatout">${WH.trump ? `<span class="s">${whSuitHTML(WH.trump)}</span> ${P52_SN[WH.trump]}` : 'sans atout'}</span>` +
+        (WH.trump ? ` · ${gone} tombé${gone > 1 ? 's' : ''}, ${mine} chez toi, ${13 - gone - mine} chez les autres` : '') +
+        `<br>Levées : <b>vous ${WH.tricks[0]} – eux ${WH.tricks[1]}</b> · manche en ${WH.but} : vous ${WH.scores[0]}, eux ${WH.scores[1]}`;
+    // le centre : la levée en cours (ou la dernière)
+    const cen = $('wh-center');
+    cen.innerHTML = '';
+    const t = document.createElement('div'); t.id = 'wh-trick';
+    const show = WH.trick.length ? WH.trick : WH.lastTrick ? WH.lastTrick.trick : [];
+    const done = !WH.trick.length && WH.lastTrick;
+    for (const p of [2, 1, 3, 0]) {
+        const x = show.find(y => y.p === p), slot = document.createElement('div');
+        slot.className = `skslot whs${p}` + (done ? ' done' : '') + (done && WH.lastTrick.winner === p ? ' win' : '');
+        slot.appendChild(x ? rmCardEl(x.c) : Object.assign(document.createElement('div'), { className: 'card skvide' }));
+        t.appendChild(slot);
+    }
+    cen.appendChild(t);
+    // les choix
+    const acts = $('wh-acts'), can = whCanAct();
+    acts.innerHTML = '';
+    if (can && WH.sel) {
+        const c = WH.hands[0].find(x => x.id === WH.sel);
+        if (c) { const b = document.createElement('button'); b.className = 'act go'; b.dataset.wh = 'play'; b.innerHTML = `Jouer ${whRedHTML(p52Art(c))}`; acts.appendChild(b); }
+    }
+    $('wh-hint').disabled = !can;
+    // ta main ; la retourne, si elle est chez toi, est entourée de bleu tant qu'elle est sur la table
+    const h = $('wh-hand'), H = WH.hands[0], legal = can ? new Set(whLegal(0).map(c => c.id)) : null;
+    const ret = WH.turnedShown && WH.turned && WH.turned.p === 0 ? WH.turned.c.id : null;
+    h.innerHTML = '';
+    H.forEach(c => h.appendChild(rmCardEl(c, [WH.sel === c.id ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : '', c.id === ret ? 'ret' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = H.length;
+    const step = n > 1 ? Math.min(cw + 4, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('wh-me'), nt = WH.trump ? H.filter(c => c.s === WH.trump).length : 0;
+    me.className = 'pname t0' + (WH.turn === 0 && !WH.over ? ' turn' : '');
+    me.innerHTML = `${whName(0)}${WH.dealer === 0 ? ' · donneur' : ''}${WH.trump ? ` · ${nt} atout${nt > 1 ? 's' : ''}` : ''}`;
+}
+function whMsgH(html, err = false) { const m = $('wh-msg'); m.innerHTML = html; m.className = err ? 'err' : ''; }
+
+// --- Le joueur ---
+function whSelectCard(id) {
+    if (!whCanAct()) return;
+    const c = WH.hands[0].find(x => x.id === id);
+    if (!c) return;
+    if (!whLegal(0).includes(c)) { whMsgH(`Il faut fournir à ${P52_SN[WH.trick[0].c.s]} : tu en as encore.`, true); return; }
+    WH.sel = WH.sel === id ? null : id;
+    whRender();
+}
+function whHumanPlay() {
+    if (!whCanAct() || !WH.sel) return;
+    const r = whPlay(0, WH.sel);
+    if (!r.ok) return;
+    if (TEST && TEST.check) TEST.check(WH, r);
+    whAfterPlay(r);
+}
+function whHint() {
+    if (!whCanAct()) return;
+    const c = whAiCard(0);
+    WH.sel = c.id; whRender();
+    whMsgH(`Indice : joue ${whRedHTML(p52Art(c))}.`);
+}
+
+// --- Démarrage, menu, règles ---
+function whStart(opts) {
+    WH.active = true;
+    $('whist').hidden = false;
+    const sv = opts.resume ? loadJSON('whist_game', null) : null;
+    if (sv && sv.hands) {
+        Object.assign(WH, sv, { busy: false, aiRunning: false, sel: null });
+        whRender();
+        if (WH.over) { whShowResult(); return; }
+        whMsgH('Partie reprise.');
+        whKick();
+        return;
+    }
+    WH.but = [5, 7, 10].includes(opts.but) ? opts.but : 5;
+    WH.rubber = opts.rubber !== false;
+    WH.honneurs = !!opts.honneurs;
+    WH.atout = opts.atout === 'tournant' ? 'tournant' : 'retourne';
+    whNewPartie();
+}
+async function whMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Levées et points de chaque donne</small></button>
+        <button data-v="last">👀 Revoir la donne précédente<small>Les 4 mains et les levées</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les scores repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const rows = WH.history.map(h => `<tr><td>${h.n}</td><td>${whTrumpTxt(h.trump)}</td><td>${h.tricks[0]} – ${h.tricks[1]}</td>` +
+            `<td>${h.side === 0 ? '+' + h.odd : ''}${h.hon && h.hon.side === 0 ? ` (+${h.hon.pts} h.)` : ''}</td><td>${h.side === 1 ? '+' + h.odd : ''}${h.hon && h.hon.side === 1 ? ` (+${h.hon.pts} h.)` : ''}</td>` +
+            `<td>${h.after[0]} – ${h.after[1]}${h.game !== null ? (h.game === 0 ? ' ✓ vous' : ' ✓ eux') : ''}</td></tr>`).join('');
+        modal('<h3>Feuille de marque</h3>' + (rows ? `<table class="sheet"><tr><th>Donne</th><th>Atout</th><th>Levées</th><th>Vous</th><th>Eux</th><th>Manche</th></tr>${rows}</table>` +
+            (WH.rubber ? `<p>Manches gagnées : vous <b>${WH.games[0]}</b>, eux <b>${WH.games[1]}</b>.</p>` : '') : '<p>Aucune donne terminée pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'last') {
+        if (WH.history.length) whShowHands(WH.history[WH.history.length - 1]); else modal('<p>Aucune donne terminée pour l\'instant.</p>', [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = whStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du whist</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr>
+            <tr><td>Donnes</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie, scores à 0 ?')) whNewPartie(); }
+    else if (v === 'home') { whSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function whRulesHTML() {
+    const b = WH.but, court = b === 5;
+    return `<h3>Règles : Whist</h3>${originHTML('whist')}
+    <h4>Le jeu</h4>
+    <ul><li>4 joueurs en 2 équipes : toi (Sud) et ton partenaire ${whSeatTxt(2)}, en face, contre ${whSeatTxt(1)} et ${whSeatTxt(3)}. 52 cartes, de l'As (la plus forte) au 2.</li>
+    <li>Le donneur distribue les 13 cartes une à une. ${WH.atout === 'tournant'
+        ? 'L\'atout tourne à chaque donne : cœur, carreau, pique, trèfle, puis une donne sans atout, et on recommence.'
+        : 'Sa dernière carte est retournée : sa couleur est l\'atout. Elle reste visible jusqu\'à ce que le donneur joue sa première carte, puis il la reprend dans sa main.'}</li>
+    <li>Le joueur à gauche du donneur entame. On joue dans le sens des aiguilles d'une montre ; le donneur change à chaque donne.</li>
+    <li>Il faut <b>fournir</b> à la couleur demandée. Si on ne peut pas, on joue ce qu'on veut : couper avec un atout, ou se défausser.</li>
+    <li>La levée va au plus fort atout, sinon à la plus forte carte de la couleur demandée. Celui qui la gagne entame la suivante.</li></ul>
+    <h4>Les points</h4>
+    <ul><li>Les 6 premières levées d'une équipe ne comptent pas. L'équipe qui en fait plus de 6 marque <b>1 point par levée au-delà de 6</b> (9 levées : 3 points).</li>
+    ${WH.honneurs ? `<li><b>Honneurs</b> : l'As, le Roi, la Dame et le Valet d'atout. L'équipe qui en avait les 4 au départ marque 4 points ; 3 honneurs : 2 points. On les annonce à la fin de la donne, après les levées. Ils ne comptent pas pour une équipe à ${b - 1} point${b - 1 > 1 ? 's' : ''} (à un point du but)${court ? ', c\'est la règle « à quatre, pas d\'honneurs »' : ''}, ni dans une donne sans atout. Si les levées font gagner la manche, les honneurs de l'autre équipe ne comptent pas.</li>` : '<li>Sans honneurs : comme on joue le plus souvent aujourd\'hui, seules les levées comptent.</li>'}
+    <li>Une <b>manche</b> se gagne à ${b} points${b === 5 ? ' (whist court, la règle anglaise)' : b === 7 ? ' (la règle américaine)' : ' (whist long, la règle ancienne)'}. ${WH.rubber ? 'La partie (le « rubber ») se joue en 2 manches gagnantes.' : 'La partie se joue en une seule manche.'}</li></ul>
+    <h4>Quelques conseils</h4>
+    <ul><li>Entame dans ta couleur la plus longue ; avec 5 atouts ou plus, joue atout pour vider ceux des adversaires.</li>
+    <li>2e à jouer : petit ; 3e à jouer : fort. Reviens dans la couleur que ton partenaire a entamée.</li>
+    <li>Compte les atouts : la ligne du haut dit combien sont tombés et combien il en reste chez les autres.</li></ul>`;
+}
+
+$('wh-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) whSelectCard(el.dataset.id); });
+$('wh-acts').addEventListener('click', e => { if (e.target.closest('[data-wh="play"]')) whHumanPlay(); });
+$('wh-hint').addEventListener('click', whHint);
+$('wh-rules').addEventListener('click', () => showHelp(whRulesHTML()));
+$('wh-menu').addEventListener('click', whMenu);
+window.addEventListener('resize', () => { if (WH.active) whRender(); });
+document.addEventListener('visibilitychange', () => { if (WH.active) whSave(); });
+window.whist = { WH, whPlay, whLegal, whAiCard, whRender, whHonours, whFinish };
+// Whist : sa carte d'identité (nom, famille, origine…), ses réglages, et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'whist',
+    pays: 'Angleterre',
+    nom: 'Whist',
+    famille: 'plis',
+    sous: 'à 4, par équipes',
+    desc: 'Le grand-père du bridge, contre l\'ordinateur : toi et ton partenaire Nord contre Ouest et Est. Pas d\'enchères : la dernière carte du donneur donne l\'atout, et chaque levée au-delà de 6 vaut un point.',
+    origine: `Jeu anglais du XVII<sup>e</sup> siècle, issu du « Ruff and Honours » ; son nom viendrait du vieux mot <i>whist</i>, « silence ! », car on y joue sans parler. Edmond Hoyle en publie le premier traité en 1742 ; il règne sur les salons d'Europe jusqu'à ce que le bridge, son descendant, le remplace au XX<sup>e</sup> siècle.`,
+    actif: () => WH.active,
+    enregistrer: () => whSave(),
+    partie: () => { const s = loadJSON('whist_game', null); return s && s.hands && !(s.over && s.partieOver) ? s : null; },
+    reprise: s => `Reprendre le whist · donne ${s.dealNo} · Vous ${s.scores[0]} – ${s.scores[1]} Eux${s.rubber ? ` · manches ${s.games[0]}–${s.games[1]}` : ''}`,
+    enregistree: s => `Whist enregistré : donne ${s.dealNo}, vous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>${s.rubber ? `, manches ${s.games[0]}–${s.games[1]}` : ''}.`,
+    reprendre: () => whStart({ resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Whist : la manche se gagne à', cle: 'whBut', choix: [[5, '5 points<br><small style="font-weight:500">whist court</small>'], [7, '7 points<br><small style="font-weight:500">américain</small>'], [10, '10 points<br><small style="font-weight:500">whist long</small>']], defaut: 5 },
+            TON_NOM,
+            { titre: 'La partie', cle: 'whRubber', choix: [[true, '2 manches gagnantes'], [false, 'Une seule manche']], defaut: true },
+            { titre: 'Honneurs (As, Roi, Dame, Valet d\'atout)', cle: 'whHon', choix: [[false, 'Ne comptent pas'], [true, 'Comptent (variante)']], defaut: false },
+            { titre: 'Atout', cle: 'whAtout', choix: [['retourne', 'Dernière carte retournée'], ['tournant', 'Tournant (variante)']], defaut: 'retourne' },
+            VITESSE,
+        ],
+        texte: o => {
+            const st = whStats();
+            return `Toi et ton partenaire (Nord) contre Ouest et Est, 13 cartes chacun. ` +
+                (o.whAtout === 'tournant' ? 'L\'atout tourne : cœur, carreau, pique, trèfle, puis une donne sans atout. ' : 'La dernière carte du donneur, retournée, donne l\'atout. ') +
+                `Chaque levée au-delà de 6 vaut 1 point${o.whHon ? ' ; 4 honneurs d\'atout dans une équipe : 4 points, 3 honneurs : 2 points' : ''}. ` +
+                `Manche en ${o.whBut} points${o.whRubber ? ', partie en 2 manches gagnantes' : ''}.` + resultatsHTML(st);
+        },
+    }],
+    lancer: o => whStart({ but: o.whBut, rubber: o.whRubber, honneurs: o.whHon, atout: o.whAtout }),
+    regles: o => avecTemp(WH, { but: o.whBut, rubber: o.whRubber, honneurs: o.whHon, atout: o.whAtout }, whRulesHTML),
+    test: T => whStart({ but: T.but || 5, rubber: T.rubber !== false, honneurs: !!T.honneurs, atout: T.atout }),
 });
 // =====================================================================
 // SKAT : 32 cartes, toi contre 2 ordinateurs (règles officielles ISkO)
