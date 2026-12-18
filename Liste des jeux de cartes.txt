@@ -1,0 +1,69 @@
+JEUX DE CARTES DU MONDE ENTIER
+==============================
+31 jeux à jouer contre l'ordinateur, sur téléphone ou sur PC
+(un seul fichier, jeuxdecartes.html, version 6.01 — décembre 2026)
+
+Pas besoin de connaître les règles pour commencer : chaque jeu a ses
+règles expliquées (bouton ?), un conseil quand on hésite (bouton 💡),
+et quand on choisit une carte interdite, le jeu dit pourquoi.
+Pour les jeux étrangers, les mots d'origine sont gardés et traduits.
+
+
+JEUX DE PLIS — chacun joue une carte, la plus forte ramasse
+-----------------------------------------------------------
+Belote classique ... France ............ à 4 en équipes : le grand classique, belote-rebelote !
+Belote coinchée .... France ............ à 4 : on annonce son contrat, et on « coinche » l'adversaire trop gourmand
+Tarot .............. France, Italie .... à 3, 4 ou 5 : 21 atouts, l'Excuse, et le Petit à mener au bout
+Bridge ............. Angleterre, É.-U. . à 4 en équipes : le roi des jeux de cartes, chaque enchère expliquée en clair
+Whist .............. Angleterre ........ à 4 en équipes : le grand-père du bridge, simple et vif
+Spades ............. États-Unis ........ à 4 en équipes : on parie sur ses plis, le pique est toujours atout
+Dame de pique ...... États-Unis ........ à 4, chacun pour soi : surtout ne pas ramasser la Dame de pique !
+Skat ............... Allemagne ......... à 3 : le grand jeu allemand, un seul contre deux
+Schafkopf .......... Bavière ........... à 4 : on appelle un As, et son propriétaire devient ton partenaire secret
+Doppelkopf ......... Allemagne ......... à 4 : les deux Dames de trèfle font équipe… sans le dire
+Ganjifa ............ Inde, Perse ....... à 3 : 96 cartes rondes et 8 couleurs, un très vieux jeu indien
+Brisca ............. Espagne ........... à 2 : 3 cartes en main, pas besoin de fournir, il faut 61 points
+Aluette ............ Vendée, Bretagne .. à 4 en équipes : la « Vache », le Borgne, Monsieur, Madame… et des grimaces entre partenaires
+Tute ............... Espagne ........... à 4 en équipes : on « chante » 20 ou 40, et les 4 Rois gagnent d'un coup
+
+MISES ET BLUFF
+--------------
+Mus ................ Pays basque ....... à 4 en équipes : des paris, du bluff, des signes secrets… et l'« órdago » qui joue tout
+
+COMBINAISONS ET DÉFAUSSE — faire des séries, vider sa main
+-----------------------------------------------------------
+Rami ............... Mexique, É.-U. .... 2 à 4 : suites, brelans, jokers, première pose à 51
+Canasta ............ Uruguay, Argentine  2 à 4 : 2 jeux et 4 jokers, 7 cartes pareilles font une canasta
+Chinchón ........... Espagne ........... 2 à 4 : le rami espagnol ; 7 cartes à la suite et la partie est gagnée !
+Yaniv .............. Israël ............ 2 à 5 : garde la main la plus faible et crie « Yaniv ! »
+Mau-Mau ............ Allemagne ......... 2 à 5 : même couleur ou même valeur, le 7 fait piocher, le premier sans cartes gagne
+Dou Dizhu .......... Chine ............. à 3 : « combattre le propriétaire », un contre deux, avec bombes et fusée
+
+ATTAQUER ET SE DÉFENDRE
+-----------------------
+Dourak ............. Russie ............ 2 à 4 : on attaque son voisin ; le dernier qui garde des cartes est l'idiot !
+
+RAMASSER SUR LA TABLE
+---------------------
+Chkobba ............ Tunisie ........... à 2 : le jeu des cafés de Tunis
+Escoba ............. Espagne ........... à 2 : on ramasse les cartes qui font 15 ; vider la table, c'est une « escoba »
+Scopa .............. Italie ............ à 2 : ramasser les cartes de la table et faire des « scope »
+Scopone ............ Italie (Naples) ... à 4 en équipes : la Scopa à quatre
+Koi-Koi ............ Japon ............. à 2 : les jolies cartes à fleurs japonaises ; s'arrêter ou risquer tout en criant « koi-koi ! »
+Ronda .............. Maroc ............. à 2 : le jeu préféré des Marocains ; ta carte ramasse toute la suite, et « caída ! » quand tu prends la sienne
+
+À DEUX
+------
+Crapette ........... France ............ à 2 : la réussite à deux, où l'on peut piéger l'autre
+
+RÉUSSITES — tout seul
+---------------------
+Solitaire .......... Canada, É.-U. ..... la patience de toujours : 4 couleurs de l'As au Roi
+Araignée (Spider) .. États-Unis ........ 2 jeux, 10 colonnes, des suites du Roi à l'As
+
+
+BIENTÔT
+-------
+Truc (Catalogne, Sud de la France), Whot (Nigeria), Kadi (Kenya), Spar (Ghana)…
+
+Bonne partie !
