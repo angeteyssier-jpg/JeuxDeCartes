@@ -1003,6 +1003,63 @@
     /* la table ne bouge plus quand un message s'allonge ou qu'une rangée de boutons apparaît */
     #br-msg { min-height: 4.5em; }
     #br-acts { min-height: 40px; align-content: center; }
+    /* ===================== ALUETTE ===================== */
+    #aluette { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
+               --cw: min(52px, calc((100vw - 20px) / 7.2)); --ch: calc(var(--cw) * 1.45); --tw: 50px; --th: 72px; }
+    #aluette[hidden] { display: none; }
+    #al-stats .chip { font-size: 12px; padding: 2px 7px; white-space: nowrap; }
+    /* les cartes : force en haut à droite (1 = la plus forte), nom des grandes cartes */
+    .card.al .rk { top: calc(var(--w, var(--cw)) * 0.36); left: 3px; }       /* sous la force : le coin gauche reste visible quand les cartes se chevauchent */
+    .card.al .alf { position: absolute; top: 2px; left: 2px; min-width: 1.35em; height: 1.35em; line-height: 1.35em; border-radius: 50%; text-align: center;
+                    font-size: calc(var(--w, var(--cw)) * 0.24); font-weight: 800; color: #fff; background: #607d8b; }
+    .card.al .alf.fh { background: #c62828; } .card.al .alf.fm { background: #1565c0; }
+    .card.al .alnm { font-size: calc(var(--w, var(--cw)) * 0.17); white-space: nowrap; color: #6d1b1b; font-weight: 800; }
+    .card.al.alnamed { background: linear-gradient(#fff 55%, #ffe9c4); }
+    .card.al .alemo { font-size: calc(var(--w, var(--cw)) * 0.48); line-height: 1; }
+    .card.al .fig { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; font-size: calc(var(--w, var(--cw)) * 0.17); }
+    .card.al.xs { --w: 30px; width: 30px; height: 44px; display: inline-block; margin: 1px; vertical-align: middle; }
+    .card.al.xs .fig { display: none; }
+    .almini { display: inline-flex; flex-wrap: wrap; }
+    /* la table */
+    #al-top { display: flex; justify-content: center; padding: 4px 8px 0; flex-shrink: 0; }
+    #al-top .ropp { max-width: 200px; flex: 0 1 200px; }
+    .alseat { position: relative; }
+    .alseat.t1 { border-top: 3px solid #ffb38a; } .alseat.t0 { border-top: 3px solid #8fd3ff; }
+    .alseat.lead { box-shadow: 0 0 0 2px #ffd54f; }
+    .alplis { font-size: 15px; font-weight: 800; color: #ffd54f; line-height: 1.2; }
+    .ropp.turn .alplis { color: #6d4c00; }
+    .alsig { font-size: 15px; letter-spacing: 1px; line-height: 1.2; }
+    .alsaid { font-size: 11px; opacity: 0.9; min-height: 1.2em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #al-info { text-align: center; font-size: 13px; padding: 3px 8px 0; flex-shrink: 0; line-height: 1.35; height: 1.4em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #al-info b.t0 { color: #8fd3ff; } #al-info b.t1 { color: #ffb38a; }
+    #al-mid { flex: 1; min-height: 0; display: flex; align-items: center; gap: 4px; padding: 4px; }
+    .alside { width: 84px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center; }
+    .alside .ropp { max-width: none; }
+    #al-center { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; }
+    #al-trick { display: grid; grid-template-columns: auto auto auto; grid-template-areas: ". s2 ." "s1 pl s3" ". s0 ."; justify-content: center; align-content: center; gap: 2px 6px; }
+    #al-trick .als2 { grid-area: s2; } #al-trick .als1 { grid-area: s1; } #al-trick .als3 { grid-area: s3; } #al-trick .als0 { grid-area: s0; }
+    #al-trick .alpli { grid-area: pl; align-self: center; text-align: center; font-size: 11px; font-weight: 700; width: var(--tw); line-height: 1.2; }
+    .alslot .card { width: var(--tw); height: var(--th); --w: var(--tw); }
+    .alslot.done { opacity: 0.55; } .alslot.done.win { opacity: 1; }
+    .alslot.win .card { box-shadow: 0 0 0 3px #fff, 0 2px 6px rgba(0,0,0,0.4); }
+    .alslot.tie .card { box-shadow: 0 0 0 3px #ffb300; }
+    .card.alvide { background: transparent; border: 2px dashed rgba(255,255,255,0.18); box-shadow: none; }
+    #al-msg { flex-shrink: 0; font-size: 13.5px; line-height: 1.3; height: 6.6em; padding: 2px 10px; overflow-y: auto; display: flex; }
+    #al-msg > div { margin: auto 0; }
+    #al-msg.err { color: #ffe082; }
+    #al-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 2px 8px; flex-shrink: 0; height: 44px; align-content: center; overflow: hidden; }
+    #al-acts .act { padding: 7px 14px; font-size: 14px; }
+    #al-acts .act small { font-size: 11px; opacity: 0.85; }
+    #al-acts .act.go { background: #ffd54f; color: #222; }
+    #al-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; white-space: normal; }
+    #al-me.lead { box-shadow: 0 0 0 2px #ffd54f; }
+    #al-hand { display: flex; justify-content: center; padding: 18px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 30px); }
+    #al-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; position: relative; }
+    #al-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
+    .sheet.alordre td, .sheet.alsigs td { text-align: left !important; vertical-align: middle; font-size: 12.5px; }
+    .sheet.alplt td { font-size: 18px; font-weight: 800; } .sheet.alplt td.alw { color: #c62828; }
+    .alleft { font-size: 12.5px; color: #444; text-align: left; line-height: 1.4; }
+    @media (min-width: 700px) and (min-height: 760px) { #aluette { --cw: 62px; --tw: 62px; --th: 89px; } }
     /* ===================== MUS ===================== */
     #mus { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #mus[hidden] { display: none; }
@@ -1220,6 +1277,64 @@
     .cnaskmain .card { width: 34px; height: 49px; --w: 34px; border-radius: 4px; }
     .cnrgl2 { background: #fff8e1; border-radius: 8px; padding: 6px 8px; font-size: 13px; }
     @media (min-width: 700px) and (min-height: 700px) { #canasta { --cmw: 36px; --cmh: 52px; } }
+    /* ===================== DURAK ===================== */
+    #durak { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --dw: 50px; --dh: 72px; }
+    #durak[hidden] { display: none; }
+    #dr-stats { overflow: hidden; }
+    #dr-stats .chip { font-size: 12px; padding: 2px 7px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #dr-opps { display: flex; gap: 6px; padding: 5px 8px 2px; justify-content: center; flex-shrink: 0; }
+    .dropp { border-top: 3px solid transparent; min-height: 74px; }
+    .dropp.t0 { border-top-color: #8fd3ff; } .dropp.t1 { border-top-color: #ffb38a; } .dropp.t2 { border-top-color: #f48fb1; } .dropp.t3 { border-top-color: #ce93d8; }
+    .dropp.sorti { opacity: 0.6; }
+    .dropp small { font-size: 10px; opacity: 0.8; }
+    .drrole { font-size: 10.5px; font-weight: 800; margin-top: 2px; min-height: 1.3em; border-radius: 6px; padding: 0 4px; }
+    .drrole.att { background: #c62828; color: #fff; } .drrole.def { background: #1565c0; color: #fff; }
+    .drsaid { font-size: 11px; opacity: 0.9; line-height: 1.2; min-height: 1.2em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* la pioche, l'atout, la table */
+    #dr-mid { flex: 1 1 auto; display: flex; gap: 10px; align-items: center; padding: 6px 8px; min-height: 190px; }
+    #dr-deck { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 86px; }
+    .drtalon { position: relative; width: calc(var(--dw) + 32px); height: calc(var(--dh) + 4px); cursor: pointer; }
+    .drtalon .card.back { position: absolute; left: 0; top: 4px; width: var(--dw); height: var(--dh); z-index: 1; }
+    .drtalon .card.drtrump { position: absolute; right: 0; top: 0; width: var(--dw); height: var(--dh); --w: var(--dw); z-index: 2; transform: rotate(6deg); box-shadow: -3px 2px 6px rgba(0,0,0,0.45), 0 0 0 2px #ffd54f; }
+    .drtalon .cnt { position: absolute; left: 2px; bottom: -4px; z-index: 3; background: rgba(0,0,0,0.75); color: #fff; border-radius: 10px; font-size: 11px; font-weight: 800; padding: 0 6px; }
+    .drout { font-size: 11.5px; white-space: nowrap; padding: 2px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.5); background: rgba(0,0,0,0.25); color: #fff; font-weight: 700; }
+    .drlast { display: flex; flex-wrap: wrap; gap: 10px 8px; justify-content: center; align-content: center; opacity: 0.55; }
+    .drlastt { width: 100%; text-align: center; font-size: 12px; font-weight: 700; }
+    .drol { font-size: 14px; margin: 2px 0; text-align: left; }
+    .drol .drs { display: inline-block; width: 1.3em; font-size: 16px; }
+    .drol .drs.red { color: #d32f2f; }
+    .drol small { color: #777; }
+    .drok { text-align: left; font-size: 13px; margin: 4px 0; }
+    .drjournal { max-height: 55vh; overflow-y: auto; text-align: left; font-size: 13px; line-height: 1.35; }
+    .drjt { border-bottom: 1px solid #ddd; padding: 4px 0; }
+    .drjn { font-weight: 800; color: #0b5d2b; font-size: 12px; }
+    .drlbl { font-size: 11.5px; text-align: center; line-height: 1.35; }
+    .drkoz { display: inline-flex; align-items: center; gap: 2px; background: #fff; color: #222; border-radius: 6px; padding: 0 5px; font-weight: 800; font-size: 12px; }
+    .drkoz .su { width: 12px; height: 12px; }
+    .drkoz .suH, .drkoz .suD { fill: #d32f2f; }
+    #dr-table { flex: 1; display: flex; flex-wrap: wrap; gap: 14px 10px; justify-content: center; align-content: center; min-height: 170px; }
+    .drpair { position: relative; width: calc(var(--dw) + 18px); height: calc(var(--dh) + 22px); }
+    .drpair .card { position: absolute; width: var(--dw); height: var(--dh); --w: var(--dw); }
+    .drpair .card.dra { left: 0; top: 0; }
+    .drpair .card.drd { left: 16px; top: 20px; transform: rotate(9deg); box-shadow: -2px 2px 6px rgba(0,0,0,0.45); }
+    .drpair.libre .card.dra { box-shadow: 0 0 0 3px #ffd54f; }
+    .drpair.cible .card.dra { box-shadow: 0 0 0 3px #fff, 0 0 10px 3px rgba(255,255,255,0.7); }
+    .drvide { opacity: 0.75; font-size: 13px; }
+    #dr-msg { flex-shrink: 0; font-size: 13.5px; line-height: 1.3; height: 7.9em; padding: 2px 10px; overflow-y: auto; display: flex; }
+    #dr-msg > div { margin: auto 0; }
+    #dr-msg.err { color: #ffe082; }
+    #dr-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 4px 8px 2px; flex-shrink: 0; height: 50px; align-content: center; overflow: hidden; }
+    #dr-acts .act { padding: 7px 12px; font-size: 14px; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
+    #dr-acts .act small { font-size: 10.5px; opacity: 0.85; }
+    #dr-acts .act.go { background: #ffd54f; color: #222; }
+    #dr-me { display: block; width: max-content; max-width: 96%; margin: 3px auto 0; text-align: center; }
+    #dr-hand { position: relative; flex-shrink: 0; height: calc(var(--ch) * 1.5 + 22px + env(safe-area-inset-bottom)); margin: 0 4px; }
+    #dr-hand .card { position: absolute; cursor: pointer; transition: transform 0.12s; }
+    #dr-hand .card.sel { transform: translateY(-14px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.45); }
+    #dr-hand .card.drat { border-bottom: 4px solid #ffd54f; }
+    .drleft { font-size: 13px; color: #444; text-align: left; line-height: 1.45; }
+    table.drtally { margin: 6px auto; }
+    @media (min-width: 700px) and (min-height: 700px) { #durak { --dw: 60px; --dh: 86px; } }
     /* ===================== YANIV ===================== */
     #yaniv { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #yaniv[hidden] { display: none; }
@@ -1391,6 +1506,63 @@
     /* la table ne bouge plus quand un message s'allonge ou qu'une rangée de boutons apparaît */
     #sq-msg { min-height: 4.5em; }
     #sq-acts { min-height: 40px; align-content: center; }
+    /* ===================== KOI-KOI ===================== */
+    #koikoi { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
+              --kw: min(46px, calc((100vw - 24px) / 8 - 2px)); --tw: 44px; --sw: 23px; }
+    #koikoi[hidden] { display: none; }
+    #kk-stats .chip { font-size: 12px; padding: 2px 7px; }
+    .kkcard { position: relative; width: var(--kw); height: calc(var(--kw) * 1.6); flex-shrink: 0; border-radius: 4px; }
+    .kkcard svg { width: 100%; height: 100%; display: block; }
+    /* les prises de chacun */
+    .kkside { flex-shrink: 0; padding: 3px 6px 2px; border-top: 3px solid transparent; }
+    .kkside.turn { background: rgba(255, 255, 255, 0.06); }
+    #kk-opp { border-top-color: #ffb38a; }
+    .kkhead { font-size: 12px; line-height: 1.3; display: flex; flex-wrap: wrap; gap: 0 6px; align-items: baseline; min-height: 1.3em; white-space: nowrap; overflow: hidden; }
+    .kkhead b.t0 { color: #8fd3ff; } .kkhead b.t1 { color: #ffb38a; }
+    .kkyk { margin-left: auto; font-size: 11.5px; opacity: 0.95; overflow: hidden; text-overflow: ellipsis; }
+    .kkpres { font-size: 11px; line-height: 1.25; min-height: 1.25em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #b9f6ca; }
+    .kkpres.op { color: #ffe082; }
+    .kkkoi { background: #ffd54f; color: #222; font-weight: 800; border-radius: 6px; padding: 0 5px; font-size: 11px; }
+    .kkcaps { display: flex; gap: 6px; height: calc(var(--sw) * 1.6 + 13px); }
+    .kkgrp { position: relative; height: 100%; border-radius: 4px; background: rgba(0, 0, 0, 0.16); }
+    .kkgrp .kkcard.sm { position: absolute; top: 0; width: var(--sw); height: calc(var(--sw) * 1.6); }
+    .kkgrp .kkn { position: absolute; right: 2px; top: 1px; font-size: 10px; font-weight: 800; background: rgba(0,0,0,0.7); border-radius: 6px; padding: 0 3px; z-index: 30; }
+    .kkgrp .kkn:empty { display: none; }
+    .kkgrp .kkt { position: absolute; left: 2px; bottom: 0; font-size: 9.5px; opacity: 0.8; white-space: nowrap; }
+    /* la pioche, la table */
+    #kk-mid { flex: 1 1 auto; display: flex; gap: 8px; align-items: center; padding: 4px 6px; min-height: 160px; }
+    #kk-deck { flex-shrink: 0; width: 56px; --tw: 42px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .kkpile { position: relative; width: var(--tw); height: calc(var(--tw) * 1.6); }
+    .kkpile .kkcard { width: var(--tw); height: calc(var(--tw) * 1.6); box-shadow: 2px 2px 0 #4a0c0d, 4px 4px 0 #3a0a0a; }
+    .kkpile .cnt { position: absolute; left: -4px; bottom: -6px; background: rgba(0,0,0,0.75); color: #fff; border-radius: 10px; font-size: 11px; font-weight: 800; padding: 0 6px; z-index: 2; }
+    .kkdrawn { width: calc(var(--tw) + 6px); height: calc(var(--tw) * 1.6 + 6px); display: flex; align-items: center; justify-content: center; border: 1px dashed rgba(255,255,255,0.18); border-radius: 5px; margin-top: 4px; }
+    .kkdrawn.on { border-color: transparent; }
+    .kkdrawn .kkcard { width: var(--tw); height: calc(var(--tw) * 1.6); box-shadow: 0 0 0 3px #ffd54f; }
+    .kklbl { font-size: 10.5px; opacity: 0.8; }
+    #kk-table { flex: 1; align-self: stretch; display: flex; flex-wrap: wrap; gap: 6px 5px; justify-content: center; align-content: center; min-height: 150px; }
+    #kk-table .kkcard { width: var(--tw); height: calc(var(--tw) * 1.6); }
+    #kk-table .kkcard.cible { box-shadow: 0 0 0 3px #fff, 0 0 10px 3px rgba(255,255,255,0.7); }
+    #kk-msg { flex-shrink: 0; font-size: 13.5px; line-height: 1.3; height: 6.6em; padding: 2px 10px; overflow-y: auto; display: flex; }
+    #kk-msg > div { margin: auto 0; }
+    #kk-msg.err { color: #ffe082; }
+    #kk-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 3px 8px 2px; flex-shrink: 0; height: 48px; align-content: center; overflow: hidden; }
+    #kk-acts .act { padding: 6px 12px; font-size: 14px; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
+    #kk-acts .act small { font-size: 10.5px; opacity: 0.85; }
+    #kk-acts .act.go { background: #ffd54f; color: #222; }
+    #kk-me { border-top-color: #8fd3ff; }
+    #kk-hand { flex-shrink: 0; display: flex; justify-content: center; gap: 2px; padding: 16px 4px calc(6px + env(safe-area-inset-bottom)); min-height: calc(var(--kw) * 1.6 + 22px); }
+    #kk-hand .kkcard { cursor: pointer; transition: transform 0.12s; }
+    #kk-hand .kkcard.sel { transform: translateY(-14px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.45); }
+    #kk-hand .kkcard.peut::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #69f0ae; }
+    /* fin de manche, règles */
+    .kkmini { display: inline-flex; flex-wrap: wrap; gap: 2px; vertical-align: middle; margin: 2px 0; }
+    .kkcard.xs { display: inline-block; width: 22px; height: 35px; }
+    .sheet.kkres td, .sheet.kkyaku td, .sheet.kkmois td { text-align: left !important; vertical-align: middle; font-size: 12.5px; }
+    .sheet.kkres td:last-child, .sheet.kkyaku td:last-child { text-align: right !important; white-space: nowrap; font-weight: 700; }
+    .sheet.kkmois .kkcard.xs { width: 30px; height: 48px; }
+    .sheet.kksheet { margin: 8px auto 0; }
+    .kkleft { font-size: 13px; color: #444; }
+    @media (min-width: 700px) and (min-height: 760px) { #koikoi { --kw: 56px; --tw: 54px; --sw: 26px; } }
     /* ===================== CRAPETTE ===================== */
     #crap { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #crap[hidden] { display: none; }
@@ -1700,6 +1872,23 @@
     <span id="br-me" class="pname t0"></span>
     <div id="br-hand"></div>
 </div>
+<div id="aluette" hidden>
+    <header>
+        <button class="top-btn" id="al-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Aluette</span>
+        <div id="al-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0;overflow:hidden"></div>
+        <button class="top-btn" id="al-sig" title="Faire des signes à ton partenaire">😉</button>
+        <button class="top-btn" id="al-hint" title="Indice">💡</button>
+        <button class="top-btn" id="al-rules" title="Règles">?</button>
+    </header>
+    <div id="al-top"></div>
+    <div id="al-info"></div>
+    <div id="al-mid"><div id="al-left" class="alside"></div><div id="al-center"></div><div id="al-right" class="alside"></div></div>
+    <div id="al-msg"></div>
+    <div id="al-acts"></div>
+    <span id="al-me" class="pname t0"></span>
+    <div id="al-hand"></div>
+</div>
 <div id="mus" hidden>
     <header>
         <button class="top-btn" id="mu-menu" title="Menu : donne précédente, statistiques, écran de départ">☰</button>
@@ -1749,6 +1938,22 @@
     <div id="cn-acts"></div>
     <span id="cn-me" class="pname t0"></span>
     <div id="cn-hand"></div>
+</div>
+<div id="durak" hidden>
+    <header>
+        <button class="top-btn" id="dr-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Dourak</span>
+        <div id="dr-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="dr-journal" title="Le journal de la donne : tous les coups">📜</button>
+        <button class="top-btn" id="dr-hint" title="Indice">💡</button>
+        <button class="top-btn" id="dr-rules" title="Règles">?</button>
+    </header>
+    <div id="dr-opps"></div>
+    <div id="dr-mid"><div id="dr-deck"></div><div id="dr-table"></div></div>
+    <div id="dr-msg"></div>
+    <div id="dr-acts"></div>
+    <span id="dr-me" class="pname t0"></span>
+    <div id="dr-hand"></div>
 </div>
 <div id="yaniv" hidden>
     <header>
@@ -1813,6 +2018,21 @@
     <div id="sq-hand"></div>
     <div id="sq-flash" hidden>Scopa !</div>
 </div>
+<div id="koikoi" hidden>
+    <header>
+        <button class="top-btn" id="kk-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Koi-Koi</span>
+        <div id="kk-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="kk-hint" title="Indice">💡</button>
+        <button class="top-btn" id="kk-rules" title="Règles">?</button>
+    </header>
+    <div id="kk-opp" class="kkside"></div>
+    <div id="kk-mid"><div id="kk-deck"></div><div id="kk-table"></div></div>
+    <div id="kk-msg"></div>
+    <div id="kk-acts"></div>
+    <div id="kk-me" class="kkside"></div>
+    <div id="kk-hand"></div>
+</div>
 <div id="crap" hidden>
     <header>
         <button class="top-btn" id="crap-menu" title="Menu">☰</button>
@@ -1865,7 +2085,7 @@
 
 <script>
 'use strict';
-const VERSION = '5.92';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '5.97';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -1937,7 +2157,7 @@ const RNAME = { A: 'As', '10': '10', R: 'Roi', D: 'Dame', V: 'Valet', '9': '9', 
 // =====================================================================
 // les familles : [nom court, titre, nom sur la pastille, mots pour la recherche]
 const FAMILLES = [['plis', 'Jeux de plis', 'Plis', 'levées atout'], ['bluff', 'Mises et bluff', 'Bluff', 'bluff mises enchères relance pari'], ['defausse', 'Combinaisons et défausse', 'Défausse', 'combinaisons suites rami'],
-                  ['peche', 'Ramasser sur la table', 'Pêche', 'pêche ramasser'], ['duel', 'À deux', 'À deux', 'deux joueurs'], ['reussite', 'Réussites, seul', 'Réussites', 'patience solitaire seul']];
+                  ['peche', 'Ramasser sur la table', 'Pêche', 'pêche ramasser'], ['attaque', 'Attaquer et se défendre', 'Attaque', 'attaque défense battre dourak durak idiot'], ['duel', 'À deux', 'À deux', 'deux joueurs'], ['reussite', 'Réussites, seul', 'Réussites', 'patience solitaire seul']];
 const JEUX = {};
 function declareJeu(d) { JEUX[d.id] = d; }
 const jeuNom = k => (JEUX[k] ? JEUX[k].nom : '');
@@ -12867,6 +13087,660 @@ declareJeu({
     test: T => brStart({ goal: T.goal || 2, es: T.es !== false }),
 });
 // =====================================================================
+// ALUETTE (Vendée, Bretagne) — « la Vache ». Règles de Pagat (pagat.com/put/aluette.html) et de Wikipédia.
+// 48 cartes espagnoles (deniers, coupes, bâtons, épées ; As, 2…9, Valet, Cavalière, Roi). 4 joueurs, 2 équipes face à face :
+// 0 Sud (toi) et 2 Nord contre 1 Ouest et 3 Est. On joue dans le sens des aiguilles d'une montre : Sud → Ouest → Nord → Est.
+// 9 cartes chacun, données par 3 ; les 12 dernières ne servent pas. La couleur ne compte pas : on joue n'importe quelle carte,
+// la plus forte gagne le pli ; deux cartes égales en tête : le pli est « pourri » (personne ne le gagne, le même rejoue).
+// Le point de la donne va au JOUEUR qui a fait le plus de plis (à égalité : le premier arrivé à ce nombre), pour son équipe.
+// Mordienne : il gagne en faisant les derniers plis à la suite, sans en avoir fait avant : 2 points.
+// =====================================================================
+const AL = {
+    active: false, hands: [[], [], [], []], rest: [], dealer: 3, leader: 1, turn: 1, trick: [], tricks: [], won: [0, 0, 0, 0], order: [],
+    scores: [0, 0], donne: 0, fin: 'donnes', but: 5, mordienne: true, signes: true, signs: [], history: [], over: false, partieOver: false,
+    result: null, log: [], said: ['', '', '', ''], sel: null, busy: false, aiRunning: false, gen: 0, deals: 0, errs: [], lastTrick: null, played: [],
+};
+const AL_SUITS = ['D', 'C', 'B', 'S'];                 // deniers, coupes, bâtons, épées
+const AL_SN = { D: 'deniers', C: 'coupes', B: 'bâtons', S: 'épées' };
+const AL_RN = { 1: 'As', 10: 'Valet', 11: 'Cavalière', 12: 'Roi' };
+// les 8 grandes cartes (les « luettes » et leurs suivantes), dans l'ordre
+const AL_NAMED = { '3D': ['Monsieur', 1], '3C': ['Madame', 2], '2D': ['le Borgne', 3], '2C': ['la Vache', 4], '9C': ['Grand-neuf', 5], '9D': ['Petit-neuf', 6], '2B': ['Deux de chêne', 7], '2S': ['Deux d\'écrit', 8] };
+// la force d'une carte : 1 (Monsieur, la plus forte) … 19 (les 3 d'épées et de bâtons)
+function alForce(c) {
+    const id = c.n + c.s;
+    if (AL_NAMED[id]) return AL_NAMED[id][1];
+    return ({ 1: 9, 12: 10, 11: 11, 10: 12, 9: 13, 8: 14, 7: 15, 6: 16, 5: 17, 4: 18, 3: 19 })[c.n];
+}
+const AL_FORCE_NOM = { 9: 'les As', 10: 'les Rois', 11: 'les Cavalières', 12: 'les Valets', 13: 'les 9 d\'épées et de bâtons', 14: 'les 8', 15: 'les 7', 16: 'les 6', 17: 'les 5', 18: 'les 4', 19: 'les 3 d\'épées et de bâtons' };
+const alNamed = c => AL_NAMED[c.n + c.s] ? AL_NAMED[c.n + c.s][0] : '';
+const alRk = n => AL_RN[n] || String(n);
+// le nom d'une carte : « Monsieur (3 de deniers) », « le Roi d'épées », « le 7 de coupes »
+function alNom(c, court = false) {
+    const nm = alNamed(c), de = s => (s === 'S' ? 'd\'' : 'de ') + AL_SN[s];
+    if (nm) return court ? nm : `${nm} (${c.n} ${de(c.s)})`;
+    const r = alRk(c.n);
+    return `${c.n === 1 ? 'l\'' : 'le '}${c.n === 11 ? 'Cavalière' : r} ${de(c.s)}`.replace('le Cavalière', 'la Cavalière');
+}
+const alTeam = p => p % 2;                             // 0 : toi et Nord ; 1 : Ouest et Est
+const alPart = p => (p + 2) % 4;
+const alNext = p => (p + 1) % 4;
+const AL_SEATS = ['Toi', 'Ouest', 'Nord', 'Est'];
+const alName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, AL_SEATS[p]));
+const alLe = p => (p === 0 ? 'tu' : alName(p));
+const alBots = () => !!(TEST && TEST.alBots);
+const alIsHuman = p => p === 0 && !alBots();
+const alSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const alWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const alSort = H => H.sort((a, b) => alForce(a) - alForce(b) || AL_SUITS.indexOf(a.s) - AL_SUITS.indexOf(b.s));
+
+// --- La donne ---
+function alDeck(rnd) {
+    const d = [];
+    for (const s of AL_SUITS) for (let n = 1; n <= 12; n++) d.push({ n, s, id: n + s });
+    for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    return d;
+}
+function alNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random, d = alDeck(rnd);
+    AL.hands = [[], [], [], []];
+    for (let r = 0; r < 3; r++) for (let k = 1; k <= 4; k++) { const p = (AL.dealer + k) % 4; AL.hands[p].push(d.pop(), d.pop(), d.pop()); }   // par 3, en commençant à gauche du donneur
+    AL.rest = d;                                                                // les 12 cartes qui restent : elles ne servent pas
+    if (TEST && TEST.alDeal) { AL.hands = TEST.alDeal.map(H => H.map(id => ({ n: parseInt(id), s: id.slice(-1), id }))); if (!TEST.alDealAll) TEST.alDeal = null; }
+    AL.hands.forEach(alSort);
+    AL.leader = AL.turn = alNext(AL.dealer);                                    // à gauche du donneur : il entame
+    Object.assign(AL, { trick: [], tricks: [], won: [0, 0, 0, 0], order: [], over: false, result: null, said: ['', '', '', ''], sel: null, signs: [], lastTrick: null, played: [] });
+}
+// --- Un pli ---
+// la carte la plus forte du pli, et si elle est seule (sinon le pli est pourri)
+function alBest(trick) {
+    if (!trick.length) return null;
+    const f = Math.min(...trick.map(x => alForce(x.c))), top = trick.filter(x => alForce(x.c) === f);
+    return { f, p: top.length === 1 ? top[0].p : -1, n: top.length };      // p = -1 : égalité en tête
+}
+function alPlay(p, id) {
+    if (AL.over || AL.turn !== p) return { ok: false, why: 'Ce n\'est pas ton tour.' };
+    const c = AL.hands[p].find(x => x.id === id);
+    if (!c) return { ok: false, why: 'Cette carte n\'est pas dans ta main.' };
+    AL.hands[p] = AL.hands[p].filter(x => x.id !== id);
+    AL.trick.push({ p, c });
+    AL.played.push(c);
+    const r = { ok: true, p, c };
+    if (AL.trick.length < 4) { AL.turn = alNext(p); return r; }
+    // le pli est complet
+    const b = alBest(AL.trick), T = { leader: AL.leader, cards: AL.trick.slice(), winner: b.p, f: b.f };
+    AL.tricks.push(T);
+    AL.lastTrick = T;
+    AL.trick = [];
+    r.trick = T;
+    if (b.p >= 0) {
+        AL.won[b.p]++;
+        AL.order.push(b.p);                                                     // pour savoir qui est arrivé le premier à son nombre de plis
+        AL.leader = AL.turn = b.p;
+    } else { AL.order.push(-1); AL.turn = AL.leader; }                          // pourri : celui qui a entamé rejoue
+    if (!AL.hands[0].length) r.end = alEndDeal();
+    return r;
+}
+// qui gagne la donne : le plus de plis ; à égalité, le premier arrivé à ce nombre
+function alDealWinner() {
+    const max = Math.max(...AL.won);
+    if (!max) return -1;
+    const cnt = [0, 0, 0, 0];
+    for (const p of AL.order) { if (p < 0) continue; cnt[p]++; if (cnt[p] === max) return p; }
+    return -1;
+}
+// mordienne : le gagnant a fait tous ses plis à la fin, à la suite (les plis pourris ne coupent pas la série), sans en avoir fait avant
+function alIsMordienne(w) {
+    const first = AL.order.indexOf(w);
+    return first >= 0 && AL.order.slice(first).every(x => x === w || x === -1) && AL.order.slice(first).some(x => x === w);
+}
+function alEndDeal() {
+    const w = alDealWinner(), R = { donne: AL.donne + 1, won: AL.won.slice(), order: AL.order.slice(), tricks: AL.tricks.slice(), dealer: AL.dealer };
+    if (w < 0) { R.nul = true; R.pts = 0; }
+    else {
+        R.p = w; R.team = alTeam(w);
+        R.mord = AL.mordienne && alIsMordienne(w) && AL.won[w] >= 2;
+        R.pts = R.mord ? 2 : 1;
+        AL.scores[R.team] += R.pts;
+        const max = AL.won[w], also = [0, 1, 2, 3].filter(q => q !== w && AL.won[q] === max);
+        if (also.length) R.tieWith = also;                                      // à égalité de plis : il y était arrivé le premier
+    }
+    AL.result = R;
+    AL.history.push({ donne: R.donne, team: R.nul ? -1 : R.team, p: R.nul ? -1 : R.p, pts: R.pts, mord: !!R.mord, won: R.won });
+    AL.donne++;
+    AL.over = true;
+    AL.dealer = alNext(AL.dealer);                                              // la donne passe à gauche
+    // fin de partie : 5 donnes (Pagat ; à égalité, on continue) ou la première équipe à 5 points
+    const s = AL.scores;
+    AL.partieOver = AL.fin === 'points' ? (s[0] >= AL.but || s[1] >= AL.but) : (AL.donne >= AL.but && s[0] !== s[1]);
+    if (AL.partieOver && !alBots()) alStat(st => { st.parties++; if (s[0] > s[1]) st.gagnees++; });
+    if (!alBots()) alStat(st => { st.donnes++; if (R.team === 0) st.donnesGagnees++; if (R.team === 0 && R.mord) st.mordiennes++; });
+    return R;
+}
+// --- Les signes : chacun montre à son partenaire ses grandes cartes (toujours vrais) ; l'autre équipe les surprend une fois sur 4 ---
+const AL_SIGNS = {
+    '3D': { emo: '🙄', geste: 'lève les yeux au ciel', geste0: 'lèves les yeux au ciel' },
+    '3C': { emo: '😏', geste: 'relève un coin de la bouche', geste0: 'relèves un coin de la bouche' },
+    '2D': { emo: '😉', geste: 'cligne de l\'œil', geste0: 'clignes de l\'œil' },
+    '2C': { emo: '😗', geste: 'fait la moue (« meuh »)', geste0: 'fais la moue (« meuh »)' },
+    '9C': { emo: '👍', geste: 'montre le pouce', geste0: 'montres le pouce' },
+    '9D': { emo: '🤙', geste: 'montre le petit doigt', geste0: 'montres le petit doigt' },
+    '2B': { emo: '☝️', geste: 'montre l\'index', geste0: 'montres l\'index' },
+    '2S': { emo: '✍️', geste: 'fait mine d\'écrire', geste0: 'fais mine d\'écrire' },
+    as: { emo: '😮', geste: 'ouvre la bouche', geste0: 'ouvres la bouche' },
+    rien: { emo: '🤷', geste: 'hausse les épaules', geste0: 'hausses les épaules' },
+};
+// les signes vrais d'une main : les grandes cartes, puis les As (un par As), ou « rien » (hausser les épaules)
+function alSignsOf(H) {
+    const k = H.filter(c => AL_NAMED[c.id]).sort((a, b) => alForce(a) - alForce(b)).map(c => c.id);
+    const as = H.filter(c => c.n === 1).length;
+    for (let i = 0; i < as; i++) k.push('as');
+    return k.length ? k : ['rien'];
+}
+const alSignSens = k => (k === 'as' ? 'un As' : k === 'rien' ? 'rien de fort' : AL_NAMED[k][0]);
+// full : il fait tous ses signes vrais (l'ordinateur) ; on sait alors aussi ce qu'il n'a pas
+function alMakeSigns(p, ks, full = false, caught = null) {
+    if (AL.signs.some(e => e.p === p)) return null;
+    const seen = [false, false];
+    seen[alTeam(p)] = true;
+    seen[1 - alTeam(p)] = caught !== null ? caught : (TEST && TEST.alCaught !== undefined ? TEST.alCaught : Math.random() < 0.25);
+    const e = { p, k: ks, seen, full };
+    AL.signs.push(e);
+    return e;
+}
+const alSignsSeen = (p, t) => AL.signs.find(e => e.p === p && e.seen[t]) || null;
+// --- Enregistrement, statistiques ---
+const AL_SAVE = ['hands', 'rest', 'dealer', 'leader', 'turn', 'trick', 'tricks', 'won', 'order', 'scores', 'donne', 'fin', 'but', 'mordienne', 'signes', 'signs',
+                 'history', 'over', 'partieOver', 'result', 'log', 'said', 'lastTrick', 'played'];
+function alSave() {
+    if (alBots() || (TEST && !TEST.alSave)) return;
+    const o = {};
+    AL_SAVE.forEach(k => { o[k] = AL[k]; });
+    saveJSON('aluette_game', o);
+}
+function alStats() { return Object.assign({ parties: 0, gagnees: 0, donnes: 0, donnesGagnees: 0, mordiennes: 0 }, loadJSON('aluette_stats', {})); }
+function alStat(fn) { const s = alStats(); fn(s); if (!(TEST && !TEST.alSave)) saveJSON('aluette_stats', s); }
+// =====================================================================
+// ALUETTE : l'ordinateur. Il joue en équipe : un des deux partenaires (le « preneur ») doit faire le plus de plis,
+// l'autre l'aide (il joue petit sous lui, prend à sa place un pli adverse, ou le « pourrit » avec une carte égale).
+// Pour choisir sa carte, il imagine des dizaines de fois les mains cachées (en tenant compte des signes qu'il a vus)
+// et joue la fin de la donne dans sa tête avec ces règles simples ; il garde la carte qui fait gagner le plus souvent.
+// =====================================================================
+// la politique simple (mains connues) : sert aux parties imaginées, et de secours
+function alTaker(S, team) {
+    const [a, b] = [team, team + 2], v = q => S.won[q] * 10 + S.hands[q].filter(c => alForce(c) <= 10).length;
+    return v(a) >= v(b) ? a : b;
+}
+function alPolicy(S, q) {
+    const H = S.hands[q], low = () => H.reduce((m, c) => (alForce(c) > alForce(m) ? c : m)), high = () => H.reduce((m, c) => (alForce(c) < alForce(m) ? c : m));
+    const taker = alTaker(S, alTeam(q)) === q;
+    if (!S.trick.length) return taker ? high() : low();
+    const b = alBest(S.trick), part = alPart(q);
+    const beat = H.filter(c => alForce(c) < b.f).sort((x, y) => alForce(y) - alForce(x));      // de la moins chère à la plus forte
+    const tie = H.filter(c => alForce(c) === b.f);
+    const nonTie = H.filter(c => alForce(c) !== b.f);
+    const lowSafe = () => (nonTie.length ? nonTie.reduce((m, c) => (alForce(c) > alForce(m) ? c : m)) : low());
+    if (b.p === part) return lowSafe();                                          // mon partenaire mène : je joue petit (sans égaliser !)
+    if (b.p >= 0) {                                                              // un adversaire mène
+        if (beat.length && (taker || alForce(beat[0]) >= 9 || S.trick.length === 3)) return beat[0];
+        if (tie.length) return tie[tie.length - 1];                              // je pourris son pli
+        if (beat.length) return beat[0];
+        return lowSafe();
+    }
+    // le pli est pourri pour l'instant
+    if (beat.length && taker) return beat[0];
+    return low();
+}
+// jouer la fin de la donne avec la politique simple ; renvoie { team, pts } du gagnant (team -1 : personne)
+function alPlayout(S) {
+    while (S.hands.some(H => H.length)) {
+        const q = S.turn, c = alPolicy(S, q);
+        S.hands[q] = S.hands[q].filter(x => x !== c);
+        S.trick.push({ p: q, c });
+        if (S.trick.length < 4) { S.turn = alNext(q); continue; }
+        const b = alBest(S.trick);
+        S.trick = [];
+        if (b.p >= 0) { S.won[b.p]++; S.order.push(b.p); S.leader = S.turn = b.p; } else { S.order.push(-1); S.turn = S.leader; }
+    }
+    const max = Math.max(...S.won);
+    if (!max) return { team: -1, pts: 0 };
+    const cnt = [0, 0, 0, 0];
+    let w = -1;
+    for (const p of S.order) { if (p < 0) continue; cnt[p]++; if (cnt[p] === max) { w = p; break; } }
+    const first = S.order.indexOf(w), mord = AL.mordienne && max >= 2 && S.order.slice(first).every(x => x === w || x === -1);
+    return { team: alTeam(w), pts: mord ? 2 : 1 };
+}
+// ce que p sait des autres : cartes connues (signes vus), et contraintes (un ordinateur fait tous ses signes vrais)
+function alKnown(p) {
+    const t = alTeam(p), out = new Set(AL.played.map(c => c.id).concat(AL.trick.map(x => x.c.id)));
+    const info = [0, 1, 2, 3].map(q => ({ cards: [], noNamed: false, aces: null }));
+    for (const e of AL.signs) {
+        if (e.p === p || !e.seen[t]) continue;
+        const I = info[e.p];
+        e.k.filter(k => AL_NAMED[k]).forEach(k => { if (!out.has(k)) I.cards.push(k); });
+        if (e.full) { I.noNamed = true; I.aces = e.k.filter(k => k === 'as').length; }
+    }
+    return info;
+}
+function alSample(p, rnd) {
+    const all = [];
+    for (const s of AL_SUITS) for (let n = 1; n <= 12; n++) all.push({ n, s, id: n + s });
+    const gone = new Set([...AL.hands[p].map(c => c.id), ...AL.played.map(c => c.id), ...AL.trick.map(x => x.c.id)]);
+    const info = alKnown(p), hands = [0, 1, 2, 3].map(q => (q === p ? AL.hands[p].slice() : []));
+    const take = id => { gone.add(id); return all.find(c => c.id === id); };
+    for (let q = 0; q < 4; q++) if (q !== p) info[q].cards.forEach(id => { if (!gone.has(id) && hands[q].length < AL.hands[q].length) hands[q].push(take(id)); });
+    // les as déjà joués par q
+    const acesPlayed = q => AL.played.filter((c, i) => c.n === 1 && alWho(c) === q).length;
+    let pool = all.filter(c => !gone.has(c.id));
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    // d'abord les joueurs qui ont des contraintes
+    const ordre = [0, 1, 2, 3].filter(q => q !== p).sort((a, b) => (info[b].noNamed ? 1 : 0) - (info[a].noNamed ? 1 : 0));
+    for (const q of ordre) {
+        const I = info[q];
+        let acesLeft = I.aces !== null ? Math.max(0, I.aces - acesPlayed(q) - hands[q].filter(c => c.n === 1).length) : null;
+        // les as annoncés d'abord
+        if (acesLeft) for (const c of pool.filter(c => c.n === 1 && !AL_NAMED[c.id])) { if (!acesLeft || hands[q].length >= AL.hands[q].length) break; hands[q].push(c); pool = pool.filter(x => x !== c); acesLeft--; }
+        for (const c of pool.slice()) {
+            if (hands[q].length >= AL.hands[q].length) break;
+            if (I.noNamed && (AL_NAMED[c.id] || c.n === 1)) continue;
+            hands[q].push(c); pool = pool.filter(x => x !== c);
+        }
+        while (hands[q].length < AL.hands[q].length && pool.length) hands[q].push(pool.pop());   // au besoin, on relâche les contraintes
+    }
+    return hands;
+}
+const alWho = c => { for (const T of AL.tricks) { const x = T.cards.find(y => y.c.id === c.id); if (x) return x.p; } const y = AL.trick.find(z => z.c.id === c.id); return y ? y.p : -1; };
+// le choix de l'ordinateur : la carte qui fait gagner son équipe le plus souvent (parties imaginées)
+function alAiCard(p, n = (TEST && TEST.alMC) || 48) {
+    const H = AL.hands[p];
+    if (H.length === 1) return H[0];
+    if (TEST && TEST.alRandom && TEST.alRandom[alTeam(p)]) return H[Math.floor(Math.random() * H.length)];   // test : une équipe qui joue au hasard
+    // une carte par force (deux cartes de même force se valent), sauf les grandes cartes nommées
+    const cand = [], seen = new Set();
+    for (const c of H) { const f = alForce(c); if (!seen.has(f)) { seen.add(f); cand.push(c); } }
+    if (cand.length === 1) return cand[0];
+    const rnd = AL.rnd || Math.random, sc = cand.map(() => 0), t = alTeam(p);
+    for (let k = 0; k < n; k++) {
+        const hands = alSample(p, rnd);
+        cand.forEach((c, i) => {
+            const S = { hands: hands.map(h => h.slice()), trick: AL.trick.map(x => ({ p: x.p, c: x.c })), won: AL.won.slice(), order: AL.order.slice(), leader: AL.leader, turn: p };
+            S.hands[p] = S.hands[p].filter(x => x.id !== c.id);
+            S.trick.push({ p, c });
+            if (S.trick.length < 4) S.turn = alNext(p);
+            else {
+                const b = alBest(S.trick); S.trick = [];
+                if (b.p >= 0) { S.won[b.p]++; S.order.push(b.p); S.leader = S.turn = b.p; } else { S.order.push(-1); S.turn = S.leader; }
+            }
+            const R = alPlayout(S);
+            sc[i] += R.team < 0 ? 0 : R.team === t ? R.pts : -R.pts;
+        });
+    }
+    // à score égal, la carte la moins forte
+    let best = 0;
+    cand.forEach((c, i) => { if (sc[i] > sc[best] + 1e-9 || (Math.abs(sc[i] - sc[best]) < 1e-9 && alForce(c) > alForce(cand[best]))) best = i; });
+    AL.aiScores = cand.map((c, i) => ({ id: c.id, s: sc[i] / n }));
+    return cand[best];
+}
+// =====================================================================
+// ALUETTE : l'écran (la table à 4, les plis de chacun, les signes), tes coups, le 💡, la fin de donne, le menu, les règles
+// =====================================================================
+const alCanAct = () => AL.active && !AL.over && !AL.busy && alIsHuman(AL.turn);
+function alSay(t) { AL.log.push(t); if (AL.log.length > 6) AL.log.shift(); }
+function alMsgH(html, err = false) { const m = $('al-msg'); if (!m) return; m.innerHTML = `<div>${html}</div>`; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const alLog = () => AL.log.slice(-2).join('<br>');
+const AL_FIG = { 10: 'Valet', 11: 'Cavalière', 12: 'Roi' };
+const AL_EMO = { '3D': '🎩', '3C': '👒', '2D': '🏴‍☠️', '2C': '🐄' };          // Monsieur, Madame, le Borgne, la Vache
+const AL_COURT = { '3D': 'Monsieur', '3C': 'Madame', '2D': 'Borgne', '2C': 'Vache', '9C': 'Grand 9', '9D': 'Petit 9', '2B': 'Chêne', '2S': 'Écrit' };   // les noms écrits sur les cartes
+const alRkLbl = n => ({ 1: 'A', 10: 'V', 11: 'C', 12: 'R' })[n] || String(n);
+// une carte : rang et enseigne en haut à gauche, la force en haut à droite (1 = la plus forte), le nom des grandes cartes
+function alCardEl(c, cls = '') {
+    const d = document.createElement('div');
+    if (!c) { d.className = 'card back ' + cls; return d; }
+    d.dataset.id = c.id;
+    const f = alForce(c), nm = alNamed(c);
+    d.className = `card sc al s${c.s}${c.n >= 10 ? ' figc' : ''}${nm ? ' alnamed' : ''} ${cls}`;
+    d.innerHTML = `<div class="rk">${alRkLbl(c.n)}${SC_ICON[c.s]}</div><div class="mid">${AL_EMO[c.id] ? `<span class="alemo">${AL_EMO[c.id]}</span>` : SC_ICON[c.s]}</div>` +
+        (nm ? `<div class="fig alnm">${AL_COURT[c.id]}</div>` : c.n >= 10 ? `<div class="fig">${AL_FIG[c.n]}</div>` : c.n === 1 ? '<div class="fig">As</div>' : '') +
+        `<span class="alf f${f <= 8 ? 'h' : f <= 12 ? 'm' : 'b'}" title="Force ${f} (1 = la plus forte)">${f}</span>`;
+    d.title = `${ucf(alNom(c))} — force ${f}`;
+    return d;
+}
+const alCardH = (c, cls) => alCardEl(c, cls).outerHTML;
+// qui mène la donne : le plus de plis, à égalité le premier arrivé
+function alLeadNow() {
+    const max = Math.max(...AL.won);
+    if (!max) return -1;
+    const cnt = [0, 0, 0, 0];
+    for (const p of AL.order) { if (p < 0) continue; cnt[p]++; if (cnt[p] === max) return p; }
+    return -1;
+}
+function alSeatBox(p) {
+    const turn = AL.turn === p && !AL.over, n = AL.hands[p].length, lead = alLeadNow() === p;
+    const sg = AL.signes && alSignsSeen(p, 0), sgh = sg ? `<div class="alsig" title="${sg.k.map(alSignSens).join(', ')}">${sg.k.map(k => AL_SIGNS[k].emo).join('')}</div>` : '';
+    return `<div class="ropp alseat t${alTeam(p)}${turn ? ' turn' : ''}${lead ? ' lead' : ''}"><b>${alName(p)}</b>${p === 2 ? '<small> partenaire</small>' : ''}` +
+        `<div class="alplis">${AL.won[p]} pli${AL.won[p] > 1 ? 's' : ''}${lead ? ' 👑' : ''}</div><small>${n} carte${n > 1 ? 's' : ''}${p === AL.dealer ? ' · donne' : ''}</small>${sgh}` +
+        `<div class="alsaid">${AL.said[p] || '&nbsp;'}</div></div>`;
+}
+function alRender() {
+    if (!AL.active || !AL.hands.length) return;
+    $('al-stats').innerHTML = `<span class="chip">Vous ${AL.scores[0]} – ${AL.scores[1]} Eux</span><span class="chip">${AL.fin === 'points' ? `en ${AL.but} pts` : `donne ${Math.min(AL.donne + 1, Math.max(AL.but, AL.donne + 1))}/${AL.but}`}</span>`;
+    $('al-top').innerHTML = alSeatBox(2);
+    $('al-left').innerHTML = alSeatBox(1);
+    $('al-right').innerHTML = alSeatBox(3);
+    // la ligne d'information : qui mène la donne
+    const L = alLeadNow(), nT = AL.tricks.length, pourris = AL.order.filter(x => x < 0).length;
+    $('al-info').innerHTML = `Pli ${Math.min(nT + 1, nT + (AL.over ? 0 : 1))}${pourris ? ` · ${pourris} pourri${pourris > 1 ? 's' : ''}` : ''} · ` +
+        (L < 0 ? 'personne n\'a encore de pli' : `<b class="t${alTeam(L)}">${L === 0 ? 'tu mènes' : `${alName(L)} mène`}</b> avec ${AL.won[L]} pli${AL.won[L] > 1 ? 's' : ''}` +
+        `${[0, 1, 2, 3].some(q => q !== L && AL.won[q] === AL.won[L]) ? ' (1<sup>er</sup> arrivé)' : ''}`);
+    // le centre : le pli en cours (ou le dernier)
+    const cen = $('al-center');
+    const show = AL.trick.length ? AL.trick : AL.lastTrick ? AL.lastTrick.cards : [], done = !AL.trick.length && AL.lastTrick;
+    const b = AL.trick.length ? alBest(AL.trick) : null;
+    cen.innerHTML = '<div id="al-trick">' + [2, 1, 3, 0].map(p => {
+        const x = show.find(y => y.p === p);
+        const win = done ? AL.lastTrick.winner === p : b && b.p === p && AL.trick.length > 1;
+        const tie = b && b.p < 0 && x && alForce(x.c) === b.f;
+        return `<div class="alslot als${p}${done ? ' done' : ''}${win ? ' win' : ''}${tie ? ' tie' : ''}">${x ? alCardH(x.c, '') : '<div class="card alvide"></div>'}</div>`;
+    }).join('') + `<div class="alpli">${done ? (AL.lastTrick.winner < 0 ? 'pourri !' : `pli pour ${AL.lastTrick.winner === 0 ? 'toi' : alName(AL.lastTrick.winner)}`) : b && AL.trick.length > 1 ? (b.p < 0 ? 'pourri pour l\'instant' : `${b.p === 0 ? 'tu mènes le pli' : alName(b.p) + ' mène le pli'}`) : ''}</div></div>`;
+    // les choix
+    const acts = $('al-acts'), can = alCanAct();
+    acts.innerHTML = '';
+    if (can && AL.sel) {
+        const c = AL.hands[0].find(x => x.id === AL.sel);
+        if (c) acts.innerHTML = `<button class="act go" data-act="play">Jouer ${alNamed(c) || alNom(c, true)} <small>(force ${alForce(c)})</small></button><button class="act alt" data-act="clear">Rien</button>`;
+    }
+    $('al-hint').disabled = !can;
+    const sb = $('al-sig');
+    sb.hidden = !AL.signes;
+    sb.disabled = AL.over || AL.signs.some(e => e.p === 0);
+    // ta main, rangée par force
+    const h = $('al-hand'), H = AL.hands[0];
+    h.innerHTML = H.map(c => alCardH(c, AL.sel === c.id ? 'sel' : '')).join('');
+    const first = h.firstElementChild, cw = first ? first.getBoundingClientRect().width : 50, W = h.clientWidth - 12, n = H.length;
+    const step = n > 1 ? Math.min(cw + 4, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; el.style.zIndex = i + 1; });
+    const me = $('al-me'), mine = AL.signs.find(e => e.p === 0);
+    me.className = 'pname t0' + (AL.turn === 0 && !AL.over ? ' turn' : '') + (alLeadNow() === 0 ? ' lead' : '');
+    me.innerHTML = `${alName(0)} · ${AL.won[0]} pli${AL.won[0] > 1 ? 's' : ''}${alLeadNow() === 0 ? ' 👑' : ''}${AL.dealer === 0 ? ' · donne' : ''}${mine ? ` · tes signes ${mine.k.map(k => AL_SIGNS[k].emo).join('')}` : ''}`;
+}
+function alPrompt() {
+    const L = alLog();
+    let q = '';
+    if (alIsHuman(AL.turn) && !AL.over) {
+        const b = alBest(AL.trick);
+        if (!AL.trick.length) q = `<b>À toi d'entamer</b> : choisis une carte (n'importe laquelle), puis « Jouer ».`;
+        else q = `<b>À toi :</b> ${b.p < 0 ? `le pli est pourri pour l'instant (deux cartes de force ${b.f})` : `${b.p === 2 ? 'ton partenaire' : b.p === 0 ? 'tu' : alName(b.p)} mène avec ${alNom(AL.trick.find(x => x.p === b.p).c, true)} (force ${b.f})`}. Une carte plus forte (un plus petit numéro) prend le pli ; une carte de même force le pourrit.`;
+        if (AL.signes && !AL.signs.some(e => e.p === 0) && AL.tricks.length < 3) q += ' <small>(😉 en haut : faire tes signes à Nord)</small>';
+    }
+    alMsgH((L ? L + '<br>' : '') + q);
+    const m = $('al-msg');
+    if (m && m.scrollHeight > m.clientHeight + 2 && AL.log.length) alMsgH(AL.log[AL.log.length - 1] + (q ? '<br>' + q : ''));
+}
+function alKick() {
+    if (!AL.active || AL.over) return;
+    alRender(); alPrompt();
+    if (!alIsHuman(AL.turn)) setTimeout(alAiTurn, 0);
+}
+// après chaque carte : le message, le pli fini, la fin de la donne
+function alAfter(p, r) {
+    if (!r || !r.ok) { if (TEST) AL.errs.push('refusé : ' + (r && r.why)); return false; }
+    if (TEST && TEST.check) TEST.check(AL, r);
+    AL.said[p] = alNamed(r.c) || alNom(r.c, true);
+    const T = r.trick;
+    if (T) {
+        const cards = T.cards.map(x => `${x.p === 0 ? 'toi' : alName(x.p)} ${alNamed(x.c) || alNom(x.c, true)}`).join(', ');
+        if (T.winner < 0) alSay(`Pli pourri (${cards}) : deux cartes de force ${T.f} en tête, personne ne le gagne. ${T.leader === 0 ? 'Tu rejoues' : `${alName(T.leader)} rejoue`}.`);
+        else alSay(`${T.winner === 0 ? 'Tu gagnes' : `${alName(T.winner)} gagne`} le pli (${cards}) : ${AL.won[T.winner]} pli${AL.won[T.winner] > 1 ? 's' : ''}.`);
+        AL.said = ['', '', '', ''];
+    }
+    alSave();
+    if (AL.over) { alRender(); alMsgH(alLog()); setTimeout(alShowResult, TEST && !TEST.realtime ? 0 : 1200); }
+    return true;
+}
+async function alAiTurn() {
+    if (AL.aiRunning || !AL.active || AL.over || alIsHuman(AL.turn)) return;
+    const p = AL.turn, gen = AL.gen;
+    AL.aiRunning = AL.busy = true;
+    alRender();
+    try {
+        await alWait(!AL.trick.length && AL.lastTrick ? alSpeed() * 1.6 : alSpeed());     // le temps de voir le pli d'avant
+        if (HALTED || !AL.active || AL.over || gen !== AL.gen || AL.turn !== p) return;
+        const c = alAiCard(p);
+        AL.aiRunning = AL.busy = false;
+        alAfter(p, alPlay(p, c.id));
+    } finally { AL.aiRunning = AL.busy = false; }
+    alKick();
+}
+// --- Tes coups ---
+function alSelMsg() {
+    if (!alCanAct() || !AL.sel) { if (alCanAct()) alPrompt(); return; }
+    const c = AL.hands[0].find(x => x.id === AL.sel), b = alBest(AL.trick), f = alForce(c);
+    let t = `<b>${ucf(alNom(c))}</b> : force ${f}${f > 8 ? ` (comme ${AL_FORCE_NOM[f]})` : ''}. `;
+    if (b) t += f < b.f ? 'Elle prend la tête du pli.' : f === b.f ? (b.p === 2 ? '<b>Attention</b> : elle est égale à la carte de ton partenaire, elle pourrirait son pli !' : 'Elle est égale à la meilleure carte : le pli serait pourri.') : 'Elle est trop faible pour prendre le pli.';
+    alMsgH(t);
+}
+function alToggleSel(id) {
+    if (!alCanAct()) return;
+    AL.sel = AL.sel === id ? null : id;
+    alRender(); alSelMsg();
+}
+function alHumanPlay() {
+    if (!alCanAct() || !AL.sel) return;
+    const r = alPlay(0, AL.sel);
+    if (!r.ok) { alMsgH(r.why, true); return; }
+    AL.sel = null;
+    alAfter(0, r);
+    alKick();
+}
+function alHint() {
+    if (!alCanAct()) return;
+    const c = alAiCard(0);
+    AL.sel = c.id; alRender();
+    const b = alBest(AL.trick), f = alForce(c);
+    let why = !b ? (f <= 9 ? 'une forte carte pour faire le pli' : 'une petite carte : garde tes fortes pour plus tard') : f < b.f ? 'elle prend le pli' : f === b.f ? 'elle pourrit le pli adverse' : b.p === 2 ? 'ton partenaire mène : joue petit' : 'tu ne peux pas prendre utilement : joue petit';
+    alMsgH(`Indice : joue ${alNom(c)} (choisie) — ${why}.`);
+}
+// --- Les signes ---
+const alSignTxt = (p, ks) => ks.map(k => `${p === 0 ? AL_SIGNS[k].geste0 : AL_SIGNS[k].geste} ${AL_SIGNS[k].emo} (<i>${alSignSens(k)}</i>)`).join(', ');
+function alAiSigns() {
+    if (!AL.signes) return;
+    const parts = [];
+    for (const p of [2, 1, 3]) {
+        if (alIsHuman(p)) continue;
+        const e = alMakeSigns(p, alSignsOf(AL.hands[p]), true);
+        if (!e || alBots()) continue;
+        if (p === 2) parts.push(`${alName(2)} te fait signe : il ${alSignTxt(2, e.k)}`);
+        else if (e.seen[0]) parts.push(`tu as surpris ${alName(p)} : il ${alSignTxt(p, e.k)} !`);
+    }
+    if (alBots()) { const e = alMakeSigns(0, alSignsOf(AL.hands[0]), true); }
+    if (parts.length) { const t = parts.join(' ; '); alSay('👀 ' + ucf(t) + (t.endsWith('!') ? '' : '.')); }
+}
+async function alHumanSigns() {
+    if (!AL.signes || AL.over || AL.signs.some(e => e.p === 0)) return;
+    const ks = alSignsOf(AL.hands[0]);
+    const v = await modal(`<h3>Faire tes signes à ${alName(2)}</h3>
+        <p>Les signes disent toujours la vérité sur ta main. Coche ceux que tu veux faire :</p>
+        <div class="musigs">${ks.map((k, i) => `<label><input type="checkbox" data-sig="${i}" checked> <span class="e">${AL_SIGNS[k].emo}</span> Tu ${AL_SIGNS[k].geste0} : <b>${alSignSens(k)}</b></label>`).join('')}</div>
+        <p style="font-size:12px;color:#777">Attention : ${alName(1)} et ${alName(3)} peuvent te surprendre (une fois sur 4), et en profiter.</p>`,
+        [{ label: 'Faire ces signes', value: 'ok' }, { label: 'Annuler', value: 'no', sec: true }], 2);
+    if (v !== 'ok') return;
+    const chosen = [...$('box2').querySelectorAll('[data-sig]')].filter(x => x.checked).map(x => ks[+x.dataset.sig]);
+    if (!chosen.length || AL.over || AL.signs.some(e => e.p === 0)) return;
+    const e = alMakeSigns(0, chosen, false);
+    alSay(`👀 Tu ${alSignTxt(0, chosen)}.` + (e.seen[1] ? ` <b>Aïe : ${alName(Math.random() < 0.5 ? 1 : 3)} t'a vu faire !</b>` : ' Personne d\'autre n\'a rien vu.'));
+    alSave(); alRender(); alPrompt();
+}
+// --- Fin de donne, fin de partie ---
+async function alShowResult() {
+    const R = AL.result;
+    if (!R) return;
+    if (alBots()) {
+        hook('onAluetteDonne', R, AL);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (AL.partieOver) alNewPartie(); else alNewDonne(); } }, 0);
+        return;
+    }
+    const nous = R.team === 0;
+    const head = R.nul ? 'Personne n\'a fait de pli : la donne ne compte pas.' :
+        `${R.p === 0 ? 'Tu gagnes' : `${alName(R.p)} gagne`} la donne avec ${R.won[R.p]} pli${R.won[R.p] > 1 ? 's' : ''}${R.tieWith ? ` (à égalité avec ${R.tieWith.map(q => q === 0 ? 'toi' : alName(q)).join(' et ')}, mais ${R.p === 0 ? 'tu y étais arrivé' : 'il y était arrivé'} le premier)` : ''} : ` +
+        `${R.mord ? '<b>mordienne</b> ! ' : ''}${R.pts} point${R.pts > 1 ? 's' : ''} pour ${nous ? 'vous' : 'eux'}.`;
+    const plis = `<table class="sheet alplt"><tr>${[0, 1, 2, 3].map(p => `<th class="t${alTeam(p)}">${p === 0 ? 'Toi' : alName(p)}</th>`).join('')}</tr><tr>${R.won.map((w, p) => `<td${p === R.p ? ' class="alw"' : ''}>${w}</td>`).join('')}</tr></table>` +
+        `<p class="alleft">Les plis dans l'ordre : ${R.order.map(x => (x < 0 ? '<i>pourri</i>' : x === 0 ? 'toi' : alName(x))).join(' · ')}</p>`;
+    const rows = AL.history.map(h => `<tr><td>Donne ${h.donne}</td><td>${h.team === 0 ? h.pts + (h.mord ? ' <small>mordienne</small>' : '') : ''}</td><td>${h.team === 1 ? h.pts + (h.mord ? ' <small>mordienne</small>' : '') : ''}</td></tr>`).join('');
+    const sheet = `<table class="sheet"><tr><th></th><th class="t0">Vous</th><th class="t1">Eux</th></tr>${rows}<tr><td><b>Total</b></td><td><b>${AL.scores[0]}</b></td><td><b>${AL.scores[1]}</b></td></tr></table>`;
+    let fin = '', btns;
+    if (AL.partieOver) {
+        const w = AL.scores[0] > AL.scores[1] ? 0 : 1;
+        fin = `<div class="winner t${w}">${w === 0 ? `Vous gagnez la partie, ${AL.scores[0]} à ${AL.scores[1]} !` : `Ils gagnent la partie, ${AL.scores[1]} à ${AL.scores[0]}.`}</div>`;
+        btns = [{ label: 'Nouvelle partie', value: 'newp' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    } else btns = [{ label: 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    const tie = AL.fin !== 'points' && AL.donne >= AL.but && AL.scores[0] === AL.scores[1] && !AL.partieOver ? '<p class="alleft">Égalité après les donnes prévues : on joue une donne de plus.</p>' : '';
+    const v = await modal(`<div class="endgame"><div class="trophy">${R.nul ? '🤝' : nous ? '🐄' : '🎩'}</div><h3>Donne ${R.donne} terminée</h3>
+        <div class="winner${R.nul ? '' : nous ? ' t0' : ' t1'}">${head}</div>${plis}${fin}${sheet}${tie}
+        ${AL.partieOver ? '' : `<div class="next">${AL.dealer === 0 ? 'Tu donnes' : `${alName(AL.dealer)} donne`} ; ${alNext(AL.dealer) === 0 ? 'tu entames' : `${alName(alNext(AL.dealer))} entame`}.</div>`}</div>`, btns, 2);
+    if (v === 'next') alNewDonne();
+    else if (v === 'newp') alNewPartie();
+    else { alSave(); location.reload(); }
+}
+function alNewDonne(seed) {
+    AL.gen++;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (++AL.deals);
+    alNewDeal(seed);
+    AL.log = [];
+    alSay(`Donne ${AL.donne + 1} : ${AL.dealer === 0 ? 'tu donnes' : `${alName(AL.dealer)} donne`}, 9 cartes chacun ; ${alNext(AL.dealer) === 0 ? 'tu entames' : `${alName(alNext(AL.dealer))} entame`}.`);
+    alAiSigns();
+    alSave();
+    alKick();
+}
+function alNewPartie() {
+    Object.assign(AL, { scores: [0, 0], donne: 0, history: [], partieOver: false });
+    AL.dealer = TEST && TEST.alDealer !== undefined ? TEST.alDealer : Math.floor(Math.random() * 4);
+    alNewDonne();
+}
+async function alMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Parties, donnes, mordiennes</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'stats') {
+        const s = alStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques de l'Aluette</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Parties finies</td><td>${s.parties}</td><td></td></tr><tr><td>Gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.parties)}</td></tr>
+            <tr><td>Donnes jouées</td><td>${s.donnes}</td><td></td></tr><tr><td>Donnes gagnées par vous</td><td>${s.donnesGagnees}</td><td>${pc(s.donnesGagnees, s.donnes)}</td></tr>
+            <tr><td>Mordiennes</td><td>${s.mordiennes}</td><td></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les points repartent à 0 ?')) alNewPartie(); }
+    else if (v === 'home') { alSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function alStart(opts) {
+    AL.active = true;
+    $('aluette').hidden = false;
+    AL.errs = [];
+    const sv = opts.resume ? loadJSON('aluette_game', null) : null;
+    if (sv && sv.hands) {
+        Object.assign(AL, sv, { busy: false, aiRunning: false, sel: null });
+        alRender();
+        if (AL.over) { alShowResult(); return; }
+        alSay('Partie reprise.');
+        alKick();
+        return;
+    }
+    AL.fin = opts.fin === 'points' ? 'points' : 'donnes';
+    AL.but = 5;
+    AL.mordienne = opts.mordienne !== false;
+    AL.signes = opts.signes !== false;
+    alNewPartie();
+}
+
+// --- Les règles ---
+function alRulesHTML() {
+    const mini = c => alCardH(c, 'xs');
+    const C = (n, s) => ({ n, s, id: n + s });
+    const rows = [[1, [C(3, 'D')]], [2, [C(3, 'C')]], [3, [C(2, 'D')]], [4, [C(2, 'C')]], [5, [C(9, 'C')]], [6, [C(9, 'D')]], [7, [C(2, 'B')]], [8, [C(2, 'S')]],
+                  [9, AL_SUITS.map(s => C(1, s))], [10, AL_SUITS.map(s => C(12, s))], [11, AL_SUITS.map(s => C(11, s))], [12, AL_SUITS.map(s => C(10, s))],
+                  [13, [C(9, 'S'), C(9, 'B')]], [14, AL_SUITS.map(s => C(8, s))], [15, AL_SUITS.map(s => C(7, s))], [16, AL_SUITS.map(s => C(6, s))],
+                  [17, AL_SUITS.map(s => C(5, s))], [18, AL_SUITS.map(s => C(4, s))], [19, [C(3, 'S'), C(3, 'B')]]];
+    const ordre = rows.map(([f, L]) => `<tr><td><b>${f}</b></td><td>${f <= 8 ? `<b>${ucf(alNamed(L[0]))}</b> (${L[0].n} ${L[0].s === 'S' ? 'd\'' : 'de '}${AL_SN[L[0].s]})` : ucf(AL_FORCE_NOM[f])}</td><td><span class="almini">${L.map(mini).join('')}</span></td></tr>`).join('');
+    const sig = Object.keys(AL_SIGNS).map(k => `<tr><td>${AL_SIGNS[k].emo}</td><td>${ucf(alSignSens(k))}</td><td>${ucf(AL_SIGNS[k].geste)}</td></tr>`).join('');
+    const lex = [['Aluette', '« jeu de la Vache »', 'le jeu, d\'après le 2 de coupes, la Vache'], ['Pourri', 'le pli est gâché', 'deux cartes égales en tête : personne ne le gagne'],
+                 ['Mordienne', 'gagner sur la fin', 'faire les derniers plis à la suite, sans en avoir fait avant : 2 points'], ['Monsieur, Madame', 'les deux 3', 'de deniers et de coupes : les deux plus fortes'],
+                 ['Deux de chêne', 'le 2 de bâtons', 'le bâton est un gourdin de chêne'], ['Deux d\'écrit', 'le 2 d\'épées', 'on le signale en faisant mine d\'écrire']];
+    return `<h3>Règles : Aluette</h3>${originHTML('aluette')}
+    <h4>Le but</h4>
+    <p>Toi et Nord contre Ouest et Est. Pour gagner une donne, il faut qu'<b>un joueur de l'équipe fasse plus de plis que chacun des trois autres</b> (ce ne sont pas les plis de l'équipe qui comptent). À égalité, c'est celui qui est arrivé le premier à ce nombre de plis qui gagne. La donne rapporte 1 point à son équipe${AL.mordienne ? ', ou 2 avec la mordienne' : ''}. ${AL.fin === 'points' ? `La première équipe à ${AL.but} points gagne la partie.` : `Une partie : ${AL.but} donnes ; l'équipe qui a le plus de points gagne (à égalité, on joue une donne de plus).`}</p>
+    <h4>Les cartes et leur force</h4>
+    <p>48 cartes espagnoles : deniers, coupes, bâtons et épées ; As, 2 à 9, Valet, Cavalière, Roi. <b>La couleur ne compte pas</b>, sauf pour les 8 grandes cartes, qui ont leur nom. Le numéro en haut à droite de chaque carte est sa <b>force</b> : 1 est la plus forte, 19 la plus faible. Les cartes de même numéro sont égales.</p>
+    <table class="sheet alordre"><tr><th>Force</th><th>Cartes</th><th></th></tr>${ordre}</table>
+    <h4>Une donne</h4><ol style="padding-left:20px;margin:4px 0">
+        <li>Le donneur donne <b>9 cartes</b> à chacun, par 3. Les 12 cartes qui restent ne servent pas (personne ne les voit).</li>
+        <li>Le joueur à gauche du donneur entame. On joue <b>n'importe quelle carte</b> : pas besoin de suivre la couleur.</li>
+        <li><b>La carte la plus forte gagne le pli</b>, et son joueur entame le suivant.</li>
+        <li class="rappel">Si deux cartes égales sont en tête (deux As, par exemple), le pli est <b>« pourri »</b> : personne ne le gagne, et celui qui avait entamé rejoue. On peut pourrir exprès un pli que l'autre équipe allait gagner !</li>
+        <li>Après les 9 cartes, le joueur qui a le plus de plis gagne la donne pour son équipe.${AL.mordienne ? ' S\'il a fait tous ses plis à la fin, à la suite, sans en avoir fait avant, c\'est la <b>mordienne</b> : 2 points.' : ''}</li>
+        <li>La donne passe à gauche.</li></ol>
+    <h4>Jouer en équipe</h4><ul>
+        <li>Comme seul compte le meilleur joueur, les partenaires ne doivent pas se voler les plis : quand ton partenaire mène le pli, joue petit (et surtout pas une carte égale à la sienne : tu pourrirais son pli).</li>
+        <li>Celui des deux qui a le meilleur jeu prend les plis ; l'autre l'aide : il prend à sa place un pli que l'autre équipe allait gagner, ou il le pourrit.</li></ul>
+    ${AL.signes ? `<h4>Les signes</h4>
+    <p>À l'Aluette, les partenaires se montrent leurs grandes cartes par des <b>mimiques</b> : c'est permis, le code est le même pour tous, et les signes disent toujours la vérité. Tout l'art est de les faire sans être vu de l'autre équipe. Les signes de ${alName(2)} s'affichent dans sa case ; les tiens se font avec le bouton 😉 en haut. Une fois sur 4, l'autre équipe surprend des signes, et en profite.</p>
+    <table class="sheet alsigs"><tr><th></th><th>Carte</th><th>Le signe</th></tr>${sig}</table>` : ''}
+    <h4>Les mots de l'Aluette</h4>
+    <table class="sheet mulex"><tr><th>On dit</th><th>Ça veut dire</th><th>Et alors ?</th></tr>${lex.map(([a, b, c]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join('')}</table>
+    <h4>Sur cet écran</h4><ul>
+        <li>Dans la case de chaque joueur : ses plis (👑 : celui qui mène la donne), ses cartes, et les signes qu'on a vus.</li>
+        <li>Touche une carte pour la choisir (elle monte), puis « Jouer ». Le message te dit si elle prend le pli, si elle est trop faible, ou si elle le pourrirait.</li></ul>`;
+}
+
+// --- Les touches ---
+$('al-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el && el.dataset.id) alToggleSel(el.dataset.id); });
+$('al-acts').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.act === 'clear') { AL.sel = null; alRender(); alPrompt(); return; }
+    if (b.dataset.act === 'play') alHumanPlay();
+});
+$('al-sig').addEventListener('click', alHumanSigns);
+$('al-hint').addEventListener('click', alHint);
+$('al-rules').addEventListener('click', () => showHelp(alRulesHTML()));
+$('al-menu').addEventListener('click', alMenu);
+window.addEventListener('resize', () => { if (AL.active) alRender(); });
+document.addEventListener('visibilitychange', () => { if (AL.active) alSave(); });
+window.aluette = { AL, alPlay, alAiCard, alForce, alBest, alRender, alToggleSel, alHumanPlay, alHint, alNewDonne, alNewPartie, alDealWinner };
+// Aluette : sa carte d'identité (nom, famille, origine…), ses réglages, et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'aluette',
+    pays: 'France (Vendée, Bretagne)',
+    nom: 'Aluette',
+    famille: 'plis',
+    sous: 'à 4, par équipes, signes',
+    desc: 'Le « jeu de la Vache » : 48 cartes espagnoles, un ordre des cartes bien à lui (Monsieur, Madame, le Borgne, la Vache…), et des mimiques entre partenaires. La couleur ne compte pas : la plus forte carte prend le pli, deux cartes égales le « pourrissent ».',
+    origine: `L'Aluette se joue en Vendée et sur les côtes de Bretagne, avec un jeu de 48 cartes espagnoles aux dessins particuliers ; on le connaît depuis le XVI<sup>e</sup> siècle au moins. On l'appelle aussi « la Vache », d'après la vache dessinée sur le 2 de coupes. Les partenaires ont le droit de se faire des mimiques (lever les yeux, cligner de l'œil, faire la moue…) pour se montrer leurs grandes cartes. Sa parenté avec le <i>truc</i> espagnol fait penser qu'il est venu d'Espagne avec les marchands.`,
+    actif: () => AL.active,
+    enregistrer: () => alSave(),
+    partie: () => { const s = loadJSON('aluette_game', null); return s && s.hands && !s.partieOver ? s : null; },
+    reprise: s => `Reprendre l'Aluette · donne ${s.donne + (s.over ? 0 : 1)} · Vous ${s.scores[0]} – ${s.scores[1]} Eux`,
+    enregistree: s => `Aluette enregistrée : vous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>, donne ${s.donne + (s.over ? 0 : 1)}.`,
+    reprendre: () => alStart({ resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Aluette : la partie', cle: 'alFin', choix: [['donnes', '5 donnes<br><small style="font-weight:500">règle de Pagat</small>'], ['points', 'La 1<sup>re</sup> équipe à 5 points']], defaut: 'donnes' },
+            TON_NOM,
+            { titre: 'Mordienne (gagner en faisant les derniers plis, sans en avoir fait avant)', cle: 'alMord', choix: [[true, '2 points'], [false, 'Comme une donne normale']], defaut: true },
+            { titre: 'Les signes entre partenaires', cle: 'alSig', choix: [[true, 'Avec les signes'], [false, 'Sans']], defaut: true },
+            VITESSE,
+        ],
+        texte: o => `Toi et ton partenaire (Nord) contre Ouest et Est, 9 cartes chacun. La couleur ne compte pas : la plus forte carte prend le pli (le numéro en coin : 1 = Monsieur, la plus forte). ` +
+            `Le joueur qui fait le plus de plis gagne la donne pour son équipe${o.alMord ? ' (2 points avec la mordienne)' : ''}. ${o.alFin === 'points' ? 'Partie en 5 points.' : 'Partie en 5 donnes.'}` +
+            (() => { const s = alStats(); return s.parties ? `<br><small>Parties : ${s.gagnees} gagnée${s.gagnees > 1 ? 's' : ''} sur ${s.parties}.</small>` : ''; })(),
+    }],
+    lancer: o => alStart({ fin: o.alFin, mordienne: o.alMord, signes: o.alSig }),
+    regles: o => avecTemp(AL, { fin: o.alFin, but: 5, mordienne: o.alMord, signes: o.alSig }, alRulesHTML),
+    test: T => alStart({ fin: T.fin || 'donnes', mordienne: T.mordienne !== false, signes: T.signes !== false }),
+});
+// =====================================================================
 // MUS (Pays basque) : 4 joueurs, toi (Sud) et ton partenaire Nord contre Ouest et Est ; 40 cartes espagnoles, 4 cartes chacun, pas de levées.
 // On peut changer des cartes (le « mus ») tant que tout le monde est d'accord ; puis on mise sur 4 coups, dans l'ordre :
 //   la Grande (les plus hautes cartes), la Petite (les plus basses), les Paires, le Jeu (31 ou plus ; sinon le Point : le plus près de 30).
@@ -16032,6 +16906,707 @@ declareJeu({
     test: T => cnStart({ n: T.n || 4, goal: T.goal || 5000, ask: T.ask }),
 });
 // =====================================================================
+// DURAK (Russie) — le « Podkidnoy Durak » (l'idiot, avec ajout), règles de Pagat.
+// 36 cartes (de l'As au 6), 6 cartes chacun ; la carte retournée sous la pioche donne l'atout (« kozyr »).
+// Places : 0 Sud (toi), puis vers la gauche : à 2 : 1 Nord ; à 3 : 1 Ouest, 2 Est ; à 4 : 1 Ouest, 2 Nord, 3 Est.
+// On attaque le joueur à sa gauche (le suivant). À 4 en équipes : toi et Nord contre Ouest et Est.
+// Un tour (« bout ») : l'attaquant pose une carte (ou plusieurs de même valeur) ; le défenseur bat chaque carte
+// (plus forte dans la même couleur, ou un atout ; un atout ne se bat qu'avec un atout plus fort) ou ramasse tout.
+// Quand tout est battu, les attaquants peuvent ajouter des cartes de même valeur qu'une carte sur la table
+// (6 cartes d'attaque au plus, et pas plus que le défenseur n'en avait). Le dernier à garder des cartes est le durak.
+// =====================================================================
+const DR = {
+    active: false, n: 3, teams: false, hands: [], talon: [], trump: null, bito: 0, table: [], att: -1, def: -1,
+    phase: 'attack', turn: -1, order: [], oi: 0, np: 0, limit: 6, joined: [], dealer: -1, first: true,
+    losses: [], draws: 0, parties: 0, history: [], over: false, result: null, said: [], log: [], seen: [],
+    out: [], knownAll: [], journal: [], lastBout: null,
+    sel: [], busy: false, aiRunning: false, gen: 0, deals: 0, errs: [],
+};
+const DR_RANKS = ['6', '7', '8', '9', '10', 'V', 'D', 'R', 'A'];          // du plus faible au plus fort
+const DR_SEATS = { 2: ['', 'Nord'], 3: ['', 'Ouest', 'Est'], 4: ['', 'Ouest', 'Nord', 'Est'] };
+const drV = c => DR_RANKS.indexOf(c.r);
+const drTr = c => c.s === DR.trump.s;                                      // un atout
+const drBeats = (d, a) => (d.s === a.s && drV(d) > drV(a)) || (drTr(d) && !drTr(a));
+const drTeam = p => (DR.teams ? p % 2 : p);
+const drPart = p => (p + 2) % 4;
+const drOpp = (p, q) => drTeam(p) !== drTeam(q);
+const drIn = p => DR.hands[p].length > 0 || DR.talon.length > 0;          // encore en jeu
+const drName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, DR_SEATS[DR.n][p]));
+const drLe = p => (p === 0 ? 'tu' : drName(p));
+const drCn = c => cname(c);
+const drList = cards => cards.map(drCn).join(' ');
+const drBots = () => !!(TEST && TEST.drBots);
+const drIsHuman = p => p === 0 && !drBots();
+const drSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const drWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const drRk = r => ({ V: 'Valet', D: 'Dame', R: 'Roi', A: 'As' })[r] || r;
+const drRks = r => ({ V: 'Valets', D: 'Dames', R: 'Rois', A: 'As' })[r] || r;
+// la main rangée : par couleur (les atouts à droite), puis par valeur
+function drSort(H) {
+    const so = s => (s === DR.trump.s ? 9 : SUITS.indexOf(s));
+    return H.sort((a, b) => so(a.s) - so(b.s) || drV(a) - drV(b));
+}
+// le joueur suivant encore en jeu (à 4 en équipes, un joueur sorti est remplacé par son partenaire)
+function drNext(p) {
+    for (let k = 1; k <= DR.n; k++) {
+        const q = (p + k) % DR.n;
+        if (drIn(q)) return q;
+        if (DR.teams && drIn(drPart(q)) && drPart(q) !== p && drOpp(p, drPart(q))) return drPart(q);
+    }
+    return -1;
+}
+// les rangs présents sur la table (attaques et défenses) : on ne peut ajouter que ceux-là
+const drTableRanks = () => new Set(DR.table.flatMap(x => (x.d ? [x.a.r, x.d.r] : [x.a.r])));
+const drRoom = () => DR.limit - DR.table.length;                           // combien de cartes d'attaque on peut encore poser
+// ce que p peut ajouter maintenant (cartes de sa main dont le rang est sur la table)
+const drCanAdd = p => (drRoom() > 0 && DR.hands[p].length ? DR.hands[p].filter(c => drTableRanks().has(c.r)) : []);
+
+// --- La donne ---
+function drDeck(rnd) {
+    const deck = [];
+    for (const s of SUITS) for (const r of DR_RANKS) deck.push({ r, s, id: r + s });
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    return deck;
+}
+function drNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random, deck = drDeck(rnd);
+    if (DR.dealer < 0) DR.dealer = DR.n - 1;
+    DR.hands = Array.from({ length: DR.n }, () => []);
+    for (let k = 0; k < 6; k++) for (let i = 1; i <= DR.n; i++) DR.hands[(DR.dealer + i) % DR.n].push(deck.pop());
+    DR.trump = deck.pop();                                                  // retournée : elle donne l'atout, et sera la dernière carte piochée
+    DR.talon = [DR.trump].concat(deck);                                     // talon[0] : la carte retournée ; on pioche par la fin
+    DR.hands.forEach(drSort);
+    Object.assign(DR, { bito: 0, table: [], over: false, result: null, said: Array(DR.n).fill(''), seen: [], sel: [],
+                        out: [], knownAll: Array.from({ length: DR.n }, () => []), journal: [], lastBout: null });
+    // qui attaque : à la première donne, celui qui a le plus petit atout ; ensuite, le joueur à gauche du donneur
+    let a = (DR.dealer + 1) % DR.n;
+    if (DR.first) {
+        let best = null;
+        DR.hands.forEach((H, p) => H.filter(drTr).forEach(c => { if (!best || drV(c) < drV(best.c)) best = { p, c }; }));
+        if (best) { a = best.p; DR.lowest = best; } else DR.lowest = null;
+    } else DR.lowest = null;
+    drStartBout(a);
+}
+// --- Un tour d'attaque (« bout ») ---
+function drStartBout(a) {
+    DR.att = a; DR.def = drNext(a);
+    DR.table = []; DR.joined = [a]; DR.oi = 0; DR.np = 0;
+    DR.limit = Math.min(6, DR.hands[DR.def].length);
+    // l'ordre pour ajouter : l'attaquant d'abord, puis les autres adversaires du défenseur, en partant de sa gauche
+    DR.order = [a];
+    for (let k = 1; k < DR.n; k++) {
+        const q = (DR.def + k) % DR.n;
+        if (q !== a && q !== DR.def && drOpp(q, DR.def) && DR.hands[q].length && !DR.order.includes(q)) DR.order.push(q);
+    }
+    DR.phase = 'attack'; DR.turn = a;
+}
+// l'attaque d'ouverture : une carte, ou plusieurs de même valeur
+function drAttackCheck(p, ids) {
+    if (DR.phase !== 'attack' || DR.turn !== p) return 'Ce n\'est pas à toi d\'attaquer.';
+    const cards = ids.map(id => DR.hands[p].find(c => c.id === id));
+    if (!cards.length || cards.some(c => !c)) return 'Choisis d\'abord une carte (ou plusieurs de même valeur) dans ta main.';
+    if (cards.some(c => c.r !== cards[0].r)) return 'Pour attaquer avec plusieurs cartes, il faut qu\'elles aient la même valeur (deux 7, trois Dames…).';
+    if (cards.length > DR.limit) return `${ucf(drName(DR.def))} n'a que ${DR.hands[DR.def].length} carte${DR.hands[DR.def].length > 1 ? 's' : ''} : tu ne peux pas attaquer avec plus de ${DR.limit} carte${DR.limit > 1 ? 's' : ''}.`;
+    return '';
+}
+function drAttack(p, ids) {
+    const why = drAttackCheck(p, ids);
+    if (why) return { ok: false, why };
+    const cards = ids.map(id => DR.hands[p].find(c => c.id === id));
+    DR.hands[p] = DR.hands[p].filter(c => !ids.includes(c.id));
+    cards.forEach(c => DR.table.push({ a: c, d: null, by: p }));
+    DR.seen.push(...cards.map(c => c.id));
+    DR.phase = 'defend'; DR.turn = DR.def;
+    return { ok: true, cards };
+}
+// le défenseur bat la carte d'attaque n° i avec sa carte id
+function drBeatCheck(p, id, i) {
+    if (DR.phase !== 'defend' || DR.turn !== p) return 'Ce n\'est pas à toi de te défendre.';
+    const c = DR.hands[p].find(x => x.id === id), x = DR.table[i];
+    if (!c) return 'Choisis d\'abord une carte de ta main.';
+    if (!x || x.d) return 'Cette carte est déjà battue.';
+    if (!drBeats(c, x.a)) {
+        if (drTr(x.a)) return `Le ${drCn(x.a)} est un atout : il ne se bat qu'avec un atout plus fort.`;
+        if (c.s === x.a.s) return `Le ${drCn(c)} est plus faible que le ${drCn(x.a)} : il faut une carte plus forte de la même couleur, ou un atout.`;
+        return `Le ${drCn(c)} n'est ni de la même couleur que le ${drCn(x.a)}, ni un atout : il ne peut pas le battre.`;
+    }
+    return '';
+}
+function drBeat(p, id, i) {
+    const why = drBeatCheck(p, id, i);
+    if (why) return { ok: false, why };
+    const c = DR.hands[p].find(x => x.id === id);
+    DR.hands[p] = DR.hands[p].filter(x => x.id !== id);
+    DR.table[i].d = c;
+    DR.seen.push(c.id);
+    const r = { ok: true, card: c, on: DR.table[i].a };
+    if (DR.table.every(x => x.d)) {
+        if (!DR.hands[p].length || drRoom() <= 0) { r.end = drEndBout(true); return r; }   // plus rien à ajouter : c'est battu
+        DR.phase = 'throw'; DR.oi = 0; DR.np = 0;
+        r.end = drNextThrower();
+    }
+    return r;
+}
+// le défenseur ramasse : les attaquants peuvent encore ajouter des cartes (chacun une fois), puis il prend tout
+function drPickup(p) {
+    if (DR.phase !== 'defend' || DR.turn !== p) return { ok: false };
+    DR.phase = 'pickup'; DR.oi = 0; DR.np = 0;
+    return { ok: true, end: drNextThrower() };
+}
+// à qui d'ajouter ? on saute ceux qui n'ont rien à ajouter ; null quand tout le monde a passé (le tour se finit)
+function drNextThrower() {
+    const L = DR.order.length;
+    if (DR.phase === 'pickup') {
+        while (DR.oi < L && !drCanAdd(DR.order[DR.oi]).length) DR.oi++;
+        if (DR.oi >= L || drRoom() <= 0) return drEndBout(false);
+        DR.turn = DR.order[DR.oi];
+        return null;
+    }
+    while (DR.np < L) {
+        const q = DR.order[DR.oi % L];
+        if (drCanAdd(q).length) { DR.turn = q; return null; }
+        DR.np++; DR.oi++;
+    }
+    return drEndBout(true);
+}
+function drThrowCheck(p, ids) {
+    if ((DR.phase !== 'throw' && DR.phase !== 'pickup') || DR.turn !== p) return 'Ce n\'est pas à toi d\'ajouter des cartes.';
+    const cards = ids.map(id => DR.hands[p].find(c => c.id === id)), R = drTableRanks();
+    if (!cards.length || cards.some(c => !c)) return 'Choisis d\'abord les cartes à ajouter.';
+    const bad = cards.find(c => !R.has(c.r));
+    if (bad) return `On ne peut ajouter que des cartes de même valeur qu'une carte sur la table (${[...R].map(drRk).join(', ')}) : pas le ${drCn(bad)}.`;
+    if (cards.length > drRoom()) return `Il ne reste de la place que pour ${drRoom()} carte${drRoom() > 1 ? 's' : ''} (6 cartes d'attaque au plus, et pas plus que ${drName(DR.def)} n'en avait).`;
+    return '';
+}
+function drThrow(p, ids) {
+    const why = drThrowCheck(p, ids);
+    if (why) return { ok: false, why };
+    const cards = ids.map(id => DR.hands[p].find(c => c.id === id));
+    DR.hands[p] = DR.hands[p].filter(c => !ids.includes(c.id));
+    cards.forEach(c => DR.table.push({ a: c, d: null, by: p }));
+    DR.seen.push(...cards.map(c => c.id));
+    if (!DR.joined.includes(p)) DR.joined.push(p);
+    const r = { ok: true, cards };
+    if (DR.phase === 'pickup') { DR.oi++; r.end = drNextThrower(); }
+    else { DR.phase = 'defend'; DR.turn = DR.def; DR.oi = 0; DR.np = 0; }
+    return r;
+}
+function drPass(p) {
+    if ((DR.phase !== 'throw' && DR.phase !== 'pickup') || DR.turn !== p) return { ok: false };
+    DR.oi++;
+    if (DR.phase === 'throw') DR.np++;
+    return { ok: true, end: drNextThrower() };
+}
+// --- La fin d'un tour : « bito » (c'est battu : les cartes sortent du jeu) ou le défenseur ramasse ; puis on repioche ---
+function drEndBout(success) {
+    const att = DR.att, def = DR.def, cards = DR.table.flatMap(x => (x.d ? [x.a, x.d] : [x.a]));
+    const res = { success, att, def, n: cards.length, cards, pairs: DR.table.map(x => ({ a: x.a, d: x.d || null })) };
+    if (success) { DR.bito += cards.length; DR.out.push(...cards); }            // les cartes sorties du jeu : chacun peut s'en souvenir
+    else { DR.hands[def].push(...cards); drSort(DR.hands[def]); DR.knownAll[def].push(...cards.map(c => c.id)); }   // ramassées devant tout le monde
+    const trumpLeft = DR.talon.length > 0;
+    DR.table = [];
+    // on repioche jusqu'à 6 : l'attaquant d'abord, puis les autres dans le sens du jeu, le défenseur en dernier
+    const qui = [att];
+    for (let k = 1; k < DR.n; k++) { const q = (att + k) % DR.n; if (q !== def) qui.push(q); }
+    qui.push(def);
+    res.drawn = qui.map(q => { let k = 0; while (DR.hands[q].length < 6 && DR.talon.length) { DR.hands[q].push(DR.talon.pop()); k++; } if (k) drSort(DR.hands[q]); return k; });
+    res.drawOrder = qui;
+    if (trumpLeft && !DR.talon.length) { const w = DR.hands.findIndex(H => H.some(c => c.id === DR.trump.id)); if (w >= 0) { DR.knownAll[w].push(DR.trump.id); res.trumpTo = w; } }   // qui a pris l'atout retourné
+    // la fin de la donne ?
+    const end = drCheckEnd();
+    if (end) { res.fin = end; return res; }
+    // qui attaque ensuite : le défenseur s'il s'est défendu ; sinon le joueur à sa gauche
+    const nxt = success ? (DR.hands[def].length ? def : drNext(def)) : drNext(def);
+    drStartBout(nxt);
+    res.next = nxt;
+    return res;
+}
+// la donne est finie quand il ne reste qu'un joueur (ou qu'une équipe) avec des cartes, la pioche vide
+function drCheckEnd() {
+    if (DR.talon.length) return null;
+    const left = [...Array(DR.n).keys()].filter(p => DR.hands[p].length);
+    if (DR.teams) {
+        const tl = [...new Set(left.map(drTeam))];
+        if (tl.length > 1) return null;
+        return drFinishDeal(tl.length ? { team: tl[0], p: left[left.length - 1] } : { draw: true });
+    }
+    if (left.length > 1) return null;
+    return drFinishDeal(left.length ? { p: left[0] } : { draw: true });
+}
+function drFinishDeal(R) {
+    DR.over = true; DR.phase = 'end'; DR.turn = -1; DR.gen++;
+    DR.parties++;
+    if (R.draw) DR.draws++;
+    else if (DR.teams) DR.losses[R.team]++;                               // en équipes : un compte par équipe
+    else DR.losses[R.p]++;
+    R.left = R.draw ? [] : DR.hands.map((H, p) => (H.length ? { p, cards: H.slice() } : null)).filter(Boolean);
+    DR.result = R;
+    DR.history.push({ n: DR.parties, draw: !!R.draw, p: R.p, team: R.team });
+    // le perdant donne la donne suivante (match nul : le même donneur) ; ensuite, on attaque à gauche du donneur
+    if (!R.draw) DR.dealer = R.p;
+    DR.first = false;
+    if (!drBots()) drStat(s => { s.parties++; if (R.draw) s.nulles++; else if (DR.teams ? R.team === 0 : R.p === 0) s.perdues++; });
+    return R;
+}
+// --- Enregistrement, statistiques ---
+const DR_SAVE = ['n', 'teams', 'hands', 'talon', 'trump', 'bito', 'table', 'att', 'def', 'phase', 'turn', 'order', 'oi', 'np', 'limit', 'joined', 'dealer', 'first',
+                 'losses', 'draws', 'parties', 'history', 'over', 'result', 'said', 'log', 'seen', 'lowest', 'out', 'knownAll', 'journal', 'lastBout'];
+function drSave() {
+    if (drBots() || (TEST && !TEST.drSave)) return;
+    const o = {};
+    DR_SAVE.forEach(k => { o[k] = DR[k]; });
+    saveJSON('durak_game', o);
+}
+function drStats() { return Object.assign({ parties: 0, perdues: 0, nulles: 0 }, loadJSON('durak_stats', {})); }
+function drStat(fn) { const s = drStats(); fn(s); if (!(TEST && !TEST.drSave)) saveJSON('durak_stats', s); }
+// =====================================================================
+// DURAK : l'ordinateur (et le 💡)
+// Il attaque avec ses plus petites cartes (plusieurs de même valeur quand il peut), garde ses atouts,
+// ajoute des petites cartes pour faire craquer le défenseur, se défend avec les cartes les moins chères,
+// et ramasse plutôt que de gâcher un gros atout sur de petites cartes en début de donne.
+// =====================================================================
+const drKeep = c => drV(c) + (drTr(c) ? 12 : 0);                 // ce que vaut une carte à garder
+// l'attaque d'ouverture → ids
+function drAiAttack(p) {
+    const H = DR.hands[p], fin = !DR.talon.length, by = {};
+    H.forEach(c => (by[c.r] = by[c.r] || []).push(c));
+    let best = null, bs = Infinity;
+    for (const r of Object.keys(by)) {
+        const g = by[r].filter(c => !drTr(c) || fin).sort((a, b) => drKeep(a) - drKeep(b)).slice(0, DR.limit);
+        if (!g.length) continue;
+        const s = g.reduce((t, c) => t + drKeep(c), 0) / g.length - (g.length - 1) * (fin ? 3 : 1.5);
+        if (s < bs) { bs = s; best = g; }
+    }
+    if (!best) best = [H.slice().sort((a, b) => drKeep(a) - drKeep(b))[0]];   // que des atouts : le plus petit
+    return best.map(c => c.id);
+}
+// ajouter des cartes (pendant le tour, ou quand le défenseur ramasse) → ids (vide : on passe)
+function drAiThrow(p) {
+    const cand = drCanAdd(p), fin = !DR.talon.length, pick = DR.phase === 'pickup';
+    const maxV = fin ? 8 : DR.talon.length <= 8 ? 5 : 4;            // jusqu'au 10 en début de donne, jusqu'au Roi vers la fin
+    let ok = cand.filter(c => !drTr(c) && drV(c) <= maxV);
+    if (fin && cand.length >= DR.hands[p].length) ok = cand;        // à la fin : tout donner si ça vide la main
+    if (!pick && !fin && DR.hands[DR.def].length > 4 && ok.length && drV(ok[0]) > 3) ok = ok.filter(c => drV(c) <= 3);
+    return ok.sort((a, b) => drKeep(a) - drKeep(b)).slice(0, drRoom()).map(c => c.id);
+}
+// la défense : une façon de battre toutes les cartes pas encore battues, avec les cartes les moins chères → [{ id, i, c }] ou null
+function drAiDefendPlan(p) {
+    const un = DR.table.map((x, i) => ({ a: x.a, i, d: x.d })).filter(o => !o.d)
+        .sort((A, B) => drTr(B.a) - drTr(A.a) || drV(B.a) - drV(A.a));   // les plus dures d'abord
+    const H = DR.hands[p], used = new Set(), moves = [];
+    const go = k => {
+        if (k === un.length) return true;
+        const opts = H.filter(c => !used.has(c.id) && drBeats(c, un[k].a)).sort((a, b) => drKeep(a) - drKeep(b));
+        for (const c of opts) {
+            used.add(c.id); moves.push({ id: c.id, i: un[k].i, c });
+            if (go(k + 1)) return true;
+            used.delete(c.id); moves.pop();
+        }
+        return false;
+    };
+    return go(0) ? moves : null;
+}
+// se défendre (le prochain coup) ou ramasser (null)
+function drAiDefend(p) {
+    const plan = drAiDefendPlan(p);
+    if (!plan) return null;
+    // en début de donne, ramasser de petites cartes vaut mieux que gâcher un gros atout
+    const gros = plan.filter(m => drTr(m.c) && drV(m.c) >= 5).length;          // atouts du Valet à l'As
+    const petites = DR.table.every(x => !drTr(x.a) && drV(x.a) <= 3);          // jusqu'au 9
+    if (DR.talon.length >= 10 && gros && petites && DR.table.length <= 2) return null;
+    return plan;
+}
+// =====================================================================
+// DURAK : l'écran (les joueurs, la pioche et l'atout, les paires sur la table, ta main), tes coups, le 💡, le menu, les règles
+// =====================================================================
+const drCanAct = () => DR.active && !DR.over && !DR.busy && drIsHuman(DR.turn);
+function drSay(t) { DR.log.push(t); if (DR.log.length > 6) DR.log.shift(); (DR.journal = DR.journal || []).push(t); }
+function drMsgH(html, err = false) { const m = $('dr-msg'); if (!m) return; m.innerHTML = `<div>${html}</div>`; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }   // place fixe : le plus récent en bas
+const drLog = () => DR.log.slice(-2).join('<br>');
+const drRole = p => (DR.over ? '' : p === DR.att ? 'attaque' : p === DR.def ? 'se défend' : DR.order.includes(p) ? 'peut ajouter' : '');
+const drDebut = () => DR.talon.length === 36 - 6 * DR.n && DR.hands.every(H => H.length === 6) && !DR.table.length;   // avant le premier tour de la donne
+const drTrTxt = () => `${SUI(DR.trump.s)} ${SUIT_NAME[DR.trump.s]}`;
+
+// --- Affichage ---
+function drSeat(p) {
+    const n = DR.hands[p].length, r = drRole(p), out = !n && !DR.talon.length;
+    return `<div class="ropp dropp t${drTeam(p)}${DR.turn === p && !DR.over ? ' turn' : ''}${out ? ' sorti' : ''}"><b>${drName(p)}</b>${DR.teams && p === 2 ? ' <small>partenaire</small>' : ''}<br>` +
+           `${out ? 'sorti 🎉' : `${n} carte${n > 1 ? 's' : ''}`}${r ? `<div class="drrole ${r === 'attaque' ? 'att' : r === 'se défend' ? 'def' : ''}">${r}</div>` : '<div class="drrole"> </div>'}` +
+           `<div class="drsaid">${DR.said[p] || '·'}</div></div>`;
+}
+function drRender() {
+    if (!DR.active || !DR.hands.length) return;
+    // le compte : combien de fois chacun a été le dourak
+    $('dr-stats').innerHTML = `<span class="chip drchip" title="Combien de fois chacun a été le dourak">🤡 ${DR.teams ? `<span class="t0">vous</span> ${DR.losses[0]} · <span class="t1">eux</span> ${DR.losses[1]}`
+        : DR.losses.map((x, p) => `${p ? aiSh(p, DR_SEATS[DR.n][p]) : 'toi'} ${x}`).join(' · ')}</span>`;
+    $('dr-opps').innerHTML = [...Array(DR.n).keys()].slice(1).map(drSeat).join('');
+    // la pioche, l'atout retourné (dessous, de travers), les cartes sorties du jeu
+    const T = DR.talon.length;
+    $('dr-deck').innerHTML = `<div class="drtalon">${T > 1 ? '<div class="card back"></div>' : ''}${T ? rmCardEl(DR.trump, 'drtrump').outerHTML : ''}${T > 1 ? `<div class="cnt">${T}</div>` : ''}</div>` +
+        `<div class="drlbl">${T ? `Pioche : ${T}${T === 1 ? ' (l\'atout)' : ''}` : 'Pioche vide'}<br><b>Atout</b> <span class="drkoz">${drTrTxt()}</span></div>` +
+        `<button class="drout" title="Les cartes sorties du jeu, et celles qu'on sait chez les autres">Sorties ${DR.bito} ▸</button>`;
+    // la table : chaque carte d'attaque, et dessus la carte qui la bat
+    const def0 = drCanAct() && DR.phase === 'defend', s0 = DR.sel.length === 1 ? DR.hands[0].find(c => c.id === DR.sel[0]) : null;
+    const LB = !DR.table.length && DR.lastBout && !DR.over ? DR.lastBout : null;
+    $('dr-table').innerHTML = DR.table.length ? DR.table.map((x, i) => `<div class="drpair${!x.d ? ' libre' : ''}${def0 && !x.d && s0 && drBeats(s0, x.a) ? ' cible' : ''}" data-i="${i}">` +
+        rmCardEl(x.a, 'dra').outerHTML + (x.d ? rmCardEl(x.d, 'drd').outerHTML : '') + '</div>').join('')
+        : LB ? `<div class="drlast"><div class="drlastt">${LB.success ? 'Le tour d\'avant : c\'est battu (« bito »), ces cartes sont sorties' : `Le tour d'avant : ${LB.def === 0 ? 'tu as ramassé' : `${drName(LB.def)} a ramassé`}`}</div>` +
+              LB.pairs.map(x => '<div class="drpair">' + rmCardEl(x.a, 'dra').outerHTML + (x.d ? rmCardEl(x.d, 'drd').outerHTML : '') + '</div>').join('') + '</div>'
+        : `<div class="drvide">${DR.over ? '' : DR.phase === 'attack' ? `${ucf(drLe(DR.att))} ${DR.att === 0 ? 'attaques' : 'attaque'} ${DR.def === 0 ? 'toi' : drName(DR.def)}…` : ''}</div>`;
+    // les boutons
+    const acts = $('dr-acts'), can = drCanAct(), sel = DR.sel.map(id => DR.hands[0].find(c => c.id === id)).filter(Boolean);
+    acts.innerHTML = '';
+    const btn = (act, label, ok = true, cls = '') => { const b = document.createElement('button'); b.className = 'act ' + cls; b.dataset.act = act; b.innerHTML = label; b.disabled = !ok; acts.appendChild(b); };
+    if (can && DR.phase === 'attack') btn('attack', `Attaquer${sel.length ? ` (${sel.length})` : ''}`, sel.length > 0, 'go');
+    else if (can && DR.phase === 'defend') {
+        if (sel.length === 1) DR.table.forEach((x, i) => { if (!x.d && drBeats(sel[0], x.a)) btn('beat:' + i, `Sur le ${drCn(x.a)}`, true, 'go'); });
+        btn('pickup', 'Je ramasse<small>« béru »</small>', true, 'alt');
+    } else if (can && (DR.phase === 'throw' || DR.phase === 'pickup')) {
+        btn('throw', `Ajouter${sel.length ? ` (${sel.length})` : ''}`, sel.length > 0, 'go');
+        btn('pass', DR.phase === 'throw' ? 'J\'ai fini<small>« bito »</small>' : 'Rien à ajouter');
+    }
+    if (DR.sel.length) btn('clear', 'Rien', true, 'alt');
+    $('dr-hint').disabled = !can;
+    const me = $('dr-me'), n = DR.hands[0].length, r = drRole(0);
+    me.className = 'pname t0' + (DR.turn === 0 && !DR.over ? ' turn' : '');
+    me.textContent = `${drName(0)} — ${n} carte${n > 1 ? 's' : ''}${r ? ' · ' + (r === 'attaque' ? 'tu attaques' : r === 'se défend' ? 'tu te défends' : 'tu peux ajouter') : ''}`;
+    drRenderHand();
+}
+// ta main : par couleur (les atouts à droite), sur 1 ou 2 rangées quand elle grossit
+function drRenderHand() {
+    const h = $('dr-hand'), H = DR.hands[0];
+    h.innerHTML = '';
+    if (!H.length) return;
+    const cs = getComputedStyle(h), cw = parseFloat(cs.getPropertyValue('--cw')) || 54, ch = parseFloat(cs.getPropertyValue('--ch')) || 78;
+    const W = (h.clientWidth || 360) - 8, n = H.length, MIN = 22, GAP = 7, TOP = 16;
+    const groups = [];
+    H.forEach(c => { const g = groups[groups.length - 1]; if (g && g.s === c.s) g.cards.push(c); else groups.push({ s: c.s, cards: [c] }); });
+    const count = row => row.reduce((s, g) => s + g.cards.length, 0);
+    const stepOf = (row, gap) => { const k = count(row); return k <= 1 ? cw : Math.min(cw * 0.7, (W - cw - gap * (row.length - 1)) / (k - 1)); };
+    let rows = [groups], gap = GAP;
+    if (stepOf(rows[0], GAP) < MIN) {                                        // 2 rangées, coupées entre deux couleurs
+        let best = null;
+        for (let i = 1; i < groups.length; i++) { const R = [groups.slice(0, i), groups.slice(i)], d = Math.abs(count(R[0]) - count(R[1])); if (!best || d < best.d) best = { R, d }; }
+        rows = best ? best.R : [groups];
+        if (!rows.every(r => stepOf(r, GAP) >= MIN)) gap = 0;
+    }
+    const dy = rows.length > 1 ? ch * 0.5 : 0;
+    let z = 1;
+    rows.forEach((row, ri) => {
+        const st = stepOf(row, gap), k = count(row);
+        let x = 4 + (W - (cw + st * (k - 1) + gap * (row.length - 1))) / 2;
+        row.forEach((g, gi) => {
+            if (gi) x += gap;
+            g.cards.forEach(c => {
+                const el = rmCardEl(c, (DR.sel.includes(c.id) ? 'sel ' : '') + (drTr(c) ? 'drat' : ''));
+                el.style.left = x + 'px'; el.style.top = (TOP + ri * dy) + 'px'; el.style.zIndex = z++;
+                x += st;
+                h.appendChild(el);
+            });
+        });
+    });
+}
+// la question, à ton tour (ou ce qui se passe)
+function drPrompt() {
+    const L = drLog(), def = DR.def === 0 ? 'toi' : drName(DR.def);
+    let q = '';
+    if (!drIsHuman(DR.turn)) {
+        if (DR.teams && DR.def === 2 && DR.phase === 'defend') q = `<small>${drName(2)} se défend : en équipe, tu ne peux pas l'aider (ni attaquer ton partenaire).</small>`;
+    } else if (DR.phase === 'attack') q = `<b>À toi d'attaquer</b> ${def} : choisis une carte (ou plusieurs de même valeur), puis « Attaquer ».${DR.lowest && DR.lowest.p === 0 && drDebut() ? ` <small>(Tu commences : tu as le plus petit atout, le ${drCn(DR.lowest.c)}.)</small>` : ''}`;
+    else if (DR.phase === 'defend') q = `<b>À toi de te défendre</b> : choisis une carte, puis le bouton « Sur le … » de la carte à battre. Ou « Je ramasse ».`;
+    else if (DR.phase === 'throw') q = `<b>Tout est battu.</b> Tu peux ajouter des cartes de même valeur qu'une carte sur la table (${[...drTableRanks()].map(drRk).join(', ')}) : encore ${drRoom()} au plus. Sinon « J'ai fini ».`;
+    else if (DR.phase === 'pickup') q = `<b>${ucf(def)} ramasse.</b> Tu peux encore lui donner des cartes de même valeur qu'une carte sur la table (${[...drTableRanks()].map(drRk).join(', ')}), ou « Rien à ajouter ».`;
+    drMsgH((L ? L + '<br>' : '') + q);
+}
+function drKick() {
+    if (!DR.active || DR.over) return;
+    drRender(); drPrompt();
+    if (!drIsHuman(DR.turn)) setTimeout(drAiTurn, 0);
+}
+// après chaque coup : le message, la fin du tour (« bito » ou ramassé), la pioche, la fin de la donne
+function drAfter(p, kind, r) {
+    if (!r || !r.ok) { if (TEST) DR.errs.push(kind + ' refusé : ' + (r && r.why)); return false; }
+    if (TEST && TEST.check) TEST.check(DR, { p, kind, r });
+    const W = ucf(drLe(p)), tu = p === 0;
+    let m = '';
+    if (kind === 'attack') DR.lastBout = null;
+    if (kind === 'attack') { m = `${W} ${tu ? 'attaques' : 'attaque'} ${r.def === 0 ? 'toi' : drName(r.def)} avec ${drList(r.cards)}.`; DR.said[p] = `attaque : ${drList(r.cards)}`; }
+    else if (kind === 'beat') { m = `${W} ${tu ? 'bats' : 'bat'} le ${drCn(r.on)} avec le ${drCn(r.card)}.`; DR.said[p] = `bat avec ${drCn(r.card)}`; }
+    else if (kind === 'pickup') { m = `${W} ${tu ? 'ramasses' : 'ramasse'} (« béru » : je prends)${r.end ? '' : '.'}`; DR.said[p] = 'ramasse'; }
+    else if (kind === 'throw') { m = `${W} ${tu ? 'ajoutes' : 'ajoute'} ${drList(r.cards)}.`; DR.said[p] = `ajoute ${drList(r.cards)}`; }
+    else if (kind === 'pass') { m = tu ? 'Tu n\'ajoutes rien.' : `${drName(p)} n'ajoute rien.`; DR.said[p] = 'n\'ajoute rien'; }
+    const e = r.end;
+    if (e) {
+        const D = e.def === 0 ? 'Tu' : drName(e.def);
+        const nc = `${e.n} carte${e.n > 1 ? 's' : ''}`;
+        m += e.success ? ` <b>C'est battu</b> (« bito ») : les ${nc} sortent du jeu.` : kind === 'pickup' ? ` : ${e.n > 1 ? `les ${nc}` : 'la carte'}.` : ` <b>${D} ${e.def === 0 ? 'ramasses' : 'ramasse'}</b> ${e.n > 1 ? `les ${nc}` : 'la carte'}.`;
+        if (!DR.talon.length && e.drawn.some(k => k)) m += ' La pioche est vide (l\'atout retourné est parti).';
+        if (!e.fin) m += ` ${e.next === 0 ? 'À toi d\'attaquer' : `${drName(e.next)} attaque`}.`;
+        DR.said = DR.said.map((x, q) => (q === p ? x : ''));
+        DR.lastBout = { pairs: e.pairs, success: e.success, def: e.def };   // reste affiché jusqu'à l'attaque suivante
+        if (e.trumpTo !== undefined) m += ` ${e.trumpTo === 0 ? 'Tu prends' : `${drName(e.trumpTo)} prend`} l'atout retourné, le ${drCn(DR.trump)}.`;
+    }
+    drSay(m);
+    if (e) DR.journal.push('');
+    drSave();
+    if (DR.over) { drRender(); drMsgH(drLog()); setTimeout(drShowResult, TEST && !TEST.realtime ? 0 : 1000); }
+    return true;
+}
+async function drAiTurn() {
+    if (DR.aiRunning || !DR.active || DR.over || drIsHuman(DR.turn) || DR.turn < 0) return;
+    const p = DR.turn, gen = DR.gen, ph = DR.phase;
+    DR.aiRunning = DR.busy = true;
+    drRender();
+    try {
+        await drWait(ph === 'attack' && DR.lastBout ? drSpeed() * 2.2 : drSpeed());   // après un tour fini : le temps de le regarder
+        if (HALTED || !DR.active || DR.over || gen !== DR.gen || DR.turn !== p || DR.phase !== ph) return;
+        DR.aiRunning = DR.busy = false;
+        if (ph === 'attack') { const d = DR.def; const r = drAttack(p, drAiAttack(p)); if (r.ok) r.def = d; drAfter(p, 'attack', r); }
+        else if (ph === 'defend') {
+            const plan = drAiDefend(p);
+            if (!plan) drAfter(p, 'pickup', drPickup(p));
+            else drAfter(p, 'beat', drBeat(p, plan[0].id, plan[0].i));
+        } else {
+            const ids = drAiThrow(p);
+            drAfter(p, ids.length ? 'throw' : 'pass', ids.length ? drThrow(p, ids) : drPass(p));
+        }
+    } finally { DR.aiRunning = DR.busy = false; }
+    drKick();
+}
+// --- Tes coups ---
+function drSelMsg() {
+    if (!drCanAct() || !DR.sel.length) { if (drCanAct()) drPrompt(); return; }
+    const sel = DR.sel.map(id => DR.hands[0].find(c => c.id === id));
+    if (DR.phase === 'attack') { const w = drAttackCheck(0, DR.sel); drMsgH(w || `${drList(sel)} : touche « Attaquer ».`, !!w); }
+    else if (DR.phase === 'defend') {
+        if (sel.length > 1) { drMsgH('Pour te défendre, choisis une seule carte à la fois.', true); return; }
+        const c = sel[0], un = DR.table.map((x, i) => ({ x, i })).filter(o => !o.x.d), ok = un.filter(o => drBeats(c, o.x.a));
+        if (ok.length) drMsgH(`Le ${drCn(c)} peut battre ${ok.map(o => 'le ' + drCn(o.x.a)).join(' ou ')} : touche le bouton « Sur le … ».`);
+        else drMsgH(un.length === 1 ? drBeatCheck(0, c.id, un[0].i) : `Le ${drCn(c)} ne bat aucune des cartes à battre : il faut une carte plus forte de la même couleur, ou un atout (${drTrTxt()}).`, true);
+    } else { const w = drThrowCheck(0, DR.sel); drMsgH(w || `${drList(sel)} : touche « Ajouter ».`, !!w); }
+}
+function drToggleSel(id) {
+    if (!DR.active || DR.over) return;
+    DR.sel = DR.sel.includes(id) ? DR.sel.filter(x => x !== id) : DR.sel.concat([id]);
+    drRender(); drSelMsg();
+}
+function drHumanAct(a) {
+    if (!drCanAct()) return;
+    let r, kind;
+    if (a === 'attack') { const d = DR.def; r = drAttack(0, DR.sel); if (r.ok) r.def = d; kind = 'attack'; }
+    else if (a.startsWith('beat:')) { r = drBeat(0, DR.sel[0], +a.slice(5)); kind = 'beat'; }
+    else if (a === 'pickup') { r = drPickup(0); kind = 'pickup'; }
+    else if (a === 'throw') { r = drThrow(0, DR.sel); kind = 'throw'; }
+    else if (a === 'pass') { r = drPass(0); kind = 'pass'; }
+    if (!r || !r.ok) { drMsgH((r && r.why) || 'Ce coup n\'est pas possible.', true); return; }
+    DR.sel = [];
+    drAfter(0, kind, r);
+    drKick();
+}
+// 💡 : ce que l'ordinateur ferait à ta place
+function drHint() {
+    if (!drCanAct()) return;
+    const pick = ids => { DR.sel = ids.slice(); drRender(); }, H = DR.hands[0], L = ids => drList(ids.map(id => H.find(c => c.id === id)));
+    if (DR.phase === 'attack') { const ids = drAiAttack(0); pick(ids); drMsgH(`Indice : attaque avec ${L(ids)} (sélectionné${ids.length > 1 ? 'es' : ''}) : tes plus petites cartes, en gardant tes atouts.`); }
+    else if (DR.phase === 'defend') {
+        const plan = drAiDefend(0);
+        if (!plan) { DR.sel = []; drRender(); drMsgH(drAiDefendPlan(0) ? 'Indice : ramasse. Tu pourrais battre, mais il faudrait un gros atout pour de petites cartes : garde-le pour plus tard.' : 'Indice : tu ne peux pas tout battre : ramasse (« Je ramasse »).'); }
+        else { pick([plan[0].id]); drMsgH(`Indice : bats le ${drCn(DR.table[plan[0].i].a)} avec le ${drCn(plan[0].c)} (sélectionné) : touche « Sur le ${drCn(DR.table[plan[0].i].a)} ».`); }
+    } else {
+        const ids = drAiThrow(0);
+        if (ids.length) { pick(ids); drMsgH(`Indice : ajoute ${L(ids)} (sélectionné${ids.length > 1 ? 'es' : ''}) : de petites cartes dont tu peux te passer.`); }
+        else { DR.sel = []; drRender(); drMsgH(`Indice : n'ajoute rien (« ${DR.phase === 'throw' ? 'J\'ai fini' : 'Rien à ajouter'} ») : garde tes atouts et tes grosses cartes.`); }
+    }
+}
+// --- Fin de donne, menu ---
+async function drShowResult() {
+    const R = DR.result;
+    if (!R) return;
+    if (drBots()) {
+        hook('onDurakDonne', R, DR);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) drNewDonne(); }, 0);
+        return;
+    }
+    const nous = DR.teams ? R.team === 0 : R.p === 0;
+    const head = R.draw ? 'Match nul : les derniers ont vidé leur main en même temps. Personne n\'est dourak !'
+        : DR.teams ? (R.team === 0 ? 'Nord et toi, vous êtes les dourak… (les idiots)' : `Les dourak, ce sont ${drName(1)} et ${drName(3)} !`)
+        : R.p === 0 ? 'Tu es le dourak… (l\'idiot)' : `Le dourak, c'est ${drName(R.p)} !`;
+    const left = R.left.map(x => `<b>${drName(x.p)}</b> : ${drList(x.cards)}`).join('<br>');
+    const tally = DR.teams ? `<tr><td class="t0">Vous</td><td>${DR.losses[0]}</td></tr><tr><td class="t1">Eux</td><td>${DR.losses[1]}</td></tr>`
+        : DR.losses.map((x, p) => `<tr><td>${drName(p)}</td><td>${x}</td></tr>`).join('');
+    const v = await modal(`<div class="endgame"><div class="trophy">${R.draw ? '🤝' : nous ? '🤡' : '🏆'}</div><h3>Donne ${DR.parties} terminée</h3>
+        <div class="winner${R.draw ? '' : nous ? ' t1' : ' t0'}">${head}</div>${left ? `<p class="drleft">Il lui restait : <br>${left}</p>` : ''}
+        <table class="sheet drtally"><tr><th></th><th>Fois dourak</th></tr>${tally}</table>${DR.draws ? `<p class="drleft">Matchs nuls : ${DR.draws}</p>` : ''}
+        <div class="next">${R.draw ? 'Le même joueur redonne.' : `${R.p === 0 ? 'Tu donnes' : `${drName(R.p)} donne`} la donne suivante ; le joueur à sa gauche attaque.`}</div></div>`,
+        [{ label: 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2);
+    if (v === 'next') drNewDonne(); else { drSave(); location.reload(); }
+}
+function drNewDonne(seed) {
+    DR.gen++;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (++DR.deals);
+    drNewDeal(seed);
+    DR.log = []; DR.journal = [];
+    const a = DR.att;
+    drSay(`Donne ${DR.parties + 1} · l'atout est ${drTrTxt()} (le ${drCn(DR.trump)} retourné sous la pioche).` +
+          (DR.lowest ? ` ${a === 0 ? 'Tu as' : `${drName(a)} a`} le plus petit atout (${drCn(DR.lowest.c)}) : ${a === 0 ? 'tu attaques' : 'il attaque'} en premier.` : ` ${a === 0 ? 'Tu attaques' : `${drName(a)} attaque`} en premier.`));
+    drSave();
+    drKick();
+}
+// les cartes sorties du jeu, rangées par couleur ; et celles qu'on sait chez les autres (ramassées devant tout le monde)
+function drOutHTML() {
+    const ord = SUITS.slice().sort((a, b) => (a === DR.trump.s) - (b === DR.trump.s));
+    const line = cards => ord.map(su => { const L = cards.filter(c => c.s === su).sort((a, b) => drV(a) - drV(b)); return L.length ? `<div class="drol"><span class="drs ${RED[su] ? 'red' : ''}">${SYM[su]}</span>${su === DR.trump.s ? '<small>atout</small> ' : ''}${L.map(c => drRk(c.r)).join(' ')}</div>` : ''; }).join('') || '<i>aucune</i>';
+    let h = `<h3>Les cartes à retenir</h3><p class="drleft">Atout : <b>${drTrTxt()}</b>${DR.talon.length ? ` (le ${drCn(DR.trump)} sous la pioche)` : ''}.</p>`;
+    h += `<h4>Sorties du jeu (« bito ») : ${DR.out.length}</h4>${line(DR.out)}`;
+    const others = [...Array(DR.n).keys()].slice(1);
+    const kn = others.map(p => ({ p, L: (DR.knownAll[p] || []).map(id => DR.hands[p].find(c => c.id === id)).filter(Boolean) })).filter(x => x.L.length);
+    h += `<h4>Ce qu'on sait chez les autres</h4>` + (kn.length ? kn.map(x => `<div class="drok"><b>${drName(x.p)}</b> (${DR.hands[x.p].length} cartes) :${line(x.L)}</div>`).join('') : '<p class="drleft"><i>Rien : personne n\'a encore ramassé.</i></p>');
+    const hidden = DR.talon.length + others.reduce((s, p) => s + DR.hands[p].length, 0) - kn.reduce((s, x) => s + x.L.length, 0) - (DR.talon.length ? 1 : 0);
+    h += `<p class="drleft">Encore cachées : ${hidden} carte${hidden > 1 ? 's' : ''} (dans la pioche et les mains des autres).</p>`;
+    return h;
+}
+function drShowOut() { if (DR.active && DR.hands.length) modal(drOutHTML(), [{ label: 'Fermer', value: 1 }], 2); }
+// le journal de la donne : tous les coups, tour par tour
+function drShowJournal() {
+    if (!DR.active) return;
+    const J = (DR.journal || []).slice();
+    let html = '<h3>Le journal de la donne</h3><div class="drjournal" id="dr-jl">', n = 1, open = false;
+    J.forEach((t, i) => {
+        if (t === '') { if (open) html += '</div>'; open = false; return; }
+        if (!open) { html += `<div class="drjt"><div class="drjn">${i === 0 ? 'Début' : 'Tour ' + n++}</div>`; open = true; }
+        html += `<div>${t}</div>`;
+    });
+    if (open) html += '</div>';
+    modal(html + '</div>', [{ label: 'Fermer', value: 1 }], 2);
+    setTimeout(() => { const el = $('dr-jl'); if (el) el.scrollTop = el.scrollHeight; }, 0);
+}
+async function drMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Combien de fois tu as été le dourak</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les comptes repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'stats') {
+        const s = drStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Dourak</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Donnes jouées</td><td>${s.parties}</td><td></td></tr><tr><td>Tu as été le dourak</td><td>${s.perdues}</td><td>${pc(s.perdues, s.parties)}</td></tr>
+            <tr><td>Matchs nuls</td><td>${s.nulles}</td><td>${pc(s.nulles, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les comptes de dourak repartent à 0 ?')) drNewPartie(); }
+    else if (v === 'home') { drSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function drNewPartie() {
+    Object.assign(DR, { losses: Array(DR.teams ? 2 : DR.n).fill(0), draws: 0, parties: 0, history: [], dealer: -1, first: true });
+    drNewDonne();
+}
+function drStart(opts) {
+    DR.active = true;
+    $('durak').hidden = false;
+    DR.errs = [];
+    const sv = opts.resume ? loadJSON('durak_game', null) : null;
+    if (sv && sv.hands) {
+        Object.assign(DR, sv, { busy: false, aiRunning: false, sel: [] });
+        drRender();
+        if (DR.over) { drShowResult(); return; }
+        drSay('Partie reprise.');
+        drKick();
+        return;
+    }
+    DR.teams = opts.n === 'eq';
+    DR.n = DR.teams ? 4 : [2, 3, 4].includes(opts.n) ? opts.n : 3;
+    drNewPartie();
+}
+
+// --- Les règles ---
+function drRulesHTML() {
+    const n = DR.n, eq = DR.teams;
+    const lex = [['Dourak', 'Дурак', '« l\'idiot »', 'le dernier qui garde des cartes'], ['Kozyr', 'Козырь', '« l\'atout »', 'la couleur de la carte retournée'],
+                 ['Podkidnoï', 'Подкидной', '« avec ajout »', 'les attaquants ajoutent des cartes'], ['Béru', 'Беру', '« je prends »', 'le défenseur ramasse'], ['Bito', 'Бито', '« c\'est battu »', 'les cartes sortent du jeu']];
+    return `<h3>Règles : Dourak</h3>${originHTML('durak')}
+    <h4>Le but</h4>
+    <p>Se débarrasser de toutes ses cartes. Il n'y a pas de gagnant : <b>le dernier qui garde des cartes est le dourak</b> (« l'idiot »). ${eq ? 'En équipes (toi et Nord contre Ouest et Est), l\'équipe qui garde des cartes en dernier a perdu.' : ''}</p>
+    <h4>Les cartes</h4><ul>
+        <li>36 cartes : As (la plus forte), Roi, Dame, Valet, 10, 9, 8, 7, 6.</li>
+        <li>6 cartes chacun. La carte suivante est retournée et posée de travers sous la pioche : sa couleur est <b>l'atout</b> (« kozyr »). Elle sera la dernière carte piochée.</li></ul>
+    <h4>Un tour d'attaque</h4><ol style="padding-left:20px;margin:4px 0">
+        <li><b>L'attaque.</b> L'attaquant pose une carte (ou plusieurs de même valeur) devant le joueur à sa gauche, le <b>défenseur</b>.</li>
+        <li><b>La défense.</b> Le défenseur bat chaque carte : avec une carte <b>plus forte de la même couleur</b>, ou avec <b>n'importe quel atout</b>. Un atout ne se bat qu'avec un atout plus fort. On n'est pas obligé de jouer la même couleur.</li>
+        <li><b>L'ajout</b> (« podkidnoï »). Quand tout est battu, les attaquants peuvent <b>ajouter</b> des cartes de même valeur qu'une carte déjà sur la table (attaque ou défense) : l'attaquant d'abord, puis les autres adversaires du défenseur. Le défenseur doit les battre aussi.</li>
+        <li class="rappel"><b>Les limites</b> : 6 cartes d'attaque au plus dans un tour, et jamais plus que le défenseur n'avait de cartes au début du tour.</li>
+        <li><b>La fin du tour.</b> Si le défenseur a tout battu et que personne n'ajoute plus rien : c'est « <b>bito</b> » (battu), les cartes sortent du jeu, et <b>le défenseur attaque à son tour</b>. S'il ne peut pas (ou ne veut pas) tout battre, il <b>ramasse</b> (« béru ») toutes les cartes de la table ; les attaquants peuvent encore lui en donner (de même valeur, dans les limites) ; puis c'est le joueur à sa gauche qui attaque : le défenseur perd son tour d'attaque.</li></ol>
+    <h4>La pioche</h4><ul>
+        <li>Après chaque tour, ceux qui ont moins de 6 cartes en reprennent dans la pioche jusqu'à 6 : l'attaquant d'abord, puis les autres dans le sens du jeu, le défenseur en dernier.</li>
+        <li>Quand la pioche est vide, on continue sans piocher. Celui qui n'a plus de cartes est sorti${eq ? ' (son partenaire joue à sa place)' : ''}.</li></ul>
+    <h4>Qui commence</h4><ul>
+        <li>À la première donne, celui qui a le plus petit atout (le 6, sinon le 7…) attaque en premier.</li>
+        <li>Ensuite, le dourak de la donne d'avant donne les cartes, et le joueur à sa gauche attaque.</li></ul>
+    ${eq ? `<h4>À 4 en équipes</h4><ul><li>Les partenaires sont face à face. On n'attaque jamais son partenaire, et on ne l'aide pas à se défendre : seuls ses deux adversaires l'attaquent.</li></ul>` : ''}
+    ${n === 4 && !eq ? `<h4>À 4</h4><ul><li>Pour ajouter des cartes : l'attaquant d'abord, puis le joueur à gauche du défenseur, puis celui en face de lui.</li></ul>` : ''}
+    <h4>Les mots du Dourak</h4>
+    <table class="sheet mulex"><tr><th>On dit</th><th>Ça veut dire</th><th>Et alors ?</th></tr>${lex.map(([a, r, b, c]) => `<tr><td><b>${a}</b><br><small>${r}</small></td><td>${b}</td><td>${c}</td></tr>`).join('')}</table>
+    <h4>Quelques conseils</h4><ul>
+        <li>Garde tes atouts : ils battent tout. Attaque avec tes plus petites cartes.</li>
+        <li>Attaquer avec deux cartes de même valeur, c'est s'en débarrasser plus vite.</li>
+        <li>En début de donne, ramasser deux petites cartes vaut souvent mieux que gâcher un gros atout.</li>
+        <li>Retiens les cartes sorties (touche la pioche pour les revoir) : à la fin, quand la pioche est vide, on sait ce qui reste.</li></ul>
+    <h4>Sur cet écran</h4><ul>
+        <li>À gauche, la pioche, avec à côté la carte retournée qui donne l'atout (en vrai, elle est posée de travers sous la pioche : c'est la dernière carte qu'on pioche). Au centre, les cartes du tour : chaque carte d'attaque, et dessus, de travers, celle qui la bat. Les cartes encore à battre sont entourées de jaune.</li>
+        <li>Quand un tour est fini, ses cartes restent affichées en pâle, avec ce qui s'est passé (battu ou ramassé), jusqu'à l'attaque suivante.</li>
+        <li><b>Touche la pioche</b> (ou « Sorties ») : la liste des cartes sorties du jeu, rangées par couleur, et des cartes qu'on sait chez les autres (celles qu'ils ont ramassées devant tout le monde, et l'atout retourné). <b>📜</b> : le journal de la donne, tour par tour.</li>
+        <li>Touche une carte pour la choisir (elle monte), puis le bouton : « Attaquer », « Sur le … » pour battre une carte précise, « Je ramasse », « Ajouter » ou « J'ai fini ». Tes atouts sont soulignés en jaune dans ta main.</li></ul>`;
+}
+
+// --- Les touches ---
+$('dr-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) drToggleSel(el.dataset.id); });
+$('dr-acts').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.act === 'clear') { DR.sel = []; drRender(); drPrompt(); return; }
+    drHumanAct(b.dataset.act);
+});
+$('dr-hint').addEventListener('click', drHint);
+$('dr-deck').addEventListener('click', drShowOut);
+$('dr-journal').addEventListener('click', drShowJournal);
+$('dr-rules').addEventListener('click', () => showHelp(drRulesHTML()));
+$('dr-menu').addEventListener('click', drMenu);
+window.addEventListener('resize', () => { if (DR.active) drRender(); });
+document.addEventListener('visibilitychange', () => { if (DR.active) drSave(); });
+window.durak = { DR, drAttack, drBeat, drPickup, drThrow, drPass, drAiAttack, drAiThrow, drAiDefend, drAiDefendPlan, drBeats, drRender, drToggleSel, drHumanAct, drHint, drNewDonne };
+// Dourak : sa carte d'identité (nom, famille, origine…), ses réglages, et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'durak',
+    pays: 'Russie',
+    nom: 'Dourak',
+    nomOrigine: 'Дурак',
+    famille: 'attaque',
+    sous: 'à 2, 3 ou 4',
+    desc: 'On attaque son voisin, il se défend en battant chaque carte… ou ramasse tout. Il n\'y a pas de gagnant : le dernier qui garde des cartes est le dourak, « l\'idiot ».',
+    origine: `<i>Дурак</i> (<i>dourak</i>, qu'on écrit aussi <i>durak</i>) veut dire « l'idiot » en russe. C'est le jeu national de la Russie : presque tous les Russes qui ont déjà joué aux cartes le connaissent. Il s'est répandu dans les pays d'Europe de l'Est (en Pologne, on l'appelle <i>Dureń</i>). Ici, c'est la forme la plus jouée, le <i>Podkidnoï Dourak</i> (Подкидной дурак) : « l'idiot, avec ajout ».`,
+    actif: () => DR.active,
+    enregistrer: () => drSave(),
+    partie: () => { const s = loadJSON('durak_game', null); return s && s.hands && !s.over ? s : null; },
+    reprise: s => `Reprendre le Dourak${s.teams ? ' en équipes' : ` à ${s.n}`} · donne ${(s.parties || 0) + 1}`,
+    enregistree: s => `Dourak${s.teams ? ' en équipes' : ` à ${s.n}`} enregistré, donne ${(s.parties || 0) + 1}.`,
+    reprendre: () => drStart({ resume: true }),
+    ordis: o => (o.drN === 'eq' ? 3 : o.drN - 1),
+    reglages: [{
+        lignes: [
+            { titre: 'Dourak : joueurs', cle: 'drN', choix: [[2, 'À 2'], [3, 'À 3'], [4, 'À 4'], ['eq', 'À 4, en équipes']], defaut: 3 },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => (o.drN === 'eq' ? 'Toi et Nord contre Ouest et Est. ' : `${o.drN} joueurs, chacun pour soi. `) +
+            '36 cartes, 6 chacun ; la carte retournée donne l\'atout. On attaque le joueur à sa gauche ; il bat chaque carte (plus forte de la même couleur, ou un atout) ou ramasse tout. Le dernier qui garde des cartes est le dourak.' +
+            (() => { const s = drStats(); return s.parties ? `<br><small>Donnes jouées : ${s.parties} · tu as été le dourak ${s.perdues} fois.</small>` : ''; })(),
+    }],
+    lancer: o => drStart({ n: o.drN }),
+    regles: o => avecTemp(DR, { n: o.drN === 'eq' ? 4 : o.drN, teams: o.drN === 'eq' }, drRulesHTML),
+    test: T => drStart({ n: T.n || 3 }),
+});
+// =====================================================================
 // YANIV : 54 cartes (52 + 2 jokers), 5 cartes chacun ; toi (joueur 0) contre 1 à 4 ordinateurs
 // =====================================================================
 const YN = {
@@ -18283,6 +19858,931 @@ declareJeu({
     lancer: o => sqStart({ mode: o.sqMode, it: o.sqIt, goal: o.sqGoal, napola: o.sqNapola, reBello: o.sqReBello, assoPT: o.sqAsso }),
     regles: o => avecTemp(SQ, { mode: o.sqMode, it: o.sqIt, goal: o.sqGoal, napola: o.sqNapola, reBello: o.sqReBello, assoPT: o.sqAsso }, sqRulesHTML),
     test: T => sqStart({ mode: T.mode, it: T.it !== false, goal: T.goal || 11, napola: T.napola, reBello: T.reBello, assoPT: T.assoPT }),
+});
+// =====================================================================
+// KOI-KOI : les 48 cartes Hanafuda (花札, « cartes des fleurs ») — 12 mois, 4 cartes par mois, dessinées ici en SVG
+// Types : L lumière (光 hikari, 20), A animal (種 tane, 10), R ruban (短冊 tanzaku, 5), P simple (カス kasu, 1).
+// Rubans : 'poeme' (rouge écrit, akatan), 'bleu' (aotan), 'rouge' (rouge sans écriture).
+// =====================================================================
+const KK_MOIS = [null,
+    { fr: 'Pin', jp: 'Matsu', jpk: '松' }, { fr: 'Prunier', jp: 'Ume', jpk: '梅' }, { fr: 'Cerisier', jp: 'Sakura', jpk: '桜' },
+    { fr: 'Glycine', jp: 'Fuji', jpk: '藤' }, { fr: 'Iris', jp: 'Ayame', jpk: '菖蒲' }, { fr: 'Pivoine', jp: 'Botan', jpk: '牡丹' },
+    { fr: 'Lespédèze', jp: 'Hagi', jpk: '萩' }, { fr: 'Herbe de la pampa', jp: 'Susuki', jpk: '芒' }, { fr: 'Chrysanthème', jp: 'Kiku', jpk: '菊' },
+    { fr: 'Érable', jp: 'Momiji', jpk: '紅葉' }, { fr: 'Saule', jp: 'Yanagi', jpk: '柳' }, { fr: 'Paulownia', jp: 'Kiri', jpk: '桐' }];
+const KK_MOISNOM = ['', 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const KK_TYPES = { L: { fr: 'Lumière', frs: 'Lumières', jp: 'Hikari', v: 20 }, A: { fr: 'Animal', frs: 'Animaux', jp: 'Tane', v: 10 },
+                   R: { fr: 'Ruban', frs: 'Rubans', jp: 'Tanzaku', v: 5 }, P: { fr: 'Simple', frs: 'Simples', jp: 'Kasu', v: 1 } };
+// [mois, type, figure, ruban] ; le nom français de la figure
+const KK_FIG = {
+    grue: 'la grue', rideau: 'le rideau', lune: 'la lune', pluie: 'l\'homme à l\'ombrelle', phenix: 'le phénix',
+    rossignol: 'le rossignol', coucou: 'le coucou', pont: 'le pont', papillons: 'les papillons', sanglier: 'le sanglier',
+    oies: 'les oies', coupe: 'la coupe de saké', cerf: 'le cerf', hirondelle: 'l\'hirondelle',
+};
+const KK_CARDS = (() => {
+    const L = [], add = (m, t, f, r) => { const k = L.filter(c => c.m === m).length; L.push({ id: m + 'abcd'[k], m, k, t, f: f || '', r: r || '' }); };
+    add(1, 'L', 'grue'); add(1, 'R', '', 'poeme'); add(1, 'P'); add(1, 'P');
+    add(2, 'A', 'rossignol'); add(2, 'R', '', 'poeme'); add(2, 'P'); add(2, 'P');
+    add(3, 'L', 'rideau'); add(3, 'R', '', 'poeme'); add(3, 'P'); add(3, 'P');
+    add(4, 'A', 'coucou'); add(4, 'R', '', 'rouge'); add(4, 'P'); add(4, 'P');
+    add(5, 'A', 'pont'); add(5, 'R', '', 'rouge'); add(5, 'P'); add(5, 'P');
+    add(6, 'A', 'papillons'); add(6, 'R', '', 'bleu'); add(6, 'P'); add(6, 'P');
+    add(7, 'A', 'sanglier'); add(7, 'R', '', 'rouge'); add(7, 'P'); add(7, 'P');
+    add(8, 'L', 'lune'); add(8, 'A', 'oies'); add(8, 'P'); add(8, 'P');
+    add(9, 'A', 'coupe'); add(9, 'R', '', 'bleu'); add(9, 'P'); add(9, 'P');
+    add(10, 'A', 'cerf'); add(10, 'R', '', 'bleu'); add(10, 'P'); add(10, 'P');
+    add(11, 'L', 'pluie'); add(11, 'A', 'hirondelle'); add(11, 'R', '', 'rouge'); add(11, 'P', 'eclair');
+    add(12, 'L', 'phenix'); add(12, 'P'); add(12, 'P'); add(12, 'P', 'jaune');
+    return L;
+})();
+const KK_BY = Object.fromEntries(KK_CARDS.map(c => [c.id, c]));
+// le nom d'une carte, en français : « la grue (pin, janvier) », « le ruban bleu (pivoine) », « une simple d'érable »
+function kkNom(c, court = false) {
+    const mo = KK_MOIS[c.m].fr.toLowerCase(), de = /^[aeiouéèh]/i.test(mo) ? 'd\'' : 'de ';
+    if (c.f && KK_FIG[c.f]) return court ? KK_FIG[c.f] : `${KK_FIG[c.f]} (${mo})`;
+    if (c.t === 'R') return `le ruban ${c.r === 'poeme' ? 'rouge écrit' : c.r === 'bleu' ? 'bleu' : 'rouge'} ${de}${mo}`;
+    return `une simple ${de}${mo}`;
+}
+
+// --- Le dessin (viewBox 60 × 96) ---
+const KKC = { ink: '#1d1d1b', red: '#c8202a', pink: '#f2a7b5', green: '#2f6b3a', dgreen: '#1e4a2a', olive: '#7d8c2a', brown: '#6b3b1f',
+              purple: '#7a4fa8', blue: '#2a4f9e', gold: '#e2b43a', cream: '#f7f0df', sky: '#d8392f' };
+const kkFlower = (x, y, r, petal, mid) => [0, 72, 144, 216, 288].map(a => { const t = a * Math.PI / 180;
+    return `<circle cx="${(x + Math.sin(t) * r).toFixed(1)}" cy="${(y - Math.cos(t) * r).toFixed(1)}" r="${(r * 0.85).toFixed(1)}" fill="${petal}"/>`; }).join('') + `<circle cx="${x}" cy="${y}" r="${(r * 0.55).toFixed(1)}" fill="${mid}"/>`;
+const kkMaple = (x, y, s, col) => `<path transform="translate(${x} ${y}) scale(${s})" fill="${col}" d="M0 -10 L2 -4 L7 -7 L5 -1 L10 0 L5 2 L7 7 L1 4 L0 10 L-1 4 L-7 7 L-5 2 L-10 0 L-5 -1 L-7 -7 L-2 -4 Z"/>`;
+const kkMum = (x, y, r, col, mid) => { let s = ''; for (let a = 0; a < 360; a += 30) s += `<ellipse cx="${x}" cy="${y - r * 0.55}" rx="${r * 0.22}" ry="${r * 0.55}" fill="${col}" transform="rotate(${a} ${x} ${y})"/>`; return s + `<circle cx="${x}" cy="${y}" r="${r * 0.32}" fill="${mid}"/>`; };
+const kkBird = (x, y, s, body, wing, flip = false) => `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})"><path d="M-9 2 Q-2 -6 7 -2 Q9 1 6 4 Q-1 7 -9 2 Z" fill="${body}"/><path d="M-2 -1 Q3 -9 9 -11 Q5 -3 2 1 Z" fill="${wing}"/><circle cx="6" cy="0" r="1" fill="#fff"/><path d="M8 0 L12 1 L8 2 Z" fill="${KKC.ink}"/><path d="M-9 2 L-14 0 L-13 4 Z" fill="${body}"/></g>`;
+function kkRibbon(kind, m) {
+    const col = kind === 'bleu' ? KKC.blue : KKC.red;
+    let txt = '';
+    if (kind === 'poeme') {
+        const chars = m === 3 ? ['み', 'よ', 'し', 'の'] : ['あ', 'の', 'よ', 'ろ', 'し'];
+        txt = chars.map((ch, i) => `<text x="30" y="${34 + i * 9}" font-size="8" text-anchor="middle" fill="${KKC.ink}" font-weight="700">${ch}</text>`).join('');
+    }
+    return `<g transform="rotate(-7 30 50)"><rect x="23" y="20" width="14" height="58" fill="${col}" stroke="${KKC.ink}" stroke-width="0.8"/>${txt}</g>`;
+}
+function kkMotif(c) {
+    const m = c.m, k = c.k % 2, f = c.f, I = KKC.ink;   // k : pour varier un peu les deux simples d'un même mois
+    switch (m) {
+    case 1: { // pin : tronc et touffes ; la grue et le soleil rouge
+        const pine = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="13" ry="6" fill="${KKC.dgreen}"/><ellipse cx="-4" cy="-3" rx="8" ry="3.5" fill="${KKC.green}"/><ellipse cx="5" cy="-2" rx="6" ry="3" fill="#4f8a3c"/></g>`;
+        let s = `<path d="M${k ? 44 : 14} 96 Q${k ? 40 : 18} 70 30 58 Q38 48 34 36" stroke="${KKC.brown}" stroke-width="5" fill="none"/>` + pine(20, 40, 1) + pine(42, 54, 0.9) + pine(30, 70, 1.1);
+        if (f === 'grue') s = `<circle cx="42" cy="22" r="13" fill="${KKC.red}"/>` + `<path d="M8 96 Q14 78 22 72" stroke="${KKC.brown}" stroke-width="4" fill="none"/>` + pine(14, 76, 0.8) +
+            `<path d="M26 86 L24 94 M32 86 L33 94" stroke="${I}" stroke-width="1.2"/><ellipse cx="29" cy="76" rx="12" ry="8" fill="#fff" stroke="${I}" stroke-width="0.8"/><path d="M18 74 Q12 80 15 86 Q20 80 22 78 Z" fill="${I}"/>` +
+            `<path d="M37 72 Q44 60 38 46" stroke="${I}" stroke-width="2.6" fill="none"/><circle cx="38" cy="44" r="3" fill="#fff" stroke="${I}" stroke-width="0.8"/><circle cx="38" cy="42" r="1.5" fill="${KKC.red}"/><path d="M40 45 L47 47 L40 46.5 Z" fill="${I}"/>`;
+        return s;
+    }
+    case 2: { // prunier : branche et fleurs rouges ; le rossignol
+        let s = `<path d="M4 ${k ? 30 : 80} Q24 60 52 ${k ? 76 : 34}" stroke="${KKC.brown}" stroke-width="3.5" fill="none"/><path d="M26 58 Q30 44 22 34" stroke="${KKC.brown}" stroke-width="2.4" fill="none"/>`;
+        [[14, k ? 40 : 70], [30, 50], [44, k ? 66 : 40], [22, 34], [46, k ? 82 : 24]].forEach(([x, y]) => { s += kkFlower(x, y, 3.4, KKC.red, KKC.gold); });
+        if (f === 'rossignol') s += kkBird(30, 76, 1.3, KKC.olive, '#55601c');
+        return s;
+    }
+    case 3: { // cerisier : fleurs roses, brume ; le rideau
+        let s = `<path d="M6 22 Q30 32 54 18" stroke="${KKC.brown}" stroke-width="3" fill="none"/>`;
+        [[12, 24], [24, 30], [38, 28], [50, 20], [18, 40], [32, 42], [46, 38]].forEach(([x, y]) => { s += kkFlower(x, y, 3.6, KKC.pink, KKC.red); });
+        if (f === 'rideau') {
+            s += `<rect x="4" y="54" width="52" height="38" fill="${KKC.red}"/>`;
+            for (let x = 4; x < 56; x += 10.4) s += `<rect x="${x}" y="54" width="5.2" height="38" fill="#fff" opacity="0.9"/>`;
+            s += `<rect x="4" y="52" width="52" height="4" fill="${I}"/><circle cx="30" cy="72" r="9" fill="#fff" stroke="${I}" stroke-width="1.4"/><circle cx="30" cy="72" r="4" fill="${KKC.red}"/>`;
+        } else s += `<path d="M2 ${k ? 70 : 64} Q30 ${k ? 58 : 76} 58 ${k ? 72 : 62} L58 ${k ? 82 : 76} Q30 ${k ? 70 : 88} 2 ${k ? 84 : 78} Z" fill="${KKC.red}" opacity="0.85"/>`;
+        return s;
+    }
+    case 4: { // glycine : grappes violettes qui pendent ; le coucou et la lune
+        let s = `<path d="M4 6 Q30 14 56 4" stroke="${I}" stroke-width="2" fill="none"/>`;
+        [[14, 10], [30, 13], [46, 9]].forEach(([x, y], j) => { for (let i = 0; i < 6; i++) s += `<circle cx="${x + (i % 2 ? 1.5 : -1.5)}" cy="${y + 4 + i * 5.2}" r="${3.6 - i * 0.35}" fill="${KKC.purple}"/>`; s += `<path d="M${x} ${y} L${x} ${y + 30}" stroke="${I}" stroke-width="0.6"/>`; });
+        if (f === 'coucou') s += `<path d="M44 52 A11 11 0 1 0 52 72 A8 8 0 1 1 44 52 Z" fill="${KKC.gold}"/>` + kkBird(24, 70, 1.4, '#3a3a3a', '#222', true);
+        else s += `<path d="M6 ${k ? 92 : 88} Q20 70 32 66 M30 92 Q36 76 48 70" stroke="${I}" stroke-width="1.6" fill="none"/>`;
+        return s;
+    }
+    case 5: { // iris : feuilles en lames et fleurs violettes ; le pont
+        let s = '';
+        [[10, 0], [22, 0], [36, 0], [50, 0]].forEach(([x], i) => { s += `<path d="M${x} 96 L${x + (i % 2 ? 3 : -2)} ${f === 'pont' ? 56 : 40} L${x + 3} 96 Z" fill="${KKC.green}"/>`; });
+        const iris = (x, y) => `<path d="M${x} ${y} Q${x - 7} ${y - 4} ${x - 4} ${y - 10} Q${x} ${y - 6} ${x} ${y}Z M${x} ${y} Q${x + 7} ${y - 4} ${x + 4} ${y - 10} Q${x} ${y - 6} ${x} ${y}Z M${x} ${y} Q${x - 3} ${y - 12} ${x} ${y - 15} Q${x + 3} ${y - 12} ${x} ${y}Z" fill="${KKC.purple}"/><circle cx="${x}" cy="${y - 2}" r="1.2" fill="${KKC.gold}"/>`;
+        (f === 'pont' ? [[14, 30], [44, 34]] : [[14, 40], [30, 30], [46, 42], [24, 56]]).forEach(([x, y]) => { s += iris(x, y); });
+        if (f === 'pont') s += `<path d="M0 66 L24 58 L60 70" stroke="${KKC.brown}" stroke-width="7" fill="none"/><path d="M0 66 L24 58 L60 70" stroke="#a0683a" stroke-width="3" fill="none"/>` +
+            `<path d="M6 68 L6 80 M18 62 L18 76 M34 62 L34 78 M48 66 L48 80" stroke="${KKC.brown}" stroke-width="2"/>`;
+        return s;
+    }
+    case 6: { // pivoine : grande fleur rouge, feuilles ; les papillons
+        const leaf = (x, y, a) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="4" fill="${KKC.green}" transform="rotate(${a} ${x} ${y})"/>`;
+        let s = leaf(14, 74, -30) + leaf(46, 76, 30) + leaf(20, 86, 10) + leaf(42, 88, -10);
+        const y0 = f === 'papillons' ? 66 : (k ? 56 : 50);
+        s += `<circle cx="30" cy="${y0}" r="15" fill="${KKC.red}"/><circle cx="30" cy="${y0}" r="10.5" fill="#e04a5f"/><circle cx="30" cy="${y0}" r="6" fill="${KKC.red}"/><circle cx="30" cy="${y0}" r="2.4" fill="${KKC.gold}"/>`;
+        if (f === 'papillons') { const bf = (x, y, c1) => `<g transform="translate(${x} ${y})"><ellipse cx="-4" cy="-3" rx="4.5" ry="3.4" fill="${c1}"/><ellipse cx="4" cy="-3" rx="4.5" ry="3.4" fill="${c1}"/><ellipse cx="-3" cy="2.5" rx="3" ry="2.4" fill="${KKC.gold}"/><ellipse cx="3" cy="2.5" rx="3" ry="2.4" fill="${KKC.gold}"/><path d="M0 -5 L0 5" stroke="${I}" stroke-width="1.2"/></g>`; s += bf(18, 22, KKC.blue) + bf(42, 34, '#4a8fd0'); }
+        return s;
+    }
+    case 7: { // lespédèze : tiges arquées, petites feuilles rouges ; le sanglier
+        let s = '';
+        const stem = (x0, x1, y1) => { let t = `<path d="M${x0} 96 Q${(x0 + x1) / 2} ${y1 - 14} ${x1} ${y1}" stroke="${I}" stroke-width="1.2" fill="none"/>`; for (let i = 1; i < 6; i++) { const u = i / 6, x = x0 + (x1 - x0) * u, y = 96 + (y1 - 96) * u - Math.sin(u * Math.PI) * 10; t += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="${KKC.red}"/><circle cx="${(x + 3).toFixed(1)}" cy="${(y + 2).toFixed(1)}" r="1.6" fill="#b04060"/>`; } return t; };
+        s += stem(6, 46, 14) + stem(18, 56, 30) + stem(40, 8, 20);
+        if (f === 'sanglier') s += `<g transform="translate(30 72)"><ellipse cx="0" cy="0" rx="17" ry="10" fill="#5a3a22"/><path d="M-16 -4 L-24 -2 L-22 4 L-15 4 Z" fill="#5a3a22"/><circle cx="-18" cy="-2" r="1" fill="#fff"/><path d="M-10 8 L-11 16 M-4 9 L-4 16 M6 9 L7 16 M12 7 L14 15" stroke="#3a2412" stroke-width="2.4"/><path d="M-10 -9 L-6 -13 L-2 -9 L2 -13 L6 -9 L10 -12 L12 -7" stroke="#3a2412" stroke-width="1.4" fill="none"/></g>`;
+        return s;
+    }
+    case 8: { // pampa : colline noire, herbes ; la lune dans le ciel rouge, les oies
+        let s = '';
+        if (f === 'lune') s += `<rect x="3" y="3" width="54" height="64" fill="${KKC.sky}"/><circle cx="30" cy="34" r="17" fill="#fff6dd"/>`;
+        if (f === 'oies') s += `<rect x="3" y="3" width="54" height="64" fill="#f0c048"/>` + [[16, 20], [30, 28], [44, 16]].map(([x, y]) => `<path d="M${x - 7} ${y - 3} Q${x - 3} ${y - 1} ${x} ${y + 2} Q${x + 3} ${y - 1} ${x + 7} ${y - 3} Q${x + 2} ${y + 5} ${x} ${y + 5} Q${x - 2} ${y + 5} ${x - 7} ${y - 3}Z" fill="${I}"/>`).join('');
+        if (!f && k) s += `<rect x="3" y="3" width="54" height="40" fill="${KKC.sky}" opacity="0.9"/>`;
+        s += `<path d="M3 ${f ? 70 : 52} Q30 ${f ? 46 : 26} 57 ${f ? 70 : 52} L57 93 L3 93 Z" fill="${I}"/>`;
+        for (let i = 0; i < 7; i++) { const x = 8 + i * 7.5; s += `<path d="M${x} 93 Q${x + 2} ${f ? 78 : 66} ${x + 6} ${f ? 70 : 58}" stroke="#f7f0df" stroke-width="1" fill="none"/>`; }
+        return s;
+    }
+    case 9: { // chrysanthème : fleurs jaunes et rouges ; la coupe de saké
+        let s = `<path d="M10 96 Q14 70 18 60 M40 96 Q42 76 46 64" stroke="${KKC.green}" stroke-width="2" fill="none"/>`;
+        const L0 = f === 'coupe' ? [[16, 24, 9, KKC.gold], [44, 18, 8, KKC.red]] : (k ? [[18, 30, 10, KKC.gold], [42, 52, 9, KKC.red], [22, 66, 8, KKC.gold]] : [[40, 28, 10, KKC.red], [18, 46, 9, KKC.gold], [42, 66, 8, KKC.gold]]);
+        L0.forEach(([x, y, r, col]) => { s += kkMum(x, y, r, col, col === KKC.gold ? KKC.red : KKC.gold); });
+        if (f === 'coupe') s += `<path d="M10 52 L50 52 Q48 70 30 72 Q12 70 10 52 Z" fill="${KKC.red}" stroke="${I}" stroke-width="1"/><ellipse cx="30" cy="52" rx="20" ry="4" fill="#e0525a" stroke="${I}" stroke-width="1"/><path d="M24 72 L22 80 L38 80 L36 72 Z" fill="${KKC.red}" stroke="${I}" stroke-width="1"/><text x="30" y="67" font-size="11" text-anchor="middle" fill="${KKC.gold}" font-weight="700">寿</text>`;
+        return s;
+    }
+    case 10: { // érable : feuilles rouges ; le cerf
+        let s = `<path d="M56 6 Q36 20 20 18 M40 14 Q36 30 46 40" stroke="${KKC.brown}" stroke-width="2" fill="none"/>`;
+        (f === 'cerf' ? [[20, 16, 0.9], [36, 22, 1], [50, 12, 0.8], [46, 36, 0.8]] : k ? [[14, 26, 1.1], [30, 40, 1], [46, 30, 1.1], [24, 60, 1], [44, 70, 1]] : [[18, 20, 1], [42, 22, 1.1], [30, 46, 1.2], [14, 70, 1], [44, 66, 1]])
+            .forEach(([x, y, sc], i) => { s += kkMaple(x, y, sc, i % 2 ? '#d9541e' : KKC.red); });
+        if (f === 'cerf') s += `<g transform="translate(32 70)"><ellipse cx="0" cy="0" rx="14" ry="8" fill="#a86a32"/><path d="M-12 -4 Q-18 -14 -14 -20 L-10 -18 Q-12 -10 -8 -5 Z" fill="#a86a32"/><circle cx="-14" cy="-19" r="3.6" fill="#a86a32"/><path d="M-15 -22 L-19 -30 M-17 -26 L-22 -27 M-13 -22 L-10 -30 M-11 -26 L-7 -28" stroke="${KKC.brown}" stroke-width="1.2"/><path d="M-8 7 L-9 15 M-3 7 L-3 15 M5 7 L6 15 M10 6 L12 14" stroke="${KKC.brown}" stroke-width="2"/><circle cx="-4" cy="-2" r="1" fill="#fff"/><circle cx="4" cy="1" r="1" fill="#fff"/><circle cx="8" cy="-3" r="1" fill="#fff"/></g>`;
+        return s;
+    }
+    case 11: { // saule : branches qui tombent ; l'homme à l'ombrelle sous la pluie, l'hirondelle, l'éclair
+        let s = '';
+        const dark = f === 'pluie' || f === 'eclair';
+        if (dark) s += `<rect x="3" y="3" width="54" height="90" fill="${f === 'eclair' ? '#2a2420' : '#3b3f46'}"/>`;
+        if (f !== 'eclair') for (let i = 0; i < 5; i++) { const x = 10 + i * 10; s += `<path d="M${x} 3 Q${x - 4} 30 ${x + 2} ${46 + (i % 2) * 10}" stroke="${KKC.green}" stroke-width="2.2" fill="none"/><path d="M${x} 3 Q${x + 4} 20 ${x + 6} 30" stroke="#5f9a46" stroke-width="1.2" fill="none"/>`; }
+        if (f === 'pluie') { s += `<path d="M14 60 Q30 44 46 60 Z" fill="${KKC.gold}" stroke="${I}" stroke-width="0.8"/><path d="M30 56 L30 82" stroke="${I}" stroke-width="1.2"/><path d="M22 66 L38 66 L40 86 L20 86 Z" fill="${KKC.red}"/><circle cx="30" cy="63" r="3.4" fill="#f3d9b5"/><path d="M4 90 Q20 84 34 90 Q46 94 56 88" stroke="#7fb3e0" stroke-width="2" fill="none"/><ellipse cx="46" cy="84" rx="4" ry="3" fill="${KKC.green}"/>`;
+            for (let i = 0; i < 8; i++) s += `<path d="M${6 + i * 7} ${8 + (i % 3) * 14} l-2 6" stroke="#cfd8e6" stroke-width="0.7"/>`; }
+        if (f === 'hirondelle') s += `<g transform="translate(30 68) rotate(-15)"><path d="M-14 -2 Q0 -10 12 -2 Q2 2 -14 -2 Z" fill="${I}"/><path d="M-4 -4 Q0 -18 10 -20 Q6 -8 2 -3 Z" fill="${I}"/><path d="M-14 -2 L-24 -8 M-14 -2 L-24 4" stroke="${I}" stroke-width="2"/><circle cx="9" cy="-3" r="1.6" fill="${KKC.red}"/></g>`;
+        if (f === 'eclair') { s += `<path d="M10 10 L30 10 L22 30 L38 30 L16 64 L22 38 L8 38 Z" fill="${KKC.gold}"/>`; [[18, 76], [32, 80], [46, 74]].forEach(([x, y]) => { s += `<ellipse cx="${x}" cy="${y}" rx="6" ry="4.5" fill="${KKC.red}" stroke="${I}" stroke-width="1"/>`; }); }
+        if (!f && c.t === 'R') s += '';
+        return s;
+    }
+    case 12: { // paulownia : fleurs violettes en épis, grandes feuilles ; le phénix
+        let s = '';
+        if (f === 'jaune') s += `<rect x="3" y="3" width="54" height="90" fill="#efd27a"/>`;
+        const leaf = (x, y, sc) => `<path transform="translate(${x} ${y}) scale(${sc})" d="M0 10 Q-14 4 -12 -6 Q-6 -12 0 -6 Q6 -12 12 -6 Q14 4 0 10 Z" fill="${KKC.green}"/><path transform="translate(${x} ${y}) scale(${sc})" d="M0 10 L0 -6" stroke="${KKC.dgreen}" stroke-width="0.8"/>`;
+        const spike = (x, y) => { let t = ''; for (let i = 0; i < 5; i++) t += `<circle cx="${x + (i % 2 ? 2 : -2)}" cy="${y - i * 4.2}" r="${3 - i * 0.3}" fill="${KKC.purple}"/>`; return t; };
+        if (f === 'phenix') {
+            s += `<circle cx="42" cy="18" r="9" fill="${KKC.red}"/>` + spike(14, 26) + leaf(48, 86, 1.1) + leaf(12, 88, 0.9) +
+                `<g transform="translate(30 56)"><path d="M-6 -8 Q8 -14 14 -4 Q10 8 -4 8 Z" fill="${KKC.green}"/><path d="M-4 8 Q-18 18 -24 36 Q-12 22 0 12 Z" fill="${KKC.red}"/><path d="M0 8 Q-6 22 -4 36 Q2 20 4 10 Z" fill="${KKC.gold}"/><path d="M4 6 Q8 22 16 30 Q12 16 8 6 Z" fill="${KKC.blue}"/><path d="M0 -8 Q-8 -20 6 -24 Q2 -16 6 -12 Z" fill="${KKC.gold}"/><circle cx="12" cy="-8" r="4" fill="${KKC.red}"/><path d="M15 -8 L21 -6 L15 -5 Z" fill="${KKC.gold}"/><circle cx="12.5" cy="-9" r="0.9" fill="#fff"/></g>`;
+        } else s += spike(30, 40 + k * 4) + leaf(16, 72, 1.3) + leaf(44, 70, 1.2) + leaf(30, 86, 1);
+        return s;
+    }
+    }
+    return '';
+}
+// La carte entière. opt.idx : le numéro du mois et le repère du type, en coin (pour s'y retrouver)
+function kkSVG(c, opt = {}) {
+    const idx = opt.idx !== false, T = c.t;
+    let s = `<svg class="kksvg" viewBox="0 0 60 96" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="58" height="94" rx="4" fill="${KKC.cream}"/>` +
+            `${kkMotif(c)}${T === 'R' ? kkRibbon(c.r, c.m) : ''}<rect x="1" y="1" width="58" height="94" rx="4" fill="none" stroke="${KKC.ink}" stroke-width="2.4"/>`;
+    if (idx) {
+        s += `<g><circle cx="10" cy="10" r="7.5" fill="#fff" stroke="${KKC.ink}" stroke-width="1"/><text x="10" y="13.4" font-size="${c.m > 9 ? 8.5 : 10}" font-weight="800" text-anchor="middle" fill="${KKC.ink}" font-family="Arial,Helvetica,sans-serif">${c.m}</text></g>`;
+        if (T === 'L') s += `<g><circle cx="50" cy="10" r="7.5" fill="${KKC.gold}" stroke="${KKC.ink}" stroke-width="1"/><path transform="translate(50 10.4) scale(0.62)" d="M0 -9 L2.6 -3 L9 -2.8 L4 1.4 L5.6 7.6 L0 4 L-5.6 7.6 L-4 1.4 L-9 -2.8 L-2.6 -3 Z" fill="#fff"/></g>`;
+        else if (T === 'A') s += `<g><circle cx="50" cy="10" r="7.5" fill="#3f8f4a" stroke="${KKC.ink}" stroke-width="1"/><circle cx="50" cy="10" r="3.2" fill="#fff"/></g>`;
+        else if (T === 'R') s += `<g><rect x="45.5" y="3" width="9" height="14" rx="1.5" fill="${c.r === 'bleu' ? KKC.blue : KKC.red}" stroke="${KKC.ink}" stroke-width="1"/>${c.r === 'poeme' ? `<path d="M48 7 L52 7 M48 10 L52 10 M48 13 L51 13" stroke="#fff" stroke-width="1"/>` : ''}</g>`;
+    }
+    return s + '</svg>';
+}
+const kkBackSVG = () => `<svg class="kksvg" viewBox="0 0 60 96" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="58" height="94" rx="4" fill="#7c1416" stroke="${KKC.ink}" stroke-width="2"/><rect x="6" y="6" width="48" height="84" rx="2" fill="none" stroke="#a8322f" stroke-width="1.2"/><circle cx="30" cy="48" r="9" fill="none" stroke="#a8322f" stroke-width="1.4"/></svg>`;
+// =====================================================================
+// KOI-KOI (Japon) — jeu de pêche avec les 48 cartes Hanafuda, à 2 (toi contre l'ordinateur).
+// Règles : Wikipédia (Koi-Koi) et la règle officielle de Nintendo (manuel des cartes Mario Hanafuda).
+// 8 cartes chacun, 8 sur la table. À son tour : une carte de sa main prend la carte du même mois sur la table
+// (2 du même mois : on choisit ; 3 : on prend les 4 ; aucune : la carte reste sur la table), puis on retourne
+// la carte du dessus de la pioche, qui prend de la même façon. Avec ses prises, on forme des combinaisons (yaku).
+// Quand on fait une combinaison (ou qu'on en gagne de nouveaux points), on choisit : s'arrêter (marquer)
+// ou dire « koi-koi » (je continue). Si l'autre s'arrête après ton koi-koi, tu ne marques rien et ses points doublent.
+// 7 points ou plus : double. Une partie : 12 manches (une par mois), ou 6, ou 3.
+// Places : 0 toi (en bas), 1 l'ordinateur (en haut). Les cartes sont gardées par leur id ('1a', '11d'…).
+// =====================================================================
+const KK = {
+    active: false, deck: [], hands: [[], []], table: [], caps: [[], []], oya: 0, turn: 0, phase: 'play',
+    drawn: null, pending: null, koi: [0, 0], best: [0, 0], manche: 0, nb: 12, scores: [0, 0], history: [],
+    over: false, fin: false, result: null, log: [], said: ['', ''], sel: null, busy: false, aiRunning: false, gen: 0, deals: 0, errs: [],
+    rules: { koi: 'une', fetes: true, nul: 'rien', coupe: true },
+};
+const kkC = id => KK_BY[id];
+const kkBots = () => !!(TEST && TEST.kkBots);
+const kkIsHuman = p => p === 0 && !kkBots();
+const kkName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(1, 'Ordi'));
+const kkLe = p => (p === 0 ? 'tu' : kkName(p));
+const kkSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const kkWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const kkMoisDe = m => KK_MOISNOM[m];
+const kkSort = H => H.sort((a, b) => kkC(a).m - kkC(b).m || 'LARP'.indexOf(kkC(a).t) - 'LARP'.indexOf(kkC(b).t));
+const kkSameMonth = (id, list) => list.filter(x => kkC(x).m === kkC(id).m);
+
+// --- Les combinaisons (yaku) ---
+// les groupes de cartes précis
+const KK_ISC = ['6a', '7a', '10a'];                 // Ino-Shika-Chō : le sanglier, le cerf, les papillons
+const KK_AKA = ['1b', '2b', '3b'];                  // Akatan : les 3 rubans rouges écrits
+const KK_AO = ['6b', '9b', '10b'];                  // Aotan : les 3 rubans bleus
+const KK_YAKU = {
+    goko: { jp: 'Gokō', jpk: '五光', fr: 'les 5 lumières' },
+    shiko: { jp: 'Shikō', jpk: '四光', fr: '4 lumières, sans l\'homme à l\'ombrelle' },
+    ameshiko: { jp: 'Ame-Shikō', jpk: '雨四光', fr: '4 lumières, avec l\'homme à l\'ombrelle (la pluie)' },
+    sanko: { jp: 'Sankō', jpk: '三光', fr: '3 lumières, sans l\'homme à l\'ombrelle' },
+    hanami: { jp: 'Hanami-zake', jpk: '花見酒', fr: 'le rideau des cerisiers et la coupe de saké (boire sous les cerisiers)' },
+    tsukimi: { jp: 'Tsukimi-zake', jpk: '月見酒', fr: 'la lune et la coupe de saké (boire en regardant la lune)' },
+    isc: { jp: 'Ino-Shika-Chō', jpk: '猪鹿蝶', fr: 'le sanglier, le cerf et les papillons' },
+    akaao: { jp: 'Akatan-Aotan', jpk: '赤短青短', fr: 'les 3 rubans rouges écrits et les 3 rubans bleus' },
+    akatan: { jp: 'Akatan', jpk: '赤短', fr: 'les 3 rubans rouges écrits (pin, prunier, cerisier)' },
+    aotan: { jp: 'Aotan', jpk: '青短', fr: 'les 3 rubans bleus (pivoine, chrysanthème, érable)' },
+    tane: { jp: 'Tane', jpk: 'タネ', fr: '5 animaux (+1 par animal en plus)' },
+    tan: { jp: 'Tan', jpk: 'タン', fr: '5 rubans (+1 par ruban en plus)' },
+    kasu: { jp: 'Kasu', jpk: 'カス', fr: '10 simples (+1 par simple en plus)' },
+};
+// les combinaisons d'un tas de cartes prises : [{ k, pts, cards }], et le total
+function kkYaku(caps, rules = KK.rules) {
+    const has = id => caps.includes(id), C = caps.map(kkC), Y = [];
+    const L = C.filter(c => c.t === 'L'), rain = has('11a'), nL = L.length;
+    if (nL === 5) Y.push({ k: 'goko', pts: 10 });
+    else if (nL === 4) Y.push(rain ? { k: 'ameshiko', pts: 7 } : { k: 'shiko', pts: 8 });
+    else if (nL === 3 && !rain) Y.push({ k: 'sanko', pts: 5 });
+    if (rules.fetes && has('9a') && has('3a')) Y.push({ k: 'hanami', pts: 5 });
+    if (rules.fetes && has('9a') && has('8a')) Y.push({ k: 'tsukimi', pts: 5 });
+    if (KK_ISC.every(has)) Y.push({ k: 'isc', pts: 5 });
+    const aka = KK_AKA.every(has), ao = KK_AO.every(has);
+    if (aka && ao) Y.push({ k: 'akaao', pts: 10 });
+    else if (aka) Y.push({ k: 'akatan', pts: 5 });
+    else if (ao) Y.push({ k: 'aotan', pts: 5 });
+    const nA = C.filter(c => c.t === 'A').length, nR = C.filter(c => c.t === 'R').length;
+    const nP = C.filter(c => c.t === 'P').length + (rules.coupe && has('9a') ? 1 : 0);   // la coupe compte aussi comme simple
+    if (nA >= 5) Y.push({ k: 'tane', pts: nA - 4, n: nA });
+    if (nR >= 5) Y.push({ k: 'tan', pts: nR - 4, n: nR });
+    if (nP >= 10) Y.push({ k: 'kasu', pts: nP - 9, n: nP });
+    return { list: Y, total: Y.reduce((s, y) => s + y.pts, 0) };
+}
+// les cartes d'une combinaison (pour l'afficher)
+function kkYakuCards(k, caps) {
+    const t = x => caps.filter(id => kkC(id).t === x);
+    return ({ goko: t('L'), shiko: t('L'), ameshiko: t('L'), sanko: t('L'), hanami: ['3a', '9a'], tsukimi: ['8a', '9a'], isc: KK_ISC,
+              akaao: KK_AKA.concat(KK_AO), akatan: KK_AKA, aotan: KK_AO, tane: t('A'), tan: t('R'),
+              kasu: t('P').concat(KK.rules.coupe && caps.includes('9a') ? ['9a'] : []) })[k] || [];
+}
+// les points d'une manche gagnée : ×2 à partir de 7 points ; ×2 si l'autre avait dit koi-koi
+function kkScore(p) {
+    const Y = kkYaku(KK.caps[p]), base = Y.total;
+    const x7 = base >= 7 ? 2 : 1, xk = KK.koi[1 - p] > 0 ? 2 : 1;
+    return { base, x7, xk, pts: base * x7 * xk, yaku: Y.list };
+}
+
+// --- La donne ---
+function kkShuffle(rnd) {
+    const d = KK_CARDS.map(c => c.id);
+    for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    return d;
+}
+const kkMonths = L => { const o = {}; L.forEach(id => { const m = kkC(id).m; o[m] = (o[m] || 0) + 1; }); return o; };
+const kkFour = L => Object.values(kkMonths(L)).includes(4);                       // 4 cartes du même mois
+const kkPairs = L => { const v = Object.values(kkMonths(L)); return v.length === 4 && v.every(x => x === 2); };   // 4 paires
+function kkNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    let d, tries = 0;
+    do {                                            // 4 cartes du même mois (ou 4 paires) sur la table : on redonne
+        d = kkShuffle(rnd); tries++;
+        KK.hands = [[], []]; KK.table = [];
+        const o = KK.oya, a = 1 - o;
+        for (let r = 0; r < 4; r++) { KK.hands[a].push(d.pop(), d.pop()); KK.table.push(d.pop(), d.pop()); KK.hands[o].push(d.pop(), d.pop()); }
+    } while ((kkFour(KK.table) || kkPairs(KK.table)) && tries < 50);
+    KK.redeals = tries - 1;
+    KK.deck = d;
+    let caps0 = [[], []];
+    if (TEST && TEST.kkDeal) {                      // test : une donne posée à la main { hands, table, top : les prochaines cartes de la pioche }
+        const D = TEST.kkDeal, used = new Set([...D.hands.flat(), ...D.table, ...(D.top || []), ...(D.caps || []).flat()]);
+        KK.hands = D.hands.map(h => h.slice()); KK.table = D.table.slice();
+        KK.deck = KK_CARDS.map(c => c.id).filter(id => !used.has(id)).concat((D.top || []).slice().reverse());
+        if (D.caps) caps0 = D.caps.map(c => c.slice());
+        if (!TEST.kkDealAll) TEST.kkDeal = null;
+    }
+    KK.hands.forEach(kkSort);
+    Object.assign(KK, { caps: caps0, koi: [0, 0], best: caps0.map(c => kkYaku(c).total), turn: KK.oya, phase: 'play', drawn: null, pending: null, over: false, result: null, said: ['', ''], sel: null });
+    // une main chanceuse (4 cartes du même mois : Teshi ; 4 paires : Kuttsuki) : 6 points tout de suite
+    for (const p of [KK.oya, 1 - KK.oya]) {
+        const H = KK.hands[p];
+        if (kkFour(H) || kkPairs(H)) { kkEndManche({ p, lucky: kkFour(H) ? 'teshi' : 'kuttsuki' }); break; }
+    }
+}
+// --- Un tour ---
+// ce que fait une carte posée (de la main ou de la pioche) : les cartes de la table du même mois
+function kkMatches(id) { return kkSameMonth(id, KK.table); }
+// vérifier un coup de la main ; target : la carte choisie quand il y en a 2 du même mois
+function kkPlayCheck(p, id, target) {
+    if (KK.over || KK.turn !== p || KK.phase !== 'play') return 'Ce n\'est pas le moment.';
+    if (!KK.hands[p].includes(id)) return 'Cette carte n\'est pas dans ta main.';
+    const M = kkMatches(id);
+    if (M.length === 2 && !M.includes(target)) return `Il y a deux cartes ${/^[aeiouéè]/i.test(KK_MOIS[kkC(id).m].fr) ? 'd\'' : 'de '}${KK_MOIS[kkC(id).m].fr.toLowerCase()} sur la table : choisis celle que tu prends.`;
+    return '';
+}
+// une carte arrive sur la table (de la main ou de la pioche) : elle prend, ou elle reste
+function kkLand(p, id, target) {
+    const M = kkMatches(id);
+    let took = [];
+    if (M.length === 0) KK.table.push(id);
+    else {
+        took = M.length === 2 ? [target] : M;                          // 1 : la prend ; 3 : les prend toutes
+        KK.table = KK.table.filter(x => !took.includes(x));
+        KK.caps[p].push(id, ...took);
+    }
+    return { id, took };
+}
+function kkPlay(p, id, target) {
+    const w = kkPlayCheck(p, id, target);
+    if (w) return { ok: false, why: w };
+    KK.hands[p] = KK.hands[p].filter(x => x !== id);
+    const r = { ok: true, hand: kkLand(p, id, target) };
+    KK.drawn = KK.deck.pop();                                          // on retourne la carte du dessus de la pioche
+    KK.phase = 'reveal';
+    r.drawnId = KK.drawn;
+    return r;
+}
+// la carte retournée : elle prend, ou elle reste ; sur deux cartes du même mois, il faut choisir
+function kkReveal(p) {
+    if (KK.over || KK.turn !== p || KK.phase !== 'reveal') return { ok: false, why: 'Ce n\'est pas le moment.' };
+    const M = kkMatches(KK.drawn);
+    if (M.length === 2) { KK.phase = 'draw'; return { ok: true, choose: M, id: KK.drawn }; }
+    const r = { ok: true, draw: kkLand(p, KK.drawn, null) };
+    KK.drawn = null;
+    return Object.assign(r, kkAfterTurn(p));
+}
+function kkDrawChoose(p, target) {
+    if (KK.over || KK.turn !== p || KK.phase !== 'draw') return { ok: false, why: 'Ce n\'est pas le moment.' };
+    const M = kkMatches(KK.drawn);
+    if (!M.includes(target)) return { ok: false, why: 'Choisis une des deux cartes du même mois.' };
+    const r = { ok: true, draw: kkLand(p, KK.drawn, target) };
+    KK.drawn = null;
+    return Object.assign(r, kkAfterTurn(p));
+}
+// fin du tour : a-t-on une nouvelle combinaison (ou plus de points) ? Alors on choisit : s'arrêter ou koi-koi
+function kkAfterTurn(p) {
+    const Y = kkYaku(KK.caps[p]), r = { total: Y.total };
+    if (Y.total > KK.best[p]) {
+        r.gain = Y.total - KK.best[p];
+        KK.best[p] = Y.total;
+        // plus de cartes en main, ou koi-koi déjà dit une fois (règle de Nintendo) : on s'arrête forcément
+        if (!KK.hands[p].length || (KK.rules.koi === 'une' && KK.koi[p] >= 1)) { r.forced = !KK.hands[p].length ? 'main' : 'une'; r.end = kkEndManche({ p }); return r; }
+        KK.phase = 'koi';
+        r.ask = true;
+        return r;
+    }
+    return Object.assign(r, kkNextTurn(p));
+}
+function kkNextTurn(p) {
+    if (!KK.hands[0].length && !KK.hands[1].length) return { end: kkEndManche({ nul: true }) };
+    KK.turn = 1 - p; KK.phase = 'play';
+    return {};
+}
+// la décision : 'stop' (je m'arrête, je marque) ou 'koi' (koi-koi : je continue)
+function kkDecide(p, v) {
+    if (KK.over || KK.turn !== p || KK.phase !== 'koi') return { ok: false, why: 'Ce n\'est pas le moment.' };
+    if (v === 'stop') return { ok: true, v, end: kkEndManche({ p }) };
+    KK.koi[p]++;
+    return Object.assign({ ok: true, v }, kkNextTurn(p));
+}
+// --- Fin de manche ---
+function kkEndManche(o) {
+    const R = { manche: KK.manche + 1, oya: KK.oya, koi: KK.koi.slice(), caps: KK.caps.map(c => c.slice()) };
+    if (o.lucky) { Object.assign(R, { p: o.p, lucky: o.lucky, base: 6, x7: 1, xk: 1, pts: 6, yaku: [], hand: KK.hands[o.p].slice() }); }
+    else if (o.nul) {
+        R.nul = true;
+        if (KK.rules.nul === 'oya') { R.p = KK.oya; R.pts = 1; R.oyaken = true; }
+    } else Object.assign(R, { p: o.p }, kkScore(o.p));
+    if (R.pts) KK.scores[R.p] += R.pts;
+    KK.result = R;
+    KK.history.push({ manche: R.manche, p: R.nul && !R.oyaken ? -1 : R.p, pts: R.pts || 0, nul: !!R.nul, lucky: R.lucky || '', yaku: (R.yaku || []).map(y => y.k) });
+    KK.manche++;
+    KK.over = true; KK.phase = 'end';
+    // qui donne ensuite : le gagnant ; manche nulle : l'autre (Nintendo), ou le même s'il marque (oya-ken)
+    KK.oya = R.nul ? (R.oyaken ? KK.oya : 1 - KK.oya) : R.p;
+    KK.fin = KK.manche >= KK.nb;
+    if (KK.fin) kkFinPartie();
+    return R;
+}
+function kkFinPartie() {
+    const s = KK.scores, w = s[0] > s[1] ? 0 : s[1] > s[0] ? 1 : -1;
+    KK.winner = w;
+    if (!kkBots()) kkStat(st => { st.parties++; if (w === 0) st.gagnees++; else if (w < 0) st.nulles++; st.meilleure = Math.max(st.meilleure || 0, ...KK.history.filter(h => h.p === 0).map(h => h.pts), 0); });
+}
+// --- Enregistrement, statistiques ---
+const KK_SAVE = ['deck', 'hands', 'table', 'caps', 'oya', 'turn', 'phase', 'drawn', 'koi', 'best', 'manche', 'nb', 'scores', 'history', 'over', 'fin', 'result', 'log', 'said', 'rules', 'winner'];
+function kkSave() {
+    if (kkBots() || (TEST && !TEST.kkSave)) return;
+    const o = {};
+    KK_SAVE.forEach(k => { o[k] = KK[k]; });
+    saveJSON('koikoi_game', o);
+}
+function kkStats() { return Object.assign({ parties: 0, gagnees: 0, nulles: 0, meilleure: 0 }, loadJSON('koikoi_stats', {})); }
+function kkStat(fn) { const s = kkStats(); fn(s); if (!(TEST && !TEST.kkSave)) saveJSON('koikoi_stats', s); }
+// =====================================================================
+// KOI-KOI : l'ordinateur. Il joue la carte qui prend le plus (pour ses combinaisons, et pour en priver l'autre) ;
+// s'il ne peut rien prendre, il pose la carte la moins utile, de préférence d'un mois que l'autre ne peut plus prendre.
+// Koi-koi : il continue s'il a peu de points, encore des cartes, et si l'autre n'est pas près d'une combinaison.
+// =====================================================================
+// les groupes de combinaisons, pour estimer ce qu'il « reste à faire »
+function kkNeeds(caps, other, rules = KK.rules) {
+    const has = id => caps.includes(id), lost = id => other.includes(id), N = {};
+    const grp = (k, ids, v) => { if (!ids.some(lost)) N[k] = { need: ids.filter(id => !has(id)).length, v, ids }; };
+    const lights = KK_CARDS.filter(c => c.t === 'L' && c.id !== '11a').map(c => c.id);
+    const lHave = lights.filter(has).length, lFree = lights.filter(id => !lost(id)).length;
+    if (lFree >= 3) N.sanko = { need: Math.max(0, 3 - lHave), v: 5 + Math.max(0, lHave - 3) * 3, ids: lights };
+    grp('isc', KK_ISC, 5); grp('akatan', KK_AKA, 5); grp('aotan', KK_AO, 5);
+    if (rules.fetes) { grp('hanami', ['3a', '9a'], 5); grp('tsukimi', ['8a', '9a'], 5); }
+    const cnt = (t, extra) => KK_CARDS.filter(c => c.t === t).map(c => c.id).concat(extra || []);
+    const kind = (k, t, n, extra) => { const ids = cnt(t, extra), h = ids.filter(has).length, free = ids.filter(id => !lost(id)).length; if (free >= n) N[k] = { need: Math.max(0, n - h), v: 1 + Math.max(0, h - n), ids }; };
+    kind('tane', 'A', 5); kind('tan', 'R', 5); kind('kasu', 'P', 10, rules.coupe ? ['9a'] : []);
+    return N;
+}
+// ce que vaut un tas de cartes prises (combinaisons faites, et celles qui approchent)
+function kkPot(caps, other) {
+    const N = kkNeeds(caps, other);
+    let s = 0;
+    for (const k in N) {
+        const { need, v, ids } = N[k], size = k === 'kasu' ? 10 : k === 'tane' || k === 'tan' ? 5 : k === 'sanko' ? 3 : ids.length;
+        const u = 1 - need / size;
+        s += v * u * u * (need === 0 ? 1.4 : 1);
+    }
+    return s;
+}
+// ce que gagnerait p en prenant ces cartes (et ce qu'il en coûterait à l'autre de les laisser)
+function kkGain(p, ids) {
+    const me = KK.caps[p], op = KK.caps[1 - p];
+    const mine = kkPot(me.concat(ids), op) - kkPot(me, op);
+    const deny = kkPot(op.concat(ids), me) - kkPot(op, me);
+    return mine + 0.7 * deny + ids.length * 0.05;
+}
+// les cartes que p ne voit pas (main de l'autre et pioche)
+function kkUnseen(p) {
+    const seen = new Set([...KK.hands[p], ...KK.table, ...KK.caps[0], ...KK.caps[1]].concat(KK.drawn ? [KK.drawn] : []));
+    return KK_CARDS.map(c => c.id).filter(id => !seen.has(id));
+}
+// le risque de laisser la carte id sur la table : l'autre a-t-il une carte du même mois ?
+function kkRisk(p, id) {
+    const U = kkUnseen(p), m = kkC(id).m, u = U.filter(x => kkC(x).m === m).length;
+    if (!u) return 0;
+    const hs = KK.hands[1 - p].length, n = U.length;
+    let q = 1;                                                      // chance que l'autre n'ait aucune de ces u cartes
+    for (let i = 0; i < hs; i++) q *= Math.max(0, (n - u - i) / (n - i));
+    const pr = Math.min(1, (1 - q) + u / Math.max(1, n) * 0.5);      // + la pioche peut la prendre aussi
+    return pr * (kkGain(1 - p, [id]) + 0.2);
+}
+// toutes les façons de jouer : [{ id, target, score }]
+function kkAiOptions(p) {
+    const O = [];
+    for (const id of KK.hands[p]) {
+        const M = kkMatches(id);
+        if (!M.length) {
+            // garder une carte qui pourra prendre plus tard une carte qu'on veut : on la pose moins volontiers
+            const keep = KK.hands[p].filter(x => x !== id && kkC(x).m === kkC(id).m).length ? 0.4 : 0;
+            O.push({ id, target: null, score: -kkRisk(p, id) - keep - kkGain(p, [id]) * 0.15 });
+        } else if (M.length === 2) M.forEach(t => O.push({ id, target: t, score: kkGain(p, [id, t]) }));
+        else O.push({ id, target: null, score: kkGain(p, [id, ...M]) });
+    }
+    return O.sort((a, b) => b.score - a.score);
+}
+function kkAiPlay(p) {
+    const O = kkAiOptions(p);
+    if (TEST && TEST.kkRandom && TEST.kkRandom[p]) return O[Math.floor(Math.random() * O.length)];   // test : un joueur au hasard, pour mesurer l'ordinateur
+    return O[0];
+}
+// la carte retournée tombe sur deux cartes : prendre la plus utile
+function kkAiDrawChoice(p) {
+    const M = kkMatches(KK.drawn);
+    return M.map(t => ({ t, s: kkGain(p, [KK.drawn, t]) })).sort((a, b) => b.s - a.s)[0].t;
+}
+// koi-koi ou s'arrêter ? { v: 'koi'|'stop', why }
+function kkAiKoi(p) {
+    const sc = kkScore(p), h = KK.hands[p].length, o = 1 - p;
+    const No = kkNeeds(KK.caps[o], KK.caps[p]), Nm = kkNeeds(KK.caps[p], KK.caps[o]);
+    const oNear = Object.values(No).filter(x => x.need > 0).reduce((m, x) => Math.min(m, x.need), 9);
+    const mNear = Object.entries(Nm).filter(([k, x]) => x.need > 0).reduce((m, [, x]) => Math.min(m, x.need), 9);
+    const oHas = kkYaku(KK.caps[o]).total > 0;
+    if (TEST && TEST.kkKoi) return { v: TEST.kkKoi, why: 'test' };
+    if (sc.base >= 7) return { v: 'stop', why: 'ses points sont déjà doublés (7 ou plus)' };
+    if (h <= 2) return { v: 'stop', why: 'il lui reste peu de cartes' };
+    if (oNear <= 1 || oHas) return { v: 'stop', why: 'l\'autre est près d\'une combinaison' };
+    if (mNear <= 1 && h >= 3) return { v: 'koi', why: 'il lui manque une carte pour une autre combinaison' };
+    if (sc.base <= 2 && h >= 5 && oNear >= 3) return { v: 'koi', why: 'il a peu de points et beaucoup de cartes' };
+    return { v: 'stop', why: 'il garde ses points' };
+}
+// =====================================================================
+// KOI-KOI : l'écran (les prises de chacun, la table, la pioche, ta main), tes coups, le 💡, la fin de manche, le menu, les règles
+// =====================================================================
+const kkCanAct = () => KK.active && !KK.over && !KK.busy && kkIsHuman(KK.turn);
+function kkSay(t) { KK.log.push(t); if (KK.log.length > 6) KK.log.shift(); }
+function kkMsgH(html, err = false) { const m = $('kk-msg'); if (!m) return; m.innerHTML = `<div>${html}</div>`; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const kkLog = () => KK.log.slice(-2).join('<br>');
+const kkMoisFr = m => KK_MOIS[m].fr.toLowerCase();
+const kkDe = m => (/^[aeiouéèh]/i.test(KK_MOIS[m].fr) ? 'd\'' : 'de ') + kkMoisFr(m);
+const kkManche = () => (KK.nb === 12 ? `${ucf(KK_MOISNOM[Math.min(12, KK.manche + 1)])}` : `Manche ${Math.min(KK.nb, KK.manche + 1)}/${KK.nb}`);
+const kkYakuTxt = L => L.map(y => `${KK_YAKU[y.k].jp} ${y.pts}`).join(' · ');
+// un nom court, pour un bouton : « la grue », « le ruban rouge », « une simple »
+const kkBtnNom = id => { const c = kkC(id); return c.f && KK_FIG[c.f] ? KK_FIG[c.f] : c.t === 'R' ? `le ruban ${c.r === 'poeme' ? 'écrit' : c.r}` : 'la simple'; };
+function kkCardEl(id, cls = '') {
+    const d = document.createElement('div');
+    d.className = 'kkcard ' + cls; d.dataset.id = id || '';
+    d.innerHTML = id ? kkSVG(kkC(id)) : kkBackSVG();
+    if (id) d.title = `${kkNom(kkC(id))} — ${KK_TYPES[kkC(id).t].fr} (${KK_MOISNOM[kkC(id).m]})`;
+    return d;
+}
+const kkCardH = (id, cls) => kkCardEl(id, cls).outerHTML;
+
+// --- Affichage ---
+// les combinaisons à une carte près : [{ k, txt, ids }] (ids : les cartes qui la font, encore libres)
+function kkPres(p) {
+    const N = kkNeeds(KK.caps[p], KK.caps[1 - p]), out = [], mine = KK.caps[p], other = KK.caps[1 - p];
+    const free = id => !mine.includes(id) && !other.includes(id);
+    for (const k in N) {
+        if (N[k].need !== 1) continue;
+        const miss = N[k].ids.filter(free);
+        if (!miss.length) continue;
+        const one = ['sanko', 'tane', 'tan', 'kasu'].includes(k);
+        out.push({ k, ids: miss, txt: `${KK_YAKU[k === 'sanko' ? 'sanko' : k].jp} (${one ? ({ sanko: '1 lumière', tane: '1 animal', tan: '1 ruban', kasu: '1 simple' })[k] : kkNom(kkC(miss[0]), true)})` });
+    }
+    return out;
+}
+// les cartes prises par p : 4 petits paquets (lumières, animaux, rubans, simples) ; ses combinaisons et ses points
+function kkSide(p) {
+    const el = $(p ? 'kk-opp' : 'kk-me'), caps = KK.caps[p], Y = kkYaku(caps);
+    const W = (el.clientWidth || 380) - 8, cw = parseFloat(getComputedStyle(el).getPropertyValue('--sw')) || 22;
+    const groups = 'LARP'.split('').map(t => caps.filter(id => kkC(id).t === t).sort((a, b) => kkC(a).m - kkC(b).m));
+    const share = [0.18, 0.24, 0.24, 0.34], room = W - 3 * 6;
+    let html = `<div class="kkhead"><b class="t${p}">${kkName(p)}</b>${p ? ` · ${KK.hands[1].length} carte${KK.hands[1].length > 1 ? 's' : ''} en main` : ''}` +
+               `${KK.koi[p] ? ` <span class="kkkoi">koi-koi${KK.koi[p] > 1 ? ' ×' + KK.koi[p] : ''} !</span>` : ''}` +
+               `<span class="kkyk">${Y.list.length ? `${kkYakuTxt(Y.list)} = <b>${Y.total}</b>` : '<i>pas encore de combinaison</i>'}</span></div>`;
+    const pres = kkPres(p);
+    html += `<div class="kkpres${p ? ' op' : ''}">${pres.length ? `${p ? '⚠️ Il lui manque une carte pour' : '👉 Il te manque une carte pour'} : ${pres.map(x => x.txt).join(', ')}` : ''}</div><div class="kkcaps">`;
+    groups.forEach((g, i) => {
+        const w = room * share[i], n = g.length;
+        const st = n > 1 ? Math.min(cw * 0.62, (w - cw) / (n - 1)) : 0;
+        html += `<div class="kkgrp" style="width:${Math.round(w)}px" title="${KK_TYPES['LARP'[i]].frs}">` +
+                (n ? g.map((id, j) => `<div class="kkcard sm" style="left:${(j * st).toFixed(1)}px">${kkSVG(kkC(id))}</div>`).join('') : '') +
+                `<span class="kkn">${n ? n : ''}</span><span class="kkt">${['★', '●', '▮', ''][i]} ${KK_TYPES['LARP'[i]].frs}</span></div>`;
+    });
+    el.innerHTML = html + '</div>';
+    el.classList.toggle('turn', KK.turn === p && !KK.over);
+}
+function kkRender() {
+    if (!KK.active || !KK.hands.length) return;
+    $('kk-stats').innerHTML = `<span class="chip">${kkManche()}</span><span class="chip"><span class="t0">${kkName(0)}</span> ${KK.scores[0]} · <span class="t1">${kkName(1)}</span> ${KK.scores[1]}</span>`;
+    kkSide(1); kkSide(0);
+    // la pioche, et la carte qu'on vient de retourner
+    const n = KK.deck.length;
+    $('kk-deck').innerHTML = `<div class="kkpile">${n ? kkCardH(null, 'back') : ''}<span class="cnt">${n}</span></div><div class="kklbl">pioche</div>` +
+        `<div class="kkdrawn${KK.drawn ? ' on' : ''}">${KK.drawn ? (kkHideDrawn() ? kkCardH(null, 'back drawn') : kkCardH(KK.drawn, 'drawn')) : ''}</div><div class="kklbl">${KK.drawn ? (kkHideDrawn() ? 'à retourner' : 'retournée') : '&nbsp;'}</div>`;
+    // la table : les cartes rangées par mois ; celles qu'on peut prendre sont entourées
+    const sel = KK.sel && KK.hands[0].includes(KK.sel) ? KK.sel : null, src = KK.drawn && !kkHideDrawn() && KK.phase !== 'play' ? KK.drawn : sel;
+    const tb = KK.table.slice().sort((a, b) => kkC(a).m - kkC(b).m);
+    const T = $('kk-table');
+    T.innerHTML = tb.map(id => kkCardH(id, src && kkC(id).m === kkC(src).m ? 'cible' : '')).join('');
+    // la plus grande taille de carte qui tient dans la place (largeur et hauteur)
+    const Wt = T.clientWidth || 300, Ht = T.clientHeight || 200, nT = Math.max(1, tb.length);
+    let tw = 34;
+    for (let w = 62; w >= 34; w--) { const per = Math.max(1, Math.floor((Wt + 5) / (w + 5))), rows = Math.ceil(nT / per); if (rows * (w * 1.6 + 6) <= Ht) { tw = w; break; } }
+    T.style.setProperty('--tw', tw + 'px');
+    // les boutons
+    const acts = $('kk-acts'), can = kkCanAct();
+    acts.innerHTML = '';
+    const btn = (act, label, ok = true, cls = '') => { const b = document.createElement('button'); b.className = 'act ' + cls; b.dataset.act = act; b.innerHTML = label; b.disabled = !ok; acts.appendChild(b); };
+    if (can && KK.phase === 'play') {
+        if (!sel) btn('none', 'Choisis une carte de ta main', false);
+        else {
+            const M = kkMatches(sel);
+            if (!M.length) btn('play', 'Poser sur la table', true, 'go');
+            else if (M.length === 1) btn('play', `Prendre ${kkBtnNom(M[0])}`, true, 'go');
+            else if (M.length === 3) btn('play', 'Prendre les 3', true, 'go');
+            else if (kkBtnNom(M[0]) === kkBtnNom(M[1])) btn('play:' + M[0], `Prendre ${kkBtnNom(M[0])}`, true, 'go');
+            else M.forEach(t => btn('play:' + t, `Prendre ${kkBtnNom(t)}`, true, 'go'));
+            btn('clear', 'Rien', true, 'alt');
+        }
+    } else if (can && KK.phase === 'reveal') {
+        btn('reveal', 'Retourner la pioche<small>2<sup>e</sup> carte de ton tour</small>', true, 'go');
+    } else if (can && KK.phase === 'draw') {
+        const M = kkMatches(KK.drawn);
+        if (kkBtnNom(M[0]) === kkBtnNom(M[1])) btn('draw:' + M[0], `Prendre ${kkBtnNom(M[0])}`, true, 'go');
+        else M.forEach(t => btn('draw:' + t, `Prendre ${kkBtnNom(t)}`, true, 'go'));
+    } else if (can && KK.phase === 'koi') {
+        btn('koi', 'Koi-koi !<small>je continue</small>', true, 'go');
+        btn('stop', 'Je m\'arrête<small>« shōbu » : je marque</small>', true, 'alt');
+    }
+    $('kk-hint').disabled = !can;
+    // ta main
+    const h = $('kk-hand');
+    h.innerHTML = KK.hands[0].map(id => kkCardH(id, (id === sel ? 'sel ' : '') + (KK.table.some(t => kkC(t).m === kkC(id).m) ? 'peut' : ''))).join('');
+}
+// la question, à ton tour
+function kkPrompt() {
+    const L = kkLog();
+    let q = '';
+    if (!kkIsHuman(KK.turn) || KK.over) q = '';
+    else if (KK.phase === 'play') q = `<b>À toi :</b> choisis une carte de ta main. Elle prend la carte du même mois sur la table (les cartes de ta main qui peuvent prendre ont un point vert).`;
+    else if (KK.phase === 'reveal') q = `<b>Maintenant, retourne la carte du dessus de la pioche</b> : elle prend la carte du même mois sur la table, comme ta carte. (À chaque tour, chacun joue une carte de sa main, puis retourne une carte de la pioche.)`;
+    else if (KK.phase === 'draw') q = `<b>Laquelle prends-tu ?</b> Touche un des boutons.`;
+    else if (KK.phase === 'koi') {
+        const sc = kkScore(0);
+        q = `<b>Koi-koi, ou tu t'arrêtes ?</b> Si tu t'arrêtes, tu marques <b>${sc.pts}</b>${sc.x7 > 1 ? ' (doublé : 7 points ou plus)' : ''}${sc.xk > 1 ? ' (doublé : l\'Ordi avait dit koi-koi)' : ''}. ` +
+            `Koi-koi : tu continues pour faire plus, mais si ${kkName(1)} fait une combinaison avant toi, tu ne marques rien et ses points doublent.${KK.rules.koi === 'une' ? ' (Koi-koi une seule fois par manche.)' : ''}`;
+    }
+    kkMsgH((L ? L + '<br>' : '') + q);
+    const m = $('kk-msg');                                     // trop long pour la place : seulement le dernier message
+    if (m && m.scrollHeight > m.clientHeight + 2 && KK.log.length) kkMsgH(KK.log[KK.log.length - 1] + (q ? '<br>' + q : ''));
+}
+function kkKick() {
+    if (!KK.active || KK.over) return;
+    kkRender(); kkPrompt();
+    if (!kkIsHuman(KK.turn)) setTimeout(kkAiTurn, 0);
+}
+// --- Les messages après chaque étape ---
+function kkTookTxt(land) {
+    const n = land.took.length;
+    return n === 3 ? `les 3 autres cartes ${kkDe(kkC(land.id).m)}` : kkNom(kkC(land.took[0]), true);
+}
+function kkAfter(p, kind, r) {
+    if (!r || !r.ok) { if (TEST) KK.errs.push(kind + ' refusé : ' + (r && r.why)); return false; }
+    if (TEST && TEST.check) TEST.check(KK, { p, kind, r });
+    const W = ucf(kkLe(p)), tu = p === 0;
+    let m = '';
+    if (kind === 'play') {
+        const L = r.hand, c = kkC(L.id);
+        m = L.took.length ? `${W} ${tu ? 'joues' : 'joue'} ${kkNom(c, true)} ${c.f ? `(${kkMoisFr(c.m)}) ` : ''}et ${tu ? 'prends' : 'prend'} ${kkTookTxt(L)}.` : `${W} ${tu ? 'poses' : 'pose'} ${kkNom(c)} sur la table.`;
+        KK.said[p] = '';
+    } else if (kind === 'reveal' || kind === 'draw') {
+        const P = tu ? 'tu' : 'il';
+        if (r.choose) m = `Puis ${P} ${tu ? 'retournes' : 'retourne'} ${kkNom(kkC(r.id))} : il y a deux cartes ${kkDe(kkC(r.id).m)} sur la table.`;
+        else { const L = r.draw; m = kind === 'draw' ? `${ucf(P)} ${tu ? 'prends' : 'prend'} ${kkTookTxt(L)}.` : L.took.length ? `Puis ${P} ${tu ? 'retournes' : 'retourne'} ${kkNom(kkC(L.id))} : ${P} ${tu ? 'prends' : 'prend'} ${kkTookTxt(L)}.` : `Puis ${P} ${tu ? 'retournes' : 'retourne'} ${kkNom(kkC(L.id))} : elle reste sur la table.`; }
+    } else if (kind === 'koi') m = r.v === 'koi' ? `${W} ${tu ? 'dis' : 'dit'} <b>« koi-koi ! »</b> : ${tu ? 'tu continues' : 'il continue'}.` : `${W} ${tu ? 't\'arrêtes' : 's\'arrête'} (« shōbu »).`;
+    if (r.gain && !r.end) {
+        const Y = kkYaku(KK.caps[p]);
+        m += ` <b>${tu ? 'Tu as' : `${kkName(p)} a`} ${Y.total} point${Y.total > 1 ? 's' : ''}</b> (${kkYakuTxt(Y.list)}).`;
+    }
+    if (r.end && r.forced) m += r.forced === 'main' ? ` ${tu ? 'Tu n\'as' : `${kkName(p)} n'a`} plus de cartes : on compte.` : ` Koi-koi déjà dit une fois : ${tu ? 'tu t\'arrêtes' : 'il s\'arrête'} et on compte.`;
+    if (r.end && r.end.nul) m += ' Plus de cartes, et personne ne s\'est arrêté : manche nulle.';
+    if (kind !== 'play' && KK.log.length && KK.lineP === p) KK.log[KK.log.length - 1] += ' ' + m;   // la suite du même tour : sur la même ligne
+    else kkSay(m);
+    KK.lineP = kind === 'koi' ? -1 : p;
+    kkSave();
+    if (KK.over) { kkRender(); kkMsgH(kkLog()); setTimeout(kkShowResult, TEST && !TEST.realtime ? 0 : 900); }
+    return true;
+}
+// --- L'ordinateur ---
+async function kkAiTurn() {
+    if (KK.aiRunning || !KK.active || KK.over || kkIsHuman(KK.turn)) return;
+    const p = KK.turn, gen = KK.gen, ph = KK.phase;
+    KK.aiRunning = KK.busy = true;
+    kkRender();
+    try {
+        await kkWait(ph === 'reveal' ? kkSpeed() * 1.1 : kkSpeed());
+        if (HALTED || !KK.active || KK.over || gen !== KK.gen || KK.turn !== p || KK.phase !== ph) return;
+        KK.aiRunning = KK.busy = false;
+        if (ph === 'play') { const o = kkAiPlay(p); kkAfter(p, 'play', kkPlay(p, o.id, o.target)); }
+        else if (ph === 'reveal') kkAfter(p, 'reveal', kkReveal(p));
+        else if (ph === 'draw') kkAfter(p, 'draw', kkDrawChoose(p, kkAiDrawChoice(p)));
+        else if (ph === 'koi') { const d = kkAiKoi(p); KK.aiWhy = d.why; kkAfter(p, 'koi', kkDecide(p, d.v)); }
+    } finally { KK.aiRunning = KK.busy = false; }
+    kkKick();
+}
+// --- Tes coups ---
+// ta carte de la pioche reste cachée jusqu'à ce que tu la retournes
+const kkHideDrawn = () => KK.phase === 'reveal' && kkIsHuman(KK.turn) && !KK.peek;
+async function kkHumanReveal() {
+    if (!kkCanAct() || KK.phase !== 'reveal') return;
+    KK.busy = true; KK.peek = true; kkRender();                // on la voit un instant, avec les cartes qu'elle peut prendre
+    await kkWait(kkSpeed() * 0.8);
+    KK.busy = false; KK.peek = false;
+    if (KK.phase !== 'reveal') return;
+    kkAfter(0, 'reveal', kkReveal(0));
+    kkKick();
+}
+function kkSelMsg() {
+    if (!kkCanAct() || KK.phase !== 'play') return;
+    if (!KK.sel) { kkPrompt(); return; }
+    const c = kkC(KK.sel), M = kkMatches(KK.sel);
+    let t = `<b>${ucf(kkNom(c))}</b> — ${KK_TYPES[c.t].fr.toLowerCase()}, ${KK_MOISNOM[c.m]}. `;
+    if (!M.length) t += `Aucune carte ${kkDe(c.m)} sur la table : elle y restera (et ${kkName(1)} pourra la prendre s'il a une carte ${kkDe(c.m)}).`;
+    else if (M.length === 1) t += `Elle prend ${kkNom(kkC(M[0]), true)}.`;
+    else if (M.length === 2) t += `Il y a deux cartes ${kkDe(c.m)} sur la table : choisis laquelle tu prends.`;
+    else t += `Il y a les 3 autres cartes ${kkDe(c.m)} sur la table : tu prends les 4.`;
+    kkMsgH(t);
+}
+function kkToggleSel(id) {
+    if (!KK.active || KK.over || !kkCanAct() || KK.phase !== 'play') return;
+    KK.sel = KK.sel === id ? null : id;
+    kkRender(); kkSelMsg();
+}
+function kkHumanAct(a) {
+    if (!kkCanAct()) return;
+    let r, kind;
+    if (a === 'play' || a.startsWith('play:')) {
+        if (!KK.sel) return;
+        const M = kkMatches(KK.sel), t = a.startsWith('play:') ? a.slice(5) : (M.length === 2 ? M[0] : null);
+        r = kkPlay(0, KK.sel, t); kind = 'play';
+    } else if (a === 'reveal') { kkHumanReveal(); return; }
+    else if (a.startsWith('draw:')) { r = kkDrawChoose(0, a.slice(5)); kind = 'draw'; }
+    else if (a === 'koi' || a === 'stop') { r = kkDecide(0, a); kind = 'koi'; }
+    if (!r || !r.ok) { kkMsgH((r && r.why) || 'Ce coup n\'est pas possible.', true); return; }
+    KK.sel = null;
+    kkAfter(0, kind, r);
+    kkKick();
+}
+// 💡 : ce que l'ordinateur ferait à ta place
+function kkHint() {
+    if (!kkCanAct()) return;
+    if (KK.phase === 'play') {
+        const o = kkAiPlay(0), c = kkC(o.id), M = kkMatches(o.id);
+        KK.sel = o.id; kkRender();
+        const pris = M.length ? (M.length === 2 ? [o.id, o.target] : [o.id, ...M]) : [], bloque = kkPres(1).filter(x => x.ids.some(id => pris.includes(id)));
+        kkMsgH(`Indice : joue <b>${kkNom(c)}</b> (choisie). ` + (M.length ? `Elle prend ${o.target ? kkNom(kkC(o.target), true) : kkTookTxt({ id: o.id, took: M })}${M.length === 2 ? ` : touche « Prendre ${kkBtnNom(o.target)} »` : ''}.` : `Tu ne peux rien prendre d'utile : c'est la carte qui risque le moins d'aider ${kkName(1)}.`) +
+               (bloque.length ? ` Et ${kkName(1)} ne pourra plus faire ${bloque.map(x => KK_YAKU[x.k].jp).join(' ni ')} !` : ''));
+    } else if (KK.phase === 'reveal') kkMsgH('Indice : touche « Retourner la pioche ».');
+    else if (KK.phase === 'draw') { const t = kkAiDrawChoice(0); kkMsgH(`Indice : prends ${kkNom(kkC(t), true)} (« Prendre ${kkBtnNom(t)} »).`); }
+    else if (KK.phase === 'koi') { const d = kkAiKoi(0); kkMsgH(`Indice : ${d.v === 'koi' ? 'dis « koi-koi »' : 'arrête-toi'} — ${d.why.replace('ses points', 'tes points').replace('il lui', 'il te').replace(/\bil a\b/, 'tu as').replace('il garde ses points', 'garde tes points')}.`); }
+}
+// --- Fin de manche, fin de partie ---
+function kkMiniList(ids) { return `<span class="kkmini">${ids.map(id => `<span class="kkcard xs">${kkSVG(kkC(id))}</span>`).join('')}</span>`; }
+async function kkShowResult() {
+    const R = KK.result;
+    if (!R) return;
+    if (kkBots()) {
+        hook('onKoiKoiManche', R, KK);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (KK.fin) kkNewPartie(); else kkNewManche(); } }, 0);
+        return;
+    }
+    const nous = R.p === 0, nom = kkName(R.p);
+    let head, det = '';
+    if (R.lucky) {
+        head = `${nous ? 'Tu as' : `${nom} a`} une main chanceuse : ${R.lucky === 'teshi' ? 'les 4 cartes d\'un même mois (« Teshi »)' : '4 paires de mois (« Kuttsuki »)'} — 6 points !`;
+        det = kkMiniList(R.hand);
+    } else if (R.nul) head = R.oyaken ? `Manche nulle : personne ne s'est arrêté. Le donneur (${nom}) marque 1 point (« oya-ken »).` : 'Manche nulle : plus de cartes, et personne ne s\'est arrêté. Personne ne marque.';
+    else {
+        head = `${nous ? 'Tu marques' : `${nom} marque`} ${R.pts} point${R.pts > 1 ? 's' : ''} !`;
+        det = `<table class="sheet kkres">${R.yaku.map(y => `<tr><td><b>${KK_YAKU[y.k].jp}</b> <small>${KK_YAKU[y.k].jpk}</small><br>${kkMiniList(kkYakuCards(y.k, R.caps[R.p]))}</td><td>${y.pts}</td></tr>`).join('')}` +
+              `<tr><td>Total des combinaisons</td><td><b>${R.base}</b></td></tr>` +
+              (R.x7 > 1 ? `<tr><td>7 points ou plus : double</td><td>×2</td></tr>` : '') +
+              (R.xk > 1 ? `<tr><td>${R.p === 0 ? kkName(1) : 'Tu'} avai${R.p === 0 ? 't' : 's'} dit koi-koi : double</td><td>×2</td></tr>` : '') +
+              `<tr><td><b>Points marqués</b></td><td><b>${R.pts}</b></td></tr></table>`;
+        if (R.koi[1 - R.p]) det += `<p class="kkleft">${R.p === 0 ? `${kkName(1)} avait dit koi-koi : il ne marque rien.` : 'Tu avais dit koi-koi : tu ne marques rien.'}</p>`;
+    }
+    const rows = KK.history.map(h => `<tr><td>${KK.nb === 12 ? ucf(KK_MOISNOM[h.manche]) : 'Manche ' + h.manche}</td><td>${h.p === 0 ? h.pts : ''}</td><td>${h.p === 1 ? h.pts : ''}</td></tr>`).join('');
+    const sheet = `<table class="sheet kksheet"><tr><th></th><th>${kkName(0)}</th><th>${kkName(1)}</th></tr>${rows}<tr><td><b>Total</b></td><td><b>${KK.scores[0]}</b></td><td><b>${KK.scores[1]}</b></td></tr></table>`;
+    let fin = '', btns;
+    if (KK.fin) {
+        const w = KK.winner;
+        fin = `<div class="winner ${w === 0 ? 't0' : w === 1 ? 't1' : ''}">${w === 0 ? `Tu gagnes la partie, ${KK.scores[0]} à ${KK.scores[1]} !` : w === 1 ? `${kkName(1)} gagne la partie, ${KK.scores[1]} à ${KK.scores[0]}.` : `Égalité, ${KK.scores[0]} partout.`}</div>`;
+        btns = [{ label: 'Nouvelle partie', value: 'newp' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    } else btns = [{ label: 'Manche suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    const v = await modal(`<div class="endgame"><div class="trophy">${R.nul ? '🤝' : nous ? '🌸' : '🍶'}</div><h3>${KK.nb === 12 ? ucf(KK_MOISNOM[R.manche]) : 'Manche ' + R.manche} terminé${KK.nb === 12 ? '' : 'e'}</h3>
+        <div class="winner${R.nul ? '' : nous ? ' t0' : ' t1'}">${head}</div>${det}${fin}${sheet}
+        ${KK.fin ? '' : `<div class="next">${KK.oya === 0 ? 'Tu donnes' : `${kkName(1)} donne`} la manche suivante, et ${KK.oya === 0 ? 'tu commences' : 'il commence'}.</div>`}</div>`, btns, 2);
+    if (v === 'next') kkNewManche();
+    else if (v === 'newp') kkNewPartie();
+    else { kkSave(); location.reload(); }
+}
+function kkNewManche(seed) {
+    KK.gen++;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (++KK.deals);
+    kkNewDeal(seed);
+    KK.log = []; KK.lineP = -1;
+    kkSay(`${kkManche()} : ${KK.oya === 0 ? 'tu donnes et tu commences' : `${kkName(1)} donne et commence`}.${KK.redeals ? ' (On a redonné : 4 cartes du même mois, ou 4 paires, étaient sur la table.)' : ''}`);
+    kkSave();
+    if (KK.over) { kkRender(); kkMsgH(kkLog()); setTimeout(kkShowResult, TEST && !TEST.realtime ? 0 : 600); return; }
+    kkKick();
+}
+// une nouvelle partie : on tire une carte chacun, le mois le plus tôt donne (à égalité de mois, la carte qui vaut le plus)
+function kkNewPartie() {
+    const rnd = TEST && TEST.seed !== undefined ? solRng(TEST.seed * 7 + (KK.deals || 0)) : Math.random;
+    const d = kkShuffle(rnd), a = kkC(d[0]), b = kkC(d[1]);
+    const v = c => c.m * 100 - KK_TYPES[c.t].v;
+    KK.oya = TEST && TEST.kkOya !== undefined ? TEST.kkOya : v(a) <= v(b) ? 0 : 1;     // (test : le donneur choisi)
+    Object.assign(KK, { scores: [0, 0], history: [], manche: 0, fin: false, winner: undefined });
+    KK.tirage = [d[0], d[1]];
+    kkNewManche();
+    if (!kkBots() && !KK.over) { kkSay(`Pour savoir qui donne : tu tires ${kkNom(a)}, ${kkName(1)} tire ${kkNom(b)}. ${KK.oya === 0 ? 'Ton mois est le plus tôt : tu donnes.' : 'Son mois est le plus tôt : il donne.'}`); kkPrompt(); }
+}
+async function kkMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Parties gagnées, meilleure manche</small></button>
+        <button data-v="newp">🎴 Nouvelle partie<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'stats') {
+        const s = kkStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Koi-Koi</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Parties finies</td><td>${s.parties}</td><td></td></tr><tr><td>Gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.parties)}</td></tr>
+            <tr><td>Égalités</td><td>${s.nulles}</td><td>${pc(s.nulles, s.parties)}</td></tr><tr><td>Ta meilleure manche</td><td>${s.meilleure} pts</td><td></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une partie : les points repartent à 0 ?')) { KK.gen++; kkNewPartie(); } }
+    else if (v === 'home') { kkSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function kkStart(opts) {
+    KK.active = true;
+    $('koikoi').hidden = false;
+    KK.errs = [];
+    const sv = opts.resume ? loadJSON('koikoi_game', null) : null;
+    if (sv && sv.hands) {
+        Object.assign(KK, sv, { busy: false, aiRunning: false, sel: null });
+        kkRender();
+        if (KK.over) { kkShowResult(); return; }
+        kkSay('Partie reprise.'); KK.lineP = -1;
+        kkKick();
+        return;
+    }
+    KK.nb = [12, 6, 3].includes(+opts.mois) ? +opts.mois : 12;
+    KK.rules = { koi: opts.koi === 'plus' ? 'plus' : 'une', fetes: opts.fetes !== false, nul: opts.nul === 'oya' ? 'oya' : 'rien', coupe: true };
+    kkNewPartie();
+}
+
+// --- Les règles ---
+function kkRulesHTML() {
+    const R = KK.rules, mini = ids => kkMiniList(ids);
+    const mois = [...Array(12).keys()].map(i => i + 1).map(m => `<tr><td><b>${m}</b> ${ucf(KK_MOISNOM[m])}<br><small>${KK_MOIS[m].fr} · <i>${KK_MOIS[m].jp}</i> ${KK_MOIS[m].jpk}</small></td><td>${mini(KK_CARDS.filter(c => c.m === m).map(c => c.id))}</td></tr>`).join('');
+    const L = KK_CARDS.filter(c => c.t === 'L').map(c => c.id), A = KK_CARDS.filter(c => c.t === 'A').map(c => c.id);
+    const yk = [['goko', 10, L], ['shiko', 8, ['1a', '3a', '8a', '12a']], ['ameshiko', 7, ['1a', '3a', '11a', '12a']], ['sanko', 5, ['1a', '8a', '12a']]]
+        .concat(R.fetes ? [['hanami', 5, ['3a', '9a']], ['tsukimi', 5, ['8a', '9a']]] : [])
+        .concat([['isc', 5, KK_ISC], ['akatan', 5, KK_AKA], ['aotan', 5, KK_AO], ['akaao', 10, KK_AKA.concat(KK_AO)], ['tane', '1 +', A.slice(0, 5)], ['tan', '1 +', ['4b', '5b', '7b', '11c', '1b']], ['kasu', '1 +', ['1c', '2c', '3c', '4c', '5c', '6c', '7c', '8c', '10c', '12b']]]);
+    const lex = [['Koi-koi', 'こいこい', '« viens, viens ! »', 'je continue la manche'], ['Shōbu', '勝負', '« la partie, le match »', 'je m\'arrête et je compte'],
+                 ['Yaku', '役', '« un rôle »', 'une combinaison qui rapporte des points'], ['Oya', '親', '« le parent »', 'le donneur, qui commence'],
+                 ['Hanafuda', '花札', '« cartes des fleurs »', 'les 48 cartes, 4 par mois'], ['Hikari', '光', '« lumière »', '★ les 5 cartes les plus fortes'],
+                 ['Tane', '種', '« graine »', '● les animaux (et le pont, la coupe)'], ['Tanzaku', '短冊', '« bande de papier »', 'les rubans, où l\'on écrivait des poèmes'], ['Kasu', 'カス', '« restes »', 'les cartes simples']];
+    return `<h3>Règles : Koi-Koi</h3>${originHTML('koikoi')}
+    <h4>Le but</h4>
+    <p>Prendre des cartes sur la table pour former des <b>combinaisons</b> (« yaku »), puis s'arrêter au bon moment pour les marquer. Une partie dure ${KK.nb === 12 ? '12 manches, une par mois (de janvier à décembre)' : KK.nb + ' manches'} ; celui qui a le plus de points gagne.</p>
+    <h4>Les cartes</h4>
+    <p>48 cartes, <b>4 par mois</b>. Chaque mois a sa fleur (le pin en janvier, le cerisier en mars…). Il n'y a pas de chiffres : seul le mois compte pour prendre. Sur ces cartes, le numéro du mois est écrit en haut à gauche, et le type en haut à droite :</p>
+    <ul><li><b>★ Lumières</b> (« hikari ») : 5 cartes ; <b>● Animaux</b> (« tane ») : 9 ; <b>▮ Rubans</b> (« tanzaku ») : 10, rouges écrits, rouges, ou bleus ; et <b>les simples</b> (« kasu ») : 24, sans repère.</li></ul>
+    <table class="sheet kkmois">${mois}</table>
+    <h4>Une manche</h4><ol style="padding-left:20px;margin:4px 0">
+        <li>Le donneur donne <b>8 cartes</b> à chacun et en pose <b>8 sur la table</b>, faces visibles. Le reste fait la pioche. Le donneur commence.</li>
+        <li><b>À ton tour</b>, tu joues une carte de ta main. Si une carte <b>du même mois</b> est sur la table, tu prends les deux. S'il y en a deux, tu choisis laquelle. S'il y en a trois, tu prends les quatre. Sinon, ta carte reste sur la table.</li>
+        <li>Puis tu <b>retournes la carte du dessus de la pioche</b> (bouton « Retourner la pioche ») : elle prend de la même façon, ou elle reste sur la table. Chaque tour a donc deux cartes, pour toi comme pour l'ordinateur.</li>
+        <li>Les cartes prises restent devant toi, visibles, rangées par type.</li>
+        <li class="rappel"><b>Quand tu fais une combinaison</b> (ou qu'une combinaison te rapporte plus), tu choisis : <b>t'arrêter</b> (« shōbu ») et marquer tes points ; ou dire <b>« koi-koi ! »</b> (je continue) pour faire plus. Mais si l'autre fait une combinaison et s'arrête avant toi, <b>tu ne marques rien, et ses points doublent</b>.${R.koi === 'une' ? ' On ne peut dire koi-koi qu\'une fois par manche : à la combinaison suivante, on s\'arrête.' : ' On peut dire koi-koi plusieurs fois.'}</li>
+        <li>Si les mains sont vides et que personne ne s'est arrêté, la manche est nulle${R.nul === 'oya' ? ' : le donneur marque 1 point (« oya-ken », le privilège du donneur)' : ' : personne ne marque'}.</li>
+        <li>Seul celui qui s'arrête marque. <b>7 points ou plus : ses points doublent.</b> Le gagnant donne la manche suivante.</li></ol>
+    <h4>Les combinaisons (yaku)</h4>
+    <table class="sheet kkyaku"><tr><th>Combinaison</th><th>Pts</th></tr>${yk.map(([k, pts, ids]) => `<tr><td><b>${KK_YAKU[k].jp}</b> <small>${KK_YAKU[k].jpk}</small> : ${KK_YAKU[k].fr}<br>${mini(ids)}</td><td>${pts}</td></tr>`).join('')}</table>
+    <ul><li>Les combinaisons s'additionnent (par exemple Akatan 5 + Tan 1). Pour les lumières, seule la meilleure compte.</li>
+        <li>La <b>coupe de saké</b> (septembre) compte comme animal <b>et</b> comme simple.</li>
+        <li><b>Mains chanceuses</b> : si on reçoit les 4 cartes d'un même mois (« Teshi ») ou 4 paires de mois (« Kuttsuki »), on marque 6 points tout de suite. Si c'est sur la table, on redonne.</li></ul>
+    <h4>Les mots du Koi-Koi</h4>
+    <table class="sheet mulex"><tr><th>On dit</th><th>Ça veut dire</th><th>Et alors ?</th></tr>${lex.map(([a, j, b, c]) => `<tr><td><b>${a}</b><br><small>${j}</small></td><td>${b}</td><td>${c}</td></tr>`).join('')}</table>
+    <h4>Quelques conseils</h4><ul>
+        <li>Regarde ce que l'autre a déjà pris : s'il a 2 lumières, ne lui laisse pas la troisième. La ligne ⚠️ au-dessus de ses cartes te dit quand il ne lui manque plus qu'une carte pour une combinaison : prends-la avant lui si tu peux.</li>
+        <li>Prendre une carte qu'il attend vaut souvent mieux que prendre une carte pour toi.</li>
+        <li>Pas besoin de viser les grandes combinaisons : <b>10 simples, 5 rubans ou 5 animaux font déjà 1 point</b>. Marquer 1 point en t'arrêtant tôt vaut mieux que laisser l'ordinateur marquer ses 5.</li>
+        <li>Si tu ne peux rien prendre, pose une carte d'un mois dont les autres cartes sont déjà prises : personne ne pourra la ramasser.</li>
+        <li>Dire koi-koi avec peu de points, c'est un pari : fais-le surtout quand l'autre n'a rien en vue et qu'il te reste des cartes.</li></ul>
+    <h4>Sur cet écran</h4><ul>
+        <li>En haut, les cartes prises par ${kkName(1)} ; en bas, les tiennes, rangées en 4 paquets (lumières, animaux, rubans, simples), avec vos combinaisons et leurs points.</li>
+        <li>Touche une carte de ta main pour la choisir (elle monte) : les cartes du même mois sur la table s'entourent de blanc. Puis touche le bouton (« Prendre… » ou « Poser sur la table »). Les cartes de ta main qui peuvent prendre ont un point vert.</li></ul>`;
+}
+
+// --- Les touches ---
+$('kk-hand').addEventListener('click', e => { const el = e.target.closest('.kkcard'); if (el) kkToggleSel(el.dataset.id); });
+$('kk-acts').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    if (b.dataset.act === 'clear') { KK.sel = null; kkRender(); kkPrompt(); return; }
+    kkHumanAct(b.dataset.act);
+});
+$('kk-hint').addEventListener('click', kkHint);
+$('kk-rules').addEventListener('click', () => showHelp(kkRulesHTML()));
+$('kk-menu').addEventListener('click', kkMenu);
+window.addEventListener('resize', () => { if (KK.active) kkRender(); });
+document.addEventListener('visibilitychange', () => { if (KK.active) kkSave(); });
+window.koikoi = { KK, kkPlay, kkReveal, kkDrawChoose, kkDecide, kkYaku, kkScore, kkAiPlay, kkAiKoi, kkAiOptions, kkRender, kkToggleSel, kkHumanAct, kkHint, kkNewManche, kkNewPartie };
+// Koi-Koi : sa carte d'identité (nom, famille, origine…), ses réglages, et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'koikoi',
+    pays: 'Japon',
+    nom: 'Koi-Koi',
+    nomOrigine: 'こいこい',
+    famille: 'peche',
+    sous: 'à 2, cartes des fleurs',
+    desc: 'Avec les 48 cartes Hanafuda (« cartes des fleurs », 4 par mois), on prend la carte du même mois sur la table pour former des combinaisons. Puis on choisit : s\'arrêter et marquer, ou dire « koi-koi ! » et risquer tout pour faire plus.',
+    origine: `Les cartes à jouer arrivent au Japon avec les Portugais au XVI<sup>e</sup> siècle. Pour contourner les interdictions de jeux d'argent, on invente les <i>hanafuda</i> (花札, « cartes des fleurs ») : pas de chiffres, mais les fleurs des 12 mois de l'année. Nintendo est né en 1889 comme fabricant de hanafuda. Le Koi-Koi (« viens, viens ! »), à deux, en est aujourd'hui le jeu le plus joué ; on l'appelle Go-Stop en Corée.`,
+    actif: () => KK.active,
+    enregistrer: () => kkSave(),
+    partie: () => { const s = loadJSON('koikoi_game', null); return s && s.hands && !s.fin ? s : null; },
+    reprise: s => `Reprendre le Koi-Koi · ${s.nb === 12 ? KK_MOISNOM[Math.min(12, s.manche + 1)] : `manche ${s.manche + 1}/${s.nb}`} · toi ${s.scores[0]} – ${s.scores[1]}`,
+    enregistree: s => `Koi-Koi enregistré : manche ${Math.min(s.nb, s.manche + 1)} sur ${s.nb}, toi <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b>.`,
+    reprendre: () => kkStart({ resume: true }),
+    ordis: () => 1,
+    reglages: [{
+        lignes: [
+            { titre: 'Koi-Koi : la partie', cle: 'kkMois', choix: [[12, '12 manches<br><small style="font-weight:500">un an</small>'], [6, '6 manches'], [3, '3 manches']], defaut: 12 },
+            TON_NOM,
+            { titre: 'Koi-koi', cle: 'kkKoi', choix: [['une', 'Une fois par manche<br><small style="font-weight:500">règle de Nintendo</small>'], ['plus', 'Plusieurs fois']], defaut: 'une' },
+            { titre: 'La coupe de saké avec la lune ou les cerisiers', cle: 'kkFetes', choix: [[true, 'Compte (5 points)'], [false, 'Ne compte pas']], defaut: true },
+            { titre: 'Manche nulle', cle: 'kkNul', choix: [['rien', 'Personne ne marque'], ['oya', 'Le donneur marque 1<br><small style="font-weight:500">« oya-ken »</small>']], defaut: 'rien' },
+            VITESSE,
+        ],
+        texte: o => `Toi contre l'ordinateur. 8 cartes chacun, 8 sur la table. Ta carte prend la carte du même mois ; puis la pioche. ` +
+            `Avec une combinaison, tu t'arrêtes et tu marques, ou tu dis « koi-koi ! » pour continuer${o.kkKoi === 'une' ? ' (une fois par manche)' : ''}. ` +
+            `7 points ou plus : double. ${o.kkMois === 12 ? '12 manches, de janvier à décembre.' : o.kkMois + ' manches.'}` +
+            (() => { const s = kkStats(); return s.parties ? `<br><small>Parties : ${s.gagnees} gagnée${s.gagnees > 1 ? 's' : ''} sur ${s.parties} · meilleure manche : ${s.meilleure} points.</small>` : ''; })(),
+    }],
+    lancer: o => kkStart({ mois: o.kkMois, koi: o.kkKoi, fetes: o.kkFetes, nul: o.kkNul }),
+    regles: o => avecTemp(KK, { nb: o.kkMois, rules: { koi: o.kkKoi, fetes: o.kkFetes, nul: o.kkNul, coupe: true } }, kkRulesHTML),
+    test: T => kkStart({ mois: T.mois || 12, koi: T.koi, fetes: T.fetes !== false, nul: T.nul }),
 });
 // =====================================================================
 // CRAPETTE : à deux, chacun son jeu de 52 cartes (dos bleu / dos rouge)
