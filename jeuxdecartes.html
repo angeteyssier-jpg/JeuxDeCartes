@@ -191,6 +191,39 @@
 
     /* une règle importante, mise en valeur dans les règles d'un jeu */
     .box li.rappel { list-style: none; margin: 6px 0 6px -18px; background: #fff8e1; border-left: 4px solid #ffb300; border-radius: 6px; padding: 6px 10px; }
+    /* ===================== Bouton ℹ️ et page d'infos (commun) ===================== */
+    .infob { border: none; background: #fff; color: #0b5d2b; border-radius: 50%; width: 26px; height: 26px; padding: 0; font-size: 15px; line-height: 26px; vertical-align: middle;
+        margin-left: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.35); cursor: pointer; flex-shrink: 0; }
+    .infopage .ifsec { margin: 0 0 10px; }
+    .infopage .ifsec h4 { margin: 8px 0 4px; }
+    .infopage p { margin: 4px 0; }
+    .infopage .sfr, .infopage .red { color: #d32f2f; }
+    .infopage .sci svg { width: 1em; height: 1em; vertical-align: -2px; }
+    .infopage .ifrow { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; padding: 4px 0; border-bottom: 1px solid #eee; font-size: 13.5px; }
+    .infopage .ifl { min-width: 62px; font-weight: 700; color: #333; }
+    .infopage .ifc { display: flex; flex-wrap: wrap; gap: 3px; }
+    .infopage .ifn { font-size: 12.5px; color: #666; }
+    .ifk { display: inline-block; background: #fff; color: #222; border: 1px solid #bbb; border-radius: 5px; padding: 0 4px; font-size: 13px; line-height: 20px; white-space: nowrap; }
+    .ifk.g { opacity: 0.35; text-decoration: line-through; }
+    .ifk.m { box-shadow: 0 0 0 2px #29b6f6; }
+    .ifk.t { border-color: #e0a800; background: #fff3c4; }
+    .ifk.t::after { content: '★'; color: #c99700; font-size: 10px; margin-left: 1px; vertical-align: 2px; }
+    .ifleg { font-size: 12px; color: #555; line-height: 1.9; margin-top: 4px; }
+    .ifleg .ifk.t::after { content: none; }
+    .iftrick { display: flex; gap: 8px; flex-wrap: wrap; }
+    .iftrick .ifp { display: flex; flex-direction: column; align-items: center; font-size: 11.5px; color: #555; }
+    .iftrick .ifp.w .ifk { border-color: #2e7d32; background: #e8f5e9; font-weight: 700; }
+    .infopage .skprog { background: #0b5d2b; color: #fff; width: auto; margin: 2px 0; }
+    /* la petite fenêtre d'un instant (annonces, chants) */
+    #flashbox { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 75; background: #fff8e1; color: #222; border: 4px solid #e0a800; border-radius: 18px;
+        padding: 10px 22px; text-align: center; font-size: 16px; line-height: 1.3; box-shadow: 0 8px 30px rgba(0,0,0,0.5); pointer-events: none; min-width: 200px; max-width: 86vw; }
+    #flashbox[hidden] { display: none; }
+    #flashbox b { font-size: 28px; display: inline-block; margin: 2px 0; }
+    #flashbox small { display: block; font-size: 13px; color: #555; }
+    #flashbox .sfr, #flashbox .red { color: #d32f2f; }
+    #flashbox .sci svg { width: 1.1em; height: 1.1em; vertical-align: -3px; }
+    #flashbox.go { animation: flashgo 2.4s ease-out forwards; }
+    @keyframes flashgo { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); } 10% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } 18% { transform: translate(-50%, -50%) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; } }
     /* --- Bandeau du haut : scores et boutons --- */
     header {
         display: flex; align-items: center; gap: 6px;
@@ -221,6 +254,7 @@
     .pname.turn { background: #ffd54f; color: #222; }
     .badge { font-size: 10px; border-radius: 6px; padding: 0 4px; margin-left: 3px; background: #fff; color: #0b5d2b; font-weight: 700; }
     .badge.taker { background: #ffd54f; color: #222; }
+    .badge.belb { background: #ffecb3; color: #5d4037; }
     .bubble {
         background: #fff; color: #222; font-size: 12px; font-weight: 700; border-radius: 10px;
         padding: 2px 8px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
@@ -333,7 +367,7 @@
     @media (min-width: 640px) { #actions.resv2.cl { min-height: 42px; } }
     #mylabel { text-align: center; font-size: 12px; opacity: 0.9; margin-bottom: 8px; min-height: 31px; }
     #hand { display: flex; justify-content: center; padding: 4px 4px 10px; min-height: calc(var(--ch) + 14px); }
-    #hand .card + .card { margin-left: calc(var(--cw) * -0.28); }
+    #hand .card + .card { margin-left: calc(var(--cw) * -0.38); }
     #hand .card { transition: transform 0.12s; }
     #hand.active .card.ok { cursor: pointer; }
     @media (hover: hover) { #hand.active .card:hover { transform: translateY(-8px); } }
@@ -400,7 +434,7 @@
     #tr-info { text-align: center; font-size: 13px; padding: 4px 8px 0; flex-shrink: 0; line-height: 1.35; }
     #tr-center { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 4px 6px; overflow: hidden; }
     .trtrick { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-    .trcircle { position: relative; width: min(100%, 380px); height: 100%; min-height: 230px; max-height: 330px; flex: 1; }
+    .trcircle { position: relative; width: min(100%, 380px); height: 100%; max-height: 330px; flex: 1; }
     .trcircle .trslot { position: absolute; transform: translate(-50%, -50%); }
     .trcircle .trslot.turn small { color: #ffd54f; font-weight: 700; }
     .card.trvide { width: var(--tw); height: var(--th); background: transparent; border: 2px dashed rgba(255,255,255,0.22); box-shadow: none; }
@@ -413,7 +447,6 @@
     .trbid.now { border: 2px solid #ffd54f; }
     .trslot { text-align: center; }
     .trmid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    .trcircle.n3 .trmid { top: 56%; }
     .trminis { display: flex; flex-wrap: nowrap; justify-content: center; gap: 3px; }
     .card.trmini { width: 34px; height: 48px; --w: 34px; }
     .trchx { background: rgba(255,255,255,0.85); color: #222; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 11px; line-height: 20px; padding: 0; cursor: pointer; margin-left: 4px; }
@@ -452,12 +485,12 @@
     #tr-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 2px 8px; flex-shrink: 0; }
     #tr-acts .act { padding: 8px 9px; font-size: 13.5px; }
     #tr-acts.bids { gap: 4px; padding: 2px 2px; }
-    #tr-acts.bids .act { padding: 8px 7px; font-size: 13px; }
+    #tr-acts.bids .act { padding: 8px 6px; font-size: 12.5px; }
     #tr-acts .act.go { background: #ffd54f; color: #222; }
     #tr-me { display: block; width: max-content; max-width: 96%; margin: 6px auto 0; text-align: center; white-space: normal; }
     #tr-hand { display: flex; flex-direction: column; align-items: center; padding: 18px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; }
     .trhrow { display: flex; justify-content: center; width: 100%; }
-    .trhrow + .trhrow { margin-top: calc(var(--ch) * -0.36); }
+    .trhrow + .trhrow { margin-top: calc(var(--ch) * -0.42); }
     #tr-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
     #tr-hand .card.sel { transform: translateY(-14px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); z-index: 3; }
     #tr-hand.ecart .card.sel { transform: none; z-index: auto; background: #ffe680; box-shadow: inset 0 0 0 3px #f9a825, 0 1px 3px rgba(0,0,0,0.35); }
@@ -469,6 +502,13 @@
     /* la table ne bouge plus quand un message s'allonge ou qu'une rangée de boutons apparaît */
     #tr-msg { min-height: 4.5em; }
     #tr-acts { min-height: 40px; align-content: center; }
+    /* sur téléphone : une ligne d'infos, le Roi appelé en grand, le détail derrière ℹ️ */
+    .trking { display: inline-block; background: #fff; color: #222; border-radius: 7px; padding: 0 6px; font-weight: 900; font-size: 15px; line-height: 22px; vertical-align: middle; }
+    .trking span { font-size: 21px; margin-left: 1px; vertical-align: -2px; }
+    #tarot .trking .sfr, .infopage .trking .sfr { color: #d32f2f; }
+    .trslot small { white-space: nowrap; }
+    .infopage .trcount { font-size: 12px; }
+    .ropp.turn .trtag { color: #7a5200; font-weight: 700; }
     /* ===================== BRIDGE ===================== */
     #bridge { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #bridge[hidden] { display: none; }
@@ -541,6 +581,18 @@
     /* la table ne bouge plus quand un message s'allonge ou qu'une rangée de boutons apparaît */
     #bd-msg { min-height: 4.5em; }
     #bd-acts { min-height: 40px; align-content: center; }
+    /* sur téléphone : le mort adverse en notation de bridge (il ne couvre plus le pli), une ligne d'infos, le détail derrière ℹ️ */
+    .bddumpan.bdnarrow { padding: 2px 8px 4px; margin-top: 2px; }
+    .bddumtxt { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 10px; font-size: 15px; line-height: 22px; }
+    .bdsg { white-space: nowrap; }
+    .bdsg > span { font-size: 17px; margin-right: 3px; }
+    .bdsg b { display: inline-block; background: #fff; color: #222; border-radius: 4px; padding: 0 3px; margin-left: 2px; font-size: 13.5px; line-height: 19px; min-width: 12px; text-align: center; }
+    .bdsg i { opacity: 0.6; font-style: normal; }
+    #bd-trick { grid-template-areas: none; grid-template-rows: repeat(4, minmax(calc(var(--th) / 2 - 1px), auto)); gap: 2px 8px; }
+    #bd-trick .bds2 { grid-area: 1 / 2 / 3 / 3; } #bd-trick .bds1 { grid-area: 2 / 1 / 4 / 2; } #bd-trick .bds3 { grid-area: 2 / 3 / 4 / 4; } #bd-trick .bds0 { grid-area: 3 / 2 / 5 / 3; }
+    #bd-trick .bds1, #bd-trick .bds3 { margin: 0; }
+    .ifk.o { box-shadow: 0 0 0 2px #66bb6a; }
+    .ifk.d { box-shadow: 0 0 0 2px #e57373; }
     /* ===================== WHIST ===================== */
     #whist { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #whist[hidden] { display: none; }
@@ -587,6 +639,8 @@
     .whhc { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; }
     .box .whhands .sfr, .box .trick-line .sfr, .box .whres .sfr { color: #d32f2f; }
     .whres { text-align: left; font-size: 13px; line-height: 1.45; margin: 6px 0 0; color: #444; }
+    .whkeep { font-size: 11.5px; margin-top: 3px; background: #fff8e1; color: #222; border-radius: 8px; padding: 1px 6px; display: inline-block; }
+    .whkeep .sfr, .whkeep .red { color: #d32f2f; }
     /* ===================== SPADES ===================== */
     #spades { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #spades[hidden] { display: none; }
@@ -689,8 +743,6 @@
     #skat { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #skat[hidden] { display: none; }
     #skat .chip.tchip { background: #ffd54f; color: #222; }
-    #sk-opps { display: flex; gap: 6px; padding: 6px 8px 2px; justify-content: center; flex-shrink: 0; }
-    #sk-opps .ropp small { font-weight: 400; opacity: 0.85; }
     .skbub { display: inline-block; background: #ffd54f; color: #222; border-radius: 10px; padding: 1px 9px; font-weight: 900; font-size: 15px; margin-left: 4px; line-height: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.35); }
     .sklog { margin-top: 8px; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 5px 10px; font-size: 13px; line-height: 1.45; min-width: 150px; }
     .sklog .h { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.75; text-align: center; }
@@ -788,7 +840,21 @@
     /* la table ne bouge plus quand un message s'allonge ou qu'une rangée de boutons apparaît */
     #sk-msg { min-height: 4.5em; }
     #sk-acts { min-height: 40px; align-content: center; }
-    #sk-opps { min-height: 76px; }
+
+    /* sur téléphone : Ordi 1 à l'ouest, Ordi 2 à l'est, le pli au milieu ; l'atout sur une ligne, le détail derrière ℹ️ */
+    #sk-mid { display: flex; align-items: center; gap: 6px; padding: 6px; grid-template-areas: none; }
+    #sk-mid .sqside .ropp { max-width: none; min-width: 74px; }
+    #sk-tbl { flex: 1; display: grid; grid-template-columns: auto auto auto; grid-template-rows: repeat(3, minmax(calc(var(--th) / 2 - 1px), auto));
+        justify-content: center; align-content: center; gap: 2px 8px; }
+    #sk-s1 { grid-area: 1 / 1 / 3 / 2; } #sk-s2 { grid-area: 1 / 3 / 3 / 4; } #sk-s0 { grid-area: 2 / 2 / 4 / 3; }
+    #sk-skat { grid-area: 1 / 1 / -1 / -1; min-width: 0; }
+    #sk-skat:empty { display: none; }
+    #sk-tbl.bid .skslot { display: none; }
+    #sk-info .sksym { font-size: 17px; vertical-align: -1px; }
+    .skline > span .sksym { font-size: inherit; }
+    .skline sup { font-size: 8px; color: #a07800; margin-left: 1px; }
+    .infopage .sksym { font-size: inherit; }
+    .infopage .ifk sup { font-size: 9px; color: #a07800; margin-left: 1px; }
     /* ===================== SCHAFKOPF ===================== */
     #schafkopf { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #schafkopf[hidden] { display: none; }
@@ -854,6 +920,18 @@
     #sf-msg { min-height: 4.5em; }
     #sf-acts { min-height: 40px; align-content: center; }
     #sf-top { min-height: 56px; }
+
+    /* sur téléphone : les atouts sur une ligne, la barre des points sans commentaire ; le détail est derrière ℹ️ */
+    .sford.one { flex-wrap: nowrap; gap: 1px; max-width: 100%; margin-top: 3px; }
+    .sford.one > span { font-size: min(12px, 3.05vw); padding: 0 2px; line-height: 17px; }
+    .skprog.one, #sf-prog .skprog, #dk-prog .skprog { padding: 3px 9px 4px; margin-top: 4px; }
+    #sf-prog .skprog .bar, #dk-prog .skprog .bar { margin: 3px 0 1px; height: 10px; }
+    /* le pli en croix serrée : les cartes de gauche et de droite à mi-hauteur, la table tient sur un petit écran */
+    #sf-trick { grid-template-areas: none; grid-template-rows: repeat(4, minmax(calc(var(--th) / 2 - 1px), auto)); }
+    #sf-trick .sfs2 { grid-area: 1 / 2 / 3 / 3; } #sf-trick .sfs1 { grid-area: 2 / 1 / 4 / 2; } #sf-trick .sfs3 { grid-area: 2 / 3 / 4 / 4; } #sf-trick .sfs0 { grid-area: 3 / 2 / 5 / 3; }
+    #sf-trick .sfcenter { grid-row: 1 / -1; }
+    #sf-prog .skprog .labels > span, #dk-prog .skprog .labels > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #sf-prog .skprog .labels .ol, #dk-prog .skprog .labels .ol { flex-shrink: 0; }
     /* ===================== DOPPELKOPF ===================== */
     #doppelkopf { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #doppelkopf[hidden] { display: none; }
@@ -899,6 +977,13 @@
     #dk-msg { min-height: 4.5em; }
     #dk-acts { min-height: 40px; align-content: center; }
     #dk-top { min-height: 56px; }
+    /* le pli en croix serrée : les cartes de gauche et de droite à mi-hauteur, la table tient sur un petit écran */
+    #dk-trick { grid-template-areas: none; grid-template-rows: repeat(4, minmax(calc(var(--th) / 2 - 1px), auto)); }
+    #dk-trick .sfs2 { grid-area: 1 / 2 / 3 / 3; } #dk-trick .sfs1 { grid-area: 2 / 1 / 4 / 2; } #dk-trick .sfs3 { grid-area: 2 / 3 / 4 / 4; } #dk-trick .sfs0 { grid-area: 3 / 2 / 5 / 3; }
+    #dk-trick .sfcenter { grid-row: 1 / -1; }
+    #dk-info .sford.one > span { font-size: min(11.5px, 2.95vw); padding: 0 1px 0 2px; }
+    #dk-info .sford.one sup { font-size: 8px; margin-left: 0; }
+    .infopage .ifk sup { font-size: 9px; color: #a07800; margin-left: 1px; }
     /* ===================== GANJIFA ===================== */
     #ganjifa { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --gw: 44px; --gt: 52px; }
     @media (min-width: 700px) and (min-height: 600px) { #ganjifa { --gw: 56px; --gt: 66px; } }
@@ -942,6 +1027,7 @@
     #gj-hand .card.gj.no { opacity: 0.4; }
     #gj-hand .card.gj.sel { transform: translateY(-8px); box-shadow: 0 0 0 3px #fff, 0 3px 8px rgba(0,0,0,0.45); }
     .card.gj.hk { box-shadow: 0 0 0 3px #ffd54f, 0 2px 5px rgba(0,0,0,0.4); }
+    .card.gj.h2 { box-shadow: 0 0 0 3px #cfd8dc, 0 2px 5px rgba(0,0,0,0.4); }
     /* cartes rondes : l'enseigne et la valeur */
     .card.gj { width: var(--gw); height: var(--gw); border-radius: 50%; border: 2px solid var(--gc); color: var(--gc); padding: 0;
         background: radial-gradient(circle at 50% 45%, #fff 0 56%, var(--gl) 58%); display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -978,6 +1064,7 @@
     .brtrump .sci svg { width: 1.1em; height: 1.1em; vertical-align: -3px; }
     .brtrump .sfr { color: #ff8a80; }
     #br-trick { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    #br-order { text-align: center; font-size: 12px; padding: 3px 8px 0; flex-shrink: 0; height: 1.5em; line-height: 1.5em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.95; }
     #br-msg { text-align: center; font-size: 14px; line-height: 1.3; padding: 4px 12px; min-height: 2.7em; flex-shrink: 0; }
     #br-msg.err { color: #ffe082; }
     #br-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 2px 8px; flex-shrink: 0; }
@@ -1064,7 +1151,7 @@
     #tute { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
             --cw: min(54px, calc((100vw - 20px) / 7)); --ch: calc(var(--cw) * 1.45); --tw: 50px; --th: 72px; }
     #tute[hidden] { display: none; }
-    #tu-stats .chip { font-size: 12px; padding: 2px 7px; white-space: nowrap; }
+    #tu-stats .chip { font-size: 14px; font-weight: 700; padding: 2px 8px; white-space: nowrap; }
     /* les points en bas à gauche : le coin gauche reste visible quand les cartes se chevauchent */
     #tute .card .brpt { top: auto; right: auto; bottom: 3px; left: 3px; }
     #tute .card .fig { left: auto; right: 3px; text-align: right; }
@@ -1083,11 +1170,11 @@
     .tuch { display: inline-block; font-size: 11px; font-weight: 800; background: #ffd54f; color: #222; border-radius: 6px; padding: 0 4px; margin: 1px 1px 0; }
     .tuch .sci svg { width: 1em; height: 1em; vertical-align: -2px; } .tuch .sfr { color: #c62828; }
     .tusaid { font-size: 11px; opacity: 0.9; min-height: 1.2em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #tu-info { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 3px 10px 0; flex-shrink: 0; line-height: 1.35; height: 1.4em; white-space: nowrap; overflow: hidden; }
+    #tu-info { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; padding: 3px 10px 0; flex-shrink: 0; line-height: 1.35; height: 1.45em; white-space: nowrap; overflow: hidden; }
     #tu-info .tuatout { overflow: hidden; text-overflow: ellipsis; }
     #tu-info .sci svg { width: 1.1em; height: 1.1em; vertical-align: -3px; } #tu-info .sfr { color: #ff8a80; }
     #tu-info .t0 { color: #8fd3ff; font-weight: 800; } #tu-info .t1 { color: #ffb38a; font-weight: 800; }
-    #tu-trumps, #tu-big { text-align: center; font-size: 12px; padding: 1px 8px 0; flex-shrink: 0; height: 1.6em; line-height: 1.6em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.95; }
+    #tu-trumps, #tu-big, #tu-chants { text-align: center; font-size: 12px; padding: 1px 8px 0; flex-shrink: 0; height: 1.6em; line-height: 1.6em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.95; }
     #tu-trumps .tubg, #tu-big .tubg { display: inline-block; background: rgba(0,0,0,0.22); border-radius: 8px; padding: 0 6px; margin: 0 1px; font-weight: 700; }
     #tu-trumps .tubg.tr { background: rgba(224,168,0,0.45); }
     #tu-trumps .sci svg, #tu-big .sci svg { width: 1em; height: 1em; vertical-align: -2px; } #tu-trumps .sfr, #tu-big .sfr { color: #ff8a80; }
@@ -1125,6 +1212,9 @@
     .tuleft { font-size: 12.5px; color: #444; text-align: left; line-height: 1.4; }
     @media (min-height: 740px) { #tute { --tw: 60px; --th: 87px; } }
     @media (min-width: 700px) and (min-height: 760px) { #tute { --cw: 62px; --tw: 66px; --th: 96px; } }
+    #tu-chants .tubg { display: inline-block; border-radius: 8px; padding: 0 6px; margin: 0 1px; font-weight: 700; background: rgba(0,0,0,0.22); }
+    #tu-chants .tubg.t0 { color: #8fd3ff; } #tu-chants .tubg.t1 { color: #ffb38a; }
+    #tu-chants .sci svg { width: 1em; height: 1em; vertical-align: -2px; } #tu-chants .sfr { color: #ff8a80; }
     /* ===================== MUS ===================== */
     #mus { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #mus[hidden] { display: none; }
@@ -1199,6 +1289,8 @@
     .box ol li { font-size: 14px; line-height: 1.4; margin-bottom: 3px; }
     .munote { font-size: 0.92em; color: #ce93d8; }
     .box .munote { color: #6a1b9a; }
+    /* le message ne déborde plus sur les coups : au-delà de 6 lignes, il défile */
+    #mu-msg { max-height: 8em; overflow-y: auto; }
     /* ===================== RAMI ===================== */
     #rami { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --rmw: 34px; --rmh: 49px; }
     #rami[hidden] { display: none; }
@@ -1342,6 +1434,10 @@
     .cnaskmain .card { width: 34px; height: 49px; --w: 34px; border-radius: 4px; }
     .cnrgl2 { background: #fff8e1; border-radius: 8px; padding: 6px 8px; font-size: 13px; }
     @media (min-width: 700px) and (min-height: 700px) { #canasta { --cmw: 36px; --cmh: 52px; } }
+    #cn-acts .act.dim { opacity: 0.5; }
+    .cnpile { text-align: left; line-height: 1; }
+    .cnpile .card.cnpc { --w: 34px; width: 34px; height: 50px; display: inline-block; position: relative; margin: 2px; vertical-align: middle; }
+    .cnleft { font-size: 12.5px; color: #444; text-align: left; line-height: 1.4; margin: 6px 0 3px; }
     /* ===================== CHINCHÓN ===================== */
     #chinchon { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
                 --cw: min(56px, calc((100vw - 20px) / 7)); --ch: calc(var(--cw) * 1.45); --tw: 64px; --th: 93px; }
@@ -1368,12 +1464,13 @@
     .chre { font-size: 11px; font-weight: 800; color: #222; background: #ffd54f; border-radius: 6px; padding: 0 4px; }
     /* la pioche et la défausse */
     #ch-mid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 4px; }
-    #ch-piles { display: flex; gap: 34px; align-items: center; justify-content: center; padding-top: 14px; }
+    #ch-piles { display: flex; gap: 34px; align-items: center; justify-content: center; padding-top: 14px; padding-bottom: 20px; }
     .chpile { position: relative; width: var(--tw); height: var(--th); cursor: pointer; }
     .chpile .card { width: var(--tw); height: var(--th); --w: var(--tw); }
     .chpile .card.chvide { background: transparent; border: 2px dashed rgba(255,255,255,0.35); box-shadow: none; }
     .chpile .lbl { position: absolute; top: -16px; left: -12px; right: -12px; text-align: center; font-size: 11px; opacity: 0.85; white-space: nowrap; }
     .chpile .cnt { position: absolute; right: -6px; bottom: -7px; background: rgba(0,0,0,0.72); border-radius: 9px; font-size: 11px; font-weight: 700; padding: 0 5px; line-height: 16px; }
+    .chpile .chround { position: absolute; left: -14px; right: -14px; bottom: -22px; text-align: center; font-size: 11px; opacity: 0.85; white-space: nowrap; }
     .chpile.glow .card { box-shadow: 0 0 0 3px #ffd54f, 0 2px 6px rgba(0,0,0,0.4); }
     #ch-msg { flex-shrink: 0; font-size: 13.5px; line-height: 1.3; height: 5.3em; padding: 2px 10px; overflow-y: auto; display: flex; }
     #ch-msg > div { margin: auto 0; }
@@ -1635,6 +1732,8 @@
     /* la table ne bouge plus quand un message s'allonge ou qu'une rangée de boutons apparaît */
     #scopa-msg { min-height: 4.5em; }
     #scopa-acts { min-height: 40px; align-content: center; }
+    .scprog { margin-top: 8px; font-size: 13px; }
+    .scprog .sheet td, .scprog .sheet th { font-size: 12px; padding: 2px 6px; }
     /* Scopone */
     #scopone { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 58px; --ch: 84px; }
     @media (min-width: 700px) and (min-height: 600px) { #scopone { --cw: 78px; --ch: 113px; } }
@@ -1723,6 +1822,10 @@
     #kk-msg { flex-shrink: 0; font-size: 13.5px; line-height: 1.3; height: 6.6em; padding: 2px 10px; overflow-y: auto; display: flex; }
     #kk-msg > div { margin: auto 0; }
     #kk-msg.err { color: #ffe082; }
+    #kk-phase { text-align: center; font-size: 12.5px; padding: 2px 8px 0; flex-shrink: 0; height: 1.6em; line-height: 1.6em; white-space: nowrap; overflow: hidden; }
+    #kk-phase .kkst { opacity: 0.55; padding: 0 4px; border-radius: 8px; }
+    #kk-phase .kkst.fait { opacity: 0.8; }
+    #kk-phase .kkst.on { opacity: 1; background: #ffd54f; color: #222; font-weight: 800; }
     #kk-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 3px 8px 2px; flex-shrink: 0; height: 48px; align-content: center; overflow: hidden; }
     #kk-acts .act { padding: 6px 12px; font-size: 14px; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
     #kk-acts .act small { font-size: 10.5px; opacity: 0.85; }
@@ -1763,6 +1866,10 @@
     #rd-table .card { width: var(--tw); height: var(--th); --w: var(--tw); transition: box-shadow 0.15s, transform 0.15s; }
     #rd-table .card.rdprev { box-shadow: 0 0 0 3px #ff9800, 0 2px 6px rgba(0,0,0,0.4); }
     #rd-table .card.rdtake { box-shadow: 0 0 0 3px #69f0ae, 0 0 12px 3px rgba(105,240,174,0.8); transform: translateY(-4px); }
+    #rd-last { text-align: center; font-size: 12px; padding: 0 8px; flex-shrink: 0; height: 48px; line-height: 48px; white-space: nowrap; overflow: hidden; }
+    #rd-last .card.rdx { --w: 28px; width: 28px; height: 41px; }
+    .rdjr { text-align: left; font-size: 13px; line-height: 1.35; max-height: 55vh; overflow-y: auto; }
+    .rdjr > div { padding: 3px 0; border-bottom: 1px solid #eee; }
     .rdempty { font-size: 13px; opacity: 0.8; }
     #rd-msg { flex-shrink: 0; font-size: 13.5px; line-height: 1.3; height: 5.3em; padding: 2px 10px; overflow-y: auto; display: flex; }
     #rd-msg > div { margin: auto 0; }
@@ -1777,6 +1884,13 @@
     #rd-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
     .rdex { margin: 3px 0; font-size: 12.5px; }
     .rdleft { font-size: 12.5px; color: #444; text-align: left; line-height: 1.4; margin: 6px 0 3px; }
+    /* le paquet, avec le nombre de cartes qui restent */
+    #rd-mid { gap: 10px; }
+    #rd-deck { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 50px; }
+    #rd-deck .card.rddk { --w: 40px; width: 40px; height: 58px; box-shadow: 2px 2px 0 #0d47a1, 4px 4px 0 rgba(255,255,255,0.5), 0 2px 6px rgba(0,0,0,0.4); }
+    .rddn { font-size: 11.5px; text-align: center; line-height: 1.2; opacity: 0.95; }
+    .rddn b { font-size: 15px; color: #ffd54f; }
+    #rd-acts .act.ann small { font-weight: 600; opacity: 0.85; }
     /* ===================== CRAPETTE ===================== */
     #crap { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #crap[hidden] { display: none; }
@@ -1862,6 +1976,10 @@
     #spid-lost button { border: none; border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 14px; background: #fff; color: #0b5d2b; }
     #spid-lost button#spid-undo2 { background: #ffd54f; color: #222; }
 
+    #spid-rows.on { background: #ffd54f; color: #222; }
+    #spid-stats { gap: 4px !important; }
+    #spid-stats .chip { font-size: 12px; padding: 2px 6px; }
+    #spid .title { font-size: 17px; }
 </style>
 </head>
 <body>
@@ -2009,10 +2127,9 @@
         <button class="top-btn" id="sk-hint" title="Indice">💡</button>
         <button class="top-btn" id="sk-rules" title="Règles">?</button>
     </header>
-    <div id="sk-opps"></div>
     <div id="sk-info"></div>
     <div id="sk-prog"></div>
-    <div id="sk-mid"><div class="skslot" id="sk-s1"></div><div id="sk-skat"></div><div class="skslot" id="sk-s2"></div><div class="skslot" id="sk-s0"></div></div>
+    <div id="sk-mid"><div id="sk-left" class="sqside"></div><div id="sk-tbl"><div class="skslot" id="sk-s1"></div><div id="sk-skat"></div><div class="skslot" id="sk-s2"></div><div class="skslot" id="sk-s0"></div></div><div id="sk-right" class="sqside"></div></div>
     <div id="sk-msg"></div>
     <div id="sk-acts"></div>
     <span id="sk-me" class="pname t0"></span>
@@ -2080,6 +2197,7 @@
         <button class="top-btn" id="br-rules" title="Règles">?</button>
     </header>
     <div id="br-opp"></div>
+    <div id="br-order"></div>
     <div id="br-mid"><div id="br-side"></div><div id="br-trick"></div></div>
     <div id="br-msg"></div>
     <div id="br-acts"></div>
@@ -2115,6 +2233,7 @@
     <div id="tu-info"></div>
     <div id="tu-trumps"></div>
     <div id="tu-big"></div>
+    <div id="tu-chants"></div>
     <div id="tu-mid"><div id="tu-left" class="tuside"></div><div id="tu-center"></div><div id="tu-right" class="tuside"></div></div>
     <div id="tu-msg"></div>
     <div id="tu-acts"></div>
@@ -2291,6 +2410,7 @@
     </header>
     <div id="kk-opp" class="kkside"></div>
     <div id="kk-mid"><div id="kk-deck"></div><div id="kk-table"></div></div>
+    <div id="kk-phase"></div>
     <div id="kk-msg"></div>
     <div id="kk-acts"></div>
     <div id="kk-me" class="kkside"></div>
@@ -2301,12 +2421,14 @@
         <button class="top-btn" id="rd-menu" title="Menu : statistiques, écran de départ">☰</button>
         <span class="title">Ronda</span>
         <div id="rd-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0;overflow:hidden"></div>
+        <button class="top-btn" id="rd-jr" title="Ce qui s'est passé">📜</button>
         <button class="top-btn" id="rd-hint" title="Indice">💡</button>
         <button class="top-btn" id="rd-rules" title="Règles">?</button>
     </header>
     <div id="rd-opp"></div>
     <div id="rd-info"></div>
-    <div id="rd-mid"><div id="rd-table"></div></div>
+    <div id="rd-mid"><div id="rd-deck"></div><div id="rd-table"></div></div>
+    <div id="rd-last"></div>
     <div id="rd-msg"></div>
     <div id="rd-acts"></div>
     <span id="rd-me" class="pname t0"></span>
@@ -2341,8 +2463,9 @@
 <div id="spid" hidden>
     <header>
         <button class="top-btn" id="spid-menu" title="Menu">☰</button>
-        <span class="title">Araignée</span>
+        <span class="title">Spider</span>
         <div id="spid-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="spid-rows" title="Les colonnes sur deux rangées (cartes plus grandes), ou sur une">▤</button>
         <button class="top-btn" id="spid-undo" title="Annuler le dernier coup">↶</button>
         <button class="top-btn" id="spid-hint" title="Indice">💡</button>
         <button class="top-btn" id="spid-rules" title="Règles">?</button>
@@ -2364,7 +2487,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.01';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.04';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -2524,6 +2647,54 @@ const mhShow = (title, rows) => modal(`<h3>${title}</h3>${rows.length ? rows.joi
 const mhBtn = fn => ({ label: '👀 Voir les jeux', sec: true, action: fn });
 // L'origine de chaque jeu (dans sa déclaration), en tête de ses règles
 const originHTML = k => (JEUX[k] && JEUX[k].origine ? `<p class="origin">📜 ${JEUX[k].origine}</p>` : '');
+// =====================================================================
+// Bouton ℹ️ (commun aux jeux) : sur la table, une seule ligne d'infos ; tout le détail dans une page qui défile
+// (le titre et « Fermer » restent en haut). La partie continue derrière : c'est une fenêtre d'information.
+// =====================================================================
+const infoBtn = id => `<button class="infob" id="${id}" title="Toutes les infos de la donne">ℹ️</button>`;
+
+// sections : [{ h: 'Atouts', html: '…' }] ; les sections vides sont sautées
+function infoPage(title, sections) {
+    const html = sections.filter(s => s && s.html).map(s => `<div class="ifsec">${s.h ? `<h4>${s.h}</h4>` : ''}${s.html}</div>`).join('');
+    return modal(`<div class="infopage">${html || '<p>Rien à signaler pour l\'instant.</p>'}</div>`, [{ label: '✕ Fermer', value: 1, top: true }], 2, 'ℹ️ ' + title);
+}
+
+// une rangée de petites cartes : g = déjà jouée (barrée), m = dans ta main (entourée), t = maîtresse (la plus forte encore en jeu)
+function infoRow(label, items, note = '') {
+    return `<div class="ifrow"><span class="ifl">${label}</span><span class="ifc">${items.map(x =>
+        `<span class="ifk${x.g ? ' g' : ''}${x.m ? ' m' : ''}${x.t ? ' t' : ''}">${x.h}</span>`).join('')}</span>${note ? `<span class="ifn">${note}</span>` : ''}</div>`;
+}
+
+// les cartes d'une couleur, rangées de la plus forte à la plus faible : la maîtresse est la première qui n'est pas tombée
+// (en double, comme au Doppelkopf, on passe ids : la liste des exemplaires ; la carte est tombée quand tous le sont)
+function infoSuit(cards, gone, mine, html) {
+    let seen = false;
+    return cards.map(c => {
+        const g = gone.has(c.id), x = { h: html(c), g, m: mine.has(c.id), t: !g && !seen };
+        if (!g) seen = true;
+        return x;
+    });
+}
+
+const INFO_LEG = '<div class="ifleg"><span class="ifk g">barrée</span> déjà jouée · <span class="ifk m">entourée</span> dans ta main · ' +
+    '<span class="ifk t">★</span> maîtresse : la plus forte encore en jeu</div>';
+
+// le dernier pli, en petites cartes, avec son gagnant
+const infoTrick = (cells, winner) => `<div class="iftrick">${cells.map(x => `<span class="ifp${x.w ? ' w' : ''}"><small>${x.who}</small><span class="ifk">${x.h}</span></span>`).join('')}</div>` +
+    (winner ? `<div class="ifn">${winner}</div>` : '');
+
+// l'indice 💡 dans une fenêtre : il ne couvre plus la table ni les boutons
+const hintBox = html => modal(`<h3>💡 Indice</h3>${html}`, [{ label: 'OK', value: 1 }], 2);
+
+// une petite fenêtre qui s'affiche un instant au milieu de l'écran (une annonce, un chant…), sans bloquer le jeu
+function flashBox(html, ms = 2400) {
+    if (TEST && !TEST.realtime) return;
+    let f = document.getElementById('flashbox');
+    if (!f) { f = document.createElement('div'); f.id = 'flashbox'; document.body.appendChild(f); }
+    f.innerHTML = html;
+    f.hidden = false; f.classList.remove('go'); f.style.animationDuration = ms + 'ms'; void f.offsetWidth; f.classList.add('go');
+    clearTimeout(flashBox.t); flashBox.t = setTimeout(() => { f.hidden = true; }, ms);
+}
 let menuChoice = null;
 // Les boutons de la liste du menu ferment la fenêtre avec leur choix
 document.addEventListener('click', e => {
@@ -2968,6 +3139,7 @@ function p52Lead(S, p, L = S.hands[p]) {
     const opps = [p52Next(p), p52Next(pa)];
     const ruff = s => !!tr && s !== tr && opps.some(q => V[q].has(s) && !V[q].has(tr));   // un adversaire peut couper cette couleur
     const trOut = tr ? 13 - S.played.filter(x => x.c.s === tr).length - n(tr) : 0;        // les atouts qui restent chez les autres
+    const oppT = !!tr && opps.some(q => !V[q].has(tr));                                    // un adversaire peut encore avoir de l'atout
     const side = P52_SU.filter(s => s !== tr && n(s));
     // 1) revenir dans la couleur que le partenaire a entamée
     const pdLed = S.played.filter((x, i) => i % 4 === 0 && x.p === pa).map(x => x.c.s).reverse();
@@ -2978,7 +3150,8 @@ function p52Lead(S, p, L = S.hands[p]) {
         if (m.length) return m[0];
     }
     // 3) cinq atouts ou plus : les jouer, pour vider ceux des adversaires (le conseil classique du whist)
-    if (tr && n(tr) >= 5 && trOut > 0 && H.some(c => c.s === tr)) { const x = p52In(H, tr); return seq(tr) || (p52Master(S, p, x[0]) ? x[0] : x.length >= 4 ? x[3] : x[x.length - 1]); }
+    // (pas si les deux adversaires n'en ont plus : on ne ferait que tirer les atouts du partenaire)
+    if (tr && n(tr) >= 5 && trOut > 0 && oppT && H.some(c => c.s === tr)) { const x = p52In(H, tr); return seq(tr) || (p52Master(S, p, x[0]) ? x[0] : x.length >= 4 ? x[3] : x[x.length - 1]); }
     // 4) une séquence de tête (Roi-Dame, Dame-Valet…)
     for (const s of side) if (seq(s) && !ruff(s)) return seq(s);
     // 5) un singleton, pour couper ensuite
@@ -3050,7 +3223,12 @@ function p52AiMC(S, p, L, pref, o = {}) {
     if (!done) return null;
     // o.min : faire le moins de levées possible (au Spades, quand le contrat est fait : éviter les sacs)
     const best = o.min ? Math.min(...sum) : Math.max(...sum);
-    const good = cands.filter((cd, i) => Math.abs(sum[i] - best) < 1e-9);
+    let good = cands.filter((cd, i) => Math.abs(sum[i] - best) < 1e-9);
+    // à l'entame, à égalité : pas d'atout si les deux adversaires n'en ont plus (on tirerait ceux du partenaire pour rien)
+    if (!S.trick.length && S.trump) {
+        const V2 = p52Voids(S.played), noOppT = [p52Next(p), p52Next(p52Part(p))].every(q => V2[q].has(S.trump));
+        if (noOppT && good.some(cd => cd.s !== S.trump)) good = good.filter(cd => cd.s !== S.trump);
+    }
     if (pref && good.some(cd => cd.eq.includes(pref))) return pref;
     if (o.min) return p52High(good.sort((a, b) => b.v - a.v)[0].eq);     // à égalité, on se débarrasse de la plus forte
     return p52Low(good.sort((a, b) => a.v - b.v)[0].eq);
@@ -3368,6 +3546,8 @@ function aiCard(p) {
             } else if (team(ctm.p) === team(p) && ctm.wasMaster) pts += 30 - h;   // partenaire a joué maître : charger
             else pts += -30 + h;
         }
+        // partenaire maître avec une carte maîtresse, et le dernier joueur ne peut pas couper : ne pas couper son partenaire
+        if (mateSafe && G.mode === 'suit' && c.s === T && led !== T) pts -= 80;
         if (nbat === 0 && c.s === T) pts += -50 + h;                 // les autres n'ont plus d'atout : garder les siens
         if (c.s === T && h === 1 &&                                  // valet d'atout
             ((takerSide && (led === T || posit === 1)) || (!takerSide && posit === 2 && led === T))) pts += 200;
@@ -3596,7 +3776,7 @@ function playCard(p, card) {
         G.belote.count++;
         said.push(G.belote.count === 1 ? 'Belote' : 'Rebelote');
     }
-    if (said.length) bubble(p, said.join(' · ') + ' !', 'belote', said[0].length > 9 ? 2600 : 1800);
+    if (said.length) bubble(p, said.join(' · ') + ' !', 'belote', said[0].length > 9 ? 3000 : 2400);
 }
 
 // Décompte de la donne (règles classiques)
@@ -3705,6 +3885,7 @@ function seatBadges(p) {
     if (p === G.dealer) h += `<span class="badge" title="Donneur">D${dealPh && G.shuffled !== null ? (G.shuffled ? ' · a mélangé' : ' · sans mélanger') : ''}</span>`;
     if (G.annonces && !G.annonces.done && G.annonces.list[p].length) h += `<span class="badge ann">📣 ${G.annonces.list[p].map(annNature).join(' + ')}</span>`;
     if (p === G.taker) h += '<span class="badge taker">Preneur</span>';
+    if (G.belote && G.belote.holder === p && G.belote.count > 0) h += `<span class="badge belb">👑 ${G.belote.count > 1 ? 'Belote-Rebelote' : 'Belote'}</span>`;   // reste près du joueur jusqu'à la fin de la donne
     if (G.phase === 'play' && G.trick.length === 0 && p === G.leader) h += '<span class="badge lead">▶ Entame</span>';
     return h;
 }
@@ -3837,6 +4018,9 @@ function render() {
         seatBadges(me) + `</span>` + (myB ? ` <span class="bubble ${myB.cls}">${myB.text}</span>` : '');
     const hand = $('hand');
     hand.innerHTML = '';
+    // les cartes de la main prennent toute la largeur du téléphone (calculé pour 8 cartes : la taille ne change pas pendant la donne)
+    const HW = Math.min(hand.clientWidth || innerWidth, 700) - 10, hcw = Math.max(48, Math.min(80, Math.floor(HW / (7 * 0.62 + 1))));
+    hand.style.setProperty('--cw', hcw + 'px'); hand.style.setProperty('--ch', Math.round(hcw * 1.44) + 'px');
     const myTurn = G.waiting && G.waiting.p === me;
     hand.classList.toggle('active', !!myTurn);
     const legal = myTurn ? legalCards(me).map(c => c.id) : [];
@@ -3951,6 +4135,10 @@ async function bidding() {
         if (take) { G.taker = p; G.trump = t; return true; }
         await sleep(speed() * 0.6);
     }
+    // Personne n'a pris : on efface les « Passe » du premier tour, un message et une pause, puis le deuxième tour
+    G.bidSlots = {}; G.turnPlayer = null;
+    setMsg(`Personne ne prend à ${suitTxt(t)}. Deuxième tour : chacun peut choisir une autre couleur.`);
+    await sleep(speed() * 2.2);
     // Deuxième tour : choisir une autre couleur
     for (let k = 0; k < 4; k++, p = next(p)) {
         G.turnPlayer = p;
@@ -5454,6 +5642,16 @@ function trCardEl(c, cls = '') {
     return d;
 }
 // les points du preneur (et de son partenaire, s'il est connu) dans les plis déjà faits
+function trAttack() {
+    const camp = [TR.taker];
+    if (TR.partner !== null && (TR.revealed || TR.partner === 0 || TR.over)) camp.push(TR.partner);
+    const cards = camp.flatMap(p => TR.players[p].won);
+    const ec = (TR.taker === 0 || TR.over) && TR.contract <= 2 ? TR.ecart : [];
+    const pts = cards.reduce((t, c) => t + trPts(c), 0) + ec.reduce((t, c) => t + trPts(c), 0), bouts = cards.filter(trIsBout).length;
+    return { pts, need: TR_NEED[Math.min(3, bouts)], camp };
+}
+// le roi appelé, bien visible : R et le signe de la couleur en grand
+const trKing = c => `<span class="trking">${TR_FL[c.r]}<span class="${RED[c.s] ? 'sfr' : ''}">${SYM[c.s]}</span></span>`;
 function trAttackTxt() {
     if (!TR.contract) return '';
     const camp = [TR.taker];
@@ -5507,6 +5705,20 @@ function trOppBox(p) {
     return `<div class="ropp${turn ? ' turn' : ''}"><b>${trSeatName(p)}</b> <small>${TR.scores[p] || 0}</small><br>${bub || `<small>${P.hand.length} carte${P.hand.length > 1 ? 's' : ''}</small>`}` +
         (tags.length ? `<div class="trtag">${tags.join(' · ')}</div>` : '') + '</div>';
 }
+// les places autour de la table, en fractions de la place libre (0 à 1) ; toi en bas, puis dans le sens du jeu (à ta droite d'abord)
+const TR_SEATS = { 3: [[0.5, 1], [1, 0.08], [0, 0.08]], 4: [[0.5, 1], [1, 0.5], [0.5, 0], [0, 0.5]], 5: [[0.5, 1], [1, 0.6], [0.74, 0], [0.26, 0], [0, 0.6]] };
+function trFit(circ, n) {
+    const W = circ.clientWidth || 340, H = circ.clientHeight || 260, th0 = 72;
+    const need = { 3: 1.45, 4: 2.05, 5: 1.75 }[n];                               // hauteur de table nécessaire, en hauteurs de place
+    const k = Math.max(0.62, Math.min(1, (H / need - 34) / th0));                // les cartes rapetissent un peu si la table est basse
+    circ.style.setProperty('--tw', Math.round(50 * k) + 'px'); circ.style.setProperty('--th', Math.round(th0 * k) + 'px');
+    const sh = Math.round(th0 * k) + 34, sw = 92;                              // largeur d'une place : son nom et « preneur · Garde contre »
+    const x = [], y = [];
+    TR_SEATS[n].forEach(([fx, fy], p) => { x.push(Math.round(sw / 2 + (W - sw) * fx)); y.push(Math.round(sh / 2 + Math.max(0, H - sh) * fy)); });
+    // le milieu (le chien) : entre les places du haut et la tienne, seulement s'il y a la place
+    const room = H - 2 * sh >= 66, my = Math.round(H / 2);
+    return { x, y, room, my };
+}
 function trRender() {
     if (!TR.active || !TR.players.length) return;
     const n = TR.n;
@@ -5518,14 +5730,13 @@ function trRender() {
     trHold($('tr-opps'));
     // la ligne d'information
     let info = '';
-    if (TR.phase === 'bid') info = `Chien : ${trChienN(n)} cartes cachées · on parle une fois chacun, à partir de ${TR.dealer === n - 1 ? 'toi' : trSeatName((TR.dealer + 1) % n)}`;
+    if (TR.phase === 'bid') info = `Chien : ${trChienN(n)} cartes cachées · on parle une fois chacun`;
     else if (TR.contract) {
         const tk = TR.taker === 0 ? 'toi' : trSeatName(TR.taker);
-        info = `<b>${TR_CT[TR.contract]}</b> de ${tk}`;
-        if (TR.called) { const c = trDeck().find(x => x.id === TR.called); info += ` · appelé : ${trCardsTxt([c])}${TR.revealed ? ` (${TR.partner === null ? 'le preneur est seul' : TR.partner === 0 ? 'toi' : trSeatName(TR.partner)})` : ''}`; }
-        if (TR.phase === 'play' || TR.over) info += `<br><span class="trscore">${trAttackTxt()}</span>`;
-        if (TR.phase === 'play' || TR.over) info += '<br>' + trTrumpCount();
-        if (TR.contract <= 2 && TR.chienShown && TR.chienHidden && (TR.phase === 'play' || TR.over)) info += `<br><small>Le chien était : ${trCardsTxt(TR.chienShown)} <span class="bdlink" data-chien="1">le revoir</span></small>`;
+        info = `<b>${TR_CN[TR.contract + 1]}</b> de ${tk}`;
+        if (TR.called) { const c = trDeck().find(x => x.id === TR.called); info += ` · ${trKing(c)}${TR.revealed ? ` ${TR.partner === null ? 'seul' : TR.partner === 0 ? 'toi' : trSeatName(TR.partner)}` : ''}`; }
+        if (TR.phase === 'play' || TR.over) { const A = trAttack(), f = x => String(x).replace('.', ','); info += ` · <span class="trscore">att. <b>${f(A.pts)}</b> / ${A.need}</span>`; }
+        info += infoBtn('tr-ib');
     }
     if (!trHeld('tr-info')) { $('tr-info').innerHTML = trInfoSample(); trHold($('tr-info')); }
     $('tr-info').innerHTML = info;
@@ -5546,12 +5757,14 @@ function trRender() {
         const show = bidding ? [] : TR.trick.length ? TR.trick : TR.lastTrick ? TR.lastTrick.trick : [];
         const done = !bidding && !TR.trick.length && TR.lastTrick;
         const circ = document.createElement('div'); circ.className = 'trcircle n' + n;
+        cen.appendChild(circ);
+        const fit = trFit(circ, n);
         for (let p = 0; p < n; p++) {
-            const a = (90 - p * 360 / n) * Math.PI / 180, t = show.find(x => x.p === p);
+            const t = show.find(x => x.p === p);
             const slot = document.createElement('div');
             slot.className = 'trslot' + (done ? ' done' : '') + (done && TR.lastTrick.winner === p ? ' win' : '') + (TR.turn === p && !TR.over && !done ? ' turn' : '');
-            slot.style.left = (50 + 37 * Math.cos(a)).toFixed(1) + '%';
-            slot.style.top = (50 + 34 * Math.sin(a)).toFixed(1) + '%';
+            slot.style.left = fit.x[p] + 'px';
+            slot.style.top = fit.y[p] + 'px';
             const badge = !bidding && p === TR.taker ? `<span class="trbadge">preneur · ${TR_CN[TR.contract + 1]}</span>` : !bidding && TR.revealed && p === TR.partner ? '<span class="trbadge app">appelé</span>' : '';
             slot.innerHTML = `<small>${p === 0 ? 'Toi' : trSeatName(p)}${bidding ? '' : trPtsChip(p)}</small>${badge}`;
             if (bidding) {
@@ -5561,10 +5774,10 @@ function trRender() {
             circ.appendChild(slot);
         }
         // au centre : le chien (on peut l'effacer) et les points du preneur
-        const mid = document.createElement('div'); mid.className = 'trmid';
+        const mid = document.createElement('div'); mid.className = 'trmid'; mid.style.top = fit.my + 'px';
         if (bidding) mid.innerHTML = `<div class="trlbl">Chien</div><div class="trminis">${'<div class="card back trmini"></div>'.repeat(trChienN(n))}</div>`;
         else {
-            if (TR.chienShown && TR.contract <= 2 && !TR.chienHidden) {
+            if (TR.chienShown && TR.contract <= 2 && !TR.chienHidden && !TR.tricksDone && fit.room) {     // le chien, au premier pli, s'il y a la place
                 const box = document.createElement('div'); box.className = 'trminis';
                 TR.chienShown.forEach(c => box.appendChild(trCardEl(c, 'trmini')));
                 mid.insertAdjacentHTML('beforeend', '<div class="trlbl">Le chien <button class="trchx" data-chien="0" title="Effacer le chien">✕</button></div>');
@@ -5572,7 +5785,6 @@ function trRender() {
             }
         }
         circ.appendChild(mid);
-        cen.appendChild(circ);
     }
     // les choix
     const acts = $('tr-acts');
@@ -5600,7 +5812,7 @@ function trRender() {
         acts.innerHTML = ['Passe', 'Petite', 'Garde', 'Garde sans', 'Garde contre'].map(t => `<button class="act go">${t}</button>`).join('');
         trHold(acts);
         acts.classList.toggle('bids', was);
-        acts.innerHTML = '<button class="act">Poignée double (+30)</button><button class="act go">Jouer le Cavalier de carreau</button>';
+        acts.innerHTML = '<button class="act go">Jouer le Cavalier de carreau</button>';      // (la poignée, une fois par donne, peut ajouter une rangée)
         trHold(acts);
         acts.innerHTML = ''; keep.forEach(x => acts.appendChild(x));
     }
@@ -5612,7 +5824,7 @@ function trRender() {
     const newIds = TR.phase === 'ecart' && TR.taker === 0 && TR.chienShown ? new Set(TR.chienShown.map(c => c.id)) : null;
     h.innerHTML = '';
     h.classList.toggle('ecart', TR.phase === 'ecart');                      // à l'écart, les cartes choisies ne montent pas (elles cacheraient les autres)
-    const W = h.clientWidth - 12, cw = 54 * (W > 600 ? 1.3 : 1), perRow = Math.max(8, Math.floor((W - cw) / 27) + 1);
+    const W = h.clientWidth - 12, cw = 54 * (W > 600 ? 1.3 : 1), perRow = Math.max(8, Math.floor((W - cw) / 24) + 1);   // 24 px par carte : on lit encore le coin
     // pendant l'écart, les cartes du chien se serrent dans les rangées existantes : la main ne prend pas une rangée de plus
     const nRow = TR.phase === 'ecart' && TR.taker === 0 && TR.chienShown ? H.length - TR.chienShown.length : H.length;
     const rows = Math.max(1, Math.ceil(nRow / perRow)), per = Math.ceil(H.length / rows);
@@ -5649,10 +5861,56 @@ function trOppsSample() {
 }
 function trInfoSample() {
     const nm = trLongName(), five = TR.n === 5;
-    return `<b>Garde contre</b> de ${nm}${five ? ` · appelé : R<span>♥</span> (${nm})` : ''}` +
-        `<br><span class="trscore">Le preneur (<b>${nm}${five ? ' + ' + nm : ''}</b>) : <b>48,5 points</b> + écart 12,5, 2 bouts → il en faut 41</span>` +
-        `<br><span class="trcount">Atouts : <b>12 tombés</b> · 4 chez toi · <b>au plus 5 chez les autres</b> · Petit : <b>tombé</b> (joué par ${nm}, pris par ${nm}) · Excuse : pas encore jouée</span>` +
-        `<br><small>Le chien était : ${'D<span>♥</span> '.repeat(trChienN(TR.n))}<span class="bdlink">le revoir</span></small>`;
+    return `<b>Garde contre</b> de ${nm}${five ? ` · <span class="trking">R<span>♥</span></span> ${nm}` : ''} · <span class="trscore">att. <b>48,5</b> / 41</span>${infoBtn('')}`;
+}
+// qui n'a plus de quoi : d'après les plis (l'Excuse ne compte pas)
+function trVoids() {
+    const V = Array.from({ length: TR.n }, () => ({}));
+    for (const T of [...(TR.tricksLog || []).map(x => x.trick), TR.trick]) {
+        const lead = T.find(x => x.c.k !== 'x');
+        if (!lead) continue;
+        const L = lead.c.k === 't' ? 'T' : lead.c.s;
+        for (const x of T) {
+            if (x === lead || x.c.k === 'x') continue;
+            const s = x.c.k === 't' ? 'T' : x.c.s;
+            if (s !== L) { V[x.p][L] = true; if (s !== 'T') V[x.p].T = true; }
+        }
+    }
+    return V;
+}
+function trShowInfo() {                                                           // ℹ️ : le contrat, les points, les atouts, les couleurs, le chien, le dernier pli
+    if (!TR.active || !TR.contract) return;
+    const f = x => String(x).replace('.', ','), n = TR.n, tk = TR.taker === 0 ? 'toi' : trSeatName(TR.taker);
+    const gone = new Set(TR.played.map(x => x.c.id)), mine = new Set(TR.players[0].hand.map(c => c.id)), V = trVoids();
+    const mini = c => (c.k === 't' ? `<b>${c.r === 1 ? 'Petit' : c.r}</b>` : c.k === 'x' ? '<b>★</b>' : `<b>${TR_FL[c.r] || c.r}</b><span class="${RED[c.s] ? 'sfr' : ''}">${SYM[c.s]}</span>`);
+    let head = `<b>${TR_CT[TR.contract]}</b> de ${tk}.`;
+    if (TR.called) {
+        const c = trDeck().find(x => x.id === TR.called);
+        head += ` Roi appelé : ${trKing(c)} ` + (TR.revealed ? (TR.partner === null ? '— le preneur joue seul.' : `— partenaire : <b>${TR.partner === 0 ? 'toi' : trSeatName(TR.partner)}</b>.`) :
+            TR.partner === 0 ? '— c\'est toi, en secret.' : '— pas encore tombé : on ne sait pas encore qui est le partenaire.');
+    }
+    if (TR.contract >= 3) head += ` Le chien ${TR.contract === 3 ? 'reste caché et ira au preneur' : 'reste caché et ira à la défense'} à la fin.`;
+    const pg = TR.poignees.map(x => `${x.p === 0 ? 'toi' : trSeatName(x.p)} : poignée ${['', 'simple', 'double', 'triple'][x.lv]}`).join(' · ');
+    const T = trDeck().filter(c => c.k === 't').reverse().concat(trDeck().filter(c => c.k === 'x'));
+    const nGone = TR.played.filter(x => x.c.k === 't').length;
+    const outT = TR.players.map((_, i) => i).filter(i => i && V[i].T).map(i => trSeatName(i));
+    const rows = TR_SU.map(su => {
+        const cs = [14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map(r => ({ k: 's', s: su, r, id: su + r }));
+        const out = TR.players.map((_, i) => i).filter(i => i && V[i][su]).map(i => trSeatName(i));
+        return infoRow(`<span class="${RED[su] ? 'sfr' : ''}">${SYM[su]}</span> ${SUITNAME[su]}`, infoSuit(cs, gone, mine, mini), out.length ? `plus de ${SUITNAME[su]} : ${out.join(', ')}` : '');
+    }).join('');
+    const L = TR.lastTrick;
+    infoPage(`Tarot à ${n} · donne ${Math.min(TR.deals + (TR.over ? 0 : 1), TR.tours * n)}/${TR.tours * n}`, [
+        { h: 'Le jeu', html: `<p>${head}</p>${pg ? `<p>${pg}</p>` : ''}` },
+        { h: 'Les points', html: TR.phase === 'play' || TR.over ? `<p>${trAttackTxt()}.</p><p style="font-size:13px">Il faut 56 points sans bout, 51 avec 1 bout, 41 avec 2, 36 avec 3 (bouts : le Petit, le 21 et l'Excuse).</p>` : '' },
+        { h: `Atouts : ${nGone}/21 tombés`, html: infoRow('', infoSuit(T, gone, mine, mini), outT.length ? `plus d'atout : ${outT.join(', ')}` : '') +
+            `<div class="ifleg">${trTrumpCount()}</div>` },
+        { h: 'Les couleurs', html: rows + INFO_LEG },
+        { h: 'Le chien', html: TR.chienShown && TR.contract <= 2 ? `<div class="ifc">${TR.chienShown.map(c => `<span class="ifk">${mini(c)}</span>`).join(' ')}</div>` +
+            (TR.ecartShown.length ? `<div class="ifn">Atouts mis à l'écart (montrés) : ${trCardsTxt(TR.ecartShown)}</div>` : '') : '' },
+        { h: 'Le dernier pli', html: L ? infoTrick(L.trick.map(x => ({ who: x.p === 0 ? 'Toi' : trSeatName(x.p), h: mini(x.c), w: x.p === L.winner })),
+            `${L.winner === 0 ? 'Tu as pris' : trSeatName(L.winner) + ' a pris'} le pli.`) : '' },
+    ]);
 }
 function trMsgH(html, err = false) { const m = $('tr-msg'); m.innerHTML = html; m.className = err ? 'err' : ''; if (TR.active) trHold(m); }
 
@@ -5768,7 +6026,7 @@ function trRulesHTML() {
         ${TR.opts.misere ? '<li><b>Misères</b> (variante, hors règles FFT) : sans atout ni Excuse (misère d\'atouts), ou sans Roi, Dame, Cavalier, Valet ni Bout (misère d\'honneurs), on l\'annonce avant sa première carte et on prend 10 points à chaque joueur.</li>' : ''}
         <li>${n === 3 ? 'Le preneur reçoit (ou paie) 2 fois la valeur, chacun des 2 défenseurs une fois.' : n === 4 ? 'Le preneur reçoit (ou paie) 3 fois la valeur, chacun des 3 défenseurs une fois.' : 'Le preneur reçoit (ou paie) 2 fois la valeur, son partenaire 1 fois, chaque défenseur 1 fois (seul : 4 fois).'}</li></ul>
     <h4>La partie</h4><p>Elle dure 1, 2 ou 3 <b>tours de table</b> (au choix sur l'écran de départ) : en un tour, chaque joueur donne une fois, soit ${n} donnes. Cette partie : ${TR.tours} tour${TR.tours > 1 ? 's' : ''}, ${TR.tours * n} donnes.</p>
-    <h4>Sur cet écran</h4><ul><li>À côté de chaque nom, les points ramassés : ${n === 5 ? 'ceux de chaque joueur tant que le Roi appelé n\'est pas tombé, puis ceux de chaque camp (att. pour l\'attaque, déf. pour la défense)' : 'ceux de chaque camp (att. pour l\'attaque, déf. pour la défense)'}. À la fin de la donne, le détail : les Bouts, l'écart ou le chien, le calcul.</li><li>Touche une carte puis le bouton pour la jouer ; touche-la encore pour la remettre. Les cartes que tu ne peux pas jouer sont assombries. 💡 propose une enchère, un écart ou une carte.</li></ul>`;
+    <h4>Sur cet écran</h4><ul><li>À côté de chaque nom, les points ramassés : ${n === 5 ? 'ceux de chaque joueur tant que le Roi appelé n\'est pas tombé, puis ceux de chaque camp (att. pour l\'attaque, déf. pour la défense)' : 'ceux de chaque camp (att. pour l\'attaque, déf. pour la défense)'}. À la fin de la donne, le détail : les Bouts, l'écart ou le chien, le calcul.</li><li>Touche une carte puis le bouton pour la jouer ; touche-la encore pour la remettre. Les cartes que tu ne peux pas jouer sont assombries. 💡 propose une enchère, un écart ou une carte.</li><li>ℹ️, au bout de la ligne d'infos, ouvre une page qui défile : le contrat, les points, les atouts tombés, chaque couleur carte par carte (barrée = jouée, entourée = dans ta main, ★ = la plus forte encore en jeu), qui n'a plus de quelle couleur, le chien, le dernier pli.</li></ul>`;
 }
 $('tr-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) trSelect(el.dataset.id); });
 $('tr-acts').addEventListener('click', e => {
@@ -5786,7 +6044,7 @@ $('tr-acts').addEventListener('click', e => {
     else if (b.dataset.play) trHumanPlay();
 });
 $('tr-center').addEventListener('click', e => { const b = e.target.closest('[data-chien]'); if (b) { TR.chienHidden = b.dataset.chien === '0'; trRender(); } });
-$('tr-info').addEventListener('click', e => { const b = e.target.closest('[data-chien]'); if (b) { TR.chienHidden = false; trRender(); } });
+$('tr-info').addEventListener('click', e => { if (e.target.closest('.infob')) trShowInfo(); });
 $('tr-hint').addEventListener('click', trHint);
 $('tr-rules').addEventListener('click', () => showHelp(trRulesHTML()));
 $('tr-menu').addEventListener('click', trMenu);
@@ -7135,7 +7393,7 @@ function bdColsEl(p, legal) {
     return cols;
 }
 // le rappel des atouts : barrés = tombés, entourés = dans ta main (en vert : chez Nord quand tu le vois)
-function bdTrumpHTML() {
+function bdTrumpHTML(full = false) {                                              // à table : les 13 atouts sur une ligne ; full : le décompte, pour ℹ️
     const tr = bdTrump();
     if (!tr || BD.phase !== 'play') return '';
     const gone = new Set(BD.playedCards.map(x => x.c.id)), mine = new Set(BD.hands[0].map(c => c.id));
@@ -7145,8 +7403,8 @@ function bdTrumpHTML() {
     const nGone = all.filter(c => gone.has(c.id)).length;
     const hid = all.filter(c => !gone.has(c.id) && !mine.has(c.id) && !nVis.has(c.id) && !dVis.has(c.id)).length;
     const who = bdSide(BD.contract.decl) === 0 ? 'chez les adversaires' : 'chez le déclarant et ton partenaire';
-    return `<div class="sford">${all.map(c => `<span class="${gone.has(c.id) ? 'gone' : ''}${mine.has(c.id) ? ' mine' : ''}${nVis.has(c.id) ? ' ours' : ''}${dVis.has(c.id) ? ' dum' : ''}"><b>${c.r}</b></span>`).join('')}` +
-        `<em>atout ${RED[tr] ? '<span class="sfr">' + SYM[tr] + '</span>' : SYM[tr]} : ${nGone} tombé${nGone > 1 ? 's' : ''} (barrés) · <b>${hid} encore ${who}</b> · entourés : bleu ta main${nVis.size ? ', vert Nord' : ''}${dVis.size ? ', rouge le mort' : ''}</em></div>`;
+    if (!full) return `<div class="sford one">${all.map(c => `<span class="${gone.has(c.id) ? 'gone' : ''}${mine.has(c.id) ? ' mine' : ''}${nVis.has(c.id) ? ' ours' : ''}${dVis.has(c.id) ? ' dum' : ''}"><b>${c.r}</b></span>`).join('')}</div>`;
+    return `atout ${RED[tr] ? '<span class="sfr">' + SYM[tr] + '</span>' : SYM[tr]} : ${nGone} tombé${nGone > 1 ? 's' : ''} · <b>${hid} encore ${who}</b>`;
 }
 const bdCanAct = () => BD.active && !BD.over && !BD.busy && bdHumanSeat(BD.turn);
 function bdAuctionTable(A, dealer, live) {
@@ -7179,13 +7437,18 @@ function bdShowInf() {
         [{ label: 'Fermer', value: 1 }], 2);
 }
 function bdLastCall(p) { const a = BD.auction.filter(x => x.p === p); return a.length ? a[a.length - 1].b : null; }
+// une main en notation de bridge : ♠ A D 5 · ♥ … (le mort adverse, sur un écran étroit)
+function bdDumTxt(p) {
+    return `<div class="bddumtxt">${BD_SHOW.map(s => { const cs = BD.hands[p].filter(c => c.s === s);
+        return `<span class="bdsg"><span class="${RED[s] ? 'sfr' : ''}">${SYM[s]}</span>${cs.length ? cs.map(c => `<b>${c.r}</b>`).join('') : '<i>—</i>'}</span>`; }).join('')}</div>`;
+}
 function bdSeatBox(p) {
     const ct = BD.contract, turn = BD.turn === p && !BD.over;
     let role = '';
     if (ct) role = p === ct.decl ? 'déclarant' : p === bdDummy() ? 'le mort' : '';
     let body = '';
     if (BD.phase === 'bid') { const b = bdLastCall(p); body = b ? `<span class="skbub">${bdBidHTML(b)}</span>` : '<small>…</small>'; }
-    else if (bdVisible(p) && p !== 2) body = BD.over ? '' : `<small>ses cartes sont étalées en haut ↑</small>`;   // (écran étroit)
+    else if (bdVisible(p) && p !== 2) body = BD.over ? '' : `<small>cartes en haut ↑</small>`;   // (écran étroit)
     else body = `<small>${BD.hands[p].length} carte${BD.hands[p].length > 1 ? 's' : ''}</small>`;
     const inf = !bdVisible(p) || BD.phase === 'bid' ? bdInfTxt(p) : '';
     if (inf) body += `<div class="bdinf">${bdRedHTML(inf)}</div>`;
@@ -7209,9 +7472,8 @@ function bdRender() {
     } else if (dumTop) {                                                     // le mort adverse, étalé en haut
         const n = BD.hands[2].length, inf = bdInfTxt(2);
         top.insertAdjacentHTML('beforeend', `<div class="bdnline${BD.turn === 2 ? ' turn' : ''}"><b>Nord</b>, ton partenaire : ${n} carte${n > 1 ? 's' : ''} cachée${n > 1 ? 's' : ''}${inf ? ' · ' + bdRedHTML(inf) : ''}</div>`);
-        const pan = document.createElement('div'); pan.className = 'bddumpan';
-        pan.innerHTML = `<div class="bdlbl">Le mort, chez les adversaires : <b>${BD_SEAT[dm]}</b> (${dm === 1 ? 'à gauche' : 'à droite'}). ${BD_SEAT[ct.decl]}, le déclarant, joue ses cartes.</div>`;
-        pan.appendChild(bdColsEl(dm, null));
+        const pan = document.createElement('div'); pan.className = 'bddumpan bdnarrow' + (BD.turn === dm ? ' turn' : '');
+        pan.innerHTML = `<div class="bdlbl">Le mort adverse : <b>${BD_SEAT[dm]}</b> (${dm === 1 ? 'à gauche' : 'à droite'}) · ${BD_SEAT[ct.decl]} le joue</div>` + bdDumTxt(dm);
         top.appendChild(pan);
     } else top.innerHTML = bdSeatBox(2);
     for (const p of [1, 3]) {
@@ -7228,7 +7490,7 @@ function bdRender() {
     // la ligne d'information
     const vulT = BD.vul[0] && BD.vul[1] ? 'tous vulnérables' : BD.vul[0] ? 'vous êtes vulnérables' : BD.vul[1] ? 'eux vulnérables' : 'personne vulnérable';
     $('bd-info').innerHTML = play
-        ? `Contrat <b>${bdContractTxt(ct, true)}</b> par ${ct.decl === 0 ? 'toi' : BD_SEAT[ct.decl]} · il faut ${ct.lvl + 6} levées · <b>vous ${BD.tricks[0]} – eux ${BD.tricks[1]}</b> <span class="bdlink">enchères</span>` + bdTrumpHTML()
+        ? `<b>${bdContractTxt(ct, true)}</b> par ${ct.decl === 0 ? 'toi' : BD_SEAT[ct.decl]} · ${ct.lvl + 6} levées · <b>vous ${BD.tricks[0]} – eux ${BD.tricks[1]}</b> <span class="bdlink">enchères</span>${infoBtn('bd-ib')}` + bdTrumpHTML()
         : `Donneur : ${BD_SEAT[BD.dealer]} · ${vulT}`;
     // le centre : les enchères, ou la levée en cours
     const cen = $('bd-center');
@@ -7364,6 +7626,39 @@ async function bdMenu() {
     else if (v === 'home') { bdSave(); location.reload(); }
     else if (v === 'quit') quitGame(true);
 }
+function bdShowInfo() {                                                           // ℹ️ : le contrat, les enchères, les atouts, les couleurs, la dernière levée
+    const ct = BD.contract;
+    if (!BD.active || !ct) return;
+    const gone = new Set(BD.playedCards.map(x => x.c.id)), mine = new Set(BD.hands[0].map(c => c.id)), tr = bdTrump();
+    const nVis = bdVisible(2) && !BD.over ? new Set(BD.hands[2].map(c => c.id)) : new Set();
+    const dVis = bdSide(ct.decl) === 1 && BD.dummyShown && !BD.over ? new Set(BD.hands[bdDummy()].map(c => c.id)) : new Set();
+    const mini = c => `<b>${c.r}</b><span class="${RED[c.s] ? 'sfr' : ''}">${SYM[c.s]}</span>`;
+    // qui n'a plus de quoi, d'après les levées
+    const V = [{}, {}, {}, {}];
+    const tricks = []; for (let i = 0; i < BD.playedCards.length; i += 4) tricks.push(BD.playedCards.slice(i, i + 4));
+    for (const T of tricks) for (const x of T.slice(1)) if (x.c.s !== T[0].c.s) V[x.p][T[0].c.s] = true;
+    const items = s => { const L = []; for (let v = 14; v >= 2; v--) L.push(bdCard(s, v)); return infoSuit(L, gone, mine, c => `<b>${c.r}</b>`).map((x, i) => Object.assign(x, { o: nVis.has(L[i].id), d: dVis.has(L[i].id) })); };
+    const rowsHTML = BD_SHOW.filter(s => s !== tr).map(s => {
+        const it = items(s), out = [1, 2, 3].filter(q => V[q][s]).map(q => BD_SEAT[q]);
+        return `<div class="ifrow"><span class="ifl"><span class="${RED[s] ? 'sfr' : ''}">${SYM[s]}</span> ${SUITNAME[s]}</span><span class="ifc">${it.map(x => `<span class="ifk${x.g ? ' g' : ''}${x.m ? ' m' : ''}${x.o ? ' o' : ''}${x.d ? ' d' : ''}${x.t ? ' t' : ''}">${x.h}</span>`).join('')}</span>${out.length ? `<span class="ifn">plus de ${SUITNAME[s]} : ${out.join(', ')}</span>` : ''}</div>`;
+    }).join('');
+    const trRow = tr ? (() => { const it = items(tr), out = [1, 2, 3].filter(q => V[q][tr]).map(q => BD_SEAT[q]);
+        return `<div class="ifrow"><span class="ifc">${it.map(x => `<span class="ifk${x.g ? ' g' : ''}${x.m ? ' m' : ''}${x.o ? ' o' : ''}${x.d ? ' d' : ''}${x.t ? ' t' : ''}">${x.h}</span>`).join('')}</span>${out.length ? `<span class="ifn">plus d'atout : ${out.join(', ')}</span>` : ''}</div>` +
+            `<div class="ifleg">${bdTrumpHTML(true)}</div>`; })() : '';
+    const leg = INFO_LEG + (nVis.size || dVis.size ? `<div class="ifleg">${nVis.size ? '<span class="ifk o">vert</span> chez Nord ' : ''}${dVis.size ? '<span class="ifk d">rouge</span> chez le mort adverse' : ''}</div>` : '');
+    const vulT = BD.vul[0] && BD.vul[1] ? 'tous vulnérables' : BD.vul[0] ? 'vous êtes vulnérables' : BD.vul[1] ? 'eux vulnérables' : 'personne vulnérable';
+    const need = ct.lvl + 6, ours = bdSide(ct.decl) === 0, have = BD.tricks[ours ? 0 : 1];
+    const L = BD.lastTrick;
+    infoPage(`Bridge · donne ${Math.min(BD.done + (BD.over ? 0 : 1), BD.nBoards)}/${BD.nBoards}`, [
+        { h: 'Le contrat', html: `<p><b>${bdContractTxt(ct, true)}</b> par ${ct.decl === 0 ? 'toi' : BD_SEAT[ct.decl]} (le mort : ${bdDummy() === 0 ? 'toi' : BD_SEAT[bdDummy()]}) · ${vulT}.</p>` +
+            `<p>Il faut <b>${need} levées</b> au déclarant : ${ours ? 'vous en avez' : 'eux en ont'} ${have}${BD.over ? '' : ours ? `, il en manque ${Math.max(0, need - have)}` : ` ; il vous en faut ${Math.max(0, 14 - need - BD.tricks[0])} de plus pour le faire chuter`}.</p>` },
+        { h: 'Les enchères', html: bdAuctionTable(BD.auction, BD.dealer, false) + `<ul class="bdexp">${[2, 1, 3, 0].map(p => `<li><b>${BD_SEAT[p]}</b> : ${bdRedHTML(bdInfTxt(p, true)) || 'rien de précis'}.</li>`).join('')}</ul>` },
+        { h: tr ? `Atouts ${RED[tr] ? '<span class="sfr">' + SYM[tr] + '</span>' : SYM[tr]}` : '', html: trRow },
+        { h: tr ? 'Les autres couleurs' : 'Les couleurs (sans-atout)', html: rowsHTML + leg },
+        { h: 'La dernière levée', html: L ? infoTrick(L.trick.map(x => ({ who: x.p === 0 ? 'Sud (toi)' : BD_SEAT[x.p], h: mini(x.c), w: x.p === L.winner })),
+            `${L.winner === 0 ? 'Tu as pris' : BD_SEAT[L.winner] + ' a pris'} la levée.`) : '' },
+    ]);
+}
 function bdShowAuction() {
     const list = BD.auction.map(a => `<li><b>${BD_SEAT[a.p]}${a.p === 0 ? ' (toi)' : ''} : ${bdBidHTML(a.b)}</b> — ${bdRedHTML(a.x)}</li>`).join('');
     const inf = [2, 1, 3, 0].map(p => `<li><b>${BD_SEAT[p]}</b> : ${bdRedHTML(bdInfTxt(p, true)) || 'rien de précis'}.</li>`).join('');
@@ -7391,8 +7686,9 @@ function bdRulesHTML() {
         <li>Celui qui a nommé le premier la couleur du contrat est le <b>déclarant</b> ; son partenaire est le <b>mort</b> : après la première carte (l'entame, jouée par le joueur à gauche du déclarant), sa main est étalée et c'est le déclarant qui la joue.</li>
         <li>Quand ton camp a le contrat, <b>tu joues les deux mains</b> : la tienne en bas, celle de Nord en haut.</li>
         <li>Il faut fournir à la couleur demandée ; sinon on coupe (atout) ou on se défausse. La plus forte carte de la couleur demandée gagne, sauf si quelqu'un a coupé.</li>
-        <li>Quand les adversaires jouent le contrat, la main de leur mort est étalée <b>en haut</b> de l'écran après l'entame.</li>
-        <li>À la couleur, le <b>rappel des atouts</b> sous le contrat montre les 13 atouts : barrés quand ils sont tombés, entourés quand tu les vois (bleu : ta main, vert : Nord, rouge : le mort adverse), et combien il en reste de cachés.</li>
+        <li>Quand les adversaires jouent le contrat, la main de leur mort est montrée <b>en haut</b> de l'écran après l'entame (sur un téléphone, en une ligne : ♠ A D 5 · ♥ …).</li>
+        <li>À la couleur, le <b>rappel des atouts</b> sous le contrat montre les 13 atouts : barrés quand ils sont tombés, entourés quand tu les vois (bleu : ta main, vert : Nord, rouge : le mort adverse).</li>
+        <li>ℹ️, au bout de la ligne d'infos, ouvre une page qui défile : le contrat, les enchères, les atouts tombés, chaque couleur carte par carte (barrée = jouée, entourée = dans ta main, ★ = la plus forte encore en jeu), qui n'a plus de quelle couleur, la dernière levée.</li>
         <li>En fin de donne (les 8 dernières levées), l'ordinateur calcule : il imagine plusieurs répartitions des cartes qu'il ne voit pas et joue la carte qui marche le plus souvent. 💡 en profite aussi.</li></ul>
     <h4>La marque (tournoi)</h4><ul>
         <li>Levées demandées au-delà de 6 : 20 par levée à ♣/♦, 30 à ♥/♠, 40 puis 30 à SA.</li>
@@ -7424,7 +7720,7 @@ $('bd-center').addEventListener('click', e => {
     const a = BD.auction[+td.dataset.i];
     if (a) bdMsgH(`${BD_SEAT[a.p]}${a.p === 0 ? ' (toi)' : ''} : <b>${bdBidHTML(a.b)}</b> — ${bdRedHTML(a.x)}`);
 });
-$('bd-info').addEventListener('click', () => { if (BD.contract) bdShowAuction(); });
+$('bd-info').addEventListener('click', e => { if (!BD.contract) return; if (e.target.closest('.infob')) bdShowInfo(); else bdShowAuction(); });
 $('bd-hint').addEventListener('click', bdHint);
 $('bd-rules').addEventListener('click', () => showHelp(bdRulesHTML()));
 $('bd-menu').addEventListener('click', bdMenu);
@@ -7594,10 +7890,10 @@ function whStartDeal(seed) {
     whKick();
 }
 // après chaque carte : à qui le tour ?
-// les atouts qui restent chez les autres (ni joués, ni dans ta main), du plus fort au plus faible
+// les atouts pas encore joués (les tiens compris), du plus fort au plus faible
 function whReste() {
     const out = [];
-    for (let v = 14; v >= 2; v--) { const id = (P52_RL[v] || String(v)) + WH.trump; if (!WH.played.some(x => x.c.id === id) && !WH.hands[0].some(c => c.id === id)) out.push(P52_RL[v] || String(v)); }
+    for (let v = 14; v >= 2; v--) { const id = (P52_RL[v] || String(v)) + WH.trump; if (!WH.played.some(x => x.c.id === id)) out.push(P52_RL[v] || String(v)); }
     return out;
 }
 function whKick(extra = '') {
@@ -7703,7 +7999,9 @@ function whStat(fn) { const s = whStats(); fn(s); if (!(TEST && !TEST.whSave)) s
 const whCanAct = () => WH.active && !WH.over && !WH.busy && whIsHuman(WH.turn);
 function whSeatBox(p) {
     const turn = WH.turn === p && !WH.over, n = WH.hands[p].length;
-    const ret = WH.turnedShown && WH.turned && WH.turned.p === p ? `<div class="whret">${rmCardEl(WH.turned.c, '').outerHTML}</div>` : '';
+    const ret = WH.turnedShown && WH.turned && WH.turned.p === p ? `<div class="whret">${rmCardEl(WH.turned.c, '').outerHTML}</div>`
+        // le donneur a repris la retourne : on la rappelle à côté de son nom tant qu'il ne l'a pas jouée (ce peut être un gros atout)
+        : WH.turned && WH.turned.p === p && WH.hands[p].some(c => c.id === WH.turned.c.id) ? `<div class="whkeep">a la retourne : <b>${whCardTxt(WH.turned.c)}</b></div>` : '';
     return `<div class="ropp${turn ? ' turn' : ''}"><b>${whName(p)}</b>${p === 2 ? '<small> (partenaire)</small>' : ''}<br><small>${n} carte${n > 1 ? 's' : ''}</small>` +
         (p === WH.dealer ? '<br><span class="whtag">donneur</span>' : '') + ret + '</div>';
 }
@@ -7715,10 +8013,10 @@ function whRender() {
     $('wh-left').innerHTML = whSeatBox(1);
     $('wh-right').innerHTML = whSeatBox(3);
     // la ligne d'information : l'atout, les levées, la manche
-    const gone = WH.trump ? WH.played.filter(x => x.c.s === WH.trump).length : 0, mine = WH.trump ? WH.hands[0].filter(c => c.s === WH.trump).length : 0;
+    const gone = WH.trump ? WH.played.filter(x => x.c.s === WH.trump).length : 0;
     $('wh-info').innerHTML = `Atout <span class="whatout">${WH.trump ? `<span class="s">${whSuitHTML(WH.trump)}</span> ${P52_SN[WH.trump]}` : 'sans atout'}</span>` +
-        (WH.trump ? ` · ${gone} tombé${gone > 1 ? 's' : ''}, ${mine} chez toi` : '') +
-        (WH.trump ? `<br>Atouts chez les autres : ${whReste().length ? `<span class="whreste">${whReste().join(' ')}</span> <small>(${whReste().length})</small>` : '<b>plus aucun</b>'}` : '') +
+        (WH.trump ? ` · <b>${gone}</b>/13 tombés` : '') +
+        (WH.trump ? `<br>Atouts restants : ${whReste().length ? `<span class="whreste">${whReste().join(' ')}</span> <small>(${whReste().length})</small>` : '<b>plus aucun</b>'}` : '') +
         `<div class="whlev">Levées : vous <b>${WH.tricks[0]}</b> – <b>${WH.tricks[1]}</b> eux <small>· manche en ${WH.but} : ${WH.scores[0]} – ${WH.scores[1]}</small></div>`;
     // le centre : la levée en cours (ou la dernière)
     const cen = $('wh-center');
@@ -7847,7 +8145,7 @@ function whRulesHTML() {
     <h4>Quelques conseils</h4>
     <ul><li>Entame dans ta couleur la plus longue ; avec 5 atouts ou plus, joue atout pour vider ceux des adversaires.</li>
     <li>2e à jouer : petit ; 3e à jouer : fort. Reviens dans la couleur que ton partenaire a entamée.</li>
-    <li>Compte les atouts : la ligne du haut dit combien sont tombés et combien il en reste chez les autres.</li></ul>`;
+    <li>Compte les atouts : la ligne du haut dit combien sont tombés et lesquels restent (les tiens compris).</li></ul>`;
 }
 
 $('wh-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) whSelectCard(el.dataset.id); });
@@ -8912,8 +9210,7 @@ function htRender() {
     $('ht-right').innerHTML = htSeatBox(3);
     const tp = HT.trick.length ? htTrickPts(HT.trick) : 0;
     $('ht-info').innerHTML = (HT.phase === 'pass' ? `Échange : 3 cartes ${htDirTxt()}` : HT.broken ? 'Cœur cassé : on peut l\'entamer' : 'Cœur pas encore cassé : on ne peut pas l\'entamer') +
-        (HT.phase === 'play' && HT.trick.length ? ` · cette levée : ${htPtsTxt(tp)}` : '') +
-        `<div class="htlev">Tes points : <b>${HT.pts[0]}</b> <small>cette donne · total ${HT.scores[0]}</small></div>`;
+        (HT.phase === 'play' && HT.trick.length ? ` · cette levée : ${htPtsTxt(tp)}` : '');                      // tes points : à côté de ton nom, en bas
     // le centre : la consigne de l'échange, sinon la levée en cours (ou la dernière)
     const cen = $('ht-center'), can = htCanAct();
     cen.innerHTML = '';
@@ -8953,7 +9250,8 @@ function htRender() {
     [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
     const me = $('ht-me'), nh = H.filter(c => c.s === 'H').length;
     me.className = 'pname t0' + (HT.turn === 0 && !HT.over && HT.phase === 'play' ? ' turn' : '');
-    me.innerHTML = `${htName(0)} · ${nh} cœur${nh > 1 ? 's' : ''}${H.some(c => c.id === HT_QS) ? ' · tu as la Dame de pique' : ''}` + (recu.length ? ' · cartes reçues : bord bleu' : '');
+    // tes points de la donne et ton total, à côté de ton nom, comme pour les autres joueurs
+    me.innerHTML = `${htName(0)} ${htPtsBadge(0)} <small>total ${HT.scores[0]}</small> · ${nh} cœur${nh > 1 ? 's' : ''}${H.some(c => c.id === HT_QS) ? ' · tu as la Dame ♠' : ''}` + (recu.length ? ' · reçues : bord bleu' : '');
 }
 function htMsgH(html, err = false) { const m = $('ht-msg'); m.innerHTML = html; m.className = err ? 'err' : ''; }
 
@@ -9647,31 +9945,55 @@ function skCardEl(c, cls = '') {
         (c.r === 'V' && !(SK.game && SK.game.type === 'N') ? `<div class="skjn" title="${['1er', '2e', '3e', '4e'][SK_SUITS.indexOf(c.s)]} atout">V${SK_SUITS.indexOf(c.s) + 1}</div>` : '');
     return d;
 }
-// l'atout en grand, au centre de la table
-function skTrumpBadge(g) {
-    // l'ordre des atouts : ceux qui sont déjà tombés sont barrés et pâles, les tiens sont entourés de bleu
-    const played = new Set((SK.played || []).map(c => c.id)), mine = new Set(SK.players.length ? SK.players[0].hand.map(c => c.id) : []);
-    const it = (id, html) => `<span class="skt${played.has(id) ? ' gone' : ''}${mine.has(id) ? ' mine' : ''}">${html}</span>`;
-    const jk = SK_SUITS.map((s, i) => it(s + 'V', `<span class="sksym sk${s}">V${SYM[s]}</span><sup>${i + 1}</sup>`)).join('<i>›</i>');
-    if (g.type === 'N') return `<div class="sktrump null"><div class="big">∅</div><div>Null<br><small>pas d'atout</small></div></div>`;
-    if (g.type === 'R') return `<div class="sktrump null"><div class="big">R</div><div><b>Ramsch</b><br><small>atout : les 4 Valets</small><br><small>prends le moins de points</small></div></div>` +
-        `<div class="skord"><div>${jk}</div></div>`;
-    if (g.type === 'G') return `<div class="sktrump"><div class="big">V</div><div>Atout :<br><b>les 4 Valets</b><br><small>(Grand)</small></div></div><div class="skord"><div>${jk}</div></div>`;
-    return `<div class="sktrump"><div class="big sksym sk${g.type}">${SYM[g.type]}</div><div>Atout :<br><b>${{ C: 'Trèfle', S: 'Pique', H: 'Cœur', D: 'Carreau' }[g.type]}</b><br><small>+ les 4 Valets</small></div></div>` +
-        `<div class="skord"><div>${jk}<i>›</i></div><div>${['A', '10', 'R', 'D', '9', '8', '7'].map(r => it(g.type + r, r + `<span class="sksym sk${g.type}">${SYM[g.type]}</span>`)).join('<i>›</i>')}</div></div>`;
-}
-// le décompte des atouts : tombés, chez les autres (ou au Skat), chez toi
-function skTrumpCount(g) {
-    if (!g || g.type === 'N' || SK.phase !== 'play' && !SK.over) return '';
+// le jeu avec son signe, en couleur (pour la ligne d'infos)
+const skGameSign = g => (g.type === 'G' || g.type === 'N' || g.type === 'R' ? '<b>' + skGameName(g) + '</b>' :
+    `<span class="sksym sk${g.type}">${SYM[g.type]}</span> <b>${skGameName(g)}</b>`);
+// tous les atouts, du plus fort au plus faible
+function skTrumpsOf(g) {
     const all = [];
+    if (!g || g.type === 'N') return all;
     for (const s of SK_SUITS) for (const r of SK_RANKS) if (skIsTrump({ s, r }, g)) all.push({ s, r, id: s + r });
-    all.sort((a, b) => skPow(b, g) - skPow(a, g));
-    const played = new Set(SK.played.map(c => c.id)), mine = SK.players[0].hand.filter(c => skIsTrump(c, g));
-    const known = SK.declarer === 0 ? new Set(SK.skat.map(c => c.id)) : new Set();          // toi déclarant : tu connais le Skat
-    const out = all.filter(c => !played.has(c.id) && !mine.some(m => m.id === c.id) && !known.has(c.id));
-    const fallen = all.filter(c => played.has(c.id)).length;
-    return `<div class="skcnt"><b>${fallen}</b>/${all.length} atouts tombés · <b>${out.length}</b> ${SK.declarer === 0 ? 'chez les adversaires' : 'chez les autres ou au Skat'} · <b>${mine.length}</b> dans ta main` +
-        `<br><span class="sklg"><span class="skt gone">barré</span> = déjà joué · <span class="skt mine">entouré</span> = dans ta main</span></div>`;
+    return all.sort((a, b) => skPow(b, g) - skPow(a, g));
+}
+const skMini = c => `<b>${c.r}</b><span class="sksym sk${c.s}">${SYM[c.s]}</span>`;
+// à table : les atouts sur une ligne (barrés = tombés, entourés = dans ta main) ; le détail est derrière ℹ️
+function skTrumpLine(g) {
+    if (!g || g.type === 'N' || (SK.phase !== 'play' && !SK.over)) return '';
+    const played = new Set(SK.played.map(c => c.id)), mine = new Set(SK.players[0].hand.map(c => c.id));
+    return `<div class="sford one skline">${skTrumpsOf(g).map(c => `<span class="${played.has(c.id) ? 'gone' : ''}${mine.has(c.id) ? ' mine' : ''}">${skMini(c)}${c.r === 'V' ? `<sup>${SK_SUITS.indexOf(c.s) + 1}</sup>` : ''}</span>`).join('')}</div>`;
+}
+function skShowInfo() {                                                          // ℹ️ : le jeu, les points, les atouts, les autres couleurs, le Skat, le dernier pli
+    const g = SK.game;
+    if (!SK.active || !g) return;
+    const d = SK.declarer, played = new Set(SK.played.map(c => c.id)), mine = new Set(SK.players[0].hand.map(c => c.id));
+    let head;
+    if (g.type === 'R') head = '<b>Ramsch</b> : tout le monde a passé. Chacun pour soi : celui qui prend le plus de points perd. Seuls les 4 Valets sont atouts.';
+    else head = `${d === 0 ? 'Tu joues' : skName(d) + ' joue'} <b>${skGameName(g)}</b> (enchère ${SK.bid.value})` +
+        (SK.kontra !== null && SK.kontra !== undefined ? ` · <b>Kontra${SK.re ? ' et Re : × 4' : ' : × 2'}</b>` : '') + '.<br>' + skTrumpTxt(g);
+    const T = skTrumpsOf(g), fallen = T.filter(c => played.has(c.id)).length;
+    const known = d === 0 || SK.over ? new Set(SK.skat.map(c => c.id)) : new Set();
+    const out = T.filter(c => !played.has(c.id) && !mine.has(c.id) && !known.has(c.id)).length;
+    const voidOf = k => [1, 2].filter(q => SK.voids && SK.voids[q] && SK.voids[q][k]).map(q => skName(q));
+    const order = g.type === 'N' ? ['A', 'R', 'D', 'V', '10', '9', '8', '7'] : ['A', '10', 'R', 'D', '9', '8', '7'];
+    const rows = SK_SUITS.map(s => {
+        const cs = order.map(r => ({ s, r, id: s + r })).filter(c => !skIsTrump(c, g));
+        if (!cs.length) return '';
+        const v = voidOf(s);
+        return infoRow(`<span class="sksym sk${s}">${SYM[s]}</span> ${SUITNAME[s]}`, infoSuit(cs, played, mine, skMini), v.length ? `plus de ${SUITNAME[s]} : ${v.join(', ')}` : '');
+    }).join('');
+    const vT = voidOf('T'), L = SK.lastTrick;
+    const open = g.ouvert && d !== 0 && !SK.over ? `<p>${skName(d)} joue Ouvert : sa main est sur table.</p><div class="ifc">${SK.players[d].hand.map(c => `<span class="ifk">${skMini(c)}</span>`).join(' ')}</div>` : '';
+    infoPage('Skat · donne ' + SK.manche + '/' + SK.nDonnes, [
+        { h: 'Le jeu', html: `<p>${head}</p>` + (g.type !== 'R' ? `<p style="font-size:13px">Places : ${[0, 1, 2].map(i => `${i === 0 ? 'toi' : skName(i)} ${skRole(i).toLowerCase()}`).join(' · ')}.</p>` : '') + open },
+        { h: 'Les points', html: g.type !== 'R' ? skProgressHTML(true) : '' },
+        { h: T.length ? `Atouts : ${fallen}/${T.length} tombés` : 'Pas d\'atout (Null)', html: T.length ? infoRow('', infoSuit(T, played, mine, c => skMini(c) + (c.r === 'V' ? `<sup>${SK_SUITS.indexOf(c.s) + 1}</sup>` : '')),
+            vT.length ? `plus d'atout : ${vT.join(', ')}` : '') + `<div class="ifleg">${out} ${d === 0 ? 'chez les adversaires' : 'chez les autres ou au Skat'} · ${T.filter(c => mine.has(c.id)).length} dans ta main</div>` : '' },
+        { h: 'Les autres couleurs', html: rows + INFO_LEG },
+        { h: 'Le Skat', html: g.type === 'R' ? '<p>Au Ramsch, le Skat va au gagnant du dernier pli.</p>' : known.size ? `<div class="ifc">${SK.skat.map(c => `<span class="ifk">${skMini(c)}</span>`).join(' ')}</div><div class="ifn">${SK.skat.reduce((t, c) => t + skPts(c), 0)} points, comptés pour le déclarant.</div>` :
+            '<p>2 cartes cachées : elles iront au déclarant à la fin.</p>' },
+        { h: 'Le dernier pli', html: L ? infoTrick([0, 1, 2].map(i => L.trick.find(x => x.p === i)).filter(Boolean).map(x => ({ who: x.p === 0 ? 'Toi' : skName(x.p), h: skMini(x.c), w: x.p === L.winner })),
+            `${L.winner === 0 ? 'Tu as pris' : skName(L.winner) + ' a pris'} le pli.`) : '' },
+    ]);
 }
 // l'annonce du jeu, en grand, un instant
 function skFlash(g) {
@@ -9722,17 +10044,20 @@ function skRender() {
         `<span class="chip">donne ${SK.manche}/${SK.nDonnes}</span><span class="chip skev" title="Évolution des scores">📈</span>`;
     const said = i => (SK.phase === 'bid' || SK.phase === 'passe') && SK.bid && SK.bid.said[i] !== undefined ? `<span class="skbub">${SK.bid.said[i]}</span>` : '';
     const tag = i => (d === i && SK.game ? '<span class="sktag">déclarant</span>' : '');
-    $('sk-opps').innerHTML = [1, 2].map(i => `<div class="ropp${act === i && !SK.over ? ' turn' : ''}"><b>${skName(i)}</b> <small>${i === 1 ? '(à gauche)' : '(à droite)'}</small> ${said(i)}${tag(i)}<br>` +
-        `<small>${skRole(i)}${SK.roles && SK.roles.R === i ? ', donne' : ''}</small> · ${P[i].hand.length} carte${P[i].hand.length > 1 ? 's' : ''}${SK.phase === 'play' || SK.over ? ` · ${P[i].tricks} pli${P[i].tricks > 1 ? 's' : ''}` : ''}` +
-        (SK.game && SK.game.type !== 'N' && (SK.phase === 'play' || SK.over) ? ` · <b>${P[i].won.reduce((t, c) => t + skPts(c), 0)} pts</b>` : '') +
-        `<div class="minib">${'<i></i>'.repeat(P[i].hand.length)}</div></div>`).join('');
+    const play = SK.phase === 'play' || SK.over;
+    [1, 2].forEach(i => {                                                     // Ordi 1 à l'ouest (à gauche), Ordi 2 à l'est (à droite), avec leurs valeurs
+        $(i === 1 ? 'sk-left' : 'sk-right').innerHTML = `<div class="ropp sfbox${act === i && !SK.over ? ' turn' : ''}"><b>${skName(i).replace(' ', '&nbsp;')}</b>` +
+            `<br><small>${skRole(i)}${SK.roles && SK.roles.R === i ? ', donne' : ''}</small><br>${P[i].hand.length} carte${P[i].hand.length > 1 ? 's' : ''}` +
+            (play ? `<br>${P[i].tricks} pli${P[i].tricks > 1 ? 's' : ''}${SK.game && SK.game.type !== 'N' ? ` · <b>${P[i].won.reduce((t, c) => t + skPts(c), 0)}</b> pts` : ''}` : '') +
+            (tag(i) ? '<br>' + tag(i) : '') + (said(i) ? '<br>' + said(i) : '') + '</div>';
+    });
     // bandeau du jeu en cours
     let info = '';
     if (SK.phase === 'bid') info = (SK.bid.value ? `Enchères : <b>${SK.bid.value}</b>${SK.bid.holder !== null && SK.bid.holder !== undefined ? ' (tenu par ' + skName(SK.bid.holder) + ')' : ''}` : 'Enchères : personne n\'a encore misé') +
         '<br><small>Le gagnant des enchères choisira ensuite l\'atout.</small>';
-    else if (SK.game && SK.game.type === 'R') info = '<b>Ramsch</b> : chacun pour soi ; celui qui prend le plus de points perd';
-    else if (SK.game) info = `<b>${d === 0 ? 'Tu joues' : skName(d) + '</b> joue <b>'}${d === 0 ? ' <b>' : ''}${skGameName(SK.game)}</b> · enchère ${SK.bid.value}` +
-        (SK.kontra !== null && SK.kontra !== undefined ? ` · <span class="sktag">Kontra${SK.re ? ' + Re (× 4)' : ' (× 2)'}</span>` : '');
+    else if (SK.game && SK.game.type === 'R') info = '<b>Ramsch</b> : le plus de points perd' + infoBtn('sk-ib') + skTrumpLine(SK.game);
+    else if (SK.game) info = `<b>${d === 0 ? 'Tu joues' : skName(d) + ' :'}</b> ${skGameSign(SK.game)} · enchère ${SK.bid.value}` +
+        (SK.kontra !== null && SK.kontra !== undefined ? ` <span class="sktag">Kontra${SK.re ? ' + Re × 4' : ' × 2'}</span>` : '') + infoBtn('sk-ib') + skTrumpLine(SK.game);
     else if (d !== null && d !== undefined) info = `<b>${d === 0 ? 'Tu as' : skName(d) + ' a'}</b> gagné les enchères à <b>${SK.bid.value}</b>`;
     $('sk-info').innerHTML = info;
     $('sk-prog').innerHTML = skProgressHTML();
@@ -9759,7 +10084,8 @@ function skRender() {
             L.innerHTML = '<div class="h">Enchères</div>' + log.slice(-7).map(e => `<div class="${e.p === 0 ? 'me' : ''}"><b>${e.p === 0 ? 'Toi' : skName(e.p)}</b> : ${e.t}</div>`).join('');
             sk.appendChild(L);
         }
-    } else if (SK.game) sk.innerHTML = skTrumpBadge(SK.game) + skTrumpCount(SK.game);
+    }
+    $('sk-tbl').classList.toggle('bid', !!sk.firstChild);
     // les boutons
     const acts = $('sk-acts');
     acts.innerHTML = '';
@@ -10145,11 +10471,12 @@ function skChartHTML() {
     return `<div class="skchart">${svg}<div style="text-align:center;font-size:12.5px">${leg}</div></div>`;
 }
 // pendant le jeu : où en sont le déclarant (il lui faut 61) et la défense (il lui faut 60 pour le faire perdre)
-function skProgressHTML() {
+function skProgressHTML(full = false) {
     const g = SK.game;
     if (!g || g.type === 'R' || !(SK.phase === 'play' || SK.over)) return '';
     const d = SK.declarer, P = SK.players, pts = i => P[i].won.reduce((t, c) => t + skPts(c), 0);
     const dn = d === 0 ? 'Toi' : skName(d), dsub = d === 0 ? 'tu' : skName(d);
+    if (g.type === 'N' && !full) return `<div class="skprog one"><div class="note">Null : ${P[d].tricks ? '<b>raté, un pli est pris</b>' : 'aucun pli pris pour l\'instant'}</div></div>`;
     if (g.type === 'N') return `<div class="skprog"><div class="note">Null : ${d === 0 ? 'tu ne dois' : skName(d) + ' ne doit'} prendre <b>aucun pli</b>. ` +
         (P[d].tricks ? '<b>Raté, un pli est pris.</b>' : `Pour l'instant : aucun pli pris.`) + '</div></div>';
     const skatKnown = d === 0 || SK.over, sp = SK.skat.reduce((t, c) => t + skPts(c), 0);
@@ -10165,8 +10492,8 @@ function skProgressHTML() {
     else note = `Encore ${rest} points en jeu${skatKnown ? '' : ' (dont les 2 cartes du Skat, qui iront au déclarant à la fin)'}. ` +
         `Il ${d === 0 ? 'te' : 'lui'} manque ${61 - dp} pour gagner ; il manque ${60 - op} à la défense pour ${d === 0 ? 'te' : 'le'} faire perdre.`;
     const w = x => (100 * x / 120).toFixed(1) + '%';
-    return `<div class="skprog"><div class="labels"><span class="dl">${dn} (déclarant) <b>${dp}</b>${skatKnown ? (sp ? ' <small>(Skat compris)</small>' : '') : ' + Skat'} / 61</span><span class="ol">${defn} <b>${op}</b> / 60</span></div>` +
-        `<div class="bar"><i class="dpart" style="width:${w(dp)}"></i><i class="opart" style="width:${w(op)}"></i><em></em></div><div class="note">${note}</div></div>`;
+    return `<div class="skprog"><div class="labels"><span class="dl">${dn}${full ? ' (déclarant)' : ''} <b>${dp}</b>${skatKnown ? (sp && full ? ' <small>(Skat compris)</small>' : '') : ' + Skat'} / 61</span><span class="ol">${full ? defn : 'défense'} <b>${op}</b> / 60</span></div>` +
+        `<div class="bar"><i class="dpart" style="width:${w(dp)}"></i><i class="opart" style="width:${w(op)}"></i><em></em></div>${full ? `<div class="note">${note}</div>` : ''}</div>`;
 }
 function skScoresHTML() {
     const H = SK.history;
@@ -10248,7 +10575,9 @@ function skRulesHTML() {
         <li>Celui qui a le plus de points les perd (à égalité, les deux perdent). Si un joueur n'a pris aucun pli (« Jungfrau », vierge), la perte est doublée. Celui qui prend tous les plis (Durchmarsch) gagne 120.</li></ul>` : ''}
     <h4>Sur cet écran</h4><ul><li>Touche une carte, puis appuie sur le bouton « Jouer … » ; touche-la encore pour la remettre dans ta main. Les cartes que tu ne peux pas jouer sont grisées ; les atouts ont un fond jaune.</li>
         <li>Au moment de choisir l'atout, chaque bouton affiche la valeur du jeu ; ⚠ veut dire qu'elle n'atteint pas ton enchère. Cocher une annonce t'explique ce qu'elle promet.</li>
-        <li>💡 aide aussi pendant les enchères : il dit jusqu'où l'ordinateur irait avec ta main, et pourquoi.</li></ul>`;
+        <li>💡 aide aussi pendant les enchères : il dit jusqu'où l'ordinateur irait avec ta main, et pourquoi.</li>
+        <li>Pendant le jeu, la ligne du haut donne le jeu et l'atout, puis tous les atouts dans l'ordre (barrés quand ils sont tombés, entourés quand tu les as). Ordi 1 est à gauche, Ordi 2 à droite, avec leurs plis et leurs points.</li>
+        <li>ℹ️, au bout de la ligne d'infos, ouvre une page qui défile : le contrat, les points, les atouts tombés, chaque couleur carte par carte (barrée = jouée, entourée = dans ta main, ★ = la plus forte encore en jeu), qui n'a plus de quelle couleur, le Skat quand on le connaît, le dernier pli.</li></ul>`;
 }
 $('sk-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) skSelect(el.dataset.id); });
 $('sk-acts').addEventListener('click', e => {
@@ -10282,6 +10611,7 @@ $('sk-acts').addEventListener('change', e => {
     if (why) skMsg(e.target.checked ? why + ' Les valeurs des boutons ont changé.' : 'Annonce retirée. ' + why.split(' : ')[0] + ' n\'est plus demandé.');
 });
 $('sk-hint').addEventListener('click', skHint);
+$('sk-info').addEventListener('click', e => { if (e.target.closest('.infob')) skShowInfo(); });
 $('sk-rules').addEventListener('click', () => showHelp(skRulesHTML()));
 $('sk-menu').addEventListener('click', skMenu);
 $('sk-stats').addEventListener('click', () => { if (SK.active) modal(`<h3>Évolution des scores</h3>${skScoresHTML()}`, [{ label: 'Fermer', value: 1 }], 2); });
@@ -10975,18 +11305,19 @@ function sfCardEl(c, cls = '', g = null) {
     }
     return d;
 }
-function sfOrderHTML(g) {                                                         // tous les atouts dans l'ordre ; ceux déjà tombés sont grisés
+function sfOrderHTML(g, full = false) {                                         // tous les atouts dans l'ordre ; ceux déjà tombés sont grisés (sur une ligne à table)
     const T = sfTrumps(g), gone = new Set(SF.played.map(c => c.id)), mine = new Set(SF.players[0].hand.map(c => c.id));
     const n = T.filter(c => gone.has(c.id)).length;
-    return `<div class="sford">${T.map(c => `<span class="${gone.has(c.id) ? 'gone' : ''}${mine.has(c.id) ? ' mine' : ''}">${sfMini(c)}</span>`).join('')}` +
-        `<em>${n}/${T.length} tombés · barrés = joués · entourés = dans ta main</em></div>`;
+    return `<div class="sford${full ? '' : ' one'}">${T.map(c => `<span class="${gone.has(c.id) ? 'gone' : ''}${mine.has(c.id) ? ' mine' : ''}">${sfMini(c)}</span>`).join('')}` +
+        (full ? `<em>${n}/${T.length} tombés · barrés = joués · entourés = dans ta main</em>` : '') + '</div>';
 }
-function sfProgressHTML() {
+function sfProgressHTML(full = false) {                                         // à table : les noms, les points et la barre ; le commentaire est dans ℹ️
     const g = SF.game;
     if (!g || g.type === 'X' || !(SF.phase === 'play' || SF.over)) return '';
     const d = SF.declarer, known = g.type !== 'R' || SF.revealed || SF.partner === 0 || SF.over;
     if (!known) {
         const dp = sfWon(d);
+        if (!full) return `<div class="skprog one"><div class="note">${d === 0 ? 'Tu as' : sfName(d) + ' a'} <b>${dp}</b> point${dp > 1 ? 's' : ''} · partenaire pas encore connu</div></div>`;
         return `<div class="skprog"><div class="note">${d === 0 ? 'Tu as' : sfName(d) + ' a'} <b>${dp}</b> point${dp > 1 ? 's' : ''}. Son partenaire (l'As de ${sfSN(g.call)}) n'est pas encore connu : ` +
             `il se dévoilera en jouant cet As. ${SF.searched ? '' : 'La défense a intérêt à jouer ' + sfDu(g.call) + ' pour le faire tomber.'}</div></div>`;
     }
@@ -11002,8 +11333,8 @@ function sfProgressHTML() {
     else if (op >= 60) note = `<b>La défense a ses 60 points</b> : le jeu est perdu pour ${d === 0 ? 'toi' : sfName(d)}.`;
     else note = `Il manque ${61 - dp} points au joueur pour gagner ; il en manque ${60 - op} à la défense pour le faire perdre.`;
     const w = x => (100 * x / 120).toFixed(1) + '%';
-    return `<div class="skprog"><div class="labels"><span class="dl">${dn} <b>${dp}</b> / 61</span><span class="ol">${on} <b>${op}</b> / 60</span></div>` +
-        `<div class="bar"><i class="dpart" style="width:${w(dp)}"></i><i class="opart" style="width:${w(op)}"></i><em></em></div><div class="note">${note}</div></div>`;
+    return `<div class="skprog"><div class="labels"><span class="dl">${dn} <b>${dp}</b> / 61</span><span class="ol">${full ? on : 'défense'} <b>${op}</b> / 60</span></div>` +
+        `<div class="bar"><i class="dpart" style="width:${w(dp)}"></i><i class="opart" style="width:${w(op)}"></i><em></em></div>${full ? `<div class="note">${note}</div>` : ''}</div>`;
 }
 function sfBoxHTML(p) {
     const P = SF.players[p], act = sfActor(), side = p !== 2, br = side ? '<br>' : ' · ';
@@ -11032,9 +11363,9 @@ function sfRender() {
     let info = '';
     if (SF.phase === 'bid') info = SF.bid.best ? `Annonces : ${SF.bid.best.p === 0 ? '<b>tu</b> joues' : '<b>' + sfName(SF.bid.best.p) + '</b> joue'} un <b>${SF_GNAME[SF.bid.best.type]}</b>` : 'Annonces : personne ne joue encore';
     else if (SF.phase === 'declare') info = `${SF.declarer === 0 ? '<b>Tu</b> joues' : '<b>' + sfName(SF.declarer) + '</b> joue'} un <b>${SF_GNAME[SF.bid.best.type]}</b>…`;
-    else if (g && g.type === 'X') info = '<b>Ramsch</b> : chacun pour soi, celui qui a le plus de points perd' + sfOrderHTML(g);
-    else if (g) info = `${SF.declarer === 0 ? '<b>Tu</b> joues' : '<b>' + sfName(SF.declarer) + '</b> joue'} un <b>${sfGameHTML(g)}</b>` +
-        (SF.kontra !== null ? ` <span class="sktag stoss">${SF.re ? 'Stoß + Re × 4' : 'Stoß × 2'}</span>` : '') + sfOrderHTML(g);
+    else if (g && g.type === 'X') info = '<b>Ramsch</b> : le plus de points perd' + infoBtn('sf-ib') + sfOrderHTML(g);
+    else if (g) info = `${SF.declarer === 0 ? '<b>Tu</b> joues' : '<b>' + sfName(SF.declarer) + '</b> :'} <b>${sfGameHTML(g)}</b>` +
+        (SF.kontra !== null ? ` <span class="sktag stoss">${SF.re ? 'Stoß + Re × 4' : 'Stoß × 2'}</span>` : '') + infoBtn('sf-ib') + sfOrderHTML(g);
     $('sf-info').innerHTML = info;
     $('sf-prog').innerHTML = sfProgressHTML();
     // le pli au centre (ou le dernier pli, en pâle) ; pendant les annonces, le fil des annonces
@@ -11098,6 +11429,36 @@ function sfRender() {
     }
     me.className = 'pname t0' + (act === 0 && !SF.over ? ' turn' : '');
     me.innerHTML = `${sfName(0)}${SF.dealer === 0 ? ' (donne)' : ''}${tag}${SF.phase === 'play' || SF.over ? ` · ${P[0].tricks} pli${P[0].tricks > 1 ? 's' : ''} · <b>${sfWon(0)} pts</b>` : ''}${said}`;
+}
+function sfShowInfo() {                                                           // ℹ️ : le contrat, les points, les atouts, les autres couleurs, le dernier pli
+    const g = SF.game;
+    if (!SF.active || !g) return;
+    const gone = new Set(SF.played.map(c => c.id)), mine = new Set(SF.players[0].hand.map(c => c.id)), T = sfTrumps(g);
+    let head = '';
+    if (g.type === 'X') head = '<p><b>Ramsch</b> : chacun pour soi, celui qui a le plus de points perd. Les Dames, les Valets et les cœurs sont atouts.</p>';
+    else {
+        const d = SF.declarer, known = g.type !== 'R' || SF.revealed || SF.partner === 0 || SF.over;
+        head = `<p>${d === 0 ? 'Tu joues' : sfName(d) + ' joue'} un <b>${sfGameHTML(g)}</b>` + (SF.kontra !== null ? ` · <b>${SF.re ? 'Stoß et Re : × 4' : 'Stoß : × 2'}</b>` : '') + '.<br>' +
+            (g.type !== 'R' ? `${d === 0 ? 'Tu joues' : 'Il joue'} seul contre les trois autres.` : known ? `Partenaire : <b>${SF.partner === 0 ? 'toi' : sfName(SF.partner)}</b> (l'As de ${sfSN(g.call)}).` :
+                `Son partenaire est celui qui a l'As de ${sfSN(g.call)} : on le saura quand il le jouera.`) + `</p><p style="font-size:13px">${sfTrumpTxt(g)}</p>`;
+    }
+    const order = g.type === 'W' ? ['A', '10', 'K', 'O', '9', '8', '7'] : ['A', '10', 'K', '9', '8', '7'];
+    const rows = SF_SUITS.map(s => {
+        const cs = order.map(r => ({ s, r, id: s + r })).filter(c => !sfIsTrump(c, g));
+        if (!cs.length) return '';
+        const out = [1, 2, 3].filter(q => SF.voids[q] && SF.voids[q][s]).map(q => sfName(q));
+        return infoRow(sfSuitMini(s) + ' ' + sfSN(s), infoSuit(cs, gone, mine, sfMini), out.length ? `plus de ${sfSN(s)} : ${out.join(', ')}` : '');
+    }).join('');
+    const nT = T.filter(c => gone.has(c.id)).length, outT = [1, 2, 3].filter(q => SF.voids[q] && SF.voids[q].T).map(q => sfName(q));
+    const L = SF.lastTrick;
+    infoPage('Schafkopf · donne ' + SF.manche + '/' + SF.nDonnes, [
+        { h: 'Le jeu', html: head },
+        { h: 'Les points', html: g.type !== 'X' && (SF.phase === 'play' || SF.over) ? sfProgressHTML(true) : '' },
+        { h: `Atouts : ${nT}/${T.length} tombés`, html: infoRow('', infoSuit(T, gone, mine, sfMini), outT.length ? `plus d'atout : ${outT.join(', ')}` : '') },
+        { h: 'Les autres couleurs', html: rows + INFO_LEG },
+        { h: 'Le dernier pli', html: L ? infoTrick([0, 1, 2, 3].map(i => L.trick.find(x => x.p === i)).filter(Boolean).map(x => ({ who: x.p === 0 ? 'Toi' : SF_NAME[x.p], h: sfMini(x.c), w: x.p === L.winner })),
+            `${L.winner === 0 ? 'Tu as pris' : sfName(L.winner) + ' a pris'} le pli.`) : '' },
+    ]);
 }
 function sfMsg(text, err = false) { const m = $('sf-msg'); m.textContent = text; m.className = err ? 'err' : ''; }
 function sfFlash(g, d) {
@@ -11258,6 +11619,7 @@ function sfRulesHTML() {
     <h4>Sur cet écran</h4><ul>
         <li>Pendant les annonces, les ${O} et ${U} de ta main portent leur numéro d'atout (1 à 8). Pendant le jeu, tes atouts sont dorés ; le bandeau du haut montre tous les atouts dans l'ordre, grisés quand ils sont tombés.</li>
         <li>La barre suit les points de chaque camp (au Sauspiel, dès que le partenaire est connu).</li>
+        <li>ℹ️, au bout de la ligne d'infos, ouvre une page qui défile : le contrat, les points, les atouts tombés, chaque couleur carte par carte (barrée = jouée, entourée = dans ta main, ★ = la plus forte encore en jeu), qui n'a plus de quelle couleur, le dernier pli.</li>
         <li>Touche une carte puis « Jouer » ; touche-la encore pour la remettre. Les cartes que tu ne peux pas jouer sont grisées. 💡 propose un coup.</li></ul>`;
 }
 $('sf-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) sfSelect(el.dataset.id); });
@@ -11278,6 +11640,7 @@ $('sf-acts').addEventListener('click', e => {
 });
 $('sf-acts').addEventListener('change', e => { if (e.target.dataset.tout) (SF.ann || (SF.ann = {})).tout = e.target.checked; });
 $('sf-hint').addEventListener('click', sfHint);
+$('sf-info').addEventListener('click', e => { if (e.target.closest('.infob')) sfShowInfo(); });
 $('sf-rules').addEventListener('click', () => showHelp(sfRulesHTML()));
 $('sf-menu').addEventListener('click', sfMenu);
 $('sf-stats').addEventListener('click', () => { if (SF.active) modal(`<h3>Évolution des scores</h3>${sfScoresHTML()}`, [{ label: 'Fermer', value: 1 }], 2); });
@@ -11961,9 +12324,9 @@ function dkCardEl(c, cls = '', g = null) {
     }
     return d;
 }
-function dkOrderHTML(g) {                                                         // les atouts dans l'ordre : combien de chaque sont encore en jeu
+function dkOrderHTML(g, full = false) {                                         // les atouts dans l'ordre : combien de chaque sont encore en jeu (sur une ligne à table)
     const T = dkTrumpList(g);
-    if (!T.length) return '<div class="sford"><em>pas d\'atout dans ce jeu</em></div>';
+    if (!T.length) return full ? '<div class="sford"><em>pas d\'atout dans ce jeu</em></div>' : '';
     const cnt = (arr, x) => arr.filter(c => c.s === x.s && c.r === x.r).length;
     let fallen = 0;
     const items = T.map(x => {
@@ -11972,9 +12335,10 @@ function dkOrderHTML(g) {                                                       
         return `<span class="${gone >= 2 ? 'gone' : ''}${mine ? ' mine' : ''}">${dkMini(x)}<sup>${2 - gone}</sup></span>`;
     }).join('');
     const ord = ['Q', 'J'].includes(g.type) || T.some(x => x.r === 'D') ? ' · entre Dames (et entre Valets) : ♣ › ♠ › ♥ › ♦' : '';
+    if (!full) return `<div class="sford one">${items}</div>`;
     return `<div class="sford">${items}<em>${fallen}/${T.length * 2} tombés${ord} · petit chiffre = encore en jeu · entouré = dans ta main · deux cartes identiques : la première jouée gagne</em></div>`;
 }
-function dkProgressHTML() {
+function dkProgressHTML(full = false) {                                           // à table : les points et la barre ; les noms et le commentaire sont dans ℹ️
     const g = DK.game;
     if (!g || !(DK.phase === 'play' || DK.over)) return '';
     const v = dkView(0), known = v.every(x => x);
@@ -11982,6 +12346,7 @@ function dkProgressHTML() {
     if (!known) {
         const t = dkOwnTeam(0);
         const mate = t === 'Re' ? 'l\'autre Dame de trèfle' : 'pas de Dame de trèfle';
+        if (!full) return `<div class="skprog one"><div class="note">${t ? `Tu es <b>${t === 'Re' ? 'Re' : 'Kontra'}</b> · partenaire pas encore connu` : 'Équipes pas encore connues'} · tes points : <b>${dkWon(0)}</b></div></div>`;
         return `<div class="skprog"><div class="note">${t ? `Tu es <b>${t === 'Re' ? 'Re' : 'Kontra'}</b> ; ton partenaire (celui qui a ${mate}) n'est pas encore connu.` : 'Ton équipe se décidera au premier pli fait par un autre que le marié.'} ` +
             `Tes points : <b>${dkWon(0)}</b>. Il faut <b>${dkTargetTxt(reNeed)}</b> à Re, <b>${dkTargetTxt(koNeed)}</b> à Kontra.</div></div>`;
     }
@@ -11998,8 +12363,9 @@ function dkProgressHTML() {
     else if (lost(koNeed, rt)) note = 'Kontra avait annoncé « schwarz » : Re a fait un pli, Kontra ne peut plus gagner.';
     else note = `Re doit faire ${dkTargetTxt(reNeed)}, Kontra ${dkTargetTxt(koNeed)}.` + (typeof reNeed === 'number' && typeof koNeed === 'number' ? ` Il manque ${reNeed - rp} à Re, ${koNeed - kp} à Kontra.` : '');
     const w = x => (100 * x / 240).toFixed(1) + '%';
-    return `<div class="skprog"><div class="labels"><span class="dl">Re : ${re.map(nm).join(' + ')} <b>${rp}</b> / ${dkTargetTxt(reNeed).replace(' points', '')}</span><span class="ol">Kontra : ${ko.map(nm).join(' + ')} <b>${kp}</b> / ${dkTargetTxt(koNeed).replace(' points', '')}</span></div>` +
-        `<div class="bar"><i class="dpart" style="width:${w(rp)}"></i><i class="opart" style="width:${w(kp)}"></i>${typeof reNeed === 'number' ? `<em style="left:${w(reNeed - 0.5)}"></em>` : ''}</div><div class="note">${note}</div></div>`;
+    const who = L => (full ? ' : ' + L.map(nm).join(' + ') : L.includes(0) ? ' (toi)' : '');
+    return `<div class="skprog"><div class="labels"><span class="dl">Re${who(re)} <b>${rp}</b> / ${dkTargetTxt(reNeed).replace(' points', '')}</span><span class="ol">Kontra${who(ko)} <b>${kp}</b> / ${dkTargetTxt(koNeed).replace(' points', '')}</span></div>` +
+        `<div class="bar"><i class="dpart" style="width:${w(rp)}"></i><i class="opart" style="width:${w(kp)}"></i>${typeof reNeed === 'number' ? `<em style="left:${w(reNeed - 0.5)}"></em>` : ''}</div>${full ? `<div class="note">${note}</div>` : ''}</div>`;
 }
 function dkBoxHTML(p) {
     const P = DK.players[p], act = dkActor(), side = p !== 2, br = side ? '<br>' : ' · ';
@@ -12030,9 +12396,10 @@ function dkRender() {
     else if (g) {
         const annT = t => (DK.ann[t] !== null ? (t === 'Re' ? 'Re' : 'Kontra') + (DK.abs[t] ? ', ' + DK_ABS.slice(1, DK.abs[t] + 1).join(', ') : '') : '');
         const ann = ['Re', 'Ko'].map(annT).filter(Boolean).join(' · ');
-        info = (g.silent && DK.soloist === 0 ? '<b>Tu joues seul, en secret</b> (Hochzeit muette : tu as les deux Dames de trèfle)' : dkIsSolo(g) && !g.silent && g.type !== 'H' ? `${DK.soloist === 0 ? '<b>Tu</b> joues' : '<b>' + dkName(DK.soloist) + '</b> joue'} un <b>${dkGameHTML(g)}</b>` :
-            g.type === 'H' ? `<b>${dkGameHTML(g)}</b> ${DK.hz === 0 ? ': tu es le marié' : (/^[AEIOU]/.test(dkName(DK.hz)) ? "d'" : 'de ') + dkName(DK.hz)}${DK.partner !== null ? ` · partenaire : ${DK.partner === 0 ? 'toi' : dkName(DK.partner)}` : g.alone ? '' : ' · le partenaire sera le premier à faire un pli'}` : '<b>Jeu normal</b> : les Dames de trèfle (Re) contre Kontra') +
-            (ann ? ` <span class="sktag stoss">${ann}</span>` : '') + dkOrderHTML(g);
+        const nmo = p => (p === 0 ? 'toi' : dkName(p));
+        info = (g.silent && DK.soloist === 0 ? '<b>Tu joues seul, en secret</b>' : dkIsSolo(g) && !g.silent && g.type !== 'H' ? `${DK.soloist === 0 ? '<b>Tu</b> joues' : '<b>' + dkName(DK.soloist) + '</b> :'} <b>${dkGameHTML(g)}</b>` :
+            g.type === 'H' ? `<b>Hochzeit</b> : ${nmo(DK.hz)}${DK.partner !== null ? ' + ' + nmo(DK.partner) : g.alone ? ' seul' : ' + ?'}` : '<b>Jeu normal</b> · Re = les Dames de ♣') +
+            (ann ? ` <span class="sktag stoss">${ann}</span>` : '') + infoBtn('dk-ib') + dkOrderHTML(g);
     }
     $('dk-info').innerHTML = info;
     $('dk-prog').innerHTML = dkProgressHTML();
@@ -12089,6 +12456,40 @@ function dkRender() {
     } else if (dkQC(H)) tag = ` · ${dkQC(H) === 2 ? 'les deux Dames de trèfle !' : 'une Dame de trèfle : tu seras Re'}`;
     me.className = 'pname t0' + (act === 0 && !DK.over ? ' turn' : '');
     me.innerHTML = `${dkName(0)}${DK.dealer === 0 ? ' (donne)' : ''}${tag}${DK.phase === 'play' || DK.over ? ` · ${P[0].tricks} pli${P[0].tricks > 1 ? 's' : ''} · <b>${dkWon(0)} pts</b>` : ''}${said}`;
+}
+function dkShowInfo() {                                                           // ℹ️ : le contrat, les points, les atouts, les autres couleurs, le dernier pli
+    const g = DK.game;
+    if (!DK.active || !g) return;
+    const nm = p => (p === 0 ? 'toi' : dkName(p));
+    let head;
+    if (g.silent && DK.soloist === 0) head = 'Tu joues <b>seul, en secret</b> : Hochzeit muette, tu as les deux Dames de trèfle. Les autres te croient dans un jeu normal.';
+    else if (dkIsSolo(g) && !g.silent && g.type !== 'H') head = `${DK.soloist === 0 ? 'Tu joues' : dkName(DK.soloist) + ' joue'} un <b>${dkGameHTML(g)}</b>, seul contre les trois autres.`;
+    else if (g.type === 'H') head = `<b>Hochzeit (mariage)</b> : ${DK.hz === 0 ? 'tu es le marié (tu as les deux Dames de trèfle)' : dkName(DK.hz) + ' est le marié (il a les deux Dames de trèfle)'}. ` +
+        (DK.partner !== null ? `Partenaire : <b>${nm(DK.partner)}</b>.` : g.alone ? 'Personne n\'a fait de pli à temps : le marié joue seul.' : 'Le partenaire sera le premier autre joueur à faire un pli.');
+    else head = '<b>Jeu normal</b> : les deux joueurs qui ont une Dame de trèfle forment l\'équipe Re, les deux autres l\'équipe Kontra. On les découvre en cours de jeu.';
+    const annT = t => (DK.ann[t] !== null ? `${t === 'Re' ? 'Re' : 'Kontra'} annoncé par ${nm(DK.ann[t])}` + (DK.abs[t] ? ', puis ' + DK_ABS.slice(1, DK.abs[t] + 1).join(', ') : '') : '');
+    const ann = ['Re', 'Ko'].map(annT).filter(Boolean).join(' · ');
+    const T = dkTrumpList(g), cnt = (arr, x) => arr.filter(c => c.s === x.s && c.r === x.r).length;
+    const items = L => { let seen = false; return L.map(x => { const gn = cnt(DK.played, x), mn = cnt(DK.players[0].hand, x), out = gn >= 2, it = { h: dkMini(x) + `<sup>${2 - gn}</sup>`, g: out, m: mn > 0, t: !out && !seen }; if (!out) seen = true; return it; }); };
+    const fallen = DK.played.filter(c => dkIsTrump(c, g)).length;
+    const voidOf = k => [1, 2, 3].filter(q => DK.voids[q] && DK.voids[q][k]).map(q => dkName(q));
+    const ranks = (DK.nines ? ['A', '10', 'R', 'D', 'V', '9'] : ['A', '10', 'R', 'D', 'V']);
+    const rows = DK_SUITS.map(s => {
+        const L = ranks.map(r => ({ s, r })).filter(c => !dkIsTrump(c, g));
+        if (!L.length) return '';
+        const out = voidOf(s);
+        return infoRow(dkSym(s) + ' ' + dkSN(s), items(L), out.length ? `plus de ${dkSN(s)} : ${out.join(', ')}` : '');
+    }).join('');
+    const outT = voidOf('T'), Lt = DK.lastTrick;
+    infoPage('Doppelkopf · donne ' + DK.manche + '/' + DK.nDonnes, [
+        { h: 'Le jeu', html: `<p>${head}</p>${ann ? `<p><b>Annonces</b> : ${ann}.</p>` : ''}<p style="font-size:13px">${dkTrumpTxt(g)}</p>` },
+        { h: 'Les points', html: DK.phase === 'play' || DK.over ? dkProgressHTML(true) : '' },
+        { h: T.length ? `Atouts : ${fallen}/${T.length * 2} tombés` : 'Pas d\'atout', html: T.length ? infoRow('', items(T), outT.length ? `plus d'atout : ${outT.join(', ')}` : '') +
+            '<div class="ifleg">petit chiffre = exemplaires encore en jeu (chaque carte existe en double) · deux cartes identiques : la première jouée gagne · entre Dames (et entre Valets) : ♣ › ♠ › ♥ › ♦</div>' : '' },
+        { h: 'Les autres couleurs', html: rows + INFO_LEG },
+        { h: 'Le dernier pli', html: Lt ? infoTrick([0, 1, 2, 3].map(i => Lt.trick.find(x => x.p === i)).filter(Boolean).map(x => ({ who: x.p === 0 ? 'Toi' : DK_NAME[x.p], h: dkMini(x.c), w: x.p === Lt.winner })),
+            `${Lt.winner === 0 ? 'Tu as pris' : dkName(Lt.winner) + ' a pris'} le pli.`) : '' },
+    ]);
 }
 function dkMsg(text, err = false) { const m = $('dk-msg'); m.textContent = text; m.className = err ? 'err' : ''; }
 function dkFlash(g) {
@@ -12232,6 +12633,7 @@ function dkRulesHTML() {
     <h4>Sur cet écran</h4><ul>
         <li>Tes atouts sont dorés et numérotés selon leur force. Le bandeau montre tous les atouts dans l'ordre : le petit chiffre dit combien de chaque sont encore en jeu, ceux que tu as sont entourés.</li>
         <li>Chaque case affiche « Re » ou « Kontra » dès que l'équipe du joueur est connue ; la barre suit les points des deux équipes quand tout est connu.</li>
+        <li>ℹ️, au bout de la ligne d'infos, ouvre une page qui défile : le contrat, les points, les atouts tombés, chaque couleur carte par carte (barrée = jouée, entourée = dans ta main, ★ = la plus forte encore en jeu), qui n'a plus de quelle couleur, le dernier pli.</li>
         <li>Touche une carte puis « Jouer » ; touche-la encore pour la remettre. 💡 propose un coup.</li></ul>`;
 }
 $('dk-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) dkSelect(el.dataset.id); });
@@ -12249,6 +12651,7 @@ $('dk-acts').addEventListener('click', e => {
     else if (b.dataset.dk === 'play') dkHumanPlay();
 });
 $('dk-hint').addEventListener('click', dkHint);
+$('dk-info').addEventListener('click', e => { if (e.target.closest('.infob')) dkShowInfo(); });
 $('dk-rules').addEventListener('click', () => showHelp(dkRulesHTML()));
 $('dk-menu').addEventListener('click', dkMenu);
 $('dk-stats').addEventListener('click', () => { if (DK.active) modal(`<h3>Évolution des scores</h3>${dkScoresHTML()}`, [{ label: 'Fermer', value: 1 }], 2); });
@@ -12359,6 +12762,7 @@ function gjNewDeal(seed) {
 // --- Cartes maîtresses : la plus forte carte encore en jeu dans sa couleur ---
 const gjOut = s => GJ.players.flatMap(P => P.hand.filter(c => c.s === s)).sort((a, b) => gjStr(b) - gjStr(a));
 const gjIsHukm = c => { const o = gjOut(c.s); return o.length > 0 && o[0].id === c.id; };
+const gjIs2nd = c => { const o = gjOut(c.s); return o.length > 1 && o[1].id === c.id; };       // la 2e carte encore en jeu de sa couleur
 const gjHolder = id => GJ.players.findIndex(P => P.hand.some(c => c.id === id));
 // Ce que doit jouer celui qui mène : une maîtresse ; sinon un deni ; sinon une carte au hasard
 function gjLeadOptions(p) {
@@ -12702,7 +13106,7 @@ function gjRender() {
     let prev = null;
     P[0].hand.forEach(c => {
         const wins = can && GJ.phase === 'follow' && GJ.mode === 'hasard' && best && c.s === GJ.ledSuit && gjStr(c) > gjStr(best.c);
-        const cls = [c.s !== prev && prev ? 'ns' : '', GJ.sel.includes(c.id) ? 'sel' : '', can && !legal.has(c.id) ? 'no' : '', wins ? 'canwin' : GJ.aid && gjIsHukm(c) ? 'hk' : ''].join(' ');
+        const cls = [c.s !== prev && prev ? 'ns' : '', GJ.sel.includes(c.id) ? 'sel' : '', can && !legal.has(c.id) ? 'no' : '', wins ? 'canwin' : GJ.aid && gjIsHukm(c) ? 'hk' : GJ.aid && gjIs2nd(c) ? 'h2' : ''].join(' ');
         h.appendChild(gjCardEl(c, cls));
         prev = c.s;
     });
@@ -12776,10 +13180,21 @@ function gjHint() {
     GJ.sel = ch.ids.slice();
     gjRender();
     const cards = ch.ids.map(id => GJ.players[0].hand.find(c => c.id === id));
-    if (GJ.phase === 'open') gjMsg(`Indice : joue ${gjArt(cards[0])} avec ton Roi (sélectionné).`);
-    else if (GJ.phase === 'openf') gjMsg(`Indice : défausse ${gjList(cards)} : ce sont les cartes qui ont le moins de chances de devenir maîtresses.`);
-    else if (GJ.phase === 'lead') gjMsg(ch.mode === 'deni' ? `Indice : deni avec ${gjArt(cards[0])}.` : `Indice : mène ${gjArt(cards[0])}.`);
-    else gjMsg(`Indice : joue ${gjArt(cards[0])}.`);
+    const H = GJ.players[0].hand;
+    // pourquoi cette carte : combien de cartes plus fortes de sa couleur sont encore chez les autres
+    const why = c => { const k = gjAbove(H, c); return k === 0 ? 'elle est (ou sera bientôt) maîtresse' : k === 1 ? 'une seule carte plus forte est encore chez les autres : elle peut devenir maîtresse' : `${k} cartes plus fortes sont encore chez les autres : elle a peu de chances de gagner un pli`; };
+    if (GJ.phase === 'open') gjMsg(`Indice : joue ${gjArt(cards[0])} avec ton Roi (sélectionné) — ${why(cards[0])}, tu peux t'en passer.`);
+    else if (GJ.phase === 'openf') gjMsg(`Indice : donne ${gjList(cards)} — ${cards.map(c => `${gjArt(c)} : ${why(c)}`).join(' ; ')}. Garde tes cartes fortes et les petites cartes qui accompagnent une 2<sup>e</sup> carte (pour le deni).`);
+    else if (GJ.phase === 'lead') {
+        if (ch.mode === 'deni') { const o = gjOut(cards[0].s); gjMsg(`Indice : deni avec ${gjArt(cards[0])}. Tu as ${gjArt(o[1])}, la 2<sup>e</sup> carte des ${GJ_INFO[cards[0].s].n} (entourée d'argent) : ta petite carte appelle la maîtresse, celui qui l'a doit la jouer et prend le pli, mais <b>tu gardes la main</b> et ta 2<sup>e</sup> devient maîtresse.`); }
+        else if (ch.mode === 'hukm') gjMsg(`Indice : mène ${gjArt(cards[0])}, une maîtresse : personne ne peut la battre, tu gagnes le pli et tu mènes encore. Commence par la couleur où tu as le plus de maîtresses d'affilée.`);
+        else gjMsg('Ni maîtresse ni deni : une carte sera tirée au hasard dans ta main.');
+    } else {
+        const c = cards[0], lead = GJ.trick.length ? GJ.trick[0].cards[0] : null;
+        if (GJ.mode === 'hasard' && lead && c.s === GJ.ledSuit && gjStr(c) > Math.max(...GJ.trick.filter(t => t.cards[0].s === GJ.ledSuit).map(t => gjStr(t.cards[0]))))
+            gjMsg(`Indice : joue ${gjArt(c)} : elle bat le pli${gjIsHukm(c) ? '' : ' (la plus petite carte qui suffit)'}.`);
+        else gjMsg(`Indice : défausse ${gjArt(c)} — tu ne peux pas gagner ce pli ; ${why(c)}. Garde les cartes qui deviendront maîtresses quand les plus fortes seront tombées.`);
+    }
 }
 
 // --- Démarrage, menu, règles ---
@@ -12801,11 +13216,11 @@ function gjStart(opts) {
 }
 function gjRemainingHTML() {
     const H = GJ.players[0].hand;
-    return `<h3>Cartes encore en jeu</h3><p style="font-size:13px">De la plus forte à la plus faible. <b>En gras</b> : les tiennes ; ★ : la carte maîtresse de la couleur.</p><table class="sheet gjrem">` +
+    return `<h3>Cartes encore en jeu</h3><p style="font-size:13px">De la plus forte à la plus faible. <b>En gras</b> : les tiennes ; ★ : la carte maîtresse de la couleur ; ② : la 2<sup>e</sup> (avec une petite carte de la même couleur, elle permet le deni).</p><table class="sheet gjrem">` +
         GJ_SUITS.map(s => {
             const o = gjOut(s);
             return `<tr><td><span class="gjico g${s}">${GJ_ICON[s]}</span> ${GJ_INFO[s].n}</td><td style="text-align:left">${o.length ? o.map((c, i) => {
-                const t = gjRankLbl(c) + (i === 0 ? '★' : '');
+                const t = gjRankLbl(c) + (i === 0 ? '★' : i === 1 ? '②' : '');
                 return H.some(x => x.id === c.id) ? `<b>${t}</b>` : t;
             }).join(' ') : '–'}</td></tr>`;
         }).join('') + '</table>';
@@ -12838,8 +13253,9 @@ async function gjMenu() {
     else if (v === 'home') { gjSave(); location.reload(); }
     else if (v === 'quit') quitGame(true);
 }
+const GJ_ORDRE = ['L', 'T', 'S', 'G', 'O', 'H', 'B', 'E'];            // Lunes, Couronnes, Sabres, Serviteurs (10 fort) puis les 4 où le 1 est fort
 function gjSuitsHTML() {
-    return `<table class="sheet gjrem">` + GJ_SUITS.map(s => `<tr><td><span class="gjico g${s}">${GJ_ICON[s]}</span> <b>${GJ_INFO[s].n}</b><br><small>${GJ_INFO[s].p}</small></td>` +
+    return `<table class="sheet gjrem">` + GJ_ORDRE.map(s => `<tr><td><span class="gjico g${s}">${GJ_ICON[s]}</span> <b>${GJ_INFO[s].n}</b><br><small>${GJ_INFO[s].p}</small></td>` +
         `<td style="text-align:left">${GJ_INFO[s].strong ? 'R V 10 9 8 7 6 5 4 3 2 1' : 'R V 1 2 3 4 5 6 7 8 9 10'}</td></tr>`).join('') + '</table>';
 }
 function gjRulesHTML() {
@@ -12857,11 +13273,14 @@ function gjRulesHTML() {
             <li>sinon faire un <b>deni</b> : s'il a la 2e carte encore en jeu d'une couleur, il joue une petite carte de cette couleur et « appelle » la maîtresse ; celui qui l'a doit la jouer et gagne le pli, mais celui qui a fait le deni garde la main (sa 2e carte est devenue maîtresse) ;</li>
             <li>sinon, son voisin de droite tire une carte <b>au hasard</b> dans sa main : c'est elle qui est jouée, et la plus forte carte de cette couleur gagne le pli.</li></ol></li>
         <li><b>Les autres</b> ne sont pas obligés de fournir la couleur : quand on ne peut pas gagner, on se défausse de ce qu'on veut. Une carte d'une autre couleur ne gagne jamais le pli.</li></ul>
-    <h4>Conseils</h4><ul><li>Garde les cartes qui deviendront maîtresses quand les plus fortes seront tombées.</li>
+    <h4>Conseils</h4><ul>
+        <li><b>Quand tu mènes</b> : joue tes maîtresses, en commençant par la couleur où tu en as le plus d'affilée (chacune gagne un pli, et la suivante devient maîtresse). Puis fais un deni si tu peux.</li>
+        <li><b>Quand tu ne mènes pas</b> : la plupart du temps tu ne peux pas gagner le pli, tu te défausses. Choisis la carte la moins utile : celle qui a le plus de cartes plus fortes encore chez les autres (elle ne gagnera jamais).</li>
+        <li>Garde les cartes qui deviendront maîtresses quand les plus fortes seront tombées.</li>
         <li>Une carte juste sous la maîtresse <b>avec une petite carte de la même couleur</b> permet le deni : tu fais sortir la maîtresse adverse et tu gardes la main. Une petite carte seule ne sert à rien : défausse-la, ou défausse les cartes moyennes des couleurs où tu n'as aucune chance.</li></ul>
     <h4>Le décompte</h4><p>Celui qui gagne un pli ramasse les cartes. À la fin de la donne, chacun marque <b>cartes gagnées − 32</b> (plus ou moins). La partie se joue en <b>${GJ.nDonnes} donnes</b> ; le plus gros total gagne.</p>
     <h4>Sur cet écran</h4><ul><li>Touche une carte pour la choisir, puis appuie sur le bouton « Jouer … » ; touche-la encore pour la remettre dans ta main. Les cartes que tu ne peux pas jouer sont grisées.</li>
-        <li>💡 propose un coup.${GJ.aid ? ' ☰ « Cartes encore en jeu » t\'aide à retenir ce qui est tombé.' : ''}</li></ul>`;
+        <li>💡 propose un coup et explique pourquoi.${GJ.aid ? ' Tes maîtresses sont entourées d\'or ; tes 2<sup>es</sup> cartes encore en jeu (utiles pour le deni), d\'argent. ☰ « Cartes encore en jeu » t\'aide à retenir ce qui est tombé.' : ''}</li></ul>`;
 }
 $('gj-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) gjSelect(el.dataset.id); });
 $('gj-acts').addEventListener('click', e => {
@@ -13189,6 +13608,8 @@ function brRender() {
     const opN = op.hand.length;
     $('br-opp').innerHTML = `<div class="ropp${BR.turn === 1 && !BR.over ? ' turn' : ''}"><b>${brName(1)}</b>${BR.dealer === 1 ? ' <small>(donneur)</small>' : ''}<br>` +
         `${opN} carte${opN > 1 ? 's' : ''} · ${op.tricks} pli${op.tricks > 1 ? 's' : ''} · <b>${brWon(1)}</b> points<div class="minib">${'<i></i>'.repeat(opN)}</div></div>`;
+    // l'ordre des cartes, toujours sous les yeux
+    $('br-order').innerHTML = `Ordre : <b>As › 3 › ${BR.es ? 'Rey › Caballo › Sota' : 'Roi › Dame › Valet'} › 7 › 6 › 5 › 4 › 2</b> · on joue ce qu'on veut`;
     // la pioche, avec la carte retournée (l'atout) dessous
     const z = $('br-side');
     z.innerHTML = '';
@@ -13266,7 +13687,7 @@ function brStart(opts) {
         else brMsg('Partie reprise. À toi de jouer.');
         return;
     }
-    BR.goal = [2, 3].includes(opts.goal) ? opts.goal : 2; BR.es = opts.es !== false;
+    BR.goal = [2, 3, 4].includes(+opts.goal) ? +opts.goal : 2; BR.es = opts.es !== false;
     BR.players = [{ hand: [], won: [], tricks: 0 }, { hand: [], won: [], tricks: 0 }];
     brNewPartie();
 }
@@ -14375,18 +14796,21 @@ function tuRender() {
     const P = [tuTeamPts(0), tuTeamPts(1)];
     $('tu-info').innerHTML = `<span class="tuatout">Atout : ${tuSuitIco(TU.trump)} <b>${tuSuitName(TU.trump)}</b>${TU.up && TU.hands[TU.dealer].includes(TU.up) ? ` <small>(${tuArt(TU.up)}, chez ${TU.dealer === 0 ? 'toi' : tuName(TU.dealer)})</small>` : ''}</span>` +
         `<span class="tupts"><span class="t0">Vous ${P[0].cards + P[0].ch}</span> · <span class="t1">Eux ${P[1].cards + P[1].ch}</span></span>`;
-    // les As et les 3 qui ne sont pas encore tombés, et pas dans ta main : ils sont chez les autres
-    const played = new Set(TU.tricks.flatMap(T => T.cards.map(x => x.c.id)).concat(TU.trick.map(x => x.c.id))), myIds = new Set(TU.hands[0].map(c => c.id));
+    // les As et les 3 des autres couleurs qui ne sont pas encore tombés
+    const played = new Set(TU.tricks.flatMap(T => T.cards.map(x => x.c.id)).concat(TU.trick.map(x => x.c.id)));
     const big = TU_SUITS.filter(s => s !== TU.trump).map(s => {
-        const r = [1, 3].filter(n => !played.has(n + s) && !myIds.has(n + s));
+        const r = [1, 3].filter(n => !played.has(n + s));
         return r.length ? `<span class="tubg">${tuSuitIco(s)} ${r.map(n => (n === 1 ? 'As' : '3')).join(' ')}</span>` : '';
     }).filter(Boolean);
-    $('tu-big').innerHTML = TU.over ? '&nbsp;' : big.length ? `As et 3 chez les autres : ${big.join(' ')}` : 'Hors atout, plus d\'As ni de 3 chez les autres.';
-    // les atouts, comme à la belote : combien sont tombés, lesquels sont encore chez les autres (du plus fort au plus faible)
-    const trLeft = TU_ORDER.filter(n => !played.has(n + TU.trump)), trOth = trLeft.filter(n => !myIds.has(n + TU.trump));
+    $('tu-big').innerHTML = TU.over ? '&nbsp;' : big.length ? `As et 3 pas encore tombés : ${big.join(' ')}` : 'Hors atout, tous les As et les 3 sont tombés.';
+    // les chants de la donne : ils restent affichés jusqu'à la fin
+    const chs = TU.cantes.map(e => `<span class="tubg t${tuTeam(e.p)}">${e.p === 0 ? 'toi' : tuName(e.p)} ${e.k === 'tute' ? 'Tute !' : e.v}${e.s ? tuSuitIco(e.s) : ''}</span>`);
+    $('tu-chants').innerHTML = `🎵 Chants : ${chs.length ? chs.join(' ') : '<span style="opacity:.7">aucun pour l\'instant</span>'}`;
+    // les atouts, comme à la belote : combien sont tombés, lesquels restent (du plus fort au plus faible)
+    const trLeft = TU_ORDER.filter(n => !played.has(n + TU.trump));
     const tShort = n => (n === 1 ? 'As' : ({ 10: TU.es ? 'S' : 'V', 11: TU.es ? 'C' : 'D', 12: 'R' })[n] || String(n));
     $('tu-trumps').innerHTML = TU.over ? '&nbsp;' : `<span class="tubg tr">${tuSuitIco(TU.trump)} atouts</span> <b>${10 - trLeft.length}</b>/10 tombés · ` +
-        (trOth.length ? `chez les autres : <b>${trOth.map(tShort).join(' ')}</b>` : '<b>plus aucun chez les autres</b>');
+        (trLeft.length ? `restent : <b>${trLeft.map(tShort).join(' ')}</b>` : '<b>tous tombés</b>');
     // le pli en cours (ou le dernier)
     const show = TU.trick.length ? TU.trick : TU.lastTrick ? TU.lastTrick.cards : [], done = !TU.trick.length && TU.lastTrick;
     const b = TU.trick.length ? tuBestOf(TU.trick) : null;
@@ -14451,6 +14875,9 @@ function tuAfter(p, kind, r) {
             tuSay(e.k === 'tute' ? `<b>¡Tute! ${p === 0 ? 'Tu as' : `${tuName(p)} a`} les 4 ${e.what === 'reyes' ? (TU.es ? 'Reyes' : 'Rois') : (TU.es ? 'Caballos' : 'Dames')} : ${tuTeam(p) === 0 ? 'vous gagnez' : 'ils gagnent'} la donne !</b>`
                 : `${p === 0 ? 'Tu chantes' : `${tuName(p)} chante`} <b>${e.v === 40 ? '« las cuarenta »' : '« las veinte »'}</b> : ${e.v} en ${tuSuitName(e.s)}${e.v === 40 ? ' (l\'atout)' : ''}.`);
             if (p) TU.said[p] = e.k === 'tute' ? 'Tute !' : `chante ${e.v}`;
+            // la petite fenêtre d'un instant
+            flashBox(e.k === 'tute' ? `${p === 0 ? 'Tu annonces' : `${tuName(p)} annonce`}<br><b>¡Tute!</b><small>les 4 ${e.what === 'reyes' ? (TU.es ? 'Reyes' : 'Rois') : (TU.es ? 'Caballos' : 'Dames')} : la donne est gagnée</small>`
+                : `${p === 0 ? 'Tu chantes' : `${tuName(p)} chante`}<br><b>${e.v} ${tuSuitIco(e.s)}</b><small>${e.v === 40 ? '« las cuarenta » : à l\'atout' : `« las veinte » : en ${tuSuitName(e.s)}`}</small>`, 2600);
         }
     }
     tuSave();
@@ -14626,8 +15053,8 @@ function tuRulesHTML() {
     <h4>Sur cet écran</h4><ul>
         <li>Les cartes de ta main que tu n'as pas le droit de jouer sont grisées ; touche-en une pour savoir pourquoi. Les atouts sont entourés de jaune.</li>
         <li>Dans le coin des cartes${TU.es ? ' : S = Sota, C = Caballo, R = Rey' : ' : V = Valet, D = Dame, R = Roi'}.</li>
-        <li>Sous l'atout, deux lignes à retenir : les atouts tombés (sur 10) et ceux qui sont encore chez les autres, du plus fort au plus faible ; puis, dans les autres couleurs, les As et les 3 pas encore tombés qui ne sont pas dans ta main.</li>
-        <li>En haut, les points de chaque équipe (plis et chants) ; dans les cases des joueurs, leurs chants.</li></ul>`;
+        <li>Sous l'atout, deux lignes à retenir : les atouts tombés (sur 10) et ceux qui restent, du plus fort au plus faible ; puis, dans les autres couleurs, les As et les 3 pas encore tombés.</li>
+        <li>En haut, les points de chaque équipe (plis et chants) ; dans les cases des joueurs, leurs chants. Un chant s'annonce dans une petite fenêtre, puis reste dans la ligne 🎵 Chants jusqu'à la fin de la donne.</li></ul>`;
 }
 
 // --- Les touches ---
@@ -15112,11 +15539,12 @@ function muKick() {
     muRender();
     const L = muCurLance();
     let q = '';
-    if (MU.phase === 'mus') q = '<b>À toi :</b> « Mus » pour changer des cartes, ou « No hay mus » (pas de mus) pour jouer avec celles-ci ?' +
-        '<br><small>Il faut que les 4 disent « Mus » pour changer ; un seul « No hay mus » et on joue.</small>';
+    if (MU.phase === 'mus') q = '<b>À toi :</b> « Mus » pour changer des cartes, ou « No hay mus » pour jouer avec celles-ci ?' +
+        '<br><small>Un seul « No hay mus » et on joue.</small>';
     else if (MU.phase === 'descarte') q = '<b>Choisis les cartes à jeter</b> (1 à 4), puis appuie sur le bouton.';
-    else if (L && L.bet) q = `<b>À toi de répondre</b> ${L.bet.ordago ? 'à l\'órdago' : `à la mise de ${L.bet.cur}`} sur ${muLanceArt(L.id)}.<br><small>${muExplique(L)}</small>`;
-    else if (L) q = `<b>À toi :</b> passer ou miser sur ${muLanceArt(L.id)} ?<br><small>${muExplique(L)}</small>` + (MU.signes && !MU.signs.some(e => e.p === 0) && MU.li === 0 ? ' <small>(😉 en haut : faire des signes à ton partenaire)</small>' : '');
+    // (ce que vaut ta main pour ce coup et ce que rapporte le pari : dans la fenêtre 💡, pour ne pas couvrir la table)
+    else if (L && L.bet) q = `<b>À toi de répondre</b> ${L.bet.ordago ? 'à l\'órdago' : `à la mise de ${L.bet.cur}`} sur ${muLanceArt(L.id)}. <small>(💡 : conseil et explication)</small>`;
+    else if (L) q = `<b>À toi :</b> passer ou miser sur ${muLanceArt(L.id)} ? <small>(💡 : conseil et explication${MU.signes && !MU.signs.some(e => e.p === 0) && MU.li === 0 ? ' · 😉 : faire des signes' : ''})</small>`;
     muMsgH(muMsgLog() + '<br>' + q);
 }
 const muLanceArt = id => ({ grande: 'la grande', chica: 'la chica (la petite)', pares: 'les pares (les paires)', juego: 'le juego (le jeu)', punto: 'le punto (le point)' })[id];
@@ -15498,17 +15926,17 @@ function muHint() {
     if (!muCanAct()) return;
     if (MU.phase === 'mus') {
         const y = muAiMus(0);
-        muMsgH(muMsgLog() + `<br>Indice : ${y ? '« <b>Mus</b> » : ta main peut s\'améliorer.' : '« <b>No hay mus</b> » (pas de mus) : ta main est bonne, garde-la.'}`);
+        hintBox(`<p>${y ? 'Dis « <b>Mus</b> » : ta main peut s\'améliorer.' : 'Dis « <b>No hay mus</b> » (pas de mus) : ta main est bonne, garde-la.'}</p>`);
         return;
     }
     if (MU.phase === 'descarte') {
         MU.sel = muAiDiscard(0); muRender();
-        muMsgH(muMsgLog() + '<br>Indice : jette les cartes levées. <small>On garde les paires, et les Rois (pour la grande et le jeu) ou les As (pour la petite).</small>');
+        hintBox('<p>Jette les cartes levées (je les ai choisies pour toi).</p><p style="font-size:13px">On garde les paires, et les Rois (pour la grande et le jeu) ou les As (pour la petite).</p>');
         return;
     }
     const L = muCurLance(), a = muAiAct(0), pc = Math.round(a.P * 100);
     const what = { paso: 'passe (« paso »)', envido: `mise ${a.n} (« envido »)`, ordago: 'dis « órdago »', quiero: 'accepte le pari (« quiero »)', no: 'refuse (« no quiero »)', mas: `relance de ${a.n}` }[a.k];
-    muMsgH(muMsgLog() + `<br>Indice : <b>${what}</b>. <small>Avec ton partenaire, tu as à peu près <b>${pc} %</b> de chances de gagner ${muLanceArt(L.id)}${a.bluff ? ' : c\'est un bluff !' : '.'}<br>${muExplique(L)}</small>`);
+    hintBox(`<p><b>${ucf(what)}</b>.</p><p>Avec ton partenaire, tu as à peu près <b>${pc} %</b> de chances de gagner ${muLanceArt(L.id)}${a.bluff ? ' : c\'est un bluff !' : '.'}</p><p style="font-size:13px">${muExplique(L)}</p>`);
 }
 
 // --- Démarrage, menu, règles ---
@@ -16810,20 +17238,30 @@ function cnTakeCheck(p, ids) {
     const pool = W.slice();
     for (const g of groups.slice(1)) if (g.cards.length === 2) { if (!pool.length) return { ok: false, why: `Il manque une carte avec tes deux ${cnRks(g.rank)} : il en faut 3 (ou 2 et un joker).` }; g.cards.push(pool.shift()); }
     const room = g => 3 - (g.meld ? cnWil(g.meld) : 0) - g.cards.filter(cnWild).length;
+    // toi : les jokers en plus de ceux qu'il faut restent dans ta main (tu les poses ensuite où tu veux), sauf s'ils servent pour la première pose
+    let keep = [];
+    if (cnIsHuman(p)) {
+        if (!old && groups[0].cards.length < 2) while (pool.length && groups[0].cards.length < 2) groups[0].cards.push(pool.shift());
+        keep = pool.splice(0);
+        if (!CN.opened[t]) {
+            let pts0 = cnSum(groups.flatMap(g => g.cards)) + cnVal(top);
+            while (keep.length && pts0 < cnMin(t)) { const j = keep.shift(), g = groups.find(x => room(x) > 0); if (!g) { keep.unshift(j); break; } g.cards.push(j); pts0 += cnVal(j); }
+        }
+    }
     for (const g of groups) while (pool.length && room(g) > 0) g.cards.push(pool.shift());
     if (pool.length) return { ok: false, why: 'Trop de jokers : pas plus de 3 jokers (jokers et 2) par combinaison.' };
     for (const g of groups) {
         const ck = cnCheck(g.top ? g.cards.concat([top]) : g.cards, g.meld);
         if (!ck.ok) return { ok: false, why: ck.why || 'Ces cartes ne vont pas ensemble.' };
     }
-    const pts = cnSum(cards) + cnVal(top);
+    const used = cards.filter(c => !keep.includes(c)), pts = cnSum(used) + cnVal(top);
     if (!CN.opened[t] && pts < cnMin(t))
         return { ok: false, why: `Pour ${CN.n === 4 ? 'la première pose de ton équipe' : 'ta première pose'}, il faut au moins ${cnMin(t)} points : le ${cnCn(top)} et les cartes choisies font ${pts}. Ajoute à ton choix d'autres combinaisons de ta main (seule la carte du dessus de la défausse compte).`, pts };
     // la taille de la main après : il faut pouvoir défausser sans sortir (sauf si l'équipe a une canasta)
-    const after = H.length - cards.length + CN.pile.length - 1 - CN.pile.slice(0, -1).filter(cnRed3).length;
+    const after = H.length - used.length + CN.pile.length - 1 - CN.pile.slice(0, -1).filter(cnRed3).length;
     const canAfter = cnCanN(t) + groups.filter(g => !(g.meld && cnIsCan(g.meld)) && (g.meld ? g.meld.cards.length : 0) + g.cards.length + (g.top ? 1 : 0) >= 7).length >= cnNeed();
     if (after < 2 && !canAfter) return { ok: false, why: `${ucf(cnNeedTxt(t))} : il faut garder au moins une carte après ta défausse, tu ne peux pas prendre la défausse ainsi.` };
-    return { ok: true, groups, top, pts, forced: false };
+    return { ok: true, groups, top, pts, forced: false, keep };
 }
 // Pioche vide : faut-il prendre la défausse ? (elle n'est pas gelée et la carte du dessus va sur une combinaison de l'équipe)
 const cnForced = p => { const top = cnTop(), t = cnTeam(p); return !CN.stock.length && !!top && !cnWild(top) && !cnBlack3(top) && !CN.frozen && CN.opened[t] && !!cnMeldOf(t, top.r); };
@@ -16832,7 +17270,8 @@ function cnTake(p, ids) {
     const ck = cnTakeCheck(p, ids);
     if (!ck.ok) return ck;
     const start = cnSnap(), t = cnTeam(p), H = CN.hands[p], meldedBefore = CN.melded[p], openedAtStart = CN.opened[t];
-    CN.hands[p] = H.filter(c => !ids.includes(c.id));
+    const usedIds = new Set(ck.groups.flatMap(g => g.cards.map(c => c.id)));
+    CN.hands[p] = H.filter(c => !usedIds.has(c.id));
     const top = CN.pile.pop(), newMelds = [];
     let addedOld = false;
     for (const g of ck.groups) {
@@ -16852,7 +17291,7 @@ function cnTake(p, ids) {
     CN.phase = 'play';
     CN.lastDrawn = rest.filter(c => !cnRed3(c)).map(c => c.id);
     CN.touched = newMelds.concat(ck.groups.filter(g => g.meld).map(g => g.meld.id));
-    return { ok: true, top, n: rest.length + 1, red3s, groups: ck.groups };
+    return { ok: true, top, n: rest.length + 1, red3s, groups: ck.groups, keep: ck.keep || [] };
 }
 function cnSortMelds(t) { CN.melds[t].sort((a, b) => CN_ORDER.indexOf(a.rank) - CN_ORDER.indexOf(b.rank)); CN.melds[t].forEach(m => cnSortHand(m.cards)); }
 
@@ -17340,7 +17779,10 @@ function cnZoneHTML(t) {
                `${w ? `<i>★${w}</i>` : ''}</div>${can ? `<span class="cnlab">${cnIsNatCan(m) ? '500' : '300'}</span>` : ''}</div>`;
     }).join('');
     const vide = CN.n === 4 ? (t ? 'Leurs' : 'Vos') : (t ? 'Ses' : 'Tes');
-    return `<div class="cnzh"><b class="t${t}">${cnTeamTxt(t)}</b>${who ? ` <small>${who}</small>` : ''} · ${st}${r3 ? ` · ${r3}` : ''}</div>` +
+    // les points : ce qui est sur la table (cartes posées, canastas, 3 rouges), et pour toi, ta main qui compte en moins
+    const K = cnCount(t, null, false), table = K.total + K.main, mine = t === 0 ? cnSum(CN.hands[0]) : 0;
+    const pts = CN.opened[t] || K.r3 ? ` · table <b>${table}</b>${t === 0 ? ` · main <b>−${mine}</b>` : ''}` : t === 0 ? ` · main <b>−${mine}</b>` : '';
+    return `<div class="cnzh"><b class="t${t}">${cnTeamTxt(t)}</b>${who ? ` <small>${who}</small>` : ''} · ${st}${r3 ? ` · ${r3}` : ''}${pts}</div>` +
            `<div class="cnmelds">${chips || `<span class="cnvide">${vide} combinaisons s'afficheront ici.</span>`}</div>`;
 }
 function cnRender() {
@@ -17370,7 +17812,7 @@ function cnRender() {
     const btn = (act, label, enabled = true, cls = '') => { const x = document.createElement('button'); x.className = 'act ' + cls; x.dataset.act = act; x.innerHTML = label; x.disabled = !enabled; acts.appendChild(x); };
     if (cnCanAct() && CN.phase === 'draw') {
         if (CN.stock.length) btn('draw', 'Piocher');
-        if (top) btn('take', `Prendre la défausse <small>(${CN.pile.length})</small>`, true, 'go');
+        if (top) btn('take', `Prendre la défausse <small>(${CN.pile.length})</small>`, true, cnTakeCheck(0, [...CN.sel]).ok ? 'go' : 'dim');
         if (!CN.stock.length && !cnForced(0)) btn('stop', 'Arrêter la donne', true, 'alt');
     } else if (cnCanAct() && CN.phase === 'play') {
         btn('meld', `Poser${CN.sel.size ? ' (' + CN.sel.size + ')' : ''}`, CN.sel.size > 0);
@@ -17383,7 +17825,8 @@ function cnRender() {
     $('cn-hint').disabled = !cnCanAct();
     const me = $('cn-me'), n = CN.hands[0].length;
     me.className = 'pname t0' + (CN.turn === 0 && !CN.over ? ' turn' : '');
-    me.textContent = `${cnName(0)} — ${n} carte${n > 1 ? 's' : ''}${CN.turn === 0 && !CN.over ? ' · à toi' : ''}`;
+    const chosen = [...CN.sel].map(id => CN.hands[0].find(c => c.id === id)).filter(Boolean);
+    me.innerHTML = `${cnName(0)} — ${n} carte${n > 1 ? 's' : ''}${CN.turn === 0 && !CN.over ? ' · à toi' : ''}${chosen.length ? ` · choisies : <b>${chosen.length}</b> (${cnSum(chosen)} points)` : ''}`;
     cnRenderHand();
 }
 // Ta main : rangée par valeur (un petit écart entre les valeurs), sur 1, 2 ou 3 rangées selon le nombre de cartes
@@ -17504,7 +17947,16 @@ function cnHumanTake() {
     const autres = r.groups.slice(1).map(g => cnList(g.cards));
     cnMsg(`Tu prends la défausse : ${r.n} carte${r.n > 1 ? 's' : ''}. Le ${cnCn(r.top)} est posé ${r.groups[0].meld ? `sur ${cnVos()} ${cnRks(r.top.r)}` : `avec ${cnList(r.groups[0].cards)}`}` +
           (autres.length ? `, et tu poses aussi ${autres.join(' et ')}` : '') +
-          (r.red3s.length ? `, et ${r.red3s.length > 1 ? 'les 3 rouges trouvés vont' : 'le 3 rouge trouvé va'} devant ${CN.n === 4 ? 'ton équipe' : 'toi'}` : '') + '. Les cartes prises sont entourées en bleu : pose ce que tu peux, puis défausse.');
+          (r.red3s.length ? `, et ${r.red3s.length > 1 ? 'les 3 rouges trouvés vont' : 'le 3 rouge trouvé va'} devant ${CN.n === 4 ? 'ton équipe' : 'toi'}` : '') + '.' +
+          (r.keep.length ? ` Ton${r.keep.length > 1 ? 's' : ''} ${r.keep.length > 1 ? r.keep.length + ' jokers en plus restent' : 'joker en plus reste'} dans ta main : pose-${r.keep.length > 1 ? 'les' : 'le'} où tu veux.` : '') +
+          ' Les cartes prises sont entourées en bleu : pose ce que tu peux, puis défausse.');
+}
+// toucher la défausse : toutes ses cartes, de la plus ancienne à celle du dessus
+function cnShowPile() {
+    const P = CN.pile;
+    modal(`<h3>La défausse (${P.length} carte${P.length > 1 ? 's' : ''})</h3><p class="cnleft">De la plus ancienne à celle du dessus${CN.frozen ? ' ; elle est gelée ❄️' : ''} :</p>
+        <div class="cnpile">${P.length ? P.map(c => cnCardEl(c, 'cnpc').outerHTML).join('') : 'vide'}</div>
+        <p class="cnleft">Total : <b>${cnSum(P)}</b> points.${P.length && cnTop() && !cnWild(cnTop()) && !cnBlack3(cnTop()) ? ` Pour la prendre, choisis dans ta main les cartes qui vont avec le ${cnCn(cnTop())}, puis « Prendre la défausse ».` : ''}</p>`, [{ label: 'Fermer', value: 1 }], 2);
 }
 function cnHumanStop() {
     if (!cnCanAct() || CN.phase !== 'draw' || CN.stock.length || cnForced(0)) return;
@@ -17767,7 +18219,10 @@ function cnRulesHTML() {
         <li>Chaque combinaison est une petite pile : sa valeur, son nombre de cartes (sur 7), et ★ le nombre de jokers. Touche-la pour voir ses cartes.</li>
         <li>Ta main est rangée par valeur ; quand elle grossit, elle passe sur 2 rangées. Les cartes que tu viens de prendre sont entourées en bleu.</li>
         <li>Touche des cartes pour les choisir (elles montent), puis « Poser ». Pour compléter une combinaison de ton équipe, choisis les cartes puis touche-la : celles qui les acceptent sont entourées de blanc.</li>
-        <li>« ↶ Reprendre » annule les poses de ton tour (et la prise de la défausse). 💡 propose un coup.</li></ul>`;
+        <li>« ↶ Reprendre » annule les poses de ton tour (et la prise de la défausse). 💡 propose un coup.</li>
+        <li>Touche la défausse pour voir toutes ses cartes. « Prendre la défausse » reste grisé tant que les cartes choisies ne permettent pas de la prendre (le toucher dit pourquoi).</li>
+        <li>Au-dessus de vos combinaisons : les points sur la table et ceux de ta main, qui comptent en moins si la donne s'arrête. Sous ta main : le total des cartes choisies.</li>
+        <li>En prenant la défausse, les jokers dont tu n'as pas besoin restent dans ta main : tu les poses ensuite où tu veux.</li></ul>`;
 }
 
 // --- Les touches ---
@@ -17776,10 +18231,10 @@ $('cn-eux').addEventListener('click', e => { const el = e.target.closest('.cnm')
 $('cn-vous').addEventListener('click', e => { const el = e.target.closest('.cnm'); if (el) cnHumanMeldTap(+el.dataset.mid, 0); });
 $('cn-piles').addEventListener('click', e => {
     const el = e.target.closest('.rpile');
-    if (!el || !cnCanAct()) return;
+    if (!el) return;
+    if (el.dataset.pile === 'defausse') { cnShowPile(); return; }
+    if (!cnCanAct()) return;
     if (el.dataset.pile === 'pioche') cnHumanDraw();
-    else if (CN.phase === 'draw') cnHumanTake();
-    else cnMsg('Pour défausser, choisis une carte puis touche « Défausser ».');
 });
 $('cn-acts').addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -18297,7 +18752,8 @@ function chRender() {
     // la pioche et la défausse
     const top = CH.discard[CH.discard.length - 1], draw = chCanAct() && CH.phase === 'draw';
     $('ch-piles').innerHTML =
-        `<div class="chpile${draw ? ' glow' : ''}" data-pile="stock">${CH.stock.length ? chCardH(null, '') : '<div class="card chvide"></div>'}<div class="lbl">Pioche</div><div class="cnt">${CH.stock.length}</div></div>` +
+        `<div class="chpile${draw ? ' glow' : ''}" data-pile="stock">${CH.stock.length ? chCardH(null, '') : '<div class="card chvide"></div>'}<div class="lbl">Pioche</div><div class="cnt">${CH.stock.length}</div>` +
+        `<div class="chround">paquet ${CH.reshuf + 1}/4</div></div>` +
         `<div class="chpile${draw && top ? ' glow' : ''}" data-pile="discard">${top ? chCardH(top, '') : '<div class="card chvide"></div>'}<div class="lbl">Défausse 🔍</div><div class="cnt">${CH.discard.length}</div></div>`;
     // ta main : rangée en séries
     const H = CH.hands[0] || [], A = chArrange(H);
@@ -18331,7 +18787,7 @@ function chRender() {
 function chPrompt() {
     const L = CH.log.slice(-2).join('<br>');
     let q = '';
-    if (chCanAct() && CH.phase === 'draw') q = `<b>À toi :</b> pioche, ou prends la carte de la défausse.`;
+    if (chCanAct() && CH.phase === 'draw') q = `<b>À toi :</b> pioche (touche la pioche ou « Piocher »), ou prends la carte de la défausse.`;
     else if (chCanAct() && CH.phase === 'discard') q = `<b>Choisis la carte à jeter</b>${CH.nd[0] ? ' (ou à poser face cachée pour fermer)' : ''}.`;
     chMsgH((L ? L + '<br>' : '') + q);
     const m = $('ch-msg');
@@ -18483,7 +18939,8 @@ async function chShowResult() {
     const card = R.card ? `<p class="chleft">Carte posée face cachée : ${chMiniH([R.card])}${R.rows[R.closer] && !R.rows[R.closer].menos10 && !R.chinchon ? ` — les autres ont posé leurs cartes libres sur ${R.closer === 0 ? 'tes' : 'ses'} séries quand ils pouvaient.` : ` — ${R.closer === 0 ? 'toutes tes cartes sont' : 'toutes ses cartes sont'} en séries : personne ne peut rien poser dessus.`}</p>` : '';
     const sheet = `<table class="sheet chsheet"><tr><th></th>${CH.scores.map((_, p) => `<th>${chShort(p)}</th>`).join('')}</tr>` +
         CH.history.map(h => `<tr><td>${h.donne}</td>${h.pts.map((x, p) => `<td>${x === null ? '' : (x > 0 ? '+' : '') + x}${h.closer === p ? '✋' : ''}</td>`).join('')}</tr>`).join('') +
-        `<tr><td><b>Total</b></td>${CH.scores.map((s, p) => `<td><b>${s}</b>${CH.out[p] ? ' ✗' : ''}</td>`).join('')}</tr></table>`;
+        `<tr><td><b>Total</b></td>${CH.scores.map((s, p) => `<td><b>${s}</b>${CH.out[p] ? ' ✗' : ''}</td>`).join('')}</tr></table>` +
+        `<p class="chleft">Au-delà de ${CH.limit} points, on est éliminé (✗)${CH.reengOpt && CH.n > 2 ? ' ; on peut revenir une fois, avec le plus haut score encore en jeu' : ''}.</p>`;
     let fin = '', btns;
     const ask = (R.canReeng || []).includes(0);
     if (ask) {
@@ -18602,13 +19059,19 @@ function chRulesHTML() {
         <li>Regarde ce que prennent les autres dans la défausse (c'est noté dans leur case) : ne leur jette pas ce qu'ils cherchent.</li></ul>
     <h4>Sur cet écran</h4><ul>
         <li>Ta main est rangée en séries, chacune avec sa marque de couleur sous les cartes ; au-dessus, tes séries et tes points libres.</li>
+        <li>Touche la pioche pour piocher ; dessous, « paquet 1/4 » dit combien de fois elle a été refaite (à la 4<sup>e</sup> fin de paquet, la donne s'arrête).</li>
         <li>Touche la défausse (🔍) pour voir toutes les cartes jetées.</li>
         <li>Choisis une carte : le message dit ce qu'il te resterait sans elle, et si tu peux fermer.</li></ul>`;
 }
 
 // --- Les touches ---
 $('ch-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el && el.dataset.id) chToggleSel(el.dataset.id); });
-$('ch-piles').addEventListener('click', e => { const el = e.target.closest('.chpile'); if (el && el.dataset.pile === 'discard') chShowDiscard(); });
+$('ch-piles').addEventListener('click', e => {
+    const el = e.target.closest('.chpile');
+    if (!el) return;
+    if (el.dataset.pile === 'discard') chShowDiscard();
+    else if (chCanAct() && CH.phase === 'draw') chHumanDraw('stock');                  // toucher la pioche : piocher
+});
 $('ch-acts').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b || b.disabled) return;
@@ -19756,14 +20219,7 @@ function ynToggleSel(id) {
 async function ynHumanThrow() {
     if (!ynCanAct() || YN.phase !== 'play') return;
     const ids = [...YN.sel], P = YN.players[0], a = ynAnalyze(ids.map(id => P.hand.find(c => c.id === id)));
-    let low = null;
-    if (a.ok && a.type === 'suite' && a.lows.length > 1) {                    // le joker peut aller à un bout ou à l'autre : tu choisis
-        const name = k => (k === 0 ? 'À la fin' : k === a.extra ? 'Au début' : 'Un de chaque côté');
-        const order = k => { const b = ynAnalyze(a.cards, k); return b.cards.map(c => (rmIsJ(c) ? `Joker (${b.jAs[c.id]})` : rmCn(c))).join(' '); };
-        low = await modal(`<h3>Où placer le joker ?</h3><p>Le joker prolonge ta suite : il peut aller au début ou à la fin. Le joueur suivant ne pourra reprendre que la <b>première</b> ou la <b>dernière</b> carte.</p>`,
-            a.lows.map(k => ({ label: `${name(k)} : ${order(k)}`, value: k })).concat([{ label: 'Annuler', value: null, sec: true }]), 2);
-        if (low === null) return;
-    }
+    const low = null;                                                        // le joker en trop va au bout de la suite, sans question (sa valeur ne compte pas)
     const r = ynThrow(0, ids, low);
     if (!r.ok) { ynMsg('❌ ' + (r.why || ''), true); return; }
     YN.sel = new Set(); YN.lastDrawn = null;
@@ -21510,6 +21966,7 @@ function scShowResult() {
         <table class="sheet"><tr><th></th><th style="text-align:center" class="t0">${scName(0)}</th><th style="text-align:center" class="t1">Ordi</th></tr>${rows}
         <tr><td><b>Points de la donne</b></td><td style="text-align:center" class="t0"><b>+${R.pts[0]}</b></td><td style="text-align:center" class="t1"><b>+${R.pts[1]}</b></td></tr>
         <tr><td><b>Score</b></td><td style="text-align:center" class="t0"><b>${SC.scores[0]}</b></td><td style="text-align:center" class="t1"><b>${SC.scores[1]}</b></td></tr></table>
+        ${SC.history.length > 1 ? `<div class="scprog"><b>La progression</b><table class="sheet"><tr><th>Donne</th><th class="t0">${scName(0)}</th><th class="t1">Ordi</th></tr>${SC.history.map(h => `<tr><td>${h.manche}</td><td>+${h.pts[0]} → <b>${h.totals[0]}</b></td><td>+${h.pts[1]} → <b>${h.totals[1]}</b></td></tr>`).join('')}</table></div>` : ''}
         <p style="font-size:12px;color:#777;margin:6px 0 0">${scChk() ? 'Bermila : le plus de 7 ; à égalité, le plus de 6.' : `${scT().prim} : la meilleure carte de chaque couleur (7 = 21, 6 = 18, As = 16, 5 = 15, 4 = 14, 3 = 13, 2 = 12, figures = 10).`}</p>
         <div class="next">${next}</div></div>`, buttons, 2).then(v => {
         if (v === 'next') scNewManche();
@@ -22968,6 +23425,10 @@ function kkRender() {
     let tw = 34;
     for (let w = 62; w >= 34; w--) { const per = Math.max(1, Math.floor((Wt + 5) / (w + 5))), rows = Math.ceil(nT / per); if (rows * (w * 1.6 + 6) <= Ht) { tw = w; break; } }
     T.style.setProperty('--tw', tw + 'px');
+    // les étapes du tour : ① une carte de la main, ② la carte de la pioche, ③ koi-koi ou on s'arrête
+    const step = KK.over ? 0 : KK.phase === 'play' ? 1 : KK.phase === 'koi' ? 3 : 2, tu = KK.turn === 0;
+    $('kk-phase').innerHTML = KK.over ? '&nbsp;' : `<b>${tu ? 'Ton tour' : kkName(KK.turn)}</b> : ` +
+        [[1, tu ? 'ta carte' : 'sa carte'], [2, 'la pioche'], [3, 'koi-koi ?']].map(([k, t]) => `<span class="kkst${k === step ? ' on' : k < step ? ' fait' : ''}">${'①②③'[k - 1]} ${t}</span>`).join(' › ');
     // les boutons
     const acts = $('kk-acts'), can = kkCanAct();
     acts.innerHTML = '';
@@ -22983,8 +23444,6 @@ function kkRender() {
             else M.forEach(t => btn('play:' + t, `Prendre ${kkBtnNom(t)}`, true, 'go'));
             btn('clear', 'Rien', true, 'alt');
         }
-    } else if (can && KK.phase === 'reveal') {
-        btn('reveal', 'Retourner la pioche<small>2<sup>e</sup> carte de ton tour</small>', true, 'go');
     } else if (can && KK.phase === 'draw') {
         const M = kkMatches(KK.drawn);
         if (kkBtnNom(M[0]) === kkBtnNom(M[1])) btn('draw:' + M[0], `Prendre ${kkBtnNom(M[0])}`, true, 'go');
@@ -23004,7 +23463,7 @@ function kkPrompt() {
     let q = '';
     if (!kkIsHuman(KK.turn) || KK.over) q = '';
     else if (KK.phase === 'play') q = `<b>À toi :</b> choisis une carte de ta main. Elle prend la carte du même mois sur la table (les cartes de ta main qui peuvent prendre ont un point vert).`;
-    else if (KK.phase === 'reveal') q = `<b>Maintenant, retourne la carte du dessus de la pioche</b> : elle prend la carte du même mois sur la table, comme ta carte. (À chaque tour, chacun joue une carte de sa main, puis retourne une carte de la pioche.)`;
+    else if (KK.phase === 'reveal') q = `<b>② La carte du dessus de la pioche se retourne</b> : elle prend la carte du même mois sur la table, comme ta carte.`;
     else if (KK.phase === 'draw') q = `<b>Laquelle prends-tu ?</b> Touche un des boutons.`;
     else if (KK.phase === 'koi') {
         const sc = kkScore(0);
@@ -23018,6 +23477,11 @@ function kkPrompt() {
 function kkKick() {
     if (!KK.active || KK.over) return;
     kkRender(); kkPrompt();
+    // à ton tour, la pioche se retourne toute seule après ta carte (un petit temps pour voir l'étape ②)
+    if (kkIsHuman(KK.turn) && KK.phase === 'reveal' && !KK.busy) {
+        const gen = KK.gen;
+        setTimeout(() => { if (KK.gen === gen && KK.phase === 'reveal' && kkIsHuman(KK.turn)) kkHumanReveal(); }, TEST && !TEST.realtime ? 0 : kkSpeed() * 0.7);
+    }
     if (!kkIsHuman(KK.turn)) setTimeout(kkAiTurn, 0);
 }
 // --- Les messages après chaque étape ---
@@ -23121,7 +23585,7 @@ function kkHint() {
         const pris = M.length ? (M.length === 2 ? [o.id, o.target] : [o.id, ...M]) : [], bloque = kkPres(1).filter(x => x.ids.some(id => pris.includes(id)));
         kkMsgH(`Indice : joue <b>${kkNom(c)}</b> (choisie). ` + (M.length ? `Elle prend ${o.target ? kkNom(kkC(o.target), true) : kkTookTxt({ id: o.id, took: M })}${M.length === 2 ? ` : touche « Prendre ${kkBtnNom(o.target)} »` : ''}.` : `Tu ne peux rien prendre d'utile : c'est la carte qui risque le moins d'aider ${kkName(1)}.`) +
                (bloque.length ? ` Et ${kkName(1)} ne pourra plus faire ${bloque.map(x => KK_YAKU[x.k].jp).join(' ni ')} !` : ''));
-    } else if (KK.phase === 'reveal') kkMsgH('Indice : touche « Retourner la pioche ».');
+    }
     else if (KK.phase === 'draw') { const t = kkAiDrawChoice(0); kkMsgH(`Indice : prends ${kkNom(kkC(t), true)} (« Prendre ${kkBtnNom(t)} »).`); }
     else if (KK.phase === 'koi') { const d = kkAiKoi(0); kkMsgH(`Indice : ${d.v === 'koi' ? 'dis « koi-koi »' : 'arrête-toi'} — ${d.why.replace('ses points', 'tes points').replace('il lui', 'il te').replace(/\bil a\b/, 'tu as').replace('il garde ses points', 'garde tes points')}.`); }
 }
@@ -23244,7 +23708,7 @@ function kkRulesHTML() {
     <h4>Une manche</h4><ol style="padding-left:20px;margin:4px 0">
         <li>Le donneur donne <b>8 cartes</b> à chacun et en pose <b>8 sur la table</b>, faces visibles. Le reste fait la pioche. Le donneur commence.</li>
         <li><b>À ton tour</b>, tu joues une carte de ta main. Si une carte <b>du même mois</b> est sur la table, tu prends les deux. S'il y en a deux, tu choisis laquelle. S'il y en a trois, tu prends les quatre. Sinon, ta carte reste sur la table.</li>
-        <li>Puis tu <b>retournes la carte du dessus de la pioche</b> (bouton « Retourner la pioche ») : elle prend de la même façon, ou elle reste sur la table. Chaque tour a donc deux cartes, pour toi comme pour l'ordinateur.</li>
+        <li>Puis <b>la carte du dessus de la pioche se retourne</b> (toute seule ; la ligne « ① ta carte › ② la pioche › ③ koi-koi ? » montre l'étape) : elle prend de la même façon, ou elle reste sur la table. Chaque tour a donc deux cartes, pour toi comme pour l'ordinateur.</li>
         <li>Les cartes prises restent devant toi, visibles, rangées par type.</li>
         <li class="rappel"><b>Quand tu fais une combinaison</b> (ou qu'une combinaison te rapporte plus), tu choisis : <b>t'arrêter</b> (« shōbu ») et marquer tes points ; ou dire <b>« koi-koi ! »</b> (je continue) pour faire plus. Mais si l'autre fait une combinaison et s'arrête avant toi, <b>tu ne marques rien, et ses points doublent</b>.${R.koi === 'une' ? ' On ne peut dire koi-koi qu\'une fois par manche : à la combinaison suivante, on s\'arrête.' : ' On peut dire koi-koi plusieurs fois.'}</li>
         <li>Si les mains sont vides et que personne ne s'est arrêté, la manche est nulle${R.nul === 'oya' ? ' : le donneur marque 1 point (« oya-ken », le privilège du donneur)' : ' : personne ne marque'}.</li>
@@ -23323,7 +23787,7 @@ const RD = {
     active: false, hands: [[], []], deck: [], table: [], caps: [[], []], dealer: 1, turn: 0, batch: 0, nbatch: 6, prev: null, lastCap: -1,
     ann: [null, null], spoken: [false, false], missed: [null, null], batchHand: [[], []], annPending: false,
     scores: [0, 0], donne: 0, history: [], over: false, partieOver: false, winner: -1, result: null, dealPts: null,
-    log: [], said: ['', ''], sel: null, busy: false, aiRunning: false, gen: 0, deals: 0, errs: [], lastMove: null,
+    log: [], journal: [], lastTake: null, said: ['', ''], sel: null, busy: false, aiRunning: false, gen: 0, deals: 0, errs: [], lastMove: null,
     target: 41, es: true, auto: true,
 };
 const RD_ORDER = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12];                       // le 7 est suivi du 10
@@ -23508,7 +23972,7 @@ function rdEndDeal(stopped) {
 
 // --- Enregistrement, statistiques ---
 const RD_SAVE = ['hands', 'deck', 'table', 'caps', 'dealer', 'turn', 'batch', 'prev', 'lastCap', 'ann', 'spoken', 'missed', 'batchHand', 'annPending', 'scores', 'donne', 'history',
-                 'over', 'partieOver', 'winner', 'result', 'dealPts', 'log', 'said', 'lastMove', 'target', 'es', 'auto'];
+                 'over', 'partieOver', 'winner', 'result', 'dealPts', 'log', 'journal', 'lastTake', 'said', 'lastMove', 'target', 'es', 'auto'];
 function rdSave() {
     if (rdBots() || (TEST && !TEST.rdSave)) return;
     const o = {};
@@ -23589,7 +24053,7 @@ function rdAiCard(p, N = (TEST && TEST.rdMC) || 60) {
 // RONDA : l'écran (l'ordinateur, la table, ta main de 3 cartes), tes coups, tes annonces, le 💡, la fin de donne, le menu, les règles
 // =====================================================================
 const rdCanAct = () => RD.active && !RD.over && !RD.partieOver && !RD.busy && rdIsHuman(RD.turn);
-function rdSay(t) { RD.log.push(t); if (RD.log.length > 6) RD.log.shift(); }
+function rdSay(t) { RD.log.push(t); if (RD.log.length > 6) RD.log.shift(); (RD.journal = RD.journal || []).push(t); }
 function rdMsgH(html, err = false) { const m = $('rd-msg'); if (!m) return; m.innerHTML = `<div>${html}</div>`; m.className = err ? 'err' : ''; }
 function rdCardEl(c, cls = '') {
     const d = document.createElement('div');
@@ -23615,17 +24079,26 @@ function rdRender() {
     $('rd-opp').innerHTML = `<div class="ropp rdseat${turn ? ' turn' : ''}"><b>${rdName(1)}</b>${RD.dealer === 1 ? ' <small>· donne</small>' : ''}` +
         `<div class="rdbacks">${o.map(() => rdCardH(null, 'rdx')).join('') || '&nbsp;'}</div><div class="rdsaid">${RD.said[1] || '&nbsp;'}</div></div>`;
     const left = RD.deck.length / 6;
+    $('rd-deck').innerHTML = RD.deck.length ? `${rdCardH(null, 'rddk')}<div class="rddn"><b>${RD.deck.length}</b> carte${RD.deck.length > 1 ? 's' : ''}</div>` : '<div class="rddn">paquet<br>vide</div>';
     $('rd-info').innerHTML = `Distribution <b>${RD.batch}</b>/${RD.nbatch} · ${RD.deck.length ? `encore ${left} fois 3 cartes` : '<b>dernières cartes</b>'} · prises : toi <b>${RD.caps[0].length}</b>, ${rdName(1)} <b>${RD.caps[1].length}</b>`;
     // la table : la carte que l'autre vient de poser est marquée (caída possible) ; la carte choisie montre ce qu'elle prendrait
     const sel = RD.sel && RD.hands[0].find(c => c.id === RD.sel), takes = sel ? rdTakes(sel) : [];
+    const L = RD.lastTake;
+    $('rd-last').innerHTML = L ? `${L.rest ? 'Restées sur la table, pour' : 'Dernière prise :'} <b>${L.p === 0 ? 'toi' : rdName(1)}</b> ${rdMiniH(L.cards)}` : '&nbsp;';
     $('rd-table').innerHTML = RD.table.length ? RD.table.map(c => rdCardH(c, (RD.prev && RD.prev.id === c.id && RD.prev.p === 1 && !RD.over ? 'rdprev ' : '') + (takes.includes(c) ? 'rdtake' : ''))).join('')
-        : '<div class="rdempty">La table est vide.</div>';
+        : `<div class="rdempty">${RD.over && RD.result && RD.result.rest.length ? 'La table est ramassée.' : 'La table est vide.'}</div>`;
     // les boutons
     const acts = $('rd-acts'), can = rdCanAct();
     acts.innerHTML = '';
     const btn = (act, label, ok = true, cls = '') => { const b = document.createElement('button'); b.className = 'act ' + cls; b.dataset.act = act; b.innerHTML = label; b.disabled = !ok; acts.appendChild(b); };
     if (can && !RD.auto && !RD.spoken[0] && !RD.ann[0]) { btn('ronda', 'Ronda !', true, 'ann'); btn('tringa', 'Tringa !', true, 'ann'); }
-    if (can && RD.sel) btn('play', `Jouer ${rdArt(sel)}`, true, 'go');
+    else if (can && RD.auto && !RD.spoken[0] && !RD.ann[0] && rdHandAnn(RD.batchHand[0])) {      // annonces faites par le jeu : le bouton n'apparaît que si tu as quelque chose
+        const a = rdHandAnn(RD.batchHand[0]); btn(a.kind, a.kind === 'tringa' ? '¡Tringa! <small>+5</small>' : '¡Ronda! <small>+1</small>', true, 'ann');
+    }
+    if (can && RD.sel) {
+        const ev = rdSelEv(sel), tag = [ev.caida ? '¡Caída!' : '', ev.missa ? '¡Missa!' : ''].filter(Boolean).join(' ');
+        btn('play', tag ? `<b>${tag}</b> ${rdArt(sel)}` : `Jouer ${rdArt(sel)}`, true, tag ? 'go ann' : 'go');
+    }
     $('rd-hint').disabled = !can;
     const me = $('rd-me');
     me.className = 'pname t0' + (RD.turn === 0 && !RD.over ? ' turn' : '');
@@ -23638,7 +24111,8 @@ function rdPrompt() {
     if (rdCanAct()) {
         const a = rdHandAnn(RD.batchHand[0]);
         q = '<b>À toi :</b> choisis une carte, puis « Jouer ».';
-        if (!RD.spoken[0] && a && RD.auto) q = `<b>À toi.</b> Tu as une <b>${rdAnnTxt(a)}</b> (${a.kind === 'tringa' ? 'trois' : 'deux'} ${rdRankName(a.n)}) : elle sera annoncée avec ta première carte.`;
+        if (!RD.spoken[0] && a && RD.auto && !RD.ann[0]) q = `<b>À toi.</b> Tu as une <b>${rdAnnTxt(a)}</b> (${a.kind === 'tringa' ? 'trois' : 'deux'} ${rdRankName(a.n)}) : touche « ¡${a.kind === 'tringa' ? 'Tringa' : 'Ronda'}! » pour l'annoncer (sinon, elle le sera avec ta première carte).`;
+        if (!RD.spoken[0] && RD.ann[0]) q = `<b>${ucf(rdAnnTxt(RD.ann[0]))} annoncée.</b> Choisis une carte, puis « Jouer ».`;
         if (!RD.spoken[0] && !RD.auto && !RD.ann[0]) q = '<b>À toi.</b> Une paire ? Annonce « Ronda ! » ; trois pareilles : « Tringa ! » — avant de jouer ta première carte.';
     }
     rdMsgH((L ? L + '<br>' : '') + q);
@@ -23670,13 +24144,24 @@ function rdAfter(p, r) {
     const ev = r.events.filter(e => e.kind === 'caida' || e.kind === 'missa');
     t += ev.length ? ' — ' + ev.map(rdEvTxt).join(' ') : '.';
     rdSay(t);
+    const fl = [];
+    if (r.announced && !(p === 0 && RD.flashed)) fl.push(`<b>¡${r.announced.kind === 'tringa' ? 'Tringa' : 'Ronda'}!</b><small>${r.announced.kind === 'tringa' ? 'trois pareilles' : 'une paire'}, sans dire la valeur</small>`);
+    if (r.caida) fl.push(`<b>¡Caída!</b><small>la carte qu'on vient de poser est prise : +1</small>`);
+    if (r.missa) fl.push(`<b>¡Missa!</b><small>la table est vide : +1</small>`);
+    if (fl.length) flashBox(`${p === 0 ? 'Toi' : rdName(1)}<br>${fl.join('')}`, 2200);
+    if (p === 0) RD.flashed = false;
     r.events.filter(e => e.kind === 'ann').forEach(e => rdSay(rdEvTxt(e)));
     (r.batchEnd || []).forEach(e => rdSay(rdEvTxt(e)));
     if (r.newBatch) rdSay(`${RD.dealer === 0 ? 'Tu distribues' : `${rdName(1)} distribue`} 3 nouvelles cartes${RD.deck.length ? '' : ' : <b>ce sont les dernières</b>'}.`);
     RD.said[p] = r.took.length ? `a pris ${r.took.length} carte${r.took.length > 1 ? 's' : ''}` : 'a posé une carte';
+    if (r.took.length) RD.lastTake = { p, cards: [r.c].concat(r.took) };
+    if (r.end && !r.end.stopped && r.end.rest.length) {
+        RD.lastTake = { p: r.end.restTo, cards: r.end.rest, rest: true };
+        rdSay(`Fin de la donne : ${r.end.rest.length > 1 ? `les ${r.end.rest.length} cartes restées` : 'la carte restée'} sur la table (${rdList(r.end.rest.map(rdArt))}) ${r.end.rest.length > 1 ? 'vont' : 'va'} à ${r.end.restTo === 0 ? 'toi' : rdName(1)}, qui a pris en dernier.`);
+    }
     if (!rdBots() && p === 0) rdStat(st => { if (r.announced) st[r.announced.kind === 'tringa' ? 'tringas' : 'rondas']++; if (r.caida) st.caidas++; if (r.missa) st.missas++; });
     rdSave();
-    if (r.end) { rdRender(); rdMsgH(RD.log.slice(-2).join('<br>')); setTimeout(rdShowResult, TEST && !TEST.realtime ? 0 : 1300); }
+    if (r.end) { rdRender(); rdMsgH(RD.log.slice(-2).join('<br>')); setTimeout(rdShowResult, TEST && !TEST.realtime ? 0 : 2400); }
     return true;
 }
 async function rdAiTurn() {
@@ -23694,13 +24179,18 @@ async function rdAiTurn() {
     rdKick();
 }
 // --- Tes coups ---
+function rdSelEv(c) {
+    const tk = rdTakes(c);
+    return { tk, caida: !!tk.length && !!RD.prev && RD.prev.p === 1 && RD.prev.id === tk[0].id && !RD.prev.noCaida,
+        missa: !!tk.length && tk.length === RD.table.length && (RD.deck.length > 0 || RD.hands[0].length + RD.hands[1].length > 1) };
+}
 function rdSelMsg() {
     if (!rdCanAct()) return;
     if (!RD.sel) { rdPrompt(); return; }
     const c = RD.hands[0].find(x => x.id === RD.sel), tk = rdTakes(c);
     let t;
     if (tk.length) {
-        const caida = RD.prev && RD.prev.p === 1 && RD.prev.id === tk[0].id && !RD.prev.noCaida, missa = tk.length === RD.table.length && (RD.deck.length || RD.hands[0].length + RD.hands[1].length > 1);
+        const { caida, missa } = rdSelEv(c);
         t = `${ucf(rdArt(c))} prend ${rdList(tk.map(rdArt))} (${tk.length + 1} cartes avec ${['Sota', 'Dame'].includes(rdRankName(c.n)) ? 'elle' : 'lui'})` +
             (caida ? ' — <b>caída</b> : c\'est la carte qu\'il vient de poser, +1' : '') + (missa ? ' — <b>missa</b> : la table sera vide, +1' : '') + '.';
     } else {
@@ -23725,6 +24215,8 @@ function rdHumanAnnounce(kind) {
     const r = rdAnnounce(0);
     if (!r.ok) { rdMsgH(r.why, true); return; }
     rdSay(`Tu annonces « ${kind === 'tringa' ? 'Tringa' : 'Ronda'} ! » (sans dire la valeur).`);
+    flashBox(`Toi<br><b>¡${kind === 'tringa' ? 'Tringa' : 'Ronda'}!</b><small>${kind === 'tringa' ? 'trois pareilles : 5 points' : 'une paire : 1 point'}, sans dire la valeur</small>`, 2200);
+    RD.flashed = true;                                                           // (pas une 2e fois quand tu joueras ta carte)
     rdSave(); rdRender(); rdPrompt();
 }
 function rdHint() {
@@ -23766,7 +24258,7 @@ function rdNewDonne(seed) {
     RD.gen++;
     if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (++RD.deals);
     rdNewDeal(seed);
-    RD.log = [];
+    RD.log = []; RD.journal = []; RD.lastTake = null;
     rdSay(`Donne ${RD.donne + 1} : ${RD.dealer === 0 ? 'tu distribues' : `${rdName(1)} distribue`} 3 cartes chacun et en pose 4 sur la table. ${RD.turn === 0 ? 'Tu commences' : `${rdName(1)} commence`}.`);
     rdSave();
     rdKick();
@@ -23775,6 +24267,11 @@ function rdNewPartie() {
     Object.assign(RD, { scores: [0, 0], donne: 0, history: [], partieOver: false, winner: -1 });
     RD.dealer = TEST && TEST.rdDealer !== undefined ? TEST.rdDealer : Math.floor(Math.random() * 2);
     rdNewDonne();
+}
+function rdShowJournal() {
+    const J = RD.journal || [];
+    modal(`<h3>📜 Ce qui s'est passé (donne ${RD.over ? RD.donne : RD.donne + 1})</h3><div class="rdjr">${J.length ? J.map(t => `<div>${t}</div>`).join('') : 'Rien encore.'}</div>`, [{ label: 'Fermer', value: 1 }], 2);
+    const box = document.querySelector('#overlay2 .rdjr'); if (box) box.scrollTop = box.scrollHeight;
 }
 async function rdMenu() {
     menuChoice = null;
@@ -23849,7 +24346,9 @@ function rdRulesHTML() {
         <li>Attention aux suites sur la table : celui qui prend le bas les ramasse toutes.</li></ul>
     <h4>Sur cet écran</h4><ul>
         <li>Choisis une carte : sur la table, les cartes qu'elle prendrait sont entourées de vert, et le message dit si c'est une caída ou une missa.</li>
-        <li>La carte que ${rdName(1)} vient de poser est entourée d'orange : la prendre, c'est une caída.</li></ul>`;
+        <li>La carte que ${rdName(1)} vient de poser est entourée d'orange : la prendre, c'est une caída.</li>
+        <li>Sous la table, la dernière prise ; le bouton 📜 en haut redonne tout ce qui s'est passé dans la donne (annonces, caídas, missas…).</li>
+        <li>À gauche de la table, le paquet et le nombre de cartes qui restent. Les annonces (ronda, tringa, caída, missa) s'affichent un instant dans une petite fenêtre.${RD.auto ? ' Quand tu as une ronda, le bouton « ¡Ronda! » apparaît : touche-le pour l\'annoncer.' : ''} Quand la carte choisie fait une caída ou une missa, le bouton le dit (« ¡Caída! … »).</li></ul>`;
 }
 
 // --- Les touches ---
@@ -23861,6 +24360,7 @@ $('rd-acts').addEventListener('click', e => {
     else if (b.dataset.act === 'ronda' || b.dataset.act === 'tringa') rdHumanAnnounce(b.dataset.act);
 });
 $('rd-hint').addEventListener('click', rdHint);
+$('rd-jr').addEventListener('click', rdShowJournal);
 $('rd-rules').addEventListener('click', () => showHelp(rdRulesHTML()));
 $('rd-menu').addEventListener('click', rdMenu);
 window.addEventListener('resize', () => { if (RD.active) rdRender(); });
@@ -25807,21 +26307,26 @@ function spStatsHTML() {
 }
 
 // --- Affichage ---
+// sur deux rangées (réglage du bouton ▤) : les colonnes 1 à 5 en haut, 6 à 10 en bas, avec des cartes plus grandes
+const spTwo = () => !!loadJSON('spider_rows2', false);
 function spLayout() {
-    const b = $('spid-board'), W = b.clientWidth, H = b.clientHeight;
+    const b = $('spid-board'), W = b.clientWidth, H = b.clientHeight, two = spTwo(), per = two ? 5 : 10;
     const pad = 5, g = Math.max(2, Math.round(W * 0.008));
-    let cw = Math.min(88, Math.floor((W - 2 * pad - 9 * g) / 10)), ch = Math.round(cw * 1.42);
-    const maxCh = Math.floor((H - 2 * pad) / 4.6);
+    let cw = Math.min(88, Math.floor((W - 2 * pad - (per - 1) * g) / per)), ch = Math.round(cw * 1.42);
+    const maxCh = Math.floor((H - 2 * pad) / (two ? 6.8 : 4.6));                  // à deux rangées : la pioche, puis deux rangées de colonnes
     if (ch > maxCh) { ch = maxCh; cw = Math.round(ch / 1.42); }
-    const left = Math.round((W - (10 * cw + 9 * g)) / 2);
-    SL = { W, H, pad, g, cw, ch, left, x: i => left + i * (cw + g), yTop: pad, yTab: pad + ch + Math.round(ch * 0.2) };
+    const left = Math.round((W - (per * cw + (per - 1) * g)) / 2);
+    const yTab = pad + ch + Math.round(ch * 0.2);
+    const yTab2 = two ? yTab + Math.round((H - yTab - pad) / 2) + Math.round(ch * 0.05) : yTab;   // le haut de la deuxième rangée
+    SL = { W, H, pad, g, cw, ch, left, two, per, x: i => left + (i % per) * (cw + g), yTop: pad, yTab, yTab2,
+        yCol: i => (two && i >= 5 ? yTab2 : yTab), bottom: i => (two && i < 5 ? yTab2 - Math.round(ch * 0.15) : H - pad) };
     b.style.setProperty('--scw', cw + 'px');
     b.style.setProperty('--sch', ch + 'px');
 }
 function spColSteps(col) {
     const nd = col.filter(c => !c.up).length, nu = col.length - nd;
     let d = Math.max(4, Math.round(SL.ch * 0.12)), u = Math.max(16, Math.round(SL.ch * 0.36));
-    const avail = SL.H - SL.yTab - SL.ch - SL.pad, need = nd * d + Math.max(0, nu - 1) * u;
+    const ci = SP.cols.indexOf(col), avail = SL.bottom(ci) - SL.yCol(ci) - SL.ch, need = nd * d + Math.max(0, nu - 1) * u;
     if (need > avail && need > 0) { const f = avail / need; d *= f; u *= f; }
     return { d, u };
 }
@@ -25859,13 +26364,13 @@ function spRender() {
     SP.slots.stock.textContent = SP.stock.length ? '' : 'Vide';
     SP.stock.forEach((c, idx) => { const gi = Math.floor(idx / 10); place(c, SL.x(9) - (groups - 1 - gi) * offS, SL.yTop, 200 + idx, idx % 10 !== 9); });
     SP.cols.forEach((col, ci) => {
-        pos(SP.slots['t' + ci], SL.x(ci), SL.yTab);
+        pos(SP.slots['t' + ci], SL.x(ci), SL.yCol(ci));
         const { d, u } = spColSteps(col);
-        let y = SL.yTab;
+        let y = SL.yCol(ci);
         col.forEach((c, i) => { place(c, SL.x(ci), Math.round(y), 10 + i); y += c.up ? u : d; });
     });
     $('spid-stats').innerHTML = `<span class="chip">${coups(SP.moves)}</span><span class="chip">⏱ ${fmtTime(SP.elapsed)}</span>` +
-        `<span class="chip">Suites ${SP.done.length}/8</span><span class="chip">${SP_SUITS[SP.suits].map(s => SYM[s]).join('')}</span>`;
+        `<span class="chip" title="Suites terminées">${SP.done.length}/8</span><span class="chip">${SP_SUITS[SP.suits].map(s => SYM[s]).join('')}</span>`;
     $('spid-undo').disabled = !SP.undo.length;
 }
 function spMsg(text, err = false) { const m = $('spid-msg'); m.textContent = text; m.className = err ? 'err' : ''; }
@@ -25907,7 +26412,8 @@ function spPointerUp(e) {
     d.els.forEach(el => { el.classList.remove('drag'); el.style.transform = ''; });
     if (!d.moved) { spTap(d.i, d.k); return; }
     const cx = d.x0 + d.dx + SL.cw / 2, cy = d.y0 + d.dy + SL.ch / 2;
-    const j = Math.max(0, Math.min(9, Math.round((cx - SL.left - SL.cw / 2) / (SL.cw + SL.g))));
+    const jx = Math.max(0, Math.min(SL.per - 1, Math.round((cx - SL.left - SL.cw / 2) / (SL.cw + SL.g))));
+    const j = SL.two && cy >= SL.yTab2 - SL.ch * 0.3 ? jx + 5 : jx;               // à deux rangées : la rangée du bas, ce sont les colonnes 6 à 10
     if (cy < SL.yTab - SL.ch * 0.3 || j === d.i) { spRender(); return; }
     spPlay(d.i, d.k, j, d.els);
 }
@@ -26000,7 +26506,7 @@ async function spWin() {
     if (TEST && TEST.spAuto) { hook('onSpiderWin', SP); return; }
     const st = spStats()[SP.suits];
     await solWait(500);
-    const v = await modal(`<h3>Bravo ! 🕷️🎉</h3><p>Araignée ${SP_LEVEL[SP.suits]} terminée en <b>${coups(SP.moves)}</b> et <b>${fmtTime(SP.elapsed)}</b>.${record}</p>
+    const v = await modal(`<h3>Bravo ! 🕷️🎉</h3><p>Spider ${SP_LEVEL[SP.suits]} terminé en <b>${coups(SP.moves)}</b> et <b>${fmtTime(SP.elapsed)}</b>.${record}</p>
         <p style="font-size:13px;color:#555">${SP_LEVEL[SP.suits]} : ${st.won} gagnée${st.won > 1 ? 's' : ''} sur ${st.played} · meilleur temps ${fmtTime(st.best)} · moins de coups : ${st.bestMoves}</p>`,
         [{ label: 'Nouvelle donne', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2);
     if (v === 'new') spStartNew();
@@ -26027,6 +26533,7 @@ function spShow(intro) {
 function spStart(opts) {
     SP.active = true;
     $('spid').hidden = false;
+    $('spid-rows').classList.toggle('on', spTwo());
     if (!spTimer) spTimer = setInterval(spTick, 1000);
     const sv = opts.resume ? loadJSON('spider_game', null) : null;
     if (sv && sv.cols) {
@@ -26061,7 +26568,7 @@ async function spMenu() {
     menuChoice = null;
     if (v === 'new') spStartNew();
     else if (v === 'replay') spReplay();
-    else if (v === 'stats') modal(`<h3>Statistiques de l'Araignée</h3>${spStatsHTML()}`, [{ label: 'Fermer', value: 1 }], 2);
+    else if (v === 'stats') modal(`<h3>Statistiques du Spider</h3>${spStatsHTML()}`, [{ label: 'Fermer', value: 1 }], 2);
     else if (v === 'home') { spSave(); location.reload(); }
     else if (v === 'quit') quitGame(true);
 }
@@ -26081,6 +26588,7 @@ function spRulesHTML() {
     <h4>Sur cet écran</h4><ul>
         <li><b>Toucher</b> une carte la joue avec sa suite à la meilleure place (sur la même couleur d'abord) ; on peut aussi la <b>faire glisser</b>.</li>
         <li>↶ annule le dernier coup (même une distribution). 💡 propose un coup utile.</li>
+        <li>▤ met les colonnes sur deux rangées (1 à 5 en haut, 6 à 10 en bas) : les cartes sont plus grandes. Touche-le encore pour revenir à une rangée.</li>
         <li>Niveaux : 1 couleur (le plus facile), 2 couleurs, 4 couleurs (difficile). Le choix se fait sur l'écran de départ.</li></ul>`;
 }
 
@@ -26090,6 +26598,11 @@ $('spid-board').addEventListener('pointerup', spPointerUp);
 $('spid-board').addEventListener('pointercancel', () => { if (spdrag && spdrag.els) spdrag.els.forEach(el => { el.classList.remove('drag'); el.style.transform = ''; }); spdrag = null; spRender(); });
 $('spid-undo').addEventListener('click', () => { if (spUndo()) spMsg('Coup annulé.'); });
 $('spid-hint').addEventListener('click', spHint);
+$('spid-rows').addEventListener('click', () => {                                     // une rangée de 10 colonnes, ou deux rangées de 5 (cartes plus grandes)
+    const two = !spTwo(); saveJSON('spider_rows2', two);
+    $('spid-rows').classList.toggle('on', two);
+    if (SP.active) { spRender(); spMsg(two ? 'Deux rangées : les colonnes 1 à 5 en haut, 6 à 10 en bas. Les cartes sont plus grandes.' : 'Une rangée de 10 colonnes.'); }
+});
 $('spid-rules').addEventListener('click', () => showHelp(spRulesHTML()));
 $('spid-menu').addEventListener('click', spMenu);
 $('spid-undo2').addEventListener('click', () => { if (spUndo()) spMsg('Coup annulé.'); });
@@ -26099,25 +26612,24 @@ window.addEventListener('resize', () => { if (SP.active) spRender(); });
 document.addEventListener('visibilitychange', () => { if (SP.active) spSave(); });
 window.spider = { SP, spNewDeal, spMove, spDeal, spUndo, spUsefulMoves, spAutoDest, spRunFrom, spCheckComplete, spRender, spHint, spTap, spStartNew };
 
-// Araignée (Spider) : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+// Spider (l'Araignée) : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
 declareJeu({
     id: 'spider',
     pays: 'États-Unis',
-    nom: 'Araignée',
-    nomOrigine: 'Spider',
+    nom: 'Spider',
     famille: 'reussite',
     sous: '2 jeux, 10 colonnes',
-    desc: 'Former 8 suites du Roi à l\'As dans une même couleur.',
+    desc: 'Former 8 suites du Roi à l\'As dans une même couleur (on l\'appelle aussi l\'Araignée).',
     origine: `Une patience à deux jeux, décrite dans sa forme actuelle en 1949 par Albert Morehead et Geoffrey Mott-Smith (une forme plus ancienne existait dès 1937). Windows l'a rendue célèbre à partir de 1998.`,
     actif: () => SP.active,
     enregistrer: () => spSave(),
     partie: () => { const s = loadJSON('spider_game', null); return s && s.cols && s.started && !s.won ? s : null; },
-    reprise: s => `Reprendre l'Araignée · ${SP_LEVEL[s.suits] || ''} · ${coups(s.moves)} · ${fmtTime(s.elapsed || 0)}`,
-    enregistree: s => `Araignée enregistrée : ${SP_LEVEL[s.suits] || ''}, <b>${coups(s.moves)}</b>, ${fmtTime(s.elapsed || 0)}.`,
+    reprise: s => `Reprendre le Spider · ${SP_LEVEL[s.suits] || ''} · ${coups(s.moves)} · ${fmtTime(s.elapsed || 0)}`,
+    enregistree: s => `Spider enregistré : ${SP_LEVEL[s.suits] || ''}, <b>${coups(s.moves)}</b>, ${fmtTime(s.elapsed || 0)}.`,
     reprendre: () => spStart({ resume: true }),
     reglages: [{
         lignes: [
-            { titre: 'Araignée : nombre de couleurs', cle: 'spSuits', choix: [[1, '1 couleur ♠'], [2, '2 couleurs ♠♥'], [4, '4 couleurs ♠♥♦♣']], defaut: 4 },
+            { titre: 'Spider : nombre de couleurs', cle: 'spSuits', choix: [[1, '1 couleur ♠'], [2, '2 couleurs ♠♥'], [4, '4 couleurs ♠♥♦♣']], defaut: 4 },
         ],
         texte: o => {
             const sps = spStats()[o.spSuits];
