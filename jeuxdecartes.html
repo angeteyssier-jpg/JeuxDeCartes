@@ -224,6 +224,42 @@
     #flashbox .sci svg { width: 1.1em; height: 1.1em; vertical-align: -3px; }
     #flashbox.go { animation: flashgo 2.4s ease-out forwards; }
     @keyframes flashgo { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); } 10% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } 18% { transform: translate(-50%, -50%) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; } }
+/* ---------------- Tirage au sort : qui commence ---------------- */
+.tirint { font-size: 14px; margin: 4px 0 8px; }
+.tirint small { color: #666; }
+.tirround { margin: 6px 0; }
+.tirlbl { font-size: 12px; color: #777; margin-bottom: 3px; }
+.tirrow { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.tirp { display: flex; flex-direction: column; align-items: center; min-width: 58px; padding: 4px 4px 6px; border-radius: 10px; background: #f1f3f1; }
+.tirp.win.shown { background: #fff3c4; box-shadow: 0 0 0 2px #f0b400; }
+.tirn { font-size: 12px; font-weight: 700; max-width: 74px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 3px; }
+.tircs { display: flex; gap: 3px; }
+.tirflip { perspective: 300px; }
+.tirflip .tirc { transition: transform .25s; }
+.tirflip.hid .tirc { transform: rotateY(90deg); }
+.tirflip.hid { background: repeating-linear-gradient(45deg, #2d6cdf 0 4px, #4f86ea 4px 8px); border-radius: 6px; }
+.tirc { width: 40px; height: 56px; border-radius: 6px; background: #fff; border: 1px solid #bbb; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        color: #222; font-weight: 800; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.tirc.red { color: #c62828; }
+.tirr { font-size: 17px; line-height: 1; }
+.tirs { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; margin-top: 3px; }
+.tirs svg { width: 18px; height: 18px; fill: currentColor; }
+.tirc.es .tirs svg { width: 20px; height: 20px; }
+.tirmsg { font-size: 12.5px; color: #555; margin-top: 4px; text-align: center; }
+.tirres { margin-top: 10px; padding: 8px 10px; border-radius: 10px; background: #eef6ee; font-size: 14px; }
+.tirres p { margin: 0 0 6px; }
+.tirroles { display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; }
+.tirmsg.hid, .tirres.hid, .tirtombe.hid { visibility: hidden; }
+.tircoin { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 10px 0; }
+.tirpiece { width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe680, #d4a017 70%, #9a6b00); display: flex; align-items: center; justify-content: center;
+            font-size: 40px; font-weight: 800; color: #6b4a00; animation: tirspin .35s linear infinite; }
+.tirpiece.stop { animation: none; font-size: 18px; letter-spacing: 1px; }
+@keyframes tirspin { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
+.tirtombe { font-size: 20px; }
+/* pendant le tirage, la table n'est pas encore donnée : on la cache */
+.overlay.tirov { background: #0d4a26; }
+.tirc.img { width: 40px; height: 64px; padding: 0; border: 0; background: none; box-shadow: none; }
+.tirc.img svg { width: 100%; height: 100%; display: block; }
     /* --- Bandeau du haut : scores et boutons --- */
     header {
         display: flex; align-items: center; gap: 6px;
@@ -1291,6 +1327,74 @@
     .box .munote { color: #6a1b9a; }
     /* le message ne déborde plus sur les coups : au-delà de 6 lignes, il défile */
     #mu-msg { max-height: 8em; overflow-y: auto; }
+    /* ===================== TRUC, TRUCO ===================== */
+    #truc { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
+            --cw: 72px; --ch: 104px; --tw: 54px; --th: 78px; }
+    #truc[hidden] { display: none; }
+    @media (max-width: 370px), (max-height: 680px) { #truc { --cw: 64px; --ch: 93px; --tw: 48px; --th: 70px; } }
+    @media (min-width: 700px) and (min-height: 760px) { #truc { --cw: 84px; --ch: 122px; --tw: 64px; --th: 93px; } }
+    #tc-stats .chip { font-size: 12px; padding: 2px 7px; white-space: nowrap; }
+    #truc .card .fig { left: auto; right: 3px; text-align: right; }
+    /* la force en coin (1 = la plus forte) */
+    #truc .card .tcf { position: absolute; bottom: 2px; left: 2px; min-width: 1.4em; height: 1.4em; line-height: 1.4em; border-radius: 50%; text-align: center;
+                       font-size: calc(var(--w, var(--cw)) * 0.2); font-weight: 800; color: #fff; background: #607d8b; }
+    #truc .card .tcf.fh { background: #c62828; } #truc .card .tcf.fm { background: #1565c0; }
+    #truc .card.tcbrava { background: linear-gradient(#fff 55%, #ffe9c4); }
+    .card.tcx { --w: 30px; width: 30px; height: 44px; display: inline-block; margin: 1px; vertical-align: middle; position: relative; }
+    .card.tcx .fig, .card.tcx .tcf { display: none; }
+    /* la table */
+    #tc-top { display: flex; justify-content: center; padding: 4px 8px 0; flex-shrink: 0; }
+    #tc-top .ropp { max-width: 220px; flex: 0 1 220px; }
+    .tcseat.t1 { border-top: 3px solid #ffb38a; } .tcseat.t0 { border-top: 3px solid #8fd3ff; }
+    .tcseat small { font-weight: 400; opacity: 0.85; }
+    .tcsig { font-size: 15px; letter-spacing: 1px; line-height: 1.2; }
+    .tcsaid { font-size: 12px; font-weight: 800; min-height: 1.3em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tcsaid .bet { background: #ef6c00; color: #fff; border-radius: 8px; padding: 0 6px; }
+    .tcsaid .yes { background: #2e7d32; color: #fff; border-radius: 8px; padding: 0 6px; }
+    .tcsaid .no { background: #b71c1c; color: #fff; border-radius: 8px; padding: 0 6px; }
+    #tc-info { text-align: center; font-size: 13.5px; padding: 3px 8px 0; flex-shrink: 0; line-height: 1.4; height: 1.45em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #tc-info b.t0 { color: #8fd3ff; } #tc-info b.t1 { color: #ffb38a; }
+    #tc-info .tcstake { display: inline-block; background: #ffd54f; color: #222; border-radius: 8px; padding: 0 7px; font-weight: 800; }
+    #tc-info .tcpl { display: inline-block; min-width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; margin: 0 1px; background: rgba(255,255,255,0.2); }
+    #tc-info .tcpl.t0 { background: #8fd3ff; } #tc-info .tcpl.t1 { background: #ffb38a; } #tc-info .tcpl.nul { background: #bdbdbd; }
+    #tc-order { text-align: center; font-size: 11.5px; padding: 1px 8px 0; flex-shrink: 0; height: 1.5em; line-height: 1.5em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0.9; }
+    #tc-mid { flex: 1; min-height: 0; display: flex; align-items: center; gap: 4px; padding: 4px; }
+    .tcside { width: 84px; flex-shrink: 0; display: flex; flex-direction: column; justify-content: center; }
+    .tcside .ropp { max-width: none; }
+    #tc-center { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; }
+    #tc-trick { display: grid; grid-template-columns: auto auto auto; grid-template-rows: repeat(4, minmax(calc(var(--th) / 2 - 1px), auto)); justify-content: center; align-content: center; gap: 2px 6px; }
+    #tc-trick .tcs2 { grid-area: 1 / 2 / 3 / 3; } #tc-trick .tcs1 { grid-area: 2 / 1 / 4 / 2; } #tc-trick .tcs3 { grid-area: 2 / 3 / 4 / 4; } #tc-trick .tcs0 { grid-area: 3 / 2 / 5 / 3; }
+    .tcslot .card { width: var(--tw); height: var(--th); --w: var(--tw); }
+    .tcslot.done { opacity: 0.55; } .tcslot.done.win { opacity: 1; }
+    .tcslot.win .card { box-shadow: 0 0 0 3px #fff, 0 2px 6px rgba(0,0,0,0.4); }
+    .tcslot.tie .card { box-shadow: 0 0 0 3px #ffb300; }
+    .card.tcvide { background: transparent; border: 2px dashed rgba(255,255,255,0.18); box-shadow: none; }
+    #tc-msg { flex-shrink: 0; font-size: 13.5px; line-height: 1.3; height: 5.3em; padding: 2px 10px; overflow-y: auto; display: flex; }
+    #tc-msg > div { margin: auto 0; }
+    #tc-msg.err { color: #ffe082; }
+    #tc-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; padding: 2px 6px; flex-shrink: 0; height: 44px; align-content: center; overflow: hidden; }
+    #truc.arg #tc-acts { height: 86px; }
+    #tc-acts .act { padding: 7px 10px; font-size: 14px; white-space: nowrap; }
+    #tc-acts .act small { font-size: 11px; opacity: 0.85; font-weight: 600; }
+    #tc-acts .act.go { background: #ffd54f; color: #222; }
+    #tc-acts .act.bet { background: #ef6c00; color: #fff; font-weight: 800; }
+    #tc-acts .act.yes { background: #2e7d32; color: #fff; font-weight: 800; }
+    #tc-acts .act.no { background: #b71c1c; color: #fff; font-weight: 800; }
+    #tc-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; white-space: normal; }
+    #tc-hand { display: flex; justify-content: center; gap: 12px; padding: 18px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 30px); }
+    #tc-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; position: relative; }
+    #tc-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
+    .sheet.tcordre td { text-align: left !important; vertical-align: middle; font-size: 12.5px; }
+    .tcleft { font-size: 12.5px; color: #444; text-align: left; line-height: 1.4; margin: 6px 0 3px; }
+    .tcjr { text-align: left; font-size: 13px; line-height: 1.35; max-height: 55vh; overflow-y: auto; }
+    .tcjr > div { padding: 3px 0; border-bottom: 1px solid #eee; }
+
+/* ligne des scores : jamais sur deux lignes */
+#tc-stats .chip { white-space: nowrap; flex: none; }
+#tc-stats .chip.tcgoal { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* résultat : les cartes de chacun ; en pâle, celles qui n'ont pas été jouées */
+.card.tcx.tcnp { opacity: .45; }
+.tcmains td:first-child { white-space: nowrap; text-align: left; }
     /* ===================== RAMI ===================== */
     #rami { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --rmw: 34px; --rmh: 49px; }
     #rami[hidden] { display: none; }
@@ -2257,6 +2361,24 @@
     <span id="mu-me" class="pname t0"></span>
     <div id="mu-hand"></div>
 </div>
+<div id="truc" hidden>
+    <header>
+        <button class="top-btn" id="tc-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title" id="tc-title">Truc</span>
+        <div id="tc-stats" style="flex:1;display:flex;gap:4px;flex-wrap:nowrap;min-width:0;overflow:hidden"></div>
+        <button class="top-btn" id="tc-sig" title="Faire des signes à ton partenaire">😉</button>
+        <button class="top-btn" id="tc-hint" title="Indice">💡</button>
+        <button class="top-btn" id="tc-rules" title="Règles">?</button>
+    </header>
+    <div id="tc-top"></div>
+    <div id="tc-info"></div>
+    <div id="tc-order"></div>
+    <div id="tc-mid"><div id="tc-left" class="tcside"></div><div id="tc-center"></div><div id="tc-right" class="tcside"></div></div>
+    <div id="tc-msg"></div>
+    <div id="tc-acts"></div>
+    <span id="tc-me" class="pname t0"></span>
+    <div id="tc-hand"></div>
+</div>
 <div id="rami" hidden>
     <header>
         <button class="top-btn" id="rami-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
@@ -2487,7 +2609,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.04';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.06';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -2591,7 +2713,13 @@ const hook = (name, ...args) => { if (TEST && typeof TEST[name] === 'function') 
 function loadJSON(key, fallback) {
     try { const v = JSON.parse(localStorage.getItem(key)); return v || fallback; } catch (e) { return fallback; }
 }
-function saveJSON(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* ignoré */ } }
+// pendant le tirage au sort (commun/tirage.js), la partie n'est pas encore donnée : on ne l'enregistre pas
+// (si on quitte ou si on change d'appli à ce moment-là, on retrouve la partie d'avant, s'il y en avait une)
+let TIRAGE_EN_COURS = false;
+function saveJSON(key, v) {
+    if (TIRAGE_EN_COURS && /(_game|^belote_match)$/.test(key)) return;
+    try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* ignoré */ }
+}
 
 let OPT = Object.assign({}, DEFAULT_OPTIONS, loadJSON('belote_options', {}));
 if (loadJSON('cartes_4c', false)) document.body.classList.add('c4');     // jeu 4 couleurs choisi sur l'écran de départ
@@ -2614,6 +2742,9 @@ const pau = p => (pname0(p) ? `à ${pname0(p)}` : `au joueur ${p + 1}`);
 const named = () => [0, 1, 2, 3].some(p => pname0(p));
 // --- Fenêtre (résultats, fin de partie...) ; layer 2 = fenêtres d'information ---
 function modal(html, buttons, layer = 1, title = '') {
+    // fenêtre de résultat (elle a « 🏠 Écran de départ ») : on ajoute « 📖 Règles », qui s'ouvrent par-dessus
+    const home = buttons.findIndex(b => b.label === '🏠 Écran de départ');
+    if (home >= 0 && layer < 3 && !buttons.some(b => /Règles/.test(b.label))) buttons = buttons.slice(0, home).concat([{ label: '📖 Règles', sec: true, action: reglesDessus }], buttons.slice(home));
     return new Promise(resolve => {
         const ov = $(layer === 3 ? 'overlay3' : layer === 2 ? 'overlay2' : 'overlay'), box = $(layer === 3 ? 'box3' : layer === 2 ? 'box2' : 'box');
         const top = buttons.some(b => b.top);          // boutons en haut, dans une barre qui reste visible quand on fait défiler
@@ -2636,9 +2767,19 @@ function modal(html, buttons, layer = 1, title = '') {
 }
 
 // Règles d'un jeu : le titre et « Fermer » restent en haut
+let HELP_LAYER = 2;
 function showHelp(html) {
     const m = html.match(/^\s*<h3>([\s\S]*?)<\/h3>/);
-    return modal(m ? html.slice(m[0].length) : html, [{ label: '✕ Fermer', value: 1, top: true }], 2, m ? m[1] : 'Aide');
+    return modal(m ? html.slice(m[0].length) : html, [{ label: '✕ Fermer', value: 1, top: true }], HELP_LAYER, m ? m[1] : 'Aide');
+}
+// « 📖 Règles » dans une fenêtre de résultat : les règles du jeu en cours (son bouton « ? »), par-dessus le résultat
+function reglesDessus() {
+    // l'écran de la belote est toujours en dessous : on prend d'abord le bouton d'un autre jeu, s'il y en a un d'affiché
+    const L = [...document.querySelectorAll('button.top-btn[title="Règles"]')].filter(x => x.offsetParent !== null);
+    const b = L.find(x => x.id !== 'btn-rules') || L[0];
+    if (!b) return;
+    HELP_LAYER = 3;
+    try { b.click(); } finally { HELP_LAYER = 2; }
 }
 
 // « Voir les jeux » des autres jeux de plis (fenêtre au 3e niveau, par-dessus le résultat)
@@ -2695,6 +2836,189 @@ function flashBox(html, ms = 2400) {
     f.hidden = false; f.classList.remove('go'); f.style.animationDuration = ms + 'ms'; void f.offsetWidth; f.classList.add('go');
     clearTimeout(flashBox.t); flashBox.t = setTimeout(() => { f.hidden = true; }, ms);
 }
+// =====================================================================
+// TIRAGE AU SORT : qui commence la partie (le même pour tous les jeux)
+// Comme dans la famille de TEYSSIER : chacun pioche une carte, la plus forte commence ;
+// le joueur d'avant donne (il mélange) et celui d'avant lui coupe.
+// À égalité, ceux qui sont à égalité repiochent. Une carte qui ne compte pas (joker, Excuse) : on en repioche une.
+// Jeux à deux : réglage « Qui commence » (ligne toute faite TIRAGE) : une carte, ou pile ou face.
+//
+// tirageAuSort(T, fin)
+//   T.jeu         l'id du jeu (pour les tests)
+//   T.n           nombre de joueurs (places 0 … n-1 ; 0 = toi)
+//   T.nom(p)      le nom du joueur p
+//   T.suivant(p)  le joueur suivant dans le sens du jeu
+//   T.paquet()    les cartes du tirage (objets) ; T.force(c) : un nombre, plus grand = plus forte (null : ne compte pas)
+//   T.carte(c)    { r: rang affiché, s: html du symbole, rouge, nom: « le Roi de pique » }
+//   T.departage   (facultatif) c => nombre pour départager deux cartes de même force (l'ordre des couleurs)
+//   T.regle       'commence' (défaut : la plus forte commence) | 'donne' (la plus forte donne) | 'petite' (la plus petite donne)
+//   T.premier(d)  (facultatif) qui commence quand d donne (défaut : le suivant de d)
+//   T.melangeur(d) (facultatif) qui mélange quand d donne (défaut : d ; au Tarot, le joueur d'en face)
+//   T.piece       vrai : jeu à deux, le réglage « Pile ou face » est possible
+//   T.note        (facultatif) les particularités du jeu, en une phrase
+//   T.intro       (facultatif) la règle du tirage, en une phrase (à la place de « Chacun tire une carte : … »)
+//   T.quoi        (facultatif) « le mois le plus tôt » (à la place de « la carte la plus forte »)
+//   T.carteHTML   (facultatif) c => le dessin de la carte (à la place de la petite carte)
+//   T.defaut()    le donneur sans tirage (tests automatiques)
+//   fin(donneur, premier)
+// Pendant les tests automatiques, pas de tirage (sauf TEST.tirage) : fin(T.defaut()).
+// =====================================================================
+const TIR_RANG = { A: 'As', R: 'Roi', D: 'Dame', C: 'Cavalier', V: 'Valet' };
+const tirArt = (r, nom) => (/^[AEIOUÉ]/.test(nom) ? "l'" : r === 'D' ? 'la ' : 'le ');
+const tirDe = s => (/^[aeiouéo]/.test(s) ? "d'" : 'de ');
+// Cartes françaises : rangs du plus faible au plus fort ('2'…'10', 'V', 'C', 'D', 'R', 'A') ; o.jokers : nombre de jokers ;
+// o.couleurs : à égalité, pique › cœur › carreau › trèfle (sinon on repioche) ; o.paquets : 2 pour deux jeux mélangés
+function tirFr(rangs, o = {}) {
+    return {
+        paquet: () => {
+            const P = [];
+            for (let k = 0; k < (o.paquets || 1); k++) for (const s of 'SHDC') for (const r of rangs) P.push({ r, s });
+            for (let j = 0; j < (o.jokers || 0); j++) P.push({ joker: true });
+            return P;
+        },
+        force: c => (c.joker ? null : rangs.indexOf(c.r)),
+        departage: o.couleurs ? c => 3 - 'SHDC'.indexOf(c.s) : null,
+        carte: c => {
+            if (c.joker) return { r: '🃏', s: '', nom: 'un joker' };
+            const n = TIR_RANG[c.r] || c.r;
+            return { r: c.r, s: SUI(c.s), rouge: !!RED[c.s], nom: `${tirArt(c.r, n)}${n} ${tirDe(SUIT_NAME[c.s])}${SUIT_NAME[c.s]}` };
+        },
+    };
+}
+// Cartes espagnoles : valeurs 1…12 du plus faible au plus fort (o.force : la force d'une carte, sinon sa place dans la liste)
+const TIR_ES_FIG = { 10: 'Valet', 11: 'Cavalier', 12: 'Roi', 1: 'As' };
+const TIR_ES_LET = { 10: 'S', 11: 'C', 12: 'R' };
+function tirEs(rangs, o = {}) {
+    const suits = { D: 'oros', C: 'copas', S: 'espadas', B: 'bastos' };
+    return {
+        paquet: () => { const P = []; for (const s of 'DCSB') for (const v of rangs) P.push({ v, s, n: v }); return P; },
+        force: o.force || (c => rangs.indexOf(c.v)),
+        departage: null,
+        carte: c => {
+            if (o.nom) return { r: String(c.v), s: typeof SC_ICON !== 'undefined' ? SC_ICON[c.s] : '', es: true, nom: o.nom(c) };
+            const n = TIR_ES_FIG[c.v] || String(c.v);
+            return { r: (o.lettres && TIR_ES_LET[c.v]) || String(c.v), s: typeof SC_ICON !== 'undefined' ? SC_ICON[c.s] : '', es: true, nom: `${/^[AÉ]/.test(n) ? "l'" : 'le '}${n} ${tirDe(suits[c.s])}${suits[c.s]}` };
+        },
+    };
+}
+// Ligne toute faite des réglages, pour les jeux à deux
+const TIRAGE = { titre: 'Qui commence', cle: 'tirage', choix: [['carte', 'On tire une carte'], ['piece', 'Pile ou face']], defaut: 'carte' };
+
+// la fenêtre du tirage : la table derrière est cachée (elle n'est pas encore donnée)
+function tirModal(html, btns) {
+    $('overlay2').classList.add('tirov');
+    return modal(html, btns, 2).then(v => { $('overlay2').classList.remove('tirov'); return v; });
+}
+function tirMelange(P) { for (let i = P.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [P[i], P[j]] = [P[j], P[i]]; } return P; }
+
+function tirageAuSort(T, fin) {
+    const test = TEST && !TEST.tirage;
+    if (test) {
+        const d = T.defaut();
+        fin(d, T.premier ? T.premier(d) : T.suivant(d));
+        return;
+    }
+    TIRAGE_EN_COURS = true;                           // la partie n'est pas encore donnée : on ne l'enregistre pas (commun/options.js)
+    const fin0 = fin;
+    fin = (d, premier) => { TIRAGE_EN_COURS = false; fin0(d, premier); };
+    const prec = p => { let q = p; for (let k = 1; k < T.n; k++) q = T.suivant(q); return q; };
+    const roles = d => ({ d, mel: T.melangeur ? T.melangeur(d) : d, coupe: prec(d), premier: T.premier ? T.premier(d) : T.suivant(d) });
+    if (T.piece && OPT.tirage === 'piece' && T.n === 2) return tirPiece(T, roles, fin);
+    tirCartes(T, roles, prec, fin);
+}
+
+// --- Les noms : « toi » pour le joueur 0 ---
+const tirNom = (T, p) => (p === 0 ? 'toi' : T.nom(p));
+const tirNomM = (T, p) => (p === 0 ? 'Toi' : T.nom(p));
+function tirRolesHTML(T, R) {
+    return `<div class="tirroles">${R.mel === R.d ? `<div>🃏 Donne et mélange : <b>${tirNom(T, R.d)}</b></div>` : `<div>🔀 Mélange : <b>${tirNom(T, R.mel)}</b></div><div>🃏 Donne : <b>${tirNom(T, R.d)}</b></div>`}` +
+        (R.coupe !== R.d ? `<div>✂️ Coupe : <b>${tirNom(T, R.coupe)}</b></div>` : '') +
+        `<div>▶ Commence : <b>${tirNom(T, R.premier)}</b></div></div>`;
+}
+function tirCarteHTML(T, c) {
+    if (T.carteHTML) return `<div class="tirc img" title="${T.carte(c).nom}">${T.carteHTML(c)}</div>`;
+    const k = T.carte(c);
+    return `<div class="tirc${k.rouge ? ' red' : ''}${k.es ? ' es' : ''}" title="${k.nom}"><span class="tirr">${k.r}</span><span class="tirs">${k.s}</span></div>`;
+}
+
+// --- Le tirage avec les cartes ---
+function tirCartes(T, roles, prec, fin) {
+    const regle = T.regle || 'commence', petite = regle === 'petite';
+    const P = tirMelange(T.paquet());
+    const val = c => { const f = T.force(c); return f === null || f === undefined ? null : f * 100 + (T.departage ? T.departage(c) : 0); };
+    // on fait tout le tirage d'avance, puis on le montre carte par carte
+    const order = []; { let p = 0; for (let k = 0; k < T.n; k++) { order.push(p); p = T.suivant(p); } }
+    const rounds = [];
+    let qui = order.slice(), gagnant = null;
+    for (let tour = 0; tour < 8 && gagnant === null; tour++) {
+        const R = { qui, cartes: {}, best: {}, msg: [] };
+        for (const p of qui) {
+            const L = [];
+            let c;
+            do { c = P.pop(); L.push(c); } while (val(c) === null && P.length);
+            R.cartes[p] = L; R.best[p] = val(c);
+            if (L.length > 1) R.msg.push(`${tirNomM(T, p)} : ${T.carte(L[0]).nom} ne compte pas, ${p === 0 ? 'tu en tires' : 'une autre carte est tirée'}.`);
+        }
+        const vals = qui.map(p => R.best[p]), cible = petite ? Math.min(...vals) : Math.max(...vals);
+        const tie = qui.filter(p => R.best[p] === cible);
+        if (tie.length === 1 || tour === 7) gagnant = tie[0];
+        else {
+            R.msg.push(`Égalité entre ${tie.map(p => tirNom(T, p)).join(' et ')} : ${tie.includes(0) ? 'vous retirez' : 'ils retirent'} une carte.`);
+            qui = tie;
+        }
+        rounds.push(R);
+    }
+    const d = regle === 'commence' ? prec(gagnant) : gagnant;
+    const R = roles(d);
+    const cg = rounds[rounds.length - 1].cartes[gagnant].slice(-1)[0];
+    const quoi = T.quoi || (petite ? 'la plus petite carte' : 'la carte la plus forte');
+    const fait = regle === 'commence' ? (gagnant === 0 ? 'tu commences' : 'commence') : (gagnant === 0 ? 'tu donnes' : 'donne');
+    const res = `${gagnant === 0 ? `Tu as ${quoi}` : `<b>${T.nom(gagnant)}</b> a ${quoi}`} (${T.carte(cg).nom}) ${gagnant === 0 ? 'et ' + fait : 'et ' + fait}.`;
+    const intro = T.intro || (regle === 'commence' ? 'Chacun tire une carte : la plus forte commence. Le joueur d\'avant donne et mélange, celui d\'avant lui coupe.'
+        : regle === 'donne' ? 'Chacun tire une carte : la plus forte donne.' : 'Chacun tire une carte : la plus petite donne.');
+    const html = `<h3>🎲 Qui commence ?</h3><p class="tirint">${intro}${T.note ? `<br><small>${T.note}</small>` : ''}</p>` +
+        rounds.map((Rd, i) => `<div class="tirround"><div class="tirlbl">${i ? `${i + 1}e tirage` : 'Tirage'}</div><div class="tirrow">` +
+            Rd.qui.map(p => `<div class="tirp${p === gagnant && i === rounds.length - 1 ? ' win' : ''}"><div class="tirn">${tirNomM(T, p)}</div><div class="tircs">${Rd.cartes[p].map(c => `<div class="tirflip hid">${tirCarteHTML(T, c)}</div>`).join('')}</div></div>`).join('') +
+            `</div>${Rd.msg.length ? `<div class="tirmsg hid">${Rd.msg.join('<br>')}</div>` : ''}</div>`).join('') +
+        `<div class="tirres hid"><p>${res}</p>${tirRolesHTML(T, R)}</div>`;
+    tirModal(html, [{ label: "C'est parti !", value: 1 }]).then(() => fin(R.d, R.premier));
+    // on retourne les cartes une à une
+    const box = $('box2'), btn = box.querySelector('.btns button');
+    if (btn) btn.disabled = true;
+    const steps = [...box.querySelectorAll('.tirflip, .tirmsg, .tirres')];
+    const pas = TEST ? 15 : 420;
+    let i = 0;
+    const next = () => {
+        if (i >= steps.length) { box.querySelectorAll('.tirp.win').forEach(e => e.classList.add('shown')); if (btn) btn.disabled = false; return; }
+        steps[i].classList.remove('hid');
+        if (steps[i].classList.contains('tirres')) steps[i].scrollIntoView({ block: 'nearest' });
+        i++;
+        setTimeout(next, steps[i - 1].classList.contains('tirflip') ? pas : pas * 1.6);
+    };
+    setTimeout(next, pas);
+}
+
+// --- Pile ou face (jeux à deux) ---
+async function tirPiece(T, roles, fin) {
+    const choix = TEST && TEST.tiragePiece ? TEST.tiragePiece : await (() => { $('overlay2').classList.add('tirov'); return modal(`<h3>🪙 Pile ou face</h3><p class="tirint">On lance une pièce : choisis avant le lancer. Si tu gagnes, tu commences ; sinon, c'est ${T.nom(1)}.</p>`,
+        [{ label: 'Pile', value: 'pile' }, { label: 'Face', value: 'face' }], 2); })();
+    const tombe = Math.random() < 0.5 ? 'pile' : 'face';
+    const gagne = choix === tombe, premier = gagne ? 0 : 1;
+    // le donneur est celui qui ne commence pas (à deux, le joueur d'avant)
+    let d = 0; while ((T.premier ? T.premier(d) : T.suivant(d)) !== premier) d = T.suivant(d);
+    const R = roles(d);
+    const html = `<h3>🪙 Pile ou face</h3><div class="tircoin"><div class="tirpiece">🪙</div><div class="tirtombe hid"><b>${tombe === 'pile' ? 'Pile' : 'Face'} !</b></div></div>` +
+        `<div class="tirres hid"><p>Tu as choisi ${choix === 'pile' ? 'pile' : 'face'} : ${gagne ? 'gagné, tu commences.' : `perdu, <b>${T.nom(1)}</b> commence.`}</p>${tirRolesHTML(T, R)}</div>`;
+    tirModal(html, [{ label: "C'est parti !", value: 1 }]).then(() => fin(R.d, R.premier));
+    const box = $('box2'), btn = box.querySelector('.btns button');
+    if (btn) btn.disabled = true;
+    const pas = TEST ? 15 : 900;
+    setTimeout(() => {
+        box.querySelectorAll('.tirtombe, .tirres').forEach(e => e.classList.remove('hid'));
+        const pc = box.querySelector('.tirpiece'); if (pc) { pc.classList.add('stop'); pc.textContent = tombe === 'pile' ? 'PILE' : 'FACE'; }
+        if (btn) btn.disabled = false;
+    }, pas);
+}
 let menuChoice = null;
 // Les boutons de la liste du menu ferment la fenêtre avec leur choix
 document.addEventListener('click', e => {
@@ -2708,7 +3032,7 @@ document.addEventListener('click', e => {
 function quitGame(fromGame) {
     // le jeu en cours (la belote quand aucun autre n'est en cours)
     const enJeu = fromGame ? (Object.values(JEUX).find(d => d.actif()) || JEUX[G.game] || JEUX.classique) : null;
-    if (enJeu) enJeu.enregistrer();
+    if (enJeu && !TIRAGE_EN_COURS) enJeu.enregistrer();        // pendant le tirage au sort, rien à enregistrer
     HALTED = true;
     $('overlay').hidden = true; $('overlay2').hidden = true; $('start').hidden = true;
     // depuis un jeu : sa partie enregistrée ; depuis l'écran de départ : toutes les parties enregistrées
@@ -4623,6 +4947,14 @@ async function endOfGame(w) {
     hook('onGame', w, G);
 }
 
+// Qui commence la partie : tirage au sort (commun/tirage.js), avec l'ordre des cartes hors atout
+function beloteTirage(fin) {
+    tirageAuSort(Object.assign(tirFr(['7', '8', '9', 'V', 'D', 'R', '10', 'A']), {
+        jeu: 'belote', n: 4, nom: pn, suivant: next,
+        note: 'Les cartes comptent comme hors atout : l\'As est la plus forte, puis le 10, le Roi, la Dame, le Valet, le 9, le 8, le 7.',
+        defaut: () => 3,
+    }), fin);
+}
 async function main() {
     defaultViewer();
     render();
@@ -4906,7 +5238,7 @@ const BELOTE_JEU = {
     enregistree: s => `Partie enregistrée : ${jeuNom(s.game)}, 1/3 <b>${s.scores[0]}</b> – 2/4 <b>${s.scores[1]}</b>.`,
     reprendre: () => main(),
     garderJeu: true,                                        // « Reprendre » ne change pas le jeu choisi sur l'écran de départ
-    test: T => { resetMatch(T.game || 'classique', T.goal || (T.game === 'coinche' ? 1500 : 1000), T.rules); main(); },
+    test: T => { resetMatch(T.game || 'classique', T.goal || (T.game === 'coinche' ? 1500 : 1000), T.rules); beloteTirage(d => { G.dealer = (d + 3) % 4; main(); }); },
 };
 // Les réglages de l'écran de départ : les règles (valeurs SA/TA à la coinche, annonces) sont communes aux deux jeux ; le but de la partie, propre à chacun
 const BELOTE_REGLES = () => Object.assign({}, DEFAULT_RULES, OPT.rules || {});
@@ -4938,7 +5270,8 @@ function beloteReglages(id) {
         // on retient les règles et le but de chaque jeu
         memoriser: o => ({ goals: Object.assign(BELOTE_BUTS(), o.but_classique ? { classique: o.but_classique } : {}, o.but_coinche ? { coinche: o.but_coinche } : {}),
                            rules: regleChoisie(o) }),
-        lancer: o => { resetMatch(id, o[but], regleChoisie(o)); saveMatch(); main(); },
+        // qui commence : tirage au sort (commun/tirage.js) ; la première donne fait avancer le donneur d'un cran
+        lancer: o => { resetMatch(id, o[but], regleChoisie(o)); beloteTirage(d => { G.dealer = (d + 3) % 4; saveMatch(); main(); }); },
         regles: o => avecTemp(G, { game: id, goal: o[but], rules: Object.assign({}, G.rules, regleChoisie(o)) }, beloteRulesHTML),
     };
 }
@@ -5436,7 +5769,30 @@ function trAiLead(p, L) {
 // =====================================================================
 // Tarot : le déroulement de la partie et l'écran
 // =====================================================================
-function trNewPartie() { TR.hold = {}; TR.scores = Array(TR.n).fill(0); TR.history = []; TR.deals = 0; TR.partieOver = false; TR.dealer = TR.n - 1; TR.deal = 0; trStartDeal(); }
+function trNewPartie() {
+    // le premier donneur : tirage au sort, règle de la Fédération française de tarot (commun/tirage.js) ;
+    // la première donne fait avancer le donneur d'un cran
+    tirageAuSort(trTirage(), d => {
+        Object.assign(TR, { hold: {}, scores: Array(TR.n).fill(0), history: [], deals: 0, partieOver: false, dealer: (d + TR.n - 1) % TR.n, deal: 0 });
+        trStartDeal();
+    });
+}
+// Règlement de la FFT : chacun tire une carte, la plus petite désigne le donneur ; les atouts sont au-dessus des couleurs ;
+// à égalité, pique › cœur › carreau › trèfle (l'As de trèfle est la plus petite) ; l'Excuse ne compte pas, on retire.
+function trTirage() {
+    const fig = { 11: 'V', 12: 'C', 13: 'D', 14: 'R' };
+    return {
+        jeu: 'tarot', n: TR.n, nom: p => trSeatName(p), suivant: trNext, regle: 'petite', melangeur: d => (TR.n === 4 ? (d + 2) % 4 : d),
+        paquet: () => trDeck(),
+        force: c => (c.k === 'x' ? null : c.k === 't' ? 100 + c.r : c.r),
+        departage: c => (c.k === 's' ? 3 - 'SHDC'.indexOf(c.s) : 0),
+        carte: c => (c.k === 'x' ? { r: '★', s: '', nom: "l'Excuse" }
+            : c.k === 't' ? { r: String(c.r), s: '<small style="font-size:9px">atout</small>', nom: c.r === 1 ? 'le Petit' : `le ${c.r} d'atout` }
+            : { r: fig[c.r] || (c.r === 1 ? 'A' : String(c.r)), s: SUI(c.s), rouge: !!RED[c.s], nom: trArt(c) }),
+        note: 'Règle de la Fédération française de tarot : les atouts sont au-dessus des couleurs ; à égalité, pique › cœur › carreau › trèfle ; l\'Excuse ne compte pas, on en tire une autre.' + (TR.n === 4 ? ' Le joueur d\'en face du donneur mélange, celui de sa gauche coupe.' : ''),
+        defaut: () => 0,
+    };
+}
 function trStartDeal(seed) {
     TR.gen++;
     TR.deal++;
@@ -7875,7 +8231,12 @@ function whAiCard(p) { return p52AiCard(whState(), p, { mc: TEST && TEST.whMC !=
 // =====================================================================
 // Whist : le déroulement de la partie et l'écran
 // =====================================================================
-function whNewPartie() { Object.assign(WH, { scores: [0, 0], games: [0, 0], history: [], partieOver: false, dealer: 3, dealNo: 0 }); whStartDeal(); }
+function whNewPartie() {
+    // qui commence : tirage au sort (commun/tirage.js)
+    tirageAuSort(Object.assign(tirFr(['2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R', 'A']), {
+        jeu: 'whist', n: 4, nom: whName, suivant: p52Next, note: 'L\'As est la plus forte, le 2 la plus faible.', defaut: () => 3,
+    }), d => { Object.assign(WH, { scores: [0, 0], games: [0, 0], history: [], partieOver: false, dealer: d, dealNo: 0 }); whStartDeal(); });
+}
 function whNextDeal() { WH.dealer = p52Next(WH.dealer); whStartDeal(); }
 function whStartDeal(seed) {
     WH.gen++;
@@ -8406,7 +8767,12 @@ function pkAiCard(p) {
 // =====================================================================
 // Spades : le déroulement de la partie et l'écran
 // =====================================================================
-function pkNewPartie() { Object.assign(PK, { scores: [0, 0], bags: [0, 0], history: [], partieOver: false, dealer: 3, dealNo: 0 }); pkStartDeal(); }
+function pkNewPartie() {
+    // qui commence : tirage au sort (commun/tirage.js)
+    tirageAuSort(Object.assign(tirFr(['2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R', 'A']), {
+        jeu: 'spades', n: 4, nom: pkName, suivant: p52Next, note: 'L\'As est la plus forte, le 2 la plus faible.', defaut: () => 3,
+    }), d => { Object.assign(PK, { scores: [0, 0], bags: [0, 0], history: [], partieOver: false, dealer: d, dealNo: 0 }); pkStartDeal(); });
+}
 function pkNextDeal() { PK.dealer = p52Next(PK.dealer); pkStartDeal(); }
 function pkStartDeal(seed) {
     PK.gen++;
@@ -10371,7 +10737,13 @@ function skShowHands() {
     if (SK.discarded && R && !R.ramsch) rows.push(mhRow(`<b>L'écart</b> de ${skName(R.declarer)} (compté pour lui)`, SK.discarded, skCardEl));
     return mhShow('Les jeux de la donne', rows);
 }
-function skNewPartie() { SK.scores = [0, 0, 0]; SK.history = []; SK.manche = 0; SK.partieOver = false; SK.dealer = 2; skNewManche(); }
+function skNewPartie() {
+    // qui commence : tirage au sort (commun/tirage.js) ; la première donne fait avancer le donneur d'un cran
+    tirageAuSort(Object.assign(tirFr(['7', '8', '9', 'D', 'R', '10', 'A', 'V']), {
+        jeu: 'skat', n: 3, nom: skName, suivant: skNext, defaut: () => 0,
+        note: 'Au Skat, les Valets sont les plus forts, puis l\'As, le 10, le Roi, la Dame, le 9, le 8, le 7.',
+    }), d => { Object.assign(SK, { scores: [0, 0, 0], history: [], manche: 0, partieOver: false, dealer: (d + 2) % 3 }); skNewManche(); });
+}
 function skNewManche(seed) {
     SK.gen++;
     SK.manche++;
@@ -11261,7 +11633,13 @@ function sfShowResult() {
         else { sfSave(); location.reload(); }
     });
 }
-function sfNewPartie() { SF.scores = [0, 0, 0, 0]; SF.history = []; SF.manche = 0; SF.partieOver = false; SF.dealer = 3; sfNewManche(); }
+function sfNewPartie() {
+    // qui commence : tirage au sort (commun/tirage.js) ; la première donne fait avancer le donneur d'un cran
+    tirageAuSort(Object.assign(tirFr(['7', '8', '9', 'V', 'D', 'R', '10', 'A']), {
+        jeu: 'schafkopf', n: 4, nom: sfName, suivant: p => (p + 1) % 4, defaut: () => 0,
+        note: 'Les cartes comptent sans atout : l\'As est la plus forte, puis le 10, le Roi, la Dame (Ober), le Valet (Unter), le 9, le 8, le 7.',
+    }), d => { Object.assign(SF, { scores: [0, 0, 0, 0], history: [], manche: 0, partieOver: false, dealer: (d + 3) % 4 }); sfNewManche(); });
+}
 function sfNewManche(seed) {
     SF.gen++;
     SF.manche++;
@@ -12288,7 +12666,13 @@ function dkShowResult() {
         else { dkSave(); location.reload(); }
     });
 }
-function dkNewPartie() { DK.scores = [0, 0, 0, 0]; DK.history = []; DK.manche = 0; DK.partieOver = false; DK.dealer = 3; dkNewManche(); }
+function dkNewPartie() {
+    // qui commence : tirage au sort (commun/tirage.js), dans les deux jeux mélangés ; la première donne fait avancer le donneur d'un cran
+    tirageAuSort(Object.assign(tirFr((DK.nines ? ['9'] : []).concat(['V', 'D', 'R', '10', 'A']), { paquets: 2 }), {
+        jeu: 'doppelkopf', n: 4, nom: dkName, suivant: p => (p + 1) % 4, defaut: () => 0,
+        note: 'Les cartes comptent sans atout : l\'As est la plus forte, puis le 10, le Roi, la Dame, le Valet' + (DK.nines ? ', le 9.' : '.'),
+    }), d => { Object.assign(DK, { scores: [0, 0, 0, 0], history: [], manche: 0, partieOver: false, dealer: (d + 3) % 4 }); dkNewManche(); });
+}
 function dkNewManche(seed) {
     DK.gen++;
     DK.manche++;
@@ -13563,7 +13947,13 @@ function brShowResult() {
         else { brSave(); location.reload(); }
     });
 }
-function brNewPartie() { BR.scores = [0, 0]; BR.history = []; BR.manche = 0; BR.partieOver = false; BR.dealer = 1; brNewManche(); }
+function brNewPartie() {
+    // qui commence : tirage au sort ou pile ou face (commun/tirage.js) ; la première donne fait changer le donneur
+    tirageAuSort(Object.assign(tirEs(BR_ORDER.slice().reverse(), { nom: c => brArt(c) }), {
+        jeu: 'brisca', n: 2, nom: brName, suivant: p => 1 - p, piece: true, defaut: () => 0,
+        note: 'La force des cartes est celle de la Brisca : l\'As est la plus forte, puis le 3, le Roi, le Cavalier…',
+    }), d => { Object.assign(BR, { scores: [0, 0], history: [], manche: 0, partieOver: false, dealer: 1 - d }); brNewManche(); });
+}
 function brNewManche(seed) {
     BR.gen++;
     BR.manche++;
@@ -13773,6 +14163,7 @@ declareJeu({
             { titre: 'Brisca : cartes', cle: 'brEs', choix: [[true, 'Espagnoles'], [false, 'Françaises']], defaut: true },
             TON_NOM,
             { titre: 'La partie se gagne en', cle: 'brGoal', choix: [[2, '2 donnes'], [3, '3 donnes'], [4, '4 donnes']], defaut: 2 },
+            TIRAGE,
             VITESSE,
         ],
         texte: o => {
@@ -14315,9 +14706,15 @@ function alNewDonne(seed) {
     alKick();
 }
 function alNewPartie() {
-    Object.assign(AL, { scores: [0, 0], donne: 0, history: [], partieOver: false });
-    AL.dealer = TEST && TEST.alDealer !== undefined ? TEST.alDealer : Math.floor(Math.random() * 4);
-    alNewDonne();
+    // qui commence : tirage au sort (commun/tirage.js), avec la force des cartes de l'Aluette
+    tirageAuSort(Object.assign(tirEs([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], { force: c => -alForce(c), nom: c => alNom(c) }), {
+        jeu: 'aluette', n: 4, nom: alName, suivant: alNext,
+        note: 'La force des cartes est celle de l\'Aluette : Monsieur, Madame, le Borgne, la Vache… À force égale (deux As), on retire.',
+        defaut: () => (TEST && TEST.alDealer !== undefined ? TEST.alDealer : Math.floor(Math.random() * 4)),
+    }), d => {
+        Object.assign(AL, { scores: [0, 0], donne: 0, history: [], partieOver: false, dealer: d });
+        alNewDonne();
+    });
 }
 async function alMenu() {
     menuChoice = null;
@@ -14975,9 +15372,15 @@ function tuNewDonne(seed) {
     tuKick();
 }
 function tuNewPartie() {
-    Object.assign(TU, { scores: [0, 0], donne: 0, history: [], partieOver: false });
-    TU.dealer = TEST && TEST.tuDealer !== undefined ? TEST.tuDealer : Math.floor(Math.random() * 4);
-    tuNewDonne();
+    // qui commence : tirage au sort (commun/tirage.js), avec la force des cartes du Tute
+    tirageAuSort(Object.assign(tirEs(TU_ORDER.slice().reverse(), { nom: c => tuArt(c) }), {
+        jeu: 'tute', n: 4, nom: tuName, suivant: tuNext,
+        note: 'La force des cartes est celle du Tute : l\'As est la plus forte, puis le 3, le Roi, le Cavalier…',
+        defaut: () => (TEST && TEST.tuDealer !== undefined ? TEST.tuDealer : Math.floor(Math.random() * 4)),
+    }), d => {
+        Object.assign(TU, { scores: [0, 0], donne: 0, history: [], partieOver: false, dealer: d });
+        tuNewDonne();
+    });
 }
 async function tuMenu() {
     menuChoice = null;
@@ -15517,7 +15920,14 @@ function muAiAct(p) {
 // =====================================================================
 // Mus : le déroulement de la partie et l'écran
 // =====================================================================
-function muNewMatch() { Object.assign(MU, { parties: [0, 0], matchOver: false }); muNewPartie(); }
+function muNewMatch() {
+    // qui est « la main » : tirage au sort (commun/tirage.js) ; au Mus, le Roi est la plus forte (avec les 8 rois, le 3 aussi)
+    tirageAuSort(Object.assign(tirEs(MU_N, { force: c => muRk(c) }), {
+        jeu: 'mus', n: 4, nom: muName, suivant: muNextA,
+        note: 'Au Mus, le Roi est la plus forte' + (MU.reyes8 ? ' (le 3 compte comme un Roi, le 2 comme un As)' : '') + '. Celui qui commence est « la main ».',
+        defaut: () => (TEST && TEST.muDealer !== undefined ? TEST.muDealer : 1),
+    }), d => { Object.assign(MU, { parties: [0, 0], matchOver: false, dealer: d }); muNewPartie(); });
+}
 function muNewPartie() { Object.assign(MU, { scores: [0, 0], partieOver: false, history: [], handNo: 0 }); muStartHand(); }
 function muStartHand(seed) {
     MU.gen++;
@@ -15957,7 +16367,6 @@ function muStart(opts) {
     MU.reyes8 = opts.reyes8 !== false;
     MU.es = opts.es !== false;
     MU.signes = opts.signes !== false;
-    MU.dealer = 1;                                                               // Ouest donne : tu es la main à la première donne
     muNewMatch();
 }
 async function muMenu() {
@@ -16095,6 +16504,1335 @@ declareJeu({
     lancer: o => muStart({ but: o.muBut, match: o.muMatch, reyes8: o.muReyes, es: o.muEs, signes: o.muSignes }),
     regles: o => avecTemp(MU, { but: o.muBut, match: o.muMatch, reyes8: o.muReyes, es: o.muEs, signes: o.muSignes }, muRulesHTML),
     test: T => muStart({ but: T.but || 40, match: T.match || 3, reyes8: T.reyes8 !== false, es: T.es !== false, signes: T.signes !== false }),
+});
+// =====================================================================
+// TRUC (Catalogne, Roussillon) — règles de Pagat (pagat.com/put/truc.html). Le Truco argentin (dossier truco) s'appuie sur ce moteur (TC.v = 'arg').
+// 40 cartes espagnoles (oros, copes, espases, bastos ; 1 à 7, Sota 10, Cavall 11, Rei 12). 4 joueurs, 2 équipes face à face :
+// 0 Sud (toi) et 2 Nord contre 1 Ouest et 3 Est. On joue dans le sens inverse des aiguilles d'une montre : Sud → Est → Nord → Ouest.
+// 3 cartes chacun, 3 plis au plus ; la couleur ne compte pas : la carte la plus forte gagne le pli (3 › 2 › As › Rei › Cavall › Sota › 7 › 6 › 5 › 4).
+// Deux cartes égales en tête, d'équipes différentes : le pli est nul (« parda »). L'équipe qui gagne 2 plis gagne la donne.
+// La donne vaut 1 point ; « Truc ! » la monte à 2, « Retruc ! » à 3 (seulement l'équipe qui a accepté le truc). Refuser : l'autre équipe marque la mise d'avant.
+// Partie en 12. Règle des 11 : l'équipe à 11 choisit de jouer (la donne vaut alors 3, sans mises) ou de passer (1 point aux autres).
+// =====================================================================
+const TC = {
+    active: false, v: 'cat', hands: [[], [], [], []], orig: null, dealer: 0, leader: 3, turn: 3, trick: [], tricks: [], res: [], played: [],
+    stake: 1, raiser: null, pending: null, noBet: false, phase: 'play', onze: null, bets: [],
+    scores: [0, 0], games: [0, 0], target: 12, match: 1, es: true, signes: true, signs: [], history: [], donne: 0,
+    over: false, partieOver: false, matchOver: false, result: null, log: [], journal: [], said: ['', '', '', ''], sel: null,
+    busy: false, aiRunning: false, gen: 0, deals: 0, errs: [], lastTrick: null,
+};
+const TC_SUITS = ['D', 'C', 'S', 'B'];                                          // oros, copes, espases, bastos
+const TC_RANKS = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12];
+const tcSeat = p => ['Sud', 'Ouest', 'Nord', 'Est'][p];
+const tcName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, ['Toi', 'Ouest', 'Nord', 'Est'][p]));
+const tcTeam = p => p % 2;                                                      // 0 : toi et Nord ; 1 : Ouest et Est
+const tcPart = p => (p + 2) % 4;
+const tcNext = p => (p + 3) % 4;                                                // sens inverse des aiguilles d'une montre
+const tcBots = () => !!(TEST && TEST.tcBots);
+const tcIsHuman = p => p === 0 && !tcBots();
+const tcSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const tcWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const tcSaveKey = () => (TC.v === 'arg' ? 'truco_game' : 'truc_game');
+const tcStatKey = () => (TC.v === 'arg' ? 'truco_stats' : 'truc_stats');
+// la force d'une carte : 1 = la plus forte
+const TC_CAT = { 3: 1, 2: 2, 1: 3, 12: 4, 11: 5, 10: 6, 7: 7, 6: 8, 5: 9, 4: 10 };
+const TC_ARG = { 3: 5, 2: 6, 1: 7, 12: 8, 11: 9, 10: 10, 7: 11, 6: 12, 5: 13, 4: 14 };
+const TC_BRAVAS = { '1S': 1, '1B': 2, '7S': 3, '7D': 4 };                       // As d'espadas, As de bastos, 7 d'espadas, 7 d'oros
+function tcForce(c) {
+    if (TC.v === 'arg') return TC_BRAVAS[c.id] || TC_ARG[c.n];
+    return TC_CAT[c.n];
+}
+const tcMaxForce = () => (TC.v === 'arg' ? 14 : 10);
+// les mots du jeu, en catalan (Truc) ou en espagnol (Truco)
+const tcStakeName = n => (TC.v === 'arg' ? ['', '', 'Truco', 'Retruco', 'Vale cuatro'] : ['', '', 'Truc', 'Retruc'])[n];
+const tcMaxStake = () => (TC.v === 'arg' ? 4 : 3);
+const tcYes = () => (TC.v === 'arg' ? 'Quiero' : 'Vull');
+const tcNo = () => (TC.v === 'arg' ? 'No quiero' : 'No vull');
+const tcRk = n => (TC.es ? (TC.v === 'arg' ? { 1: 'As', 10: 'Sota', 11: 'Caballo', 12: 'Rey' } : { 1: 'As', 10: 'Sota', 11: 'Cavall', 12: 'Rei' }) : { 1: 'As', 10: 'Valet', 11: 'Dame', 12: 'Roi' })[n] || String(n);
+const tcSuitName = s => (TC.es ? (TC.v === 'arg' ? SC_SUITES[s] : { D: 'oros', C: 'copes', S: 'espases', B: 'bastos' }[s]) : SC_SUITFR[s]);
+const tcDe = s => (/^[aeiouy]/i.test(tcSuitName(s)) ? 'd\'' : 'de ') + tcSuitName(s);
+const tcCn = c => `${tcRk(c.n)} ${tcDe(c.s)}`;
+const tcFem = n => ['Sota', 'Dame'].includes(tcRk(n));
+const tcArt = c => (c.n === 1 ? 'l\'' : tcFem(c.n) ? 'la ' : 'le ') + tcCn(c);
+// le nom des cartes « bravas » du Truco
+const TC_BRAVA_NOM = { '1S': 'l\'As d\'espadas (« el macho »)', '1B': 'l\'As de bastos (« la hembra »)', '7S': 'le 7 d\'espadas', '7D': 'le 7 d\'oros' };
+const tcNom = c => (TC.v === 'arg' && TC_BRAVA_NOM[c.id] ? TC_BRAVA_NOM[c.id] : tcArt(c));
+const tcSort = H => H.sort((a, b) => tcForce(a) - tcForce(b) || TC_SUITS.indexOf(a.s) - TC_SUITS.indexOf(b.s));
+
+// --- La donne ---
+function tcDeck(rnd) {
+    const d = [];
+    for (const s of TC_SUITS) for (const n of TC_RANKS) d.push({ n, s, id: n + s });
+    for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    return d;
+}
+// la première équipe à jouer (« mano ») : celle du joueur à droite du donneur ; elle gagne quand tout est nul
+const tcMano = () => tcNext(TC.dealer);
+function tcNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random, d = tcDeck(rnd);
+    TC.hands = [[], [], [], []];
+    for (let r = 0; r < 3; r++) for (let k = 1; k <= 4; k++) { const p = (TC.dealer + 4 - k) % 4; TC.hands[p].push(d.pop()); }   // une à une, en commençant à droite du donneur
+    if (TEST && TEST.tcDeal) { TC.hands = TEST.tcDeal.map(H => H.map(id => ({ n: parseInt(id), s: id.slice(-1), id }))); if (!TEST.tcDealAll) TEST.tcDeal = null; }
+    TC.hands.forEach(tcSort);
+    TC.orig = TC.hands.map(H => H.slice());
+    TC.leader = TC.turn = tcMano();
+    Object.assign(TC, { trick: [], tricks: [], res: [], played: [], stake: 1, raiser: null, pending: null, noBet: false, phase: 'play', onze: null, bets: [],
+        over: false, result: null, said: ['', '', '', ''], sel: null, signs: [], lastTrick: null });
+    if (TC.v === 'arg' && typeof toNewDealHook === 'function') toNewDealHook();
+    // règle des 11 (Truc catalan) : l'équipe à 11 choisit de jouer (3 points, sans mises) ou de passer
+    if (TC.v === 'cat') {
+        const at = [0, 1].filter(t => TC.scores[t] === TC.target - 1);
+        if (at.length === 2) TC.noBet = true;
+        else if (at.length === 1) { TC.phase = 'onze'; TC.onze = { team: at[0] }; }
+    }
+}
+// --- Un pli ---
+// la carte la plus forte, et l'équipe qui l'a (-1 : égalité entre les deux équipes, le pli est nul)
+function tcBest(trick) {
+    if (!trick.length) return null;
+    const f = Math.min(...trick.map(x => tcForce(x.c))), top = trick.filter(x => tcForce(x.c) === f);
+    const teams = new Set(top.map(x => tcTeam(x.p)));
+    return { f, team: teams.size > 1 ? -1 : tcTeam(top[0].p), p: teams.size > 1 ? -1 : top[0].p };   // deux partenaires égaux : le premier joué
+}
+// qui gagne la donne, d'après les plis faits (-1 : pas encore décidé)
+function tcDecide(res, mano) {
+    const w = [0, 1].find(t => res.filter(x => x === t).length >= 2);
+    if (w !== undefined) return w;
+    if (res.length < 2) return -1;
+    if (res.includes(-1)) {
+        const first = res.find(x => x >= 0);
+        if (res.length === 2) return first !== undefined ? first : -1;             // un pli nul : celui qui a gagné l'autre l'emporte
+        return first !== undefined ? first : tcTeam(mano);                          // trois plis : le premier pli gagné ; tous nuls : la main
+    }
+    return res.length === 3 ? res[2] : -1;
+}
+function tcPlay(p, id) {
+    if (TC.over || TC.turn !== p || TC.pending || TC.phase !== 'play') return { ok: false, why: TC.pending ? 'Il faut d\'abord répondre à la mise.' : 'Ce n\'est pas ton tour.' };
+    if (typeof toEnvPending === 'function' && toEnvPending()) return { ok: false, why: 'Il faut d\'abord répondre à l\'envido.' };
+    const c = TC.hands[p].find(x => x.id === id);
+    if (!c) return { ok: false, why: 'Cette carte n\'est pas dans ta main.' };
+    TC.hands[p] = TC.hands[p].filter(x => x.id !== id);
+    TC.trick.push({ p, c });
+    TC.played.push({ p, c });
+    const r = { ok: true, p, c };
+    if (TC.trick.length < 4) { TC.turn = tcNext(p); return r; }
+    // le pli est complet
+    const b = tcBest(TC.trick), T = { leader: TC.leader, cards: TC.trick.slice(), team: b.team, winner: b.p, f: b.f };
+    TC.tricks.push(T);
+    TC.res.push(b.team);
+    TC.lastTrick = T;
+    TC.trick = [];
+    r.trick = T;
+    if (b.team >= 0) TC.leader = TC.turn = b.p;
+    else TC.turn = TC.leader;                                                   // pli nul : celui qui a entamé rejoue
+    const w = tcDecide(TC.res, tcMano());
+    if (w >= 0) r.end = tcEndDeal(w, 'plis');
+    return r;
+}
+// --- Les mises : truc (2), retruc (3) ; au Truco, vale cuatro (4) ---
+function tcCanBet(p) {
+    if (TC.over || TC.phase !== 'play' || TC.noBet || TC.pending || TC.turn !== p) return false;
+    if (TC.stake >= tcMaxStake()) return false;
+    if (typeof toBetBlocked === 'function' && toBetBlocked(p)) return false;      // (Truco : pas pendant l'envido)
+    return TC.raiser === null || TC.raiser === tcTeam(p);
+}
+function tcBet(p) {
+    if (!tcCanBet(p)) return { ok: false, why: 'Tu ne peux pas miser maintenant.' };
+    TC.pending = { p, team: tcTeam(p), to: TC.stake + 1, from: TC.stake };
+    TC.bets.push({ p, to: TC.stake + 1 });
+    return { ok: true, p, to: TC.stake + 1 };
+}
+// la réponse de l'autre équipe : 'oui' (accepter), 'non' (refuser : la donne s'arrête), 'plus' (accepter et monter d'un cran)
+function tcAnswer(q, a) {
+    const B = TC.pending;
+    if (!B || tcTeam(q) === B.team) return { ok: false, why: 'Il n\'y a pas de mise à laquelle répondre.' };
+    if (a === 'non') {
+        TC.pending = null;
+        return { ok: true, q, a, end: tcEndDeal(B.team, 'refus', B.from) };
+    }
+    TC.stake = B.to;
+    TC.raiser = tcTeam(q);                                                       // seule l'équipe qui a accepté peut remonter
+    TC.pending = null;
+    if (a === 'plus' && TC.stake < tcMaxStake()) {
+        TC.pending = { p: q, team: tcTeam(q), to: TC.stake + 1, from: TC.stake, reply: true };
+        TC.bets.push({ p: q, to: TC.stake + 1 });
+        return { ok: true, q, a: 'plus', to: TC.stake + 1 };
+    }
+    return { ok: true, q, a: 'oui' };
+}
+// qui répond pour l'équipe : toi si tu en fais partie, sinon l'ordinateur de l'équipe qui joue le premier après le parieur
+function tcAnswerer(B) {
+    const t = 1 - B.team;
+    if (t === 0 && tcIsHuman(0)) return 0;
+    let q = tcNext(B.p);
+    while (tcTeam(q) !== t) q = tcNext(q);
+    return q;
+}
+// --- Règle des 11 ---
+function tcOnze(play) {
+    const O = TC.onze;
+    if (!O || TC.phase !== 'onze') return { ok: false };
+    if (!play) return { ok: true, end: tcEndDeal(1 - O.team, 'onze') };
+    TC.phase = 'play'; TC.stake = 3; TC.noBet = true; O.played = true;
+    return { ok: true, play: true };
+}
+// --- Fin de donne ---
+function tcEndDeal(team, why, pts) {
+    if (pts === undefined) pts = why === 'onze' ? 1 : TC.stake;
+    const R = { donne: TC.donne + 1, team, why, pts, res: TC.res.slice(), tricks: TC.tricks.slice(), stake: TC.stake, dealer: TC.dealer, orig: TC.orig, bets: TC.bets.slice() };
+    if (TC.v === 'arg' && typeof toEndDealHook === 'function') toEndDealHook(R);        // (Truco : l'envido se compte avant)
+    if (!R.gameOverBefore) TC.scores[team] += pts;
+    TC.result = R;
+    TC.over = true;
+    TC.donne++;
+    TC.history.push({ donne: R.donne, team, pts, why, extra: R.extra || null, scores: TC.scores.slice() });
+    TC.dealer = tcNext(TC.dealer);                                              // la donne passe à droite
+    const w = [0, 1].find(t => TC.scores[t] >= TC.target);
+    if (w !== undefined) {
+        TC.partieOver = true; R.gameWinner = w;
+        TC.games[w]++;
+        TC.matchOver = TC.match <= 1 || TC.games[w] >= 2;
+        if (!tcBots()) tcStat(st => { st.parties++; if (w === 0) st.gagnees++; });
+    }
+    if (!tcBots()) tcStat(st => { st.donnes++; if (team === 0) st.donnesGagnees++; });
+    return R;
+}
+// --- Les signes : chacun montre à son partenaire ses bonnes cartes (toujours vrais ici) ; l'autre équipe les surprend une fois sur 4 ---
+const TC_SIGNS_CAT = {
+    3: { emo: '😉', geste: 'cligne de l\'œil', geste0: 'clignes de l\'œil', sens: 'un 3' },
+    2: { emo: '😗', geste: 'fait la moue', geste0: 'fais la moue', sens: 'un 2' },
+    1: { emo: '😛', geste: 'montre le bout de la langue', geste0: 'montres le bout de la langue', sens: 'un As' },
+    rien: { emo: '🤷', geste: 'hausse les épaules', geste0: 'hausses les épaules', sens: 'rien de fort' },
+};
+const TC_SIGNS_ARG = {
+    '1S': { emo: '🤨', geste: 'lève les sourcils', geste0: 'lèves les sourcils', sens: 'l\'As d\'espadas' },
+    '1B': { emo: '😉', geste: 'cligne de l\'œil', geste0: 'clignes de l\'œil', sens: 'l\'As de bastos' },
+    '7': { emo: '😏', geste: 'tord la bouche de côté', geste0: 'tords la bouche de côté', sens: 'un 7 « bravo » (espadas ou oros)' },
+    3: { emo: '😬', geste: 'se mord la lèvre', geste0: 'te mords la lèvre', sens: 'un 3' },
+    2: { emo: '😘', geste: 'envoie un bisou', geste0: 'envoies un bisou', sens: 'un 2' },
+    1: { emo: '😮', geste: 'ouvre la bouche', geste0: 'ouvres la bouche', sens: 'un As « faux » (copas ou oros)' },
+    rien: { emo: '😑', geste: 'ferme les yeux', geste0: 'fermes les yeux', sens: 'rien de fort' },
+};
+const tcSignTab = () => (TC.v === 'arg' ? TC_SIGNS_ARG : TC_SIGNS_CAT);
+// la clé de signe d'une carte (ou null : pas de signe pour les petites cartes)
+function tcSignKey(c) {
+    if (TC.v === 'arg') {
+        if (c.id === '1S' || c.id === '1B') return c.id;
+        if (c.id === '7S' || c.id === '7D') return '7';
+        return [3, 2, 1].includes(c.n) ? String(c.n) : null;
+    }
+    return [3, 2, 1].includes(c.n) ? String(c.n) : null;
+}
+function tcSignsOf(H) {
+    const k = H.slice().sort((a, b) => tcForce(a) - tcForce(b)).map(tcSignKey).filter(Boolean);
+    return k.length ? k : ['rien'];
+}
+function tcMakeSigns(p, ks, full = false, caught = null) {
+    if (TC.signs.some(e => e.p === p)) return null;
+    const seen = [false, false];
+    seen[tcTeam(p)] = true;
+    seen[1 - tcTeam(p)] = caught !== null ? caught : (TEST && TEST.tcCaught !== undefined ? TEST.tcCaught : Math.random() < 0.25);
+    const e = { p, k: ks, seen, full };
+    TC.signs.push(e);
+    return e;
+}
+const tcSignsSeen = (p, t) => TC.signs.find(e => e.p === p && e.seen[t]) || null;
+// --- Enregistrement, statistiques ---
+const TC_SAVE = ['v', 'hands', 'orig', 'dealer', 'leader', 'turn', 'trick', 'tricks', 'res', 'played', 'stake', 'raiser', 'pending', 'noBet', 'phase', 'onze', 'bets',
+                 'scores', 'games', 'target', 'match', 'es', 'signes', 'signs', 'history', 'donne', 'over', 'partieOver', 'matchOver', 'result', 'log', 'journal', 'said', 'lastTrick', 'env'];
+function tcSave() {
+    if (tcBots() || (TEST && !TEST.tcSave)) return;
+    const o = {};
+    TC_SAVE.forEach(k => { o[k] = TC[k]; });
+    saveJSON(tcSaveKey(), o);
+}
+function tcStats() { return Object.assign({ parties: 0, gagnees: 0, donnes: 0, donnesGagnees: 0, trucs: 0, trucsGagnes: 0 }, loadJSON(tcStatKey(), {})); }
+function tcStat(fn) { const s = tcStats(); fn(s); if (!(TEST && !TEST.tcSave)) saveJSON(tcStatKey(), s); }
+// =====================================================================
+// TRUC : l'ordinateur. Avec 3 cartes chacun, une donne se calcule jusqu'au bout : pour choisir, il imagine des dizaines de fois
+// les mains cachées (en tenant compte des cartes jouées, des signes qu'il a vus et des mises des autres), calcule chaque fois
+// qui gagnerait la donne si tout le monde jouait au mieux, et garde la carte qui fait gagner le plus souvent.
+// Pour miser et répondre, il compare ses chances de gagner la donne avec ce que rapporte (ou coûte) chaque réponse ; il bluffe parfois.
+// =====================================================================
+// qui gagne la donne si tout le monde joue au mieux (mains connues) ; H : forces des cartes de chacun
+function tcSolve(H, trick, res, leader, turn, mano) {
+    const t = tcTeam(turn), hand = H[turn];
+    let tried = 0;
+    for (let i = 0; i < hand.length; i++) {
+        const f = hand[i];
+        if (tried & (1 << f)) continue;                                          // deux cartes de même force se valent
+        tried |= 1 << f;
+        H[turn] = hand.slice(0, i).concat(hand.slice(i + 1));
+        trick.push({ p: turn, f });
+        let w;
+        if (trick.length < 4) w = tcSolve(H, trick, res, leader, tcNext(turn), mano);
+        else {
+            const fm = Math.min(...trick.map(x => x.f)), top = trick.filter(x => x.f === fm), teams = new Set(top.map(x => tcTeam(x.p)));
+            const bt = teams.size > 1 ? -1 : tcTeam(top[0].p);
+            res.push(bt);
+            const d = tcDecide(res, mano);
+            if (d >= 0) w = d;
+            else { const nl = bt >= 0 ? top[0].p : leader; w = tcSolve(H, [], res, nl, nl, mano); }
+            res.pop();
+        }
+        trick.pop();
+        H[turn] = hand;
+        if (w === t) return t;                                                   // un coup gagnant suffit
+    }
+    return 1 - t;
+}
+// la force d'une main (0 à 1), pour peser les mains imaginées d'un joueur qui a misé
+function tcStrength(H) {
+    const M = tcMaxForce(), f = H.map(c => tcForce(c)).sort((a, b) => a - b);
+    if (!f.length) return 0.5;
+    return f.slice(0, 2).reduce((s, x) => s + (M + 1 - x) / M, 0) / Math.min(2, f.length);
+}
+// ce que l'équipe de p a appris des signes : pour chaque joueur, les cartes signalées (clés) et si ce sont toutes ses bonnes cartes
+function tcSignInfo(p) {
+    const t = tcTeam(p), info = [0, 1, 2, 3].map(() => ({ keys: [], full: false }));
+    for (const e of TC.signs) {
+        if (e.p === p || !e.seen[t]) continue;
+        info[e.p].keys = e.k.filter(k => k !== 'rien');
+        info[e.p].full = e.full;
+    }
+    return info;
+}
+// des mains possibles pour les autres joueurs
+function tcSample(p, rnd) {
+    const all = [];
+    for (const s of TC_SUITS) for (const n of TC_RANKS) all.push({ n, s, id: n + s });
+    const gone = new Set([...TC.hands[p].map(c => c.id), ...TC.played.map(x => x.c.id)]);
+    let pool = all.filter(c => !gone.has(c.id));
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    const info = tcSignInfo(p), hands = [0, 1, 2, 3].map(q => (q === p ? TC.hands[p].slice() : []));
+    const order = [0, 1, 2, 3].filter(q => q !== p).sort((a, b) => info[b].keys.length + (info[b].full ? 5 : 0) - info[a].keys.length - (info[a].full ? 5 : 0));
+    for (const q of order) {
+        const need = TC.hands[q].length, I = info[q];
+        // les cartes signalées et pas encore jouées par q
+        const keys = I.keys.slice();
+        TC.played.filter(x => x.p === q).forEach(x => { const k = tcSignKey(x.c), i = keys.indexOf(k); if (i >= 0) keys.splice(i, 1); });
+        for (const k of keys) {
+            if (hands[q].length >= need) break;
+            const c = pool.find(x => tcSignKey(x) === k);
+            if (c) { hands[q].push(c); pool = pool.filter(x => x !== c); }
+        }
+        for (const c of pool.slice()) {
+            if (hands[q].length >= need) break;
+            if (I.full && tcSignKey(c)) continue;                                // il a signalé toutes ses bonnes cartes
+            hands[q].push(c); pool = pool.filter(x => x !== c);
+        }
+        while (hands[q].length < need && pool.length) hands[q].push(pool.pop());   // au besoin, on relâche les contraintes
+    }
+    // Truco : les points d'envido annoncés (on retire des mains jusqu'à retrouver ces points)
+    if (TC.v === 'arg' && TC.env && TC.env.shown) for (const qs in TC.env.shown) {
+        const q = +qs, v = TC.env.shown[qs];
+        if (q === p || !TC.hands[q].length) continue;
+        const pl = TC.played.filter(x => x.p === q).map(x => x.c);
+        if (tcEnvVal(hands[q].concat(pl)) === v) continue;
+        let back = pool.concat(hands[q]);
+        for (let t = 0; t < 250; t++) {
+            for (let i = back.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [back[i], back[j]] = [back[j], back[i]]; }
+            const h = back.slice(0, TC.hands[q].length);
+            if (tcEnvVal(h.concat(pl)) === v) { hands[q] = h; pool = back.slice(TC.hands[q].length); break; }
+        }
+    }
+    // le poids de cette répartition : un joueur adverse qui a misé a plus souvent de bonnes cartes
+    let w = 1;
+    const seenBet = new Set();
+    for (const b of TC.bets) if (tcTeam(b.p) !== tcTeam(p) && !seenBet.has(b.p)) { seenBet.add(b.p); w *= 0.3 + 0.7 * tcStrength(hands[b.p].concat(TC.played.filter(x => x.p === b.p).map(x => x.c))); }
+    return { hands, w };
+}
+const tcF = H => H.map(c => tcForce(c));
+// les chances de l'équipe de p de gagner la donne ; si c'est son tour, pour chacune de ses cartes possibles
+function tcEval(p, n) {
+    n = n || (TEST && TEST.tcMC) || 40;
+    const rnd = Math.random, t = tcTeam(p), myTurn = TC.turn === p && !TC.pending && TC.phase === 'play';
+    const H0 = TC.hands[p], cand = [], seen = new Set();
+    for (const c of H0) { const f = tcForce(c); if (!seen.has(f)) { seen.add(f); cand.push(c); } }
+    const sc = cand.map(() => 0);
+    let tot = 0, all = 0;
+    for (let k = 0; k < n; k++) {
+        const S = tcSample(p, rnd), H = S.hands.map(tcF), trick = TC.trick.map(x => ({ p: x.p, f: tcForce(x.c) }));
+        tot += S.w;
+        if (myTurn) {
+            cand.forEach((c, i) => {
+                const f = tcForce(c), h = H.map(x => x.slice());
+                h[p].splice(h[p].indexOf(f), 1);
+                const tr = trick.concat([{ p, f }]), res = TC.res.slice();
+                let w;
+                if (tr.length < 4) w = tcSolve(h, tr, res, TC.leader, tcNext(p), tcMano());
+                else {
+                    const fm = Math.min(...tr.map(x => x.f)), top = tr.filter(x => x.f === fm), teams = new Set(top.map(x => tcTeam(x.p)));
+                    const bt = teams.size > 1 ? -1 : tcTeam(top[0].p);
+                    res.push(bt);
+                    const d = tcDecide(res, tcMano());
+                    w = d >= 0 ? d : tcSolve(h, [], res, bt >= 0 ? top[0].p : TC.leader, bt >= 0 ? top[0].p : TC.leader, tcMano());
+                }
+                if (w === t) sc[i] += S.w;
+            });
+        } else if (tcSolve(H, trick, TC.res.slice(), TC.leader, TC.turn, tcMano()) === t) all += S.w;
+    }
+    if (myTurn) {
+        let best = 0;
+        cand.forEach((c, i) => { if (sc[i] > sc[best] + 1e-9 || (Math.abs(sc[i] - sc[best]) < 1e-9 && tcForce(c) > tcForce(cand[best]))) best = i; });
+        return { p: tot ? sc[best] / tot : 0.5, card: cand[best], cand: cand.map((c, i) => ({ c, p: tot ? sc[i] / tot : 0 })) };
+    }
+    return { p: tot ? all / tot : 0.5 };
+}
+function tcAiCard(p) {
+    const H = TC.hands[p];
+    if (H.length === 1) return H[0];
+    if (TEST && TEST.tcRandom && TEST.tcRandom[tcTeam(p)]) return H[Math.floor(Math.random() * H.length)];
+    return tcEval(p).card;
+}
+// miser ? (avant de jouer sa carte)
+function tcAiWantsBet(p, P) {
+    if (!tcCanBet(p)) return false;
+    if (TEST && TEST.tcRandom && TEST.tcRandom[tcTeam(p)]) return false;
+    if (TEST && TEST.tcNoBet) return false;
+    const t = tcTeam(p), behind = TC.scores[1 - t] - TC.scores[t];
+    if (P === undefined) P = tcEval(p).p;
+    let th = TC.stake === 1 ? 0.76 : TC.stake === 2 ? 0.83 : 0.88;
+    if (behind >= 4) th -= 0.08;
+    if (TC.scores[t] + TC.stake + 1 >= TC.target) th -= 0.04;                   // la mise ferait gagner la partie
+    if (P >= th) {
+        if (!TC.tricks.length && !TC.trick.length && P > 0.85 && TC.stake === 1 && Math.random() < 0.3) return false;   // parfois, il attend (pour ne pas faire fuir l'autre équipe)
+        return true;
+    }
+    const bluff = (TEST && TEST.tcBluff !== undefined) ? TEST.tcBluff : 0.07;
+    return TC.stake === 1 && P < 0.35 && Math.random() < bluff;                // un bluff, de temps en temps
+}
+// répondre à une mise : 'oui', 'non' ou 'plus'
+function tcAiAnswer(q) {
+    const B = TC.pending;
+    if (TEST && TEST.tcRandom && TEST.tcRandom[tcTeam(q)]) return 'oui';
+    if (TEST && TEST.tcAnswer) return TEST.tcAnswer;
+    const P = tcEval(q).p, cur = B.from, nxt = B.to, t = tcTeam(q);
+    const canRaise = nxt < tcMaxStake() && !TC.noBet;
+    if (TC.scores[B.team] + cur >= TC.target) return canRaise && P > 0.6 ? 'plus' : 'oui';   // refuser ferait perdre la partie
+    const thr = (nxt - cur) / (2 * nxt) - 0.03;                                 // le seuil où accepter coûte moins que refuser (et un peu de prudence)
+    if (P < thr) return 'non';
+    if (canRaise && P > 0.78) return 'plus';
+    return 'oui';
+}
+// règle des 11 : jouer (3 points) ou passer (1 point aux autres)
+function tcAiOnze(team) {
+    if (TEST && TEST.tcOnze !== undefined) return TEST.tcOnze;
+    const ps = [team, team + 2].map(q => tcEval(q).p);
+    return Math.max(...ps) >= 0.45;
+}
+// =====================================================================
+// TRUC : l'écran (la table à 4, la mise, les plis, les signes), tes coups et tes mises, le 💡, la fin de donne, le menu, les règles
+// (le Truco argentin utilise le même écran : TC.v = 'arg')
+// =====================================================================
+const tcCanAct = () => TC.active && !TC.over && !TC.busy && !TC.partieOver;
+const tcHumanTurn = () => tcCanAct() && TC.phase === 'play' && !TC.pending && tcIsHuman(TC.turn) && !(typeof toEnvPending === 'function' && toEnvPending());
+function tcSay(t) { TC.log.push(t); if (TC.log.length > 6) TC.log.shift(); (TC.journal = TC.journal || []).push(t); }
+function tcMsgH(html, err = false) { const m = $('tc-msg'); if (!m) return; m.innerHTML = `<div>${html}</div>`; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const tcLog = () => TC.log.slice(-2).join('<br>');
+const TC_FIG = () => (TC.v === 'arg' ? { 10: 'Sota', 11: 'Caballo', 12: 'Rey' } : { 10: 'Sota', 11: 'Cavall', 12: 'Rei' });
+// une carte : espagnole (ou française) ; en bas à gauche, sa force (1 = la plus forte)
+function tcCardEl(c, cls = '') {
+    const d = document.createElement('div');
+    if (!c) { d.className = 'card back ' + cls; return d; }
+    d.dataset.id = c.id;
+    const f = tcForce(c), M = tcMaxForce(), brava = TC.v === 'arg' && TC_BRAVAS[c.id];
+    if (TC.es) {
+        d.className = `card sc s${c.s}${c.n >= 10 ? ' figc' : ''}${brava ? ' tcbrava' : ''} ${cls}`;
+        d.innerHTML = `<div class="rk">${c.n}${SC_ICON[c.s]}</div><div class="mid">${SC_ICON[c.s]}</div>` + (c.n >= 10 ? `<div class="fig">${TC_FIG()[c.n]}</div>` : '');
+    } else {
+        const fs = SC_FR[c.s];
+        d.className = `card ${RED[fs] ? 'red' : ''}${brava ? ' tcbrava' : ''} ${cls}`;
+        d.innerHTML = `<div class="rk">${({ 1: 'A', 10: 'V', 11: 'D', 12: 'R' })[c.n] || c.n}<span>${SUI(fs)}</span></div><div class="mid">${SUI(fs)}</div>`;
+    }
+    d.insertAdjacentHTML('beforeend', `<span class="tcf f${f <= M * 0.3 ? 'h' : f <= M * 0.6 ? 'm' : 'b'}" title="Force ${f} (1 = la plus forte)">${f}</span>`);
+    d.title = `${ucf(tcNom(c))} — force ${f}`;
+    return d;
+}
+const tcCardH = (c, cls) => tcCardEl(c, cls).outerHTML;
+// la ligne de l'ordre des cartes
+function tcOrderTxt() {
+    if (TC.v === 'arg') return TC.es ? 'A esp › A bast › 7 esp › 7 oros › 3 › 2 › A › R › C › S › 7 › 6 › 5 › 4' : 'A♠ › A♣ › 7♠ › 7♦ › 3 › 2 › A › R › D › V › 7 › 6 › 5 › 4';
+    return `Ordre : 3 › 2 › As › ${TC.es ? 'Rei › Cavall › Sota' : 'Roi › Dame › Valet'} › 7 › 6 › 5 › 4`;
+}
+function tcSeatBox(p) {
+    const turn = (TC.pending ? tcAnswerer(TC.pending) === p : TC.turn === p) && !TC.over && TC.phase === 'play', n = TC.hands[p].length;
+    const sg = TC.signes && tcSignsSeen(p, 0), tab = tcSignTab();
+    const sgh = sg && p !== 0 ? `<div class="tcsig" title="${sg.k.map(k => tab[k].sens).join(', ')}">${sg.k.map(k => tab[k].emo).join('')}</div>` : '';
+    const pl = TC.tricks.filter(T => T.winner === p).length;
+    return `<div class="ropp tcseat t${tcTeam(p)}${turn ? ' turn' : ''}"><b>${tcName(p)}</b>${p === 2 ? '<small> partenaire</small>' : ''}<br>` +
+        `<small>${n} carte${n > 1 ? 's' : ''}${p === TC.dealer ? ' · donne' : ''}${p === tcMano() ? ' · mano' : ''}${pl ? ` · ${pl} pli${pl > 1 ? 's' : ''}` : ''}</small>${sgh}` +
+        `<div class="tcsaid">${TC.said[p] || '&nbsp;'}</div></div>`;
+}
+function tcRender() {
+    if (!TC.active || !TC.hands.length) return;
+    $('tc-title').textContent = TC.v === 'arg' ? 'Truco' : 'Truc';
+    // une seule ligne, quelle que soit la largeur des scores (la table ne doit pas bouger)
+    $('tc-stats').innerHTML = `<span class="chip">Vous <b>${TC.scores[0]}</b>–<b>${TC.scores[1]}</b> Eux</span>` +
+        `<span class="chip tcgoal" title="Partie en ${TC.target}${TC.match > 1 ? ', match en ' + TC.match + ' parties' : ''}">en ${TC.target}${TC.match > 1 ? ` · ${TC.games[0]}–${TC.games[1]}` : ''}</span>`;
+    $('tc-top').innerHTML = tcSeatBox(2);
+    $('tc-left').innerHTML = tcSeatBox(1);
+    $('tc-right').innerHTML = tcSeatBox(3);
+    // la ligne d'information : ce que vaut la donne, les plis faits
+    const pls = [0, 1, 2].map(i => (i < TC.res.length ? `<span class="tcpl ${TC.res[i] < 0 ? 'nul' : 't' + TC.res[i]}" title="${TC.res[i] < 0 ? 'pli nul' : TC.res[i] === 0 ? 'pli pour vous' : 'pli pour eux'}"></span>` : '<span class="tcpl"></span>')).join('');
+    const st = TC.stake > 1 ? `${tcStakeName(TC.stake)} : ` : '';
+    $('tc-info').innerHTML = `La donne vaut <span class="tcstake">${st}${TC.stake} point${TC.stake > 1 ? 's' : ''}</span>${TC.noBet ? ' <small>(sans mises)</small>' : ''} · plis ${pls}` +
+        (typeof toInfoExtra === 'function' ? toInfoExtra() : '');
+    $('tc-order').textContent = tcOrderTxt();
+    // le centre : le pli en cours (ou le dernier)
+    const show = TC.trick.length ? TC.trick : TC.lastTrick ? TC.lastTrick.cards : [], done = !TC.trick.length && TC.lastTrick;
+    const b = TC.trick.length ? tcBest(TC.trick) : null;
+    $('tc-center').innerHTML = '<div id="tc-trick">' + [2, 1, 3, 0].map(p => {
+        const x = show.find(y => y.p === p);
+        const win = done ? TC.lastTrick.winner === p : b && b.p === p && TC.trick.length > 1;
+        const tie = (done ? TC.lastTrick.team < 0 && x && tcForce(x.c) === TC.lastTrick.f : b && b.team < 0 && x && tcForce(x.c) === b.f);
+        return `<div class="tcslot tcs${p}${done ? ' done' : ''}${win ? ' win' : ''}${tie ? ' tie' : ''}">${x ? tcCardH(x.c, '') : '<div class="card tcvide"></div>'}</div>`;
+    }).join('') + '</div>';
+    // les choix
+    const acts = $('tc-acts');
+    acts.innerHTML = '';
+    const btn = (act, html, cls = '') => { const bt = document.createElement('button'); bt.className = 'act ' + cls; bt.dataset.act = act; bt.innerHTML = html; acts.appendChild(bt); };
+    if (tcCanAct()) {
+        if (TC.phase === 'onze' && TC.onze.team === 0 && tcIsHuman(0)) {
+            btn('onze1', 'On joue <small>3 pts</small>', 'go');
+            btn('onze0', 'On passe <small>eux +1</small>', 'no');
+        } else if (typeof toActs === 'function' && toActs(btn)) {
+            // (Truco : les réponses à l'envido)
+        } else if (TC.pending && tcIsHuman(tcAnswerer(TC.pending))) {
+            const B = TC.pending, more = B.to < tcMaxStake();
+            btn('oui', `${tcYes()} ! <small>${B.to} pts</small>`, 'yes');
+            btn('non', `${tcNo()} <small>eux +${B.from}</small>`, 'no');
+            if (more) btn('plus', `${tcStakeName(B.to + 1)} ! <small>${B.to + 1} pts</small>`, 'bet');
+            if (typeof toEnvButtons === 'function') toEnvButtons(btn);                // (Truco : « el envido está primero »)
+        } else if (tcHumanTurn()) {
+            if (typeof toEnvButtons === 'function') toEnvButtons(btn);
+            if (tcCanBet(0)) btn('bet', `${tcStakeName(TC.stake + 1)} ! <small>${TC.stake + 1} pts</small>`, 'bet');
+            const c = TC.sel && TC.hands[0].find(x => x.id === TC.sel);
+            if (c) btn('play', `Jouer ${tcRk(c.n) === 'As' ? 'l\'As' : tcFem(c.n) ? 'la ' + tcRk(c.n) : 'le ' + tcRk(c.n)} <small>force ${tcForce(c)}</small>`, 'go');
+        }
+    }
+    $('tc-hint').disabled = !(tcHumanTurn() || (TC.pending && tcIsHuman(tcAnswerer(TC.pending)) && tcCanAct()) || (TC.phase === 'onze' && TC.onze.team === 0 && tcCanAct()));
+    const sb = $('tc-sig');
+    sb.hidden = !TC.signes;
+    sb.disabled = TC.over || TC.signs.some(e => e.p === 0);
+    // ta main, rangée par force
+    $('tc-hand').innerHTML = TC.hands[0].map(c => tcCardH(c, TC.sel === c.id ? 'sel' : '')).join('');
+    const me = $('tc-me'), mine = TC.signs.find(e => e.p === 0), pl = TC.tricks.filter(T => T.winner === 0).length;
+    me.className = 'pname t0' + (TC.turn === 0 && !TC.over && !TC.pending ? ' turn' : '');
+    me.innerHTML = `${tcName(0)}${TC.dealer === 0 ? ' · donne' : ''}${tcMano() === 0 ? ' · mano' : ''}${pl ? ` · ${pl} pli${pl > 1 ? 's' : ''}` : ''}` +
+        `${mine ? ` · tes signes ${mine.k.map(k => tcSignTab()[k].emo).join('')}` : ''}${TC.said[0] ? ` · <span class="tcsaid" style="display:inline">${TC.said[0]}</span>` : ''}`;
+}
+function tcPrompt() {
+    const L = tcLog();
+    let q = '';
+    if (tcCanAct()) {
+        if (TC.phase === 'onze' && TC.onze.team === 0 && tcIsHuman(0)) q = `<b>Vous êtes à ${TC.scores[0]} : règle des 11.</b> Regarde tes cartes : jouer la donne (elle vaut 3 points, sans mises) ou passer (eux marquent 1 point) ?`;
+        else if (typeof toPrompt === 'function' && (q = toPrompt())) { /* Truco : l'envido */ }
+        else if (TC.pending && tcIsHuman(tcAnswerer(TC.pending))) {
+            const B = TC.pending;
+            q = `<b>${tcName(B.p)} dit « ${tcStakeName(B.to)} ! »</b> : la donne vaudrait ${B.to}. À toi de répondre pour ton équipe : « ${tcYes()} » (j'accepte), « ${tcNo()} » (je refuse : ils marquent ${B.from})${B.to < tcMaxStake() ? `, ou « ${tcStakeName(B.to + 1)} ! » (j'accepte et je monte à ${B.to + 1})` : ''}.`;
+        } else if (tcHumanTurn()) {
+            const b = tcBest(TC.trick);
+            q = !TC.trick.length ? '<b>À toi d\'entamer</b> : choisis une carte (n\'importe laquelle), puis « Jouer ».'
+                : `<b>À toi :</b> ${b.team < 0 ? `pli nul pour l'instant (deux cartes de force ${b.f})` : `${b.p === 2 ? 'ton partenaire' : b.p === 0 ? 'tu' : tcName(b.p)} mène avec ${tcNom(TC.trick.find(x => x.p === b.p).c)} (force ${b.f})`}.`;
+            if (tcCanBet(0)) q += ` <small>Tu peux aussi dire « ${tcStakeName(TC.stake + 1)} ! » avant de jouer.</small>`;
+            if (TC.signes && !TC.signs.some(e => e.p === 0) && !TC.tricks.length) q += ' <small>(😉 en haut : faire tes signes à Nord)</small>';
+        }
+    }
+    tcMsgH((L ? L + '<br>' : '') + q);
+    const m = $('tc-msg');
+    if (m && m.scrollHeight > m.clientHeight + 2 && TC.log.length) tcMsgH(TC.log[TC.log.length - 1] + (q ? '<br>' + q : ''));
+}
+// qui doit agir maintenant
+function tcKick() {
+    if (!TC.active || TC.over) return;
+    tcRender(); tcPrompt();
+    if (TC.busy || TC.aiRunning) return;
+    if (TC.phase === 'onze') { if (!(TC.onze.team === 0 && tcIsHuman(0))) setTimeout(tcAiOnzeTurn, 0); return; }
+    if (typeof toKick === 'function' && toKick()) return;                       // (Truco : l'envido d'abord)
+    if (TC.pending) { if (!tcIsHuman(tcAnswerer(TC.pending))) setTimeout(tcAiAnswerTurn, 0); return; }
+    if (!tcIsHuman(TC.turn)) setTimeout(tcAiTurn, 0);
+}
+// après une carte jouée
+function tcAfterPlay(p, r) {
+    if (!r || !r.ok) { if (TEST) TC.errs.push('refusé : ' + (r && r.why)); return false; }
+    if (TEST && TEST.check) TEST.check(TC, { p, kind: 'play', r });
+    TC.said[p] = tcRk(r.c.n) === 'As' ? 'As' : tcRk(r.c.n);
+    const T = r.trick;
+    if (T) {
+        const cards = T.cards.map(x => `${x.p === 0 ? 'toi' : tcName(x.p)} ${tcRk(x.c.n)}`).join(', ');
+        if (T.team < 0) tcSay(`Pli nul (${cards}) : deux cartes de force ${T.f}, une de chaque équipe.${r.end ? '' : ` ${T.leader === 0 ? 'Tu rejoues' : `${tcName(T.leader)} rejoue`}.`}`);
+        else tcSay(`${T.winner === 0 ? 'Tu gagnes' : `${tcName(T.winner)} gagne`} le pli (${cards}) : un pli pour ${T.team === 0 ? 'vous' : 'eux'}.`);
+        TC.said = ['', '', '', ''];
+    }
+    if (r.end) tcEndMsg(r.end);
+    tcSave();
+    if (TC.over) tcFinish();
+    return true;
+}
+function tcAfterBet(p, r) {
+    if (!r || !r.ok) { if (TEST) TC.errs.push('mise refusée : ' + (r && r.why)); return false; }
+    if (TEST && TEST.check) TEST.check(TC, { p, kind: 'bet', r });
+    TC.said[p] = `<span class="bet">${tcStakeName(r.to)} !</span>`;
+    tcSay(`${p === 0 ? 'Tu dis' : `${tcName(p)} dit`} <b>« ${tcStakeName(r.to)} ! »</b> : la donne vaudrait ${r.to} points.`);
+    flashBox(`${p === 0 ? 'Toi' : tcName(p)}<br><b>${tcStakeName(r.to)} !</b><small>la donne vaudrait ${r.to} points</small>`, 1800);
+    if (p === 0 && !tcBots()) tcStat(st => { st.trucs++; });
+    tcSave();
+    return true;
+}
+function tcAfterAnswer(q, r) {
+    if (!r || !r.ok) { if (TEST) TC.errs.push('réponse refusée : ' + (r && r.why)); return false; }
+    if (TEST && TEST.check) TEST.check(TC, { p: q, kind: 'answer', r });
+    if (r.a === 'non') {
+        TC.said[q] = `<span class="no">${tcNo()}</span>`;
+        tcSay(`${q === 0 ? 'Tu réponds' : `${tcName(q)} répond`} <b>« ${tcNo()} »</b> : ${tcTeam(q) === 0 ? 'vous refusez' : 'ils refusent'}, la donne s'arrête.`);
+        flashBox(`${q === 0 ? 'Toi' : tcName(q)}<br><b>${tcNo()}</b><small>${tcTeam(q) === 0 ? 'vous refusez' : 'ils refusent'}</small>`, 1600);
+        tcEndMsg(r.end);
+    } else if (r.a === 'plus') {
+        TC.said[q] = `<span class="bet">${tcStakeName(r.to)} !</span>`;
+        tcSay(`${q === 0 ? 'Tu réponds' : `${tcName(q)} répond`} <b>« ${tcStakeName(r.to)} ! »</b> : ${tcTeam(q) === 0 ? 'vous acceptez' : 'ils acceptent'} et montent à ${r.to}.`);
+        flashBox(`${q === 0 ? 'Toi' : tcName(q)}<br><b>${tcStakeName(r.to)} !</b><small>accepté, et la donne vaudrait ${r.to}</small>`, 1800);
+    } else {
+        TC.said[q] = `<span class="yes">${tcYes()}</span>`;
+        tcSay(`${q === 0 ? 'Tu réponds' : `${tcName(q)} répond`} <b>« ${tcYes()} »</b> : la donne vaut ${TC.stake} points.`);
+        flashBox(`${q === 0 ? 'Toi' : tcName(q)}<br><b>${tcYes()} !</b><small>la donne vaut ${TC.stake} points</small>`, 1500);
+    }
+    tcSave();
+    if (TC.over) tcFinish();
+    return true;
+}
+// la fin d'une donne, en une phrase
+// Pourquoi les plis ont décidé la donne (et pourquoi on n'a pas joué le 3e pli) — règles de Pagat
+function tcWhyPlis(R) {
+    const res = R.res || [], qui = t => (t === 0 ? 'vous' : 'eux'), n = res.length;
+    if (!n || res.some(x => x === undefined)) return '';
+    const nuls = res.map((x, i) => (x < 0 ? i + 1 : 0)).filter(Boolean);
+    const gagnes = t => res.filter(x => x === t).length;
+    if (!nuls.length) return gagnes(R.team) >= 2 && n === 2 ? `Deux plis gagnés par ${qui(R.team)} : la donne est finie, le 3e pli ne se joue pas.` : n === 3 ? `Un pli chacun : le 3e pli a décidé.` : '';
+    if (nuls.length === 3) return 'Les trois plis sont nuls : la donne va à l\'équipe de la mano.';
+    const first = res.findIndex(x => x >= 0);
+    // pourquoi le pli est nul : les deux cartes les plus fortes sont égales, une de chaque équipe
+    const T0 = (R.tricks || [])[nuls[0] - 1], top = T0 ? T0.cards.filter(x => tcForce(x.c) === T0.f) : [];
+    const qui1 = x => { const r = tcRk(x.c.n), f = ['Sota', 'Dame'].includes(r), nm = tcName(x.p);
+        return x.p === 0 ? `${f ? 'ta' : 'ton'} ${r}` : `${r === 'As' ? "l'" : f ? 'la ' : 'le '}${r} ${/^[AEIOUÉ]/i.test(nm) ? "d'" : 'de '}${nm}`; };
+    const egal = top.length >= 2 ? ` (${top.map(qui1).join(' et ')} sont en tête, à égalité, une carte de chaque équipe)` : '';
+    if (nuls.length === 2) return `Deux plis nuls : le pli ${first + 1} a décidé.`;
+    if (n === 2) return `Le pli ${nuls[0]} est nul${egal}. C'est donc l'autre pli (le pli ${first + 1}, gagné par ${qui(res[first])}) qui décide. Le 3e pli ne pouvait plus rien changer, on ne le joue pas.`;
+    return `Le pli ${nuls[0]} est nul${egal}. C'est donc le premier pli gagné (le pli ${first + 1}, par ${qui(res[first])}) qui décide.`;
+}
+function tcEndMsg(R) {
+    const nous = R.team === 0;
+    if (R.why === 'envido') tcSay(`<b>${nous ? 'Vous atteignez' : 'Ils atteignent'} ${TC.target} points avec l'envido.</b>`);
+    else if (R.why === 'refus') tcSay(`<b>${nous ? 'Vous marquez' : 'Ils marquent'} ${R.pts} point${R.pts > 1 ? 's' : ''}</b> (mise refusée).`);
+    else if (R.why === 'onze') tcSay(`<b>${nous ? 'Vous marquez' : 'Ils marquent'} 1 point</b> : l'équipe à ${TC.target - 1} a passé.`);
+    else tcSay(`<b>${nous ? 'Vous gagnez' : 'Ils gagnent'} la donne : ${R.pts} point${R.pts > 1 ? 's' : ''}.</b> ${tcWhyPlis(R)}`);
+}
+function tcFinish() { tcRender(); tcMsgH(tcLog()); setTimeout(tcShowResult, TEST && !TEST.realtime ? 0 : 1500); }
+// --- L'ordinateur ---
+async function tcAiTurn() {
+    if (TC.aiRunning || !tcCanAct() || TC.pending || TC.phase !== 'play' || tcIsHuman(TC.turn)) return;
+    const p = TC.turn, gen = TC.gen;
+    TC.aiRunning = TC.busy = true;
+    tcRender();
+    let next = true;
+    try {
+        await tcWait(!TC.trick.length && TC.lastTrick ? tcSpeed() * 1.6 : tcSpeed());
+        if (HALTED || !TC.active || TC.over || gen !== TC.gen || TC.turn !== p || TC.pending) next = false;
+        else if (typeof toAiEnv === 'function' && toAiEnv(p)) { /* (Truco : l'envido, au premier tour) */ }
+        else {
+            const E = TC.hands[p].length > 1 || tcCanBet(p) ? tcEval(p) : null;
+            TC.aiRunning = TC.busy = false;
+            if (tcAiWantsBet(p, E && E.p)) tcAfterBet(p, tcBet(p));
+            else {
+                const c = TC.hands[p].length === 1 ? TC.hands[p][0] : TEST && TEST.tcRandom && TEST.tcRandom[tcTeam(p)] ? tcAiCard(p) : E.card;
+                tcAfterPlay(p, tcPlay(p, c.id));
+            }
+        }
+    } finally { TC.aiRunning = TC.busy = false; }
+    if (next) tcKick();
+}
+async function tcAiAnswerTurn() {
+    if (TC.aiRunning || !tcCanAct() || !TC.pending) return;
+    const B = TC.pending, q = tcAnswerer(B), gen = TC.gen;
+    if (tcIsHuman(q)) return;
+    TC.aiRunning = TC.busy = true;
+    let ok = true;
+    try {
+        await tcWait(tcSpeed() * 1.3);
+        if (HALTED || !TC.active || TC.over || gen !== TC.gen || TC.pending !== B) ok = false;
+        else if (typeof toAiEnvFirst === 'function' && toAiEnvFirst(q)) { /* (Truco : l'envido d'abord) */ }
+        else {
+            const a = tcAiAnswer(q);
+            TC.aiRunning = TC.busy = false;
+            tcAfterAnswer(q, tcAnswer(q, a));
+        }
+    } finally { TC.aiRunning = TC.busy = false; }
+    if (ok) tcKick();
+}
+async function tcAiOnzeTurn() {
+    if (TC.aiRunning || !tcCanAct() || TC.phase !== 'onze') return;
+    const O = TC.onze, gen = TC.gen;
+    TC.aiRunning = TC.busy = true;
+    let ok = true;
+    try {
+        await tcWait(tcSpeed() * 1.4);
+        if (HALTED || !TC.active || TC.over || gen !== TC.gen || TC.phase !== 'onze') ok = false;
+        else {
+            const play = tcAiOnze(O.team);
+            TC.aiRunning = TC.busy = false;
+            tcAfterOnze(O.team, tcOnze(play), play);
+        }
+    } finally { TC.aiRunning = TC.busy = false; }
+    if (ok) tcKick();
+}
+function tcAfterOnze(team, r, play) {
+    if (!r || !r.ok) return;
+    const nous = team === 0;
+    tcSay(play ? `<b>${nous ? 'Vous jouez' : 'Ils jouent'} la donne</b> (règle des 11) : elle vaut 3 points, sans mises.` : `<b>${nous ? 'Vous passez' : 'Ils passent'}</b> (règle des 11).`);
+    flashBox(`${nous ? 'Vous' : 'Eux'}, à ${TC.target - 1}<br><b>${play ? 'On joue !' : 'On passe'}</b><small>${play ? 'la donne vaut 3 points' : (nous ? 'eux' : 'vous') + ' +1'}</small>`, 1800);
+    if (r.end) tcEndMsg(r.end);
+    tcSave();
+    if (TC.over) tcFinish();
+}
+// --- Tes coups ---
+function tcSelMsg() {
+    if (!tcHumanTurn()) return;
+    if (!TC.sel) { tcPrompt(); return; }
+    const c = TC.hands[0].find(x => x.id === TC.sel), b = tcBest(TC.trick), f = tcForce(c);
+    let t = `<b>${ucf(tcNom(c))}</b> : force ${f}. `;
+    if (b) {
+        const partnerLeads = b.p === 2;
+        t += f < b.f ? (partnerLeads ? 'Elle passerait au-dessus de ton partenaire (qui mène déjà).' : 'Elle prend la tête du pli.')
+            : f === b.f ? (b.team === 0 ? 'Elle est égale à la carte de ton partenaire : le pli reste à vous.' : 'Elle est égale à la meilleure carte : le pli serait nul.')
+            : (partnerLeads ? 'Ton partenaire mène : tu peux jouer petit.' : 'Elle est trop faible pour prendre le pli.');
+    }
+    tcMsgH(t + ' Touche « Jouer ».');
+}
+function tcToggleSel(id) { if (!tcHumanTurn()) return; TC.sel = TC.sel === id ? null : id; tcRender(); tcSelMsg(); }
+function tcHumanPlay() {
+    if (!tcHumanTurn() || !TC.sel) return;
+    const r = tcPlay(0, TC.sel);
+    if (!r.ok) { tcMsgH(r.why, true); return; }
+    TC.sel = null;
+    tcAfterPlay(0, r);
+    tcKick();
+}
+function tcHumanBet() {
+    if (!tcHumanTurn() || !tcCanBet(0)) return;
+    tcAfterBet(0, tcBet(0));
+    tcKick();
+}
+function tcHumanAnswer(a) {
+    if (!tcCanAct() || !TC.pending || !tcIsHuman(tcAnswerer(TC.pending))) return;
+    tcAfterAnswer(0, tcAnswer(0, a));
+    tcKick();
+}
+function tcHumanOnze(play) {
+    if (!tcCanAct() || TC.phase !== 'onze' || TC.onze.team !== 0) return;
+    tcAfterOnze(0, tcOnze(play), play);
+    tcKick();
+}
+function tcHint() {
+    if (!tcCanAct()) return;
+    const pc = x => Math.round(x * 100) + ' %';
+    if (TC.phase === 'onze' && TC.onze.team === 0) {
+        const P = tcEval(0).p;
+        hintBox(`<p>Avec ta main, ton équipe gagne la donne environ <b>${pc(P)}</b> du temps.</p><p>${P >= 0.45 ? '<b>Joue</b> : la donne vaut 3 points.' : '<b>Passe</b> : jouer et perdre leur donnerait 3 points.'}</p>`);
+        return;
+    }
+    if (typeof toHint === 'function' && toHint()) return;
+    if (TC.pending && tcIsHuman(tcAnswerer(TC.pending))) {
+        const a = tcAiAnswer(0), P = tcEval(0).p, B = TC.pending;
+        hintBox(`<p>Avec ta main (et ce que tu sais des autres), vous gagnez la donne environ <b>${pc(P)}</b> du temps.</p>` +
+            `<p><b>${a === 'non' ? tcNo() : a === 'plus' ? tcStakeName(B.to + 1) + ' !' : tcYes() + ' !'}</b> : ${a === 'non' ? `refuser coûte ${B.from} point${B.from > 1 ? 's' : ''}, perdre en acceptant en coûterait ${B.to}.` : a === 'plus' ? 'tu as de quoi monter encore.' : `accepter rapporte ${B.to} si vous gagnez.`}</p>` +
+            '<p style="font-size:12.5px;color:#666">Attention : celui qui mise a souvent de bonnes cartes… ou il bluffe.</p>');
+        return;
+    }
+    if (!tcHumanTurn()) return;
+    const E = tcEval(0);
+    TC.sel = E.card.id; tcRender();
+    const bet = tcCanBet(0) && E.p >= (TC.stake === 1 ? 0.76 : 0.83);
+    hintBox(`<p>Joue <b>${tcNom(E.card)}</b> (je l'ai choisie pour toi).</p><p>Avec cette carte, vous gagnez la donne environ <b>${pc(E.p)}</b> du temps.</p>` +
+        (tcCanBet(0) ? `<p>${bet ? `<b>Dis « ${tcStakeName(TC.stake + 1)} ! »</b> : tes chances sont bonnes.` : `Pas de « ${tcStakeName(TC.stake + 1)} » pour l'instant (sauf pour bluffer…).`}</p>` : '') +
+        (typeof toHintEnv === 'function' && TC.v === 'arg' ? toHintEnv() : ''));
+    tcSelMsg();
+}
+// --- Les signes ---
+const tcSignTxt = (p, ks) => ks.map(k => `${p === 0 ? tcSignTab()[k].geste0 : tcSignTab()[k].geste} ${tcSignTab()[k].emo} (<i>${tcSignTab()[k].sens}</i>)`).join(', ');
+function tcAiSigns() {
+    if (!TC.signes) return;
+    const parts = [];
+    for (const p of [2, 1, 3]) {
+        if (tcIsHuman(p)) continue;
+        const e = tcMakeSigns(p, tcSignsOf(TC.hands[p]), true);
+        if (!e || tcBots()) continue;
+        if (p === 2) parts.push(`${tcName(2)} te fait signe : il ${tcSignTxt(2, e.k)}`);
+        else if (e.seen[0]) parts.push(`tu as surpris ${tcName(p)} : il ${tcSignTxt(p, e.k)} !`);
+    }
+    if (tcBots()) tcMakeSigns(0, tcSignsOf(TC.hands[0]), true);
+    if (parts.length) { const t = parts.join(' ; '); tcSay('👀 ' + ucf(t) + (t.endsWith('!') ? '' : '.')); }
+}
+async function tcHumanSigns() {
+    if (!TC.signes || TC.over || TC.signs.some(e => e.p === 0)) return;
+    const ks = tcSignsOf(TC.hands[0]), tab = tcSignTab();
+    const v = await modal(`<h3>Faire tes signes à ${tcName(2)}</h3>
+        <p>Ici, les signes disent toujours la vérité sur ta main. Coche ceux que tu veux faire :</p>
+        <div class="musigs">${ks.map((k, i) => `<label><input type="checkbox" data-sig="${i}" checked> <span class="e">${tab[k].emo}</span> Tu ${tab[k].geste0} : <b>${tab[k].sens}</b></label>`).join('')}</div>
+        <p style="font-size:12px;color:#777">Attention : ${tcName(1)} et ${tcName(3)} peuvent te surprendre (une fois sur 4), et en profiter.</p>`,
+        [{ label: 'Faire ces signes', value: 'ok' }, { label: 'Annuler', value: 'no', sec: true }], 2);
+    if (v !== 'ok') return;
+    const chosen = [...$('box2').querySelectorAll('[data-sig]')].filter(x => x.checked).map(x => ks[+x.dataset.sig]);
+    if (!chosen.length || TC.over || TC.signs.some(e => e.p === 0)) return;
+    const e = tcMakeSigns(0, chosen, false);
+    tcSay(`👀 Tu ${tcSignTxt(0, chosen)}.` + (e.seen[1] ? ` <b>Aïe : ${tcName(Math.random() < 0.5 ? 1 : 3)} t'a vu faire !</b>` : ' Personne d\'autre n\'a rien vu.'));
+    tcSave(); tcRender(); tcPrompt();
+}
+// --- Fin de donne, fin de partie ---
+async function tcShowResult() {
+    const R = TC.result;
+    if (!R) return;
+    if (tcBots()) {
+        hook(TC.v === 'arg' ? 'onTrucoDonne' : 'onTrucDonne', R, TC);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (TC.matchOver) tcNewMatch(); else if (TC.partieOver) tcNewPartie(); else tcNewDonne(); } }, 0);
+        return;
+    }
+    const nous = R.team === 0;
+    const why = R.why === 'refus' ? `${nous ? 'Ils ont refusé' : 'Vous avez refusé'} « ${tcStakeName(R.bets.length ? R.bets[R.bets.length - 1].to : 2)} »`
+        : R.why === 'onze' ? `${nous ? 'Ils ont passé' : 'Vous avez passé'} (règle des ${TC.target - 1})` : R.why === 'envido' ? `${nous ? 'Vous gagnez' : 'Ils gagnent'} avec l'envido` : `${nous ? 'Vous gagnez' : 'Ils gagnent'} les plis`;
+    const plis = R.tricks.length ? `<table class="sheet"><tr><th>Pli</th>${[0, 3, 2, 1].map(p => `<th class="t${tcTeam(p)}">${p === 0 ? 'Toi' : tcName(p)}</th>`).join('')}<th></th></tr>` +
+        R.tricks.map((T, i) => `<tr><td>${i + 1}</td>${[0, 3, 2, 1].map(p => { const x = T.cards.find(y => y.p === p); return `<td${x && x.p === T.winner ? ' style="font-weight:800;color:#c62828"' : ''}>${x ? tcCardH(x.c, 'tcx') : ''}</td>`; }).join('')}<td>${T.team < 0 ? 'nul' : T.team === 0 ? 'vous' : 'eux'}</td></tr>`).join('') + '</table>'
+        : '<p class="tcleft">Aucun pli joué.</p>';
+    const pourquoi = R.why === 'plis' ? tcWhyPlis(R) : '';
+    // les 3 cartes de chacun (en pâle : celles qui n'ont pas été jouées) ; au Truco, les points d'envido
+    const arg = TC.v === 'arg' && typeof tcEnvVal === 'function', joue = new Set(R.tricks.flatMap(T => T.cards.map(x => x.c.id)));
+    const mains = R.orig ? `<table class="sheet tcmains"><tr><th></th><th>Les cartes de chacun</th>${arg ? '<th>Envido</th>' : ''}</tr>` +
+        [0, 3, 2, 1].map(p => `<tr><td class="t${tcTeam(p)}">${p === 0 ? 'Toi' : tcName(p)}${p === R.dealer ? ' <small>· donne</small>' : ''}</td>` +
+            `<td>${tcSort(R.orig[p].slice()).map(c => tcCardH(c, 'tcx' + (joue.size && !joue.has(c.id) ? ' tcnp' : ''))).join('')}</td>${arg ? `<td>${tcEnvVal(R.orig[p])}</td>` : ''}</tr>`).join('') +
+        `</table>${joue.size && R.orig.some(H => H.some(c => !joue.has(c.id))) ? '<p class="tcleft" style="margin-top:0"><small>En pâle : les cartes qui n\'ont pas été jouées.</small></p>' : ''}` : '';
+    // le but de la partie, et ce qui manque à chaque équipe
+    const manque = t => { const m = TC.target - TC.scores[t]; return `il ${t === 0 ? 'vous' : 'leur'} ${t === 0 ? 'manque' : 'en manque'} ${m} point${m > 1 ? 's' : ''}`; };
+    const but = TC.partieOver ? '' : `<p class="tcleft">🎯 Partie en <b>${TC.target} points</b> : ${manque(0)}, ${manque(1)}.</p>`;
+    const extra = typeof toResultExtra === 'function' ? toResultExtra(R) : '';
+    const rows = TC.history.slice(-12).map(h => `<tr><td>Donne ${h.donne}</td><td>${h.team === 0 ? h.pts : ''}${h.extra && h.extra[0] ? ` <small>+${h.extra[0]} env.</small>` : ''}</td><td>${h.team === 1 ? h.pts : ''}${h.extra && h.extra[1] ? ` <small>+${h.extra[1]} env.</small>` : ''}</td></tr>`).join('');
+    const sheet = `<table class="sheet"><tr><th></th><th class="t0">Vous</th><th class="t1">Eux</th></tr>${rows}<tr><td><b>Total</b> <small>(en ${TC.target})</small></td><td><b>${TC.scores[0]}</b></td><td><b>${TC.scores[1]}</b></td></tr></table>`;
+    let fin = '', btns;
+    if (TC.partieOver) {
+        const w = R.gameWinner;
+        fin = `<div class="winner t${w}">${w === 0 ? `Vous gagnez la partie, ${TC.scores[0]} à ${TC.scores[1]} !` : `Ils gagnent la partie, ${TC.scores[1]} à ${TC.scores[0]}.`}</div>` +
+            (TC.match > 1 ? `<p class="tcleft">Parties : vous ${TC.games[0]} – ${TC.games[1]} eux${TC.matchOver ? ` : ${TC.games[0] > TC.games[1] ? 'vous gagnez le match !' : 'ils gagnent le match.'}` : ' (match en 2 parties gagnantes).'}</p>` : '');
+        btns = TC.matchOver ? [{ label: 'Nouvelle partie', value: 'newm' }] : [{ label: 'Partie suivante', value: 'newp' }];
+        btns.push({ label: '🏠 Écran de départ', value: 'home', sec: true });
+    } else btns = [{ label: 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    const v = await modal(`<div class="endgame"><div class="trophy">${nous ? '🏆' : '🃏'}</div><h3>Donne ${R.donne} terminée</h3>
+        <div class="winner t${R.team}">${why}${R.why === 'envido' ? '' : ` : ${nous ? 'vous marquez' : 'ils marquent'} ${R.pts} point${R.pts > 1 ? 's' : ''}`}.</div>${extra}${plis}${pourquoi ? `<p class="tcleft" style="font-size:13px">${pourquoi}</p>` : ''}${mains}${fin}${sheet}${but}
+        ${TC.partieOver ? '' : `<div class="next">${TC.dealer === 0 ? 'Tu donnes' : `${tcName(TC.dealer)} donne`} ; ${tcMano() === 0 ? 'tu es mano (tu entames)' : `${tcName(tcMano())} entame`}.</div>`}</div>`, btns, 2);
+    if (v === 'next') tcNewDonne();
+    else if (v === 'newp') tcNewPartie();
+    else if (v === 'newm') tcNewMatch();
+    else { tcSave(); location.reload(); }
+}
+function tcNewDonne(seed) {
+    TC.gen++;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (++TC.deals);
+    tcNewDeal(seed);
+    TC.log = []; TC.journal = [];
+    tcSay(`Donne ${TC.donne + 1} : ${TC.dealer === 0 ? 'tu donnes' : `${tcName(TC.dealer)} donne`}, 3 cartes chacun ; ${tcMano() === 0 ? 'tu es mano : tu entames' : `${tcName(tcMano())} entame`}.`);
+    if (TC.phase === 'onze') tcSay(`<b>Règle des ${TC.target - 1}</b> : ${TC.onze.team === 0 ? 'vous êtes' : 'ils sont'} à ${TC.target - 1}, ${TC.onze.team === 0 ? 'vous choisissez' : 'ils choisissent'} de jouer (3 points) ou de passer.`);
+    if (TC.noBet && TC.phase === 'play') tcSay(`Les deux équipes sont à ${TC.target - 1} : on joue sans mises, la donne décide de la partie.`);
+    tcAiSigns();
+    tcSave();
+    tcKick();
+}
+function tcNewPartie() {
+    Object.assign(TC, { scores: [0, 0], donne: 0, history: [], partieOver: false });
+    tcNewDonne();
+}
+function tcNewMatch() {
+    // qui commence : tirage au sort (commun/tirage.js), avec la force des cartes du jeu
+    const arg = TC.v === 'arg';
+    tirageAuSort(Object.assign(tirEs([1, 2, 3, 4, 5, 6, 7, 10, 11, 12], { force: c => -(arg ? (TC_BRAVAS[c.v + c.s] || TC_ARG[c.v]) : TC_CAT[c.v]) }), {
+        jeu: arg ? 'truco' : 'truc', n: 4, nom: tcName, suivant: tcNext,
+        note: arg ? 'La force des cartes est celle du Truco : l\'As d\'espadas est la plus forte, puis l\'As de bastos, le 7 d\'espadas…' : 'La force des cartes est celle du Truc : le 3 est la plus forte, puis le 2, l\'As, le Roi…',
+        defaut: () => (TEST && TEST.tcDealer !== undefined ? TEST.tcDealer : Math.floor(Math.random() * 4)),
+    }), d => {
+        Object.assign(TC, { games: [0, 0], matchOver: false, dealer: d });
+        tcNewPartie();
+    });
+}
+async function tcMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="jr">📜 La donne<small>Tout ce qui s'est passé depuis le début de la donne</small></button>
+        <button data-v="stats">📊 Statistiques<small>Parties, donnes, mises</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'jr') modal(`<h3>📜 La donne ${TC.donne + (TC.over ? 0 : 1)}</h3><div class="tcjr">${(TC.journal || []).map(t => `<div>${t}</div>`).join('') || '<div>Rien encore.</div>'}</div>`, [{ label: 'Fermer', value: 1 }], 2);
+    else if (v === 'stats') {
+        const s = tcStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du ${TC.v === 'arg' ? 'Truco' : 'Truc'}</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Parties finies</td><td>${s.parties}</td><td></td></tr><tr><td>Gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.parties)}</td></tr>
+            <tr><td>Donnes jouées</td><td>${s.donnes}</td><td></td></tr><tr><td>Donnes gagnées par vous</td><td>${s.donnesGagnees}</td><td>${pc(s.donnesGagnees, s.donnes)}</td></tr>
+            <tr><td>Tes mises (« ${tcStakeName(2)} », « ${tcStakeName(3)} »…)</td><td>${s.trucs}</td><td></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les points repartent à 0 ?')) tcNewMatch(); }
+    else if (v === 'home') { tcSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function tcStart(opts) {
+    TC.active = true;
+    $('truc').hidden = false;
+    TC.errs = [];
+    TC.v = opts.v === 'arg' ? 'arg' : 'cat';
+    $('truc').classList.toggle('arg', TC.v === 'arg');
+    const sv = opts.resume ? loadJSON(tcSaveKey(), null) : null;
+    if (sv && sv.hands) {
+        Object.assign(TC, sv, { busy: false, aiRunning: false, sel: null });
+        tcRender();
+        if (TC.over) { tcShowResult(); return; }
+        tcSay('Partie reprise.');
+        tcKick();
+        return;
+    }
+    TC.target = TC.v === 'arg' ? ([15, 30].includes(+opts.target) ? +opts.target : 30) : ([12, 24].includes(+opts.target) ? +opts.target : 12);
+    TC.match = opts.match === 2 ? 2 : 1;
+    TC.es = opts.es !== false;
+    TC.signes = opts.signes !== false;
+    if (TC.v === 'arg' && typeof toStartHook === 'function') toStartHook(opts);
+    tcNewMatch();
+}
+
+// --- Les règles du Truc catalan (celles du Truco sont dans truco/) ---
+function tcRulesHTML() {
+    if (TC.v === 'arg' && typeof toRulesHTML === 'function') return toRulesHTML();
+    const mini = c => tcCardH(c, 'tcx');
+    const C = (n, s) => ({ n, s, id: n + s });
+    const ordre = [3, 2, 1, 12, 11, 10, 7, 6, 5, 4].map((n, i) => `<tr><td><b>${i + 1}</b></td><td>${n === 1 ? 'les As' : n >= 10 ? 'les ' + (TC.es ? { 10: 'Sotas', 11: 'Cavalls', 12: 'Reis' } : { 10: 'Valets', 11: 'Dames', 12: 'Rois' })[n] : 'les ' + n}</td><td>${TC_SUITS.map(s => mini(C(n, s))).join('')}</td></tr>`).join('');
+    const tab = TC_SIGNS_CAT, sig = Object.keys(tab).map(k => `<tr><td>${tab[k].emo}</td><td>${ucf(tab[k].sens)}</td><td>${ucf(tab[k].geste)}</td></tr>`).join('');
+    const lex = [['Truc !', '« truc »', 'je monte la donne à 2 points'], ['Retruc !', '« retruc »', 'je remonte à 3 (seulement l\'équipe qui a accepté le truc)'],
+                 ['Vull', '« je veux »', 'j\'accepte la mise'], ['No vull', '« je ne veux pas »', 'je refuse : la donne s\'arrête'],
+                 ['Mà (mano)', '« la main »', 'le joueur à droite du donneur : il entame, et son équipe gagne quand tous les plis sont nuls'],
+                 ['Parda', '« nul »', 'deux cartes égales en tête, une de chaque équipe'], ['Oros, copes, espases, bastos', 'deniers, coupes, épées, bâtons', 'les quatre couleurs (elles ne comptent pas)'],
+                 ['Sota, Cavall, Rei', 'Valet, Cavalier, Roi', 'les figures (10, 11, 12)']];
+    return `<h3>Règles : Truc</h3>${originHTML('truc')}
+    <h4>Le but</h4>
+    <p>Toi et Nord contre Ouest et Est. Chaque donne se joue en <b>3 plis</b> au plus : l'équipe qui en gagne <b>deux</b> gagne la donne. La donne vaut 1 point, ou plus si on a misé (« truc », « retruc »). La première équipe à <b>${TC.target} points</b> gagne la partie${TC.match > 1 ? ' ; le match se joue en 2 parties gagnantes' : ''}.</p>
+    <h4>Les cartes</h4>
+    <p>40 cartes espagnoles : oros, copes, espases, bastos ; 1 à 7, Sota (10), Cavall (11), Rei (12). <b>La couleur ne compte pas</b>. Le numéro en bas à gauche de chaque carte est sa <b>force</b> : 1 est la plus forte.</p>
+    <table class="sheet tcordre"><tr><th>Force</th><th>Cartes</th><th></th></tr>${ordre}</table>
+    <h4>Une donne</h4><ol style="padding-left:20px;margin:4px 0">
+        <li>Le donneur donne <b>3 cartes</b> à chacun, une par une, en commençant par le joueur à sa droite. On joue dans le sens inverse des aiguilles d'une montre.</li>
+        <li>Le joueur à droite du donneur (la « mà ») entame. On joue <b>n'importe quelle carte</b> : pas besoin de suivre la couleur.</li>
+        <li><b>La carte la plus forte gagne le pli</b>, et son joueur entame le suivant.</li>
+        <li class="rappel">Deux cartes égales en tête, <b>une de chaque équipe</b> : le pli est <b>nul</b>, et celui qui a entamé rejoue. (Deux cartes égales de la même équipe : le pli est pour elle.)</li>
+        <li>Avec un pli nul, c'est l'équipe qui gagne l'autre pli (ou le premier des deux autres) qui gagne la donne ; si tout est nul, c'est l'équipe de la mà. Dès que la donne est décidée, on s'arrête : les cartes qui restent ne sont pas montrées. <i>Exemple : pli 1 gagné par eux, pli 2 nul → ils gagnent la donne ; le 3e pli ne se joue pas, il ne pourrait rien changer (même gagné par vous, ce serait un pli chacun et un nul, et le premier pli gagné décide).</i></li>
+        <li>La donne passe à droite.</li></ol>
+    <h4>Les mises</h4><ul>
+        <li>À ton tour, avant de jouer ta carte, tu peux dire <b>« Truc ! »</b> : la donne vaudra 2 points. L'autre équipe répond <b>« Vull »</b> (elle accepte), <b>« No vull »</b> (elle refuse : la donne s'arrête et ton équipe marque 1 point), ou <b>« Retruc ! »</b> (elle accepte et monte à 3).</li>
+        <li>Seule l'équipe qui a accepté le truc peut dire « Retruc ! » ensuite (à son tour, avant de jouer). Refuser un retruc donne 2 points à l'autre équipe.</li>
+        <li>La mise vaut pour <b>toute la donne</b> (les 3 plis), pas pour un seul pli : l'équipe qui gagne la donne marque ce que vaut la donne à la fin.</li>
+        <li>On peut miser à n'importe quel pli, avec de bonnes cartes… ou pour bluffer !</li></ul>
+    <h4>La règle des ${TC.target - 1}</h4>
+    <p>Quand une équipe est à ${TC.target - 1} points, elle regarde ses cartes et choisit : <b>jouer</b> la donne (elle vaut alors 3 points, sans mises) ou <b>passer</b> (l'autre équipe marque 1 point). Si les deux équipes sont à ${TC.target - 1}, on joue sans mises et la donne décide de la partie.</p>
+    ${TC.signes ? `<h4>Les signes</h4>
+    <p>Au Truc, on a le droit de parler et de se faire des signes pour montrer ses cartes à son partenaire (dans la vraie vie, on peut aussi mentir !). Ici, les signes disent la vérité. Ceux de ${tcName(2)} s'affichent dans sa case ; les tiens se font avec le bouton 😉 en haut. Une fois sur 4, l'autre équipe surprend des signes, et en profite.</p>
+    <table class="sheet tcordre"><tr><th></th><th>Carte</th><th>Le signe</th></tr>${sig}</table>` : ''}
+    <h4>Conseils</h4><ul>
+        <li>Avec deux grosses cartes (3, 2, As), un « Truc ! » rapporte souvent 2 points… ou 1 point tout de suite si l'autre équipe refuse.</li>
+        <li>Après un premier pli gagné, une seule bonne carte suffit souvent : pense à miser.</li>
+        <li>Celui qui mise a souvent de bonnes cartes. Mais un bluff de temps en temps rend vos vraies mises plus payantes.</li>
+        <li>L'équipe qui est derrière au score peut prendre plus de risques.</li></ul>
+    <h4>Les mots du Truc</h4>
+    <table class="sheet mulex"><tr><th>On dit</th><th>Ça veut dire</th><th>Et alors ?</th></tr>${lex.map(([a, b, c]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join('')}</table>
+    <p class="tcleft">Non programmé : la donne « à une carte » (quand le joueur à gauche du donneur tape le paquet au lieu de couper) ; le Truc du Roussillon et du Pays basque, qui se joue avec 32 cartes et des mises sans limite.</p>
+    <h4>Sur cet écran</h4><ul>
+        <li>En haut, ce que vaut la donne et les plis faits (bleu : vous, orange : eux, gris : nul). Dans la case de chaque joueur : ses cartes, ses plis, ses signes (s'ils ont été vus) et ce qu'il vient de dire.</li>
+        <li>Touche une carte pour la choisir (elle monte), puis « Jouer ». Avant de jouer, le bouton « Truc ! » (ou « Retruc ! ») fait monter la donne.</li>
+        <li>Quand l'autre équipe mise, trois boutons : « Vull », « No vull » et, si c'est possible, « Retruc ! ». Le 💡 te donne tes chances.</li>
+        <li>☰ › La donne : tout ce qui s'est passé depuis le début de la donne.</li></ul>`;
+}
+
+// --- Les touches ---
+$('tc-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el && el.dataset.id) tcToggleSel(el.dataset.id); });
+$('tc-acts').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const a = b.dataset.act;
+    if (a === 'play') tcHumanPlay();
+    else if (a === 'bet') tcHumanBet();
+    else if (a === 'oui' || a === 'non' || a === 'plus') tcHumanAnswer(a);
+    else if (a === 'onze1' || a === 'onze0') tcHumanOnze(a === 'onze1');
+    else if (typeof toActClick === 'function') toActClick(a);
+});
+$('tc-sig').addEventListener('click', tcHumanSigns);
+$('tc-hint').addEventListener('click', tcHint);
+$('tc-rules').addEventListener('click', () => showHelp(tcRulesHTML()));
+$('tc-menu').addEventListener('click', tcMenu);
+window.addEventListener('resize', () => { if (TC.active) tcRender(); });
+document.addEventListener('visibilitychange', () => { if (TC.active) tcSave(); });
+window.truc = { TC, tcPlay, tcBet, tcAnswer, tcAiCard, tcEval, tcForce, tcBest, tcDecide, tcRender, tcToggleSel, tcHumanPlay, tcNewDonne, tcNewPartie, tcSolve };
+// Truc : sa carte d'identité (nom, famille, origine…), ses réglages, et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'truc',
+    pays: 'Espagne (Catalogne, Valence), France (Roussillon)',
+    nom: 'Truc',
+    famille: 'bluff',
+    sous: 'à 4, par équipes, bluff',
+    desc: 'Le vieux jeu de bluff de Catalogne et du Roussillon : 3 cartes chacun, 3 plis au plus, et des mises en criant « Truc ! », « Retruc ! ». La couleur ne compte pas ; les partenaires se font des signes.',
+    origine: `Le Truc se joue en Catalogne, au Pays valencien et aux Baléares depuis le XV<sup>e</sup> siècle au moins (on le trouve dans des textes de Valence en 1416). Il a passé les Pyrénées (Roussillon, Pays basque, Poitou, Sarthe : truc, truka, tru, trut) et les mers : c'est l'ancêtre du Truco d'Argentine et d'Uruguay. Les règles suivies ici sont celles du Truc catalan, d'après Pagat. On y parle catalan : <i>Truc !</i>, <i>Retruc !</i>, <i>Vull</i> (je veux), <i>No vull</i>.`,
+    actif: () => TC.active && TC.v === 'cat',
+    enregistrer: () => tcSave(),
+    partie: () => { const s = loadJSON('truc_game', null); return s && s.hands && !(s.over && s.matchOver) ? s : null; },
+    reprise: s => `Reprendre le Truc · donne ${s.donne + (s.over ? 0 : 1)} · Vous ${s.scores[0]} – ${s.scores[1]} Eux`,
+    enregistree: s => `Truc enregistré : vous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>, donne ${s.donne + (s.over ? 0 : 1)}.`,
+    reprendre: () => tcStart({ v: 'cat', resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Truc : la partie', cle: 'tcBut', choix: [[12, '12 points<br><small style="font-weight:500">règle de Pagat</small>'], [24, '24 points']], defaut: 12 },
+            TON_NOM,
+            { titre: 'Le match', cle: 'tcMatch', choix: [[1, 'Une partie'], [2, '2 parties gagnantes']], defaut: 1 },
+            { titre: 'Les signes entre partenaires', cle: 'tcSig', choix: [[true, 'Avec les signes'], [false, 'Sans']], defaut: true },
+            { titre: 'Cartes', cle: 'tcEs', choix: [[true, 'Espagnoles'], [false, 'Françaises']], defaut: true },
+            VITESSE,
+        ],
+        texte: o => `Toi et ton partenaire (Nord) contre Ouest et Est, 3 cartes chacun. La couleur ne compte pas : 3 › 2 › As › Rei… L'équipe qui gagne 2 plis gagne la donne ; « Truc ! » la fait valoir 2 points, « Retruc ! » 3. ` +
+            `Partie en ${o.tcBut} points${o.tcMatch > 1 ? ', match en 2 parties gagnantes' : ''}.` +
+            (() => { const s = loadJSON('truc_stats', null); return s && s.parties ? `<br><small>Parties : ${s.gagnees} gagnée${s.gagnees > 1 ? 's' : ''} sur ${s.parties}.</small>` : ''; })(),
+    }],
+    lancer: o => tcStart({ v: 'cat', target: o.tcBut, match: o.tcMatch, es: o.tcEs, signes: o.tcSig }),
+    regles: o => avecTemp(TC, { v: 'cat', target: o.tcBut, match: o.tcMatch, es: o.tcEs, signes: o.tcSig }, tcRulesHTML),
+    test: T => tcStart({ v: 'cat', target: T.target || 12, match: T.match || 1, es: T.es !== false, signes: T.signes !== false }),
+});
+// =====================================================================
+// TRUCO (Argentine, Uruguay) — règles de Pagat (pagat.com/put/truco_ar.html). Le jeu se joue avec le moteur du Truc (truc/), TC.v = 'arg' :
+// cartes « bravas » (As d'espadas, As de bastos, 7 d'espadas, 7 d'oros), truco / retruco / vale cuatro (2, 3, 4 points), partie en 30 (malas, buenas).
+// Ici : l'ENVIDO. Au premier pli, avant de jouer sa carte (ou en réponse à un truco : « el envido está primero »), on parie sur ses points d'envido :
+// deux cartes de la même couleur : 20 + leurs valeurs (figures 0) ; sinon la plus forte valeur. Envido 2, real envido 3, falta envido : ce qui manque
+// à l'équipe qui mène pour gagner. Refuser : 1 point (ou la mise d'avant). À égalité, le plus proche de la mano gagne. Sans « flor ».
+// Toutes les fonctions to… sont appelées par le moteur du Truc ; elles ne font rien au Truc catalan (TC.v = 'cat').
+// =====================================================================
+const toOn = () => TC.v === 'arg';
+const TO_ENV_NOM = { E: 'Envido', R: 'Real envido', F: 'Falta envido' };
+const TO_ENV_V = { E: 2, R: 3 };
+// les points d'envido de 3 cartes
+function tcEnvVal(H) {
+    const v = c => (c.n >= 10 ? 0 : c.n);
+    let best = -1;
+    for (const s of TC_SUITS) {
+        const cs = H.filter(c => c.s === s).map(v).sort((a, b) => b - a);
+        if (cs.length >= 2) best = Math.max(best, 20 + cs[0] + cs[1]);
+    }
+    return best >= 0 ? best : Math.max(...H.map(v));
+}
+function toNewDealHook() { TC.env = { chain: [], pend: null, done: false, res: null, held: null, shown: {} }; }
+function toStartHook() { TC.flor = false; }
+const toEnvPending = () => toOn() && !!TC.env && !!TC.env.pend;
+const toBetBlocked = () => toEnvPending();
+// ce que rapporte la falta envido : ce qui manque à l'équipe qui mène pour gagner la partie
+const toFalta = () => Math.max(1, TC.target - Math.max(...TC.scores));
+function toChainVal(ch) {
+    if (ch.some(x => x.k === 'F')) return toFalta();
+    return ch.reduce((s, x) => s + TO_ENV_V[x.k], 0);
+}
+const toDeclinedVal = ch => (ch.length <= 1 ? 1 : toChainVal(ch.slice(0, -1)));
+// peut-on appeler l'envido ? au premier pli, avant d'avoir joué sa carte, tant qu'aucun truco n'est accepté
+function toCanEnv(p) {
+    if (!toOn() || !TC.env || TC.env.done || TC.env.pend || TC.over || TC.phase !== 'play') return false;
+    if (TC.tricks.length || TC.trick.some(x => x.p === p) || TC.stake > 1) return false;
+    if (TC.pending) return TC.pending.to === 2 && tcTeam(p) !== TC.pending.team && tcAnswerer(TC.pending) === p;   // « el envido está primero »
+    return TC.turn === p;
+}
+// les relances possibles pendant un envido
+function toEnvCanRaise(k) {
+    const ks = TC.env.chain.map(x => x.k);
+    if (ks.includes('F')) return false;
+    if (k === 'E') return ks.length === 1 && ks[0] === 'E';                     // « envido, envido » (une fois)
+    if (k === 'R') return !ks.includes('R');
+    return k === 'F';
+}
+function toEnvCall(p, k) {
+    const E = TC.env;
+    if (E.pend) { if (tcTeam(p) === E.pend.team || !toEnvCanRaise(k)) return { ok: false, why: 'Tu ne peux pas monter ainsi.' }; }
+    else if (!toCanEnv(p)) return { ok: false, why: 'L\'envido se dit au premier pli, avant de jouer ta carte.' };
+    if (!E.pend && TC.pending) { E.held = TC.pending; TC.pending = null; }       // le truco attend la fin de l'envido
+    E.chain.push({ p, k });
+    E.pend = { p, team: tcTeam(p) };
+    return { ok: true, p, k, raise: E.chain.length > 1 };
+}
+// qui répond : toi si tu es dans l'équipe, sinon l'ordinateur qui joue le premier après celui qui a parlé
+function toEnvAnswerer() {
+    const B = TC.env.pend, t = 1 - B.team;
+    if (t === 0 && tcIsHuman(0)) return 0;
+    let q = tcNext(B.p);
+    while (tcTeam(q) !== t) q = tcNext(q);
+    return q;
+}
+function toEnvAnswer(q, a) {
+    const E = TC.env, B = E.pend;
+    if (!B || tcTeam(q) === B.team) return { ok: false, why: 'Pas d\'envido à qui répondre.' };
+    E.pend = null; E.done = true;
+    let R;
+    if (a === 'no') R = { team: B.team, pts: toDeclinedVal(E.chain), declined: true, chain: E.chain.slice() };
+    else {
+        const vals = [0, 1, 2, 3].map(p => tcEnvVal(TC.orig[p])), max = Math.max(...vals);
+        let q0 = tcMano();
+        while (vals[q0] !== max) q0 = tcNext(q0);                                // à égalité : le plus proche de la mano
+        const team = tcTeam(q0), other = [0, 1, 2, 3].filter(x => tcTeam(x) !== team);
+        const ob = other.reduce((m, x) => (vals[x] > vals[m] ? x : m));
+        R = { team, pts: toChainVal(E.chain), vals, win: q0, lose: ob, chain: E.chain.slice() };
+        E.shown[q0] = vals[q0]; E.shown[ob] = vals[ob];                          // les deux annonces que tout le monde a entendues
+    }
+    E.res = R;
+    TC.scores[R.team] += R.pts;
+    if (E.held) { TC.pending = E.held; E.held = null; }
+    if (TC.scores[R.team] >= TC.target) R.end = tcEndDeal(R.team, 'envido', 0);
+    return { ok: true, q, a, res: R };
+}
+function toEndDealHook(R) {
+    const E = TC.env;
+    if (E && E.res) { R.extra = [0, 0]; R.extra[E.res.team] = E.res.pts; R.env = E.res; }
+}
+// --- L'ordinateur et l'envido ---
+// les chances que son équipe gagne l'envido (mains imaginées ; celui qui a parié a souvent de bons points)
+function toEnvP(p, n = 60) {
+    const rnd = Math.random, t = tcTeam(p), callers = new Set((TC.env.chain || []).filter(x => tcTeam(x.p) !== t).map(x => x.p));
+    let win = 0, tot = 0;
+    for (let k = 0; k < n; k++) {
+        const S = tcSample(p, rnd);
+        const vals = [0, 1, 2, 3].map(q => tcEnvVal(q === p ? TC.orig[p] : S.hands[q].concat(TC.played.filter(x => x.p === q).map(x => x.c))));
+        let w = 1;
+        callers.forEach(q => { w *= 0.15 + 0.85 * Math.pow(vals[q] / 33, 2); });
+        const max = Math.max(...vals);
+        let q0 = tcMano();
+        while (vals[q0] !== max) q0 = tcNext(q0);
+        tot += w; if (tcTeam(q0) === t) win += w;
+    }
+    return tot ? win / tot : 0.5;
+}
+function toAiWantsEnv(p) {
+    if (!toCanEnv(p) || (TEST && (TEST.tcNoBet || (TEST.tcRandom && TEST.tcRandom[tcTeam(p)])))) return null;
+    const P = toEnvP(p);
+    if (P >= 0.9 && toFalta() <= 10) return 'F';
+    if (P >= 0.78) return 'R';
+    if (P >= 0.6) return 'E';
+    if (P < 0.3 && Math.random() < ((TEST && TEST.tcBluff !== undefined) ? TEST.tcBluff : 0.06)) return 'E';   // un bluff
+    return null;
+}
+function toAiEnvAnswer(q) {
+    if (TEST && TEST.tcRandom && TEST.tcRandom[tcTeam(q)]) return 'envQ';
+    const E = TC.env, P = toEnvP(q), Va = toChainVal(E.chain), Vd = toDeclinedVal(E.chain), t = tcTeam(q);
+    if (TC.scores[1 - t] + Vd >= TC.target) return 'envQ';                     // refuser ferait perdre la partie
+    if (P < (Va - Vd) / (2 * Va) + 0.03) return 'envN';
+    if (P > 0.88 && toEnvCanRaise('F') && toFalta() <= 10) return 'envF';
+    if (P > 0.78 && toEnvCanRaise('R')) return 'envR';
+    if (P > 0.7 && toEnvCanRaise('E')) return 'envE';
+    return 'envQ';
+}
+// l'ordinateur, à son tour : un envido d'abord ?
+function toAiEnv(p) {
+    if (!toOn()) return false;
+    const k = toAiWantsEnv(p);
+    if (!k) return false;
+    toAfterEnvCall(p, toEnvCall(p, k));
+    return true;
+}
+// l'ordinateur qui doit répondre à un truco au premier pli : « el envido está primero » ?
+function toAiEnvFirst(q) {
+    if (!toOn() || !toCanEnv(q)) return false;
+    const k = toAiWantsEnv(q);
+    if (!k) return false;
+    toAfterEnvCall(q, toEnvCall(q, k));
+    return true;
+}
+async function toAiEnvAnswerTurn() {
+    if (TC.aiRunning || !tcCanAct() || !toEnvPending()) return;
+    const q = toEnvAnswerer(), gen = TC.gen, B = TC.env.pend;
+    if (tcIsHuman(q)) return;
+    TC.aiRunning = TC.busy = true;
+    let ok = true;
+    try {
+        await tcWait(tcSpeed() * 1.3);
+        if (HALTED || !TC.active || TC.over || gen !== TC.gen || TC.env.pend !== B) ok = false;
+        else {
+            const a = toAiEnvAnswer(q);
+            TC.aiRunning = TC.busy = false;
+            toDoEnvAct(q, a);
+        }
+    } finally { TC.aiRunning = TC.busy = false; }
+    if (ok) tcKick();
+}
+// une réponse ou une relance (par toi ou par l'ordinateur)
+function toDoEnvAct(q, a) {
+    if (a === 'envQ' || a === 'envN') return toAfterEnvAnswer(q, toEnvAnswer(q, a === 'envQ' ? 'quiero' : 'no'));
+    return toAfterEnvCall(q, toEnvCall(q, a.slice(3)));
+}
+function toAfterEnvCall(p, r) {
+    if (!r || !r.ok) { if (TEST) TC.errs.push('envido refusé : ' + (r && r.why)); return false; }
+    if (TEST && TEST.check) TEST.check(TC, { p, kind: 'env', r });
+    const nom = TO_ENV_NOM[r.k] + (r.k === 'E' && r.raise ? ' (encore)' : '');
+    TC.said[p] = `<span class="bet">${TO_ENV_NOM[r.k]} !</span>`;
+    tcSay(`${p === 0 ? 'Tu dis' : `${tcName(p)} dit`} <b>« ${nom} ! »</b> : ${r.raise ? 'il monte l\'envido, qui vaudrait' : 'un pari sur les points d\'envido, qui vaut'} ${toChainVal(TC.env.chain)} point${toChainVal(TC.env.chain) > 1 ? 's' : ''}.`);
+    flashBox(`${p === 0 ? 'Toi' : tcName(p)}<br><b>${TO_ENV_NOM[r.k]} !</b><small>l'envido vaudrait ${toChainVal(TC.env.chain)} points</small>`, 1800);
+    tcSave();
+    return true;
+}
+function toAfterEnvAnswer(q, r) {
+    if (!r || !r.ok) { if (TEST) TC.errs.push('réponse envido refusée : ' + (r && r.why)); return false; }
+    if (TEST && TEST.check) TEST.check(TC, { p: q, kind: 'envans', r });
+    const R = r.res, nous = R.team === 0;
+    if (R.declined) {
+        TC.said[q] = '<span class="no">No quiero</span>';
+        tcSay(`${q === 0 ? 'Tu réponds' : `${tcName(q)} répond`} <b>« No quiero »</b> : ${nous ? 'vous marquez' : 'ils marquent'} ${R.pts} point${R.pts > 1 ? 's' : ''} d'envido.`);
+        flashBox(`${q === 0 ? 'Toi' : tcName(q)}<br><b>No quiero</b><small>${nous ? 'vous' : 'eux'} +${R.pts}</small>`, 1600);
+    } else {
+        TC.said[q] = '<span class="yes">Quiero</span>';
+        const w = R.win, l = R.lose;
+        tcSay(`${q === 0 ? 'Tu réponds' : `${tcName(q)} répond`} <b>« Quiero »</b>. ${w === 0 ? 'Tu as' : `${tcName(w)} a`} <b>${R.vals[w]}</b>, ${l === 0 ? 'tu as' : `${tcName(l)} a`} ${R.vals[l]}${R.vals[w] === R.vals[l] ? ' (à égalité, le plus proche de la mano gagne)' : ''} : <b>${nous ? 'vous marquez' : 'ils marquent'} ${R.pts} point${R.pts > 1 ? 's' : ''} d'envido</b>.`);
+        flashBox(`Envido : ${w === 0 ? 'toi' : tcName(w)} <b>${R.vals[w]}</b><small>contre ${R.vals[l]} (${l === 0 ? 'toi' : tcName(l)}) : ${nous ? 'vous' : 'eux'} +${R.pts}</small>`, 2400);
+    }
+    if (R.end) tcEndMsg(R.end);
+    tcSave();
+    if (TC.over) tcFinish();
+    return true;
+}
+// --- L'écran ---
+function toInfoExtra() {
+    if (!toOn() || !TC.env) return '';
+    if (TC.env.pend) return ` · envido <b>${toChainVal(TC.env.chain)}</b> en jeu`;
+    if (TC.env.res) return ` · envido <b class="t${TC.env.res.team}">${TC.env.res.team === 0 ? 'vous' : 'eux'} +${TC.env.res.pts}</b>`;
+    return '';
+}
+function toEnvButtons(btn) {
+    if (!toCanEnv(0) || !tcIsHuman(0)) return;
+    btn('envE', 'Envido <small>2</small>', 'bet');
+    btn('envR', 'Real envido <small>3</small>', 'bet');
+    btn('envF', `Falta envido <small>${toFalta()}</small>`, 'bet');
+}
+function toActs(btn) {
+    if (!toEnvPending() || !tcIsHuman(toEnvAnswerer())) return false;
+    const ch = TC.env.chain, Va = toChainVal(ch), Vd = toDeclinedVal(ch);
+    btn('envQ', `Quiero <small>${Va} pts</small>`, 'yes');
+    btn('envN', `No quiero <small>eux +${Vd}</small>`, 'no');
+    if (toEnvCanRaise('E')) btn('envE', `Envido <small>${Va + 2}</small>`, 'bet');
+    if (toEnvCanRaise('R')) btn('envR', `Real envido <small>${Va + 3}</small>`, 'bet');
+    if (toEnvCanRaise('F')) btn('envF', `Falta envido <small>${toFalta()}</small>`, 'bet');
+    return true;
+}
+function toPrompt() {
+    if (!toEnvPending()) return '';
+    const B = TC.env.pend, ch = TC.env.chain;
+    if (!tcIsHuman(toEnvAnswerer())) return `<b>${tcName(B.p)} dit « ${TO_ENV_NOM[ch[ch.length - 1].k]} ! »</b> : ${tcName(toEnvAnswerer())} réfléchit…`;
+    return `<b>${tcName(B.p)} dit « ${TO_ENV_NOM[ch[ch.length - 1].k]} ! »</b> : tu as <b>${tcEnvVal(TC.orig[0])}</b> points d'envido. « Quiero » : on compare, le meilleur marque ${toChainVal(ch)} ; « No quiero » : ils marquent ${toDeclinedVal(ch)}. Tu peux aussi monter.`;
+}
+function toKick() {
+    if (!toEnvPending()) return false;
+    if (!tcIsHuman(toEnvAnswerer())) setTimeout(toAiEnvAnswerTurn, 0);
+    return true;
+}
+function toActClick(a) {
+    if (!toOn() || !/^env[EQNRF]$/.test(a) || !tcCanAct()) return;
+    if (toEnvPending()) { if (!tcIsHuman(toEnvAnswerer())) return; toDoEnvAct(0, a); }
+    else { if (!toCanEnv(0)) return; toAfterEnvCall(0, toEnvCall(0, a.slice(3))); }
+    tcKick();
+}
+function toHint() {
+    if (!toEnvPending() || !tcIsHuman(toEnvAnswerer())) return false;
+    const a = toAiEnvAnswer(0), P = toEnvP(0), pc = Math.round(P * 100);
+    hintBox(`<p>Tu as <b>${tcEnvVal(TC.orig[0])}</b> points d'envido. Ton équipe a environ <b>${pc} %</b> de chances d'avoir les meilleurs points.</p>` +
+        `<p><b>${a === 'envQ' ? 'Quiero' : a === 'envN' ? 'No quiero' : TO_ENV_NOM[a.slice(3)] + ' !'}</b></p>` +
+        '<p style="font-size:12.5px;color:#666">Celui qui parie a souvent de bons points… ou il bluffe.</p>');
+    return true;
+}
+const toHintEnv = () => (toCanEnv(0) ? `<p>Envido : tu as <b>${tcEnvVal(TC.orig[0])}</b> points ; ton équipe a environ <b>${Math.round(toEnvP(0) * 100)} %</b> de chances d'avoir les meilleurs.${toAiWantsEnv(0) ? ' <b>Dis « Envido » !</b>' : ''}</p>` : '');
+function toResultExtra(R) {
+    if (!toOn() || !R.env) return '';
+    const E = R.env;
+    return `<p class="tcleft">Envido (${E.chain.map(x => TO_ENV_NOM[x.k]).join(', ')}) : ${E.declined ? `refusé, ${E.team === 0 ? 'vous' : 'eux'} +${E.pts}` : `${E.win === 0 ? 'toi' : tcName(E.win)} ${E.vals[E.win]} contre ${E.vals[E.lose]} : ${E.team === 0 ? 'vous' : 'eux'} +${E.pts}`}.</p>` +
+        (TC.target === 30 ? `<p class="tcleft">${[0, 1].map(t => `${t === 0 ? 'Vous' : 'Eux'} : ${TC.scores[t] <= 15 ? `${TC.scores[t]} malas` : `${TC.scores[t] - 15} buenas`}`).join(' · ')}</p>` : '');
+}
+// --- Les règles du Truco ---
+function toRulesHTML() {
+    const mini = c => tcCardH(c, 'tcx'), C = (n, s) => ({ n, s, id: n + s });
+    const rows = [[1, [C(1, 'S')], 'l\'As d\'espadas, « el macho »'], [2, [C(1, 'B')], 'l\'As de bastos, « la hembra »'], [3, [C(7, 'S')], 'le 7 d\'espadas'], [4, [C(7, 'D')], 'le 7 d\'oros'],
+        [5, TC_SUITS.map(s => C(3, s)), 'les 3'], [6, TC_SUITS.map(s => C(2, s)), 'les 2'], [7, [C(1, 'C'), C(1, 'D')], 'les As « faux » (copas, oros)'], [8, TC_SUITS.map(s => C(12, s)), 'les Rey'],
+        [9, TC_SUITS.map(s => C(11, s)), 'les Caballo'], [10, TC_SUITS.map(s => C(10, s)), 'les Sota'], [11, [C(7, 'C'), C(7, 'B')], 'les 7 « faux » (copas, bastos)'],
+        [12, TC_SUITS.map(s => C(6, s)), 'les 6'], [13, TC_SUITS.map(s => C(5, s)), 'les 5'], [14, TC_SUITS.map(s => C(4, s)), 'les 4']];
+    const ordre = rows.map(([f, L, t]) => `<tr><td><b>${f}</b></td><td>${ucf(t)}</td><td>${L.map(mini).join('')}</td></tr>`).join('');
+    const tab = TC_SIGNS_ARG, sig = Object.keys(tab).map(k => `<tr><td>${tab[k].emo}</td><td>${ucf(tab[k].sens)}</td><td>${ucf(tab[k].geste)}</td></tr>`).join('');
+    const lex = [['Truco !', '« truc »', 'la donne vaudra 2 points'], ['Quiero retruco !', '« j\'accepte, et je retruque »', '3 points (seulement l\'équipe qui a accepté le truco)'], ['Vale cuatro !', '« ça vaut quatre »', '4 points, le maximum'],
+        ['Quiero / No quiero', '« je veux / je ne veux pas »', 'accepter / refuser une mise'], ['Envido', '« je t\'invite »', 'un pari sur ses points d\'envido : 2 points'], ['Real envido', '« envido royal »', '3 points'],
+        ['Falta envido', '« ce qui manque »', 'ce qui manque à l\'équipe qui mène pour gagner la partie'], ['El envido está primero', '« l\'envido d\'abord »', 'on peut répondre à un truco par un envido, au premier pli'],
+        ['Mano', '« la main »', 'le joueur à droite du donneur : il entame, et il gagne les égalités'], ['Pie', '« le pied »', 'le dernier de chaque équipe à jouer, qui décide souvent des mises'],
+        ['Parda', '« nulle »', 'deux cartes égales en tête, une de chaque équipe'], ['Malas, buenas', '« mauvaises, bonnes »', 'les 15 premiers points, puis les 15 suivants'], ['Cartas bravas', '« cartes féroces »', 'les 4 cartes les plus fortes']];
+    return `<h3>Règles : Truco</h3>${originHTML('truco')}
+    <h4>Le but</h4>
+    <p>Toi et Nord contre Ouest et Est. Chaque donne se joue en <b>3 plis</b> au plus : l'équipe qui en gagne <b>deux</b> gagne la donne (1 point, ou plus si on a misé). Au premier pli, on peut aussi parier sur ses points d'<b>envido</b>. La première équipe à <b>${TC.target} points</b> gagne la partie${TC.target === 30 ? ' (les 15 premiers s\'appellent les « malas », les 15 suivants les « buenas »)' : ''}${TC.match > 1 ? ' ; le match se joue en 2 parties gagnantes' : ''}.</p>
+    <h4>Les cartes</h4>
+    <p>40 cartes espagnoles : oros, copas, espadas, bastos ; 1 à 7, Sota (10), Caballo (11), Rey (12). La couleur ne compte pas, sauf pour les 4 cartes « bravas », les plus fortes. Le numéro en bas à gauche de chaque carte est sa <b>force</b> : 1 est la plus forte.</p>
+    <table class="sheet tcordre"><tr><th>Force</th><th>Cartes</th><th></th></tr>${ordre}</table>
+    <h4>Une donne</h4><ol style="padding-left:20px;margin:4px 0">
+        <li>3 cartes chacun. Le joueur à droite du donneur, la <b>mano</b>, entame ; on joue dans le sens inverse des aiguilles d'une montre, n'importe quelle carte.</li>
+        <li><b>La carte la plus forte gagne le pli</b>, et son joueur entame le suivant.</li>
+        <li class="rappel">Deux cartes égales en tête, une de chaque équipe : le pli est <b>« parda »</b> (nul). Avec un pli nul, l'équipe qui gagne l'autre pli (ou le premier des deux autres) gagne la donne ; tout nul : l'équipe de la mano. <i>Exemple : pli 1 gagné par eux, pli 2 parda → ils gagnent la donne ; le 3e pli ne se joue pas, il ne pourrait rien changer.</i></li>
+        <li>Dès que la donne est décidée, on s'arrête. La donne passe à droite.</li></ol>
+    <h4>Le truco</h4><ul>
+        <li>À ton tour, avant de jouer, tu peux dire <b>« Truco ! »</b> : la donne vaudra 2. L'autre équipe répond <b>« Quiero »</b>, <b>« No quiero »</b> (vous marquez 1 point, la donne s'arrête) ou <b>« Quiero retruco ! »</b> (3 points).</li>
+        <li>Seule l'équipe qui a accepté peut remonter : « Retruco » (3), puis l'autre « Vale cuatro » (4). Refuser donne à l'autre équipe la mise d'avant (1, 2 ou 3).</li>
+        <li>Le truco vaut pour <b>toute la donne</b> (les 3 plis) ; l'envido, lui, est un pari à part, sur les points d'envido, qui se joue au premier pli et se compte tout de suite.</li></ul>
+    <h4>L'envido</h4><ul>
+        <li>Tes <b>points d'envido</b> : deux cartes de la même couleur, <b>20 + leurs valeurs</b> (les figures valent 0) ; trois cartes de la même couleur, les deux plus fortes ; sinon, ta plus forte valeur. Le maximum est 33 (7 et 6 de la même couleur).</li>
+        <li>Au <b>premier pli</b>, à ton tour et avant de jouer ta carte, tu peux dire <b>« Envido »</b> (2 points), <b>« Real envido »</b> (3) ou <b>« Falta envido »</b> (ce qui manque à l'équipe qui mène pour gagner la partie). On peut aussi répondre à un truco par un envido : <i>el envido está primero</i>.</li>
+        <li>L'autre équipe répond « Quiero » (on compare : le joueur qui a le plus de points fait marquer son équipe ; à égalité, le plus proche de la mano), « No quiero » (vous marquez 1, ou la mise d'avant), ou monte : envido (une seule fois), real envido, falta envido. Les mises s'additionnent.</li>
+        <li>L'envido se compte tout de suite. Si une équipe atteint ${TC.target} avec l'envido, elle gagne la partie.</li></ul>
+    ${TC.signes ? `<h4>Les signes</h4>
+    <p>Au Truco, les partenaires se font des signes pour se montrer leurs bonnes cartes (dans la vraie vie, on peut mentir !). Ici, les signes disent la vérité. Ceux de ${tcName(2)} s'affichent dans sa case ; les tiens se font avec 😉. Une fois sur 4, l'autre équipe surprend des signes.</p>
+    <table class="sheet tcordre"><tr><th></th><th>Carte</th><th>Le signe</th></tr>${sig}</table>` : ''}
+    <h4>Conseils</h4><ul>
+        <li>Une carte brava et un 3 : le truco rapporte souvent. Les « cartas bravas » sont rares : 4 sur 40.</li>
+        <li>27 points d'envido ou plus, c'est déjà bien ; 30 et plus, c'est très bien.</li>
+        <li>La mano gagne les égalités (à l'envido et quand tout est nul) : c'est un avantage.</li></ul>
+    <h4>Les mots du Truco</h4>
+    <table class="sheet mulex"><tr><th>On dit</th><th>Ça veut dire</th><th>Et alors ?</th></tr>${lex.map(([a, b, c]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join('')}</table>
+    <p class="tcleft">Non programmé : la « flor » (trois cartes de la même couleur), que beaucoup de joueurs laissent de côté ; « irse al mazo » (abandonner la donne).</p>
+    <h4>Sur cet écran</h4><ul>
+        <li>En haut, ce que vaut la donne, les plis faits et l'envido. Dans la case de chaque joueur : ses cartes, ses plis, ses signes (s'ils ont été vus) et ce qu'il vient de dire.</li>
+        <li>Au premier pli, les boutons « Envido », « Real envido », « Falta envido » ; puis « Truco ! » (ou « Retruco ! », « Vale cuatro ! ») et « Jouer ».</li>
+        <li>Le 💡 te donne tes chances (au truco et à l'envido).</li></ul>`;
+}
+// Truco : sa carte d'identité (nom, famille, origine…), ses réglages, et comment l'enregistrer, le reprendre, le tester (moteur : truc/)
+declareJeu({
+    id: 'truco',
+    pays: 'Argentine, Uruguay, Paraguay',
+    nom: 'Truco',
+    famille: 'bluff',
+    sous: 'à 4, truco et envido',
+    desc: 'Le grand jeu d\'Argentine, cousin du Truc : les cartes « bravas » (l\'As d\'espadas en tête), le truco jusqu\'à « vale cuatro », et l\'envido, un pari sur ses points avant de jouer. Bluff et signes entre partenaires.',
+    origine: `Le Truco est arrivé d'Espagne (du Truc de Valence et des Baléares) en Amérique du Sud, où il est devenu le jeu de cartes national de l'Argentine et de l'Uruguay ; on le joue aussi au Paraguay, au sud du Brésil et au Chili. Les règles suivies ici sont celles du Truco argentin de Pagat, sans la « flor », comme le jouent beaucoup d'Argentins. On y parle espagnol : <i>Truco !</i>, <i>Quiero</i>, <i>No quiero</i>, <i>Envido</i>…`,
+    actif: () => TC.active && TC.v === 'arg',
+    enregistrer: () => tcSave(),
+    partie: () => { const s = loadJSON('truco_game', null); return s && s.hands && !(s.over && s.matchOver) ? s : null; },
+    reprise: s => `Reprendre le Truco · donne ${s.donne + (s.over ? 0 : 1)} · Vous ${s.scores[0]} – ${s.scores[1]} Eux`,
+    enregistree: s => `Truco enregistré : vous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>, donne ${s.donne + (s.over ? 0 : 1)}.`,
+    reprendre: () => tcStart({ v: 'arg', resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Truco : la partie', cle: 'toBut', choix: [[30, '30 points<br><small style="font-weight:500">malas et buenas</small>'], [15, '15 points']], defaut: 30 },
+            TON_NOM,
+            { titre: 'Le match', cle: 'toMatch', choix: [[1, 'Une partie'], [2, '2 parties gagnantes']], defaut: 1 },
+            { titre: 'Les signes entre partenaires', cle: 'toSig', choix: [[true, 'Avec les signes'], [false, 'Sans']], defaut: true },
+            { titre: 'Cartes', cle: 'toEs', choix: [[true, 'Espagnoles'], [false, 'Françaises']], defaut: true },
+            VITESSE,
+        ],
+        texte: o => `Toi et ton partenaire (Nord) contre Ouest et Est, 3 cartes chacun. Les 4 cartes « bravas » (As d'espadas, As de bastos, 7 d'espadas, 7 d'oros), puis 3 › 2 › As… L'équipe qui gagne 2 plis gagne la donne ; truco (2), retruco (3), vale cuatro (4) ; ` +
+            `au premier pli, l'envido (un pari sur ses points). Partie en ${o.toBut} points${o.toMatch > 1 ? ', match en 2 parties gagnantes' : ''}.` +
+            (() => { const s = loadJSON('truco_stats', null); return s && s.parties ? `<br><small>Parties : ${s.gagnees} gagnée${s.gagnees > 1 ? 's' : ''} sur ${s.parties}.</small>` : ''; })(),
+    }],
+    lancer: o => tcStart({ v: 'arg', target: o.toBut, match: o.toMatch, es: o.toEs, signes: o.toSig }),
+    regles: o => avecTemp(TC, { v: 'arg', target: o.toBut, match: o.toMatch, es: o.toEs, signes: o.toSig }, tcRulesHTML),
+    test: T => tcStart({ v: 'arg', target: T.target || 30, match: T.match || 1, es: T.es !== false, signes: T.signes !== false }),
 });
 // =====================================================================
 // RAMI 51 : 2 jeux + 4 jokers (108 cartes) ; toi (joueur 0) contre 1 à 3 ordinateurs
@@ -16588,7 +18326,13 @@ function rmShowSheet() {
         <p style="font-size:12px;color:#666">Points de pénalité de chaque manche, et en petit le total. Partie en ${RM.goal} : le plus petit total gagne.</p>` : '<p>Aucune manche terminée pour l\'instant.</p>');
     modal(html, [{ label: 'Fermer', value: 1 }], 2);
 }
-function rmNewPartie() { RM.scores = RM.players.map(() => 0); RM.history = []; RM.manche = 0; RM.partieOver = false; rmNewManche(); }
+function rmNewPartie() {
+    // qui commence : tirage au sort (commun/tirage.js) ; la première donne fait avancer le donneur d'un cran
+    tirageAuSort(Object.assign(tirFr(['2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R', 'A'], { paquets: 2, jokers: 4 }), {
+        jeu: 'rami', n: RM.n, nom: rmName, suivant: p => (p + 1) % RM.n, defaut: () => (RM.dealer + 1) % RM.n,
+        note: 'L\'As est la plus forte, le 2 la plus faible ; un joker ne compte pas : on en tire une autre.',
+    }), d => { Object.assign(RM, { scores: RM.players.map(() => 0), history: [], manche: 0, partieOver: false, dealer: (d + RM.n - 1) % RM.n }); rmNewManche(); });
+}
 function rmNewManche(seed) {
     RM.gen++;
     RM.manche++;
@@ -16884,7 +18628,7 @@ function rmStart(opts) {
     }
     RM.n = opts.n; RM.seuil = opts.seuil; RM.goal = opts.goal; RM.franche = opts.franche !== false; RM.jokerBrelan = opts.jb === 'une' ? 'une' : 'deux'; RM.pen100 = !!opts.pen;
     RM.players = Array.from({ length: RM.n }, () => ({ hand: [], opened: false }));
-    RM.dealer = RM.n - 2;                                  // tu commences la première manche
+    RM.dealer = RM.n - 2;                                  // (tests sans tirage au sort : tu commences)
     rmNewPartie();
 }
 async function rmMenu() {
@@ -17420,7 +19164,14 @@ function cnFinish(winner, concealed, why) {
     cnMsg(why === 'sortie' ? (winner === 0 ? 'Tu sors !' : `${ucf(cnLe(winner))} sort.`) : 'La pioche est vide : la donne s\'arrête.');
     cnShowResult();
 }
-function cnNewPartie() { Object.assign(CN, { scores: Array(cnNT()).fill(0), history: [], donne: 0, partieOver: false }); cnNewDonne(); }
+function cnNewPartie() {
+    // qui commence : tirage au sort (commun/tirage.js), comme dans les règles américaines (Hoyle) : la plus forte commence,
+    // l'As en haut, à égalité pique › cœur › carreau › trèfle, un joker ne compte pas ; la première donne fait avancer le donneur d'un cran
+    tirageAuSort(Object.assign(tirFr(['2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R', 'A'], { paquets: 2, jokers: 4, couleurs: true }), {
+        jeu: 'canasta', n: CN.n, nom: cnName, suivant: cnNext, defaut: () => (CN.dealer + 1) % CN.n,
+        note: 'L\'As est la plus forte, le 2 la plus faible ; à égalité, pique › cœur › carreau › trèfle ; un joker ne compte pas : on en tire une autre.',
+    }), d => { Object.assign(CN, { scores: Array(cnNT()).fill(0), history: [], donne: 0, partieOver: false, dealer: (d + CN.n - 1) % CN.n }); cnNewDonne(); });
+}
 function cnNewDonne(seed) {
     CN.gen++; CN.donne++;
     if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (CN.deals = (CN.deals || 0) + 1);
@@ -18140,7 +19891,7 @@ function cnStart(opts) {
     CN.n = [2, 3, 4].includes(opts.n) ? opts.n : 4;
     CN.ask = opts.ask !== false;
     CN.goal = cnGoalOf(CN.n, opts.goal);
-    CN.dealer = CN.n - 2;                                // le joueur à ta droite donne la première donne : tu commences
+    CN.dealer = CN.n - 2;                                // (tests sans tirage au sort : le joueur à ta droite donne, tu commences)
     CN.touched = [];
     cnNewPartie();
 }
@@ -18972,8 +20723,18 @@ function chNewDonne(seed) {
 }
 function chNewPartie() {
     Object.assign(CH, { scores: Array(CH.n).fill(0), out: Array(CH.n).fill(false), reeng: Array(CH.n).fill(0), donne: 0, history: [], partieOver: false, winner: -1, humanOut: false, statDone: false });
-    CH.dealer = TEST && TEST.chDealer !== undefined ? TEST.chDealer : Math.floor(Math.random() * CH.n);
-    chNewDonne();
+    // qui commence : tirage au sort (commun/tirage.js) ; un joker ne compte pas
+    const T = tirEs(chRanks());
+    const P0 = T.paquet;
+    T.paquet = () => P0().concat(Array.from({ length: CH.jokers }, () => ({ joker: true })));
+    const F0 = T.force, C0 = T.carte;
+    T.force = c => (c.joker ? null : F0(c));
+    T.carte = c => (c.joker ? { r: '🃏', s: '', nom: 'un joker' } : C0(c));
+    tirageAuSort(Object.assign(T, {
+        jeu: 'chinchon', n: CH.n, nom: chName, suivant: chNext,
+        note: 'Le Roi est la plus forte, l\'As la plus faible' + (CH.jokers ? ' ; un joker ne compte pas : on en tire une autre.' : '.'),
+        defaut: () => (TEST && TEST.chDealer !== undefined ? TEST.chDealer : Math.floor(Math.random() * CH.n)),
+    }), d => { CH.dealer = d; chNewDonne(); });
 }
 async function chMenu() {
     menuChoice = null;
@@ -20117,8 +21878,14 @@ async function ynAiTurn() {
 
 // --- Partie ---
 function ynNewPartie() {
-    YN.scores = YN.players.map(() => 0); YN.out = YN.players.map(() => false); YN.history = []; YN.manche = 0; YN.partieOver = false; YN.starter = 0;
-    ynNewManche();
+    // qui commence : tirage au sort (commun/tirage.js) ; au Yaniv l'As vaut 1 : le Roi est la plus forte
+    tirageAuSort(Object.assign(tirFr(['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R'], { jokers: 2 }), {
+        jeu: 'yaniv', n: YN.n, nom: ynName, suivant: p => (p + 1) % YN.n, defaut: () => YN.n - 1,
+        note: 'Le Roi est la plus forte, l\'As la plus faible ; un joker ne compte pas : on en tire une autre.',
+    }), (d, premier) => {
+        YN.scores = YN.players.map(() => 0); YN.out = YN.players.map(() => false); YN.history = []; YN.manche = 0; YN.partieOver = false; YN.starter = premier;
+        ynNewManche();
+    });
 }
 function ynNewManche(seed) {
     YN.gen++;
@@ -20645,7 +22412,13 @@ function mmShowResult() {
         else { mmSave(); location.reload(); }
     });
 }
-function mmNewPartie() { MM.scores = MM.players.map(() => 0); MM.history = []; MM.manche = 0; MM.partieOver = false; MM.dealer = MM.n - 1; mmNewManche(); }
+function mmNewPartie() {
+    // qui commence : tirage au sort (commun/tirage.js) ; la première donne fait avancer le donneur d'un cran
+    tirageAuSort(Object.assign(tirFr(['7', '8', '9', '10', 'V', 'D', 'R', 'A']), {
+        jeu: 'maumau', n: MM.n, nom: mmName, suivant: p => mmNext(p), defaut: () => 0,
+        note: 'L\'As est la plus forte, le 7 la plus faible.',
+    }), d => { Object.assign(MM, { scores: MM.players.map(() => 0), history: [], manche: 0, partieOver: false, dealer: (d + MM.n - 1) % MM.n }); mmNewManche(); });
+}
 function mmNewManche(seed) {
     MM.gen++;
     MM.manche++;
@@ -21540,9 +23313,20 @@ function dzNewDonne(seed, redeal = false) {
     dzKick();
 }
 function dzNewPartie() {
-    Object.assign(DZ, { scores: [0, 0, 0], donne: 0, history: [], partieOver: false });
-    DZ.first = TEST && TEST.dzFirst !== undefined ? TEST.dzFirst : Math.floor(Math.random() * 3);
-    dzNewDonne();
+    // qui enchérit le premier : tirage au sort (commun/tirage.js), avec l'ordre du Dou Dizhu (le 2 bat l'As, les jokers sont les plus forts)
+    const T = tirFr(['3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R', 'A', '2']);
+    const P0 = T.paquet, F0 = T.force, C0 = T.carte;
+    T.paquet = () => P0().concat([{ joker: 1 }, { joker: 2 }]);
+    T.force = c => (c.joker ? 12 + c.joker : F0(c));
+    T.carte = c => (c.joker ? { r: '🃏', s: c.joker === 2 ? '★' : '', rouge: c.joker === 2, nom: c.joker === 2 ? 'le grand joker' : 'le petit joker' } : C0(c));
+    tirageAuSort(Object.assign(T, {
+        jeu: 'doudizhu', n: 3, nom: dzName, suivant: dzNext, premier: d => dzNext(d),
+        note: 'Au Dou Dizhu, le 2 bat l\'As, et les jokers sont les plus forts. Celui qui commence enchérit le premier.',
+        defaut: () => { const f = TEST && TEST.dzFirst !== undefined ? TEST.dzFirst : Math.floor(Math.random() * 3); return (f + 2) % 3; },
+    }), (d, premier) => {
+        Object.assign(DZ, { scores: [0, 0, 0], donne: 0, history: [], partieOver: false, first: premier });
+        dzNewDonne();
+    });
 }
 async function dzMenu() {
     menuChoice = null;
@@ -21974,7 +23758,22 @@ function scShowResult() {
         else { scSave(); location.reload(); }
     });
 }
-function scNewPartie() { SC.scores = [0, 0]; SC.history = []; SC.manche = 0; SC.partieOver = false; scNewManche(); }
+// Les cartes du tirage au sort (commun/tirage.js) : 40 cartes, du 1 au 10 (Valet 8, Cavalier ou Dame 9, Roi 10) ; it : cartes italiennes ou espagnoles
+function scTirageCartes(it) {
+    const FR = { 1: 'A', 8: 'V', 9: 'D', 10: 'R' };
+    return {
+        paquet: () => { const P = []; for (const s of SC_SUITS) for (let v = 1; v <= 10; v++) P.push({ v, s, id: v + s }); return P; },
+        force: c => c.v,
+        carte: c => (it ? { r: String(c.v), s: SC_ICON[c.s], es: true, nom: scArt(c) } : { r: FR[c.v] || String(c.v), s: SUI(SC_FR[c.s]), rouge: !!RED[SC_FR[c.s]], nom: scArt(c) }),
+    };
+}
+function scNewPartie() {
+    // qui commence : tirage au sort ou pile ou face (commun/tirage.js) ; la première donne fait changer le donneur
+    tirageAuSort(Object.assign(scTirageCartes(SC.it), {
+        jeu: SC.variant, n: 2, nom: scName, suivant: p => 1 - p, piece: true, defaut: () => 1 - SC.dealer,
+        note: 'Le Roi est la plus forte, l\'As la plus faible.',
+    }), d => { Object.assign(SC, { scores: [0, 0], history: [], manche: 0, partieOver: false, dealer: 1 - d }); scNewManche(); });
+}
 function scNewManche(seed) {
     SC.gen++;
     SC.manche++;
@@ -22141,7 +23940,7 @@ function scStart(opts) {
     SC.es = scEsc() && SC.it; SC.bonus = opts.bonus !== false;
     if (scEsc() || scChk()) { SC.reBello = false; SC.assoPT = false; }
     SC.players = [{ hand: [], pile: [], scope: 0 }, { hand: [], pile: [], scope: 0 }];
-    SC.dealer = 0;                                                           // la 1re donne est faite par l'ordinateur : tu commences
+    SC.dealer = 0;                                                           // (tests sans tirage au sort : l'ordinateur donne, tu commences)
     scNewPartie();
 }
 async function scMenu() {
@@ -22284,6 +24083,7 @@ declareJeu({
             { titre: 'Chkobba : cartes', cle: 'ckIt', choix: [[false, 'Françaises (comme à Tunis)'], [true, 'Italiennes']], defaut: false },
             TON_NOM,
             { titre: 'Partie en', cle: 'ckGoal', choix: [[11, '11 points'], [21, '21 points'], [31, '31 points']], defaut: 21 },
+            TIRAGE,
             VITESSE,
         ],
         texte: o => {
@@ -22318,6 +24118,7 @@ declareJeu({
             TON_NOM,
             { titre: 'Partie en', cle: 'esGoal', choix: [[15, '15 points'], [21, '21 points']], defaut: 21 },
             { titre: 'Points en plus (tous les oros, les quatre 7)', cle: 'esBonus', choix: [[true, 'Oui'], [false, 'Non']], defaut: true },
+            TIRAGE,
             VITESSE,
         ],
         texte: o => {
@@ -22353,6 +24154,7 @@ declareJeu({
             { titre: 'Partie en', cle: 'scGoal', choix: [[11, '11 points'], [21, '21 points']], defaut: 11 },
             { titre: 'Variantes', cle: 'scReBello', choix: [[false, 'Sans re bello'], [true, 'Avec re bello']], defaut: false },
             { cle: 'scAsso', choix: [[false, 'As normal'], [true, 'L\'As prend toute la table']], defaut: false },
+            TIRAGE,
             VITESSE,
         ],
         texte: o => {
@@ -22595,7 +24397,13 @@ function sqShowResult() {
         else { sqSave(); location.reload(); }
     });
 }
-function sqNewPartie() { SQ.scores = [0, 0]; SQ.history = []; SQ.manche = 0; SQ.partieOver = false; SQ.dealer = 2; sqNewManche(); }
+function sqNewPartie() {
+    // qui commence : tirage au sort (commun/tirage.js) ; la première donne fait avancer le donneur d'un cran
+    tirageAuSort(Object.assign(scTirageCartes(SQ.it), {
+        jeu: 'scopone', n: 4, nom: sqName, suivant: p => (p + 1) % 4, defaut: () => 3,
+        note: 'Le Roi est la plus forte, l\'As la plus faible.',
+    }), d => { Object.assign(SQ, { scores: [0, 0], history: [], manche: 0, partieOver: false, dealer: (d + 3) % 4 }); sqNewManche(); });
+}
 function sqNewManche(seed) {
     SQ.gen++;
     SQ.manche++;
@@ -23639,16 +25447,27 @@ function kkNewManche(seed) {
     if (KK.over) { kkRender(); kkMsgH(kkLog()); setTimeout(kkShowResult, TEST && !TEST.realtime ? 0 : 600); return; }
     kkKick();
 }
-// une nouvelle partie : on tire une carte chacun, le mois le plus tôt donne (à égalité de mois, la carte qui vaut le plus)
+// une nouvelle partie : on tire une carte chacun, le mois le plus tôt donne et commence (à égalité de mois, la carte qui vaut le plus) ;
+// le tirage au sort est commun à tous les jeux (commun/tirage.js) ; pile ou face en réglage
 function kkNewPartie() {
-    const rnd = TEST && TEST.seed !== undefined ? solRng(TEST.seed * 7 + (KK.deals || 0)) : Math.random;
-    const d = kkShuffle(rnd), a = kkC(d[0]), b = kkC(d[1]);
-    const v = c => c.m * 100 - KK_TYPES[c.t].v;
-    KK.oya = TEST && TEST.kkOya !== undefined ? TEST.kkOya : v(a) <= v(b) ? 0 : 1;     // (test : le donneur choisi)
-    Object.assign(KK, { scores: [0, 0], history: [], manche: 0, fin: false, winner: undefined });
-    KK.tirage = [d[0], d[1]];
-    kkNewManche();
-    if (!kkBots() && !KK.over) { kkSay(`Pour savoir qui donne : tu tires ${kkNom(a)}, ${kkName(1)} tire ${kkNom(b)}. ${KK.oya === 0 ? 'Ton mois est le plus tôt : tu donnes.' : 'Son mois est le plus tôt : il donne.'}`); kkPrompt(); }
+    const defaut = () => {
+        const rnd = TEST && TEST.seed !== undefined ? solRng(TEST.seed * 7 + (KK.deals || 0)) : Math.random;
+        const d = kkShuffle(rnd), a = kkC(d[0]), b = kkC(d[1]), v = c => c.m * 100 - KK_TYPES[c.t].v;
+        return TEST && TEST.kkOya !== undefined ? TEST.kkOya : v(a) <= v(b) ? 0 : 1;     // (test : le donneur choisi)
+    };
+    tirageAuSort({
+        jeu: 'koikoi', n: 2, nom: kkName, suivant: p => 1 - p, premier: d => d, regle: 'petite', piece: true,
+        paquet: () => KK_CARDS.slice(), force: c => c.m * 100 - KK_TYPES[c.t].v,
+        carte: c => ({ r: String(c.m), s: '', nom: `${kkNom(c)}, ${KK_MOISNOM[c.m]}` }),
+        carteHTML: c => kkSVG(c),
+        intro: 'Chacun tire une carte : le mois le plus tôt donne et commence (l\'« oya »). Au même mois, la carte qui vaut le plus.',
+        quoi: 'le mois le plus tôt',
+        defaut,
+    }, d => {
+        KK.oya = d;
+        Object.assign(KK, { scores: [0, 0], history: [], manche: 0, fin: false, winner: undefined });
+        kkNewManche();
+    });
 }
 async function kkMenu() {
     menuChoice = null;
@@ -23769,6 +25588,7 @@ declareJeu({
             { titre: 'Koi-koi', cle: 'kkKoi', choix: [['une', 'Une fois par manche<br><small style="font-weight:500">règle de Nintendo</small>'], ['plus', 'Plusieurs fois']], defaut: 'une' },
             { titre: 'La coupe de saké avec la lune ou les cerisiers', cle: 'kkFetes', choix: [[true, 'Compte (5 points)'], [false, 'Ne compte pas']], defaut: true },
             { titre: 'Manche nulle', cle: 'kkNul', choix: [['rien', 'Personne ne marque'], ['oya', 'Le donneur marque 1<br><small style="font-weight:500">« oya-ken »</small>']], defaut: 'rien' },
+            TIRAGE,
             VITESSE,
         ],
         texte: o => `Toi contre l'ordinateur. 8 cartes chacun, 8 sur la table. Ta carte prend la carte du même mois ; puis la pioche. ` +
@@ -24264,9 +26084,15 @@ function rdNewDonne(seed) {
     rdKick();
 }
 function rdNewPartie() {
-    Object.assign(RD, { scores: [0, 0], donne: 0, history: [], partieOver: false, winner: -1 });
-    RD.dealer = TEST && TEST.rdDealer !== undefined ? TEST.rdDealer : Math.floor(Math.random() * 2);
-    rdNewDonne();
+    // qui commence : tirage au sort ou pile ou face (commun/tirage.js)
+    tirageAuSort(Object.assign(tirEs(RD_ORDER, { nom: c => rdArt(c) }), {
+        jeu: 'ronda', n: 2, nom: rdName, suivant: p => 1 - p, piece: true,
+        note: 'Le Roi est la plus forte, l\'As la plus faible.',
+        defaut: () => (TEST && TEST.rdDealer !== undefined ? TEST.rdDealer : Math.floor(Math.random() * 2)),
+    }), d => {
+        Object.assign(RD, { scores: [0, 0], donne: 0, history: [], partieOver: false, winner: -1, dealer: d });
+        rdNewDonne();
+    });
 }
 function rdShowJournal() {
     const J = RD.journal || [];
@@ -24388,6 +26214,7 @@ declareJeu({
             TON_NOM,
             { titre: 'Tes annonces (ronda, tringa)', cle: 'rdAuto', choix: [[true, 'Le jeu les fait pour toi'], [false, 'Tu les fais toi-même (un oubli donne le point à l\'ordi)']], defaut: true },
             { titre: 'Cartes', cle: 'rdEs', choix: [[true, 'Espagnoles'], [false, 'Françaises']], defaut: true },
+            TIRAGE,
             VITESSE,
         ],
         texte: o => `Toi contre l'ordinateur, 3 cartes chacun, 4 sur la table. Ta carte prend celle de même valeur et celles qui suivent ; ronda (paire) 1 point, tringa 5, caída 1, missa 1, et chaque carte au-delà de 20. Partie en ${o.rdTarget} points.` +
