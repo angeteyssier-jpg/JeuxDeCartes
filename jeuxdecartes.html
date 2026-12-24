@@ -1699,6 +1699,39 @@
     .drleft { font-size: 13px; color: #444; text-align: left; line-height: 1.45; }
     table.drtally { margin: 6px auto; }
     @media (min-width: 700px) and (min-height: 700px) { #durak { --dw: 60px; --dh: 86px; } }
+    /* Paskahousu */
+    #paska { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 56px; --ch: 81px; --tw: 60px; --th: 87px; }
+    @media (min-width: 700px) and (min-height: 600px) { #paska { --cw: 72px; --ch: 104px; --tw: 78px; --th: 113px; } }
+    #paska[hidden] { display: none; }
+    #paska .chip.tchip { background: #ffd54f; color: #222; }
+    #paska .chip.phout, #paska .ropp.phout { opacity: .55; }
+    #ph-stats { height: 46px; overflow: hidden; align-content: center; }
+    #ph-stats .chip { font-size: 12px; padding: 1px 6px; }
+    #ph-opps { display: flex; gap: 6px; padding: 6px 8px 2px; justify-content: center; flex-shrink: 0; }
+    #ph-opps .ropp { height: 58px; }
+    #ph-center { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 16px 8px 6px; }
+    .phrow { display: flex; gap: 26px; align-items: center; }
+    .phtas { position: relative; }
+    .phtas .lbl { position: absolute; top: -14px; left: 0; right: 0; text-align: center; font-size: 10px; opacity: .85; white-space: nowrap; }
+    .phfan { display: flex; }
+    .phfan .card { width: var(--tw); height: var(--th); --w: var(--tw); cursor: default; }
+    .phfan .card + .card { margin-left: calc(var(--tw) * -0.62); }
+    .phfan .card.rvide { background: transparent; border: 2px dashed rgba(255,255,255,0.35); box-shadow: none; }
+    .phleg { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; max-width: 540px; font-size: 11.5px; line-height: 1.25; }
+    .phleg span { background: rgba(0,0,0,0.25); border-radius: 8px; padding: 2px 7px; }
+    .phleg b { color: #ffd54f; }
+    @media (max-height: 620px) { .phleg { display: none; } }
+    #ph-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; }
+    #ph-msg.err { color: #ffe082; }
+    #ph-acts { display: flex; justify-content: center; gap: 5px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; flex-wrap: nowrap; }
+    #ph-acts .act { padding: 5px 10px; font-size: 13.5px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; white-space: normal; }
+    #ph-me { display: block; width: max-content; max-width: 96%; margin: 6px auto 0; text-align: center; }
+    #ph-hand { display: flex; justify-content: center; padding: 22px 6px calc(12px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 34px); }
+    #ph-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #ph-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
+    #ph-hand .card.newc { box-shadow: 0 0 0 3px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
+    #ph-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    tr.phlos td { background: #fbe9e7; font-weight: 700; }
     /* ===================== YANIV ===================== */
     #yaniv { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #yaniv[hidden] { display: none; }
@@ -2637,6 +2670,21 @@
     <span id="dr-me" class="pname t0"></span>
     <div id="dr-hand"></div>
 </div>
+<div id="paska" hidden>
+    <header>
+        <button class="top-btn" id="ph-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Paskahousu</span>
+        <div id="ph-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="ph-hint" title="Indice">💡</button>
+        <button class="top-btn" id="ph-rules" title="Règles">?</button>
+    </header>
+    <div id="ph-opps"></div>
+    <div id="ph-center"></div>
+    <div id="ph-msg"></div>
+    <div id="ph-acts"></div>
+    <span id="ph-me" class="pname t0"></span>
+    <div id="ph-hand"></div>
+</div>
 <div id="yaniv" hidden>
     <header>
         <button class="top-btn" id="yaniv-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
@@ -2847,7 +2895,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.10';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.11';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -22305,6 +22353,457 @@ declareJeu({
     lancer: o => drStart({ n: o.drN }),
     regles: o => avecTemp(DR, { n: o.drN === 'eq' ? 4 : o.drN, teams: o.drN === 'eq' }, drRulesHTML),
     test: T => drStart({ n: T.n || 3 }),
+});
+// =====================================================================
+// PASKAHOUSU (Finlande) — règles de Pagat (pagat.com/beating/paskahousu.html), version cartes visibles
+// 52 cartes ; du plus fort au plus faible : 2, As, Roi, Dame, Valet, 10, 9 … 3 (les couleurs ne comptent pas).
+// 5 cartes chacun, le reste en pioche ; on pose une ou plusieurs cartes de même valeur, égales ou plus fortes que celle du dessus.
+// Figures : seulement sur un 7 ou plus. As : seulement sur une figure ou un As. 2 : sur tout sauf un As ou un 10 ; sur un 2, seulement un 2.
+// Sur un 10, seulement un 10 ; sur un As, seulement un As. Un 10 sur une carte plus petite, un As sur une figure,
+// ou quatre cartes pareilles en haut du tas : le tas est retiré, et on rejoue.
+// Qui ne peut pas (ou ne veut pas) jouer ramasse tout le tas (ou tente la carte du dessus de la pioche). On complète sa main à 5.
+// La pioche finie, qui n'a plus de cartes est sorti ; le dernier qui en a est le « paskahousu ».
+// =====================================================================
+const PH = {
+    active: false, n: 3, players: [], stock: [], pile: [], burnt: 0, turn: 0, out: [], order: [], losses: [], manche: 0, history: [], over: false,
+    result: null, dealer: 0, busy: false, aiRunning: false, gen: 0, sel: [], log: [], errs: [], newIds: [],
+};
+const PH_ORD = ['3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R', 'A', '2'];
+const PH_RN = { A: 'As', R: 'Roi', D: 'Dame', V: 'Valet' };
+const phV = r => PH_ORD.indexOf(r);
+const phFig = r => ['V', 'D', 'R'].includes(r);
+const phName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const phSubj = p => (p === 0 ? 'Tu' : phName(p));
+const phIsHuman = p => p === 0 && !(TEST && TEST.phBots);
+const phSpeed = () => ({ lente: 950, normale: 600, rapide: 240 })[OPT.speed] || 600;
+const phWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const phRk = (r, k = 1) => (k > 1 ? `${k} ${({ A: 'As', R: 'Rois', D: 'Dames', V: 'Valets' })[r] || r}` : `${r === 'A' ? 'un As' : r === 'D' ? 'une Dame' : 'un ' + (PH_RN[r] || r)}`);
+const phTop = () => PH.pile[PH.pile.length - 1] || null;
+const phActive = () => PH.players.map((_, i) => i).filter(i => !PH.out[i]);
+function phNext(p) { let q = p; for (let i = 0; i < PH.n; i++) { q = (q + 1) % PH.n; if (!PH.out[q]) return q; } return p; }
+
+// --- Donne ---
+function phNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = [];
+    for (const s of SUITS) for (const r of PH_ORD) deck.push({ s, r, id: r + s });
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    PH.players.forEach(P => { P.hand = []; });
+    for (const k of [2, 2, 1]) for (let i = 1; i <= PH.n; i++) { const P = PH.players[(PH.dealer + i) % PH.n]; for (let j = 0; j < k; j++) P.hand.push(deck.pop()); }
+    PH.players.forEach(P => phSort(P.hand));
+    PH.stock = deck;
+    Object.assign(PH, { seen: {}, pile: [], burnt: 0, out: PH.players.map(() => false), order: [], over: false, result: null, sel: [], log: [], newIds: [] });
+    // commence : celui qui a le plus de 3 (à égalité, le premier à gauche du donneur) ; sinon les 4, etc.
+    PH.turn = (PH.dealer + 1) % PH.n;
+    for (const r of PH_ORD) {
+        let best = -1, bc = 0;
+        for (let i = 1; i <= PH.n; i++) { const p = (PH.dealer + i) % PH.n, c = PH.players[p].hand.filter(x => x.r === r).length; if (c > bc) { bc = c; best = p; } }
+        if (best >= 0) { PH.turn = best; PH.startRank = r; PH.startN = bc; break; }
+    }
+}
+function phSort(H) { return H.sort((a, b) => phV(a.r) - phV(b.r) || SUITS.indexOf(a.s) - SUITS.indexOf(b.s)); }
+
+// --- Ce qu'on peut poser ---
+function phCanRank(r) {
+    const t = phTop();
+    if (!t) return true;                                                    // tas vide : n'importe quelle carte
+    if (t.r === '2') return r === '2';
+    if (t.r === '10') return r === '10';
+    if (t.r === 'A') return r === 'A';
+    if (r === '2') return true;
+    if (r === 'A') return phFig(t.r);
+    if (phFig(r)) return phV(t.r) >= phV('7') && phV(r) >= phV(t.r);
+    return phV(r) >= phV(t.r);
+}
+function phWhyNot(r) {
+    const t = phTop();
+    if (t.r === '2') return 'Sur un 2, seul un 2 peut se poser.';
+    if (t.r === '10') return 'Sur un 10, seul un 10 peut se poser.';
+    if (t.r === 'A') return 'Sur un As, seul un As peut se poser.';
+    if (r === 'A') return 'L\'As se pose seulement sur une figure (Valet, Dame, Roi) ou un autre As.';
+    if (phFig(r) && phV(t.r) < phV('7')) return 'Les figures se posent seulement sur un 7 ou plus.';
+    return `Il faut une carte égale ou plus forte qu'${phRk(t.r)} (ordre : 3 … 10, Valet, Dame, Roi, As, 2).`;
+}
+// les coups possibles : [rang, nombre de cartes]
+function phMoves(p) {
+    const H = PH.players[p].hand, out = [];
+    for (const r of PH_ORD) { const k = H.filter(c => c.r === r).length; if (k && phCanRank(r)) for (let j = 1; j <= k; j++) out.push([r, j]); }
+    return out;
+}
+function phRefill(p) {
+    const H = PH.players[p].hand, got = [];
+    while (H.length < 5 && PH.stock.length) { const c = PH.stock.pop(); H.push(c); got.push(c); }
+    phSort(H);
+    if (p === 0 && got.length) PH.newIds = (PH.newIds || []).concat(got.map(c => c.id));
+    return got.length;
+}
+// le tas brûle-t-il ? (un 10 sur une carte plus petite, un As sur une figure, quatre pareilles en haut)
+function phBurns(before, r) {
+    if (r === '10' && before && phV(before.r) < phV('10')) return '10';
+    if (r === 'A' && before && phFig(before.r)) return 'As';
+    let k = 0; for (let i = PH.pile.length - 1; i >= 0 && PH.pile[i].r === r; i--) k++;
+    return k >= 4 ? 'quatre' : null;
+}
+function phCheckOut(p, r) {
+    if (!PH.out[p] && !PH.players[p].hand.length && !PH.stock.length) { PH.out[p] = true; PH.order.push(p); r.sortie = true; }
+    const act = phActive();
+    if (act.length <= 1) { r.fin = true; phEndManche(act[0]); }
+}
+
+// --- Jouer : poser des cartes (ids : toutes de la même valeur) ---
+function phPlay(p, ids) {
+    const P = PH.players[p], cards = ids.map(id => P.hand.find(c => c.id === id));
+    if (PH.over || PH.turn !== p || !cards.length || cards.some(c => !c) || new Set(cards.map(c => c.r)).size !== 1 || !phCanRank(cards[0].r)) return { ok: false };
+    const before = phTop();
+    P.hand = P.hand.filter(c => !ids.includes(c.id));
+    PH.pile.push(...cards);
+    if (p === 0) PH.newIds = [];
+    const r = { ok: true, p, cards, rank: cards[0].r };
+    const b = phBurns(before, r.rank);
+    r.drew = phRefill(p);
+    if (b) { r.burn = b; PH.burnt += PH.pile.length; PH.pile = []; }
+    phCheckOut(p, r);
+    if (r.fin) return r;
+    PH.turn = b && !PH.out[p] ? p : phNext(p);                               // le tas brûlé : on rejoue
+    return r;
+}
+// Ramasser le tas ; ou tenter la carte du dessus de la pioche
+function phTake(p) {
+    if (PH.over || PH.turn !== p || !PH.pile.length) return { ok: false };
+    const n = PH.pile.length;
+    PH.players[p].hand.push(...PH.pile); PH.pile = []; phSort(PH.players[p].hand);
+    if (p === 0) PH.newIds = [];
+    PH.turn = phNext(p);
+    return { ok: true, p, take: n };
+}
+function phTry(p) {
+    if (PH.over || PH.turn !== p || !PH.stock.length) return { ok: false };
+    const c = PH.stock.pop();
+    if (phCanRank(c.r)) {
+        PH.players[p].hand.push(c);
+        const r = phPlay(p, [c.id]);
+        r.tried = c;
+        return r;
+    }
+    const n = PH.pile.length + 1;
+    PH.players[p].hand.push(c, ...PH.pile); PH.pile = []; phSort(PH.players[p].hand);
+    if (p === 0) PH.newIds = [c.id];
+    PH.turn = phNext(p);
+    return { ok: true, p, tried: c, take: n, failed: true };
+}
+function phEndManche(loser) {
+    PH.losses[loser] = (PH.losses[loser] || 0) + 1;
+    PH.result = { loser, order: PH.order.slice(), hand: PH.players[loser].hand.slice() };
+    PH.history.push({ manche: PH.manche, loser, order: PH.order.slice() });
+    PH.over = true; PH.gen++;
+    if (!(TEST && TEST.phBots)) phStat(st => { st.manches++; if (loser !== 0) st.gagnees++; if (PH.order[0] === 0) st.premier++; });
+    phSave();
+}
+
+// --- L'ordinateur ---
+// un coup : poser (ids) ; null : ramasser ou tenter la pioche
+// vary : la même position est déjà revenue (fin de partie qui tourne en rond) : on change de coup, au hasard
+function phAiChoice(p, vary = false) {
+    const H = PH.players[p].hand, M = phMoves(p), t = phTop();
+    if (vary && M.length && Math.random() < 0.6) { const k = Math.floor(Math.random() * (M.length + (t ? 1 : 0))); if (k === M.length) return null; const [r, n] = M[k]; return H.filter(c => c.r === r).slice(0, n).map(c => c.id); }
+    if (TEST && TEST.phRandom && TEST.phRandom[p]) { if (!M.length) return null; const [r, k] = M[Math.floor(Math.random() * M.length)]; return H.filter(c => c.r === r).slice(0, k).map(c => c.id); }
+    if (!M.length) return null;
+    const nx = PH.players[phNext(p)].hand.length, endgame = !PH.stock.length;
+    const score = ([r, k]) => {
+        const all = H.filter(c => c.r === r).length;
+        let s = 20 - phV(r) * 1.5 + k * 1.2;                                    // poser petit, et plusieurs à la fois
+        if (k < all && !['2', '10', 'A'].includes(r)) s -= 2;                    // ne pas garder un reste de la même valeur
+        if (r === '2') s -= 14 - (k > 1 ? 4 : 0);                                // le 2 : à garder pour forcer les autres
+        if (r === '2' && k > 1) s -= 6;
+        if (r === '10' && t) s += 4 + Math.min(PH.pile.length, 10) * 0.6;        // brûler un tas
+        if (r === 'A' && t && phFig(t.r)) s += 4 + Math.min(PH.pile.length, 10) * 0.5;
+        if (!t && ['10', 'A', '2'].includes(r)) s -= 6;                          // pas d'entame avec ce qui bloque, sauf à la fin
+        if (endgame && k === all && H.length === k) s += 30;                     // on sort
+        if (endgame && nx <= 2 && r === '2') s += 6;                             // bloquer celui qui va sortir
+        return s + Math.random() * 0.3;
+    };
+    const [r, k] = M.slice().sort((a, b) => score(b) - score(a))[0];
+    return H.filter(c => c.r === r).slice(0, k).map(c => c.id);
+}
+async function phAiTurn() {
+    if (PH.aiRunning || !PH.active || PH.over || phIsHuman(PH.turn)) return;
+    const p = PH.turn, gen = PH.gen;
+    PH.aiRunning = PH.busy = true;
+    phRender();
+    try {
+        await phWait(phSpeed());
+        if (HALTED || !PH.active || PH.over || gen !== PH.gen || PH.turn !== p) return;
+        const ids = phAiChoice(p, phSeen(p) > 0);
+        const r = ids ? phPlay(p, ids) : PH.stock.length ? phTry(p) : phTake(p);
+        if (TEST && TEST.check) TEST.check(PH, r);
+        if (!r.ok) { PH.errs.push(['coup refusé', p, ids]); return; }
+        phAfter(r);
+    } finally { PH.aiRunning = false; PH.busy = false; }
+}
+// les positions déjà vues en fin de partie (pioche vide) : pour ne pas tourner en rond
+function phSeen(p) {
+    if (PH.stock.length) return 0;
+    const key = p + '|' + PH.players.map(P => P.hand.map(c => c.r).join('')).join('/') + '|' + PH.pile.map(c => c.r).join('');
+    PH.seen = PH.seen || {};
+    const n = PH.seen[key] || 0; PH.seen[key] = n + 1;
+    return n;
+}
+function phStats() { return Object.assign({ manches: 0, gagnees: 0, premier: 0 }, loadJSON('paska_stats', {})); }
+function phStat(fn) { const s = phStats(); fn(s); if (!(TEST && !TEST.phSave)) saveJSON('paska_stats', s); }
+const PH_SAVE = ['n', 'players', 'stock', 'pile', 'burnt', 'turn', 'out', 'order', 'losses', 'manche', 'history', 'over', 'result', 'dealer'];
+function phSave() {
+    if (TEST && !TEST.phSave) return;
+    const o = {}; for (const k of PH_SAVE) o[k] = PH[k];
+    saveJSON('paska_game', o);
+}
+// =====================================================================
+// PASKAHOUSU : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function phMsg(text, err = false) { const m = $('ph-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const phShort = i => (i === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiSh(i, 'O' + i));
+const phCanAct = () => PH.active && !PH.over && !PH.busy && phIsHuman(PH.turn) && PH.players.length > 0;
+
+function phRender() {
+    if (!PH.active || !PH.players.length) return;
+    const P = PH.players;
+    $('ph-stats').innerHTML = P.map((_, i) => `<span class="chip${PH.turn === i && !PH.over ? ' tchip' : ''}${PH.out[i] ? ' phout' : ''}">${phShort(i)} ${PH.losses[i] || 0}</span>`).join('') + '<span class="chip">💩 = perdu</span>';
+    $('ph-opps').innerHTML = P.slice(1).map((Q, k) => { const i = k + 1, n = Q.hand.length;
+        return `<div class="ropp${PH.turn === i && !PH.over ? ' turn' : ''}${PH.out[i] ? ' phout' : ''}"><b>${phName(i)}</b><br>${PH.out[i] ? 'sorti ✓' : `${n} carte${n > 1 ? 's' : ''}`}` +
+            `<div class="minib">${'<i></i>'.repeat(Math.min(n, 12))}</div></div>`; }).join('');
+    // le centre : la pioche, le tas (les dernières cartes posées), les cartes brûlées
+    const z = $('ph-center');
+    z.innerHTML = '';
+    const row = document.createElement('div'); row.className = 'phrow'; z.appendChild(row);
+    const pi = document.createElement('div');
+    pi.className = 'rpile';
+    pi.innerHTML = `<div class="lbl">Pioche</div><div class="card ${PH.stock.length ? 'back' : 'rvide'}"></div>${PH.stock.length ? `<div class="cnt">${PH.stock.length}</div>` : ''}`;
+    row.appendChild(pi);
+    const tas = document.createElement('div'); tas.className = 'phtas';
+    tas.innerHTML = `<div class="lbl">Tas${PH.pile.length ? ` (${PH.pile.length})` : ' vide'}</div>`;
+    const fan = document.createElement('div'); fan.className = 'phfan';
+    PH.pile.slice(-4).forEach(c => fan.appendChild(rmCardEl(c)));
+    if (!PH.pile.length) fan.innerHTML = '<div class="card rvide"></div>';
+    tas.appendChild(fan); row.appendChild(tas);
+    z.insertAdjacentHTML('beforeend', `<div class="phleg"><span>3 › … › 10 › V › D › R › <b>As</b> › <b>2</b></span><span>figures : sur 7 ou plus</span><span><b>As</b> : sur figure, brûle</span>` +
+        `<span><b>10</b> : brûle (pas sur figure)</span><span><b>2</b> : sauf sur As et 10</span><span>4 pareilles : brûle</span>${PH.burnt ? `<span>brûlées : ${PH.burnt}</span>` : ''}</div>`);
+    // les boutons
+    const acts = $('ph-acts');
+    acts.innerHTML = '';
+    const can = phCanAct();
+    if (can) {
+        const S = PH.sel.map(id => P[0].hand.find(c => c.id === id)).filter(Boolean);
+        if (S.length) acts.insertAdjacentHTML('beforeend', `<button class="act go" data-ph="play">Poser ${phRk(S[0].r, S.length)}</button>`);
+        if (PH.pile.length) acts.insertAdjacentHTML('beforeend', `<button class="act${!phMoves(0).length && !PH.stock.length ? ' go' : ''}" data-ph="take">Ramasser le tas (${PH.pile.length})</button>`);
+        if (PH.stock.length && PH.pile.length) acts.insertAdjacentHTML('beforeend', `<button class="act${!phMoves(0).length ? ' go' : ''}" data-ph="try">Tenter la pioche</button>`);
+    }
+    $('ph-hint').disabled = !can;
+    const h = $('ph-hand');
+    h.innerHTML = '';
+    P[0].hand.forEach(c => h.appendChild(rmCardEl(c, [PH.sel.includes(c.id) ? 'sel' : '', can && !phCanRank(c.r) ? 'no' : '', (PH.newIds || []).includes(c.id) ? 'newc' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = P[0].hand.length;
+    const step = n > 1 ? Math.min(cw + 4, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('ph-me');
+    me.className = 'pname t0' + (PH.turn === 0 && !PH.over ? ' turn' : '');
+    me.innerHTML = PH.out[0] ? `${phName(0)} · sorti ✓` : `${phName(0)} · ${n} carte${n > 1 ? 's' : ''}`;
+}
+
+// --- Le déroulement ---
+function phAfter(r) {
+    PH.busy = PH.aiRunning = false;
+    PH.sel = [];
+    const t = r.p === 0;
+    let m = '';
+    if (r.tried) m = `${phSubj(r.p)} tente${t ? 's' : ''} la pioche : ${t ? phRk(r.tried.r) : phRk(r.tried.r)} — `;
+    if (r.take) m += r.failed ? `ça ne va pas : ${t ? 'tu ramasses' : 'il ramasse'} le tas (${r.take} cartes).` : `${phSubj(r.p)} ramasse${t ? 's' : ''} le tas (${r.take} carte${r.take > 1 ? 's' : ''}).`;
+    else {
+        m += r.tried ? 'posé.' : `${phSubj(r.p)} pose${t ? 's' : ''} ${phRk(r.rank, r.cards.length)}.`;
+        if (r.burn) m += ` <b>Le tas brûle</b> (${r.burn === '10' ? 'un 10' : r.burn === 'As' ? 'un As sur une figure' : 'quatre pareilles'}) : ${t ? 'tu rejoues' : 'il rejoue'}.`;
+        if (r.sortie) m += ` ${t ? 'Tu n\'as' : 'Il n\'a'} plus de cartes : sorti${r.p === PH.order[0] ? ' en premier' : ''} !`;
+    }
+    PH.log.push(m); if (PH.log.length > 3) PH.log.shift();
+    phMsg(PH.log.join('<br>'));
+    if (PH.over) { phRender(); setTimeout(phShowResult, TEST && !TEST.realtime ? 0 : 900); return; }
+    phSave(); phRender();
+    phContinue();
+}
+function phContinue() {
+    if (!PH.active || PH.over) return;
+    if (!phIsHuman(PH.turn)) { setTimeout(phAiTurn, 0); return; }
+    phRender();
+    phPrompt();
+}
+function phPrompt() {
+    const M = phMoves(0), t = phTop();
+    const q = !t ? 'Le tas est vide : pose ce que tu veux (une carte, ou plusieurs de même valeur).'
+        : M.length ? `Pose ${t.r === '2' ? 'un 2' : t.r === '10' ? 'un 10' : t.r === 'A' ? 'un As' : `une carte égale ou plus forte qu'${phRk(t.r)}`} (plusieurs de même valeur, si tu veux), ou ramasse le tas.`
+        : PH.stock.length ? 'Tu ne peux rien poser : ramasse le tas, ou tente la carte de la pioche.' : 'Tu ne peux rien poser : ramasse le tas.';
+    phMsg(PH.log.join('<br>') + (PH.log.length ? '<br>' : '') + '<b>À toi : ' + q + '</b>');
+}
+function phShowResult() {
+    const R = PH.result;
+    if (!R) return;
+    if (TEST && TEST.phBots) {
+        hook('onPaskaManche', R, PH);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) phNewManche(); }, 0);
+        return;
+    }
+    const rows = PH.players.map((_, i) => { const k = R.order.indexOf(i); return `<tr${i === R.loser ? ' class="phlos"' : ''}><td>${phName(i)}</td><td>${i === R.loser ? '💩 paskahousu' : k === 0 ? '1er sorti' : (k + 1) + 'e sorti'}</td><td><b>${PH.losses[i] || 0}</b></td></tr>`; }).join('');
+    modal(`<div class="endgame"><div class="trophy">${R.loser === 0 ? '💩' : '🏆'}</div><h3>${R.loser === 0 ? 'Tu es le paskahousu !' : phName(R.loser) + ' est le paskahousu'}</h3>
+        <p>${R.loser === 0 ? 'Tu as encore des cartes quand tous les autres sont sortis.' : (R.order[0] === 0 ? 'Tu es sorti le premier !' : 'Tu es sorti à temps.')}</p>
+        <table class="sheet"><tr><th>Joueur</th><th>Cette partie</th><th>Paskahousu</th></tr>${rows}</table>
+        <div class="next">La colonne « Paskahousu » compte les parties perdues : le moins possible !</div></div>`,
+        [{ label: 'Partie suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') phNewManche();
+        else { phSave(); location.reload(); }
+    });
+}
+function phNewPartie() {
+    // le premier donneur : tirage au sort (commun/tirage.js) ; c'est celui qui a le plus de 3 qui commence
+    tirageAuSort(Object.assign(tirFr(PH_ORD.slice()), {
+        jeu: 'paska', n: PH.n, nom: phName, suivant: p => (p + 1) % PH.n, regle: 'donne', premier: () => null, defaut: () => PH.n - 1,
+        intro: 'Chacun tire une carte : la plus forte donne (le 2 est la plus forte). Celui qui reçoit le plus de 3 commencera.',
+    }), d => {
+        Object.assign(PH, { losses: PH.players.map(() => 0), history: [], manche: 0, dealer: (d + PH.n - 1) % PH.n });
+        phNewManche();
+    });
+}
+function phNewManche(seed) {
+    PH.gen++;
+    PH.manche++;
+    PH.dealer = (PH.dealer + 1) % PH.n;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (PH.deals = (PH.deals || 0) + 1);
+    phNewDeal(seed);
+    phSave(); phRender();
+    PH.log = [`Partie ${PH.manche} : ${PH.dealer === 0 ? 'tu donnes' : phName(PH.dealer) + ' donne'} 5 cartes ; ${PH.turn === 0 ? 'tu as' : phName(PH.turn) + ' a'} le plus de ${PH.startRank === '3' ? '3' : PH.startRank || '3'} et commence.`];
+    phMsg(PH.log[0]);
+    setTimeout(phContinue, TEST && !TEST.realtime ? 0 : 700);
+}
+
+// --- Le joueur ---
+function phSelect(id) {
+    if (!phCanAct()) return;
+    const c = PH.players[0].hand.find(x => x.id === id);
+    if (!c) return;
+    if (PH.sel.includes(id)) { PH.sel = PH.sel.filter(x => x !== id); phRender(); return; }
+    if (!phCanRank(c.r)) { phMsg(`${phRk(c.r)[0].toUpperCase() + phRk(c.r).slice(1)} ne va pas. ${phWhyNot(c.r)}`, true); return; }
+    const S = PH.sel.map(x => PH.players[0].hand.find(y => y.id === x)).filter(Boolean);
+    if (S.length && S[0].r !== c.r) PH.sel = [];                             // une autre valeur : on recommence la sélection
+    PH.sel.push(id);
+    if ($('ph-msg').className === 'err') phPrompt();
+    phRender();
+}
+function phHumanPlay() {
+    if (!phCanAct() || !PH.sel.length) return;
+    const r = phPlay(0, PH.sel.slice());
+    if (!r.ok) return;
+    if (TEST && TEST.check) TEST.check(PH, r);
+    phAfter(r);
+}
+function phHumanTake() { if (!phCanAct()) return; const r = phTake(0); if (r.ok) { if (TEST && TEST.check) TEST.check(PH, r); phAfter(r); } }
+function phHumanTry() { if (!phCanAct()) return; const r = phTry(0); if (r.ok) { if (TEST && TEST.check) TEST.check(PH, r); phAfter(r); } }
+function phHint() {
+    if (!phCanAct()) return;
+    const ids = phAiChoice(0);
+    if (!ids) { hintBox(`<p>💡 Tu ne peux rien poser : ${PH.stock.length ? 'tente la pioche (si la carte va, tu évites de ramasser).' : 'ramasse le tas.'}</p>`); return; }
+    PH.sel = ids.slice(); phRender();
+    const c = PH.players[0].hand.find(x => x.id === ids[0]);
+    const why = c.r === '10' && phTop() ? 'Le 10 brûle le tas, et tu rejoues.' : c.r === 'A' && phTop() ? 'L\'As sur une figure brûle le tas, et tu rejoues.' : c.r === '2' ? 'Le 2 oblige le suivant à poser un 2… ou à tout ramasser.'
+        : 'Pose tes petites cartes d\'abord, et garde les 2 pour te défendre.';
+    hintBox(`<p>💡 Pose <b>${phRk(c.r, ids.length)}</b>.</p><p>${why}</p><p><small>Les cartes sont déjà choisies : touche « Poser ».</small></p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function phStart(opts) {
+    PH.active = true;
+    $('paska').hidden = false;
+    PH.errs = [];
+    const sv = opts.resume ? loadJSON('paska_game', null) : null;
+    if (sv && sv.players) {
+        Object.assign(PH, sv, { busy: false, aiRunning: false, sel: [], log: ['Partie reprise.'], newIds: [] });
+        phRender();
+        if (PH.over) { phShowResult(); return; }
+        setTimeout(phContinue, 400);
+        return;
+    }
+    PH.n = Math.max(2, Math.min(5, (+opts.nai || 2) + 1));
+    PH.players = Array.from({ length: PH.n }, () => ({ hand: [] }));
+    PH.losses = PH.players.map(() => 0);
+    phNewPartie();
+}
+async function phMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Parties jouées, sorties en premier</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Les compteurs repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'stats') {
+        const s = phStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Paskahousu</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Parties jouées</td><td>${s.manches}</td><td></td></tr><tr><td>Pas paskahousu</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
+            <tr><td>Sorti en premier</td><td>${s.premier}</td><td>${pc(s.premier, s.manches)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les compteurs repartent à 0 ?')) phNewPartie(); }
+    else if (v === 'home') { phSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function phRulesHTML() {
+    return `<h3>Règles : Paskahousu</h3>${originHTML('paska')}
+    <h4>But</h4><p>Se débarrasser de toutes ses cartes. Le dernier qui en a encore est le <b>paskahousu</b> (« pantalon plein », en gros : le froussard).</p>
+    <h4>Les cartes</h4><p>52 cartes. Les couleurs ne comptent pas. Du plus faible au plus fort : <b>3, 4, 5, 6, 7, 8, 9, 10, Valet, Dame, Roi, As, 2</b>.</p>
+    <h4>Le jeu</h4><ul>
+        <li>5 cartes chacun (2, 2, puis 1) ; le reste fait la pioche. Celui qui a le plus de 3 commence (sinon le plus de 4…).</li>
+        <li>À ton tour, pose sur le tas <b>une carte, ou plusieurs de même valeur</b>, <b>égales ou plus fortes</b> que celle du dessus. Sur un tas vide, n'importe quoi.</li>
+        <li>Les <b>figures</b> (Valet, Dame, Roi) seulement sur un 7 ou plus. L'<b>As</b> seulement sur une figure ou un autre As.</li>
+        <li>Le <b>2</b> se pose sur tout, sauf sur un As ou un 10 ; sur un 2, seulement un autre 2. Sur un <b>10</b>, seulement un 10 ; sur un <b>As</b>, seulement un As.</li>
+        <li>Après avoir posé, on complète sa main à 5 cartes tant qu'il reste une pioche.</li></ul>
+    <h4>Brûler le tas</h4><ul><li>Un <b>10</b> posé sur une carte plus petite, un <b>As</b> posé sur une figure, ou <b>quatre cartes pareilles</b> en haut du tas : le tas est retiré du jeu, et le même joueur rejoue sur la table vide.</li>
+        <li>Un 10 ou un As posé sur la table vide y reste : on ne peut poser dessus qu'un 10 (ou un As).</li></ul>
+    <h4>Ramasser</h4><p>Si tu ne peux pas (ou ne veux pas) poser, tu <b>ramasses tout le tas</b>, et le suivant pose sur la table vide. Tant qu'il reste une pioche, tu peux aussi <b>tenter la carte du dessus</b> : si elle va, elle est posée ; sinon tu la prends avec tout le tas.</p>
+    <h4>La fin</h4><p>Quand la pioche est finie, qui n'a plus de cartes est sorti. Le dernier qui en a est le paskahousu.</p>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte (ou plusieurs de même valeur) puis « Poser » ; retouche pour retirer. Les cartes qu'on ne peut pas poser sont grisées.</li><li>💡 propose un coup et choisit les cartes.</li></ul>
+    <h4>Conseils (de Pagat)</h4><ul><li>Garde des 2, au moins autant que le joueur d'avant, pour ne pas devoir ramasser un gros tas de petites cartes.</li><li>Ramasser exprès peut être bon si le tas a beaucoup de figures et peu de petites cartes différentes.</li></ul>`;
+}
+$('ph-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) phSelect(el.dataset.id); });
+$('ph-acts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ({ play: phHumanPlay, take: phHumanTake, try: phHumanTry })[b.dataset.ph](); });
+$('ph-hint').addEventListener('click', phHint);
+$('ph-rules').addEventListener('click', () => showHelp(phRulesHTML()));
+$('ph-menu').addEventListener('click', phMenu);
+window.addEventListener('resize', () => { if (PH.active) phRender(); });
+document.addEventListener('visibilitychange', () => { if (PH.active) phSave(); });
+window.paska = { PH, phPlay, phTake, phTry, phMoves, phCanRank, phAiChoice, phRender, phSelect, phHumanPlay, phHumanTake, phHumanTry, phNewDeal };
+// Paskahousu : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'paska',
+    pays: 'Finlande',
+    nom: 'Paskahousu',
+    famille: 'attaque',
+    sous: '2 à 5 joueurs',
+    desc: 'Le jeu finlandais de la « culotte » : on pose une carte égale ou plus forte, le 10 et l\'As brûlent le tas, le 2 bloque tout… et qui ne peut pas jouer ramasse le tas. Le dernier avec des cartes a perdu.',
+    origine: `Jeu finlandais très populaire, parent du « Shithead » (Palace) et du Vändtia suédois ; son nom veut dire à peu près « pantalon plein ». Règles de Pagat, version cartes visibles (la version cartes cachées, avec bluff, s'appelle Valepaska).`,
+    actif: () => PH.active,
+    enregistrer: () => phSave(),
+    partie: () => { const s = loadJSON('paska_game', null); return s && s.players && !s.over ? s : null; },
+    reprise: s => `Reprendre le Paskahousu · partie ${s.manche} · 💩 ${s.losses.map((x, i) => (i ? 'O' + i : 'Toi') + ' ' + x).join(' – ')}`,
+    enregistree: s => `Paskahousu enregistré : partie ${s.manche} (fois paskahousu : ${s.losses.map((x, i) => (i ? 'O' + i : 'toi') + ' <b>' + x + '</b>').join(' – ')}).`,
+    reprendre: () => phStart({ resume: true }),
+    ordis: o => o.phN,
+    reglages: [{
+        lignes: [
+            { titre: 'Paskahousu : adversaires', cle: 'phN', choix: [[1, '1 ordi'], [2, '2 ordis'], [3, '3 ordis'], [4, '4 ordis']], defaut: 2 },
+            TIRAGE,
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `52 cartes, 5 en main et une pioche. On pose une carte (ou plusieurs pareilles) égale ou plus forte ; le 2 est le plus fort ; le 10 et l'As brûlent le tas ; qui ne peut pas jouer ramasse le tas. Le dernier avec des cartes est le « paskahousu ».` +
+            (() => { const s = phStats(); return s.manches ? `<br><b>Tes résultats</b> : ${s.manches - s.gagnees} fois paskahousu sur ${s.manches} parties` : ''; })(),
+    }],
+    lancer: o => phStart({ nai: o.phN }),
+    regles: o => phRulesHTML(),
+    test: T => phStart({ nai: T.n || 2 }),
 });
 // =====================================================================
 // YANIV : 54 cartes (52 + 2 jokers), 5 cartes chacun ; toi (joueur 0) contre 1 à 4 ordinateurs
