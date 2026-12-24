@@ -1740,6 +1740,68 @@
     /* la table ne bouge plus quand un message s'allonge ou qu'une rangée de boutons apparaît */
     #mm-msg { min-height: 4.5em; }
     #mm-acts { min-height: 40px; align-content: center; }
+    /* Whot */
+    #whot { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 58px; --ch: 84px; --tw: 64px; --th: 93px; }
+    @media (min-width: 700px) and (min-height: 600px) { #whot { --cw: 74px; --ch: 107px; --tw: 82px; --th: 119px; } }
+    #whot[hidden] { display: none; }
+    #whot .chip.tchip { background: #ffd54f; color: #222; }
+    #whot .chip.woout, .ropp.woout, tr.woout { opacity: .5; }
+    #wo-opps { display: flex; gap: 6px; padding: 6px 8px 2px; justify-content: center; flex-shrink: 0; flex-wrap: wrap; }
+    /* la table ne bouge pas : les cases des adversaires ont une hauteur fixe, l'annonce est posée dans un coin */
+    #wo-opps .ropp { position: relative; height: 56px; overflow: visible; }
+    .woann { position: absolute; top: -7px; right: -3px; background: #e53935; color: #fff; border-radius: 8px; padding: 0 5px; font-size: 10.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+    #wo-stats { height: 46px; overflow: hidden; align-content: center; }
+    #wo-stats .chip { font-size: 12px; padding: 1px 6px; }
+    #wo-center { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 18px 8px 6px; }
+    .worow { display: flex; justify-content: center; align-items: center; gap: 22px; }
+    .woleg { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; max-width: 540px; font-size: 11.5px; line-height: 1.25; }
+    .woleg span { background: rgba(0,0,0,0.25); border-radius: 8px; padding: 2px 7px; }
+    .woleg b { color: #ffd54f; }
+    #wo-center .rpile .card { cursor: default; }
+    #wo-center .rpile[data-pile="stock"] .card { cursor: pointer; }
+    .woinfo { display: flex; flex-direction: column; gap: 8px; min-width: 64px; align-items: center; }
+    .wocall, .wopend { background: #fff; color: #222; border-radius: 10px; padding: 4px 8px; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.15; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+    .wocall small { font-weight: 400; }
+    .wopend { background: #e53935; color: #fff; font-size: 20px; }
+    .wopend.woag { background: #1565c0; font-size: 14px; }
+    .wopend small { font-size: 11px; font-weight: 400; }
+    /* les cartes à formes : crème, formes bordeaux */
+    .card.wo { background: #fff8e6; color: #8e1b1b; }
+    .card.wo .wok { position: absolute; top: 3px; left: 4px; font-size: calc(var(--w, var(--cw)) * 0.27); font-weight: 800; line-height: 1; display: flex; flex-direction: column; align-items: center; }
+    .card.wo .wok.b { top: auto; left: auto; bottom: 3px; right: 4px; transform: rotate(180deg); }
+    .card.wo .wok .wosh.mini { width: calc(var(--w, var(--cw)) * 0.17); height: calc(var(--w, var(--cw)) * 0.17); margin-top: 1px; }
+    .card.wo .wom { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); width: 56%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+    .card.wo .wom .wosh { width: 100%; height: 100%; }
+    .wosh { fill: currentColor; display: inline-block; vertical-align: middle; }
+    .card.wo .wostar { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-top: 12%; color: #fff8e6; font-weight: 800; font-size: calc(var(--w, var(--cw)) * 0.17); }
+    .card.wo.wwhot { background: linear-gradient(160deg, #fff8e6, #ffe9b8); }
+    .card.wo .wom.wow { width: 100%; font-weight: 900; letter-spacing: .5px; font-size: calc(var(--w, var(--cw)) * 0.22); transform: translate(-50%, -50%) rotate(-30deg); }
+    .card.wo .wotag { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); font-size: 10px; font-weight: 800; line-height: 13px; padding: 0 4px;
+        border-radius: 6px; background: #37474f; color: #fff; white-space: nowrap; }
+    .card.wo .wotag.wt2, .card.wo .wotag.wt5 { background: #e53935; } .card.wo .wotag.wt8 { background: #6d4c41; } .card.wo .wotag.wtW { background: #6a1b9a; }
+    .card.wo .wotag.wt1 { background: #1565c0; } .card.wo .wotag.wt14 { background: #2e7d32; }
+    #wo-hand .card.wo .wotag { left: 3px; transform: none; bottom: 3px; }
+    .card.wo.woex { --w: 30px; width: 30px; height: 44px; display: inline-block; vertical-align: middle; position: relative; margin: 0 2px; }
+    .card.wo.woex .wotag { display: none; }
+    .wosh.big { width: 34px; height: 34px; color: #8e1b1b; margin: 2px 0; }
+    .wosh.btn { width: 22px; height: 22px; color: #8e1b1b; }
+    .wominic { display: inline-flex; align-items: center; gap: 1px; background: #fff8e6; color: #8e1b1b; border: 1px solid #d7c7a8; border-radius: 4px; padding: 0 3px; font-weight: 700; font-size: 12px; }
+    .wominic .wosh.mini { width: 10px; height: 10px; }
+    .wominic.w { background: #ffe9b8; }
+    #wo-msg { text-align: center; font-size: 14px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; }   /* hauteur fixe : la table ne bouge pas */
+    #wo-msg.err { color: #ffe082; }
+    #wo-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 2px 8px; flex-shrink: 0; min-height: 40px; align-content: center; }
+    #wo-acts .act { padding: 8px 14px; font-size: 14px; }
+    #wo-acts .act.woshape { padding: 6px 10px; background: #fff8e6; }
+    #wo-acts .act.mau { background: #fff3e0; color: #e65100; border: 2px solid #ff9800; }
+    #wo-acts .act.mauon { background: #e53935; color: #fff; }
+    #wo-me { display: block; width: max-content; max-width: 96%; margin: 6px auto 0; text-align: center; }
+    #wo-hand { display: flex; justify-content: center; padding: 22px 6px calc(12px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 34px); }
+    #wo-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #wo-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
+    #wo-hand .card.newc { box-shadow: 0 0 0 3px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
+    #wo-hand .card.sel.newc { box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
+    #wo-hand .card.no { filter: brightness(0.64) saturate(1.45); }
     /* ===================== DOU DIZHU ===================== */
     #doudizhu { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
                 --cw: min(50px, calc((100vw - 20px) / 7.5)); --ch: calc(var(--cw) * 1.45); }
@@ -2474,6 +2536,21 @@
     <span id="mm-me" class="pname t0"></span>
     <div id="mm-hand"></div>
 </div>
+<div id="whot" hidden>
+    <header>
+        <button class="top-btn" id="wo-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Whot</span>
+        <div id="wo-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="wo-hint" title="Indice">💡</button>
+        <button class="top-btn" id="wo-rules" title="Règles">?</button>
+    </header>
+    <div id="wo-opps"></div>
+    <div id="wo-center"></div>
+    <div id="wo-msg"></div>
+    <div id="wo-acts"></div>
+    <span id="wo-me" class="pname t0"></span>
+    <div id="wo-hand"></div>
+</div>
 <div id="doudizhu" hidden>
     <header>
         <button class="top-btn" id="dz-menu" title="Menu : statistiques, écran de départ">☰</button>
@@ -2609,7 +2686,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.06';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.07';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -17439,6 +17516,8 @@ function tcRulesHTML() {
     <p>Au Truc, on a le droit de parler et de se faire des signes pour montrer ses cartes à son partenaire (dans la vraie vie, on peut aussi mentir !). Ici, les signes disent la vérité. Ceux de ${tcName(2)} s'affichent dans sa case ; les tiens se font avec le bouton 😉 en haut. Une fois sur 4, l'autre équipe surprend des signes, et en profite.</p>
     <table class="sheet tcordre"><tr><th></th><th>Carte</th><th>Le signe</th></tr>${sig}</table>` : ''}
     <h4>Conseils</h4><ul>
+        <li><b>Gagne le premier pli</b> si tu peux : avec un pli nul ensuite, c'est le premier pli gagné qui décide, et l'autre équipe ne peut plus le rattraper.</li>
+        <li><b>Miser au 2e pli</b> est souvent plus efficace qu'au premier : tu sais déjà qui a le premier pli et quelles grosses cartes sont sorties, et l'autre équipe a moins de raisons de croire à un bluff. <i>(Remarque de TEYSSIER.)</i></li>
         <li>Avec deux grosses cartes (3, 2, As), un « Truc ! » rapporte souvent 2 points… ou 1 point tout de suite si l'autre équipe refuse.</li>
         <li>Après un premier pli gagné, une seule bonne carte suffit souvent : pense à miser.</li>
         <li>Celui qui mise a souvent de bonnes cartes. Mais un bluff de temps en temps rend vos vraies mises plus payantes.</li>
@@ -17790,6 +17869,8 @@ function toRulesHTML() {
     <p>Au Truco, les partenaires se font des signes pour se montrer leurs bonnes cartes (dans la vraie vie, on peut mentir !). Ici, les signes disent la vérité. Ceux de ${tcName(2)} s'affichent dans sa case ; les tiens se font avec 😉. Une fois sur 4, l'autre équipe surprend des signes.</p>
     <table class="sheet tcordre"><tr><th></th><th>Carte</th><th>Le signe</th></tr>${sig}</table>` : ''}
     <h4>Conseils</h4><ul>
+        <li><b>Gagne le premier pli</b> si tu peux : avec un pli nul ensuite, c'est le premier pli gagné qui décide, et l'autre équipe ne peut plus le rattraper.</li>
+        <li><b>Miser au 2e pli</b> est souvent plus efficace qu'au premier : tu sais déjà qui a le premier pli et quelles grosses cartes sont sorties, et l'autre équipe a moins de raisons de croire à un bluff. <i>(Remarque de TEYSSIER.)</i></li>
         <li>Une carte brava et un 3 : le truco rapporte souvent. Les « cartas bravas » sont rares : 4 sur 40.</li>
         <li>27 points d'envido ou plus, c'est déjà bien ; 30 et plus, c'est très bien.</li>
         <li>La mano gagne les égalités (à l'envido et quand tout est nul) : c'est un avantage.</li></ul>
@@ -22676,6 +22757,609 @@ declareJeu({
     lancer: o => mmStart({ nai: o.mmN, cumul7: o.mmCumul7, ace: o.mmAce, jackOnJack: o.mmJJ, mauManual: o.mmMau, limit: o.mmLimit }),
     regles: o => avecTemp(MM, { cumul7: o.mmCumul7, ace: o.mmAce, jackOnJack: o.mmJJ, mauManual: o.mmMau, limit: o.mmLimit }, mmRulesHTML),
     test: T => mmStart({ nai: T.n || 2, cumul7: T.cumul7, ace: T.ace, jackOnJack: T.jackOnJack, mauManual: T.mauManual, limit: T.limit || 100 }),
+});
+// =====================================================================
+// WHOT (Nigeria) — règles de Pagat (pagat.com/com/whot.html), version nigériane
+// 54 cartes à formes : cercles et triangles (1-5, 7, 8, 10-14), croix et carrés (1-3, 5, 7, 10, 11, 13, 14), étoiles (1-5, 7, 8), 5 « Whot » (20).
+// On pose une carte de même forme ou de même nombre ; le Whot est un joker (on choisit la forme).
+// 1 Hold on : on rejoue ; 2 Pick two : le suivant pioche 2 (ou répond par un 2) ; 5 Pick three : pioche 3 (ou répond par un 5) ;
+// 8 Suspension : le suivant passe (étoile 8 : les deux suivants) ; 14 General market : tous les autres piochent 1 (réglage : et on rejoue).
+// Décompte (règle anglaise de Pagat) : les autres comptent leurs cartes (étoiles doublées, Whot 20) ; à 100 points on est éliminé.
+// =====================================================================
+const WO = {
+    active: false, players: [], n: 3, stock: [], discard: [], turn: 0, call: null, pend: null, again: false,
+    scores: [], out: [], limit: 100, fin: 'cent', nb: 6, defend: true, rejoue14: false, annManual: false, said: { semi: false, last: false },
+    manche: 0, history: [], over: false, partieOver: false, result: null, dealer: 0, busy: false, aiRunning: false, gen: 0,
+    sel: null, pickShape: false, newIds: [], stuck: 0, errs: [],
+};
+const WO_SHAPES = ['C', 'T', 'X', 'Q', 'E'];                        // cercle, triangle, croix, carré, étoile
+const WO_NUMS = { C: [1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 14], T: [1, 2, 3, 4, 5, 7, 8, 10, 11, 12, 13, 14],
+                  X: [1, 2, 3, 5, 7, 10, 11, 13, 14], Q: [1, 2, 3, 5, 7, 10, 11, 13, 14], E: [1, 2, 3, 4, 5, 7, 8] };
+const WO_NOM = { C: 'cercle', T: 'triangle', X: 'croix', Q: 'carré', E: 'étoile', W: 'Whot' };
+const WO_NOMS = { C: 'cercles', T: 'triangles', X: 'croix', Q: 'carrés', E: 'étoiles' };
+const WO_NG = { C: 'ball', T: 'angle', X: 'cross', Q: 'carpet', E: 'star' };   // les noms nigérians
+const WO_FEM = { X: true, E: true };
+const woName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, WO.n === 2 ? 'Ordi' : 'Ordi ' + p));
+const woSubj = p => (p === 0 ? 'Tu' : woName(p));
+const woIsHuman = p => p === 0 && !(TEST && TEST.woBots);
+const woTop = () => WO.discard[WO.discard.length - 1];
+const woSpeed = () => ({ lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
+const woWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const woPts = c => (c.s === 'W' ? 20 : c.s === 'E' ? 2 * c.v : c.v);
+const woHandPts = H => H.reduce((t, c) => t + woPts(c), 0);
+const woActive = () => WO.players.map((_, i) => i).filter(i => !WO.out[i]);
+// le joueur suivant (on saute les éliminés), k fois
+function woNext(p, k = 1) { let q = p; for (let i = 0; i < k; i++) { let g = 0; do { q = (q + 1) % WO.n; } while (WO.out[q] && ++g < WO.n); } return q; }
+// « le cercle 7 », « la croix 5 », « l'étoile 4 », « un Whot »
+const woArt = c => (c.s === 'W' ? 'un Whot' : `${c.s === 'E' ? "l'" : c.s === 'X' ? 'la ' : 'le '}${WO_NOM[c.s]} ${c.v}`);
+const woSpecial = v => ({ 1: 'Hold on', 2: 'Pick two', 5: 'Pick three', 8: 'Suspension', 14: 'General market' })[v] || '';
+
+// --- Donne ---
+function woDeck() {
+    const d = [];
+    for (const s of WO_SHAPES) for (const v of WO_NUMS[s]) d.push({ s, v, id: s + v });
+    for (let k = 1; k <= 5; k++) d.push({ s: 'W', v: 20, id: 'W' + k });
+    return d;
+}
+function woNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = woDeck();
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    WO.players.forEach(P => { P.hand = []; });
+    const act = woActive();
+    for (let k = 0; k < WO.nb; k++) for (let i = 1; i <= act.length; i++) WO.players[woNext(WO.dealer, i)].hand.push(deck.pop());
+    WO.players.forEach(P => woSort(P.hand));
+    // la carte retournée pour commencer : pas un Whot (on le remet dans le paquet) ; ses effets ne comptent pas
+    let top = deck.pop();
+    while (top.s === 'W') { deck.unshift(top); top = deck.pop(); }
+    WO.discard = [top];
+    WO.stock = deck;
+    Object.assign(WO, { call: null, pend: null, again: false, said: { semi: false, last: false }, over: false, result: null, sel: null, pickShape: false, newIds: [], stuck: 0 });
+    WO.turn = woNext(WO.dealer);
+}
+function woSort(H) { return H.sort((a, b) => (a.s === 'W') - (b.s === 'W') || WO_SHAPES.indexOf(a.s) - WO_SHAPES.indexOf(b.s) || a.v - b.v); }
+
+// --- Cartes jouables ---
+function woCanPlay(c) {
+    if (WO.pend) return WO.defend && c.s !== 'W' && c.v === WO.pend.v;      // un 2 (ou un 5) en attente : seulement un autre 2 (ou 5)
+    if (c.s === 'W') return true;
+    if (WO.call) return c.s === WO.call;                                   // après un Whot : la forme demandée
+    const t = woTop();
+    return c.s === t.s || c.v === t.v;
+}
+const woLegal = p => WO.players[p].hand.filter(woCanPlay);
+// pourquoi une carte ne va pas
+function woWhyNot(c) {
+    if (WO.pend) return WO.defend ? `Un « ${woSpecial(WO.pend.v)} » est en attente : seul un ${WO.pend.v} peut y répondre, sinon va au marché (${woPendN()} cartes).` : `Un « ${woSpecial(WO.pend.v)} » est en attente : tu dois piocher ${woPendN()} cartes.`;
+    if (WO.call) return `Il faut ${WO_FEM[WO.call] ? 'une' : 'un'} ${WO_NOM[WO.call]} (forme demandée avec le Whot), ou un Whot.`;
+    const t = woTop();
+    return `Il faut la même forme (${WO_NOM[t.s]}) ou le même nombre (${t.v}), ou un Whot.`;
+}
+const woPendN = () => (WO.pend ? WO.pend.k * (WO.pend.v === 2 ? 2 : 3) : 0);
+function woRefill() {                                                      // marché vide : on mélange les cartes jouées (sauf celle du dessus)
+    if (WO.stock.length || WO.discard.length < 2) return false;
+    const top = WO.discard.pop();
+    WO.stock = WO.discard;
+    for (let i = WO.stock.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [WO.stock[i], WO.stock[j]] = [WO.stock[j], WO.stock[i]]; }
+    WO.discard = [top];
+    return true;
+}
+function woDrawCards(p, n) {
+    const got = [];
+    for (let k = 0; k < n; k++) { if (!WO.stock.length) woRefill(); if (!WO.stock.length) break; got.push(WO.stock.pop()); }
+    WO.players[p].hand.push(...got);
+    woSort(WO.players[p].hand);
+    if (p === 0) WO.newIds = (WO.newIds || []).concat(got.map(c => c.id));
+    return got;
+}
+
+// --- Jouer une carte (shape : la forme demandée avec un Whot) ---
+function woPlay(p, id, shape) {
+    const P = WO.players[p], c = P.hand.find(x => x.id === id);
+    if (WO.over || WO.turn !== p || !c || !woCanPlay(c)) return { ok: false };
+    P.hand = P.hand.filter(x => x.id !== id);
+    WO.discard.push(c);
+    WO.stuck = 0;
+    if (p === 0) WO.newIds = [];
+    const r = { ok: true, p, c, events: [], left: P.hand.length };
+    const wasPend = WO.pend;
+    WO.call = c.s === 'W' ? (WO_SHAPES.includes(shape) ? shape : woBestShape(P.hand)) : null;
+    if (c.s === 'W') r.call = WO.call;
+    WO.again = false;
+    // les annonces : « Semi last card » quand il reste 2 cartes, « Last card » quand il en reste 1 (oubli : 2 cartes de pénalité)
+    if (P.hand.length === 2 || P.hand.length === 1) {
+        const k = P.hand.length === 2 ? 'semi' : 'last';
+        if (WO.annManual && woIsHuman(p) && !WO.said[k]) { r.forgot = k; }
+        else r.ann = k;
+    }
+    WO.said = { semi: false, last: false };
+    if (!P.hand.length) { r.win = true; woEndManche(p, c); return r; }       // « Check up ! »
+    if (r.forgot) { r.penalty = woDrawCards(p, 2).length; r.left = P.hand.length; }
+    WO.pend = null;
+    if (c.s === 'W') WO.turn = woNext(p);
+    else if (c.v === 1) { WO.again = true; r.events.push('holdon'); }
+    else if (c.v === 14) {
+        r.market = woActive().filter(q => q !== p).map(q => [q, woDrawCards(q, 1).length]);
+        if (WO.rejoue14) WO.again = true; else WO.turn = woNext(p);
+        r.events.push('market');
+    } else if (c.v === 2 || c.v === 5) {
+        WO.pend = { v: c.v, k: wasPend && wasPend.v === c.v ? wasPend.k + 1 : 1 };
+        WO.turn = woNext(p); r.events.push('pick');
+    } else if (c.v === 8) {
+        const k = Math.min(c.s === 'E' ? 2 : 1, woActive().length - 1);
+        r.skipped = []; let q = p;
+        for (let i = 0; i < k; i++) { q = woNext(q); r.skipped.push(q); }
+        WO.turn = woNext(p, k + 1); r.events.push('susp');
+    } else WO.turn = woNext(p);
+    return r;
+}
+// Aller au marché : les cartes d'un 2 ou d'un 5, ou une carte ; le tour est fini
+function woDraw(p) {
+    if (WO.over || WO.turn !== p) return { ok: false };
+    let r;
+    if (WO.pend) {
+        const n = woPendN(), got = woDrawCards(p, n);
+        r = { ok: true, p, n: got.length, pick: WO.pend.v, want: n };
+        WO.pend = null;
+    } else {
+        const got = woDrawCards(p, 1);
+        r = { ok: true, p, n: got.length, card: got[0], again: WO.again };
+    }
+    WO.again = false; WO.said = { semi: false, last: false };
+    WO.turn = woNext(p);
+    // marché et cartes jouées vides, et plus personne ne peut jouer : la donne s'arrête, le plus petit total la gagne
+    if (!r.n && ++WO.stuck >= woActive().length) {
+        const act = woActive(), pts = act.map(q => woHandPts(WO.players[q].hand)), w = act[pts.indexOf(Math.min(...pts))];
+        r.blocked = true; r.win = w;
+        woEndManche(w, null);
+    }
+    return r;
+}
+function woEndManche(w, last) {
+    const pts = WO.players.map((P, i) => (i === w || WO.out[i] ? 0 : woHandPts(P.hand)));
+    const before = WO.scores.slice();
+    WO.scores = WO.scores.map((s, i) => s + pts[i]);
+    let elim = [];
+    if (WO.fin === 'une') WO.partieOver = true;
+    else {
+        elim = WO.players.map((_, i) => i).filter(i => !WO.out[i] && WO.scores[i] >= WO.limit);
+        elim.forEach(i => { WO.out[i] = true; });
+        WO.partieOver = woActive().length <= 1 || WO.out[0];
+    }
+    let champ = null;
+    if (WO.partieOver) {
+        if (WO.fin === 'une') champ = w;
+        else { const act = woActive(); champ = act.length === 1 ? act[0] : act.slice().sort((a, b) => WO.scores[a] - WO.scores[b])[0]; }
+    }
+    WO.result = { winner: w, last, blocked: !last, pts, before, elim, champ, hands: WO.players.map(P => P.hand.slice()) };
+    WO.history.push({ manche: WO.manche, winner: w, pts, totals: WO.scores.slice() });
+    WO.over = true; WO.gen++;
+    if (!(TEST && TEST.woBots)) woStat(st => {
+        st.manches++; if (w === 0) st.gagnees++;
+        if (WO.partieOver) { st.parties++; if (champ === 0) st.partiesGagnees++; }
+    });
+    woSave();
+}
+
+// --- L'ordinateur ---
+function woBestShape(H) {
+    const n = {};
+    H.filter(c => c.s !== 'W').forEach(c => { n[c.s] = (n[c.s] || 0) + 1 + woPts(c) / 30; });
+    const best = WO_SHAPES.slice().sort((a, b) => (n[b] || 0) - (n[a] || 0))[0];
+    return n[best] ? best : WO_SHAPES[Math.floor(Math.random() * 5)];
+}
+// la carte à jouer (null : aller au marché)
+function woAiChoice(p) {
+    const H = WO.players[p].hand, L = woLegal(p);
+    if (!L.length) return null;
+    if (WO.pend) return { c: L[0], shape: null };                           // on répond toujours au 2 (ou au 5)
+    const act = woActive(), nx = woNext(p), nextN = WO.players[nx].hand.length;
+    const minOpp = Math.min(...act.filter(q => q !== p).map(q => WO.players[q].hand.length));
+    const follow = c => H.some(x => x.id !== c.id && (x.s === 'W' || x.s === c.s || x.v === c.v));   // une carte pour continuer après un 1 ou un 14
+    const score = c => {
+        let s = woPts(c) * 0.08;                                            // se débarrasser des grosses cartes (étoiles doublées)
+        if (c.s === 'W') return (H.length <= 2 ? 3 : -6) + Math.random() * 0.2;     // le Whot : pour se débloquer, ou pour finir
+        s += H.filter(x => x.s === c.s && x.id !== c.id).length * 0.5;          // rester dans une forme qu'on a
+        if (c.v === 1) s += follow(c) ? 4 : -1;
+        if (c.v === 14) s += (WO.rejoue14 && follow(c) ? 3 : 0) + (minOpp <= 2 ? 3 : 1);
+        if (c.v === 2 || c.v === 5) s += 1.5 + (nextN <= 2 ? 3 : 0) - (H.filter(x => x.v === c.v).length === 1 && H.length > 3 ? 1 : 0);
+        if (c.v === 8) s += 1 + (nextN <= 2 ? 3 : 0);
+        return s + Math.random() * 0.3;
+    };
+    const c = L.slice().sort((a, b) => score(b) - score(a))[0];
+    return { c, shape: c.s === 'W' ? woBestShape(H.filter(x => x.id !== c.id)) : null };
+}
+async function woAiTurn() {
+    if (WO.aiRunning || !WO.active || WO.over || woIsHuman(WO.turn)) return;
+    const p = WO.turn, gen = WO.gen;
+    const alive = () => !HALTED && WO.active && !WO.over && gen === WO.gen && WO.turn === p;
+    WO.aiRunning = WO.busy = true;
+    woRender();
+    try {
+        await woWait(woSpeed());
+        if (!alive()) return;
+        const ch = woAiChoice(p);
+        const r = ch ? woPlay(p, ch.c.id, ch.shape) : woDraw(p);
+        if (TEST && TEST.check) TEST.check(WO, r);
+        woAfter(r);
+    } finally { WO.aiRunning = false; WO.busy = false; }
+}
+function woStats() { return Object.assign({ manches: 0, gagnees: 0, parties: 0, partiesGagnees: 0 }, loadJSON('whot_stats', {})); }
+function woStat(fn) { const s = woStats(); fn(s); if (!(TEST && !TEST.woSave)) saveJSON('whot_stats', s); }
+const WO_SAVE = ['players', 'n', 'stock', 'discard', 'turn', 'call', 'pend', 'again', 'scores', 'out', 'limit', 'fin', 'nb', 'defend', 'rejoue14', 'annManual', 'manche', 'history',
+    'over', 'partieOver', 'result', 'dealer'];
+function woSave() {
+    if (TEST && !TEST.woSave) return;
+    const o = {}; for (const k of WO_SAVE) o[k] = WO[k];
+    saveJSON('whot_game', o);
+}
+// =====================================================================
+// WHOT : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+// --- Les formes, dessinées (viewBox 100 × 100) ---
+const WO_PATH = {
+    C: '<circle cx="50" cy="50" r="40"/>',
+    T: '<path d="M50 9 L94 88 H6 Z"/>',
+    X: '<path d="M37 6h26v31h31v26H63v31H37V63H6V37h31z"/>',
+    Q: '<rect x="11" y="11" width="78" height="78"/>',
+    E: '<path d="M50 4 61.8 37.2 97.6 38.2 69.1 59.8 79.4 94 50 73.8 20.6 94 30.9 59.8 2.4 38.2 38.2 37.2z"/>',
+};
+const woShapeSVG = (s, cls = '') => `<svg class="wosh ${cls}" viewBox="0 0 100 100" aria-label="${WO_NOM[s]}">${WO_PATH[s]}</svg>`;
+function woCardHTML(c) {
+    // (un seul coin : en bas, la place est pour le petit mot des cartes spéciales)
+    if (c.s === 'W') return `<div class="wok">20</div><div class="wom wow">WHOT</div>`;
+    return `<div class="wok">${c.v}${woShapeSVG(c.s, 'mini')}</div><div class="wom">${woShapeSVG(c.s)}${c.s === 'E' ? `<span class="wostar">${c.v}</span>` : ''}</div>`;
+}
+const woTag = c => (c.s === 'W' ? 'joker' : ({ 1: 'rejoue', 2: '+2', 5: '+3', 8: c.s === 'E' ? 'passe ×2' : 'passe', 14: 'marché' })[c.v] || '');
+function woCardEl(c, cls = '') {
+    const d = document.createElement('div');
+    d.className = `card wo${c.s === 'W' ? ' wwhot' : ''} ${cls}`;
+    d.dataset.id = c.id;
+    d.innerHTML = woCardHTML(c);
+    const t = woTag(c);
+    if (t) d.insertAdjacentHTML('beforeend', `<span class="wotag wt${c.s === 'W' ? 'W' : c.v}">${t}</span>`);
+    d.title = c.s === 'W' ? 'Whot (20) : joker, on choisit la forme' : `${woArt(c)}${woSpecial(c.v) ? ' — ' + woSpecial(c.v) : ''}`;
+    return d;
+}
+function woMsg(text, err = false) { const m = $('wo-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }   // le dernier mot reste visible
+
+// --- Les messages ---
+function woPlayMsg(r) {
+    const who = woSubj(r.p), t = r.p === 0;
+    let m = `${who} joue${t ? 's' : ''} ${woArt(r.c)}`;
+    if (r.call) m += ` : « Whot ! I need ${WO_NG[r.call]} » (${t ? 'tu demandes' : 'il demande'} ${WO_FEM[r.call] ? 'une' : 'un'} ${WO_NOM[r.call]})`;
+    m += '.';
+    if (r.events.includes('holdon')) m += ` « Hold on ! » : ${t ? 'tu rejoues' : 'il rejoue'}.`;
+    if (r.events.includes('market')) m += ` « General market ! » : ${r.market.map(([q]) => (q === 0 ? 'tu pioches' : woName(q) + ' pioche')).join(', ')} une carte${WO.rejoue14 ? `, et ${t ? 'tu rejoues' : 'il rejoue'}` : ''}.`;
+    if (r.events.includes('pick')) m += ` « ${woSpecial(r.c.v)} ! » : ${WO.turn === 0 ? 'tu dois' : woName(WO.turn) + ' doit'} piocher ${woPendN()} cartes${WO.defend ? ` ou répondre par un ${r.c.v}` : ''}.`;
+    if (r.events.includes('susp')) m += ` « Suspension ! » : ${r.skipped.map(q => (q === 0 ? 'tu passes ton tour' : woName(q) + ' passe son tour')).join(', ')}.`;
+    if (r.ann && !r.win) m += ` « ${r.ann === 'semi' ? 'Semi last card' : 'Last card'} ! »`;
+    if (r.forgot) m += ` Tu as oublié de dire « ${r.forgot === 'semi' ? 'Semi last card' : 'Last card'} » : 2 cartes de pénalité !`;
+    if (r.win) m += ' « Check up ! »';
+    return m;
+}
+function woDrawMsg(r) {
+    const who = woSubj(r.p), t = r.p === 0;
+    if (r.blocked) return `Plus de cartes au marché et personne ne peut jouer : la donne s'arrête, ${r.win === 0 ? 'tu as' : woName(r.win) + ' a'} le plus petit total.`;
+    if (r.pick) return `${who} pioche${t ? 's' : ''} ${r.n} carte${r.n > 1 ? 's' : ''} (${woSpecial(r.pick)}) et passe${t ? 's' : ''} ${t ? 'ton' : 'son'} tour.`;
+    if (!r.n) return `${who} ne peu${t ? 'x' : 't'} pas piocher : le marché est vide. Au suivant.`;
+    return `${who} va${t ? 's' : ''} au marché${t && r.card ? ` (${woArt(r.card)})` : ''}${r.again ? ` (${t ? 'tu ne peux' : 'il ne peut'} pas rejouer)` : ''}.`;
+}
+function woAfter(r) {
+    WO.busy = WO.aiRunning = false;
+    WO.sel = null; WO.pickShape = false;
+    const m = r ? (r.c ? woPlayMsg(r) : woDrawMsg(r)) : '';
+    if (m) woMsg(m);
+    if (WO.over) { woRender(); setTimeout(woShowResult, TEST && !TEST.realtime ? 0 : 900); return; }
+    woSave(); woRender();
+    woContinue(m ? m + ' ' : '');
+}
+function woContinue(pre = '') {
+    if (!WO.active || WO.over) return;
+    if (!woIsHuman(WO.turn)) { setTimeout(woAiTurn, 0); return; }
+    woRender();
+    const say = t => woMsg(pre + '<br><b>' + t + '</b>');
+    const t = woTop();
+    if (WO.pend) say(WO.defend && woLegal(0).length ? `Réponds par un ${WO.pend.v}, ou va au marché : ${woPendN()} cartes.` : `Tu dois piocher ${woPendN()} cartes.`);
+    else if (WO.again) say(`Tu rejoues : ${WO_FEM[t.s] ? 'une' : 'un'} ${WO_NOM[t.s]} ou un ${t.v}, ou un Whot. Sinon, va au marché.`);
+    else if (WO.call) say(`À toi : ${WO_FEM[WO.call] ? 'une' : 'un'} ${WO_NOM[WO.call]} (demandé), ou un Whot. Sinon, va au marché.`);
+    else say(`À toi : ${WO_FEM[t.s] ? 'une' : 'un'} ${WO_NOM[t.s]} ou un ${t.v}, ou un Whot. Sinon, va au marché.`);
+}
+
+// --- L'écran ---
+const woCanAct = () => WO.active && !WO.over && !WO.busy && woIsHuman(WO.turn) && WO.players.length > 0;
+const woShort = i => (i === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiSh(i, WO.n === 2 ? 'Ordi' : 'O' + i));
+function woRender() {
+    if (!WO.active || !WO.players.length) return;
+    const P = WO.players;
+    $('wo-stats').innerHTML = P.map((_, i) => `<span class="chip${WO.turn === i && !WO.over ? ' tchip' : ''}${WO.out[i] ? ' woout' : ''}">${woShort(i)} ${WO.scores[i] || 0}</span>`).join('') +
+        (WO.n <= 3 ? `<span class="chip">${WO.fin === 'une' ? '1 donne' : '→ ' + WO.limit}</span>` : '');
+    $('wo-opps').innerHTML = P.slice(1).map((Q, k) => { const i = k + 1, n = Q.hand.length;
+        if (WO.out[i]) return `<div class="ropp woout"><b>${woName(i)}</b><br>éliminé</div>`;
+        return `<div class="ropp${WO.turn === i && !WO.over ? ' turn' : ''}"><b>${woName(i)}</b>` +
+            `${n <= 2 && n && !WO.over ? `<span class="woann">${n === 1 ? 'Last card' : 'Semi last'}</span>` : ''}<br>${n} carte${n > 1 ? 's' : ''}<div class="minib">${'<i></i>'.repeat(Math.min(n, 12))}</div></div>`; }).join('');
+    // le centre : le marché, la carte du dessus, la forme demandée, le 2 ou le 5 en attente
+    const zc = $('wo-center');
+    zc.innerHTML = '';
+    const z = document.createElement('div');
+    z.className = 'worow';
+    zc.appendChild(z);
+    const pi = document.createElement('div');
+    pi.className = 'rpile' + (woCanAct() && !WO.pickShape && !woLegal(0).length ? ' glow' : '');
+    pi.dataset.pile = 'stock';
+    pi.innerHTML = `<div class="lbl">Marché</div><div class="card ${WO.stock.length ? 'back' : 'rvide'}"></div>${WO.stock.length ? `<div class="cnt">${WO.stock.length}</div>` : ''}`;
+    z.appendChild(pi);
+    const dz = document.createElement('div');
+    dz.className = 'rpile wodisc';
+    dz.innerHTML = '<div class="lbl">Carte à suivre</div>';
+    dz.appendChild(woCardEl(woTop()));
+    z.appendChild(dz);
+    const info = document.createElement('div');
+    info.className = 'woinfo';
+    info.innerHTML = (WO.call ? `<div class="wocall">Demandé :<br>${woShapeSVG(WO.call, 'big')}<br><small>${WO_NOM[WO.call]}</small></div>` : '') +
+        (WO.pend ? `<div class="wopend">+${woPendN()}<br><small>à piocher</small></div>` : '') + (WO.again ? '<div class="wopend woag">Hold on<br><small>rejoue</small></div>' : '');
+    z.appendChild(info);
+    zc.insertAdjacentHTML('beforeend', `<div class="woleg"><span><b>1</b> Hold on : on rejoue</span><span><b>2</b> Pick two : +2</span><span><b>5</b> Pick three : +3</span>` +
+        `<span><b>8</b> Suspension : le suivant passe (étoile : 2)</span><span><b>14</b> General market : les autres piochent 1${WO.rejoue14 ? ', on rejoue' : ''}</span><span><b>20</b> Whot : joker, on choisit la forme</span></div>`);
+    // les boutons
+    const acts = $('wo-acts');
+    acts.innerHTML = '';
+    const can = woCanAct();
+    const btn = (label, data, cls = '') => { const b = document.createElement('button'); b.className = 'act ' + cls; b.innerHTML = label; Object.assign(b.dataset, data); acts.appendChild(b); return b; };
+    if (can && WO.pickShape) {
+        WO_SHAPES.forEach(s => btn(`${woShapeSVG(s, 'btn')} <small>(${P[0].hand.filter(c => c.s === s).length})</small>`, { shape: s }, 'woshape'));
+        btn('Annuler', { wo: 'cancel' });
+    } else if (can) {
+        const sel = WO.sel && P[0].hand.find(c => c.id === WO.sel);
+        if (sel) btn(sel.s === 'W' ? 'Jouer le Whot et choisir la forme' : `Jouer ${woArt(sel)}`, { wo: 'play' }, 'go');
+        btn(WO.pend ? `Piocher ${woPendN()} cartes` : 'Aller au marché', { wo: 'draw' }, sel ? '' : (woLegal(0).length ? '' : 'go'));
+        const n = P[0].hand.length;
+        if (WO.annManual && (n === 3 || n === 2) && woLegal(0).length) {
+            const k = n === 3 ? 'semi' : 'last', lb = k === 'semi' ? 'Semi last card' : 'Last card';
+            btn(WO.said[k] ? `« ${lb} ! » dit ✓` : `Dire « ${lb} ! »`, { wo: 'ann', k }, WO.said[k] ? 'mauon' : 'mau');
+        }
+    }
+    $('wo-hint').disabled = !can;
+    // ma main
+    const legal = can ? new Set(woLegal(0).map(c => c.id)) : null;
+    const h = $('wo-hand');
+    h.innerHTML = '';
+    P[0].hand.forEach(c => h.appendChild(woCardEl(c, [WO.sel === c.id ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : '', (WO.newIds || []).includes(c.id) ? 'newc' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = P[0].hand.length;
+    const step = n > 1 ? Math.min(cw + 6, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('wo-me');
+    me.className = 'pname t0' + (WO.turn === 0 && !WO.over ? ' turn' : '');
+    me.innerHTML = `${woName(0)} · ${n} carte${n > 1 ? 's' : ''} · ${woHandPts(P[0].hand)} pts en main`;
+}
+
+// --- Fin de donne, partie ---
+function woShowResult() {
+    const R = WO.result;
+    if (!R) return;
+    if (TEST && TEST.woBots) {
+        hook('onWhotManche', R, WO);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) (WO.partieOver ? woNewPartie() : woNewManche()); }, 0);
+        return;
+    }
+    const mini = c => `<span class="wominic${c.s === 'W' ? ' w' : ''}">${c.s === 'W' ? 'W' : c.v}${c.s === 'W' ? '' : woShapeSVG(c.s, 'mini')}</span>`;
+    const rows = WO.players.map((P, i) => `<tr${WO.out[i] && !R.elim.includes(i) ? ' class="woout"' : ''}><td>${woName(i)}</td><td style="text-align:left">${WO.out[i] && !R.elim.includes(i) ? '<small>éliminé</small>' : (R.hands[i].map(mini).join(' ') || '—')}</td>` +
+        `<td>${R.pts[i] ? '+' + R.pts[i] : '0'}</td><td><b>${WO.scores[i]}</b>${R.elim.includes(i) ? ' <small>éliminé</small>' : ''}</td></tr>`).join('');
+    let next, buttons;
+    if (WO.partieOver) {
+        const c = R.champ;
+        next = `<b>${c === 0 ? 'Tu gagnes la partie !' : woName(c) + ' gagne la partie.'}</b>` +
+            (WO.fin === 'une' ? '' : WO.out[0] && c !== 0 ? ' (tu as atteint ' + WO.limit + ' points : éliminé)' : ` (les autres ont atteint ${WO.limit} points)`);
+        buttons = [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    } else {
+        next = `À ${WO.limit} points, on est éliminé ; le dernier qui reste gagne la partie.`;
+        buttons = [{ label: 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    }
+    modal(`<div class="endgame"><div class="trophy">${R.winner === 0 ? '🏆' : '🃏'}</div><h3>${R.winner === 0 ? (R.blocked ? 'Tu gagnes la donne' : '« Check up ! » Tu as gagné la donne') : woName(R.winner) + ' gagne la donne'}</h3>
+        ${R.blocked ? '<p>Plus de cartes au marché et personne ne pouvait jouer : le plus petit total gagne la donne.</p>' : ''}
+        <table class="sheet"><tr><th>Joueur</th><th style="text-align:left">Cartes restées</th><th>Points</th><th>Total</th></tr>${rows}</table>
+        <p style="font-size:12px;color:#777;margin:6px 0 0">Chaque carte compte son nombre ; les étoiles comptent double ; un Whot 20.</p>
+        <div class="next">${next}</div></div>`, buttons, 2).then(v => {
+        if (v === 'next') woNewManche();
+        else if (v === 'new') woNewPartie();
+        else { woSave(); location.reload(); }
+    });
+}
+function woNewPartie() {
+    // qui commence : tirage au sort (commun/tirage.js) ; la plus forte carte commence (le Whot, 20, est la plus forte)
+    tirageAuSort({
+        jeu: 'whot', n: WO.n, nom: woName, suivant: p => (p + 1) % WO.n, piece: true, defaut: () => 0,
+        paquet: woDeck, force: c => c.v, carte: c => ({ r: c.s === 'W' ? '20' : String(c.v), s: c.s === 'W' ? 'W' : '', nom: woArt(c).replace(/^un Whot$/, 'un Whot (20)') }),
+        carteHTML: c => `<div class="card wo${c.s === 'W' ? ' wwhot' : ''}" style="--w:40px;width:40px;height:58px;position:relative">${woCardHTML(c)}</div>`,
+        note: 'Le plus grand nombre est la plus forte ; un Whot (20) bat tout.',
+    }, d => {
+        Object.assign(WO, { scores: WO.players.map(() => 0), out: WO.players.map(() => false), history: [], manche: 0, partieOver: false, dealer: (d + WO.n - 1) % WO.n });
+        woNewManche();
+    });
+}
+function woNewManche(seed) {
+    WO.gen++;
+    WO.manche++;
+    WO.dealer = woNext(WO.dealer);
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (WO.deals = (WO.deals || 0) + 1);
+    woNewDeal(seed);
+    woSave(); woRender();
+    const m = `Donne ${WO.manche} : ${WO.dealer === 0 ? 'tu donnes' : woName(WO.dealer) + ' donne'} ${WO.nb} cartes à chacun.`;
+    woMsg(m);
+    setTimeout(() => woContinue(m + ' '), TEST && !TEST.realtime ? 0 : 700);
+}
+
+// --- Le joueur ---
+function woSelect(id) {
+    if (!woCanAct() || WO.pickShape) return;
+    const c = WO.players[0].hand.find(x => x.id === id);
+    if (!c) return;
+    if (WO.sel === id) { WO.sel = null; woRender(); return; }               // re-toucher : la carte revient dans la main
+    if (!woCanPlay(c)) { woMsg(`${woArt(c)[0].toUpperCase() + woArt(c).slice(1)} ne va pas. ${woWhyNot(c)}`, true); return; }
+    WO.sel = id;
+    woRender();
+}
+function woHumanPlay(shape) {
+    if (!woCanAct() || !WO.sel) return;
+    const c = WO.players[0].hand.find(x => x.id === WO.sel);
+    if (c.s === 'W' && !shape) { WO.pickShape = true; woRender(); woMsg('<b>Whot !</b> Quelle forme demandes-tu ? (entre parenthèses : combien tu en as)'); return; }
+    const r = woPlay(0, WO.sel, shape);
+    if (!r.ok) return;
+    if (TEST && TEST.check) TEST.check(WO, r);
+    woAfter(r);
+}
+function woHumanDraw() {
+    if (!woCanAct()) return;
+    WO.sel = null; WO.pickShape = false;
+    const r = woDraw(0);
+    if (!r.ok) return;
+    if (TEST && TEST.check) TEST.check(WO, r);
+    woAfter(r);
+}
+function woHint() {
+    if (!woCanAct()) return;
+    const ch = woAiChoice(0);
+    if (!ch) { hintBox(`<p>Tu n'as rien à jouer : va au marché${WO.pend ? ` (${woPendN()} cartes)` : ''}.</p>`); return; }
+    WO.sel = ch.c.id; woRender();
+    const why = ch.c.s === 'W' ? 'Le Whot te débloque (ou te fait finir).' : ch.c.v === 1 ? '« Hold on » : tu rejoues aussitôt.' : ch.c.v === 14 ? `« General market » : les autres piochent${WO.rejoue14 ? ', et tu rejoues' : ''}.`
+        : ch.c.v === 2 || ch.c.v === 5 ? (WO.pend ? 'Tu renvoies la pioche au suivant.' : 'Le suivant devra piocher.') : ch.c.v === 8 ? 'Le suivant passe son tour.' : 'Tu te débarrasses d\'une grosse carte et tu restes dans une forme que tu as.';
+    hintBox(`<p>💡 Joue <b>${woArt(ch.c)}</b>${ch.shape ? ` et demande ${WO_FEM[ch.shape] ? 'une' : 'un'} <b>${WO_NOM[ch.shape]}</b>` : ''}.</p><p>${why}</p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function woStart(opts) {
+    WO.active = true;
+    $('whot').hidden = false;
+    WO.errs = [];
+    const sv = opts.resume ? loadJSON('whot_game', null) : null;
+    if (sv && sv.players) {
+        Object.assign(WO, sv, { busy: false, aiRunning: false, sel: null, pickShape: false, said: { semi: false, last: false } });
+        woRender();
+        if (WO.over) { woShowResult(); return; }
+        woMsg('Partie reprise.');
+        setTimeout(() => woContinue('Partie reprise. '), 400);
+        return;
+    }
+    WO.n = Math.max(2, Math.min(4, (+opts.nai || 1) + 1));
+    WO.nb = [4, 5, 6].includes(+opts.nb) ? +opts.nb : 6;
+    WO.defend = opts.defend !== false;
+    WO.rejoue14 = !!opts.rejoue14;
+    WO.annManual = !!opts.annManual;
+    WO.fin = opts.fin === 'une' ? 'une' : 'cent';
+    WO.limit = 100;
+    WO.players = Array.from({ length: WO.n }, () => ({ hand: [] }));
+    WO.out = WO.players.map(() => false);
+    WO.scores = WO.players.map(() => 0);
+    woNewPartie();
+}
+async function woMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Les points de chaque donne</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les scores repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const rows = WO.history.map(h => `<tr><td>${h.manche}</td><td>${woName(h.winner)}</td>${h.pts.map((x, i) => `<td>${x ? '+' + x : '·'} <small>(${h.totals[i]})</small></td>`).join('')}</tr>`).join('');
+        modal(`<h3>Feuille de marque</h3>` + (rows ? `<table class="sheet"><tr><th>#</th><th>Gagnant</th>${WO.players.map((_, i) => `<th>${woShort(i)}</th>`).join('')}</tr>${rows}</table>
+            <p style="font-size:12px;color:#666">Points des cartes restées ; entre parenthèses, le total.${WO.fin === 'une' ? '' : ` À ${WO.limit}, on est éliminé.`}</p>` : '<p>Aucune donne terminée pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = woStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Whot</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr>
+            <tr><td>Donnes</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie, scores à 0 ?')) woNewPartie(); }
+    else if (v === 'home') { woSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function woRulesHTML() {
+    const ex = (s, v) => woCardEl({ s, v, id: 'x' }, 'woex').outerHTML;
+    const lex = [['Whot !', '« quoi ? »', 'le joker ; « I need… » : « il me faut… » (la forme demandée)'], ['Hold on !', '« attends ! »', 'le 1 : on rejoue'],
+        ['Pick two !', '« prends-en deux ! »', 'le 2'], ['Pick three !', '« prends-en trois ! »', 'le 5'], ['Suspension !', '« suspendu ! »', 'le 8 : le suivant passe son tour'],
+        ['General market !', '« marché général ! »', 'le 14 : tout le monde va au marché'], ['Market', '« le marché »', 'la pioche'],
+        ['Semi last card !', '« avant-dernière carte ! »', 'quand il ne reste que 2 cartes'], ['Last card !', '« dernière carte ! »', 'quand il n\'en reste qu\'une'], ['Check up !', '« fini ! »', 'quand on pose sa dernière carte'],
+        ['Ball, angle, cross, carpet, star', '« boule, angle, croix, tapis, étoile »', 'les noms nigérians des cinq formes']];
+    return `<h3>Règles : Whot</h3>${originHTML('whot')}
+    <h4>But</h4><p>Être le premier à se débarrasser de toutes ses cartes (« Check up ! »). ${WO.fin === 'une' ? 'Ici, une seule donne : le premier qui n\'a plus de cartes gagne.' : `Les autres comptent les cartes qui leur restent ; à <b>${WO.limit} points</b> on est éliminé, et le dernier qui reste gagne la partie.`}</p>
+    <h4>Les cartes</h4><p>54 cartes à cinq formes : <b>cercles</b> ${ex('C', 7)} et <b>triangles</b> (1 à 5, 7, 8, 10 à 14), <b>croix</b> ${ex('X', 7)} et <b>carrés</b> (1, 2, 3, 5, 7, 10, 11, 13, 14), <b>étoiles</b> ${ex('E', 7)} (1 à 5, 7, 8), et 5 <b>Whot</b> ${ex('W', 20)} (20).</p>
+    <h4>Le jeu</h4><ul>
+        <li>${WO.nb} cartes à chacun ; le reste est le <b>marché</b> (la pioche). On retourne une carte (pas un Whot) : c'est la carte à suivre ; son effet ne compte pas.</li>
+        <li>À ton tour, pose une carte de <b>même forme</b> ou de <b>même nombre</b>, ou un <b>Whot</b>.</li>
+        <li>Si tu ne peux pas (ou ne veux pas), <b>va au marché</b> : tu pioches une carte et ton tour est fini.</li>
+        <li>Marché vide : on mélange les cartes jouées (sauf celle du dessus) pour en refaire un.</li></ul>
+    <h4>Les cartes spéciales</h4><ul>
+        <li><b>1 « Hold on ! »</b> : tu rejoues aussitôt (une carte qui suit le 1, ou un Whot ; sinon tu vas au marché).</li>
+        <li><b>2 « Pick two ! »</b> : le suivant pioche 2 cartes et passe son tour${WO.defend ? ', sauf s\'il répond par un autre 2 : alors c\'est le suivant qui pioche 4, et ainsi de suite' : ''}.</li>
+        <li><b>5 « Pick three ! »</b> : pareil, avec 3 cartes${WO.defend ? ' (on répond par un 5 : 6, puis 9…)' : ''}. Un 2 ne répond pas à un 5, ni un 5 à un 2.</li>
+        <li><b>8 « Suspension ! »</b> : le suivant passe son tour ; avec l'<b>étoile 8</b>, les deux suivants.</li>
+        <li><b>14 « General market ! »</b> : tous les autres piochent une carte${WO.rejoue14 ? ', et tu rejoues' : ''}.</li>
+        <li><b>20 « Whot ! »</b> : joker, il se pose sur tout (sauf sur un 2 ou un 5 en attente) ; tu dis la forme que le suivant doit jouer (« Whot ! I need star »). Le suivant joue cette forme, ou un autre Whot.</li></ul>
+    <h4>Les annonces</h4><p>Quand il ne te reste que 2 cartes, dis « <b>Semi last card !</b> » ; quand il ne t'en reste qu'une, « <b>Last card !</b> ». Un oubli : 2 cartes de pénalité.
+        ${WO.annManual ? 'Ici, c\'est à toi de toucher le bouton de l\'annonce <b>avant</b> de poser ta carte.' : 'Ici, les annonces sont automatiques.'}</p>
+    <h4>Le décompte</h4><p>Chaque carte restée en main compte son nombre ; les <b>étoiles comptent double</b> ; un Whot compte <b>20</b>.</p>
+    <h4>Les mots du jeu</h4><table class="sheet"><tr><th>Anglais (Nigeria)</th><th>Traduction</th><th></th></tr>${lex.map(([a, b, c]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join('')}</table>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte pour la choisir, puis « Jouer » ; touche-la encore pour la remettre. Les cartes que tu ne peux pas jouer sont grisées.</li>
+        <li>Touche le marché (ou « Aller au marché ») pour piocher. 💡 propose un coup.</li>
+        <li>Le petit mot en bas des cartes spéciales rappelle leur effet.</li></ul>
+    <h4>Conseils</h4><ul><li>Garde un Whot pour te débloquer, ou pour finir.</li><li>Les étoiles et les gros nombres coûtent cher si un autre finit : pose-les tôt.</li>
+        <li>Un 2 ou un 5 gardé en main sert à renvoyer une pioche ; un 1 ou un 14 joué avec une carte pour suivre fait gagner un tour.</li></ul>`;
+}
+$('wo-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) woSelect(el.dataset.id); });
+$('wo-center').addEventListener('click', e => { if (e.target.closest('[data-pile="stock"]')) woHumanDraw(); });
+$('wo-acts').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || !woCanAct()) return;
+    if (b.dataset.shape) woHumanPlay(b.dataset.shape);
+    else if (b.dataset.wo === 'play') woHumanPlay();
+    else if (b.dataset.wo === 'draw') woHumanDraw();
+    else if (b.dataset.wo === 'cancel') { WO.pickShape = false; woRender(); woContinue(); }
+    else if (b.dataset.wo === 'ann') { const k = b.dataset.k; WO.said[k] = !WO.said[k]; woRender(); woMsg(WO.said[k] ? `« ${k === 'semi' ? 'Semi last card' : 'Last card'} ! » : pose maintenant ta carte.` : 'Annonce retirée.'); }
+});
+$('wo-hint').addEventListener('click', woHint);
+$('wo-rules').addEventListener('click', () => showHelp(woRulesHTML()));
+$('wo-menu').addEventListener('click', woMenu);
+window.addEventListener('resize', () => { if (WO.active) woRender(); });
+document.addEventListener('visibilitychange', () => { if (WO.active) woSave(); });
+window.whot = { WO, woPlay, woDraw, woCanPlay, woLegal, woAiChoice, woRender, woSelect, woHumanPlay, woHumanDraw, woNewDeal, woDeck, woPts, woNext };
+// Whot : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'whot',
+    pays: 'Nigeria',
+    nom: 'Whot',
+    famille: 'defausse',
+    sous: '2 à 4 joueurs',
+    desc: 'Le jeu national du Nigeria, cousin du Mau-Mau, avec un jeu à formes (cercles, triangles, croix, carrés, étoiles) : même forme ou même nombre ; « Hold on », « Pick two », « Suspension », « General market », et le Whot qui choisit la forme.',
+    origine: `Inventé en Angleterre par William Henry Storey, qui l'a déposé en 1935 ; devenu le jeu de cartes national du Nigeria, où l'on joue avec 54 cartes et des cartes spéciales (règle nigériane, décrite par Pagat).`,
+    actif: () => WO.active,
+    enregistrer: () => woSave(),
+    partie: () => { const s = loadJSON('whot_game', null); return s && s.players && !(s.over && s.partieOver) ? s : null; },
+    reprise: s => `Reprendre le Whot · donne ${s.manche} · ${s.scores.map((x, i) => (i ? 'O' + i : 'Toi') + ' ' + x).join(' – ')}`,
+    enregistree: s => `Whot enregistré : donne ${s.manche}, ${s.scores.map((x, i) => (i ? 'O' + i : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
+    reprendre: () => woStart({ resume: true }),
+    ordis: o => o.woN,
+    reglages: [{
+        lignes: [
+            { titre: 'Whot : adversaires', cle: 'woN', choix: [[1, '1 ordi'], [2, '2 ordis'], [3, '3 ordis']], defaut: 1 },
+            TON_NOM,
+            { titre: 'Cartes au départ', cle: 'woNb', choix: [[6, '6'], [5, '5'], [4, '4']], defaut: 6 },
+            { titre: 'Répondre à un 2 par un 2 (à un 5 par un 5)', cle: 'woDef', choix: [[true, 'Oui (2, 4, 6…)'], [false, 'Non, on pioche']], defaut: true },
+            { titre: 'Après le 14 (General market)', cle: 'woR14', choix: [[false, 'Le suivant joue (Pagat)'], [true, 'On rejoue']], defaut: false },
+            { titre: 'Annonces « Semi last card », « Last card »', cle: 'woAnn', choix: [[false, 'Automatiques'], [true, 'À faire soi-même (sinon 2 cartes)']], defaut: false },
+            { titre: 'Partie', cle: 'woFin', choix: [['cent', 'Éliminé à 100 points'], ['une', 'Une seule donne']], defaut: 'cent' },
+            TIRAGE,
+            VITESSE,
+        ],
+        texte: o => (o.woN > 1 ? 'À plus de deux, les donnes sont longues (on pioche souvent). ' : '') + `54 cartes à formes, ${o.woNb} chacun. Même forme ou même nombre ; Whot (20) : joker. 1 on rejoue, 2 pioche 2, 5 pioche 3` + (o.woDef ? ' (sauf réponse par un 2 ou un 5)' : '') +
+            `, 8 le suivant passe, 14 tous les autres piochent${o.woR14 ? ' et on rejoue' : ''}. ` + (o.woFin === 'une' ? 'Une seule donne : le premier sans cartes gagne.' : 'Les autres comptent leurs cartes (étoiles doublées, Whot 20) ; à 100 points on est éliminé.') +
+            resultatsHTML(woStats(), 'donne'),
+    }],
+    lancer: o => woStart({ nai: o.woN, nb: o.woNb, defend: o.woDef, rejoue14: o.woR14, annManual: o.woAnn, fin: o.woFin }),
+    regles: o => avecTemp(WO, { nb: o.woNb, defend: o.woDef, rejoue14: !!o.woR14, annManual: o.woAnn, fin: o.woFin, limit: 100 }, woRulesHTML),
+    test: T => woStart({ nai: T.n || 2, nb: T.nb || 6, defend: T.defend, rejoue14: T.rejoue14, annManual: T.annManual, fin: T.fin }),
 });
 // =====================================================================
 // DOU DIZHU (斗地主, Chine) — « combattre le propriétaire ». Règles de Pagat (pagat.com/climbing/doudizhu.html), à 3.
