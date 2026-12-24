@@ -2537,6 +2537,59 @@
     .sheet.dzres td:last-child { text-align: right !important; font-weight: 700; }
     .dzleft { text-align: left; font-size: 12.5px; margin: 2px 0; } .dzleftt { font-size: 12.5px; color: #444; text-align: left; }
     @media (min-width: 700px) and (min-height: 760px) { #doudizhu { --cw: 60px; } }
+    /* ===================== PRÉSIDENT ===================== */
+    #president { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
+                 --cw: min(50px, calc((100vw - 20px) / 7.5)); --ch: calc(var(--cw) * 1.45); }
+    #president[hidden] { display: none; }
+    #pr-stats { height: 46px; align-content: center; }
+    #pr-stats .chip { font-size: 12px; padding: 2px 6px; white-space: nowrap; }
+    #pr-stats .prinv { background: #c62828; color: #fff; }
+    /* les autres : une ou deux rangées, de hauteur fixe */
+    .prgrid { display: grid; gap: 5px; padding: 5px 6px 2px; flex-shrink: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 78px; }
+    .prgrid.n2 { grid-template-columns: repeat(2, minmax(0, 150px)); justify-content: center; }
+    .prgrid.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .prgrid.n5 { grid-auto-rows: 64px; }
+    .prbox { font-size: 11.5px; line-height: 1.2; padding: 3px 4px !important; overflow: hidden; text-align: center; max-width: none; }
+    .prbox.out { opacity: .55; }
+    .prbox.pres { box-shadow: 0 0 0 2px #ffd54f; }
+    .prb1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prrole { font-size: 10.5px; opacity: .85; min-height: 1.2em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prn { font-size: 20px; font-weight: 800; line-height: 1.1; color: #ffd54f; }
+    .ropp.turn .prn { color: #6d4c00; }
+    .prn.alerte { color: #ff5252 !important; }
+    .prsaid { font-size: 11px; min-height: 1.3em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prgrid.n5 .prrole { display: none; }
+    .prmini { display: inline-block; background: #fff; color: #222; border: 1px solid #bbb; border-radius: 3px; padding: 0 2px; margin: 0 1px; font-weight: 800; font-size: 11px; line-height: 1.3; white-space: nowrap; }
+    .prmini.red { color: #c62828; }
+    .prmini .su { width: .9em; height: .9em; vertical-align: -1px; }
+    /* la pose à battre */
+    #pr-table { flex: 1; min-height: 110px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 4px 8px; }
+    .prlast { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .prwho { font-size: 13px; font-weight: 700; text-align: center; }
+    .prour { background: #ffd54f; color: #4e3500; border-radius: 8px; padding: 0 6px; }
+    .prcards { display: flex; justify-content: center; }
+    .prcards .card.md { --w: 46px; width: 46px; height: 67px; }
+    .prcards .card + .card { margin-left: -16px; }
+    .prround { font-size: 12px; opacity: 0.85; text-align: center; min-height: 1.3em; }
+    .prvide { opacity: 0.9; font-size: 13px; text-align: center; line-height: 1.5; }
+    .prfini { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #pr-msg { flex-shrink: 0; font-size: 13.5px; line-height: 1.3; height: 5.4em; padding: 2px 10px; overflow-y: auto; display: flex; }
+    #pr-msg > div { margin: auto 0; width: 100%; text-align: center; }
+    #pr-msg.err { color: #ffe082; }
+    #pr-msg .prmini { font-size: 12px; }
+    #pr-acts { display: flex; flex-wrap: nowrap; justify-content: center; gap: 6px; padding: 2px 8px; flex-shrink: 0; height: 44px; align-items: center; overflow: hidden; }
+    #pr-acts .act { padding: 7px 14px; font-size: 14px; min-width: 44px; }
+    #pr-acts .act.go { background: #ffd54f; color: #222; }
+    #pr-acts .act.off { opacity: .5; }
+    #pr-me { display: block; width: max-content; max-width: 96%; margin: 3px auto 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #pr-me .prmini { font-size: 10px; line-height: 1.1; vertical-align: 0; }
+    #pr-me.pres { box-shadow: 0 0 0 2px #ffd54f; }
+    #pr-hand { position: relative; flex-shrink: 0; margin: 0 4px calc(6px + env(safe-area-inset-bottom)); height: calc(var(--ch) * 1.55 + 26px); }
+    #pr-hand .card { position: absolute; cursor: pointer; transition: transform 0.1s; }
+    #pr-hand .card.sel { transform: translateY(-14px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.45); }
+    #pr-hand .card.no { filter: brightness(0.7); }
+    .sheet.prres td, .sheet.prres th { text-align: center; } .sheet.prres td:nth-child(2) { text-align: left; }
+    @media (min-width: 700px) and (min-height: 760px) { #president { --cw: 60px; } }
     /* ===================== SCOPA ===================== */
     #scopa { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 64px; --ch: 93px; }
     @media (min-width: 700px) and (min-height: 600px) { #scopa { --cw: 84px; --ch: 122px; } }
@@ -3469,6 +3522,21 @@
     <span id="dz-me" class="pname t0"></span>
     <div id="dz-hand"></div>
 </div>
+<div id="president" hidden>
+    <header>
+        <button class="top-btn" id="pr-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Président</span>
+        <div id="pr-stats" style="flex:1;display:flex;gap:5px;flex-wrap:wrap;min-width:0;overflow:hidden"></div>
+        <button class="top-btn" id="pr-hint" title="Indice">💡</button>
+        <button class="top-btn" id="pr-rules" title="Règles">?</button>
+    </header>
+    <div id="pr-opps" class="prgrid"></div>
+    <div id="pr-table"></div>
+    <div id="pr-msg"></div>
+    <div id="pr-acts"></div>
+    <span id="pr-me" class="pname t0"></span>
+    <div id="pr-hand"></div>
+</div>
 <div id="scopa" hidden>
     <header>
         <button class="top-btn" id="scopa-menu" title="Menu : feuille de marque, statistiques, cartes, écran de départ">☰</button>
@@ -3589,7 +3657,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.24';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.25';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -34446,6 +34514,662 @@ declareJeu({
     lancer: o => dzStart({ nb: o.dzNb, montrer: o.dzMontrer }),
     regles: o => avecTemp(DZ, { nb: o.dzNb, montrer: o.dzMontrer }, dzRulesHTML),
     test: T => dzStart({ nb: T.nb || 6, montrer: T.montrer !== false }),
+});
+// =====================================================================
+// LE PRÉSIDENT (« Trou du cul ») — règles de Pagat (pagat.com/climbing/president.html) et la version française
+// (regles-du-jeu.net : égaler fait sauter le suivant, interdit de finir sur un 2, les échanges, le Trou du cul commence).
+// 3 à 6 joueurs, 52 cartes toutes distribuées. Ordre : 2 (le plus fort), As, Roi, Dame, Valet, 10 … 3 (le plus faible).
+// On pose une carte ou plusieurs de même valeur (paire, brelan, carré) ; les suivants posent le même nombre de cartes plus fortes, ou passent
+// (on peut rejouer plus tard dans le même tour). Quand tout le monde passe, le dernier à avoir posé recommence.
+// Le premier sans cartes est Président, puis Vice-président… l'avant-dernier Vice-trou du cul, le dernier Trou du cul.
+// À la manche suivante : le Trou du cul donne ses 2 meilleures cartes au Président, qui lui en rend 2 de son choix ; le Vice-trou du cul et le
+// Vice-président échangent 1 carte ; le Trou du cul commence.
+// =====================================================================
+const PR = {
+    active: false, n: 4, hands: [], roles: [], scores: [], manche: 0, nb: 10, over: false, partieOver: false, turn: 0, cur: null, trick: [], passes: 0,
+    passed: [], last: -1, out: [], dechus: [], inv: false, ourien: null, opts: {}, log: [], errs: [], sel: [], busy: false, phase: 'play', exch: null, history: [], dealer: 0,
+};
+const PR_RANKS = ['3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R', 'A', '2'];
+const prV = c => PR_RANKS.indexOf(c.r) + 3;                                    // 3 … 15 (le 2)
+const PR_RN = { 11: 'Valet', 12: 'Dame', 13: 'Roi', 14: 'As', 15: '2' };
+const prRn = v => PR_RN[v] || String(v);
+const prRns = v => ({ 11: 'Valets', 12: 'Dames', 13: 'Rois', 14: 'As', 15: '2' })[v] || String(v);
+const prIsHuman = p => p === 0 && !(TEST && TEST.prBots);
+const prName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const prSpeed = () => ({ lente: 1100, normale: 750, rapide: 300 })[OPT.speed] || 750;
+const prWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const prNext = p => (p + 1) % PR.n;
+// la force d'une valeur : à l'envers après une révolution
+const prOrd = v => (PR.inv ? -v : v);
+const prSort = H => H.sort((a, b) => prV(a) - prV(b) || SUITS.indexOf(a.s) - SUITS.indexOf(b.s));
+// les rôles selon la place (0 = premier sorti)
+function prRoleOf(place, n) {
+    if (place === 0) return 'P';
+    if (place === n - 1) return 'T';
+    if (n >= 4 && place === 1) return 'VP';
+    if (n >= 4 && place === n - 2) return 'VT';
+    return 'N';
+}
+const PR_ROLE = { P: 'Président', VP: 'Vice-président', N: 'Neutre', VT: 'Vice-trou du cul', T: 'Trou du cul' };
+const PR_ROLE_SH = { P: '👑 Président', VP: 'Vice-prés.', N: 'Neutre', VT: 'Vice-trou', T: 'Trou du cul' };
+const prActive = () => [...Array(PR.n).keys()].filter(p => PR.hands[p].length);
+
+// ================= La manche =================
+function prNewManche(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = [];
+    for (const s of SUITS) for (const r of PR_RANKS) deck.push({ s, r, id: r + s });
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    PR.manche++;
+    PR.hands = Array.from({ length: PR.n }, () => []);
+    // toutes les cartes, une à une, en commençant à gauche du donneur (à partir de la 2e manche : le Trou du cul donne)
+    let p = PR.dealer;
+    for (const c of deck) { p = prNext(p); PR.hands[p].push(c); }
+    PR.hands.forEach(prSort);
+    Object.assign(PR, { cur: null, trick: [], passes: 0, passed: Array(PR.n).fill(false), last: -1, out: [], dechus: [], inv: false, ourien: null, sel: [], over: false, said: Array(PR.n).fill('') });
+    const T = PR.roles.indexOf('T');
+    if (T >= 0) { PR.phase = 'exch'; PR.exch = prExchPlan(); PR.turn = T; }
+    else { PR.phase = 'play'; PR.exch = null; PR.turn = prNext(PR.dealer); }
+}
+// les échanges : le Trou du cul donne ses 2 meilleures cartes au Président, le Vice-trou du cul sa meilleure au Vice-président ;
+// le Président et le Vice-président rendent des cartes de leur choix
+function prExchPlan() {
+    const R = PR.roles, k = PR.opts.nEch || 2, L = [];
+    const P = R.indexOf('P'), T = R.indexOf('T'), VP = R.indexOf('VP'), VT = R.indexOf('VT');
+    if (P >= 0 && T >= 0) L.push({ from: T, to: P, k });
+    if (VP >= 0 && VT >= 0) L.push({ from: VT, to: VP, k: 1 });
+    // les meilleures cartes partent tout de suite (c'est obligatoire) ; on note ce qui a été donné
+    for (const e of L) {
+        const H = PR.hands[e.from];
+        e.gave = H.slice(-e.k);
+        PR.hands[e.from] = H.slice(0, H.length - e.k);
+        PR.hands[e.to] = prSort(PR.hands[e.to].concat(e.gave));
+        e.back = null;
+    }
+    return L;
+}
+// celui qui a reçu rend des cartes de son choix ; quand tout est rendu, la manche commence
+function prGiveBack(p, ids) {
+    const X = PR.exch, e = X && X.find(x => x.to === p && !x.back);
+    if (!e || PR.phase !== 'exch') return { ok: false, why: 'Pas d\'échange à faire.' };
+    if (ids.length !== e.k) return { ok: false, why: `Choisis ${e.k === 1 ? 'une carte' : e.k + ' cartes'} à rendre.` };
+    const H = PR.hands[p], cards = ids.map(id => H.find(c => c.id === id));
+    if (cards.some(c => !c)) return { ok: false, why: 'Carte inconnue.' };
+    PR.hands[p] = H.filter(c => !ids.includes(c.id));
+    PR.hands[e.from] = prSort(PR.hands[e.from].concat(cards));
+    e.back = cards;
+    const r = { ok: true, p, e };
+    if (X.every(x => x.back)) { PR.phase = 'play'; PR.turn = PR.roles.indexOf('T'); r.start = true; }
+    return r;
+}
+// qui doit encore rendre des cartes
+const prExchWho = () => { const e = PR.exch && PR.exch.find(x => !x.back); return e ? e.to : -1; };
+
+// ================= Les coups =================
+// les cartes jouables : un groupe de même valeur ; contre une pose, le même nombre, plus fort (ou égal, selon le réglage)
+function prCheck(p, ids) {
+    const H = PR.hands[p], cards = ids.map(id => H.find(c => c.id === id));
+    if (!ids.length) return { ok: false, why: 'Choisis une ou plusieurs cartes de même valeur.' };
+    if (cards.some(c => !c)) return { ok: false, why: 'Carte inconnue.' };
+    const v = prV(cards[0]);
+    if (cards.some(c => prV(c) !== v)) return { ok: false, why: 'Les cartes posées ensemble doivent avoir la même valeur (une paire, un brelan…).' };
+    const C = PR.cur;
+    if (!C) return { ok: true, v, k: cards.length, cards };
+    if (cards.length !== C.k) return { ok: false, why: `Il faut poser ${C.k === 1 ? 'une seule carte' : C.k + ' cartes de même valeur'}, comme ${C.p === 0 ? 'toi' : prName(C.p)}.` };
+    if (PR.ourien !== null && PR.ourien === p && v !== C.v) return { ok: false, why: `« ${prRn(C.v)} ou rien » : il faut poser ${C.k === 1 ? 'un' : C.k} ${C.k === 1 ? prRn(C.v) : prRns(C.v)}, ou passer.` };
+    if (v === C.v) {
+        if (PR.opts.egal === 'non') return { ok: false, why: `Il faut plus fort, pas la même valeur (règle de cette table).` };
+        return { ok: true, v, k: cards.length, cards, equal: true };
+    }
+    if (prOrd(v) < prOrd(C.v)) return { ok: false, why: `Il faut plus fort ${C.k > 1 ? 'que des ' + prRns(C.v) : (C.v === 14 || C.v === 8 ? 'qu\'un ' : C.v === 12 ? 'qu\'une ' : 'qu\'un ') + prRn(C.v)}${PR.inv ? ' (la révolution a inversé l\'ordre : le 3 est le plus fort)' : ''}.` };
+    return { ok: true, v, k: cards.length, cards };
+}
+function prPlay(p, ids) {
+    if (PR.phase !== 'play' || PR.turn !== p || PR.over) return { ok: false, why: 'Ce n\'est pas ton tour.' };
+    if (PR.opts.noReplay && PR.passed[p]) return { ok: false, why: 'Tu as passé : tu ne rejoues plus dans ce tour.' };
+    const k = prCheck(p, ids);
+    if (!k.ok) return k;
+    const prev = PR.cur;
+    PR.hands[p] = PR.hands[p].filter(c => !ids.includes(c.id));
+    PR.cur = { p, v: k.v, k: k.k, cards: k.cards };
+    PR.trick.push({ p, cards: k.cards, v: k.v });
+    PR.last = p; PR.passes = 0; PR.ourien = null;
+    const r = { ok: true, p, v: k.v, k: k.k, cards: k.cards, equal: !!k.equal };
+    // la révolution : un carré inverse l'ordre des cartes (jusqu'au prochain carré)
+    if (PR.opts.revo && k.k === 4) { PR.inv = !PR.inv; r.revo = true; }
+    // sortir : le premier sorti est Président… ; finir sur un 2 est interdit : on devient Trou du cul
+    if (!PR.hands[p].length) {
+        r.out = true;
+        if (PR.opts.fin2 && k.v === 15) { PR.dechus.push(p); r.dechu = true; }
+        else PR.out.push(p);
+    }
+    // égaler : le suivant saute son tour (ou doit poser la même valeur : « … ou rien »)
+    let nx = prNextActive(p);
+    if (k.equal && prev && PR.opts.egal === 'saute' && nx >= 0 && nx !== p) { r.skip = nx; PR.passes++; nx = prNextActive(nx); }
+    if (k.equal && prev && PR.opts.egal === 'ourien' && nx >= 0) { PR.ourien = nx; r.ourien = nx; }
+    if (prEndManche()) { r.end = true; return r; }
+    PR.turn = nx;
+    prMaybeEndTrick(r);
+    return r;
+}
+function prPass(p) {
+    if (PR.phase !== 'play' || PR.turn !== p || PR.over) return { ok: false };
+    if (!PR.cur) return { ok: false, why: 'Tu entames : pose une ou plusieurs cartes.' };
+    PR.passes++; PR.passed[p] = true;
+    if (PR.ourien === p) PR.ourien = null;
+    const r = { ok: true, p, pass: true };
+    PR.turn = prNextActive(p);
+    prMaybeEndTrick(r);
+    return r;
+}
+// le joueur suivant qui a encore des cartes (avec « qui passe ne rejoue plus », on saute ceux qui ont passé)
+function prNextActive(p) {
+    for (let k = 1; k <= PR.n; k++) {
+        const q = (p + k) % PR.n;
+        if (!PR.hands[q].length) continue;
+        if (PR.opts.noReplay && PR.passed[q] && PR.cur && q !== PR.last) { PR.passes++; continue; }
+        return q;
+    }
+    return -1;
+}
+// le tour est fini quand tous les autres ont passé : le dernier à avoir posé recommence (s'il est sorti, le suivant)
+function prMaybeEndTrick(r) {
+    const A = prActive(), others = A.filter(q => q !== PR.last).length;
+    if (PR.cur && (PR.passes >= others || PR.turn === PR.last || PR.turn < 0)) {
+        const lead = PR.hands[PR.last].length ? PR.last : prNextFrom(PR.last);
+        r.trickEnd = { winner: PR.last, lead };
+        PR.cur = null; PR.trick = []; PR.passes = 0; PR.passed.fill(false); PR.ourien = null;
+        PR.turn = lead;
+    }
+}
+function prNextFrom(p) { for (let k = 1; k <= PR.n; k++) { const q = (p + k) % PR.n; if (PR.hands[q].length) return q; } return -1; }
+// la manche finit quand il ne reste qu'un joueur avec des cartes
+function prEndManche() {
+    const A = prActive();
+    if (A.length > 1) return false;
+    const order = PR.out.concat(A, PR.dechus.slice().reverse());           // les déchus (fini sur un 2) tout en bas, le premier déchu dernier
+    PR.places = order;
+    PR.roles = Array(PR.n).fill('');
+    order.forEach((p, i) => { PR.roles[p] = prRoleOf(i, PR.n); });
+    const pts = Array(PR.n).fill(0);
+    order.forEach((p, i) => { pts[p] = PR.n - 1 - i; PR.scores[p] += pts[p]; });
+    PR.lastPts = pts;
+    PR.over = true; PR.phase = 'end'; PR.turn = -1;
+    PR.left = A.length ? { p: A[0], cards: PR.hands[A[0]].slice() } : null;
+    PR.history.push({ manche: PR.manche, order: order.slice(), pts: pts.slice(), dechus: PR.dechus.slice() });
+    PR.partieOver = PR.manche >= PR.nb;
+    // le Trou du cul donne la manche suivante
+    PR.dealer = order[PR.n - 1];
+    if (!(TEST && TEST.prBots)) prStat(st => {
+        st.manches++;
+        const pl = order.indexOf(0);
+        if (pl === 0) st.president++; if (pl === PR.n - 1) st.trou++;
+        st.places += pl;
+        if (PR.partieOver) { st.parties++; const best = Math.max(...PR.scores); if (PR.scores[0] === best) st.gagnees++; }
+    });
+    prSave();
+    return true;
+}
+
+// ================= L'ordinateur =================
+// les groupes de la main : valeur → cartes
+function prGroups(H) { const G = new Map(); for (const c of H) { const v = prV(c); if (!G.has(v)) G.set(v, []); G.get(v).push(c); } return G; }
+// les poses possibles (pour l'indice et l'ordinateur)
+function prMoves(p) {
+    const H = PR.hands[p], G = prGroups(H), C = PR.cur, L = [];
+    for (const [v, cs] of G) {
+        if (!C) { for (let k = 1; k <= cs.length; k++) L.push({ v, k, ids: cs.slice(0, k).map(c => c.id), broke: k < cs.length }); continue; }
+        if (cs.length < C.k) continue;
+        const ids = cs.slice(0, C.k).map(c => c.id);
+        if (prCheck(p, ids).ok) L.push({ v, k: C.k, ids, broke: cs.length > C.k, equal: v === C.v });
+    }
+    return L;
+}
+const PR_STYLES = { prudent: { keep: 1.2, rnd: 0.1 }, normal: { keep: 1, rnd: 0.15 }, hardi: { keep: 0.7, rnd: 0.25 } };
+// la décision : { a: 'play', ids } ou { a: 'pass' } ; why : l'explication (pour le 💡)
+function prAiDecide(p) {
+    const H = PR.hands[p], C = PR.cur, M = prMoves(p), st = PR_STYLES[(PR.styles || [])[p] || 'normal'] || PR_STYLES.normal;
+    if (TEST && TEST.prRandom && TEST.prRandom[p]) { if (!M.length || (C && Math.random() < 0.3)) return C ? { a: 'pass' } : { a: 'play', ids: [H[0].id] }; const m = M[Math.floor(Math.random() * M.length)]; return { a: 'play', ids: m.ids }; }
+    if (!M.length) return { a: 'pass', why: 'rien' };
+    const G = prGroups(H), n = H.length, groups = G.size;
+    const top = v => (PR.inv ? v <= 4 : v >= 14);                            // les « grosses » cartes (As et 2 ; 3 et 4 après une révolution)
+    const twos = (G.get(15) || []).length;
+    // finir d'un coup
+    const all = M.find(m => m.k === n);
+    if (all && !(PR.opts.fin2 && all.v === 15)) return { a: 'play', ids: all.ids, why: 'finir' };
+    // ne pas finir sur un 2 : se débarrasser des 2 avant la fin (tant qu'il reste d'autres cartes pour finir)
+    const non2 = [...G.keys()].filter(v => v !== 15).length;
+    if (PR.opts.fin2 && twos && non2 <= 2) {
+        const m2 = M.filter(m => m.v === 15 && n > m.k).sort((a, b) => b.k - a.k)[0];
+        if (m2) return { a: 'play', ids: m2.ids, why: 'deux' };
+    }
+    // une pose qui ne laisserait que des 2 en main : à éviter
+    const only2 = m => PR.opts.fin2 && twos && m.v !== 15 && n - m.k === twos;
+    if (PR.opts.fin2 && twos && C) { for (let i = M.length - 1; i >= 0; i--) if (only2(M[i])) M.splice(i, 1); if (!M.length) return { a: 'pass', why: 'deux' }; }
+    if (!C) {
+        // entamer : la valeur la plus faible, en entier (sans casser une paire) ; une révolution si la main est faible
+        if (PR.opts.revo) {
+            const q = M.find(m => m.k === 4);
+            if (q) { const avg = H.reduce((a, c) => a + prV(c), 0) / n; if ((PR.inv ? avg > 9 : avg < 9) && n > 4) return { a: 'play', ids: q.ids, why: 'revo' }; }
+        }
+        const whole = M.filter(m => !m.broke && !(m.k === 4 && PR.opts.revo && n > 4)).sort((a, b) => prOrd(a.v) - prOrd(b.v));
+        // garder ses grosses cartes pour reprendre la main, sauf s'il n'y a plus qu'elles
+        const low = whole.filter(m => !top(m.v));
+        const pick = (low.length ? low : whole)[0] || M[0];
+        // presque fini : jouer d'abord le groupe qui laisse une seule pose ensuite
+        return { a: 'play', ids: pick.ids, why: 'entame' };
+    }
+    // suivre : le plus petit groupe qui bat, sans casser une paire ; les grosses cartes seulement pour reprendre la main quand ça vaut le coup
+    const sorted = M.slice().sort((a, b) => (a.broke - b.broke) || (prOrd(a.v) - prOrd(b.v)));
+    const m = sorted[0];
+    const late = n <= 5 || groups <= 3;
+    if (m.equal && PR.opts.egal !== 'non' && !top(m.v)) return { a: 'play', ids: m.ids, why: 'egal' };
+    if (top(m.v) && !late) {
+        // une grosse carte : seulement si on a peu de groupes faibles à placer ensuite, ou un peu au hasard selon le tempérament
+        const lows = [...G.keys()].filter(v => !top(v)).length;
+        if (lows >= 3 * st.keep && Math.random() > st.rnd) return { a: 'pass', why: 'garder' };
+    }
+    if (m.broke && !late && Math.random() > st.rnd) {
+        const alt = sorted.find(x => !x.broke);
+        if (!alt) return { a: 'pass', why: 'casser' };
+    }
+    return { a: 'play', ids: m.ids, why: 'suivre' };
+}
+// les cartes que le Président (ou le Vice-président) rend : les plus faibles, sans casser ses paires si possible
+function prAiGiveBack(p, k) {
+    const H = PR.hands[p], G = prGroups(H);
+    const singles = H.filter(c => G.get(prV(c)).length === 1 && prV(c) < 14);
+    const pool = singles.length >= k ? singles : H;
+    return pool.slice(0, k).map(c => c.id);
+}
+
+// ================= Enregistrement, statistiques =================
+function prStats() { return Object.assign({ manches: 0, president: 0, trou: 0, places: 0, parties: 0, gagnees: 0 }, loadJSON('president_stats', {})); }
+function prStat(fn) { const s = prStats(); fn(s); if (!(TEST && !TEST.prSave)) saveJSON('president_stats', s); }
+const PR_SAVE = ['n', 'hands', 'roles', 'scores', 'manche', 'nb', 'over', 'partieOver', 'turn', 'cur', 'trick', 'passes', 'passed', 'last', 'out', 'dechus', 'inv', 'ourien', 'opts', 'phase', 'exch', 'history', 'dealer', 'styles', 'places', 'lastPts', 'left', 'said'];
+function prSave() {
+    if (TEST && !TEST.prSave) return;
+    const o = {}; for (const k of PR_SAVE) o[k] = PR[k];
+    saveJSON('president_game', o);
+}
+// =====================================================================
+// LE PRÉSIDENT : l'écran (les autres, la pose à battre, ta main), les échanges, tes coups, le 💡, la fin de manche, le menu, les règles
+// =====================================================================
+const prCanAct = () => PR.active && !PR.over && !PR.busy && PR.phase === 'play' && prIsHuman(PR.turn);
+const prCanGive = () => PR.active && !PR.busy && PR.phase === 'exch' && prExchWho() === 0 && prIsHuman(0);
+function prSay(t) { PR.log.push(t); if (PR.log.length > 4) PR.log.shift(); }
+function prMsgH(html, err = false) { const m = $('pr-msg'); if (!m) return; m.innerHTML = `<div>${html}</div>`; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const prLe = p => (p === 0 ? 'tu' : prName(p));
+const prQue = t => (/^[aeiouéèh]/i.test(t) ? 'qu\'' : 'que ') + t;
+const prMini = c => `<span class="prmini${RED[c.s] ? ' red' : ''}">${c.r}${SUI(c.s)}</span>`;
+function prSet(k, v) {                                                         // « un 7 », « deux Rois », « trois 5 », « un carré de Dames »
+    if (k === 4) return `un carré de ${prRns(v)}`;
+    const nb = ['', 'un', 'deux', 'trois'][k];
+    return k === 1 ? `${v === 14 ? 'un As' : v === 12 ? 'une Dame' : 'un ' + prRn(v)}` : `${nb} ${prRns(v)}`;
+}
+function prOppBox(p) {
+    const n = PR.hands[p].length, turn = PR.turn === p && !PR.over && PR.phase === 'play', role = PR.roles[p];
+    const out = PR.out.includes(p) || PR.dechus.includes(p);
+    const place = out ? (PR.dechus.includes(p) ? 'sorti sur un 2 !' : `sorti ${PR.out.indexOf(p) + 1}${PR.out.indexOf(p) ? 'e' : 'er'}`) : '';
+    return `<div class="ropp prbox${turn ? ' turn' : ''}${out ? ' out' : ''}${role === 'P' ? ' pres' : ''}"><div class="prb1"><b>${prName(p)}</b></div>` +
+        `<div class="prrole">${role ? PR_ROLE_SH[role] : '&nbsp;'}</div><div class="prn${n <= 2 && n && PR.phase === 'play' ? ' alerte' : ''}">${out ? '✓' : n}</div>` +
+        `<div class="prsaid">${place || PR.said[p] || '&nbsp;'}</div></div>`;
+}
+function prRender() {
+    if (!PR.active || !PR.hands.length) return;
+    $('pr-stats').innerHTML = `<span class="chip">manche ${Math.min(PR.manche, PR.nb)}/${PR.nb}</span>` + [...Array(PR.n).keys()].map(p => `<span class="chip">${p ? aiSh(p, 'O' + p) : 'toi'} ${PR.scores[p]}</span>`).join('') +
+        (PR.inv ? '<span class="chip prinv">révolution !</span>' : '');
+    $('pr-opps').innerHTML = [...Array(PR.n).keys()].slice(1).map(prOppBox).join('');
+    $('pr-opps').className = 'prgrid n' + (PR.n - 1);
+    // la pose à battre, et le tour en cours
+    const T = $('pr-table'), C = PR.cur;
+    if (PR.phase === 'exch') {
+        T.innerHTML = `<div class="prvide">${PR.exch.map(e => `${e.from === 0 ? 'Tu donnes' : prName(e.from) + ' donne'} ${e.k === 1 ? 'sa meilleure carte' : 'ses ' + e.k + ' meilleures cartes'} à ${e.to === 0 ? 'toi' : prName(e.to)}${e.to === 0 || e.from === 0 ? ` : ${e.gave.map(prMini).join(' ')}` : ''}${e.back ? ` ; ${e.to === 0 ? 'tu rends' : 'il rend'} ${e.from === 0 || e.to === 0 ? e.back.map(prMini).join(' ') : e.k + ' carte' + (e.k > 1 ? 's' : '')}` : ` ; ${e.to === 0 ? 'à toi de rendre' : 'il va rendre'} ${e.k === 1 ? 'une carte' : e.k + ' cartes'}`}.`).join('<br>')}</div>`;
+    } else if (C) {
+        const prev = PR.trick.slice(-4, -1);
+        T.innerHTML = `<div class="prlast"><div class="prwho">${C.p === 0 ? 'Toi' : prName(C.p)} : ${prSet(C.k, C.v)}${PR.ourien !== null ? ` <span class="prour">${prRn(C.v)} ou rien !</span>` : ''}</div><div class="prcards">${C.cards.map(c => rmCardEl(c, 'md').outerHTML).join('')}</div></div>` +
+            `<div class="prround">${prev.map(e => `${e.p === 0 ? 'toi' : prName(e.p)} : ${e.cards.map(prMini).join('')}`).join(' · ')}</div>`;
+    } else T.innerHTML = `<div class="prvide">${PR.over ? '' : PR.turn === 0 ? 'À toi d\'entamer : une carte, une paire, un brelan ou un carré.' : `${prName(PR.turn)} entame.`}</div>`;
+    // les boutons
+    const acts = $('pr-acts');
+    acts.innerHTML = '';
+    const btn = (act, label, ok = true, cls = '') => { const b = document.createElement('button'); b.className = 'act ' + cls; b.dataset.act = act; b.innerHTML = label; if (!ok) b.classList.add('off'); acts.appendChild(b); };
+    if (prCanGive()) {
+        const e = PR.exch.find(x => x.to === 0 && !x.back);
+        btn('give', PR.sel.length === e.k ? `Rendre ${PR.sel.length === 1 ? 'cette carte' : 'ces ' + e.k + ' cartes'}` : `Choisis ${e.k === 1 ? '1 carte' : e.k + ' cartes'} à rendre`, PR.sel.length === e.k, 'go');
+        if (PR.sel.length) btn('clear', 'Rien', true, 'alt');
+    } else if (prCanAct()) {
+        const k = PR.sel.length ? prCheck(0, PR.sel) : null;
+        btn('play', PR.sel.length ? 'Jouer' : 'Choisis tes cartes', !!(k && k.ok), 'go');
+        if (PR.cur) btn('pass', 'Passer', true, 'alt');
+        if (PR.sel.length) btn('clear', 'Rien', true, 'alt');
+    } else if (PR.over && !PR.busy) btn('next', PR.partieOver ? 'Voir le résultat' : 'Manche suivante', true, 'go');
+    $('pr-hint').disabled = !(prCanAct() || prCanGive());
+    prRenderHand();
+    const me = $('pr-me'), n = PR.hands[0].length, role = PR.roles[0];
+    me.className = 'pname t0' + ((PR.turn === 0 && !PR.over && PR.phase === 'play') || prCanGive() ? ' turn' : '') + (role === 'P' ? ' pres' : '');
+    const out = PR.out.includes(0) ? ` · sorti ${PR.out.indexOf(0) + 1}${PR.out.indexOf(0) ? 'e' : 'er'}` : PR.dechus.includes(0) ? ' · sorti sur un 2 !' : '';
+    me.innerHTML = `${prName(0)} · ${n} carte${n > 1 ? 's' : ''}${role ? ' · ' + PR_ROLE[role] : ''}${out}${PR.said[0] ? ' · ' + PR.said[0] : ''}`;
+}
+// ta main, de la plus faible à la plus forte (le 2 à droite) ; sur 2 rangées quand elle est longue
+function prRenderHand() {
+    const h = $('pr-hand'), H = PR.hands[0];
+    h.innerHTML = '';
+    if (!H.length) { h.innerHTML = `<div class="prvide prfini">${PR.over ? '' : 'Tu n\'as plus de cartes : les autres finissent la manche.'}</div>`; return; }
+    const cs = getComputedStyle(h), cw = parseFloat(cs.getPropertyValue('--cw')) || 48, ch = cw * 1.45;
+    const W = (h.clientWidth || 360) - 8, n = H.length, rows = n > 13 ? 2 : 1, per = Math.ceil(n / rows), TOP = 16;
+    const G = prGroups(H), can = prCanAct(), playable = new Set(can ? prMoves(0).map(m => m.v) : []);
+    let z = 1;
+    for (let r = 0; r < rows; r++) {
+        const part = H.slice(r * per, (r + 1) * per), k = part.length;
+        const st = k > 1 ? Math.min(cw + 3, (W - cw) / (k - 1)) : cw;
+        let x = 4 + (W - (cw + st * (k - 1))) / 2;
+        part.forEach(c => {
+            const el = rmCardEl(c, (PR.sel.includes(c.id) ? 'sel ' : '') + (can && PR.cur && !playable.has(prV(c)) ? 'no' : ''));
+            el.style.left = x + 'px'; el.style.top = (TOP + r * ch * 0.55) + 'px'; el.style.zIndex = z++;
+            x += st;
+            h.appendChild(el);
+        });
+    }
+}
+function prPrompt() {
+    const L = PR.log.slice(-3).join('<br>');
+    let q = '';
+    if (prCanGive()) { const e = PR.exch.find(x => x.to === 0 && !x.back); q = `<b>À toi de rendre ${e.k === 1 ? 'une carte' : e.k + ' cartes'} de ton choix</b> à ${prName(e.from)} : touche-les, puis « Rendre ».`; }
+    else if (prCanAct()) {
+        const C = PR.cur;
+        if (!C) q = '<b>À toi d\'entamer</b> : touche une carte, ou plusieurs de même valeur, puis « Jouer ».';
+        else if (PR.ourien === 0) q = `<b>À toi : « ${prRn(C.v)} ou rien »</b> : pose ${prSet(C.k, C.v)}, ou passe.`;
+        else q = `<b>À toi :</b> plus fort ${prQue(prSet(C.k, C.v))}${PR.opts.egal !== 'non' ? ' (ou la même valeur)' : ''}, avec ${C.k === 1 ? 'une carte' : C.k + ' cartes de même valeur'}, ou passe.`;
+    }
+    prMsgH((L ? L + '<br>' : '') + q);
+    // trop long : la dernière ligne et la question seulement
+    const m = $('pr-msg');
+    if (m && m.scrollHeight > m.clientHeight + 2 && PR.log.length) prMsgH(PR.log[PR.log.length - 1] + (q ? '<br>' + q : ''));
+}
+function prKick() {
+    if (!PR.active) return;
+    prRender(); prPrompt();
+    if (PR.phase === 'exch') { const w = prExchWho(); if (w >= 0 && !prIsHuman(w)) setTimeout(prAiTurn, 0); return; }
+    if (PR.over) return;
+    if (!prIsHuman(PR.turn)) { setTimeout(prAiTurn, 0); return; }
+    // rien à jouer : tu passes tout seul
+    if (PR.cur && !prMoves(0).length) {
+        PR.busy = true;
+        setTimeout(() => { PR.busy = false; if (!prCanAct() || prMoves(0).length) return; const r = prPass(0); prAfter(0, r, true); }, TEST && !TEST.realtime ? 0 : 650);
+    }
+}
+// après chaque coup
+function prAfter(p, r, auto) {
+    if (!r || !r.ok) { if (TEST) PR.errs.push('refusé : ' + (r && r.why)); return false; }
+    if (TEST && TEST.check) TEST.check(PR, { p, r });
+    const W = ucf(prLe(p)), tu = p === 0;
+    if (r.pass) { PR.said[p] = 'passe'; prSay(`${W} ${tu ? 'passes' : 'passe'}${auto ? ' (tu ne peux rien poser)' : ''}.`); }
+    else {
+        PR.said[p] = r.cards.map(prMini).join('');
+        let t = `${W} ${tu ? 'poses' : 'pose'} ${prSet(r.k, r.v)}`;
+        if (r.equal && PR.opts.egal === 'saute' && r.skip !== undefined) t += ` : même valeur, ${r.skip === 0 ? 'tu sautes ton tour' : prName(r.skip) + ' saute son tour'}`;
+        if (r.ourien !== undefined) t += ` : « ${prRn(r.v)} ou rien » pour ${r.ourien === 0 ? 'toi' : prName(r.ourien)}`;
+        if (r.revo) t += PR.inv ? ' : <b>révolution !</b> L\'ordre est inversé, le 3 devient le plus fort' : ' : <b>contre-révolution</b>, l\'ordre normal revient';
+        if (r.dechu) t += ` et ${tu ? 'finis' : 'finit'} sur un 2 : c'est interdit, ${tu ? 'tu deviens' : 'il devient'} <b>Trou du cul</b> !`;
+        else if (r.out) t += ` et ${tu ? 'n\'as' : 'n\'a'} plus de cartes : ${PR.out.length === 1 ? (tu ? 'tu seras' : 'il sera') + ' <b>Président</b> !' : `${PR.out.length}${PR.out.length === 1 ? 'er' : 'e'} sorti.`}`;
+        prSay(t + '.');
+    }
+    if (r.trickEnd && !r.end) {
+        const w = r.trickEnd.winner, l = r.trickEnd.lead;
+        prSay(`Personne ne fait mieux : ${w === l ? `${w === 0 ? 'tu reprends' : prName(w) + ' reprend'} la main.` : `${w === 0 ? 'tu es sorti' : prName(w) + ' est sorti'}, ${l === 0 ? 'tu entames' : prName(l) + ' entame'}.`}`);
+        PR.said = Array(PR.n).fill('');
+    }
+    PR.sel = [];
+    prSave();
+    if (r.end) { prRender(); prEndManche0(); return true; }
+    if (r.trickEnd) { PR.busy = true; prRender(); prMsgH(PR.log.slice(-3).join('<br>')); setTimeout(() => { PR.busy = false; prKick(); }, TEST && !TEST.realtime ? 0 : Math.max(900, prSpeed() * 1.4)); return true; }
+    prKick();
+    return true;
+}
+async function prAiTurn() {
+    if (PR.busy || !PR.active) return;
+    const gen = PR.gen;
+    if (PR.phase === 'exch') {
+        const w = prExchWho();
+        if (w < 0 || prIsHuman(w)) return;
+        PR.busy = true;
+        await prWait(prSpeed());
+        PR.busy = false;
+        if (gen !== PR.gen || HALTED) return;
+        const e = PR.exch.find(x => x.to === w && !x.back), r = prGiveBack(w, prAiGiveBack(w, e.k));
+        if (r.ok) {
+            prSay(`${prName(w)} rend ${e.k === 1 ? 'une carte' : e.k + ' cartes'} à ${e.from === 0 ? 'toi' : prName(e.from)}${e.from === 0 ? ` : ${r.e.back.map(prMini).join(' ')}` : ''}.`);
+            if (r.start) prSay(`La manche commence : ${PR.turn === 0 ? 'tu entames' : prName(PR.turn) + ' entame'} (le Trou du cul commence).`);
+        }
+        prSave(); prKick();
+        return;
+    }
+    const p = PR.turn;
+    if (p < 0 || prIsHuman(p) || PR.over) return;
+    PR.busy = true; prRender();
+    await prWait(prSpeed());
+    PR.busy = false;
+    if (gen !== PR.gen || HALTED || PR.turn !== p) return;
+    const d = prAiDecide(p);
+    let r = d.a === 'play' ? prPlay(p, d.ids) : prPass(p);
+    if (!r.ok) { PR.errs.push(['coup refusé', p, d.a, r.why]); r = PR.cur ? prPass(p) : prPlay(p, [PR.hands[p][0].id]); }
+    prAfter(p, r);
+}
+function prEndManche0() {
+    const R = { order: PR.places, pts: PR.lastPts, scores: PR.scores.slice(), dechus: PR.dechus.slice(), left: PR.left };
+    if (TEST && TEST.prBots) { hook('onPresidentManche', R, PR); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (PR.partieOver) prNewPartie(); else prNewManche0(); } }, 0); return; }
+    prRender();
+    const m = PR.manche;
+    setTimeout(() => { if (PR.over && PR.manche === m && PR.shownFor !== m) prShowManche(); }, TEST && !TEST.realtime ? 0 : 900);
+}
+function prShowManche() {
+    PR.shownFor = PR.manche;
+    const ord = PR.places, rows = ord.map((p, i) => `<tr><td>${i + 1}</td><td>${p === 0 ? 'Toi' : prName(p)}${PR.dechus.includes(p) ? ' <small>(fini sur un 2)</small>' : ''}</td><td>${PR_ROLE[PR.roles[p]]}</td><td>+${PR.lastPts[p]}</td><td><b>${PR.scores[p]}</b></td></tr>`).join('');
+    const left = PR.left && PR.left.cards.length ? `<p><small>${PR.left.p === 0 ? 'Il te restait' : `Il restait à ${prName(PR.left.p)}`} : ${PR.left.cards.map(prMini).join(' ')}</small></p>` : '';
+    const nxt = PR.partieOver ? '' : `<p><small>À la manche suivante, le Trou du cul donne ses ${PR.opts.nEch || 2} meilleures cartes au Président, qui lui en rend ${PR.opts.nEch || 2} de son choix${PR.n >= 4 ? ' ; le Vice-trou du cul et le Vice-président échangent une carte' : ''}. Le Trou du cul commence.</small></p>`;
+    modal(`<div class="endgame"><h3>Manche ${PR.manche}${PR.partieOver ? ' : la dernière' : ''}</h3><table class="sheet prres"><tr><th></th><th>Joueur</th><th>Devient</th><th>Points</th><th>Total</th></tr>${rows}</table>${left}${nxt}</div>`,
+        [{ label: PR.partieOver ? 'Voir le résultat' : 'Manche suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') prGoNext();
+        else { prSave(); location.reload(); }
+    });
+}
+function prGoNext() { if (PR.partieOver) prShowFinal(); else prNewManche0(); }
+function prShowFinal() {
+    const best = Math.max(...PR.scores), win = [...Array(PR.n).keys()].filter(p => PR.scores[p] === best);
+    const rows = [...Array(PR.n).keys()].sort((a, b) => PR.scores[b] - PR.scores[a]).map(p => `<tr><td>${p === 0 ? 'Toi' : prName(p)}</td><td><b>${PR.scores[p]}</b></td><td>${PR.history.filter(h => h.order[0] === p).length} fois Président</td></tr>`).join('');
+    prSave();
+    modal(`<div class="endgame"><div class="trophy">${win.includes(0) ? '🏆' : '🃏'}</div><h3>${win.includes(0) ? (win.length > 1 ? 'Tu gagnes la partie, à égalité !' : 'Tu gagnes la partie !') : `${win.map(prName).join(' et ')} ${win.length > 1 ? 'gagnent' : 'gagne'} la partie`}</h3>
+        <table class="sheet prres"><tr><th></th><th>Points</th><th></th></tr>${rows}</table><div class="next">${PR.nb} manches jouées.</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'new') prNewPartie();
+        else { saveJSON('president_game', null); location.reload(); }
+    });
+}
+function prNewManche0() {
+    PR.gen = (PR.gen || 0) + 1;
+    const seed = TEST && TEST.seed !== undefined ? TEST.seed * 1000 + PR.manche + 1 : undefined;
+    prNewManche(seed);
+    PR.log = [];
+    prSay(`Manche ${PR.manche} : ${PR.dealer === 0 ? 'tu donnes' : prName(PR.dealer) + ' donne'} toutes les cartes${PR.hands.some(H => H.length !== PR.hands[0].length) ? ' (certains en ont une de plus)' : ''}.`);
+    if (PR.phase === 'exch') for (const e of PR.exch) if (e.from === 0 || e.to === 0) prSay(`${e.from === 0 ? 'Tu donnes' : prName(e.from) + ' te donne'} ${e.k === 1 ? 'sa meilleure carte' : `ses ${e.k} meilleures cartes`}${e.from === 0 ? ` à ${prName(e.to)}` : ''} : ${e.gave.map(prMini).join(' ')}.`);
+    if (PR.phase === 'play') prSay(`${PR.turn === 0 ? 'Tu entames' : prName(PR.turn) + ' entame'} (à gauche du donneur).`);
+    prSave(); prKick();
+}
+function prNewPartie() {
+    tirageAuSort(Object.assign(tirFr(PR_RANKS), {
+        jeu: 'president', n: PR.n, nom: prName, suivant: prNext, regle: 'donne', defaut: () => PR.n - 1,
+        note: 'Au Président, le 2 est la plus forte carte, puis l\'As, le Roi… et le 3 la plus faible.',
+    }), d => {
+        Object.assign(PR, { roles: [], scores: Array(PR.n).fill(0), manche: 0, partieOver: false, history: [], dealer: d });
+        PR.styles = [...Array(PR.n).keys()].map(p => (p ? ['normal', 'prudent', 'hardi'][(p - 1) % 3] : 'normal'));
+        prNewManche0();
+    });
+}
+
+// --- Le joueur ---
+function prToggle(id) {
+    if (!(prCanAct() || prCanGive())) return;
+    const H = PR.hands[0], c = H.find(x => x.id === id);
+    if (!c) return;
+    if (PR.sel.includes(id)) PR.sel = PR.sel.filter(x => x !== id);
+    else if (prCanGive()) { const e = PR.exch.find(x => x.to === 0 && !x.back); PR.sel.push(id); if (PR.sel.length > e.k) PR.sel.shift(); }
+    else {
+        // une autre valeur : on recommence la sélection ; contre une pose, on prend tout de suite le bon nombre de cartes de cette valeur
+        if (PR.sel.length && prV(H.find(x => x.id === PR.sel[0])) !== prV(c)) PR.sel = [];
+        PR.sel.push(id);
+        if (PR.cur && PR.sel.length < PR.cur.k) {
+            const more = H.filter(x => prV(x) === prV(c) && !PR.sel.includes(x.id)).slice(0, PR.cur.k - PR.sel.length);
+            PR.sel = PR.sel.concat(more.map(x => x.id));
+        }
+    }
+    prRender();
+    if (prCanAct() && PR.sel.length) { const k = prCheck(0, PR.sel); if (!k.ok) { prMsgH(k.why, true); return; } }
+    prPrompt();
+}
+function prHumanPlay() {
+    if (!prCanAct()) return;
+    const r = prPlay(0, PR.sel);
+    if (!r.ok) { prMsgH(r.why || 'Ce coup n\'est pas possible.', true); return; }
+    prAfter(0, r);
+}
+function prHumanPass() { if (!prCanAct()) return; const r = prPass(0); if (!r.ok) { prMsgH(r.why || '', true); return; } prAfter(0, r); }
+function prHumanGive() {
+    if (!prCanGive()) return;
+    const e = PR.exch.find(x => x.to === 0 && !x.back), r = prGiveBack(0, PR.sel);
+    if (!r.ok) { prMsgH(r.why, true); return; }
+    prSay(`Tu rends à ${prName(e.from)} : ${r.e.back.map(prMini).join(' ')}.`);
+    if (r.start) prSay(`La manche commence : ${PR.turn === 0 ? 'tu entames' : prName(PR.turn) + ' entame'} (le Trou du cul commence).`);
+    PR.sel = [];
+    prSave(); prKick();
+}
+function prHint() {
+    if (prCanGive()) {
+        const e = PR.exch.find(x => x.to === 0 && !x.back), ids = prAiGiveBack(0, e.k), cs = ids.map(id => PR.hands[0].find(c => c.id === id));
+        hintBox(`<p>💡 Rends ${cs.map(prMini).join(' ')}.</p><p>On rend ses cartes les plus faibles, de préférence des cartes seules : elles serviraient mal, et on garde ses paires et ses brelans.</p>`);
+        return;
+    }
+    if (!prCanAct()) return;
+    const d = prAiDecide(0), H = PR.hands[0];
+    const why = { finir: 'Tu peux tout poser d\'un coup : tu sors !', deux: 'Pose tes 2 maintenant : il est interdit de finir sur un 2 (on deviendrait Trou du cul).', revo: 'Ta main est faible : un carré fait la révolution, et tes petites cartes deviennent les plus fortes !',
+        entame: 'On entame avec ses plus petites cartes, en entier (sans casser une paire) : on garde les grosses (As, 2) pour reprendre la main.', egal: 'Poser la même valeur coûte peu et fait sauter le suivant (ou l\'oblige à poser la même valeur).',
+        suivre: 'La plus petite pose qui bat, sans casser une paire si possible.', garder: 'Il te faudrait une grosse carte : garde-la pour plus tard, il te reste beaucoup de petites cartes à placer.', casser: 'Il faudrait casser une paire : ça ne vaut pas le coup pour l\'instant.', rien: 'Tu n\'as rien d\'assez fort.' }[d.why] || '';
+    const what = d.a === 'pass' ? 'Passe' : `Pose ${d.ids.map(id => prMini(H.find(c => c.id === id))).join(' ')}`;
+    hintBox(`<p>💡 ${what}.</p><p>${why}</p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function prStart(opts) {
+    PR.active = true;
+    $('president').hidden = false;
+    PR.errs = [];
+    const sv = opts.resume ? loadJSON('president_game', null) : null;
+    if (sv && sv.hands) {
+        Object.assign(PR, sv, { busy: false, sel: [], log: ['Partie reprise.'] });
+        if (!PR.said) PR.said = Array(PR.n).fill('');
+        prRender();
+        if (PR.over) { prPrompt(); if (PR.partieOver) prShowFinal(); else prShowManche(); return; }
+        prKick();
+        return;
+    }
+    PR.n = Math.max(3, Math.min(6, (opts.nai || 3) + 1));
+    PR.nb = opts.nb || 10;
+    PR.opts = { egal: opts.egal || 'saute', fin2: opts.fin2 !== false, revo: !!opts.revo, noReplay: !!opts.noReplay, nEch: 2 };
+    prNewPartie();
+}
+async function prMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 La feuille de marque<small>Les places et les points de chaque manche</small></button>
+        <button data-v="stats">📊 Statistiques<small>Président, Trou du cul, parties gagnées</small></button>
+        <button data-v="newp">🔁 Recommencer<small>Une nouvelle partie de ${PR.nb} manches</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const rows = PR.history.map(h => `<tr><td>${h.manche}</td>${[...Array(PR.n).keys()].map(p => `<td>${h.order.indexOf(p) + 1}<small>e</small> +${h.pts[p]}</td>`).join('')}</tr>`).join('');
+        modal(`<h3>La feuille de marque</h3><table class="sheet prres"><tr><th>#</th>${[...Array(PR.n).keys()].map(p => `<th>${p ? 'O' + p : 'Toi'}</th>`).join('')}</tr>${rows}<tr><td></td>${PR.scores.map(x => `<td><b>${x}</b></td>`).join('')}</tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = prStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Président</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Manches jouées</td><td>${s.manches}</td><td></td></tr><tr><td>Président</td><td>${s.president}</td><td>${pc(s.president, s.manches)}</td></tr>
+            <tr><td>Trou du cul</td><td>${s.trou}</td><td>${pc(s.trou, s.manches)}</td></tr><tr><td>Parties</td><td>${s.parties}</td><td></td></tr><tr><td>… gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie ?')) prNewPartie(); }
+    else if (v === 'home') { prSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function prRulesHTML() {
+    const O = PR.opts, n = PR.n;
+    const roles = n === 3 ? 'Président, Neutre, Trou du cul' : `Président, Vice-président${n > 4 ? ', Neutre' + (n > 5 ? 's' : '') : ''}, Vice-trou du cul, Trou du cul`;
+    return `<h3>Règles : Président</h3>${originHTML('president')}
+    <h4>But</h4><p>Se débarrasser de toutes ses cartes avant les autres. Le premier sorti devient <b>Président</b>, le dernier <b>Trou du cul</b>. Toi contre ${n - 1} ordinateurs, en ${PR.nb} manches.</p>
+    <h4>Les cartes</h4><p>52 cartes, toutes distribuées (certains en ont une de plus). L'ordre, du plus fort au plus faible : <b>2</b>, As, Roi, Dame, Valet, 10, 9 … 4, <b>3</b>. Les couleurs ne comptent pas.</p>
+    <h4>Jouer</h4><ul><li>Celui qui entame pose une carte, ou plusieurs de même valeur : une paire, un brelan (3), un carré (4).</li>
+        <li>Chacun à son tour pose <b>le même nombre</b> de cartes, <b>plus fortes</b> : sur une paire de 6, une paire de 7 ou de Rois, pas un Roi seul ni trois 7. Ou il passe${O.noReplay ? ' (et il ne rejoue plus dans ce tour)' : ' (il pourra rejouer plus tard dans le même tour)'}.</li>
+        ${O.egal === 'saute' ? '<li><b>Égaler</b> : on peut aussi poser la même valeur (un 7 sur un 7) ; le joueur suivant <b>saute son tour</b>.</li>' : O.egal === 'ourien' ? '<li><b>« … ou rien »</b> : on peut poser la même valeur (un 7 sur un 7) ; le suivant doit alors poser encore un 7, ou passer (« 7 ou rien ! »).</li>' : '<li>On ne peut pas poser la même valeur : il faut plus fort.</li>'}
+        <li>Quand plus personne ne veut jouer, on retire les cartes, et le dernier qui a posé entame à nouveau (s'il n'a plus de cartes, c'est le suivant).</li>
+        ${O.fin2 ? '<li><b>Interdit de finir sur un 2</b> : celui qui pose ses dernières cartes avec un 2 devient tout de suite Trou du cul.</li>' : ''}
+        ${O.revo ? '<li><b>La révolution</b> : un carré inverse l\'ordre des cartes (le 3 devient le plus fort, le 2 le plus faible) jusqu\'au carré suivant.</li>' : ''}</ul>
+    <h4>Les rôles et les échanges</h4><p>Dans l'ordre de sortie : ${roles}. À partir de la 2e manche, le Trou du cul donne les cartes, puis il donne ses <b>2 meilleures cartes</b> au Président, qui lui en rend 2 de son choix${n >= 4 ? ' ; le Vice-trou du cul donne sa meilleure carte au Vice-président, qui lui en rend une' : ''}. Le Trou du cul commence. À la 1re manche, le joueur à gauche du donneur commence.</p>
+    <h4>Les points</h4><p>Chaque manche, on marque 1 point par joueur sorti après soi : le Président ${n - 1}, … le Trou du cul 0. Après ${PR.nb} manches, le plus haut total gagne.</p>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte pour la choisir (contre une paire, les cartes de même valeur se choisissent ensemble), puis « Jouer ». Une pose impossible est expliquée.</li>
+        <li>Les cartes qui ne peuvent pas battre la pose sont assombries ; si tu n'as rien, tu passes tout seul.</li><li>💡 te propose un coup et explique pourquoi.</li></ul>
+    <h4>Conseils</h4><ul><li>Débarrasse-toi d'abord des petites cartes, en entier : ne casse pas une paire pour un seul 6.</li><li>Garde quelques grosses cartes (As, 2) pour reprendre la main quand tu en as besoin.</li>${O.fin2 ? '<li>Pense à te débarrasser de tes 2 avant la fin.</li>' : ''}<li>Compte les cartes fortes déjà sorties : un As peut être maître quand les 2 sont tombés.</li></ul>`;
+}
+$('pr-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el && el.dataset.id) prToggle(el.dataset.id); });
+$('pr-acts').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const a = b.dataset.act;
+    if (a === 'play') { if (!PR.sel.length) { prMsgH('Touche d\'abord tes cartes.', true); return; } const k = prCheck(0, PR.sel); if (!k.ok) { prMsgH(k.why, true); return; } prHumanPlay(); }
+    else if (a === 'pass') prHumanPass();
+    else if (a === 'clear') { PR.sel = []; prRender(); prPrompt(); }
+    else if (a === 'give') { const e = PR.exch && PR.exch.find(x => x.to === 0 && !x.back); if (e && PR.sel.length !== e.k) { prMsgH(`Choisis ${e.k === 1 ? 'une carte' : e.k + ' cartes'} à rendre.`, true); return; } prHumanGive(); }
+    else if (a === 'next') { if (PR.over) prShowManche(); }
+});
+$('pr-hint').addEventListener('click', prHint);
+$('pr-rules').addEventListener('click', () => showHelp(prRulesHTML()));
+$('pr-menu').addEventListener('click', prMenu);
+window.addEventListener('resize', () => { if (PR.active) prRender(); });
+document.addEventListener('visibilitychange', () => { if (PR.active) prSave(); });
+window.president = { PR, prPlay, prPass, prCheck, prMoves, prAiDecide, prGiveBack, prNewManche };
+// Le Président (« Trou du cul ») : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'president',
+    pays: 'France',
+    nom: 'Président',
+    nomOrigine: 'Trou du cul',
+    famille: 'defausse',
+    sous: '3 à 6 joueurs',
+    desc: 'Le grand classique des soirées : pose plus fort que le joueur d\'avant (une carte, une paire, un brelan…), vide ta main le premier et deviens Président ; le dernier, le Trou du cul, donne ses meilleures cartes.',
+    origine: `Un jeu « d'escalade » venu d'Asie (le Zheng Shangyou chinois, le Daifugō japonais), devenu populaire en Occident dans les années 1970 sous mille noms : President, Scum, Asshole… en France le Président ou le Trou du cul. Règles de Pagat (pagat.com/climbing/president.html) et la version française de regles-du-jeu.net (égaler, finir sur un 2, les échanges).`,
+    actif: () => PR.active,
+    enregistrer: () => prSave(),
+    partie: () => { const s = loadJSON('president_game', null); return s && s.hands && !(s.over && s.partieOver) ? s : null; },
+    reprise: s => `Reprendre le Président · manche ${s.manche}/${s.nb} · ${s.scores.map((x, i) => (i ? 'O' + i : 'Toi') + ' ' + x).join(' – ')}`,
+    enregistree: s => `Président enregistré : manche ${s.manche} sur ${s.nb}, ${s.scores.map((x, i) => (i ? 'O' + i : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
+    reprendre: () => prStart({ resume: true }),
+    ordis: o => o.prN,
+    reglages: [{
+        lignes: [
+            { titre: 'Président : adversaires', cle: 'prN', choix: [[2, '2 ordis'], [3, '3 ordis'], [4, '4 ordis'], [5, '5 ordis']], defaut: 3 },
+            TON_NOM,
+            { titre: 'Poser la même valeur', cle: 'prEgal', choix: [['saute', 'Oui : le suivant saute son tour'], ['ourien', 'Oui : « … ou rien ! »'], ['non', 'Non : toujours plus fort']], defaut: 'saute' },
+            { titre: 'Finir sur un 2', cle: 'prFin2', choix: [[true, 'Interdit : on devient Trou du cul'], [false, 'Permis']], defaut: true },
+            { titre: 'La révolution (un carré inverse l\'ordre)', cle: 'prRevo', choix: [[false, 'Non'], [true, 'Oui']], defaut: false },
+            { titre: 'Après avoir passé', cle: 'prReplay', choix: [[true, 'On peut rejouer dans le même tour'], [false, 'On ne rejoue plus avant le tour suivant']], defaut: true },
+            { titre: 'Partie en', cle: 'prNb', choix: [[5, '5 manches'], [10, '10 manches'], [20, '20 manches']], defaut: 10 },
+            TIRAGE,
+            VITESSE,
+        ],
+        texte: o => `52 cartes toutes distribuées ; le 2 est la plus forte, le 3 la plus faible. On pose le même nombre de cartes, plus fortes, ou on passe` +
+            `${o.prEgal === 'saute' ? ' ; la même valeur fait sauter le suivant' : o.prEgal === 'ourien' ? ' ; la même valeur : « … ou rien »' : ''}${o.prFin2 ? ' ; interdit de finir sur un 2' : ''}${o.prRevo ? ' ; un carré fait la révolution' : ''}. ` +
+            `Le Trou du cul donne ses 2 meilleures cartes au Président. Partie en ${o.prNb} manches.` +
+            (() => { const s = prStats(); return s.manches ? `<br><b>Tes résultats</b> : Président ${s.president} fois, Trou du cul ${s.trou} fois sur ${s.manches} manches${s.parties ? ` ; ${s.gagnees} parties gagnées sur ${s.parties}` : ''}` : ''; })(),
+    }],
+    lancer: o => prStart({ nai: o.prN, egal: o.prEgal, fin2: o.prFin2, revo: o.prRevo, noReplay: !o.prReplay, nb: o.prNb }),
+    regles: o => avecTemp(PR, { n: o.prN + 1, nb: o.prNb, opts: { egal: o.prEgal, fin2: o.prFin2, revo: o.prRevo, noReplay: !o.prReplay, nEch: 2 } }, prRulesHTML),
+    test: T => prStart({ nai: T.n || 3, egal: T.egal || 'saute', fin2: T.fin2 !== false, revo: !!T.revo, noReplay: !!T.noReplay, nb: T.nb || 10 }),
 });
 // =====================================================================
 // SCOPA : 40 cartes (italiennes ou françaises), toi contre l'ordinateur
