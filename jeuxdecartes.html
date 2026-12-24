@@ -1633,7 +1633,82 @@
     #poker.pobas .poboard .card { width: min(var(--tw), 15vw); height: calc(min(var(--tw), 15vw) * 1.45); --w: min(var(--tw), 15vw); }
     #poker.pobas #po-center { gap: 4px; }
     #po-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    .pojboard { display: flex; gap: 4px; justify-content: center; margin: 4px 0 8px; min-height: 40px; align-items: center; }
+    .pojboard .card { --w: 44px; width: 44px; height: 64px; }
+    .box .poann { font-size: 13px; margin: 3px 0; line-height: 1.45; text-align: left; }
     .pores td, .pores th { text-align: center; } .pores td:first-child { text-align: left; }
+    /* ===================== BLACKJACK ===================== */
+    #blackjack { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #blackjack[hidden] { display: none; }
+    #bj-stats { height: 46px; overflow: hidden; align-content: center; }
+    #bj-stats .chip { font-size: 12px; padding: 2px 7px; }
+    /* les autres joueurs : une rangée de hauteur fixe */
+    .bjopps { display: grid; gap: 5px; padding: 6px 6px 2px; flex-shrink: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 74px; }
+    .bjopps.n0 { display: none; }
+    .bjopps.n1 { grid-template-columns: minmax(0, 220px); justify-content: center; }
+    .bjopps.n2 { grid-template-columns: repeat(2, minmax(0, 190px)); justify-content: center; }
+    .bjopp { font-size: 11.5px; line-height: 1.25; padding: 3px 4px !important; overflow: hidden; text-align: center; }
+    .bjopp.out { opacity: .4; }
+    .bjol1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bjol1 small { opacity: .75; }
+    .bjol2 { opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bjoline { overflow: hidden; margin-top: 2px; line-height: 1.45; max-height: 2.9em; }
+    .bjmini { display: inline-block; background: #fff; color: #222; border: 1px solid #bbb; border-radius: 3px; padding: 0 2px; margin: 0 1px; font-weight: 800; font-size: 11px; line-height: 1.3; white-space: nowrap; }
+    .bjmini.red { color: #c62828; }
+    .bjmini .su { width: .9em; height: .9em; vertical-align: -1px; }
+    .bjres { display: inline-block; border-radius: 8px; padding: 0 6px; font-size: 11px; font-weight: 800; background: #fff; color: #222; }
+    .bjres.win, .bjres.bj { background: #ffd54f; color: #4e3500; }
+    .bjres.lose, .bjres.sur { background: rgba(0,0,0,0.3); color: #fff; }
+    .bjres.push { background: #e0e0e0; }
+    /* la banque */
+    #bj-dealer { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 4px; }
+    .bjdhead { text-align: center; font-size: 14px; line-height: 1.3; }
+    .bjdhead small { opacity: .75; font-size: 11.5px; }
+    /* les cartes d'une main se chevauchent */
+    .bjcards { display: flex; justify-content: center; min-height: var(--ch); }
+    .bjcards .card + .card { margin-left: calc(var(--cw) * -0.45); }
+    .bjcards .card.skvide + .card.skvide { margin-left: 6px; }
+    /* tes mains */
+    #bj-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; }
+    #bj-msg.err { color: #ffe082; }
+    #bj-msg .bjmini { font-size: 12px; }
+    #bj-acts { display: flex; justify-content: center; gap: 5px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; flex-wrap: nowrap; }
+    #bj-acts .act { padding: 5px 6px; font-size: 13px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; min-width: 0; white-space: nowrap; }
+    #bj-acts .act small { display: block; font-size: 10.5px; font-weight: 400; opacity: .8; overflow: hidden; text-overflow: ellipsis; }
+    #bj-acts.n5 .act:not(.bjchip) { flex: 1 1 0; max-width: 92px; padding: 5px 3px; font-size: 12.5px; }
+    #bj-acts.n5 .act small { font-size: 9.5px; }
+    #bj-acts .act.off { opacity: .45; }
+    #bj-acts .bjchip { border-radius: 50%; width: 42px; height: 42px; min-height: 42px; padding: 0; font-weight: 800; font-size: 12px; border: 3px dashed rgba(255,255,255,0.75); color: #fff; }
+    .bjchip.c10 { background: #1565c0; } .bjchip.c20 { background: #2e7d32; } .bjchip.c50 { background: #c62828; } .bjchip.c100 { background: #222; }
+    #bj-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; }
+    #bj-hands { display: flex; justify-content: center; align-items: flex-end; gap: 10px; padding: 6px 6px calc(8px + env(safe-area-inset-bottom)); flex-shrink: 0; height: calc(var(--ch) + 56px); box-sizing: content-box; }
+    .bjhand { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 3px 4px; border-radius: 10px; border: 2px solid transparent; min-width: 0; }
+    .bjhand.cur { border-color: #ffd54f; background: rgba(255,255,255,0.08); }
+    .bjbet { font-size: 11.5px; font-weight: 800; background: #ffd54f; color: #4e3500; border-radius: 9px; padding: 0 7px; }
+    .bjbet small { font-weight: 600; }
+    .bjtot { font-size: 13px; font-weight: 700; min-height: 1.2em; }
+    .bjempty { align-self: center; text-align: center; font-size: 14px; opacity: .9; }
+    /* deux mains ou plus : des cartes plus petites */
+    #bj-hands.bjtwo .card, #bj-hands.bjmany .card { --w: calc(var(--cw) * 0.82); width: calc(var(--cw) * 0.82); height: calc(var(--ch) * 0.82); }
+    #bj-hands.bjmany { gap: 3px; }
+    #bj-hands.bjmany .card { --w: calc(var(--cw) * 0.66); width: calc(var(--cw) * 0.66); height: calc(var(--ch) * 0.66); }
+    #bj-hands.bjmany .bjcards .card + .card { margin-left: calc(var(--cw) * -0.38); }
+    #bj-hands.bjmany .bjcards { min-height: calc(var(--ch) * 0.66); }
+    /* l'indice et le tableau de la stratégie de base */
+    .bjev td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .bjev tr.best td { font-weight: 800; background: #fff8e1; }
+    .bjchart { border-collapse: collapse; font-size: 11.5px; width: 100%; table-layout: fixed; }
+    .bjchart th, .bjchart td { border: 1px solid #fff; padding: 2px 0; text-align: center !important; }
+    .bjchart th:first-child { width: 22%; text-align: left !important; padding-left: 3px; font-size: 11px; }
+    .bjchart td.kT, .bjkeys .kT { background: #fff; color: #222; }
+    .bjchart td.kR, .bjkeys .kR { background: #ffd54f; color: #4e3500; }
+    .bjchart td.kD, .bjkeys .kD, .bjchart td.kDr, .bjkeys .kDr { background: #66bb6a; color: #fff; font-weight: 800; }
+    .bjchart td.kS, .bjkeys .kS { background: #42a5f5; color: #fff; font-weight: 800; }
+    .bjchart td.kAb, .bjkeys .kAb, .bjchart td.kAbr, .bjkeys .kAbr { background: #bdbdbd; color: #222; }
+    .bjchart td { background: #eee; }
+    .bjkeys { font-size: 12px; line-height: 1.8; }
+    .bjkeys span { display: inline-block; min-width: 22px; text-align: center; border-radius: 4px; font-weight: 800; border: 1px solid #ddd; }
+    .bjsheet td, .bjsheet th { text-align: center; } .bjsheet td:first-child { text-align: left; }
     /* ===================== TRUC, TRUCO ===================== */
     #truc { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
             --cw: 72px; --ch: 104px; --tw: 54px; --th: 78px; }
@@ -3129,6 +3204,21 @@
     <span id="po-me" class="pname t0"></span>
     <div id="po-hand"></div>
 </div>
+<div id="blackjack" hidden>
+    <header>
+        <button class="top-btn" id="bj-menu" title="Menu : la stratégie de base, les donnes, statistiques, écran de départ">☰</button>
+        <span class="title">Blackjack</span>
+        <div id="bj-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="bj-hint" title="Indice">💡</button>
+        <button class="top-btn" id="bj-rules" title="Règles">?</button>
+    </header>
+    <div id="bj-opps" class="bjopps"></div>
+    <div id="bj-dealer"></div>
+    <div id="bj-msg"></div>
+    <div id="bj-acts"></div>
+    <span id="bj-me" class="pname t0"></span>
+    <div id="bj-hands"></div>
+</div>
 <div id="truc" hidden>
     <header>
         <button class="top-btn" id="tc-menu" title="Menu : statistiques, écran de départ">☰</button>
@@ -3499,7 +3589,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.23';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.24';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -3570,7 +3660,7 @@ const RNAME = { A: 'As', '10': '10', R: 'Roi', D: 'Dame', V: 'Valet', '9': '9', 
 // Les jeux apparaissent sur l'écran de départ dans l'ordre de src/ordre.txt.
 // =====================================================================
 // les familles : [nom court, titre, nom sur la pastille, mots pour la recherche]
-const FAMILLES = [['plis', 'Jeux de plis', 'Plis', 'levées atout'], ['bluff', 'Mises et bluff', 'Bluff', 'bluff mises enchères relance pari'], ['defausse', 'Combinaisons et défausse', 'Défausse', 'combinaisons suites rami'],
+const FAMILLES = [['plis', 'Jeux de plis', 'Plis', 'levées atout'], ['bluff', 'Mises et bluff', 'Bluff', 'bluff mises enchères relance pari'], ['casino', 'Contre la banque', 'Casino', 'casino banque vingt-et-un 21 jetons'], ['defausse', 'Combinaisons et défausse', 'Défausse', 'combinaisons suites rami'],
                   ['peche', 'Ramasser sur la table', 'Pêche', 'pêche ramasser'], ['attaque', 'Attaquer et se défendre', 'Attaque', 'attaque défense battre dourak durak idiot'], ['duel', 'À deux', 'À deux', 'deux joueurs'], ['reussite', 'Réussites, seul', 'Réussites', 'patience solitaire seul']];
 const JEUX = {};
 function declareJeu(d) { JEUX[d.id] = d; }
@@ -21416,7 +21506,7 @@ function poNewHand(seed) {
     const heads = live.length === 2;
     const sbp = heads ? PO.dealer : poNextLive(PO.dealer, live), bbp = poNextLive(sbp, live);
     const n = PO.n, S = {
-        phase: 'pre', deck, board: [], hole: Array.from({ length: n }, () => []), inHand: Array(n).fill(false), allin: Array(n).fill(false),
+        phase: 'pre', hist: [], deck, board: [], hole: Array.from({ length: n }, () => []), inHand: Array(n).fill(false), allin: Array(n).fill(false),
         bet: Array(n).fill(0), total: Array(n).fill(0), acted: Array(n).fill(false), reopen: Array(n).fill(true), said: {},
         curBet: 0, lastRaise: bb, raises: 1, limBase: bb, sb, bb, sbp, bbp, toAct: -1, lastAggr: -1, aggr: Array(n).fill(0), pre: Array(n).fill(0), done: false, result: null, startStacks: PO.stacks.slice(),
     };
@@ -21424,6 +21514,7 @@ function poNewHand(seed) {
     live.forEach(p => { S.inHand[p] = true; });
     for (let k = 0; k < 2; k++) for (let i = 1; i <= n; i++) { const p = (PO.dealer + i) % n; if (S.inHand[p]) S.hole[p].push(deck.pop()); }
     poPost(sbp, sb); poPost(bbp, bb);
+    S.hist.push({ p: sbp, st: 'pre', a: 'pb', x: S.total[sbp] }, { p: bbp, st: 'pre', a: 'gb', x: S.total[bbp] });          // les annonces de la donne
     S.curBet = bb; S.lastRaise = bb;                                          // même si la grosse blinde est à tapis plus court, on suit la grosse blinde entière
     S.toAct = heads ? sbp : poNextLive(bbp, live);
     poSkipToActor();
@@ -21468,7 +21559,7 @@ function poOptions(p) {
 function poAct(p, a, to) {
     const S = PO.S;
     if (!S || S.done || S.toAct !== p || PO.over) return { ok: false };
-    const o = poOptions(p), r = { ok: true, p, a };
+    const o = poOptions(p), r = { ok: true, p, a }, st0 = S.phase;
     if (a === 'fold') { S.inHand[p] = false; S.said[p] = 'couché'; }
     else if (a === 'check') { if (!o.canCheck) return { ok: false }; S.said[p] = 'parole'; }
     else if (a === 'call') {
@@ -21502,6 +21593,7 @@ function poAct(p, a, to) {
         }
     } else return { ok: false };
     S.acted[p] = true; S.reopen[p] = false;
+    (S.hist = S.hist || []).push({ p, st: st0, a: r.a, x: r.amount, to: r.to, allin: !!r.allin, bet: !!r.bet });
     if (a !== 'fold' && S.phase === 'pre' && r.a === 'call') S.pre[p] = Math.max(S.pre[p], 0.5);
     // un seul joueur reste : il gagne tout sans montrer ses cartes
     if (poInHand().length === 1) { poFinish(true); r.end = true; return r; }
@@ -21801,8 +21893,8 @@ function poRender() {
                 (o.canRaise ? (o.limit ? `<button class="act" data-po="to${o.minTo}">${S.curBet ? 'Relancer' : 'Miser'} ${o.minTo - S.curBet}<small>à ${o.minTo}</small></button>` : `<button class="act" data-po="raise">${S.curBet ? 'Relancer' : 'Miser'}…<small>« ${S.curBet ? 'raise' : 'bet'} »</small></button>`) : '') +
                 (o.canCheck ? `<button class="act" data-po="fold">Se coucher</button>` : '');
         }
-    } else if (S.done && !PO.over && !PO.busy) acts.innerHTML = `<button class="act go" data-po="next">Donne suivante</button>`;
-    else if (S.done && PO.over) acts.innerHTML = `<button class="act go" data-po="final">Voir le résultat</button>`;
+    } else if (S.done && !PO.over && !PO.busy) acts.innerHTML = `<button class="act" data-po="jeux">👀 Jeux et annonces</button><button class="act go" data-po="next">Donne suivante</button>`;
+    else if (S.done && PO.over) acts.innerHTML = `<button class="act" data-po="jeux">👀 Jeux et annonces</button><button class="act go" data-po="final">Voir le résultat</button>`;
     $('po-hint').disabled = !can;
     // ta main
     const h = $('po-hand');
@@ -21878,24 +21970,46 @@ function poEndHand() {
         `${R.pots.length > 1 ? (i ? `Pot séparé ${i} (${P.amt})` : `Pot principal (${P.amt})`) : `Le pot (${P.amt})`} : ${P.winners.map(p => p === 0 ? 'toi' : poName(p)).join(' et ')}${P.winners.length > 1 ? ' (partagé)' : ''}, ${R.hands[P.winners[0]].name}.`).join(' '));
     poRender();
     if (TEST && TEST.poBots) { hook('onPokerDonne', R, PO); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (PO.over) poNewPartie(); else poNewHand0(); } }, 0); return; }
-    if (!R.fold) setTimeout(poShowdown, TEST && !TEST.realtime ? 0 : 900);
+    // la table reste visible : les cartes montrées, le tableau, qui gagne ; le détail avec « 👀 Jeux et annonces » (retour du 24/12)
 }
-// l'abattage : les mains de chacun, et qui gagne quoi
-function poShowdown() {
-    const S = PO.S, R = S.result;
-    if (!R || R.fold) return;
-    const rows = [...Array(PO.n).keys()].filter(p => R.hands[p]).sort((a, b) => R.hands[b].v - R.hands[a].v).map(p => {
-        return `<tr><td>${p === 0 ? 'Toi' : poName(p)}</td><td style="text-align:left">${S.hole[p].map(poMini).join('')} <small>${R.hands[p].name}</small></td><td>${R.won[p] ? '<b>+' + R.won[p] + '</b>' : ''}</td></tr>`;
+// « 👀 Jeux et annonces » : le tableau, les cartes de chacun (même de ceux qui se sont couchés), les mains, les gains, et toutes les annonces
+const PO_ST_NAME = { pre: 'Avant le flop', flop: 'Au flop', turn: 'Au turn', river: 'À la river' };
+function poAnnonce(h) {
+    const t = h.p === 0, who = t ? 'toi' : poName(h.p);
+    if (h.a === 'pb') return `${who} : petite blinde ${h.x}`;
+    if (h.a === 'gb') return `${who} : grosse blinde ${h.x}`;
+    if (h.a === 'fold') return `${who} : se couche`;
+    if (h.a === 'check') return `${who} : parole`;
+    if (h.a === 'call') return `${who} : suit ${h.x}${h.allin ? ' (tapis)' : ''}`;
+    return `${who} : ${h.bet ? 'mise' : 'relance à'} ${h.to}${h.allin ? ' (tapis)' : ''}`;
+}
+function poJeux() {
+    const S = PO.S, R = S && S.result;
+    if (!R) return;
+    const names = p => (p === 0 ? 'Toi' : poName(p)), dealt = [...Array(PO.n).keys()].filter(p => S.hole[p].length);
+    // les cartes du tableau qui font la main gagnante, surlignées
+    const win = new Set(R.fold ? [] : Object.keys(R.hands).filter(k => R.won[k] > 0).flatMap(k => R.hands[k].five));
+    const bd = `<div class="pojboard">${S.board.length ? S.board.map(c => rmCardEl(c, win.has(c.id) ? 'pobest' : '').outerHTML).join('') : '<small>pas de cartes communes : la donne s\'est arrêtée avant le flop</small>'}</div>`;
+    const rows = dealt.map(p => {
+        const shown = !R.fold && R.hands[p], v = S.board.length >= 3 ? poBest(S.hole[p].concat(S.board)).v : null;
+        const what = shown ? `<b>${R.hands[p].name}</b>` : `${S.inHand[p] ? 'pas montrées' : 'couché'}${v !== null ? ` <small>(${poHandName(v)})</small>` : ''}`;
+        const d = R.delta[p];
+        return `<tr><td>${names(p)}${PO.dealer === p ? ' <span class="potag d">D</span>' : ''}</td><td style="text-align:left">${S.hole[p].map(poMini).join('')} ${what}</td><td>${d > 0 ? '<b>+' + d + '</b>' : d < 0 ? '−' + (-d) : '0'}</td></tr>`;
     }).join('');
-    const nm = p => p === 0 ? 'toi' : poName(p);
-    const pots = R.pots.length > 1 ? `<p><small>${R.pots.map((P, i) => P.back ? `${P.amt} rendus à ${nm(P.winners[0])} : la mise que personne n'a pu suivre` :
-        `${i ? 'Pot séparé ' + i : 'Pot principal'} : ${P.amt}, entre ${P.elig.map(nm).join(', ')} → ${P.winners.map(nm).join(' et ')}`).join('<br>')}</small></p>` : '';
-    modal(`<div class="endgame"><h3>${R.won[0] ? (R.won[0] >= poPot() ? 'Tu gagnes le pot !' : 'Tu gagnes une part du pot') : 'L\'abattage'}</h3><p>Le tableau : ${R.board.map(poMini).join(' ')}</p>
-        <table class="sheet pores"><tr><th></th><th style="text-align:left">Cartes et main</th><th>Gagne</th></tr>${rows}</table>${pots}
+    const hist = S.hist || [];
+    const ann = ['pre', 'flop', 'turn', 'river'].map((st, k) => {
+        const L = hist.filter(h => h.st === st);
+        if (!L.length) return '';
+        const cards = st === 'flop' ? S.board.slice(0, 3) : st === 'turn' ? S.board.slice(3, 4) : st === 'river' ? S.board.slice(4, 5) : [];
+        return `<p class="poann"><b>${PO_ST_NAME[st]}</b>${cards.length ? ' ' + cards.map(poMini).join('') : ''} : ${L.map(poAnnonce).join(' · ')}</p>`;
+    }).join('');
+    const pots = R.pots.length > 1 ? `<p><small>${R.pots.map((P, i) => P.back ? `${P.amt} rendus à ${names(P.winners[0]).toLowerCase()} : la mise que personne n'a pu suivre` : `${i ? 'Pot séparé ' + i : 'Pot principal'} : ${P.amt}, entre ${P.elig.map(names).join(', ')} → ${P.winners.map(names).join(' et ')}`).join('<br>')}</small></p>` : '';
+    const titre = R.fold ? 'Tout le monde s\'est couché' : R.won[0] ? (R.won[0] >= poPot() ? 'Tu gagnes le pot !' : 'Tu gagnes une part du pot') : 'L\'abattage';
+    modal(`<div class="endgame"><h3>${titre}</h3>${bd}<table class="sheet pores"><tr><th></th><th style="text-align:left">Cartes et main</th><th>Gain</th></tr>${rows}</table>${pots}
+        <h4>Les annonces</h4>${ann}<p><small>Les cartes de ceux qui se sont couchés ne se montrent pas à une vraie table : elles sont là pour apprendre (et voir les bluffs).</small></p>
         <div class="next">${PO.over ? 'La partie est finie.' : `Tes jetons : ${PO.stacks[0]}.`}</div></div>`,
-        [{ label: PO.over ? 'Voir le résultat' : 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        [{ label: PO.over ? 'Voir le résultat' : 'Donne suivante', value: 'next' }, { label: 'Fermer', value: 'close', sec: true }], 2).then(v => {
         if (v === 'next') poNext();
-        else { poSave(); location.reload(); }
     });
 }
 function poNext() { if (PO.over) poShowFinal(); else poNewHand0(); }
@@ -22031,6 +22145,7 @@ $('po-acts').addEventListener('click', e => { const b = e.target.closest('button
     else if (k === 'back') { PO.raising = false; poRender(); }
     else if (k && k.startsWith('to')) { const to = +k.slice(2), o = poOptions(0); poHuman(to >= o.allinTo ? 'allin' : 'raise', to); }
     else if (k === 'next') poNewHand0();
+    else if (k === 'jeux') poJeux();
     else if (k === 'final') poShowFinal(); });
 $('po-hint').addEventListener('click', poHint);
 $('po-rules').addEventListener('click', () => showHelp(poRulesHTML()));
@@ -22071,6 +22186,853 @@ declareJeu({
     lancer: o => poStart({ nai: o.poN, struct: o.poStruct, blinds: o.poBlinds }),
     regles: o => avecTemp(PO, { n: o.poN + 1, struct: o.poStruct, blindsUp: o.poBlinds !== 'fixe' }, poRulesHTML),
     test: T => poStart({ nai: T.n || 3, struct: T.struct || 'nl', blinds: T.blinds || 'tournoi' }),
+});
+// =====================================================================
+// BLACKJACK (le « 21 », États-Unis) — règles de Pagat (pagat.com/banking/blackjack.html) et règles de casino courantes.
+// Toi (et 0 à 3 ordinateurs assis à la table) contre la banque. Un sabot de 1 à 8 jeux de 52 cartes ; une carte de coupe aux trois quarts.
+// Les cartes valent leur chiffre, les figures 10, l'As 1 ou 11 (une main « souple » compte un As pour 11).
+// Chacun mise, reçoit 2 cartes visibles ; la banque une visible et une cachée (à l'américaine ; à l'européenne, sa 2e carte vient à la fin).
+// As visible : on propose l'« assurance » (la moitié de la mise, payée 2 pour 1 si la banque a un blackjack). As ou figure visible : la banque
+// regarde sa carte cachée ; avec un blackjack, elle gagne tout de suite (sauf contre un autre blackjack : égalité).
+// Le blackjack (As + 10 ou figure, en 2 cartes) est payé 3 pour 2. Chacun joue ses mains : tirer, rester, doubler (une seule carte de plus, la
+// mise doublée), séparer une paire (2 mains, jusqu'à 4 ; les As séparés reçoivent une seule carte ; 21 après séparation n'est pas un blackjack),
+// abandonner (réglage : on récupère la moitié de la mise, avant de jouer). La banque tire jusqu'à 16 et reste à 17 (réglage : elle tire sur 17 souple).
+// Plus près de 21 que la banque gagne 1 pour 1 ; égalité : on reprend sa mise ; plus de 21 : perdu, même si la banque saute ensuite.
+// =====================================================================
+const BJ = {
+    active: false, seats: [], decks: 6, rules: {}, shoe: [], discard: [], rc: 0, S: null, round: 0, over: false, busy: false, aiRunning: false,
+    gen: 0, log: [], errs: [], lastBet: 20, bet: 20, history: [], count: false, start: 1000, cut: 78,
+};
+const BJ_MIN = 10, BJ_MAX = 500, BJ_CHIPS = [10, 20, 50, 100];
+const BJ_TENS = ['10', 'V', 'D', 'R'];
+const BJ_RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R'];
+const bjV = c => (c.r === 'A' ? 1 : BJ_TENS.includes(c.r) ? 10 : +c.r);           // 1 (As) … 10
+const bjIsHuman = s => s === 0 && !(TEST && TEST.bjBots);
+const bjName = s => (s === 0 ? (pname0(0) || 'Toi') : aiNm(s, 'Ordi ' + s));
+const bjSpeed = () => ({ lente: 1100, normale: 750, rapide: 300 })[OPT.speed] || 750;
+const bjWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+// les tempéraments des ordinateurs : la stratégie de base ; « prudent » ne risque jamais de sauter ; « compteur » compte les cartes (Hi-Lo)
+const BJ_KINDS = { base: 'stratège', prudent: 'prudent', compteur: 'compteur' };
+const BJ_KIND_TXT = { base: 'joue la « stratégie de base »', prudent: 'ne tire jamais à 12 ou plus', compteur: 'compte les cartes et mise plus quand le sabot est riche en 10 et en As' };
+
+// ================= Le total d'une main =================
+function bjTotal(cards) {
+    let h = 0, a = false;
+    for (const c of cards) { const v = bjV(c); h += v; if (v === 1) a = true; }
+    const soft = a && h + 10 <= 21;
+    return { t: soft ? h + 10 : h, soft, hard: h };
+}
+const bjTxt = cards => { const T = bjTotal(cards); return T.soft && T.t < 21 ? `${T.t - 10} ou ${T.t}` : String(T.t); };
+const bjNatural = H => H.cards.length === 2 && !H.split && bjTotal(H.cards).t === 21;
+
+// ================= Le sabot =================
+function bjNewShoe(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random, shoe = [];
+    for (let d = 0; d < BJ.decks; d++) for (const s of SUITS) for (const r of BJ_RANKS) shoe.push({ s, r, id: r + s + d });
+    for (let i = shoe.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [shoe[i], shoe[j]] = [shoe[j], shoe[i]]; }
+    BJ.shoe = shoe; BJ.discard = []; BJ.rc = 0; BJ.shuffles = (BJ.shuffles || 0) + 1;
+    // la carte de coupe : quand il reste moins d'un quart du sabot, on remélange avant la donne suivante
+    BJ.cut = Math.round(shoe.length * 0.25);
+}
+// le compte « Hi-Lo » : +1 pour 2 à 6, 0 pour 7 à 9, −1 pour 10, figures et As (compté quand la carte est vue)
+const bjHiLo = c => { const v = bjV(c); return v >= 2 && v <= 6 ? 1 : v === 1 || v === 10 ? -1 : 0; };
+function bjSee(c) { BJ.rc += bjHiLo(c); }
+function bjDraw(seen = true) {
+    const S = BJ.S;
+    if (!BJ.shoe.length) {                                                   // sabot vide en pleine donne : on remélange les cartes déjà jouées
+        const rnd = Math.random, d = BJ.discard;
+        for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+        BJ.shoe = d; BJ.discard = []; if (S) S.reshuffledMid = true;
+        // le compte repart des cartes encore sur la table (elles ne sont pas dans le nouveau sabot)
+        BJ.rc = S ? S.hands.flatMap(H => H.cards).concat(S.dealer.cards.filter((c, i) => !(i === 1 && S.dealer.hole))).reduce((a, c) => a + bjHiLo(c), 0) : 0;
+    }
+    const c = BJ.shoe.pop();
+    if (seen) bjSee(c);
+    return c;
+}
+const bjDecksLeft = () => Math.max(0.5, Math.round((BJ.shoe.length / 52) * 2) / 2);
+const bjTrue = () => BJ.rc / bjDecksLeft();
+
+// ================= La donne =================
+// l'ordre de jeu : les ordinateurs (de la gauche de la banque), puis toi
+const bjOrder = () => [...Array(BJ.seats.length).keys()].slice(1).concat([0]);
+function bjNewRound(bets, seed) {
+    if (BJ.shoe.length < BJ.cut || !BJ.shoe.length) { bjNewShoe(seed); BJ.newShoe = true; } else BJ.newShoe = false;
+    BJ.round++;
+    const n = BJ.seats.length, S = {
+        phase: 'deal', dealer: { cards: [], hole: false }, hands: [], cur: -1, bets: Array(n).fill(0), ins: Array(n).fill(0), insDone: Array(n).fill(false),
+        start: BJ.seats.map(x => x.stack), done: false, result: null, log: [],
+    };
+    BJ.S = S;
+    for (const s of bjOrder()) {
+        const b = bets[s] || 0;
+        if (!b || BJ.seats[s].out) continue;
+        BJ.seats[s].stack -= b; S.bets[s] = b;
+        S.hands.push({ seat: s, cards: [], bet: b, split: false, aces: false, dbl: false, done: false, bust: false, sur: false, nat: false, res: '', net: 0 });
+    }
+    // deux tours : une carte à chacun, puis à la banque (visible) ; encore une à chacun, puis la carte cachée de la banque (à l'américaine)
+    for (let k = 0; k < 2; k++) {
+        for (const H of S.hands) H.cards.push(bjDraw());
+        if (k === 0) S.dealer.cards.push(bjDraw());
+        else if (BJ.rules.peek) { S.dealer.cards.push(bjDraw(false)); S.dealer.hole = true; }
+    }
+    for (const H of S.hands) if (bjNatural(H)) H.nat = true;
+    const up = bjV(S.dealer.cards[0]);
+    if (up === 1 && S.hands.length) { S.phase = 'ins'; S.insTurn = bjNextIns(-1); return S; }
+    bjAfterIns();
+    return S;
+}
+// l'assurance : chacun à son tour (dans l'ordre de jeu), seulement s'il peut payer la moitié de sa mise
+function bjNextIns(prev) {
+    const S = BJ.S, ord = bjOrder().filter(s => S.bets[s]);
+    for (let i = prev < 0 ? 0 : ord.indexOf(prev) + 1; i < ord.length; i++) { const s = ord[i]; if (!S.insDone[s]) return s; }
+    return -1;
+}
+function bjInsurance(s, take) {
+    const S = BJ.S;
+    if (!S || S.phase !== 'ins' || S.insTurn !== s) return { ok: false };
+    const amt = S.bets[s] / 2;
+    if (take && BJ.seats[s].stack < amt) return { ok: false, why: 'Pas assez de jetons pour l\'assurance.' };
+    if (take) { BJ.seats[s].stack -= amt; S.ins[s] = amt; }
+    S.insDone[s] = true;
+    S.insTurn = bjNextIns(s);
+    const r = { ok: true, s, take, amt };
+    if (S.insTurn < 0) { r.after = bjAfterIns(); }
+    return r;
+}
+// après l'assurance : la banque regarde sa carte cachée (As ou figure visible) ; puis les blackjacks sont payés
+function bjAfterIns() {
+    const S = BJ.S, d = S.dealer, up = bjV(d.cards[0]), r = {};
+    if (BJ.rules.peek && (up === 1 || up === 10)) {
+        r.peek = true;
+        if (bjTotal(d.cards).t === 21) { r.dealerBJ = true; bjReveal(); bjSettle(); return r; }
+    }
+    // l'assurance est perdue (la banque n'a pas de blackjack) ; à l'européenne, on le saura à la fin
+    if (BJ.rules.peek) for (let s = 0; s < BJ.seats.length; s++) if (S.ins[s]) { S.insLost = true; }
+    for (const H of S.hands) if (H.nat && (BJ.rules.peek || (up !== 1 && up !== 10))) { H.done = true; H.res = 'bj'; const g = H.bet * BJ.rules.bjPay; H.net = g; BJ.seats[H.seat].stack += H.bet + g; }
+    else if (H.nat) H.done = true;                                         // à l'européenne, contre un As ou une figure : on attend la 2e carte de la banque
+    S.phase = 'play';
+    S.cur = bjNextHand(-1);
+    if (S.cur < 0) r.dealer = true;
+    return r;
+}
+function bjNextHand(i) {
+    const S = BJ.S;
+    for (let k = i + 1; k < S.hands.length; k++) {
+        const H = S.hands[k];
+        if (H.done) continue;
+        // une main séparée reçoit sa deuxième carte quand vient son tour
+        if (H.cards.length === 1) {
+            H.cards.push(bjDraw());
+            if (H.aces || bjTotal(H.cards).t === 21) { H.done = true; continue; }
+        }
+        if (bjTotal(H.cards).t === 21) { H.done = true; continue; }
+        return k;
+    }
+    return -1;
+}
+// ce qu'une main peut faire, et pourquoi pas (pour l'expliquer)
+function bjOptions(i) {
+    const S = BJ.S, H = S && S.hands[i], R = BJ.rules;
+    const o = { hit: false, stand: false, double: false, split: false, surrender: false, why: {} };
+    if (!H || S.phase !== 'play' || S.cur !== i || H.done) return o;
+    const st = BJ.seats[H.seat].stack, two = H.cards.length === 2, T = bjTotal(H.cards);
+    o.hit = o.stand = true;
+    // doubler
+    if (!two) o.why.double = 'On ne double qu\'avec ses deux premières cartes.';
+    else if (H.split && !R.das) o.why.double = 'Pas de doublement après une séparation (réglage de la table).';
+    else if (R.dbl === '9-11' && !(T.t >= 9 && T.t <= 11)) o.why.double = 'À cette table, on double seulement avec 9, 10 ou 11.';
+    else if (R.dbl === '10-11' && !(T.t >= 10 && T.t <= 11)) o.why.double = 'À cette table, on double seulement avec 10 ou 11.';
+    else if (st < H.bet) o.why.double = `Il faut ${H.bet} jetons de plus pour doubler.`;
+    else o.double = true;
+    // séparer
+    const nh = S.hands.filter(x => x.seat === H.seat).length;
+    if (!two || bjV(H.cards[0]) !== bjV(H.cards[1])) o.why.split = 'On sépare seulement deux cartes de même valeur (deux 8, un Roi et un 10…).';
+    else if (nh >= R.maxHands) o.why.split = `${R.maxHands} mains au plus.`;
+    else if (st < H.bet) o.why.split = `Il faut ${H.bet} jetons de plus pour séparer.`;
+    else o.split = true;
+    // abandonner
+    if (!R.surrender) o.why.surrender = 'Pas d\'abandon à cette table (réglage).';
+    else if (!R.peek) o.why.surrender = 'Pas d\'abandon dans le jeu à l\'européenne.';
+    else if (!two || H.split) o.why.surrender = 'On abandonne seulement tout de suite, avec ses deux premières cartes.';
+    else o.surrender = true;
+    return o;
+}
+// un coup : 'hit' | 'stand' | 'double' | 'split' | 'surrender'
+function bjAct(i, a) {
+    const S = BJ.S, H = S && S.hands[i], o = bjOptions(i);
+    if (!H || !o[a]) return { ok: false, why: o.why[a] || '' };
+    const r = { ok: true, i, seat: H.seat, a };
+    const seat = BJ.seats[H.seat];
+    if (a === 'hit') {
+        const c = bjDraw(); H.cards.push(c); r.card = c;
+        const t = bjTotal(H.cards).t;
+        if (t > 21) { H.bust = true; H.done = true; H.res = 'lose'; H.net = -H.bet; r.bust = true; }
+        else if (t === 21) { H.done = true; r.auto21 = true; }
+    } else if (a === 'stand') H.done = true;
+    else if (a === 'double') {
+        seat.stack -= H.bet; H.bet *= 2; H.dbl = true;
+        const c = bjDraw(); H.cards.push(c); r.card = c; H.done = true;
+        if (bjTotal(H.cards).t > 21) { H.bust = true; H.res = 'lose'; H.net = -H.bet; r.bust = true; }
+    } else if (a === 'split') {
+        seat.stack -= H.bet;
+        const aces = bjV(H.cards[0]) === 1, c2 = H.cards.pop();
+        const N = { seat: H.seat, cards: [c2], bet: H.bet, split: true, aces, dbl: false, done: false, bust: false, sur: false, nat: false, res: '', net: 0 };
+        H.split = true; H.aces = aces;
+        S.hands.splice(i + 1, 0, N);
+        // la première main reçoit tout de suite sa deuxième carte
+        const c = bjDraw(); H.cards.push(c); r.card = c;
+        if (aces || bjTotal(H.cards).t === 21) H.done = true;
+    } else if (a === 'surrender') {
+        H.sur = true; H.done = true; H.res = 'sur'; H.net = -H.bet / 2; seat.stack += H.bet / 2;
+    }
+    if (H.done) {
+        S.cur = bjNextHand(i);
+        r.next = S.cur;
+        if (S.cur < 0) r.dealer = true;
+    }
+    return r;
+}
+// la banque : elle retourne sa carte cachée (ou tire la 2e, à l'européenne), puis tire jusqu'à 17
+function bjReveal() {
+    const d = BJ.S.dealer;
+    if (d.hole) { d.hole = false; bjSee(d.cards[1]); }
+}
+// les mains qui attendent la banque (un blackjack à l'européenne n'attend que sa 2e carte)
+const bjLive = (nat = true) => BJ.S.hands.some(H => !H.res && (nat || !H.nat));
+function bjDealerStep() {
+    const S = BJ.S, d = S.dealer;
+    S.phase = 'dealer';
+    if (d.hole) { bjReveal(); return { reveal: d.cards[1] }; }
+    if (d.cards.length === 1) { if (!bjLive()) return null; const c = bjDraw(); d.cards.push(c); return { card: c, second: true }; }
+    if (d.cards.length === 2 && bjTotal(d.cards).t === 21) return null;    // blackjack de la banque (à l'européenne)
+    // personne n'attend la banque : elle ne tire pas
+    if (!bjLive(false)) return null;
+    const T = bjTotal(d.cards);
+    if (T.t < 17 || (T.t === 17 && T.soft && BJ.rules.h17)) { const c = bjDraw(); d.cards.push(c); return { card: c }; }
+    return null;
+}
+// les comptes de la donne
+function bjSettle() {
+    const S = BJ.S, d = S.dealer, D = bjTotal(d.cards), dBJ = d.cards.length === 2 && D.t === 21, R = BJ.rules;
+    if (d.hole) bjReveal();
+    for (const H of S.hands) {
+        if (H.res) continue;                                                 // déjà réglée (sautée, abandon, blackjack payé)
+        const seat = BJ.seats[H.seat], P = bjTotal(H.cards);
+        if (dBJ) {
+            if (H.nat) { H.res = 'push'; H.net = 0; seat.stack += H.bet; }
+            else { H.res = 'lose'; H.net = -H.bet; }                         // à l'européenne : doublements et séparations perdus aussi
+        } else if (H.nat) { H.res = 'bj'; const g = H.bet * R.bjPay; H.net = g; seat.stack += H.bet + g; }
+        else if (D.t > 21 || P.t > D.t) { H.res = 'win'; H.net = H.bet; seat.stack += 2 * H.bet; }
+        else if (P.t === D.t) { H.res = 'push'; H.net = 0; seat.stack += H.bet; }
+        else { H.res = 'lose'; H.net = -H.bet; }
+    }
+    // l'assurance : payée 2 pour 1 si la banque a un blackjack
+    const ins = Array(BJ.seats.length).fill(0);
+    for (let s = 0; s < BJ.seats.length; s++) if (S.ins[s]) { if (dBJ) { BJ.seats[s].stack += 3 * S.ins[s]; ins[s] = 2 * S.ins[s]; } else ins[s] = -S.ins[s]; }
+    for (const c of d.cards) BJ.discard.push(c);
+    for (const H of S.hands) for (const c of H.cards) BJ.discard.push(c);
+    S.phase = 'end'; S.done = true; S.cur = -1;
+    const delta = BJ.seats.map((x, s) => x.stack - S.start[s]);
+    S.result = { dealer: D.t, dealerBJ: dBJ, dealerBust: D.t > 21, ins, delta };
+    // les ordinateurs sans jetons quittent la table ; toi sans jetons : la partie est finie
+    BJ.seats.forEach((x, s) => { if (s && !x.out && x.stack < BJ_MIN) x.out = true; });
+    BJ.over = BJ.seats[0].stack < BJ_MIN;
+    BJ.history.push({ round: BJ.round, delta: delta.slice(), dealer: dBJ ? 'blackjack' : D.t > 21 ? 'saute' : D.t, mine: S.hands.filter(H => H.seat === 0).map(H => H.res) });
+    if (BJ.history.length > 60) BJ.history.shift();
+    BJ.gen++;
+    if (!(TEST && TEST.bjBots)) bjStat(st => {
+        const my = S.hands.filter(H => H.seat === 0);
+        if (!my.length) return;
+        st.donnes++;
+        for (const H of my) { st.mains++; if (H.res === 'win' || H.res === 'bj') st.gagnees++; else if (H.res === 'push') st.egales++; else st.perdues++; if (H.res === 'bj') st.bj++; if (H.dbl) st.doubles++; }
+        st.solde += delta[0]; st.max = Math.max(st.max || 0, BJ.seats[0].stack);
+        if (BJ.over) st.parties++;
+    });
+    bjSave();
+    return S.result;
+}
+
+// ================= Les calculs : l'espérance de chaque coup =================
+// Les cartes inconnues sont tirées avec les proportions d'un paquet (sans le retirer à chaque carte : l'erreur est minime).
+// counts[v] : le nombre de cartes de valeur v (1 = As … 10) ; P[v] : la proportion.
+function bjCounts(decks, minus = []) {
+    const c = Array(11).fill(0);
+    for (let v = 1; v <= 9; v++) c[v] = 4 * decks;
+    c[10] = 16 * decks;
+    for (const x of minus) c[bjV(x)] = Math.max(0, c[bjV(x)] - 1);
+    return c;
+}
+function bjProbs(c) { const n = c.reduce((a, b) => a + b, 0); return c.map(x => x / n); }
+// la banque : la probabilité de chacun de ses totaux finaux (17 à 21, sautée, blackjack) à partir de sa carte visible
+function bjDealerDist(up, P, R, noBJ) {
+    const memo = new Map();
+    const rec = (h, ace, n) => {
+        const key = h * 8 + (ace ? 4 : 0) + Math.min(n, 3);
+        if (memo.has(key)) return memo.get(key);
+        const soft = ace && h + 10 <= 21, t = soft ? h + 10 : h;
+        let out;
+        if (n === 2 && t === 21) out = { bj: 1 };
+        else if (t > 21) out = { bust: 1 };
+        else if (t >= 17 && !(t === 17 && soft && R.h17)) out = { [t]: 1 };
+        else {
+            out = {};
+            let q = P;
+            if (n === 1 && noBJ) {                                            // la banque a regardé : sa carte cachée ne fait pas de blackjack
+                q = P.slice();
+                if (up === 1) q[10] = 0; else if (up === 10) q[1] = 0;
+                const z = q.reduce((a, b) => a + b, 0); q = q.map(x => x / z);
+            }
+            for (let v = 1; v <= 10; v++) if (q[v] > 0) {
+                const sub = rec(h + v, ace || v === 1, n + 1);
+                for (const k in sub) out[k] = (out[k] || 0) + q[v] * sub[k];
+            }
+        }
+        memo.set(key, out);
+        return out;
+    };
+    const r = rec(up, up === 1, 1), D = { 17: 0, 18: 0, 19: 0, 20: 0, 21: 0, bust: 0, bj: 0 };
+    for (const k in r) D[k] += r[k];
+    return D;
+}
+// l'espérance (en mises) de chaque coup possible pour une main ; les coups non permis sont absents
+function bjEV(cards, up, P, R, allow) {
+    const peek = R.peek, D = bjDealerDist(up, P, R, peek);
+    const stand = t => {
+        if (t > 21) return -1;
+        let e = D.bust - D.bj;
+        for (let d = 17; d <= 21; d++) e += d < t ? D[d] : d > t ? -D[d] : 0;
+        return e;
+    };
+    const memo = new Map();
+    const hit = (h, ace) => {                                                  // tirer une carte, puis jouer au mieux (rester ou tirer encore)
+        const key = h * 2 + (ace ? 1 : 0);
+        if (memo.has(key)) return memo.get(key);
+        let e = 0;
+        for (let v = 1; v <= 10; v++) {
+            const nh = h + v, na = ace || v === 1, t = na && nh + 10 <= 21 ? nh + 10 : nh;
+            e += P[v] * (t > 21 ? -1 : Math.max(stand(t), hit(nh, na)));
+        }
+        memo.set(key, e);
+        return e;
+    };
+    const dbl = (h, ace) => { let e = 0; for (let v = 1; v <= 10; v++) { const nh = h + v, na = ace || v === 1, t = na && nh + 10 <= 21 ? nh + 10 : nh; e += P[v] * stand(t); } return 2 * e; };
+    let h = 0, ace = false;
+    for (const c of cards) { const v = bjV(c); h += v; if (v === 1) ace = true; }
+    const t = ace && h + 10 <= 21 ? h + 10 : h;
+    const E = { stand: stand(t), hit: hit(h, ace) };
+    if (allow.double) E.double = dbl(h, ace);
+    if (allow.surrender) E.surrender = -0.5;
+    if (allow.split) {
+        const v = bjV(cards[0]);
+        let e = 0;
+        for (let w = 1; w <= 10; w++) {                                      // chaque main : la 2e carte, puis jouer au mieux (doubler si permis)
+            const nh = v + w, na = v === 1 || w === 1, tt = na && nh + 10 <= 21 ? nh + 10 : nh;
+            if (v === 1) e += P[w] * stand(tt);                              // les As séparés : une seule carte
+            else e += P[w] * Math.max(stand(tt), hit(nh, na), R.das ? dbl(nh, na) : -9);
+        }
+        E.split = 2 * e;
+    }
+    return E;
+}
+const BJ_ORDRE = ['surrender', 'split', 'double', 'hit', 'stand'];
+function bjBest(E) { let best = 'stand'; for (const a of BJ_ORDRE) if (E[a] !== undefined && E[a] > E[best] + 1e-9) best = a; return best; }
+// la stratégie de base pour une main : le sabot plein, moins tes cartes et la carte de la banque
+const BJ_CACHE = new Map();
+function bjAdvice(i, live) {
+    const S = BJ.S, H = S.hands[i], o = bjOptions(i), up = S.dealer.cards[0];
+    // la stratégie de base ne dépend que des valeurs des cartes, de la carte de la banque, des règles et des coups permis : on la garde en mémoire
+    const key = !live && [BJ.decks, JSON.stringify(BJ.rules), H.cards.map(bjV).sort((a, b) => a - b).join(','), bjV(up), o.double, o.split, o.surrender, H.split].join('|');
+    if (key && BJ_CACHE.has(key)) return Object.assign({ o }, BJ_CACHE.get(key));
+    const c = live ? bjUnknownCounts() : bjCounts(BJ.decks, H.cards.concat([up]));
+    const E = bjEV(H.cards, bjV(up), bjProbs(c), BJ.rules, o), A = { E, best: bjBest(E) };
+    if (key) { if (BJ_CACHE.size > 5000) BJ_CACHE.clear(); BJ_CACHE.set(key, A); }
+    return Object.assign({ o }, A);
+}
+// les cartes inconnues pour quelqu'un à la table : le sabot et la carte cachée de la banque
+function bjUnknownCounts() {
+    const c = Array(11).fill(0);
+    for (const x of BJ.shoe) c[bjV(x)]++;
+    const d = BJ.S && BJ.S.dealer;
+    if (d && d.hole) c[bjV(d.cards[1])]++;
+    return c;
+}
+
+// ================= Le tableau de la stratégie de base (pour les règles choisies) =================
+// T tirer, R rester, D doubler (sinon tirer), Dr doubler (sinon rester), S séparer, Ab abandonner (sinon tirer)
+function bjChart(R, decks) {
+    const ups = [2, 3, 4, 5, 6, 7, 8, 9, 10, 1], card = v => ({ r: v === 1 ? 'A' : v === 10 ? '10' : String(v), s: 'S' });
+    const hardPair = { 5: [3, 2], 6: [4, 2], 7: [4, 3], 8: [5, 3], 9: [5, 4], 10: [6, 4], 11: [6, 5] };
+    const code = (cards, up, allow) => {
+        const P = bjProbs(bjCounts(decks, cards.concat([card(up)])));
+        const E = bjEV(cards, up, P, R, allow), b = bjBest(E);
+        if (b === 'double') return E.hit >= E.stand ? 'D' : 'Dr';
+        if (b === 'surrender') return E.hit >= E.stand ? 'Ab' : 'Abr';
+        return { split: 'S', hit: 'T', stand: 'R' }[b];
+    };
+    const dOK = t => R.dbl === 'any' || (R.dbl === '9-11' ? t >= 9 && t <= 11 : t >= 10 && t <= 11);
+    const rows = { hard: [], soft: [], pairs: [] };
+    for (let t = 8; t <= 17; t++) {
+        const cards = (hardPair[t] || [10, t - 10]).map(card);
+        rows.hard.push({ label: t === 8 ? '8 et moins' : t === 17 ? '17 et plus' : String(t), cells: ups.map(u => code(cards, u, { double: dOK(t), surrender: R.surrender })) });
+    }
+    for (let x = 2; x <= 9; x++) rows.soft.push({ label: `A,${x}`, cells: ups.map(u => code([card(1), card(x)], u, { double: dOK(11 + x), surrender: R.surrender })) });
+    for (const x of [2, 3, 4, 5, 6, 7, 8, 9, 10, 1]) rows.pairs.push({ label: x === 1 ? 'A,A' : x === 10 ? '10,10' : `${x},${x}`, cells: ups.map(u => code([card(x), card(x)], u, { double: dOK(x === 1 ? 12 : 2 * x), split: true, surrender: R.surrender })) });
+    return rows;
+}
+
+// ================= Les ordinateurs =================
+function bjAiBet(s) {
+    const x = BJ.seats[s], st = x.stack;
+    let b;
+    if (x.kind === 'compteur') { const tc = bjTrue(); b = tc >= 5 ? 80 : tc >= 4 ? 60 : tc >= 3 ? 40 : tc >= 2 ? 20 : 10; }
+    else if (x.kind === 'prudent') b = 10;
+    else b = x.habit || 20;
+    if (TEST && TEST.bjRandom && TEST.bjRandom[s]) b = BJ_CHIPS[Math.floor(Math.random() * 4)] * (1 + Math.floor(Math.random() * 3));
+    return Math.max(BJ_MIN, Math.min(b, st - (st % 10), BJ_MAX));
+}
+function bjAiInsurance(s) {
+    const x = BJ.seats[s], S = BJ.S;
+    if (TEST && TEST.bjRandom && TEST.bjRandom[s]) return Math.random() < 0.4;
+    if (x.kind === 'compteur') return bjTrue() >= 3;                           // l'assurance ne vaut le coup que si le sabot est riche en 10
+    if (x.kind === 'prudent') { const H = S.hands.find(h => h.seat === s); return H && (H.nat || bjTotal(H.cards).t >= 19); }
+    return false;
+}
+function bjAiAction(i) {
+    const S = BJ.S, H = S.hands[i], x = BJ.seats[H.seat], o = bjOptions(i);
+    if (TEST && TEST.bjRandom && TEST.bjRandom[H.seat]) { const L = BJ_ORDRE.filter(a => o[a]); return L[Math.floor(Math.random() * L.length)]; }
+    if (x.kind === 'prudent') {
+        const T = bjTotal(H.cards), v0 = bjV(H.cards[0]);
+        if (o.split && (v0 === 1 || v0 === 8)) return 'split';
+        if (o.double && T.t === 11) return 'double';
+        return T.t >= 12 && !(T.soft && T.t < 18) ? 'stand' : 'hit';
+    }
+    return bjAdvice(i, x.kind === 'compteur').best;
+}
+
+// ================= Enregistrement, statistiques =================
+function bjStats() { return Object.assign({ donnes: 0, mains: 0, gagnees: 0, perdues: 0, egales: 0, bj: 0, doubles: 0, solde: 0, max: 0, parties: 0 }, loadJSON('blackjack_stats', {})); }
+function bjStat(fn) { const s = bjStats(); fn(s); if (!(TEST && !TEST.bjSave)) saveJSON('blackjack_stats', s); }
+const BJ_SAVE = ['seats', 'decks', 'rules', 'shoe', 'discard', 'rc', 'S', 'round', 'over', 'lastBet', 'bet', 'history', 'count', 'start', 'cut', 'shuffles'];
+function bjSave() {
+    if (TEST && !TEST.bjSave) return;
+    const o = {}; for (const k of BJ_SAVE) o[k] = BJ[k];
+    saveJSON('blackjack_game', o);
+}
+// =====================================================================
+// BLACKJACK : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function bjMsg(text, err = false) { const m = $('bj-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const bjMini = c => `<span class="bjmini${RED[c.s] ? ' red' : ''}">${c.r}${SUI(c.s)}</span>`;
+const bjSubj = s => (s === 0 ? 'Tu' : bjName(s));
+const bjHumanHand = () => { const S = BJ.S; return S && S.phase === 'play' && S.cur >= 0 && S.hands[S.cur].seat === 0 && bjIsHuman(0) ? S.cur : -1; };
+const bjCanBet = () => BJ.active && !BJ.busy && !BJ.over && (!BJ.S || BJ.S.done) && bjIsHuman(0);
+const bjCanIns = () => BJ.active && !BJ.busy && BJ.S && BJ.S.phase === 'ins' && BJ.S.insTurn === 0 && bjIsHuman(0);
+const bjCanPlay = () => BJ.active && !BJ.busy && bjHumanHand() >= 0;
+const BJ_RES = { win: 'gagné', lose: 'perdu', push: 'égalité', bj: 'blackjack !', sur: 'abandon' };
+const bjFr = x => String(x).replace('.', ',');
+const bjSigned = x => (x > 0 ? '+' + bjFr(x) : x < 0 ? '−' + bjFr(-x) : '0');
+// une main : les cartes qui se chevauchent, le total, la mise, le résultat
+function bjHandEl(H, cls = '') {
+    const w = document.createElement('div');
+    w.className = 'bjhand ' + cls;
+    const T = bjTotal(H.cards);
+    const res = H.res ? `<span class="bjres ${H.res}">${BJ_RES[H.res]}${H.net ? ' ' + bjSigned(H.net) : ''}</span>` : '';
+    w.innerHTML = `<div class="bjbet">${H.bet}${H.dbl ? ' <small>doublé</small>' : ''}</div><div class="bjcards"></div>` +
+        `<div class="bjtot">${H.cards.length ? (H.nat ? 'blackjack' : T.t > 21 ? `${T.t} : sauté` : H.done || H.res ? T.t : bjTxt(H.cards)) : ''}</div>${res}`;
+    const z = w.querySelector('.bjcards');
+    H.cards.forEach(c => z.appendChild(rmCardEl(c)));
+    return w;
+}
+function bjOppBox(s) {
+    const x = BJ.seats[s], S = BJ.S;
+    const hands = S ? S.hands.filter(H => H.seat === s) : [];
+    const cur = S && S.cur >= 0 && S.hands[S.cur].seat === s && !S.done;
+    const lines = hands.map(H => {
+        const T = bjTotal(H.cards), res = H.res ? ` <span class="bjres ${H.res}">${BJ_RES[H.res]}</span>` : '';
+        return `<div class="bjoline">${H.cards.map(bjMini).join('')} <b>${H.nat ? 'BJ' : T.t > 21 ? 'sauté' : T.t}</b>${res}</div>`;
+    }).join('');
+    const ins = S && S.ins[s] ? ' <small>+ assurance</small>' : '';
+    return `<div class="ropp bjopp${cur ? ' turn' : ''}${x.out ? ' out' : ''}"><div class="bjol1"><b>${bjName(s)}</b> <small>${BJ_KINDS[x.kind]}</small></div>` +
+        `<div class="bjol2">${x.out ? 'a quitté la table' : S && S.bets[s] && !S.done ? `${x.stack} · mise ${S.bets[s]}` : x.stack + ' jetons'}${ins}</div>${lines}</div>`;
+}
+function bjRender() {
+    if (!BJ.active) return;
+    const S = BJ.S, me = BJ.seats[0];
+    $('bj-stats').innerHTML = `<span class="chip">donne ${BJ.round + (S && !S.done ? 0 : 1)}</span><span class="chip">sabot ${BJ.shoe.length}</span>` +
+        (BJ.count ? `<span class="chip">compte ${bjSigned(BJ.rc)} · vrai ${bjSigned(Math.round(bjTrue() * 10) / 10)}</span>` : '');
+    // les autres joueurs
+    const opps = BJ.seats.slice(1).map((_, k) => bjOppBox(k + 1)).join('');
+    $('bj-opps').innerHTML = opps;
+    $('bj-opps').className = 'bjopps n' + (BJ.seats.length - 1);
+    // la banque
+    const dz = $('bj-dealer');
+    dz.innerHTML = '';
+    const d = S ? S.dealer : null;
+    const head = document.createElement('div'); head.className = 'bjdhead';
+    const dt = d && d.cards.length ? (d.hole ? `${bjV(d.cards[0]) === 1 ? 'As' : bjTxt([d.cards[0]])} + ?` : d.cards.length === 2 && bjTotal(d.cards).t === 21 ? 'blackjack' : bjTotal(d.cards).t > 21 ? `${bjTotal(d.cards).t} : sautée` : bjTxt(d.cards)) : '';
+    head.innerHTML = `<b>Banque</b>${dt ? ` · ${dt}` : ''}<br><small>${BJ.rules.h17 ? 'tire jusqu\'à 16 et sur 17 souple' : 'tire jusqu\'à 16, reste à 17'} · blackjack payé ${BJ.rules.bjPay === 1.5 ? '3 pour 2' : '6 pour 5'}</small>`;
+    dz.appendChild(head);
+    const dc = document.createElement('div'); dc.className = 'bjcards bjdcards';
+    if (d && d.cards.length) {
+        d.cards.forEach((c, i) => dc.appendChild(i === 1 && d.hole ? Object.assign(document.createElement('div'), { className: 'card back' }) : rmCardEl(c)));
+        if (!BJ.rules.peek && d.cards.length === 1 && !S.done) dc.appendChild(Object.assign(document.createElement('div'), { className: 'card skvide' }));
+    } else for (let i = 0; i < 2; i++) dc.appendChild(Object.assign(document.createElement('div'), { className: 'card skvide' }));
+    dz.appendChild(dc);
+    // les boutons
+    const acts = $('bj-acts');
+    acts.innerHTML = '';
+    if (bjCanBet()) {
+        acts.innerHTML = BJ_CHIPS.map(v => `<button class="act bjchip c${v}" data-bj="add${v}">+${v}</button>`).join('') +
+            `<button class="act" data-bj="clear" title="Remettre la mise à zéro">↺</button><button class="act go" data-bj="deal">Donner<small>mise ${BJ.bet}</small></button>`;
+    } else if (bjCanIns()) {
+        const amt = S.bets[0] / 2, H = S.hands.find(h => h.seat === 0);
+        acts.innerHTML = `<button class="act" data-bj="ins">${H && H.nat ? 'Paiement égal' : 'Assurance'}<small>${amt} jetons</small></button><button class="act go" data-bj="noins">Non merci</button>`;
+    } else if (bjCanPlay()) {
+        const o = bjOptions(S.cur), b = (k, lbl, sub) => `<button class="act${o[k] ? '' : ' off'}${k === 'stand' ? ' go' : ''}" data-bj="${k}">${lbl}<small>${sub}</small></button>`;
+        acts.innerHTML = b('hit', 'Tirer', '« hit »') + b('stand', 'Rester', '« stand »') + b('double', 'Doubler', '« double »') + b('split', 'Séparer', '« split »') +
+            (BJ.rules.surrender && BJ.rules.peek ? b('surrender', 'Abandon', 'la moitié') : '');
+    } else if (S && S.done && !BJ.busy) acts.innerHTML = BJ.over ? `<button class="act go" data-bj="final">Voir le résultat</button>` : `<button class="act go" data-bj="next">Donne suivante<small>mise ${BJ.bet}</small></button>`;
+    acts.className = acts.querySelector('.bjchip') ? 'bets' : acts.children.length >= 5 ? 'n5' : '';
+    $('bj-hint').disabled = !(bjCanPlay() || bjCanIns() || bjCanBet());
+    // tes mains
+    const hz = $('bj-hands');
+    hz.innerHTML = '';
+    const mine = S ? S.hands.map((H, i) => [H, i]).filter(([H]) => H.seat === 0) : [];
+    hz.className = mine.length >= 3 ? 'bjmany' : mine.length === 2 ? 'bjtwo' : '';
+    if (!mine.length) hz.innerHTML = `<div class="bjempty">${bjCanBet() ? `Ta mise : <b>${BJ.bet}</b><br><small>touche les jetons pour la changer, puis « Donner »</small>` : S && S.done ? '' : '<small>tu ne joues pas cette donne</small>'}</div>`;
+    for (const [H, i] of mine) hz.appendChild(bjHandEl(H, S.cur === i && !S.done ? 'cur' : ''));
+    const meEl = $('bj-me');
+    meEl.className = 'pname t0' + (bjHumanHand() >= 0 || bjCanIns() ? ' turn' : '');
+    const delta = S && S.done ? S.result.delta[0] : null;
+    meEl.innerHTML = `${bjName(0)} · ${me.stack} jetons${S && !S.done && S.bets[0] ? ` · en jeu ${S.hands.filter(H => H.seat === 0).reduce((a, H) => a + H.bet, 0) + (S.ins[0] || 0)}` : ''}${delta !== null && S.bets[0] ? ` · cette donne : <b>${bjSigned(delta)}</b>` : ''}`;
+}
+
+// --- Le déroulement ---
+function bjLog(m) { BJ.log.push(m); if (BJ.log.length > 3) BJ.log.shift(); bjMsg(BJ.log.join('<br>')); }
+const bjCardTxt = c => bjMini(c);
+function bjActTxt(r) {
+    const S = BJ.S, H = S.hands[r.i], s = H.seat, t = s === 0, who = bjSubj(s), T = bjTotal(H.cards);
+    const nh = S.hands.filter(x => x.seat === s).length > 1 ? ` (main ${S.hands.filter(x => x.seat === s).indexOf(H) + 1})` : '';
+    if (r.a === 'hit') return `${who} ${t ? 'tires' : 'tire'}${nh} : ${bjCardTxt(r.card)} → ${r.bust ? `${T.t}, ${t ? 'tu sautes' : 'il saute'} !` : bjTxt(H.cards)}.`;
+    if (r.a === 'stand') return `${who} ${t ? 'restes' : 'reste'}${nh} à ${T.t}.`;
+    if (r.a === 'double') return `${who} ${t ? 'doubles' : 'double'}${nh} (${H.bet}) : ${bjCardTxt(r.card)} → ${r.bust ? `${T.t}, sauté !` : T.t}.`;
+    if (r.a === 'split') return `${who} ${t ? 'sépares' : 'sépare'} : deux mains de ${H.bet / 1}. Première main : ${bjCardTxt(r.card)} → ${bjTxt(H.cards)}.`;
+    if (r.a === 'surrender') return `${who} ${t ? 'abandonnes' : 'abandonne'} : ${t ? 'tu récupères' : 'il récupère'} ${H.bet / 2}.`;
+    return '';
+}
+async function bjFlow() {
+    if (BJ.flowing || !BJ.active || !BJ.S || BJ.S.done) return;
+    const gen = BJ.gen;
+    BJ.flowing = true;
+    try {
+        while (BJ.active && BJ.S && !BJ.S.done && gen === BJ.gen) {
+            const S = BJ.S;
+            if (S.phase === 'ins') {
+                const s = S.insTurn;
+                if (s === 0 && bjIsHuman(0)) {
+                    if (BJ.seats[0].stack < S.bets[0] / 2) { const r = bjInsurance(0, false); bjLog('Pas assez de jetons pour l\'assurance.'); bjAfterInsTxt(r); continue; }
+                    bjRender(); bjPromptIns(); return;
+                }
+                BJ.busy = true; bjRender();
+                await bjWait(bjSpeed() * 0.7);
+                if (gen !== BJ.gen || HALTED) return;
+                const take = bjAiInsurance(s) && BJ.seats[s].stack >= S.bets[s] / 2, r = bjInsurance(s, take);
+                if (take) bjLog(`${bjName(s)} prend l'assurance (${r.amt}).`);
+                bjAfterInsTxt(r);
+                BJ.busy = false;
+                continue;
+            }
+            if (S.phase === 'play' && S.cur >= 0) {
+                const i = S.cur, H = S.hands[i];
+                if (H.seat === 0 && bjIsHuman(0)) { BJ.busy = false; bjRender(); bjPrompt(); return; }
+                BJ.busy = true; bjRender();
+                await bjWait(bjSpeed());
+                if (gen !== BJ.gen || HALTED) return;
+                const a = bjAiAction(i);
+                let r = bjAct(i, a);
+                if (!r.ok) { BJ.errs.push(['coup refusé', H.seat, a]); r = bjAct(i, 'stand'); }
+                if (TEST && TEST.check) TEST.check(BJ, r);
+                bjLog(bjActTxt(r));
+                if (r.next >= 0 && r.next !== i && S.hands[r.next].seat === H.seat && S.hands[r.next].split && S.hands[r.next].cards.length === 2 && i + 1 === r.next) bjLog(`Main suivante : ${S.hands[r.next].cards.map(bjCardTxt).join(' ')} → ${bjTxt(S.hands[r.next].cards)}.`);
+                BJ.busy = false;
+                continue;
+            }
+            // la banque
+            BJ.busy = true; bjRender();
+            await bjWait(bjSpeed() * 0.8);
+            if (gen !== BJ.gen || HALTED) return;
+            const st = bjDealerStep();
+            if (st && st.reveal) bjLog(`La banque retourne sa carte : ${bjCardTxt(st.reveal)} → ${bjTxt(S.dealer.cards)}.`);
+            else if (st && st.card) { const T = bjTotal(S.dealer.cards); bjLog(`La banque tire : ${bjCardTxt(st.card)} → ${S.dealer.cards.length === 2 && T.t === 21 ? 'blackjack !' : T.t > 21 ? `${T.t}, elle saute !` : bjTxt(S.dealer.cards)}.`); }
+            else { BJ.busy = false; bjSettle(); bjEndRound(); }
+            BJ.busy = false;
+        }
+    } finally { BJ.flowing = false; BJ.busy = false; if (BJ.active && BJ.S && BJ.S.done) bjRender(); }
+}
+function bjAfterInsTxt(r) {
+    if (!r.after) return;
+    if (r.after.dealerBJ) { BJ.busy = false; bjEndRound(true); return; }
+    if (r.after.peek) bjLog('La banque regarde sa carte cachée : pas de blackjack.' + (BJ.S.ins.some(x => x) ? ' L\'assurance est perdue.' : ''));
+    bjNaturalsTxt();
+}
+function bjNaturalsTxt() {
+    const S = BJ.S, L = S.hands.filter(H => H.res === 'bj');
+    if (L.length) bjLog(L.map(H => `${H.seat === 0 ? 'Ton blackjack est payé' : 'Blackjack de ' + bjName(H.seat) + ', payé'} ${bjFr(H.net)}.`).join(' '));
+}
+function bjEndRound(early) {
+    const S = BJ.S, R = S.result;
+    if (!R) return;
+    const D = S.dealer;
+    let m = R.dealerBJ ? `La banque a un blackjack (${D.cards.map(bjCardTxt).join(' ')}) !` : R.dealerBust ? 'La banque saute : toutes les mains encore en jeu gagnent.' : `La banque a ${R.dealer}.`;
+    const mine = S.hands.filter(H => H.seat === 0);
+    if (mine.length) {
+        const d = R.delta[0];
+        m += ` ${mine.length > 1 ? 'Tes mains : ' + mine.map(H => BJ_RES[H.res]).join(', ') + '.' : 'Toi : ' + BJ_RES[mine[0].res] + '.'} ${d > 0 ? `Tu gagnes ${bjFr(d)}.` : d < 0 ? `Tu perds ${bjFr(-d)}.` : 'Tu reprends ta mise.'}`;
+        if (S.ins[0]) m += R.dealerBJ ? ` (l'assurance te rapporte ${R.ins[0]})` : '';
+    }
+    bjLog(m);
+    if (TEST && TEST.bjBots) { hook('onBlackjackDonne', R, BJ); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (BJ.over) bjNewPartie(); else bjDeal(); } }, 0); return; }
+    // les ordinateurs qui n'ont plus de jetons
+    BJ.seats.forEach((x, s) => { if (s && x.out && !x.outSaid) { x.outSaid = true; bjLog(`${bjName(s)} n'a plus de jetons : il quitte la table.`); } });
+    // la mise de la donne suivante : la même, si tu peux la payer
+    BJ.bet = Math.max(BJ_MIN, Math.min(BJ.lastBet, BJ.seats[0].stack - (BJ.seats[0].stack % 10), BJ_MAX));
+    bjSave(); bjRender();
+}
+function bjPrompt() {
+    const S = BJ.S, i = S.cur, H = S.hands[i], up = S.dealer.cards[0];
+    const nh = S.hands.filter(x => x.seat === 0);
+    bjMsg(BJ.log.join('<br>') + (BJ.log.length ? '<br>' : '') + `<b>À toi${nh.length > 1 ? ` (main ${nh.indexOf(H) + 1} sur ${nh.length})` : ''} : ${bjTxt(H.cards)} contre ${bjMini(up)} de la banque.</b>`);
+}
+function bjPromptIns() {
+    const S = BJ.S, H = S.hands.find(h => h.seat === 0);
+    bjMsg(BJ.log.join('<br>') + (BJ.log.length ? '<br>' : '') + `<b>La banque montre un As. ${H && H.nat ? `Tu as un blackjack : « paiement égal » (even money) ? Tu prends tout de suite ${S.bets[0]} pour ${S.bets[0]}, sans risque.` : `Assurance ? Tu mises ${S.bets[0] / 2} de plus, payés 2 pour 1 si la banque a un blackjack.`}</b>`);
+}
+// la donne : les mises de chacun, puis les cartes
+function bjDeal() {
+    if (BJ.over) return;
+    const bets = BJ.seats.map((x, s) => (x.out ? 0 : s === 0 ? (bjIsHuman(0) ? BJ.bet : bjAiBet(0)) : bjAiBet(s)));
+    if (bets[0] > BJ.seats[0].stack) { bjMsg(`Tu n'as que ${BJ.seats[0].stack} jetons : baisse ta mise.`, true); return; }
+    if (bjIsHuman(0)) BJ.lastBet = BJ.bet;
+    BJ.gen++;
+    const seed = TEST && TEST.seed !== undefined ? TEST.seed * 1000 + (BJ.shuffles || 0) + 1 : undefined;
+    const S = bjNewRound(bets, seed);
+    BJ.log = [];
+    if (BJ.newShoe) bjLog(BJ.round === 1 ? `Un sabot de ${BJ.decks} jeu${BJ.decks > 1 ? 'x' : ''} mélangé (${BJ.decks * 52} cartes).` : 'La carte de coupe est sortie : on mélange un nouveau sabot.');
+    const up = S.dealer.cards[0];
+    bjLog(`Donne ${BJ.round}. La banque montre ${bjMini(up)}.`);
+    if (S.phase === 'play' || S.phase === 'end') { if (S.done) bjEndRound(true); else { const pk = BJ.rules.peek && (bjV(up) === 10); if (pk) bjLog('La banque regarde sa carte cachée : pas de blackjack.'); bjNaturalsTxt(); } }
+    bjSave(); bjRender();
+    setTimeout(bjFlow, TEST && !TEST.realtime ? 0 : 500);
+}
+
+// --- Le joueur ---
+function bjHuman(a) {
+    const i = bjHumanHand();
+    if (i < 0 || BJ.busy) return;
+    const r = bjAct(i, a);
+    if (!r.ok) { bjMsg((r.why || 'Ce coup n\'est pas possible.') + '<br>' + `<b>À toi : ${bjTxt(BJ.S.hands[i].cards)}.</b>`, true); return; }
+    if (TEST && TEST.check) TEST.check(BJ, r);
+    bjLog(bjActTxt(r));
+    const S = BJ.S;
+    if (r.a === 'hit' && r.auto21) bjLog('21 : tu restes.');
+    bjSave(); bjRender();
+    setTimeout(bjFlow, TEST && !TEST.realtime ? 0 : 250);
+}
+function bjHumanIns(take) {
+    if (!bjCanIns()) return;
+    const r = bjInsurance(0, take);
+    if (!r.ok) { bjMsg(r.why, true); return; }
+    if (take) bjLog(`Tu prends l'assurance (${r.amt}).`);
+    bjAfterInsTxt(r);
+    bjSave(); bjRender();
+    setTimeout(bjFlow, TEST && !TEST.realtime ? 0 : 250);
+}
+const BJ_FR = { hit: 'Tire', stand: 'Reste', double: 'Double', split: 'Sépare', surrender: 'Abandonne' };
+const BJ_FR2 = { hit: 'tirer', stand: 'rester', double: 'doubler', split: 'séparer', surrender: 'abandonner' };
+function bjHint() {
+    if (bjCanBet()) {
+        hintBox(`<p>💡 La mise ne change pas tes chances : avec la stratégie de base et ces règles, ${bjEdgeTxt()}.</p>` +
+            (BJ.count ? `<p>Le compte « vrai » est de <b>${bjSigned(Math.round(bjTrue() * 10) / 10)}</b>. Au-dessus de +1, le sabot est riche en 10 et en As : c'est le moment de miser plus. En dessous, mise le minimum.</p>` : '<p>Les compteurs de cartes misent plus quand il reste beaucoup de 10 et d\'As dans le sabot (réglage « compter les cartes »).</p>'));
+        return;
+    }
+    if (bjCanIns()) {
+        const c = bjUnknownCounts(), n = c.reduce((a, b) => a + b, 0) - (BJ.S.dealer.hole ? 0 : 0), p = c[10] / n;
+        hintBox(`<p>💡 Non merci.</p><p>L'assurance gagne si la carte cachée de la banque vaut 10. Il faudrait plus d'une chance sur trois pour qu'elle vaille le coup ; il y en a ${Math.round(100 * p)} % (sur les cartes qu'on ne voit pas).</p>` +
+            (BJ.count ? `<p>${p > 1 / 3 ? '<b>Ici, avec ce sabot, l\'assurance vaut le coup !</b>' : 'Avec ce sabot, ce n\'est pas assez.'}</p>` : ''));
+        return;
+    }
+    if (!bjCanPlay()) return;
+    const A = bjAdvice(BJ.S.cur, false), E = A.E, i = BJ.S.cur, H = BJ.S.hands[i];
+    const list = BJ_ORDRE.filter(a => E[a] !== undefined).sort((a, b) => E[b] - E[a]);
+    const fmt = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2).replace('.', ',');
+    let live = '';
+    if (BJ.count) { const L = bjAdvice(i, true); if (L.best !== A.best) live = `<p>Avec les cartes qui restent dans le sabot (compte vrai ${bjSigned(Math.round(bjTrue() * 10) / 10)}), le meilleur coup change : <b>${BJ_FR2[L.best]}</b>.</p>`; }
+    hintBox(`<p>💡 <b>${BJ_FR[A.best]}</b>${A.best === 'double' && !A.o.double ? '' : ''}.</p><p>${bjTxt(H.cards)} contre ${bjMini(BJ.S.dealer.cards[0])} : ce que chaque coup rapporte en moyenne, pour 1 jeton misé (la « stratégie de base ») :</p>` +
+        `<table class="sheet bjev">${list.map(a => `<tr${a === A.best ? ' class="best"' : ''}><td>${BJ_FR2[a]}</td><td>${fmt(E[a])}</td></tr>`).join('')}</table>` + live +
+        (A.best === 'stand' && bjTotal(H.cards).t <= 16 ? '<p>Même à 12–16, on reste face à un 2 à 6 : c\'est la banque qui risque de sauter.</p>' : ''));
+}
+// l'avantage de la banque, approximatif (stratégie de base) : 0,5 % de base, corrigé par les règles
+function bjEdge() {
+    const R = BJ.rules;
+    let e = 0.4 + (BJ.decks === 1 ? -0.48 : BJ.decks === 2 ? -0.19 : BJ.decks === 8 ? 0.02 : 0) + (R.h17 ? 0.2 : 0) + (R.bjPay === 1.2 ? 1.4 : 0) + (R.das ? 0 : 0.14) +
+        (R.dbl === '9-11' ? 0.09 : R.dbl === '10-11' ? 0.18 : 0) + (R.surrender ? -0.07 : 0) + (R.peek ? 0 : 0.11);
+    return e;
+}
+const bjEdgeTxt = () => { const e = bjEdge(), t = Math.abs(Math.round(e * 10) / 10).toFixed(1).replace('.', ',') + ' %'; return e > 0.05 ? `la banque garde un petit avantage, environ ${t} de ce que tu mises` : e < -0.05 ? `c'est même toi qui as un petit avantage, environ ${t} de ce que tu mises` : 'le jeu est presque égal entre toi et la banque'; };
+
+// --- Démarrage, menu, règles ---
+function bjStart(opts) {
+    BJ.active = true;
+    $('blackjack').hidden = false;
+    BJ.errs = [];
+    const sv = opts.resume ? loadJSON('blackjack_game', null) : null;
+    if (sv && sv.seats) {
+        Object.assign(BJ, sv, { busy: false, aiRunning: false, flowing: false, log: ['Partie reprise.'] });
+        bjRender(); bjMsg('Partie reprise.');
+        if (BJ.S && !BJ.S.done) setTimeout(bjFlow, 400);
+        return;
+    }
+    BJ.decks = opts.decks || 6;
+    BJ.rules = { h17: !!opts.h17, bjPay: opts.pay === '6:5' ? 1.2 : 1.5, dbl: opts.dbl || 'any', das: opts.das !== false, surrender: !!opts.surrender, peek: opts.peek !== false, maxHands: 4 };
+    BJ.count = !!opts.count;
+    BJ.nai = Math.max(0, Math.min(3, opts.nai === undefined ? 2 : opts.nai));
+    bjNewPartie();
+}
+function bjNewPartie() {
+    const kinds = ['base', 'prudent', 'compteur'];
+    BJ.seats = [{ kind: 'toi', stack: BJ.start }].concat([...Array(BJ.nai).keys()].map(k => ({ kind: kinds[k % 3], stack: BJ.start, habit: [20, 10, 10][k % 3] })));
+    Object.assign(BJ, { round: 0, over: false, history: [], S: null, lastBet: 20, bet: 20, shoe: [] });
+    BJ.log = [];
+    bjNewShoe(TEST && TEST.seed !== undefined ? TEST.seed * 1000 : undefined);
+    BJ.newShoe = false;
+    bjLog(`Nouvelle partie : ${BJ.start} jetons. Mise de ${BJ_MIN} à ${BJ_MAX}. Un sabot de ${BJ.decks} jeu${BJ.decks > 1 ? 'x' : ''} mélangé.`);
+    bjSave(); bjRender();
+    if (TEST && TEST.bjBots) setTimeout(bjDeal, 0);
+}
+function bjShowFinal() {
+    const s = bjStats();
+    bjSave();
+    modal(`<div class="endgame"><div class="trophy">🃏</div><h3>Tu n'as plus de jetons</h3><div class="next">${BJ.round} donnes jouées. Ton record : ${s.max || BJ.start} jetons.</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'new') bjNewPartie();
+        else { saveJSON('blackjack_game', null); location.reload(); }
+    });
+}
+async function bjMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="chart">📈 La stratégie de base<small>Le tableau, pour les règles de cette table</small></button>
+        <button data-v="sheet">📋 Les donnes<small>Ce que chacun a gagné ou perdu</small></button>
+        <button data-v="stats">📊 Statistiques<small>Mains gagnées, blackjacks…</small></button>
+        <button data-v="newp">🔁 Recommencer<small>Tout le monde repart à ${BJ.start} jetons</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'chart') modal(`<h3>La stratégie de base</h3>${bjChartHTML()}`, [{ label: 'Fermer', value: 1 }], 2);
+    else if (v === 'sheet') {
+        const n = BJ.seats.length;
+        const rows = BJ.history.slice(-30).map(h => `<tr><td>${h.round}</td>${h.delta.map(x => `<td>${x ? bjSigned(x) : ''}</td>`).join('')}<td style="text-align:left"><small>banque : ${h.dealer}</small></td></tr>`).join('');
+        modal(`<h3>Les donnes</h3><table class="sheet bjsheet"><tr><th>#</th>${[...Array(n).keys()].map(s => `<th>${s ? 'O' + s : 'Toi'}</th>`).join('')}<th></th></tr>${rows}<tr><td></td>${BJ.seats.map(x => `<td><b>${x.stack}</b></td>`).join('')}<td></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = bjStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Blackjack</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Donnes jouées</td><td>${s.donnes}</td><td></td></tr><tr><td>Mains gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.mains)}</td></tr>
+            <tr><td>Égalités</td><td>${s.egales}</td><td>${pc(s.egales, s.mains)}</td></tr><tr><td>Mains perdues</td><td>${s.perdues}</td><td>${pc(s.perdues, s.mains)}</td></tr>
+            <tr><td>Blackjacks</td><td>${s.bj}</td><td>${pc(s.bj, s.mains)}</td></tr><tr><td>Doublements</td><td>${s.doubles}</td><td></td></tr>
+            <tr><td>Bilan, toutes parties</td><td>${bjSigned(s.solde)}</td><td></td></tr><tr><td>Le plus de jetons</td><td>${s.max}</td><td></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : tout le monde repart à ' + BJ.start + ' jetons ?')) bjNewPartie(); }
+    else if (v === 'home') { bjSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+const BJ_CODE = { T: 'Tirer', R: 'Rester', D: 'Doubler (sinon tirer)', Dr: 'Doubler (sinon rester)', S: 'Séparer', Ab: 'Abandonner (sinon tirer)', Abr: 'Abandonner (sinon rester)' };
+function bjChartHTML() {
+    const C = bjChart(BJ.rules, BJ.decks), ups = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'A'];
+    const tab = (title, rows) => `<h4>${title}</h4><table class="bjchart"><tr><th>toi \\ banque</th>${ups.map(u => `<th>${u}</th>`).join('')}</tr>` +
+        rows.map(r => `<tr><th>${r.label}</th>${r.cells.map(c => `<td class="k${c}">${c}</td>`).join('')}</tr>`).join('') + '</table>';
+    return `<p><small>Calculée pour les règles de cette table (${BJ.decks} jeu${BJ.decks > 1 ? 'x' : ''}, la banque ${BJ.rules.h17 ? 'tire sur 17 souple' : 'reste à 17'}${BJ.rules.das ? '' : ', pas de doublement après séparation'}${BJ.rules.surrender ? ', abandon permis' : ''}${BJ.rules.peek ? '' : ', à l\'européenne'}) : le coup qui rapporte le plus en moyenne.</small></p>` +
+        `<p class="bjkeys">${Object.entries(BJ_CODE).filter(([k]) => BJ.rules.surrender || !k.startsWith('Ab')).map(([k, t]) => `<span class="k${k}">${k}</span> ${t}`).join(' · ')}</p>` +
+        tab('Totaux « durs » (sans As, ou l\'As compté 1)', C.hard) + tab('Mains « souples » (un As compté 11)', C.soft) + tab('Les paires', C.pairs) +
+        `<p><small>Avec 3 cartes ou plus, on ne peut plus doubler : « D » devient tirer, « Dr » rester. 16 contre un 10 : avec 3 cartes ou plus, rester est un tout petit peu meilleur.${BJ.decks <= 2 ? ' À 1 ou 2 jeux, quelques cases dépendent des cartes exactes de la main (le 💡 en tient compte).' : ''}</small></p>`;
+}
+function bjRulesHTML() {
+    const R = BJ.rules;
+    return `<h3>Règles : Blackjack</h3>${originHTML('blackjack')}
+    <h4>But</h4><p>Battre la banque : avoir un total plus près de 21 qu'elle, sans dépasser 21. Chacun joue contre la banque, pas contre les autres joueurs. ${BJ.start} jetons au départ, des mises de ${BJ_MIN} à ${BJ_MAX} ; la partie s'arrête quand tu n'as plus de jetons.</p>
+    <h4>Les cartes</h4><p>Un sabot de ${BJ.decks} jeu${BJ.decks > 1 ? 'x' : ''} de 52 cartes. Les cartes valent leur chiffre, les figures (V, D, R) valent 10, l'As vaut 1 ou 11, au mieux. Une main avec un As compté 11 est « souple » (A + 6 : 7 ou 17) ; sans, elle est « dure ». Quand il reste un quart du sabot, on remélange (la « carte de coupe »).</p>
+    <h4>Une donne</h4><ul><li>Chacun mise, puis reçoit 2 cartes visibles. La banque en reçoit une visible${R.peek ? ' et une cachée' : ' ; à l\'européenne, sa deuxième carte ne vient qu\'à la fin'}.</li>
+        <li>Le <b>blackjack</b> : un As et un 10 ou une figure, en 2 cartes. Il bat tout (sauf un autre blackjack : égalité) et il est payé <b>${R.bjPay === 1.5 ? '3 pour 2' : '6 pour 5'}</b> (une mise de 20 rapporte ${20 * R.bjPay}).</li>
+        <li>La banque montre un As : chacun peut prendre l'<b>assurance</b>, la moitié de sa mise, payée 2 pour 1 si la banque a un blackjack. ${R.peek ? 'Avec un As ou un 10 visible, la banque regarde sa carte cachée : si elle a un blackjack, la donne s\'arrête et elle gagne les mises (sauf contre un blackjack).' : 'À l\'européenne, si la banque fait un blackjack à la fin, elle gagne tout, même les mises doublées ou séparées.'}</li></ul>
+    <h4>Jouer sa main</h4><ul><li><b>Tirer</b> (« hit ») : une carte de plus, autant qu'on veut. Plus de 21 : on « saute », la mise est perdue tout de suite, même si la banque saute ensuite.</li>
+        <li><b>Rester</b> (« stand ») : on garde son total.</li>
+        <li><b>Doubler</b> (« double down ») : avec ses 2 premières cartes${R.dbl === 'any' ? '' : R.dbl === '9-11' ? ', seulement avec 9, 10 ou 11' : ', seulement avec 10 ou 11'}, on double sa mise et on reçoit <b>une seule</b> carte.</li>
+        <li><b>Séparer</b> (« split ») : deux cartes de même valeur font deux mains, avec une mise chacune (jusqu'à ${R.maxHands} mains). Les As séparés ne reçoivent qu'une carte chacun ; 21 après une séparation n'est pas un blackjack.${R.das ? ' On peut doubler après une séparation.' : ' Pas de doublement après une séparation.'}</li>
+        ${R.surrender ? '<li><b>Abandonner</b> (« surrender ») : tout de suite, avec ses 2 cartes, on rend sa main et on récupère la moitié de sa mise.</li>' : ''}</ul>
+    <h4>La banque</h4><p>Elle ne choisit rien : elle tire jusqu'à 16 et reste à 17 ou plus${R.h17 ? ', mais elle tire sur un 17 souple (As + 6)' : ', même souple'}. Si elle saute, toutes les mains encore en jeu gagnent. Sinon, la main la plus proche de 21 gagne : 1 pour 1 (la mise doublée), égalité : on reprend sa mise.</p>
+    <h4>Sur cet écran</h4><ul><li>Touche les jetons (+10, +20…) pour faire ta mise, ↺ pour la remettre à zéro, puis « Donner ». La mise reste la même d'une donne à l'autre.</li>
+        <li>Un coup impossible (doubler avec 3 cartes…) est expliqué quand tu le touches.</li>
+        <li>💡 donne le meilleur coup et ce que chaque coup rapporte en moyenne ; ☰ › « La stratégie de base » montre le tableau complet.</li>
+        <li>Les Ordis à la table : ${BJ.seats.slice(1).map((x, k) => `${bjName(k + 1)} ${BJ_KIND_TXT[x.kind]}`).join(' ; ') || 'aucun (réglage)'}.</li>
+        ${BJ.count ? '<li>Le compte des cartes (« Hi-Lo ») est affiché : +1 pour chaque 2 à 6 sorti, −1 pour chaque 10, figure ou As ; le compte « vrai » le divise par le nombre de jeux qui restent. Plus il est haut, plus le sabot est riche en grosses cartes, bonnes pour toi.</li>' : ''}</ul>
+    <h4>Conseils</h4><ul><li>Suis la stratégie de base : avec ces règles, ${bjEdgeTxt()}.</li><li>Ne prends pas l'assurance (sauf si tu comptes les cartes et que le sabot est riche en 10).</li><li>Sépare toujours les As et les 8, jamais les 10 ni les 5.</li></ul>`;
+}
+$('bj-acts').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const k = b.dataset.bj;
+    if (!k) return;
+    if (k.startsWith('add')) { if (!bjCanBet()) return; const v = +k.slice(3), st = BJ.seats[0].stack; BJ.bet = Math.min(BJ.bet + v, BJ_MAX, st - (st % 10)); if (BJ.bet + v > BJ_MAX) bjMsg(`La mise maximale est de ${BJ_MAX}.`, true); bjRender(); return; }
+    if (k === 'clear') { if (!bjCanBet()) return; BJ.bet = 0; bjRender(); return; }
+    if (k === 'deal' || k === 'next') { if (!bjCanBet()) return; if (BJ.bet < BJ_MIN) { bjMsg(`Mise au moins ${BJ_MIN} jetons : touche les jetons.`, true); return; } bjDeal(); return; }
+    if (k === 'ins' || k === 'noins') { bjHumanIns(k === 'ins'); return; }
+    if (k === 'final') { bjShowFinal(); return; }
+    bjHuman(k);
+});
+$('bj-hint').addEventListener('click', bjHint);
+$('bj-rules').addEventListener('click', () => showHelp(bjRulesHTML()));
+$('bj-menu').addEventListener('click', bjMenu);
+window.addEventListener('resize', () => { if (BJ.active) bjRender(); });
+document.addEventListener('visibilitychange', () => { if (BJ.active) bjSave(); });
+window.blackjack = { BJ, bjAct, bjOptions, bjAdvice, bjEV, bjChart, bjTotal, bjNewRound, bjInsurance, bjDealerStep, bjSettle };
+// Blackjack (le « 21 ») : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'blackjack',
+    pays: 'États-Unis',
+    nom: 'Blackjack',
+    nomOrigine: 'Twenty-One',
+    famille: 'casino',
+    sous: 'contre la banque',
+    desc: 'Le « 21 » du casino : approche 21 sans le dépasser, mieux que la banque. Tirer, rester, doubler, séparer ; le blackjack (As + figure) payé 3 pour 2. Avec la « stratégie de base » au 💡.',
+    origine: `Le blackjack descend du « vingt-et-un » joué en France au XVIIIe siècle (et du « trente-et-un » plus ancien) ; il arrive aux États-Unis au XIXe siècle et prend son nom d'une prime payée pour un As de pique avec un Valet noir. Edward Thorp a montré en 1962 qu'on pouvait battre la banque en comptant les cartes. Règles de Pagat (pagat.com/banking/blackjack.html) et des casinos ; la stratégie de base est calculée par le jeu pour les règles choisies.`,
+    actif: () => BJ.active,
+    enregistrer: () => bjSave(),
+    partie: () => { const s = loadJSON('blackjack_game', null); return s && s.seats && !s.over ? s : null; },
+    reprise: s => `Reprendre le Blackjack · ${s.round ? 'donne ' + s.round : 'avant la 1re donne'} · ${s.seats[0].stack} jetons`,
+    enregistree: s => `Blackjack enregistré : ${s.round ? 'donne ' + s.round : 'avant la 1re donne'}, tu as <b>${s.seats[0].stack}</b> jetons.`,
+    reprendre: () => bjStart({ resume: true }),
+    ordis: o => o.bjN,
+    reglages: [{
+        lignes: [
+            { titre: 'Blackjack : autres joueurs à la table', cle: 'bjN', choix: [[0, 'Aucun'], [1, '1 ordi'], [2, '2 ordis'], [3, '3 ordis']], defaut: 2 },
+            TON_NOM,
+            { titre: 'Le sabot', cle: 'bjDecks', choix: [[1, '1 jeu'], [2, '2 jeux'], [6, '6 jeux'], [8, '8 jeux']], defaut: 6 },
+            { titre: 'La banque sur 17 souple (As + 6)', cle: 'bjH17', choix: [[false, 'Elle reste'], [true, 'Elle tire']], defaut: false },
+            { titre: 'Le blackjack est payé', cle: 'bjPay', choix: [['3:2', '3 pour 2'], ['6:5', '6 pour 5']], defaut: '3:2' },
+            { titre: 'Doubler', cle: 'bjDbl', choix: [['any', 'Sur deux cartes'], ['9-11', 'Avec 9, 10 ou 11'], ['10-11', 'Avec 10 ou 11']], defaut: 'any' },
+            { titre: 'Doubler après une séparation', cle: 'bjDas', choix: [[true, 'Oui'], [false, 'Non']], defaut: true },
+            { titre: 'Abandon (rendre sa main pour la moitié de la mise)', cle: 'bjSur', choix: [[false, 'Non'], [true, 'Oui']], defaut: false },
+            { titre: 'La carte cachée de la banque', cle: 'bjPeek', choix: [[true, 'À l\'américaine (elle regarde si elle a un blackjack)'], [false, 'À l\'européenne (sa 2e carte à la fin)']], defaut: true },
+            { titre: 'Compter les cartes', cle: 'bjCount', choix: [[false, 'Non'], [true, 'Oui : le compte « Hi-Lo » affiché']], defaut: false },
+            VITESSE,
+        ],
+        texte: o => `Toi${o.bjN ? ` et ${o.bjN} ordinateur${o.bjN > 1 ? 's' : ''}` : ''} contre la banque, 1 000 jetons, mises de 10 à 500. Un sabot de ${o.bjDecks} jeu${o.bjDecks > 1 ? 'x' : ''} ; ` +
+            `la banque tire jusqu'à 16${o.bjH17 ? ' et sur 17 souple' : ' et reste à 17'} ; le blackjack payé ${o.bjPay === '6:5' ? '6 pour 5' : '3 pour 2'} ; doubler ${o.bjDbl === 'any' ? 'sur deux cartes' : o.bjDbl === '9-11' ? 'avec 9, 10 ou 11' : 'avec 10 ou 11'}${o.bjDas ? ', aussi après une séparation' : ''} ; séparer jusqu'à 4 mains${o.bjSur ? ' ; abandon permis' : ''}${o.bjPeek ? '' : ' ; à l\'européenne'}.` +
+            (() => { const s = bjStats(); return s.mains ? `<br><b>Tes résultats</b> : ${s.gagnees} mains gagnées sur ${s.mains}, ${s.bj} blackjacks, bilan ${bjSigned(s.solde)} jetons` : ''; })(),
+    }],
+    lancer: o => bjStart({ nai: o.bjN, decks: o.bjDecks, h17: o.bjH17, pay: o.bjPay, dbl: o.bjDbl, das: o.bjDas, surrender: o.bjSur, peek: o.bjPeek, count: o.bjCount }),
+    regles: o => avecTemp(BJ, { decks: o.bjDecks, rules: { h17: o.bjH17, bjPay: o.bjPay === '6:5' ? 1.2 : 1.5, dbl: o.bjDbl, das: o.bjDas, surrender: o.bjSur, peek: o.bjPeek, maxHands: 4 }, count: o.bjCount,
+        seats: [{ kind: 'toi', stack: 1000 }].concat(['base', 'prudent', 'compteur'].slice(0, o.bjN).map(k => ({ kind: k, stack: 1000 }))) }, bjRulesHTML),
+    test: T => bjStart({ nai: T.n === undefined ? 2 : T.n, decks: T.decks || 6, h17: !!T.h17, pay: T.pay || '3:2', dbl: T.dbl || 'any', das: T.das !== false, surrender: !!T.surrender, peek: T.peek !== false, count: !!T.count }),
 });
 // =====================================================================
 // TRUC (Catalogne, Roussillon) — règles de Pagat (pagat.com/put/truc.html). Le Truco argentin (dossier truco) s'appuie sur ce moteur (TC.v = 'arg').
