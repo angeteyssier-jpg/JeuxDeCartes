@@ -232,6 +232,9 @@
 .tirrow { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 .tirp { display: flex; flex-direction: column; align-items: center; min-width: 58px; padding: 4px 4px 6px; border-radius: 10px; background: #f1f3f1; }
 .tirp.win.shown { background: #fff3c4; box-shadow: 0 0 0 2px #f0b400; }
+.tirp.tie { background: #e3f2fd; box-shadow: 0 0 0 2px #64b5f6; }
+.tiregal { margin-top: 6px; text-align: center; font-size: 13.5px; color: #1d4f91; }
+.tiregal .tirdep { margin-top: 6px; border: none; border-radius: 8px; padding: 7px 12px; font-size: 14px; font-weight: 700; background: #1565c0; color: #fff; }
 .tirn { font-size: 12px; font-weight: 700; max-width: 74px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 3px; }
 .tircs { display: flex; gap: 3px; }
 .tirflip { perspective: 300px; }
@@ -841,6 +844,7 @@
     #ro-trick { display: grid; grid-template-columns: auto auto auto; grid-template-areas: ". s2 ." "s1 . s3" ". s0 ."; justify-content: center; align-content: center; gap: 0 8px; }
     #ro-trick .ros2 { grid-area: s2; } #ro-trick .ros1 { grid-area: s1; } #ro-trick .ros3 { grid-area: s3; } #ro-trick .ros0 { grid-area: s0; }
     #ro-trick .ros1, #ro-trick .ros3 { margin: calc(var(--th) * -0.3) 0; }
+    .ronid { font-size: 11.5px; white-space: nowrap; opacity: .9; }
     /* les cartes Rook : un numéro en couleur ; l'oiseau en noir */
     .card.roR, .card.roJ, .card.roV, .card.roN { font-weight: 800; }
     .card.roR { color: #c62828; } .card.roJ { color: #b07d00; } .card.roV { color: #2e7d32; } .card.roN { color: #222; }
@@ -2157,6 +2161,49 @@
     /* la table ne bouge plus quand un message s'allonge ou qu'une rangée de boutons apparaît */
     #mm-msg { min-height: 4.5em; }
     #mm-acts { min-height: 40px; align-content: center; }
+    /* ===================== 8 AMÉRICAIN ===================== */
+    #huit { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #huit[hidden] { display: none; }
+    #huit .chip.tchip { background: #ffd54f; color: #222; }
+    #ei-stats { height: 46px; overflow: hidden; align-content: center; }
+    #ei-stats .chip { font-size: 12px; padding: 2px 7px; }
+    #ei-opps { display: flex; gap: 5px; padding: 6px 6px 2px; justify-content: center; flex-shrink: 0; flex-wrap: nowrap; height: 64px; box-sizing: content-box; overflow: hidden; }
+    #ei-opps .ropp { font-size: 12px; line-height: 1.3; flex: 1 1 0; min-width: 0; max-width: 130px; padding-left: 4px; padding-right: 4px; overflow: hidden; }
+    #ei-opps .ropp .minib { overflow: hidden; white-space: nowrap; }
+    .eilast { background: #e53935; color: #fff; border-radius: 8px; padding: 0 5px; font-size: 11px; font-weight: 700; }
+    #ei-center { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 10px 8px 6px; }
+    .eirow { display: flex; justify-content: center; align-items: center; gap: 22px; }
+    .eileg { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; max-width: 520px; font-size: 12px; line-height: 1.25; }
+    .eileg span { background: rgba(0,0,0,0.25); border-radius: 8px; padding: 2px 7px; }
+    .eileg b { color: #ffd54f; }
+    .card .eitag { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); font-size: 10px; font-weight: 800; line-height: 13px; padding: 0 4px;
+        border-radius: 6px; background: #37474f; color: #fff; white-space: nowrap; }
+    .card .eitag.et8 { background: #6a1b9a; } .card .eitag.et2 { background: #e53935; } .card .eitag.etD { background: #6d4c41; } .card .eitag.etA { background: #1565c0; }
+    #ei-hand .card .eitag { left: 3px; transform: none; bottom: 3px; }
+    #ei-center .rpile .card { cursor: default; }
+    #ei-center .rpile[data-pile="stock"] .card { cursor: pointer; }
+    .eiinfo { display: flex; flex-direction: column; gap: 8px; min-width: 64px; align-items: center; }
+    .eiwish, .ei2, .eidir { background: #fff; color: #222; border-radius: 10px; padding: 4px 8px; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.15; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+    .eiwish .eisym .su { width: 28px; height: 28px; }
+    .eisym { color: #222; } .eisym.red { color: #d32f2f; }
+    .eisym .su { width: 1em; height: 1em; vertical-align: -2px; fill: currentColor; }
+    #ei-msg .eisym { background: #fff; border-radius: 4px; padding: 0 2px; }
+    .ei2 { background: #e53935; color: #fff; font-size: 20px; }
+    .ei2 small, .eidir small { font-size: 11px; font-weight: 400; }
+    .eidir { font-size: 20px; }
+    #ei-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; box-sizing: border-box; }
+    #ei-msg.err { color: #ffe082; }
+    #ei-acts { display: flex; justify-content: center; gap: 6px; padding: 2px 8px; flex-shrink: 0; height: 46px; align-items: center; flex-wrap: nowrap; }
+    #ei-acts .act { padding: 6px 12px; font-size: 13.5px; line-height: 1.15; min-height: 38px; }
+    #ei-acts .act.eisuit { padding: 6px 10px; }
+    #ei-acts .act.eisuit .su { width: 22px; height: 22px; vertical-align: -5px; }
+    #ei-acts .act.eisuit small { font-size: 11px; opacity: .8; }
+    #ei-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; }
+    #ei-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 32px); }
+    #ei-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #ei-hand .card.newc { box-shadow: 0 0 0 3px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
+    #ei-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); z-index: 2; }
+    #ei-hand .card.no { filter: brightness(0.64) saturate(1.45); }
     /* Whot */
     #whot { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 58px; --ch: 84px; --tw: 64px; --th: 93px; }
     @media (min-width: 700px) and (min-height: 600px) { #whot { --cw: 74px; --ch: 107px; --tw: 82px; --th: 119px; } }
@@ -3175,6 +3222,21 @@
     <span id="mm-me" class="pname t0"></span>
     <div id="mm-hand"></div>
 </div>
+<div id="huit" hidden>
+    <header>
+        <button class="top-btn" id="ei-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">8 américain</span>
+        <div id="ei-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="ei-hint" title="Indice">💡</button>
+        <button class="top-btn" id="ei-rules" title="Règles">?</button>
+    </header>
+    <div id="ei-opps"></div>
+    <div id="ei-center"></div>
+    <div id="ei-msg"></div>
+    <div id="ei-acts"></div>
+    <span id="ei-me" class="pname t0"></span>
+    <div id="ei-hand"></div>
+</div>
 <div id="whot" hidden>
     <header>
         <button class="top-btn" id="wo-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
@@ -3355,7 +3417,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.21';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.22';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -3688,15 +3750,14 @@ function tirCarteHTML(T, c) {
 }
 
 // --- Le tirage avec les cartes ---
+// On tire un tour, on le montre carte par carte ; en cas d'égalité, on attend « Départager » avant de tirer le tour suivant
+// (rien n'est tiré d'avance : la suite n'existe pas encore tant qu'on n'a pas touché le bouton).
 function tirCartes(T, roles, prec, fin) {
     const regle = T.regle || 'commence', petite = regle === 'petite';
     const P = tirMelange(T.paquet());
     const val = c => { const f = T.force(c); return f === null || f === undefined ? null : f * 100 + (T.departage ? T.departage(c) : 0); };
-    // on fait tout le tirage d'avance, puis on le montre carte par carte
     const order = []; { let p = 0; for (let k = 0; k < T.n; k++) { order.push(p); p = T.suivant(p); } }
-    const rounds = [];
-    let qui = order.slice(), gagnant = null;
-    for (let tour = 0; tour < 8 && gagnant === null; tour++) {
+    const tirer = qui => {
         const R = { qui, cartes: {}, best: {}, msg: [] };
         for (const p of qui) {
             const L = [];
@@ -3706,42 +3767,57 @@ function tirCartes(T, roles, prec, fin) {
             if (L.length > 1) R.msg.push(`${tirNomM(T, p)} : ${T.carte(L[0]).nom} ne compte pas, ${p === 0 ? 'tu en tires' : 'une autre carte est tirée'}.`);
         }
         const vals = qui.map(p => R.best[p]), cible = petite ? Math.min(...vals) : Math.max(...vals);
-        const tie = qui.filter(p => R.best[p] === cible);
-        if (tie.length === 1 || tour === 7) gagnant = tie[0];
-        else {
-            R.msg.push(`Égalité entre ${tie.map(p => tirNom(T, p)).join(' et ')} : ${tie.includes(0) ? 'vous retirez' : 'ils retirent'} une carte.`);
-            qui = tie;
-        }
-        rounds.push(R);
-    }
-    const d = regle === 'commence' ? prec(gagnant) : gagnant;
-    const R = roles(d);
-    const cg = rounds[rounds.length - 1].cartes[gagnant].slice(-1)[0];
+        R.tie = qui.filter(p => R.best[p] === cible);
+        return R;
+    };
     const quoi = T.quoi || (petite ? 'la plus petite carte' : 'la carte la plus forte');
-    const fait = regle === 'commence' ? (gagnant === 0 ? 'tu commences' : 'commence') : (gagnant === 0 ? 'tu donnes' : 'donne');
-    const res = `${gagnant === 0 ? `Tu as ${quoi}` : `<b>${T.nom(gagnant)}</b> a ${quoi}`} (${T.carte(cg).nom}) ${gagnant === 0 ? 'et ' + fait : 'et ' + fait}.`;
     const intro = T.intro || (regle === 'commence' ? 'Chacun tire une carte : la plus forte commence. Le joueur d\'avant donne et mélange, celui d\'avant lui coupe.'
         : regle === 'donne' ? 'Chacun tire une carte : la plus forte donne.' : 'Chacun tire une carte : la plus petite donne.');
-    const html = `<h3>🎲 Qui commence ?</h3><p class="tirint">${intro}${T.note ? `<br><small>${T.note}</small>` : ''}</p>` +
-        rounds.map((Rd, i) => `<div class="tirround"><div class="tirlbl">${i ? `${i + 1}e tirage` : 'Tirage'}</div><div class="tirrow">` +
-            Rd.qui.map(p => `<div class="tirp${p === gagnant && i === rounds.length - 1 ? ' win' : ''}"><div class="tirn">${tirNomM(T, p)}</div><div class="tircs">${Rd.cartes[p].map(c => `<div class="tirflip hid">${tirCarteHTML(T, c)}</div>`).join('')}</div></div>`).join('') +
-            `</div>${Rd.msg.length ? `<div class="tirmsg hid">${Rd.msg.join('<br>')}</div>` : ''}</div>`).join('') +
-        `<div class="tirres hid"><p>${res}</p>${tirRolesHTML(T, R)}</div>`;
-    tirModal(html, [{ label: "C'est parti !", value: 1 }]).then(() => fin(R.d, R.premier));
-    // on retourne les cartes une à une
-    const box = $('box2'), btn = box.querySelector('.btns button');
-    if (btn) btn.disabled = true;
-    const steps = [...box.querySelectorAll('.tirflip, .tirmsg, .tirres')];
+    tirModal(`<h3>🎲 Qui commence ?</h3><p class="tirint">${intro}${T.note ? `<br><small>${T.note}</small>` : ''}</p><div class="tirrounds"></div><div class="tirres hid"></div>`,
+        [{ label: "C'est parti !", value: 1 }]).then(() => fin(D.d, D.premier));
+    const box = $('box2'), btn = box.querySelector('.btns button'), zone = box.querySelector('.tirrounds'), resz = box.querySelector('.tirres');
+    if (btn) { btn.disabled = true; btn.style.visibility = 'hidden'; }           // « C'est parti » n'apparaît qu'avec le résultat
     const pas = TEST ? 15 : 420;
-    let i = 0;
-    const next = () => {
-        if (i >= steps.length) { box.querySelectorAll('.tirp.win').forEach(e => e.classList.add('shown')); if (btn) btn.disabled = false; return; }
-        steps[i].classList.remove('hid');
-        if (steps[i].classList.contains('tirres')) steps[i].scrollIntoView({ block: 'nearest' });
-        i++;
-        setTimeout(next, steps[i - 1].classList.contains('tirflip') ? pas : pas * 1.6);
+    let D = null, n = 0;
+    const montrer = R => {
+        n++;
+        const last = R.tie.length === 1 || n >= 8;
+        const div = document.createElement('div');
+        div.className = 'tirround';
+        div.innerHTML = `<div class="tirlbl">${n > 1 ? `${n}e tirage` : 'Tirage'}</div><div class="tirrow">` +
+            R.qui.map(p => `<div class="tirp" data-p="${p}"><div class="tirn">${tirNomM(T, p)}</div><div class="tircs">${R.cartes[p].map(c => `<div class="tirflip hid">${tirCarteHTML(T, c)}</div>`).join('')}</div></div>`).join('') +
+            `</div>${R.msg.length ? `<div class="tirmsg hid">${R.msg.join('<br>')}</div>` : ''}`;
+        zone.appendChild(div);
+        div.scrollIntoView({ block: 'nearest' });
+        const steps = [...div.querySelectorAll('.tirflip, .tirmsg')];
+        let i = 0;
+        const next = () => {
+            if (i < steps.length) { steps[i].classList.remove('hid'); i++; setTimeout(next, steps[i - 1].classList.contains('tirflip') ? pas : pas * 1.6); return; }
+            if (!last) {
+                // égalité : on la montre, et on attend qu'on demande le tour suivant
+                div.querySelectorAll('.tirp').forEach(e => { if (R.tie.includes(+e.dataset.p)) e.classList.add('tie'); });
+                const eg = document.createElement('div');
+                eg.className = 'tiregal';
+                eg.innerHTML = `<b>Égalité</b> entre ${R.tie.map(p => tirNom(T, p)).join(' et ')} !<br><button class="tirdep">🔁 Départager : ${R.tie.includes(0) ? 'vous retirez' : 'ils retirent'} une carte</button>`;
+                div.appendChild(eg);
+                eg.scrollIntoView({ block: 'nearest' });
+                eg.querySelector('button').addEventListener('click', () => { eg.querySelector('button').remove(); montrer(tirer(R.tie)); });
+                return;
+            }
+            // le gagnant
+            const g = R.tie[0], d = regle === 'commence' ? prec(g) : g;
+            D = roles(d);
+            const cg = R.cartes[g].slice(-1)[0];
+            const fait = regle === 'commence' ? (g === 0 ? 'tu commences' : 'commence') : (g === 0 ? 'tu donnes' : 'donne');
+            const w = div.querySelector(`.tirp[data-p="${g}"]`); if (w) w.classList.add('win', 'shown');
+            resz.innerHTML = `<p>${g === 0 ? `Tu as ${quoi}` : `<b>${T.nom(g)}</b> a ${quoi}`} (${T.carte(cg).nom}) et ${fait}.</p>${tirRolesHTML(T, D)}`;
+            resz.classList.remove('hid');
+            resz.scrollIntoView({ block: 'nearest' });
+            if (btn) { btn.disabled = false; btn.style.visibility = ''; }
+        };
+        setTimeout(next, pas);
     };
-    setTimeout(next, pas);
+    montrer(tirer(order));
 }
 
 // --- Pile ou face (jeux à deux) ---
@@ -10664,6 +10740,8 @@ function pnBid(p, b) {
     const S = PN.S;
     if (!S || pnBidder() !== p) return { ok: false };
     const B = S.bid, r = { ok: true, p, b };
+    if (typeof b === 'number' && (b !== Math.floor(b) || b < pnNextBid(S) || b > 200)) return { ok: false };
+    (B.hist = B.hist || []).push({ p, b, cur: B.cur, by: B.by });             // ce que chacun a dit, et ce qu'il y avait avant
     if (b === 'pass') { B.passed[p] = true; B.said[p] = 'pass'; }
     else {
         if (typeof b !== 'number' || b !== Math.floor(b) || b < pnNextBid(S) || b > 200) return { ok: false };
@@ -11027,6 +11105,7 @@ function pnSimDeclare(p, t, K, rnd = Math.random) {
         for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; }
         const W = { phase: 'play', hands: [[], [], [], []], trump: t, decl: p, bid: { cur: 0 }, passIn: [], passOut: [], shown: [[], [], [], []], trick: [], played: [], voids: [{}, {}, {}, {}], caps: [{}, {}, {}, {}], pts: [0, 0, 0, 0], nTr: 0, done: false };
         let i = 0; for (const q of [0, 1, 2, 3]) W.hands[q] = q === p ? H.slice() : A.slice(i, i += 12);
+        const F = W.hands.map((X, q) => (q === p ? null : Math.round(pnFeat(X) * 10) / 10));     // la force de chaque main (avant l'échange)
         if (PN.pass) {
             const q = pnPartner(p), G = pnChooseGive(W.hands[q], t, true);
             W.hands[q] = W.hands[q].filter(c => !G.includes(c)); W.hands[p] = W.hands[p].concat(G);
@@ -11037,53 +11116,78 @@ function pnSimDeclare(p, t, K, rnd = Math.random) {
         W.leader = W.turn = p;
         pnPlayout(W);
         const d = pnTeam(p);
-        out.push({ v: W.melds[d].total + W.melds[d + 2].total + W.pts[d] + W.pts[d + 2], o: W.melds[1 - d].total + W.melds[3 - d].total + W.pts[1 - d] + W.pts[3 - d], ot: W.pts[1 - d] + W.pts[3 - d] });
+        out.push({ v: W.melds[d].total + W.melds[d + 2].total + W.pts[d] + W.pts[d + 2], o: W.melds[1 - d].total + W.melds[3 - d].total + W.pts[1 - d] + W.pts[3 - d], ot: W.pts[1 - d] + W.pts[3 - d], f: F, mt: W.melds[d].total + W.melds[d + 2].total });
     }
     return out;
 }
-// le gain moyen (en unités, l'adversaire compté en moins) d'une prise à b, d'après les donnes imaginées
-function pnBidGain(R, b) {
-    let s = 0;
-    for (const x of R) s += (x.v >= b ? x.v : -b) - (x.ot > 0 ? x.o : 0);
-    return s / R.length;
+// la force « à vue de nez » d'une main (annonces + plis avec son meilleur atout) ; l'enchère maximale de l'Ordi en dépend à peu près
+// ainsi (régression sur 320 mains) : top ≈ 22,7 + 0,87 × force, à ±5 unités près
+const pnFeat = H => Math.max(...PN_SUITS.map(t => pnMeldN(H, t) + pnTrickVal(H, t)));
+const PN_EST = { a: 22.7, b: 0.87, s: 3 };
+const pnSig = x => 1 / (1 + Math.exp(-x));
+// le poids d'une donne imaginée : est-elle d'accord avec ce que les autres ont dit ? (un partenaire qui passe tout de suite a une main faible,
+// un adversaire qui monte une main forte)
+function pnWeights(R, p, only) {
+    const S = PN.S, H = (S.bid.hist || []).filter(x => x.p !== p && (only !== 'partner' || x.p === pnPartner(p)));
+    if (!H.length) return null;
+    const w = R.map(x => {
+        let L = 1;
+        for (const h of H) {
+            const e = PN_EST.a + PN_EST.b * x.f[h.p];
+            if (h.b === 'pass') { const nb = h.cur ? h.cur + 1 : pnMin(), thr = nb + (h.by >= 0 && h.by !== h.p && pnTeam(h.by) === pnTeam(h.p) ? 3 : 0); L *= pnSig((thr - e) / PN_EST.s); }
+            else L *= pnSig((e - h.b) / PN_EST.s);
+        }
+        return L;
+    });
+    const sum = w.reduce((a, b) => a + b, 0), sq = w.reduce((a, b) => a + b * b, 0);
+    if (!(sum > 0) || sum * sum / sq < 4) return w.map(x => x + sum / w.length + 1e-9);   // trop peu de donnes d'accord : on mélange avec les autres
+    return w;
 }
-const PN_TH = { pass: -6, partner: 3 };       // pass : le gain moyen d'une prise contre celui de laisser l'adversaire (estimé plus bas)
+// le gain moyen (en unités, l'adversaire compté en moins) d'une prise à b, d'après les donnes imaginées (pondérées)
+function pnBidGain(R, b, w) {
+    let s = 0, n = 0;
+    R.forEach((x, i) => { const k = w ? w[i] : 1; s += k * ((x.v >= b ? x.v : -b) - (x.ot > 0 ? x.o : 0)); n += k; });
+    return s / n;
+}
+const PN_TH = { pass: -6, partner: 3 };
+const PN_INFO = 'partner';
+const PN_BOARD = 0.8;                         // la part des donnes imaginées où l'on reste « sur le tableau », au moins                   // ce que les enchères des autres apprennent : 'partner' (celles du partenaire), true (tout le monde), false (rien)       // pass : le gain moyen d'une prise contre celui de laisser l'adversaire (estimé plus bas)
 function pnAiEstimate(p) {
     const S = PN.S;
     S.ai = S.ai || {};
     if (S.ai[p]) return S.ai[p];
-    const K = TEST && TEST.pnBidMC !== undefined ? TEST.pnBidMC : 24;
-    let best = null;
-    for (const t of PN_SUITS) {
-        const R = pnSimDeclare(p, t, K), m = R.reduce((x, y) => x + y.v, 0) / K;
-        if (!best || m > best.m) best = { t, R, m };
-    }
-    S.ai[p] = { t: best.t, m: best.m, R: best.R };
+    const K = TEST && TEST.pnBidMC !== undefined ? TEST.pnBidMC : 40;
+    const R = {};
+    for (const t of PN_SUITS) R[t] = pnSimDeclare(p, t, K);
+    S.ai[p] = { R };
     return S.ai[p];
 }
 function pnAiBid(p) {
     const S = PN.S, nb = pnNextBid(S);
     if (TEST && TEST.pnRandom && TEST.pnRandom[p]) return Math.random() < 0.35 ? nb + Math.floor(Math.random() * 3) : 'pass';
     const E = pnAiEstimate(p), th = (TEST && TEST.pnTHt && TEST.pnTHt[pnTeam(p)]) || (TEST && TEST.pnTH) || PN_TH;
-    // la plus haute enchère qui rapporte encore plus que de laisser jouer l'adversaire
+    // l'atout : la couleur qui fait le plus de points en moyenne (sans pondération : plus stable) ;
+    // puis la plus haute enchère qui rapporte encore plus que de laisser jouer l'adversaire, d'après les donnes d'accord avec ce que les autres ont dit
+    const mean = t => E.R[t].reduce((a, x) => a + x.v, 0) / E.R[t].length;
+    const bt = PN_SUITS.reduce((a, t) => (mean(t) > mean(a) ? t : a)), R = E.R[bt];
+    const info = th.info === undefined ? PN_INFO : th.info, w = info === false ? null : pnWeights(R, p, info);
+    // et sans risquer souvent d'être « pas sur le tableau » (annonces de l'équipe + 25 < enchère) : au moins PN_BOARD des donnes imaginées doivent l'être
+    const board = th.board === undefined ? PN_BOARD : th.board, W = w || R.map(() => 1), Wt = W.reduce((a, b) => a + b, 0);
+    const onb = b => R.reduce((a, x, i) => a + (x.mt + 25 >= b ? W[i] : 0), 0) / Wt;
     let top = 0;
-    for (let b = pnMin(); b <= 60; b++) if (pnBidGain(E.R, b) >= th.pass) top = b;
-    PN.lastEv = { t: E.t, m: E.m, top };
+    for (let b = pnMin(); b <= 60; b++) if (pnBidGain(R, b, w) >= th.pass && (!board || onb(b) >= board)) top = b;
+    const bm = w ? R.reduce((a, x, i) => a + w[i] * x.v, 0) / w.reduce((a, b) => a + b, 0) : mean(bt);
+    PN.lastEv = { t: bt, m: bm, top };
     if (S.bid.by >= 0 && pnTeam(S.bid.by) === pnTeam(p) && nb + th.partner > top) return 'pass';   // le partenaire tient l'enchère
     return nb <= top ? nb : 'pass';
 }
 function pnAiTrump(p) {
     const S = PN.S;
     if (TEST && TEST.pnRandom && TEST.pnRandom[p]) return PN_SUITS[Math.floor(Math.random() * 4)];
-    const K = TEST && TEST.pnBidMC !== undefined ? TEST.pnBidMC : 24;
     // l'enchère est connue : on choisit l'atout qui la fait le plus souvent (puis le plus de points)
+    const E = pnAiEstimate(p), b = S.bid.cur;
     let best = null, bv = -1e9;
-    const b = S.bid.cur;
-    for (const t of PN_SUITS) {
-        const R = S.ai && S.ai[p] && S.ai[p].t === t ? S.ai[p].R : pnSimDeclare(p, t, K);
-        const v = pnBidGain(R, b);
-        if (v > bv) { bv = v; best = t; }
-    }
+    for (const t of PN_SUITS) { const R = E.R[t], v = pnBidGain(R, b, pnWeights(R, p)); if (v > bv) { bv = v; best = t; } }
     return best;
 }
 // abandonner ? on compare, dans des donnes imaginées, jouer la donne et abandonner
@@ -11998,8 +12102,9 @@ function roRender() {
             : `${roName(S.decl)} prend à <b>${S.bid.cur}</b><br><small>${S.phase === 'nest' ? 'il ramasse le nid et écarte 5 cartes…' : 'il choisit l\'atout…'}</small>`;
     } else if (t) {
         const dk = roTeam(S.decl), us = dk === 0, tt = [S.pts[0] + S.pts[2], S.pts[1] + S.pts[3]], need = Math.max(0, S.bid.cur - tt[dk]);
+        const np = S.disc.reduce((x, y) => x + roVal(y), 0);
         inf = `Atout <b class="big">${roColHTML(t)}</b> · enchère <b>${S.bid.cur}</b> (${S.decl === 0 ? 'toi' : roName(S.decl)})<br>` +
-            `<small>Points : vous <b>${tt[0]}</b> – <b>${tt[1]}</b> eux · ${need ? `il ${us ? 'vous' : 'leur'} faut encore ${need}` : `enchère faite${us ? '' : ' par eux'}`}</small>`;
+            `<small>Vous <b>${tt[0]}</b> – <b>${tt[1]}</b> eux · ${need ? `${us ? 'à faire' : 'à eux'} : ${need}` : 'enchère faite'} · <span class="ronid">nid${S.decl === 0 && !roKy() ? ` ${np}` : ''} → dernier pli</span></small>`;
     }
     $('ro-info').innerHTML = inf;
     // le centre
@@ -12063,7 +12168,7 @@ function roAfter(r) {
         roLog(m);
     } else if (r.disc) roLog(t ? `Tu écartes ${r.disc.map(roMini).join(' ')}.` : `${roName(r.p)} écarte 5 cartes.`);
     else if (r.trump) roLog(`${t ? 'Tu choisis' : roName(r.p) + ' choisit'} l'atout : ${roColHTML(r.trump)} ! ${S.turn === 0 ? 'Tu entames' : roName(S.turn) + ' entame'}.`);
-    else if (r.c) roLog(`${roSubj(r.p)} joue${t ? 's' : ''} ${roCn(r.c)}.${r.trickDone ? ` ${r.w === 0 ? 'Tu gagnes' : roName(r.w) + ' gagne'} le pli${r.g ? ` (${r.g} points)` : ''}${r.last ? ` et le nid${r.nest ? ` (${r.nest} points)` : ''}` : ''}.` : ''}`);
+    else if (r.c) roLog(`${roSubj(r.p)} joue${t ? 's' : ''} ${roCn(r.c)}.${r.trickDone ? ` ${r.w === 0 ? 'Tu gagnes' : roName(r.w) + ' gagne'} le pli${r.g ? ` (${r.g} points)` : ''}${r.last ? ` et le nid${r.nest ? ` : <b>${r.nest} points de plus</b> (${S.disc.map(roMini).join(' ')})` : ' (sans points)'}` : ''}.` : ''}`);
     if (S.phase === 'end') { roRender(); setTimeout(roShowResult, TEST && !TEST.realtime ? 0 : 1000); return; }
     roSave(); roRender();
     setTimeout(roContinue, r.trickDone && !(TEST && !TEST.realtime) ? 800 : 0);
@@ -12083,6 +12188,8 @@ function roPrompt() {
     else if (S.phase === 'trump') q = 'Choisis la couleur d\'atout.';
     else if (!S.trick.length) q = 'À toi d\'entamer.';
     else q = roRuleTxt(S, 0);
+    // le dernier pli emporte le nid : on le dit
+    if (S.phase === 'play' && S.nTr === roHandN() - 1) { const np = S.disc.reduce((x, y) => x + roVal(y), 0); q = `Dernier pli : il emporte aussi le nid${S.decl === 0 && !roKy() ? ` (${np} points)` : roKy() ? ' (sans points)' : ''} ! ` + q; }
     roMsg(RO.log.join('<br>') + (RO.log.length ? '<br>' : '') + '<b>' + q + '</b>');
 }
 // ce que la règle demande dans ce pli
@@ -12259,7 +12366,7 @@ function roRulesHTML() {
     <h4>Le jeu</h4><ul><li>${ky ? 'Le voisin de gauche du preneur' : 'Le voisin de gauche du donneur'} entame. Il faut <b>fournir</b> à la couleur demandée ; sinon, on joue ce qu'on veut (un atout prend le pli).</li>
         <li>L'oiseau est ${bas ? 'le plus <b>faible</b> atout' : 'le plus <b>fort</b> atout'} : il compte dans la couleur d'atout.${jk ? ' Il se joue <b>à tout moment</b>, même si on a la couleur demandée. Si on l\'entame, il faut jouer atout ; si l\'atout est demandé et qu\'on n\'a pas d\'autre atout, il faut le jouer.' : ''}</li>
         <li>Le plus fort atout gagne le pli ; sans atout, la plus forte carte de la couleur demandée.</li>
-        <li>L'écart (le nid) va à l'équipe qui gagne le <b>dernier pli</b>${ky ? '' : ', avec ses points'}.</li></ul>
+        <li>L'écart (le nid) va à l'équipe qui gagne le <b>dernier pli</b>${ky ? '' : ', avec ses points : le dernier pli peut donc rapporter beaucoup plus que ses 4 cartes'}. Pendant le jeu, la ligne du haut le rappelle (avec ses points, si c'est toi qui as écarté).</li></ul>
     <h4>La marque</h4><ul><li>Si l'équipe du preneur ramasse au moins son enchère, elle marque tous ses points ; sinon elle « chute » : elle perd son enchère.</li><li>La défense marque toujours les points qu'elle a ramassés.</li></ul>
     <h4>Sur cet écran</h4><ul><li>Touche une carte puis « Jouer » ; les cartes qu'on ne peut pas jouer sont grisées, et le message dit pourquoi.</li><li>Pour l'écart, touche 5 cartes puis le bouton ; les cartes du nid sont entourées de bleu. Les atouts ont un fond doré.</li><li>💡 conseille l'enchère, l'écart, l'atout et la carte.</li></ul>
     <h4>Conseils</h4><ul><li>L'équipe du preneur tire les atouts tôt pour protéger ses 10 et ses 14.</li><li>Quand ton partenaire gagne le pli, donne-lui tes cartes qui comptent ; sinon, garde-les.</li>${jk ? '<li>L\'oiseau vaut 20 : garde-le pour un pli qui rapporte, ou pour prendre le dernier pli et le nid.</li>' : ''}</ul>`;
@@ -29478,6 +29585,573 @@ declareJeu({
     lancer: o => mmStart({ nai: o.mmN, cumul7: o.mmCumul7, ace: o.mmAce, jackOnJack: o.mmJJ, mauManual: o.mmMau, limit: o.mmLimit }),
     regles: o => avecTemp(MM, { cumul7: o.mmCumul7, ace: o.mmAce, jackOnJack: o.mmJJ, mauManual: o.mmMau, limit: o.mmLimit }, mmRulesHTML),
     test: T => mmStart({ nai: T.n || 2, cumul7: T.cumul7, ace: T.ace, jackOnJack: T.jackOnJack, mauManual: T.mauManual, limit: T.limit || 100 }),
+});
+// =====================================================================
+// LE 8 AMÉRICAIN (Crazy Eights, États-Unis) — règles de Pagat (pagat.com/eights/crazy8s.html), Bicycle et Wikipédia.
+// 52 cartes, toi contre 1 à 4 ordinateurs. 5 cartes chacun (7 à deux). La carte du dessus de la pioche est retournée (un 8 : on la remet
+// dans la pioche et on en retourne une autre). À son tour, on pose une carte de la même couleur ou de la même valeur que la carte du talon ;
+// un 8 se pose sur n'importe quoi, et on nomme la couleur que le suivant doit jouer (ou un autre 8). On peut toujours piocher ;
+// sans carte à poser, on pioche jusqu'à pouvoir jouer. Pioche vide : on remélange le talon (réglage : on passe).
+// Le premier qui n'a plus de cartes gagne la manche et ramasse les points des autres : 8 = 50, figures et 10 = 10, As = 1, les autres
+// leur valeur. La partie se joue en 50 points par joueur (100 à deux, 200 à quatre).
+// Réglage « cartes spéciales » (les règles typiques de Pagat) : le 2 fait piocher 2 (on peut répondre par un 2, qui s'ajoute),
+// la Dame fait passer le suivant, l'As change le sens du jeu.
+// =====================================================================
+const EI = {
+    active: false, n: 3, players: [], stock: [], discard: [], turn: 0, dir: 1, suit: null, pending2: 0, drawn: 0, passes: 0,
+    scores: [], target: 0, targetOpt: 0, manche: 0, history: [], over: false, partieOver: false, result: null, dealer: 0,
+    special: false, drawMode: 'until', empty: 'reshuffle', busy: false, aiRunning: false, gen: 0, sel: null, pickSuit: false, newIds: [], voids: [],
+};
+const EI_RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R'];
+const EI_SN = { H: 'cœur', S: 'pique', D: 'carreau', C: 'trèfle' };
+const EI_RN = { A: 'As', V: 'Valet', D: 'Dame', R: 'Roi' };
+const eiPts = c => (c.r === '8' ? 50 : ['10', 'V', 'D', 'R'].includes(c.r) ? 10 : c.r === 'A' ? 1 : +c.r);
+const eiHandPts = H => H.reduce((t, c) => t + eiPts(c), 0);
+const eiName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, EI.n === 2 ? 'Ordi' : 'Ordi ' + p));
+const eiSubj = p => (p === 0 ? 'Tu' : eiName(p));
+const eiIsHuman = p => p === 0 && !(TEST && TEST.eiBots);
+const eiNext = (p, k = 1) => ((p + k * EI.dir) % EI.n + EI.n) % EI.n;
+const eiTop = () => EI.discard[EI.discard.length - 1];
+const eiSpeed = () => ({ lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
+const eiWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const eiArt = c => (c.r === 'A' ? "l'As" : c.r === 'D' ? 'la Dame' : 'le ' + (EI_RN[c.r] || c.r)) + ' de ' + EI_SN[c.s];
+const eiSpecial = c => EI.special && (c.r === '2' || c.r === 'D' || c.r === 'A');
+function eiSort(H) { return H.sort((a, b) => (a.r === '8') - (b.r === '8') || SUITS.indexOf(a.s) - SUITS.indexOf(b.s) || EI_RANKS.indexOf(a.r) - EI_RANKS.indexOf(b.r)); }
+
+// --- La donne ---
+function eiNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = [];
+    for (const s of SUITS) for (const r of EI_RANKS) deck.push({ s, r, id: r + s });
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    EI.players.forEach(P => { P.hand = []; });
+    const k = EI.n === 2 ? 7 : 5;
+    EI.dir = 1;
+    for (let j = 0; j < k; j++) for (let i = 1; i <= EI.n; i++) EI.players[eiNext(EI.dealer, i)].hand.push(deck.pop());
+    EI.players.forEach(P => eiSort(P.hand));
+    // la carte retournée : un 8 retourne dans la pioche (au milieu), on en prend une autre
+    let c = deck.pop();
+    while (c.r === '8') { deck.splice(Math.floor(deck.length / 2), 0, c); c = deck.pop(); }
+    EI.discard = [c]; EI.stock = deck;
+    Object.assign(EI, { suit: null, pending2: 0, drawn: 0, passes: 0, mel: 0, over: false, result: null, sel: null, pickSuit: false, newIds: [], voids: EI.players.map(() => ({})), first: null });
+    EI.turn = eiNext(EI.dealer);
+    // avec les cartes spéciales, la première carte agit (Pagat) : As, le jeu part vers la droite ; 2, le premier pioche 2 ; Dame, le premier passe
+    if (EI.special) {
+        if (c.r === 'A') { EI.dir = -1; EI.turn = eiNext(EI.dealer); EI.first = 'A'; }
+        else if (c.r === '2') { EI.pending2 = 2; EI.first = '2'; }
+        else if (c.r === 'D') { EI.first = 'D'; EI.skipped = EI.turn; EI.turn = eiNext(EI.turn); }
+    }
+}
+
+// --- Les cartes qu'on peut poser ---
+function eiCanPlay(c) {
+    const t = eiTop();
+    if (EI.pending2) return c.r === '2';                                     // un 2 en attente : seulement un autre 2 (pas un 8)
+    if (c.r === '8') return true;
+    const suit = EI.suit || t.s;
+    return c.s === suit || (!EI.suit && c.r === t.r);
+}
+const eiLegal = p => EI.players[p].hand.filter(eiCanPlay);
+// pioche vide : on remélange le talon, sauf la carte du dessus — trois fois au plus par manche (ensuite on passe, et si personne
+// ne peut plus jouer, la plus petite main gagne : une manche ne peut pas tourner sans fin)
+const EI_MAXMEL = 3;
+function eiRefill() {
+    if (EI.stock.length || EI.empty !== 'reshuffle' || EI.discard.length < 2 || (EI.mel || 0) >= EI_MAXMEL) return;
+    EI.mel = (EI.mel || 0) + 1;
+    const top = EI.discard.pop();
+    EI.stock = EI.discard;
+    for (let i = EI.stock.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [EI.stock[i], EI.stock[j]] = [EI.stock[j], EI.stock[i]]; }
+    EI.discard = [top];
+    EI.reshuffled = (EI.reshuffled || 0) + 1;
+}
+const eiCanDraw = () => { if (!EI.stock.length) eiRefill(); return EI.stock.length > 0; };
+function eiDrawCards(p, n) {
+    const got = [];
+    for (let k = 0; k < n; k++) { if (!eiCanDraw()) break; got.push(EI.stock.pop()); }
+    EI.players[p].hand.push(...got);
+    eiSort(EI.players[p].hand);
+    if (p === 0 && eiIsHuman(0)) EI.newIds = (EI.drawn ? EI.newIds : []).concat(got.map(c => c.id));
+    return got;
+}
+
+// --- Poser une carte (suit : la couleur nommée avec un 8) ---
+function eiPlay(p, id, suit) {
+    const P = EI.players[p], c = P.hand.find(x => x.id === id);
+    if (EI.over || EI.turn !== p || !c || !eiCanPlay(c)) return { ok: false };
+    if (EI.drawMode === 'one' && EI.drawn && EI.lastDrawn !== id) return { ok: false };      // « une seule carte » : après la pioche, seulement la carte piochée
+    if (c.r === '8' && !SUITS.includes(suit)) suit = eiBestSuit(P.hand.filter(x => x.id !== id));
+    P.hand = P.hand.filter(x => x.id !== id);
+    EI.discard.push(c);
+    const r = { ok: true, p, c, events: [] };
+    EI.suit = c.r === '8' ? suit : null;
+    if (c.r === '8') r.suit = suit;
+    EI.drawn = 0; EI.passes = 0;
+    if (p === 0) EI.newIds = [];
+    if (!P.hand.length) { r.win = true; eiEndManche(p, false); return r; }  // finir sur une carte spéciale : son effet ne compte pas
+    if (P.hand.length === 1) r.events.push('last');
+    if (EI.special && c.r === '2') { EI.pending2 += 2; EI.turn = eiNext(p); r.events.push('2'); return r; }
+    if (EI.special && c.r === 'D') { r.skipped = eiNext(p); EI.turn = eiNext(p, 2); r.events.push('D'); return r; }
+    if (EI.special && c.r === 'A' && EI.n > 2) { EI.dir = -EI.dir; r.events.push('A'); }
+    EI.turn = eiNext(p);
+    return r;
+}
+// Piocher : les cartes d'un 2, ou une carte (on peut toujours piocher ; on garde la main tant qu'on n'a pas joué)
+function eiDraw(p) {
+    if (EI.over || EI.turn !== p) return { ok: false };
+    if (EI.pending2) {
+        const n = EI.pending2, got = eiDrawCards(p, n);
+        EI.pending2 = 0; EI.drawn = 0; EI.turn = eiNext(p);
+        return { ok: true, p, n: got.length, two: n };
+    }
+    if (EI.drawMode === 'one' && EI.drawn) return { ok: false };
+    if (!eiLegal(p).length) { const t = eiTop(); EI.voids[p][EI.suit || t.s] = true; }    // il n'avait pas la couleur
+    const got = eiDrawCards(p, 1);
+    if (!got.length) return { ok: false, empty: true };
+    EI.drawn++; EI.lastDrawn = got[0].id;
+    const r = { ok: true, p, n: 1, card: got[0], canPlay: eiCanPlay(got[0]) };
+    if (EI.drawMode === 'one' && !r.canPlay) { EI.drawn = 0; EI.turn = eiNext(p); r.end = true; }
+    return r;
+}
+// Passer : seulement quand on ne peut ni jouer ni piocher (ou, « une seule carte », après avoir pioché)
+function eiPass(p) {
+    if (EI.over || EI.turn !== p) return { ok: false };
+    const may = EI.drawMode === 'one' && EI.drawn ? true : !eiLegal(p).length && !eiCanDraw() && !EI.pending2;
+    if (!may) return { ok: false };
+    EI.drawn = 0;
+    const r = { ok: true, p, pass: true };
+    if (!eiLegal(p).length && !eiCanDraw()) {
+        EI.passes++;
+        // personne ne peut plus jouer : la manche s'arrête, la plus petite main gagne et ramasse la différence
+        if (EI.passes >= EI.n) { const pts = EI.players.map(P => eiHandPts(P.hand)), w = pts.indexOf(Math.min(...pts)); r.blocked = true; r.win = w; eiEndManche(w, true); return r; }
+    }
+    EI.turn = eiNext(p);
+    return r;
+}
+function eiEndManche(w, blocked) {
+    const hp = EI.players.map(P => eiHandPts(P.hand));
+    const gain = EI.players.reduce((t, P, i) => t + (i === w ? 0 : blocked ? hp[i] - hp[w] : hp[i]), 0);
+    const before = EI.scores.slice();
+    EI.scores[w] += gain;
+    EI.partieOver = EI.scores[w] >= EI.target;
+    EI.result = { winner: w, blocked, gain, hp, before, hands: EI.players.map(P => P.hand.slice()) };
+    EI.history.push({ manche: EI.manche, winner: w, gain, totals: EI.scores.slice() });
+    EI.over = true; EI.gen++;
+    if (!(TEST && TEST.eiBots)) eiStat(st => {
+        st.manches++; if (w === 0) st.gagnees++;
+        if (EI.partieOver) { st.parties++; if (w === 0) st.partiesGagnees++; }
+    });
+    eiSave();
+}
+
+// --- L'ordinateur ---
+// la couleur à nommer avec un 8 : celle dont on a le plus de cartes (les grosses comptent un peu plus)
+function eiBestSuit(H) {
+    const n = {};
+    H.filter(c => c.r !== '8').forEach(c => { n[c.s] = (n[c.s] || 0) + 1 + eiPts(c) / 60; });
+    return SUITS.slice().sort((a, b) => (n[b] || 0) - (n[a] || 0))[0];
+}
+// les poids (réglés sur des milliers de manches contre l'Ordi « de base », voir le todo)
+const EI_AI = { pts: 0.08, hoard: 7, suit: 0.7, rank: 0.4, void: 1 };
+function eiAiChoice(p) {
+    const H = EI.players[p].hand, K = (TEST && TEST.eiAI && TEST.eiAI[p]) || EI_AI;
+    let L = eiLegal(p);
+    if (EI.drawMode === 'one' && EI.drawn) L = L.filter(c => c.id === EI.lastDrawn);
+    if (TEST && TEST.eiRandom && TEST.eiRandom[p]) { if (!L.length) return null; const c = L[Math.floor(Math.random() * L.length)]; return { c, suit: c.r === '8' ? SUITS[Math.floor(Math.random() * 4)] : null }; }
+    if (!L.length) return null;
+    const nx = eiNext(p), nextN = EI.players[nx].hand.length, minOpp = Math.min(...EI.players.map((Q, i) => (i === p ? 99 : Q.hand.length)));
+    const score = c => {
+        if (H.length === 1) return 100;                                       // la dernière carte : on gagne
+        const rest = H.filter(x => x.id !== c.id);
+        let s = eiPts(c) * K.pts;                                             // se débarrasser des grosses cartes
+        if (c.r === '8') {
+            // le 8 : à garder pour se débloquer, sauf en fin de manche ou quand un adversaire va finir
+            s -= rest.length > 2 && minOpp > 2 ? K.hoard : 1;
+            const st = eiBestSuit(rest);
+            s += rest.filter(x => x.s === st).length * 0.5;
+            if (EI.voids[nx][st] === undefined) s += 0; else s += 1.5;
+            return s + Math.random() * 0.2;
+        }
+        // garder la main : des cartes qui pourront suivre (même couleur ou même valeur)
+        s += rest.filter(x => x.s === c.s).length * K.suit + rest.filter(x => x.r === c.r).length * K.rank;
+        // la couleur qu'on laisse : le suivant ne l'a peut-être pas
+        if (EI.voids[nx][c.s]) s += (nextN <= 2 ? 3 : 1) * K.void;
+        if (EI.special) {
+            if (c.r === '2') s += EI.pending2 ? 50 : nextN <= 3 ? 4 : 1;
+            if (c.r === 'D') s += nextN <= 2 ? 4 : 1.2;
+            if (c.r === 'A' && EI.n > 2) { const pv = EI.players[eiNext(p, -1)].hand.length; s += pv > nextN ? 1.5 : -1; }
+        }
+        return s + Math.random() * 0.2;
+    };
+    const c = L.slice().sort((a, b) => score(b) - score(a))[0];
+    return { c, suit: c.r === '8' ? eiBestSuit(H.filter(x => x.id !== c.id)) : null };
+}
+
+function eiStats() { return Object.assign({ manches: 0, gagnees: 0, parties: 0, partiesGagnees: 0 }, loadJSON('huit_stats', {})); }
+function eiStat(fn) { const s = eiStats(); fn(s); if (!(TEST && !TEST.eiSave)) saveJSON('huit_stats', s); }
+const EI_SAVE = ['players', 'n', 'stock', 'discard', 'turn', 'dir', 'suit', 'pending2', 'drawn', 'lastDrawn', 'passes', 'mel', 'scores', 'target', 'targetOpt', 'manche', 'history',
+    'over', 'partieOver', 'result', 'dealer', 'special', 'drawMode', 'empty', 'voids'];
+function eiSave() {
+    if (TEST && !TEST.eiSave) return;
+    const o = {}; for (const k of EI_SAVE) o[k] = EI[k];
+    saveJSON('huit_game', o);
+}
+// =====================================================================
+// LE 8 AMÉRICAIN : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function eiMsg(text, err = false) { const m = $('ei-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const eiCanAct = () => EI.active && !EI.over && !EI.busy && eiIsHuman(EI.turn) && EI.players.length > 0;
+const eiTag = r => (r === '8' ? 'couleur' : !EI.special ? '' : ({ '2': '+2', D: 'passe', A: EI.n > 2 ? 'sens' : '' })[r] || '');
+function eiCardEl(c, cls = '') {                                              // la carte, avec son effet écrit en bas
+    const d = rmCardEl(c, cls), t = eiTag(c.r);
+    if (t) d.insertAdjacentHTML('beforeend', `<span class="eitag et${c.r}">${t}</span>`);
+    return d;
+}
+const eiSuitHTML = s => `<span class="eisym${RED[s] ? ' red' : ''}">${SUI(s)}</span>`;
+function eiRender() {
+    if (!EI.active || !EI.players.length) return;
+    const P = EI.players;
+    $('ei-stats').innerHTML = P.map((_, i) => `<span class="chip${EI.turn === i && !EI.over ? ' tchip' : ''}">${i === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiSh(i, EI.n === 2 ? 'Ordi' : 'O' + i)} ${EI.scores[i] || 0}</span>`).join('') +
+        `<span class="chip">→ ${EI.target}</span>`;
+    $('ei-opps').innerHTML = P.slice(1).map((Q, k) => { const i = k + 1; return `<div class="ropp${EI.turn === i && !EI.over ? ' turn' : ''}"><b>${eiName(i)}</b>` +
+        `${Q.hand.length === 1 && !EI.over ? ' <span class="eilast">dernière !</span>' : ''}<br>${Q.hand.length} carte${Q.hand.length > 1 ? 's' : ''}<div class="minib">${'<i></i>'.repeat(Math.min(Q.hand.length, 12))}</div></div>`; }).join('');
+    // le centre : la pioche, le talon, la couleur demandée, les 2 à piocher, le sens
+    const zc = $('ei-center');
+    zc.innerHTML = '';
+    const z = document.createElement('div');
+    z.className = 'eirow';
+    zc.appendChild(z);
+    const can = eiCanAct(), canDraw = EI.stock.length > 0 || (EI.empty === 'reshuffle' && EI.discard.length > 1 && (EI.mel || 0) < EI_MAXMEL);
+    const pi = document.createElement('div');
+    pi.className = 'rpile' + (can && canDraw && !eiLegal(0).length ? ' glow' : '');                  // rien à jouer : la pioche s'allume
+    pi.dataset.pile = 'stock';
+    pi.innerHTML = `<div class="lbl">Pioche</div><div class="card ${EI.stock.length ? 'back' : 'rvide'}"></div>${EI.stock.length ? `<div class="cnt">${EI.stock.length}</div>` : ''}`;
+    z.appendChild(pi);
+    const dz = document.createElement('div');
+    dz.className = 'rpile eidisc';
+    dz.innerHTML = '<div class="lbl">Talon</div>';
+    dz.appendChild(eiCardEl(eiTop()));
+    z.appendChild(dz);
+    const info = document.createElement('div');
+    info.className = 'eiinfo';
+    info.innerHTML = (EI.suit ? `<div class="eiwish">Demandé :<br>${eiSuitHTML(EI.suit)}<br><small>${EI_SN[EI.suit]}</small></div>` : '') +
+        (EI.pending2 ? `<div class="ei2">+${EI.pending2}<br><small>à piocher</small></div>` : '') +
+        (EI.special && EI.n > 2 ? `<div class="eidir">${EI.dir > 0 ? '↻' : '↺'}<br><small>${EI.dir > 0 ? 'vers la gauche' : 'vers la droite'}</small></div>` : '');
+    z.appendChild(info);
+    zc.insertAdjacentHTML('beforeend', `<div class="eileg"><span><b>8</b> sur n'importe quoi : on choisit la couleur</span>` +
+        (EI.special ? `<span><b>2</b> le suivant pioche 2 (ou répond par un 2)</span><span><b>Dame</b> le suivant passe</span>${EI.n > 2 ? '<span><b>As</b> le sens change</span>' : ''}` : '') + '</div>');
+    // les boutons
+    const acts = $('ei-acts');
+    acts.innerHTML = '';
+    const btn = (label, data, cls = '') => { const b = document.createElement('button'); b.className = 'act ' + cls; b.innerHTML = label; Object.assign(b.dataset, data); acts.appendChild(b); return b; };
+    if (can && EI.pickSuit) {
+        SUITS.forEach(s => btn(`${eiSuitHTML(s)} <small>${P[0].hand.filter(c => c.s === s && c.id !== EI.sel && c.r !== '8').length}</small>`, { suit: s }, 'eisuit'));
+        btn('Annuler', { ei: 'cancel' });
+    } else if (can) {
+        const sel = EI.sel && P[0].hand.find(c => c.id === EI.sel), L = eiLegal(0);
+        if (sel) btn(sel.r === '8' ? `Jouer ${eiArt(sel)} et choisir la couleur` : `Jouer ${eiArt(sel)}`, { ei: 'play' }, 'go');
+        if (EI.pending2) btn(`Piocher ${EI.pending2} cartes`, { ei: 'draw' }, sel ? '' : 'go');
+        else if (EI.drawMode === 'one' && EI.drawn) btn('Garder la carte (fin du tour)', { ei: 'pass' });
+        else if (canDraw) btn('Piocher', { ei: 'draw' }, sel || L.length ? '' : 'go');
+        else if (!L.length) btn('Passer (plus de pioche)', { ei: 'pass' }, 'go');
+    }
+    $('ei-hint').disabled = !can;
+    // ta main
+    let L0 = can ? eiLegal(0) : null;
+    if (L0 && EI.drawMode === 'one' && EI.drawn) L0 = L0.filter(c => c.id === EI.lastDrawn);
+    const legal = L0 ? new Set(L0.map(c => c.id)) : null;
+    const h = $('ei-hand');
+    h.innerHTML = '';
+    P[0].hand.forEach(c => h.appendChild(eiCardEl(c, [EI.sel === c.id ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : '', (EI.newIds || []).includes(c.id) ? 'newc' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = P[0].hand.length;
+    const step = n > 1 ? Math.min(cw + 6, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('ei-me');
+    me.className = 'pname t0' + (EI.turn === 0 && !EI.over ? ' turn' : '');
+    me.innerHTML = `${eiName(0)} · ${n} carte${n > 1 ? 's' : ''} · ${eiHandPts(P[0].hand)} points en main${n === 1 && !EI.over ? ' · <b>dernière carte !</b>' : ''}`;
+}
+
+// --- Les messages ---
+function eiDrawMsg(r) {
+    const who = eiSubj(r.p), t = r.p === 0;
+    if (r.blocked) return `Plus de cartes à piocher et personne ne peut jouer : la manche s'arrête, ${r.win === 0 ? 'tu as' : eiName(r.win) + ' a'} la plus petite main.`;
+    if (r.pass) return `${who} passe${t ? 's' : ''} : ${t ? 'tu ne peux' : 'il ne peut'} ni jouer ni piocher.`;
+    if (r.two) return `${who} pioche${t ? 's' : ''} ${r.n} carte${r.n > 1 ? 's' : ''} (les 2) et passe${t ? 's' : ''} ${t ? 'ton' : 'son'} tour.`;
+    if (t) return `Tu pioches ${eiArt(r.card)}${r.canPlay ? ' : tu peux le poser' : ''}.${r.end ? ' Il ne va pas : ton tour est fini.' : ''}`;
+    return `${who} pioche une carte.`;
+}
+function eiPlayMsg(r) {
+    const who = eiSubj(r.p), t = r.p === 0;
+    let m = `${who} pose${t ? 's' : ''} ${eiArt(r.c)}`;
+    if (r.suit) m += ` et ${t ? 'demandes' : 'demande'} du ${EI_SN[r.suit]} ${eiSuitHTML(r.suit)}`;
+    m += '.';
+    if (r.events.includes('2')) m += ` ${EI.turn === 0 ? 'Tu dois' : eiName(EI.turn) + ' doit'} piocher ${EI.pending2} cartes, ou répondre par un 2.`;
+    if (r.events.includes('D')) m += ` ${r.skipped === 0 ? 'Tu passes ton' : eiName(r.skipped) + ' passe son'} tour.`;
+    if (r.events.includes('A')) m += ` Le sens du jeu change : ${EI.dir > 0 ? 'vers la gauche' : 'vers la droite'}.`;
+    if (r.events.includes('last')) m += ` « Dernière carte ! »`;
+    if (r.win) m += ` ${t ? 'Tu n\'as' : 'Il n\'a'} plus de cartes !`;
+    return m;
+}
+function eiAfter(r, pre = '') {
+    EI.busy = EI.aiRunning = false;
+    EI.sel = null; EI.pickSuit = false;
+    const m = r ? (r.c ? eiPlayMsg(r) : eiDrawMsg(r)) : '';
+    if (EI.over) { eiMsg(pre + m); eiRender(); setTimeout(eiShowResult, TEST && !TEST.realtime ? 0 : 900); return; }
+    eiSave(); eiRender();
+    eiContinue(pre + (m ? m + ' ' : ''));
+}
+function eiContinue(pre = '') {
+    if (!EI.active || EI.over) return;
+    if (!eiIsHuman(EI.turn)) { if (pre) eiMsg(pre); setTimeout(eiAiTurn, 0); return; }
+    eiRender();
+    const t = eiTop(), L = eiLegal(0);
+    let q;
+    if (EI.pending2) q = L.length ? `Un 2 ! Réponds par un 2, ou pioche ${EI.pending2} cartes.` : `Un 2 : tu dois piocher ${EI.pending2} cartes.`;
+    else if (EI.drawMode === 'one' && EI.drawn) q = L.some(c => c.id === EI.lastDrawn) ? 'Pose la carte piochée, ou garde-la (fin du tour).' : 'Ton tour est fini.';
+    else {
+        const need = EI.suit ? `du ${EI_SN[EI.suit]} ${eiSuitHTML(EI.suit)} (demandé)` : `du ${EI_SN[t.s]} ${eiSuitHTML(t.s)} ou ${t.r === 'A' ? 'un As' : t.r === 'D' ? 'une Dame' : 'un ' + (EI_RN[t.r] || t.r)}`;
+        q = L.length ? `À toi : ${need}, ou un 8.${EI.drawMode === 'until' ? ' Tu peux aussi piocher.' : ''}` : (EI.stock.length || (EI.empty === 'reshuffle' && EI.discard.length > 1 && (EI.mel || 0) < EI_MAXMEL) ? `Tu n'as rien à poser (il faut ${need}, ou un 8) : pioche${EI.drawMode === 'until' ? ' jusqu\'à pouvoir jouer' : ''}.` : 'Tu n\'as rien à poser et la pioche est vide : passe.');
+    }
+    eiMsg(pre + '<b>' + q + '</b>');
+}
+async function eiAiTurn() {
+    if (EI.aiRunning || !EI.active || EI.over || eiIsHuman(EI.turn)) return;
+    const p = EI.turn, gen = EI.gen;
+    const alive = () => !HALTED && EI.active && !EI.over && gen === EI.gen && EI.turn === p;
+    EI.aiRunning = EI.busy = true;
+    eiRender();
+    let pre = '';
+    try {
+        await eiWait(eiSpeed());
+        if (!alive()) return;
+        // il pioche jusqu'à pouvoir jouer (ou une seule carte), puis pose
+        for (let k = 0; k < 60; k++) {
+            if (EI.pending2 && !eiLegal(p).length) { const r = eiDraw(p); if (TEST && TEST.check) TEST.check(EI, r); EI.aiRunning = false; eiAfter(r, pre); return; }
+            const ch = eiAiChoice(p);
+            if (ch) { const r = eiPlay(p, ch.c.id, ch.suit); if (TEST && TEST.check) TEST.check(EI, r); if (!r.ok) { EI.errs = (EI.errs || []).concat([['coup refusé', p]]); return; } EI.aiRunning = false; eiAfter(r, pre); return; }
+            if (EI.drawMode === 'one' && EI.drawn) { const r = eiPass(p); if (TEST && TEST.check) TEST.check(EI, r); EI.aiRunning = false; eiAfter(r, pre); return; }
+            const r = eiDraw(p);
+            if (TEST && TEST.check) TEST.check(EI, r);
+            if (!r.ok) { const r2 = eiPass(p); if (TEST && TEST.check) TEST.check(EI, r2); if (!r2.ok) { EI.errs = (EI.errs || []).concat([['bloqué', p]]); return; } EI.aiRunning = false; eiAfter(r2, pre); return; }
+            pre = ''; EI.drawCount = (EI.drawCount || 0) + 1;
+            if (r.end) { EI.aiRunning = false; eiAfter(r, pre); return; }
+            eiMsg(`${eiName(p)} pioche ${EI.drawn > 1 ? EI.drawn + ' cartes' : 'une carte'}.`);
+            eiRender();
+            await eiWait(eiSpeed() * 0.45);
+            if (!alive()) return;
+            pre = `${eiName(p)} a pioché ${EI.drawn > 1 ? EI.drawn + ' cartes' : 'une carte'}. `;
+        }
+    } finally { EI.aiRunning = false; EI.busy = false; }
+}
+
+// --- Fin de manche, partie ---
+function eiShowResult() {
+    const R = EI.result;
+    if (TEST && TEST.eiBots) { hook('onHuitManche', R, EI); setTimeout(() => { if (!(TEST.stop && TEST.stop())) (EI.partieOver ? eiNewPartie() : eiNewManche()); }, 0); return; }
+    const rows = EI.players.map((P, i) => `<tr><td>${eiName(i)}</td><td style="text-align:left">${R.hands[i].map(c => `<span class="${RED[c.s] ? 'r' : ''}">${cname(c)}</span>`).join(' ') || '—'}</td><td>${R.hp[i]}</td><td><b>${EI.scores[i]}</b></td></tr>`).join('');
+    const w = R.winner;
+    let next, buttons;
+    if (EI.partieOver) {
+        next = `<b>${w === 0 ? 'Tu gagnes la partie !' : eiName(w) + ' gagne la partie.'}</b> (${EI.target} points atteints)`;
+        buttons = [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    } else {
+        next = `Le premier à ${EI.target} points gagne la partie.`;
+        buttons = [{ label: 'Manche suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    }
+    modal(`<div class="endgame"><div class="trophy">${w === 0 ? '🏆' : '🃏'}</div><h3>${w === 0 ? 'Tu gagnes la manche' : eiName(w) + ' gagne la manche'} : +${R.gain}</h3>
+        ${R.blocked ? `<p>Plus de cartes à piocher et personne ne pouvait jouer : la plus petite main gagne et ramasse la différence avec chacun.</p>` : `<p>${w === 0 ? 'Tu ramasses' : eiName(w) + ' ramasse'} les points des cartes restées dans les autres mains.</p>`}
+        <table class="sheet"><tr><th>Joueur</th><th style="text-align:left">Cartes restées</th><th>Points</th><th>Total</th></tr>${rows}</table>
+        <p style="font-size:12px;color:#777;margin:6px 0 0">8 = 50, Roi, Dame, Valet, 10 = 10, As = 1, les autres leur valeur.</p>
+        <div class="next">${next}</div></div>`, buttons, 2).then(v => {
+        if (v === 'next') eiNewManche();
+        else if (v === 'new') eiNewPartie();
+        else { eiSave(); location.reload(); }
+    });
+}
+function eiNewPartie() {
+    tirageAuSort(Object.assign(tirFr(['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R']), {
+        jeu: 'huit', n: EI.n, nom: eiName, suivant: p => (p + 1) % EI.n, defaut: () => 0,
+        note: 'Le Roi est la plus forte, l\'As la plus faible.',
+    }), d => {
+        Object.assign(EI, { scores: EI.players.map(() => 0), history: [], manche: 0, partieOver: false, dealer: (d + EI.n - 1) % EI.n });
+        eiNewManche();
+    });
+}
+function eiNewManche(seed) {
+    EI.gen++;
+    EI.manche++;
+    EI.dir = 1;
+    EI.dealer = (EI.dealer + 1) % EI.n;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (EI.deals = (EI.deals || 0) + 1);
+    EI.skipped = null;
+    eiNewDeal(seed);
+    eiSave(); eiRender();
+    const f = EI.first === 'A' ? 'Première carte : un As, le jeu part vers la droite. ' : EI.first === '2' ? `Première carte : un 2, ${EI.turn === 0 ? 'tu dois' : eiName(EI.turn) + ' doit'} piocher 2 cartes ou répondre par un 2. `
+        : EI.first === 'D' ? `Première carte : une Dame, ${EI.skipped === 0 ? 'tu passes ton' : eiName(EI.skipped) + ' passe son'} tour. ` : '';
+    const pre = `Manche ${EI.manche} : ${EI.dealer === 0 ? 'tu donnes' : eiName(EI.dealer) + ' donne'} ${EI.n === 2 ? 7 : 5} cartes chacun. ${f}`;
+    eiMsg(pre);
+    setTimeout(() => eiContinue(pre), TEST && !TEST.realtime ? 0 : 800);
+}
+
+// --- Le joueur ---
+function eiSelect(id) {
+    if (!eiCanAct() || EI.pickSuit) return;
+    const c = EI.players[0].hand.find(x => x.id === id);
+    if (!c) return;
+    if (EI.sel === id) { EI.sel = null; eiRender(); return; }
+    if (EI.drawMode === 'one' && EI.drawn && id !== EI.lastDrawn) { eiMsg('Après avoir pioché, tu ne peux poser que la carte piochée (ou la garder).', true); return; }
+    if (!eiCanPlay(c)) {
+        const t = eiTop();
+        eiMsg(EI.pending2 ? (c.r === '8' ? 'Un 2 est en attente : un 8 ne peut pas y répondre, seulement un autre 2. Sinon, pioche.' : 'Un 2 est en attente : seul un 2 peut répondre, sinon pioche.')
+            : `${eiArt(c)[0].toUpperCase() + eiArt(c).slice(1)} ne va pas : il faut ${EI.suit ? `du ${EI_SN[EI.suit]} (demandé avec le 8)` : `du ${EI_SN[t.s]} ou ${t.r === 'A' ? 'un As' : t.r === 'D' ? 'une Dame' : 'un ' + (EI_RN[t.r] || t.r)}`}, ou un 8.`, true);
+        return;
+    }
+    EI.sel = id;
+    if ($('ei-msg').className === 'err') eiContinue();
+    eiRender();
+}
+function eiHumanPlay(suit) {
+    if (!eiCanAct() || !EI.sel) return;
+    const c = EI.players[0].hand.find(x => x.id === EI.sel);
+    if (!c) return;
+    if (c.r === '8' && !suit && EI.players[0].hand.length > 1) { EI.pickSuit = true; eiRender(); eiMsg('Quelle couleur demandes-tu ?'); return; }
+    const r = eiPlay(0, EI.sel, suit || c.s);
+    if (!r.ok) return;
+    if (TEST && TEST.check) TEST.check(EI, r);
+    eiAfter(r);
+}
+function eiHumanDraw() {
+    if (!eiCanAct()) return;
+    EI.sel = null;
+    const r = eiDraw(0);
+    if (!r.ok) { if (r.empty) eiContinue(); return; }
+    if (TEST && TEST.check) TEST.check(EI, r);
+    if (r.two || r.end) { eiAfter(r); return; }
+    eiSave(); eiRender();
+    eiMsg(eiDrawMsg(r) + ' <b>' + (r.canPlay ? (EI.drawMode === 'one' ? 'Pose-la, ou garde-la.' : 'Pose une carte, ou pioche encore.') : eiLegal(0).length ? 'Pose une carte, ou pioche encore.' : 'Rien à poser : pioche encore.') + '</b>');
+    if (r.canPlay && EI.drawMode === 'one') { EI.sel = r.card.id; eiRender(); }
+}
+function eiHumanPass() {
+    if (!eiCanAct()) return;
+    const r = eiPass(0);
+    if (!r.ok) return;
+    if (TEST && TEST.check) TEST.check(EI, r);
+    eiAfter(r);
+}
+function eiHint() {
+    if (!eiCanAct()) return;
+    const ch = eiAiChoice(0);
+    if (!ch) { eiMsg(EI.pending2 ? `💡 Pioche les ${EI.pending2} cartes.` : EI.drawMode === 'one' && EI.drawn ? '💡 Garde la carte.' : '💡 Tu n\'as rien à poser : pioche.'); return; }
+    EI.sel = ch.c.id; eiRender();
+    eiMsg(`💡 Pose ${eiArt(ch.c)}${ch.suit ? ` et demande du ${EI_SN[ch.suit]} (ta couleur la plus longue)` : ''}.${ch.c.r === '8' ? '' : EI.players[0].hand.some(c => c.r === '8') ? ' Garde ton 8 pour te débloquer.' : ''}`);
+}
+
+// --- Démarrage, menu, règles ---
+function eiStart(opts) {
+    EI.active = true;
+    $('huit').hidden = false;
+    const sv = opts.resume ? loadJSON('huit_game', null) : null;
+    if (sv && sv.players) {
+        Object.assign(EI, sv, { busy: false, aiRunning: false, sel: null, pickSuit: false, newIds: [] });
+        eiRender();
+        if (EI.over) { eiShowResult(); return; }
+        eiMsg('Partie reprise.');
+        setTimeout(() => eiContinue('Partie reprise. '), 400);
+        return;
+    }
+    EI.n = Math.max(2, Math.min(5, (opts.nai || 2) + 1));
+    EI.special = !!opts.special; EI.drawMode = opts.drawMode === 'one' ? 'one' : 'until'; EI.empty = opts.empty === 'pass' ? 'pass' : 'reshuffle';
+    EI.targetOpt = +opts.target || 0;
+    EI.target = EI.targetOpt || 50 * EI.n;
+    EI.players = Array.from({ length: EI.n }, () => ({ hand: [] }));
+    eiNewPartie();
+}
+async function eiMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Les points de chaque manche</small></button>
+        <button data-v="stats">📊 Statistiques<small>Manches et parties gagnées</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les scores repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const rows = EI.history.map(h => `<tr><td>${h.manche}</td><td>${eiName(h.winner)}</td><td>+${h.gain}</td>${h.totals.map(x => `<td>${x}</td>`).join('')}</tr>`).join('');
+        modal(`<h3>Feuille de marque</h3>` + (rows ? `<table class="sheet"><tr><th>#</th><th>Gagnant</th><th>Gain</th>${EI.players.map((_, i) => `<th>${i === 0 ? 'Toi' : aiSh(i, EI.n === 2 ? 'Ordi' : 'O' + i)}</th>`).join('')}</tr>${rows}</table>` : '<p>Aucune manche finie.</p>'), [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = eiStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du 8 américain</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Manches jouées</td><td>${s.manches}</td><td></td></tr><tr><td>Manches gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td></td></tr><tr><td>Parties gagnées</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Nouvelle partie : les scores repartent à 0 ?')) eiNewPartie(); }
+    else if (v === 'home') { eiSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function eiRulesHTML() {
+    const sp = EI.special, one = EI.drawMode === 'one';
+    return `<h3>Règles : 8 américain</h3>${originHTML('huit')}
+    <h4>But</h4><p>Se débarrasser de toutes ses cartes le premier. Toi contre 1 à 4 ordinateurs, avec un jeu de 52 cartes. La partie se joue en <b>${EI.targetOpt ? EI.targetOpt : '50 points par joueur (100 à deux, 150 à trois, 200 à quatre, 250 à cinq)'}</b>.</p>
+    <h4>La donne</h4><p>5 cartes chacun (7 à deux). La carte du dessus de la pioche est retournée : c'est le début du talon. Si c'est un 8, on la remet dans la pioche et on en retourne une autre.${sp ? ' Avec les cartes spéciales, la première carte agit : un As, le jeu part vers la droite ; un 2, le premier joueur pioche 2 cartes (ou répond par un 2) ; une Dame, le premier joueur passe.' : ''}</p>
+    <h4>Le jeu</h4><ul><li>À son tour, on pose une carte de la <b>même couleur</b> ou de la <b>même valeur</b> que la carte du talon.</li>
+        <li>Un <b>8</b> se pose sur n'importe quelle carte (on dit « crazy », fou) : on <b>nomme une couleur</b>, et le suivant doit jouer cette couleur, ou un autre 8.</li>
+        <li>${one ? 'Sans carte à poser (ou si on préfère), on pioche <b>une</b> carte : si elle va, on peut la poser ; sinon, le tour est fini.' : 'On peut <b>toujours piocher</b>, même avec une carte à poser ; sans carte à poser, on pioche jusqu\'à pouvoir jouer.'}</li>
+        <li>${EI.empty === 'reshuffle' ? 'Quand la pioche est vide, on remélange le talon (sauf sa carte du dessus) pour en faire une nouvelle — trois fois au plus par manche ; ensuite, celui qui ne peut pas jouer passe.' : 'Quand la pioche est vide, celui qui ne peut pas jouer passe.'} Si personne ne peut plus jouer, la manche s'arrête : la plus petite main gagne.</li>
+        ${sp ? `<li>Les cartes spéciales : le <b>2</b> fait piocher 2 cartes au suivant, sauf s'il répond par un 2 (alors le suivant en pioche 4, et ainsi de suite) — un 8 ne répond pas à un 2. La <b>Dame</b> fait passer le suivant.${EI.n > 2 ? ' L\'<b>As</b> change le sens du jeu.' : ' (À deux, l\'As n\'a pas d\'effet.)'} Si on finit sur une carte spéciale, son effet ne compte pas.</li>` : ''}</ul>
+    <h4>La marque</h4><p>Le premier qui n'a plus de cartes gagne la manche et ramasse les points des cartes restées dans les autres mains : <b>8 = 50</b>, Roi, Dame, Valet et 10 = 10, As = 1, les autres leur valeur. Partie bloquée : la plus petite main ramasse la différence avec chacun.</p>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte puis « Jouer » ; les cartes qu'on ne peut pas poser sont grisées, et le message dit pourquoi. Avec un 8, choisis la couleur ensuite.</li><li>Touche la pioche ou « Piocher » pour piocher ; les cartes piochées sont entourées de bleu.</li><li>💡 conseille une carte et la couleur à demander.</li></ul>
+    <h4>Conseils</h4><ul><li>Garde tes 8 pour te débloquer : ils valent 50 points si tu les gardes trop longtemps, mais un 8 au bon moment te sauve.</li><li>Pose d'abord tes grosses cartes (10, figures) ; avec un 8, demande ta couleur la plus longue.</li><li>Quand un adversaire n'a plus qu'une carte, change de couleur, de préférence pour une qu'il n'a pas pu jouer.</li></ul>`;
+}
+$('ei-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) eiSelect(el.dataset.id); });
+$('ei-center').addEventListener('click', e => { if (e.target.closest('.rpile[data-pile="stock"]') && eiCanAct() && !EI.pickSuit && !(EI.drawMode === 'one' && EI.drawn)) eiHumanDraw(); });
+$('ei-acts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.suit) { eiHumanPlay(b.dataset.suit); return; }
+    const k = b.dataset.ei;
+    if (k === 'play') eiHumanPlay();
+    else if (k === 'draw') eiHumanDraw();
+    else if (k === 'pass') eiHumanPass();
+    else if (k === 'cancel') { EI.pickSuit = false; eiRender(); eiContinue(); } });
+$('ei-hint').addEventListener('click', eiHint);
+$('ei-rules').addEventListener('click', () => showHelp(eiRulesHTML()));
+$('ei-menu').addEventListener('click', eiMenu);
+window.addEventListener('resize', () => { if (EI.active) eiRender(); });
+document.addEventListener('visibilitychange', () => { if (EI.active) eiSave(); });
+window.huit = { EI, eiPlay, eiDraw, eiPass, eiLegal, eiCanPlay, eiAiChoice, eiRender, eiSelect, eiNewDeal };
+// Le 8 américain : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'huit',
+    pays: 'États-Unis',
+    nom: '8 américain',
+    nomOrigine: 'Crazy Eights',
+    famille: 'defausse',
+    sous: '2 à 5 joueurs',
+    desc: 'Le « Crazy Eights » : 52 cartes, même couleur ou même valeur que le talon ; les 8 se posent sur tout et changent la couleur. Le premier sans cartes ramasse les points des autres.',
+    origine: `Apparu aux États-Unis dans les années 1930 sous le nom d'« Eights » ; le nom de « Crazy Eights » date des années 1940. C'est l'ancêtre du Uno, et un cousin du Mau-Mau allemand. Règles de Pagat, de Bicycle et de Wikipédia (la partie en 50 points par joueur).`,
+    actif: () => EI.active,
+    enregistrer: () => eiSave(),
+    partie: () => { const s = loadJSON('huit_game', null); return s && s.players && !(s.over && s.partieOver) ? s : null; },
+    reprise: s => `Reprendre le 8 américain · manche ${s.manche} · ${s.scores.map((x, i) => (i ? 'O' + i : 'Toi') + ' ' + x).join(' – ')}`,
+    enregistree: s => `8 américain enregistré : manche ${s.manche}, ${s.scores.map((x, i) => (i ? 'O' + i : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
+    reprendre: () => eiStart({ resume: true }),
+    ordis: o => o.eiN,
+    reglages: [{
+        lignes: [
+            { titre: '8 américain : adversaires', cle: 'eiN', choix: [[1, '1 ordi'], [2, '2 ordis'], [3, '3 ordis'], [4, '4 ordis']], defaut: 2 },
+            TON_NOM,
+            { titre: 'Cartes spéciales', cle: 'eiSpecial', choix: [[false, 'Non : seul le 8 est spécial'], [true, 'Oui : 2 fait piocher 2, Dame fait passer, As change le sens']], defaut: false },
+            { titre: 'Piocher', cle: 'eiDraw', choix: [['until', 'Jusqu\'à pouvoir jouer'], ['one', 'Une carte, puis on la pose ou on passe']], defaut: 'until' },
+            { titre: 'Pioche vide', cle: 'eiEmpty', choix: [['reshuffle', 'On remélange le talon'], ['pass', 'On passe']], defaut: 'reshuffle' },
+            { titre: 'Partie en', cle: 'eiTarget', choix: [[0, '50 points par joueur'], [100, '100 points'], [250, '250 points']], defaut: 0 },
+            VITESSE,
+        ],
+        texte: o => `52 cartes, 5 chacun (7 à deux). Même couleur ou même valeur que la carte du talon ; un 8 se pose sur tout, et on choisit la couleur. ` +
+            (o.eiSpecial ? 'Le 2 fait piocher 2 (on peut répondre par un 2), la Dame fait passer le suivant, l\'As change le sens. ' : '') +
+            `Sans carte à poser, on pioche${o.eiDraw === 'one' ? ' une carte' : ' jusqu\'à pouvoir jouer'}. Le premier sans cartes ramasse les points des autres (8 = 50, figures 10, As 1). ` +
+            `Partie en ${o.eiTarget || `${50 * (o.eiN + 1)} points (50 par joueur)`}${o.eiTarget ? ' points' : ''}.` + resultatsHTML(eiStats(), 'manche'),
+    }],
+    lancer: o => eiStart({ nai: o.eiN, special: o.eiSpecial, drawMode: o.eiDraw, empty: o.eiEmpty, target: o.eiTarget }),
+    regles: o => avecTemp(EI, { n: o.eiN + 1, special: o.eiSpecial, drawMode: o.eiDraw, empty: o.eiEmpty, targetOpt: o.eiTarget }, eiRulesHTML),
+    test: T => eiStart({ nai: T.n || 2, special: !!T.special, drawMode: T.drawMode || 'until', empty: T.empty || 'reshuffle', target: T.target || 0 }),
 });
 // =====================================================================
 // WHOT (Nigeria) — règles de Pagat (pagat.com/com/whot.html), version nigériane
