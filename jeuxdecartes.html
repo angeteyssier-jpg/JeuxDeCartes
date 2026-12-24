@@ -1802,6 +1802,55 @@
     #wo-hand .card.newc { box-shadow: 0 0 0 3px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
     #wo-hand .card.sel.newc { box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
     #wo-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    /* Kadi */
+    #kadi { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 58px; --ch: 84px; --tw: 64px; --th: 93px; }
+    @media (min-width: 700px) and (min-height: 600px) { #kadi { --cw: 74px; --ch: 107px; --tw: 82px; --th: 119px; } }
+    #kadi[hidden] { display: none; }
+    #kadi .chip.tchip { background: #ffd54f; color: #222; }
+    #kd-stats { height: 46px; overflow: hidden; align-content: center; }
+    #kd-stats .chip { font-size: 12px; padding: 1px 6px; }
+    #kd-opps { display: flex; gap: 6px; padding: 6px 8px 2px; justify-content: center; flex-shrink: 0; flex-wrap: wrap; }
+    #kd-opps .ropp { position: relative; height: 56px; }
+    .kdniko { position: absolute; top: -7px; right: -3px; background: #e53935; color: #fff; border-radius: 8px; padding: 0 5px; font-size: 10.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+    #kd-center { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 18px 8px 6px; }
+    .kdrow { display: flex; justify-content: center; align-items: center; gap: 22px; }
+    .kdleg { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; max-width: 540px; font-size: 11.5px; line-height: 1.25; }
+    .kdleg span { background: rgba(0,0,0,0.25); border-radius: 8px; padding: 2px 7px; }
+    .kdleg b { color: #ffd54f; }
+    #kd-center .rpile .card { cursor: default; }
+    #kd-center .rpile[data-pile="stock"] .card { cursor: pointer; }
+    .kdinfo { display: flex; flex-direction: column; gap: 6px; min-width: 64px; align-items: center; }
+    .kdwant, .kdpen, .kdsens { background: #fff; color: #222; border-radius: 10px; padding: 3px 8px; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.15; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+    .kdsens { font-size: 20px; padding: 1px 8px; }
+    .kdsens small { font-size: 10px; font-weight: 400; }
+    .kdwant .sym { font-size: 28px; line-height: 1; }
+    .kdwant .sym.red { color: #d32f2f; }
+    .kdpen { background: #e53935; color: #fff; font-size: 20px; }
+    .kdpen small { font-size: 11px; font-weight: 400; }
+    .card .kdtag { position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%); font-size: 10px; font-weight: 800; line-height: 13px; padding: 0 4px;
+        border-radius: 6px; background: #37474f; color: #fff; white-space: nowrap; }
+    .card .kdtag.kt2, .card .kdtag.kt3, .card .kdtag.ktJ { background: #e53935; } .card .kdtag.ktV { background: #6d4c41; } .card .kdtag.ktR { background: #2e7d32; }
+    .card .kdtag.ktA { background: #6a1b9a; } .card .kdtag.ktQ { background: #1565c0; }
+    #kd-hand .card .kdtag { left: 3px; transform: none; bottom: 3px; }
+    .card .kdord { position: absolute; top: -9px; left: -5px; background: #ffd54f; color: #222; border-radius: 50%; width: 18px; height: 18px; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+    .card.kdex { --w: 30px; width: 30px; height: 44px; display: inline-block; vertical-align: middle; position: relative; margin: 0 2px; }
+    .card.kdex .kdtag { display: none; }
+    #kd-msg { text-align: center; font-size: 14px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; }
+    #kd-msg.err { color: #ffe082; }
+    #kd-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 2px 8px; flex-shrink: 0; min-height: 40px; align-content: center; }
+    #kd-acts .act { padding: 8px 14px; font-size: 14px; }
+    #kd-acts .act.kdsuit { font-size: 15px; padding: 8px 12px; }
+    #kd-acts .act.kdsuit span { font-size: 20px; line-height: 1; }
+    #kd-acts .act.kdsuit .kdr { color: #d32f2f; }
+    #kd-acts .act.mau { background: #fff3e0; color: #e65100; border: 2px solid #ff9800; }
+    #kd-acts .act.mauon { background: #e53935; color: #fff; }
+    #kd-me { display: block; width: max-content; max-width: 96%; margin: 6px auto 0; text-align: center; }
+    #kd-hand { display: flex; justify-content: center; padding: 22px 6px calc(12px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 34px); }
+    #kd-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #kd-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
+    #kd-hand .card.newc { box-shadow: 0 0 0 3px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
+    #kd-hand .card.sel.newc { box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
+    #kd-hand .card.no { filter: brightness(0.64) saturate(1.45); }
     /* ===================== DOU DIZHU ===================== */
     #doudizhu { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
                 --cw: min(50px, calc((100vw - 20px) / 7.5)); --ch: calc(var(--cw) * 1.45); }
@@ -2551,6 +2600,21 @@
     <span id="wo-me" class="pname t0"></span>
     <div id="wo-hand"></div>
 </div>
+<div id="kadi" hidden>
+    <header>
+        <button class="top-btn" id="kd-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Kadi</span>
+        <div id="kd-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="kd-hint" title="Indice">💡</button>
+        <button class="top-btn" id="kd-rules" title="Règles">?</button>
+    </header>
+    <div id="kd-opps"></div>
+    <div id="kd-center"></div>
+    <div id="kd-msg"></div>
+    <div id="kd-acts"></div>
+    <span id="kd-me" class="pname t0"></span>
+    <div id="kd-hand"></div>
+</div>
 <div id="doudizhu" hidden>
     <header>
         <button class="top-btn" id="dz-menu" title="Menu : statistiques, écran de départ">☰</button>
@@ -2686,7 +2750,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.07';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.08';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -23360,6 +23424,609 @@ declareJeu({
     lancer: o => woStart({ nai: o.woN, nb: o.woNb, defend: o.woDef, rejoue14: o.woR14, annManual: o.woAnn, fin: o.woFin }),
     regles: o => avecTemp(WO, { nb: o.woNb, defend: o.woDef, rejoue14: !!o.woR14, annManual: o.woAnn, fin: o.woFin, limit: 100 }, woRulesHTML),
     test: T => woStart({ nai: T.n || 2, nb: T.nb || 6, defend: T.defend, rejoue14: T.rejoue14, annManual: T.annManual, fin: T.fin }),
+});
+// =====================================================================
+// KADI (Kenya) — la famille du Mau-Mau ; Pagat ne le décrit pas et les règles changent d'une région à l'autre :
+// on suit la règle écrite du programme kényan « Kadi » de Jcardif (github.com/Jcardif/Kadi).
+// 54 cartes (52 + 2 jokers), 4 cartes chacun. Même couleur ou même valeur ; on peut poser plusieurs cartes d'un coup :
+// des cartes de même valeur, ou une question (Dame, 8) suivie de sa réponse (4, 5, 6, 7, 9, 10 de la même couleur ou de même valeur).
+// Pénalités : 2 (pioche 2), 3 (pioche 3), joker (pioche 5) — on les renvoie avec la même carte, ou on les arrête avec un As.
+// Valet : le suivant saute son tour ; Roi : on change de sens ; As : on choisit la couleur (il se pose sur tout).
+// Pour gagner : avoir dit « Niko Kadi ! » au tour d'avant, et poser toutes ses cartes d'un coup, rien que des « réponses » (et des questions avec leur réponse).
+// =====================================================================
+const KD = {
+    active: false, players: [], n: 3, dir: 1, stock: [], discard: [], turn: 0, want: null, pen: null, niko: [], wins: [], target: 3, nb: 4,
+    nikoManual: false, saidNiko: false, manche: 0, history: [], over: false, partieOver: false, result: null, dealer: 0,
+    busy: false, aiRunning: false, gen: 0, sel: [], pickSuit: false, newIds: [], stuck: 0, errs: [],
+};
+const KD_RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R'];
+const KD_ANS = ['4', '5', '6', '7', '9', '10'];                     // les réponses (cartes « gagnantes »)
+const KD_Q = ['8', 'D'];                                            // les questions
+const KD_PEN = { '2': 2, '3': 3, JK: 5 };                           // les pénalités
+const KD_RN = { A: 'As', V: 'Valet', D: 'Dame', R: 'Roi', JK: 'joker' };
+const kdIsJ = c => c.r === 'JK';
+const kdIsQ = c => KD_Q.includes(c.r);
+const kdIsAns = c => KD_ANS.includes(c.r);
+const kdWinCard = c => kdIsAns(c) || kdIsQ(c);
+const kdName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, KD.n === 2 ? 'Ordi' : 'Ordi ' + p));
+const kdSubj = p => (p === 0 ? 'Tu' : kdName(p));
+const kdIsHuman = p => p === 0 && !(TEST && TEST.kdBots);
+const kdSpeed = () => ({ lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
+const kdWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const kdArt = c => (kdIsJ(c) ? 'un joker' : `${c.r === 'A' ? "l'" : c.r === 'D' ? 'la ' : 'le '}${KD_RN[c.r] || c.r} de ${SUITNAME[c.s]}`);
+const kdNext = (p, k = 1) => ((p + KD.dir * k) % KD.n + KD.n * 4) % KD.n;
+const kdTop = () => KD.discard[KD.discard.length - 1];
+// la carte qu'on suit : la dernière qui n'est pas un joker (le joker est « transparent »)
+const kdBase = () => { for (let i = KD.discard.length - 1; i >= 0; i--) if (!kdIsJ(KD.discard[i])) return KD.discard[i]; return null; };
+
+// --- Donne ---
+function kdDeck() {
+    const d = [];
+    for (const s of SUITS) for (const r of KD_RANKS) d.push({ s, r, id: r + s });
+    d.push({ r: 'JK', s: '*', id: 'JK1' }, { r: 'JK', s: '*', id: 'JK2' });
+    return d;
+}
+function kdShuffle(d, rnd) { for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } return d; }
+function kdNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = kdShuffle(kdDeck(), rnd);
+    KD.players.forEach(P => { P.hand = []; });
+    for (let k = 0; k < KD.nb; k++) for (let i = 1; i <= KD.n; i++) KD.players[(KD.dealer + i) % KD.n].hand.push(deck.pop());
+    KD.players.forEach(P => kdSort(P.hand));
+    // la première carte : une réponse (4, 5, 6, 7, 9, 10) ; sinon elle retourne dans le paquet
+    let top = deck.pop(), g = 0;
+    while (!kdIsAns(top) && g++ < 60) { deck.unshift(top); kdShuffle(deck, rnd); top = deck.pop(); }
+    KD.discard = [top];
+    KD.stock = deck;
+    Object.assign(KD, { dir: 1, want: null, pen: null, niko: KD.players.map(() => false), saidNiko: false, over: false, result: null, sel: [], pickSuit: false, newIds: [], stuck: 0 });
+    KD.turn = (KD.dealer + 1) % KD.n;
+}
+function kdSort(H) { return H.sort((a, b) => (kdIsJ(a) - kdIsJ(b)) || SUITS.indexOf(a.s) - SUITS.indexOf(b.s) || KD_RANKS.indexOf(a.r) - KD_RANKS.indexOf(b.r)); }
+
+// --- Ce qu'on peut poser ---
+// la première carte d'un coup
+function kdCanFirst(c) {
+    if (KD.pen) return c.r === KD.pen.r || c.r === 'A';                       // une pénalité : la même carte (on la renvoie) ou un As (on l'arrête)
+    if (kdIsJ(c) || c.r === 'A') return true;                                // le joker et l'As se posent sur tout
+    if (KD.want) return c.s === KD.want;                                     // la couleur demandée avec un As
+    const b = kdBase();
+    return !b || c.s === b.s || c.r === b.r;
+}
+// la carte suivante dans le même coup : même valeur ; après une question, sa réponse (ou une autre question) de même couleur ou de même valeur
+function kdCanFollow(prev, c) {
+    if (kdIsQ(prev)) return (kdIsAns(c) || kdIsQ(c)) && (c.s === prev.s || c.r === prev.r);
+    return !kdIsJ(prev) && c.r === prev.r;
+}
+// un coup (liste de cartes, dans l'ordre) est-il permis ? (sans regarder la fin de la main)
+function kdSeqOK(seq) {
+    if (!seq.length || !kdCanFirst(seq[0])) return false;
+    for (let i = 1; i < seq.length; i++) if (!kdCanFollow(seq[i - 1], seq[i])) return false;
+    if (KD.pen && seq[0].r === 'A' && seq.some(c => c.r !== 'A')) return false;          // l'As qui arrête une pénalité : des As seulement
+    return true;
+}
+// un coup qui vide la main : il faut avoir dit « Niko Kadi ! », et rien que des réponses (et des questions répondues)
+function kdWinOK(p, seq) {
+    return KD.niko[p] && seq.every(kdWinCard) && !kdIsQ(seq[seq.length - 1]);
+}
+// la main peut-elle partir en un seul coup de cartes gagnantes ? (pour dire « Niko Kadi ! »)
+function kdFinishable(H) {
+    if (!H.length || H.length > 7 || !H.every(kdWinCard)) return false;
+    const used = new Array(H.length).fill(false);
+    const go = (prev, k) => {
+        if (k === H.length) return !kdIsQ(prev);
+        for (let i = 0; i < H.length; i++) if (!used[i] && (!prev || kdCanFollow(prev, H[i]))) { used[i] = true; if (go(H[i], k + 1)) return true; used[i] = false; }
+        return false;
+    };
+    return go(null, 0);
+}
+// pourquoi une carte ne va pas
+function kdWhyNot(c) {
+    if (KD.pen) return `Un « ${KD.pen.r === 'JK' ? 'joker' : KD.pen.r} » est en attente : tu peux le renvoyer avec ${KD.pen.r === 'JK' ? 'un joker' : 'un ' + KD.pen.r}, l'arrêter avec un As, ou piocher ${KD.pen.n} cartes.`;
+    if (KD.want) return `L'As a demandé du ${SUITNAME[KD.want]} ${SYM[KD.want]} : pose du ${SUITNAME[KD.want]}, un As ou un joker.`;
+    const b = kdBase();
+    return `Il faut du ${SUITNAME[b.s]} ${SYM[b.s]} ou ${b.r === 'A' ? 'un As' : b.r === 'D' ? 'une Dame' : 'un ' + (KD_RN[b.r] || b.r)}, ou un As, ou un joker.`;
+}
+function kdRefill() {
+    if (KD.stock.length || KD.discard.length < 2) return;
+    const top = KD.discard.pop();
+    KD.stock = kdShuffle(KD.discard, Math.random);
+    KD.discard = [top];
+}
+function kdDrawCards(p, n) {
+    const got = [];
+    for (let k = 0; k < n; k++) { if (!KD.stock.length) kdRefill(); if (!KD.stock.length) break; got.push(KD.stock.pop()); }
+    KD.players[p].hand.push(...got);
+    kdSort(KD.players[p].hand);
+    if (p === 0) KD.newIds = (KD.newIds || []).concat(got.map(c => c.id));
+    return got;
+}
+// la fin du tour de p : « Niko Kadi ! » (automatique, ou si on l'a dit soi-même)
+function kdEndTurn(p, r) {
+    const fin = kdFinishable(KD.players[p].hand);
+    const said = KD.nikoManual && kdIsHuman(p) ? KD.saidNiko : fin;
+    KD.niko[p] = !!said;
+    KD.saidNiko = false;
+    if (said) r.niko = true;
+}
+
+// --- Jouer un coup (ids : les cartes dans l'ordre ; suit : la couleur demandée avec un As) ---
+function kdPlay(p, ids, suit) {
+    const P = KD.players[p];
+    const seq = ids.map(id => P.hand.find(x => x.id === id));
+    if (KD.over || KD.turn !== p || seq.some(c => !c) || new Set(ids).size !== ids.length || !kdSeqOK(seq)) return { ok: false };
+    const empties = seq.length === P.hand.length;
+    if (empties && !kdWinOK(p, seq)) return { ok: false, why: 'fin' };
+    P.hand = P.hand.filter(x => !ids.includes(x.id));
+    KD.discard.push(...seq);
+    KD.stuck = 0;
+    if (p === 0) KD.newIds = [];
+    const r = { ok: true, p, cards: seq, events: [] };
+    if (empties) { r.win = true; kdEndManche(p); return r; }
+    const last = seq[seq.length - 1], pen0 = KD.pen;
+    KD.want = null;
+    if (pen0 && seq[0].r === 'A') {                                          // l'As arrête la pénalité ; on continue dans la couleur de la pénalité
+        KD.pen = null;
+        const b = kdBase();
+        KD.want = b && b.r !== 'A' ? b.s : (SUITS.includes(suit) ? suit : kdBestSuit(P.hand));
+        r.events.push('bloque'); r.want = KD.want;
+        KD.turn = kdNext(p);
+    } else if (KD_PEN[last.r] && seq.every(c => c.r === last.r)) {
+        KD.pen = { r: last.r, n: (pen0 ? pen0.n : 0) + seq.reduce((t, c) => t + KD_PEN[c.r], 0) };
+        r.events.push(pen0 ? 'renvoie' : 'pen');
+        KD.turn = kdNext(p);
+    } else if (last.r === 'A') {
+        KD.want = SUITS.includes(suit) ? suit : kdBestSuit(P.hand);
+        r.want = KD.want; r.events.push('as');
+        KD.turn = kdNext(p);
+    } else if (last.r === 'V') {
+        const k = Math.min(seq.length, KD.n - 1);
+        r.skipped = []; for (let i = 1; i <= k; i++) r.skipped.push(kdNext(p, i));
+        KD.turn = kdNext(p, k + 1); r.events.push('saute');
+    } else if (last.r === 'R') {
+        if (seq.length % 2) KD.dir = -KD.dir;
+        r.events.push('retour'); r.k = seq.length;
+        KD.turn = kdNext(p);
+    } else if (kdIsQ(last)) {                                                 // une question sans réponse : on pioche une carte
+        r.events.push('sansrep'); r.drew = kdDrawCards(p, 1).length;
+        KD.turn = kdNext(p);
+    } else KD.turn = kdNext(p);
+    kdEndTurn(p, r);
+    return r;
+}
+// Piocher : la pénalité, ou une carte ; le tour est fini
+function kdDraw(p) {
+    if (KD.over || KD.turn !== p) return { ok: false };
+    let r;
+    if (KD.pen) { const n = KD.pen.n, got = kdDrawCards(p, n); r = { ok: true, p, n: got.length, pen: n }; KD.pen = null; }
+    else { const got = kdDrawCards(p, 1); r = { ok: true, p, n: got.length, card: got[0] }; }
+    KD.turn = kdNext(p);
+    kdEndTurn(p, r);
+    // plus de cartes nulle part et personne ne peut jouer : le plus petit jeu gagne
+    if (!r.n && ++KD.stuck >= KD.n) {
+        const pts = KD.players.map(P => P.hand.length), w = pts.indexOf(Math.min(...pts));
+        r.blocked = true; r.win = w;
+        kdEndManche(w);
+    }
+    return r;
+}
+function kdEndManche(w) {
+    KD.wins[w] = (KD.wins[w] || 0) + 1;
+    KD.partieOver = KD.wins[w] >= KD.target;
+    KD.result = { winner: w, hands: KD.players.map(P => P.hand.slice()), wins: KD.wins.slice() };
+    KD.history.push({ manche: KD.manche, winner: w, left: KD.players.map(P => P.hand.length) });
+    KD.over = true; KD.gen++;
+    if (!(TEST && TEST.kdBots)) kdStat(st => { st.manches++; if (w === 0) st.gagnees++; if (KD.partieOver) { st.parties++; if (w === 0) st.partiesGagnees++; } });
+    kdSave();
+}
+
+// --- L'ordinateur ---
+function kdBestSuit(H) {
+    const n = {};
+    H.filter(c => !kdIsJ(c) && c.r !== 'A').forEach(c => { n[c.s] = (n[c.s] || 0) + 1 + (kdIsAns(c) ? 0.5 : 0); });
+    return SUITS.slice().sort((a, b) => (n[b] || 0) - (n[a] || 0))[0];
+}
+// tous les coups possibles (au plus 400)
+function kdMoves(p) {
+    const H = KD.players[p].hand, out = [], used = new Set();
+    const go = seq => {
+        if (out.length >= 400) return;
+        if (seq.length) out.push(seq.slice());
+        const prev = seq[seq.length - 1];
+        for (const c of H) {
+            if (used.has(c.id)) continue;
+            if (prev ? !kdCanFollow(prev, c) : !kdCanFirst(c)) continue;
+            if (KD.pen && prev && prev.r === 'A' && c.r !== 'A') continue;
+            used.add(c.id); seq.push(c); go(seq); seq.pop(); used.delete(c.id);
+        }
+    };
+    go([]);
+    return out.filter(seq => kdSeqOK(seq) && (seq.length < H.length || kdWinOK(p, seq)));
+}
+function kdAiChoice(p) {
+    const H = KD.players[p].hand, M = kdMoves(p);
+    if (!M.length) return null;
+    const nx = KD.players[kdNext(p)].hand.length;
+    const minOpp = Math.min(...KD.players.map((P, i) => (i === p ? 99 : P.hand.length)));
+    const score = seq => {
+        if (seq.length === H.length) return 1000;                            // on gagne
+        const left = H.filter(c => !seq.includes(c));
+        const last = seq[seq.length - 1];
+        let s = seq.length * 2;
+        if (kdFinishable(left)) s += 6;                                        // on pourra dire « Niko Kadi ! »
+        s -= left.filter(c => !kdWinCard(c)).length * 0.8;                     // les cartes spéciales empêchent de gagner : à placer
+        if (kdIsQ(last)) s -= 3;                                               // question sans réponse : on pioche
+        if (KD.pen) s += 8;                                                     // on évite la pénalité
+        if (seq.some(c => c.r === 'A') && !KD.pen) s -= left.length > 1 ? 3 : 0;   // l'As : à garder pour se défendre
+        if (seq.some(kdIsJ) && !KD.pen) s += nx <= 2 ? 3 : -2;
+        if (KD_PEN[last.r] && !KD.pen) s += nx <= 2 || minOpp <= 2 ? 3 : 0.5;
+        if (last.r === 'V' || last.r === 'R') s += nx <= 2 ? 2 : 0;
+        return s + Math.random() * 0.3;
+    };
+    const best = M.slice().sort((a, b) => score(b) - score(a))[0];
+    if (KD.pen && score(best) < 8 && KD.pen.n <= 2 && best[0].r === 'A' && H.length > 3) return null;   // une petite pénalité : on garde l'As
+    const left = H.filter(c => !best.includes(c));
+    return { ids: best.map(c => c.id), suit: best.some(c => c.r === 'A') ? kdBestSuit(left) : null };
+}
+async function kdAiTurn() {
+    if (KD.aiRunning || !KD.active || KD.over || kdIsHuman(KD.turn)) return;
+    const p = KD.turn, gen = KD.gen;
+    const alive = () => !HALTED && KD.active && !KD.over && gen === KD.gen && KD.turn === p;
+    KD.aiRunning = KD.busy = true;
+    kdRender();
+    try {
+        await kdWait(kdSpeed());
+        if (!alive()) return;
+        const ch = kdAiChoice(p);
+        const r = ch ? kdPlay(p, ch.ids, ch.suit) : kdDraw(p);
+        if (TEST && TEST.check) TEST.check(KD, r);
+        if (!r.ok) { KD.errs.push(['coup refusé', p, ch]); const r2 = kdDraw(p); kdAfter(r2); return; }
+        kdAfter(r);
+    } finally { KD.aiRunning = false; KD.busy = false; }
+}
+function kdStats() { return Object.assign({ manches: 0, gagnees: 0, parties: 0, partiesGagnees: 0 }, loadJSON('kadi_stats', {})); }
+function kdStat(fn) { const s = kdStats(); fn(s); if (!(TEST && !TEST.kdSave)) saveJSON('kadi_stats', s); }
+const KD_SAVE = ['players', 'n', 'dir', 'stock', 'discard', 'turn', 'want', 'pen', 'niko', 'wins', 'target', 'nb', 'nikoManual', 'manche', 'history', 'over', 'partieOver', 'result', 'dealer'];
+function kdSave() {
+    if (TEST && !TEST.kdSave) return;
+    const o = {}; for (const k of KD_SAVE) o[k] = KD[k];
+    saveJSON('kadi_game', o);
+}
+// =====================================================================
+// KADI : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+const kdTag = c => (kdIsJ(c) ? '+5' : ({ '2': '+2', '3': '+3', V: 'saute', R: 'retour', A: 'couleur', '8': 'question', D: 'question' })[c.r] || '');
+function kdCardEl(c, cls = '') {
+    const d = rmCardEl(c, cls), t = kdTag(c);
+    if (t) d.insertAdjacentHTML('beforeend', `<span class="kdtag kt${kdIsJ(c) ? 'J' : kdIsQ(c) ? 'Q' : c.r}">${t}</span>`);
+    return d;
+}
+function kdMsg(text, err = false) { const m = $('kd-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const kdList = cards => { const a = cards.map(kdArt); return a.length > 1 ? a.slice(0, -1).join(', ') + ' et ' + a[a.length - 1] : a[0]; };
+
+// --- Les messages ---
+function kdPlayMsg(r) {
+    const who = kdSubj(r.p), t = r.p === 0;
+    let m = `${who} pose${t ? 's' : ''} ${kdList(r.cards)}`;
+    if (r.win) return m + (r.cards.length > 1 ? ' d\'un coup' : '') + ' : plus de cartes, « Kadi ! »';
+    m += '.';
+    const nx = KD.turn;
+    if (r.events.includes('bloque')) m += ` La pénalité est arrêtée ; on continue en ${SUITNAME[r.want]} ${SYM[r.want]}.`;
+    if (r.events.includes('pen') || r.events.includes('renvoie')) m += ` ${r.events.includes('renvoie') ? 'Pénalité renvoyée : ' : ''}${nx === 0 ? 'tu dois' : kdName(nx) + ' doit'} piocher ${KD.pen.n} cartes, sauf ${KD.pen.r === 'JK' ? 'avec un joker' : 'avec un ' + KD.pen.r} ou un As.`;
+    if (r.events.includes('as')) m += ` ${t ? 'Tu demandes' : 'Il demande'} du ${SUITNAME[r.want]} ${SYM[r.want]}.`;
+    if (r.events.includes('saute')) m += ` ${r.skipped.map(q => (q === 0 ? 'tu sautes ton tour' : kdName(q) + ' saute son tour')).join(', ')}.`;
+    if (r.events.includes('retour')) m += r.k % 2 ? ' Le sens du jeu change.' : ' (Deux Rois : le sens ne change pas.)';
+    if (r.events.includes('sansrep')) m += ` Question sans réponse : ${t ? 'tu pioches' : 'il pioche'} une carte.`;
+    if (r.niko) m += ` « <b>Niko Kadi !</b> »`;
+    return m;
+}
+function kdDrawMsg(r) {
+    const who = kdSubj(r.p), t = r.p === 0;
+    if (r.blocked) return `Plus de cartes à piocher et personne ne peut jouer : ${r.win === 0 ? 'tu as' : kdName(r.win) + ' a'} le moins de cartes et gagne la donne.`;
+    let m = r.pen ? `${who} pioche${t ? 's' : ''} ${r.n} carte${r.n > 1 ? 's' : ''} (pénalité).` : !r.n ? `${who} ne peu${t ? 'x' : 't'} pas piocher.` : `${who} pioche${t ? 's' : ''} une carte${t && r.card ? ` (${kdArt(r.card)})` : ''}.`;
+    if (r.niko) m += ` « <b>Niko Kadi !</b> »`;
+    return m;
+}
+function kdAfter(r) {
+    KD.busy = KD.aiRunning = false;
+    KD.sel = []; KD.pickSuit = false;
+    const m = r ? (r.cards ? kdPlayMsg(r) : kdDrawMsg(r)) : '';
+    if (m) kdMsg(m);
+    if (KD.over) { kdRender(); setTimeout(kdShowResult, TEST && !TEST.realtime ? 0 : 900); return; }
+    kdSave(); kdRender();
+    kdContinue(m ? m + ' ' : '');
+}
+function kdContinue(pre = '') {
+    if (!KD.active || KD.over) return;
+    if (!kdIsHuman(KD.turn)) { setTimeout(kdAiTurn, 0); return; }
+    kdRender();
+    const say = t => kdMsg(pre + '<br><b>' + t + '</b>');
+    if (KD.pen) say(KD.players[0].hand.some(kdCanFirst) ? `Renvoie la pénalité (${KD.pen.r === 'JK' ? 'un joker' : 'un ' + KD.pen.r}), arrête-la avec un As, ou pioche ${KD.pen.n} cartes.` : `Tu dois piocher ${KD.pen.n} cartes.`);
+    else {
+        const b = kdBase();
+        say(`À toi : ${KD.want ? `du ${SUITNAME[KD.want]} ${SYM[KD.want]} (demandé)` : `du ${SUITNAME[b.s]} ${SYM[b.s]} ou ${b.r === 'A' ? 'un As' : b.r === 'D' ? 'une Dame' : 'un ' + (KD_RN[b.r] || b.r)}`}, un As ou un joker. Touche une ou plusieurs cartes, puis « Poser ». Sinon, pioche.`);
+    }
+}
+
+// --- L'écran ---
+const kdCanAct = () => KD.active && !KD.over && !KD.busy && kdIsHuman(KD.turn) && KD.players.length > 0;
+const kdShort = i => (i === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiSh(i, KD.n === 2 ? 'Ordi' : 'O' + i));
+const kdSelCards = () => KD.sel.map(id => KD.players[0].hand.find(c => c.id === id)).filter(Boolean);
+// la carte c peut-elle venir maintenant (première carte, ou à la suite de la sélection) ?
+function kdCanAdd(c) {
+    const S = kdSelCards();
+    if (!S.length) return kdCanFirst(c);
+    if (KD.pen && S[0].r === 'A' && c.r !== 'A') return false;
+    return kdCanFollow(S[S.length - 1], c);
+}
+function kdRender() {
+    if (!KD.active || !KD.players.length) return;
+    const P = KD.players;
+    $('kd-stats').innerHTML = P.map((_, i) => `<span class="chip${KD.turn === i && !KD.over ? ' tchip' : ''}">${kdShort(i)} ${KD.wins[i] || 0}</span>`).join('') + `<span class="chip">en ${KD.target}</span>`;
+    $('kd-opps').innerHTML = P.slice(1).map((Q, k) => { const i = k + 1, n = Q.hand.length;
+        return `<div class="ropp${KD.turn === i && !KD.over ? ' turn' : ''}"><b>${kdName(i)}</b>${KD.niko[i] && !KD.over ? '<span class="kdniko">Niko Kadi !</span>' : ''}` +
+            `<br>${n} carte${n > 1 ? 's' : ''}<div class="minib">${'<i></i>'.repeat(Math.min(n, 12))}</div></div>`; }).join('');
+    const zc = $('kd-center');
+    zc.innerHTML = '';
+    const z = document.createElement('div');
+    z.className = 'kdrow';
+    zc.appendChild(z);
+    const pi = document.createElement('div');
+    pi.className = 'rpile' + (kdCanAct() && !KD.pickSuit && !P[0].hand.some(kdCanFirst) ? ' glow' : '');
+    pi.dataset.pile = 'stock';
+    pi.innerHTML = `<div class="lbl">Pioche</div><div class="card ${KD.stock.length ? 'back' : 'rvide'}"></div>${KD.stock.length ? `<div class="cnt">${KD.stock.length}</div>` : ''}`;
+    z.appendChild(pi);
+    const dz = document.createElement('div');
+    dz.className = 'rpile kddisc';
+    dz.innerHTML = '<div class="lbl">Talon</div>';
+    dz.appendChild(kdCardEl(kdTop()));
+    z.appendChild(dz);
+    const info = document.createElement('div');
+    info.className = 'kdinfo';
+    info.innerHTML = `<div class="kdsens" title="Sens du jeu">${KD.dir > 0 ? '↻' : '↺'}<br><small>sens</small></div>` +
+        (KD.want ? `<div class="kdwant">Demandé :<br><span class="sym ${RED[KD.want] ? 'red' : ''}">${SYM[KD.want]}</span></div>` : '') +
+        (KD.pen ? `<div class="kdpen">+${KD.pen.n}<br><small>à piocher</small></div>` : '');
+    z.appendChild(info);
+    zc.insertAdjacentHTML('beforeend', `<div class="kdleg"><span><b>8, Dame</b> question : + une réponse</span><span><b>4 5 6 7 9 10</b> réponses</span>` +
+        `<span><b>2 3 joker</b> pioche 2, 3, 5</span><span><b>Valet</b> saute</span><span><b>Roi</b> retour</span><span><b>As</b> couleur, arrête une pénalité</span></div>`);
+    const acts = $('kd-acts');
+    acts.innerHTML = '';
+    const can = kdCanAct();
+    const btn = (label, data, cls = '') => { const b = document.createElement('button'); b.className = 'act ' + cls; b.innerHTML = label; Object.assign(b.dataset, data); acts.appendChild(b); return b; };
+    if (can && KD.pickSuit) {
+        SUITS.forEach(s => btn(`<span class="${RED[s] ? 'kdr' : ''}">${SYM[s]}</span> ${SUITNAME[s]} <small>(${P[0].hand.filter(c => c.s === s && !KD.sel.includes(c.id)).length})</small>`, { suit: s }, 'kdsuit'));
+        btn('Annuler', { kd: 'cancel' });
+    } else if (can) {
+        const S = kdSelCards();
+        if (S.length) btn(S.length > 1 ? `Poser ces ${S.length} cartes` : `Poser ${kdArt(S[0])}`, { kd: 'play' }, 'go');
+        btn(KD.pen ? `Piocher ${KD.pen.n} cartes` : 'Piocher', { kd: 'draw' }, S.length ? '' : (P[0].hand.some(kdCanFirst) ? '' : 'go'));
+        if (KD.nikoManual) btn(KD.saidNiko ? '« Niko Kadi ! » dit ✓' : 'Dire « Niko Kadi ! »', { kd: 'niko' }, KD.saidNiko ? 'mauon' : 'mau');
+    }
+    $('kd-hint').disabled = !can;
+    const h = $('kd-hand');
+    h.innerHTML = '';
+    P[0].hand.forEach(c => {
+        const k = KD.sel.indexOf(c.id);
+        const el = kdCardEl(c, [k >= 0 ? 'sel' : '', can && k < 0 && !kdCanAdd(c) ? 'no' : '', (KD.newIds || []).includes(c.id) ? 'newc' : ''].join(' '));
+        if (k >= 0 && KD.sel.length > 1) el.insertAdjacentHTML('beforeend', `<span class="kdord">${k + 1}</span>`);
+        h.appendChild(el);
+    });
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = P[0].hand.length;
+    const step = n > 1 ? Math.min(cw + 6, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('kd-me');
+    me.className = 'pname t0' + (KD.turn === 0 && !KD.over ? ' turn' : '');
+    me.innerHTML = `${kdName(0)} · ${n} carte${n > 1 ? 's' : ''}${KD.niko[0] && !KD.over ? ' · <b>Niko Kadi !</b>' : ''}`;
+}
+
+// --- Fin de donne, partie ---
+function kdShowResult() {
+    const R = KD.result;
+    if (!R) return;
+    if (TEST && TEST.kdBots) {
+        hook('onKadiManche', R, KD);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) (KD.partieOver ? kdNewPartie() : kdNewManche()); }, 0);
+        return;
+    }
+    const mini = c => `<span class="${RED[c.s] ? 'r' : ''}">${kdIsJ(c) ? '🃏' : cname(c)}</span>`;
+    const rows = KD.players.map((P, i) => `<tr><td>${kdName(i)}</td><td style="text-align:left">${R.hands[i].map(mini).join(' ') || '—'}</td><td><b>${KD.wins[i] || 0}</b></td></tr>`).join('');
+    const w = R.winner;
+    const next = KD.partieOver ? `<b>${w === 0 ? 'Tu gagnes la partie !' : kdName(w) + ' gagne la partie.'}</b>` : `La partie se gagne en ${KD.target} donne${KD.target > 1 ? 's' : ''}.`;
+    const buttons = KD.partieOver ? [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }]
+        : [{ label: 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    modal(`<div class="endgame"><div class="trophy">${w === 0 ? '🏆' : '🃏'}</div><h3>${w === 0 ? 'Kadi ! Tu gagnes la donne' : kdName(w) + ' gagne la donne'}</h3>
+        <table class="sheet"><tr><th>Joueur</th><th style="text-align:left">Cartes restées</th><th>Donnes</th></tr>${rows}</table>
+        <div class="next">${next}</div></div>`, buttons, 2).then(v => {
+        if (v === 'next') kdNewManche();
+        else if (v === 'new') kdNewPartie();
+        else { kdSave(); location.reload(); }
+    });
+}
+function kdNewPartie() {
+    // qui commence : tirage au sort (commun/tirage.js) ; la plus forte commence (l'As en haut, un joker ne compte pas)
+    tirageAuSort(Object.assign(tirFr(['2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R', 'A'], { jokers: 2 }), {
+        jeu: 'kadi', n: KD.n, nom: kdName, suivant: p => (p + 1) % KD.n, piece: true, defaut: () => 0,
+        note: 'L\'As est la plus forte, le 2 la plus faible ; un joker ne compte pas : on en tire une autre.',
+    }), d => {
+        Object.assign(KD, { wins: KD.players.map(() => 0), history: [], manche: 0, partieOver: false, dealer: (d + KD.n - 1) % KD.n });
+        kdNewManche();
+    });
+}
+function kdNewManche(seed) {
+    KD.gen++;
+    KD.manche++;
+    KD.dealer = (KD.dealer + 1) % KD.n;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (KD.deals = (KD.deals || 0) + 1);
+    kdNewDeal(seed);
+    kdSave(); kdRender();
+    const m = `Donne ${KD.manche} : ${KD.dealer === 0 ? 'tu donnes' : kdName(KD.dealer) + ' donne'} ${KD.nb} cartes à chacun.`;
+    kdMsg(m);
+    setTimeout(() => kdContinue(m + ' '), TEST && !TEST.realtime ? 0 : 700);
+}
+
+// --- Le joueur ---
+function kdSelect(id) {
+    if (!kdCanAct() || KD.pickSuit) return;
+    const c = KD.players[0].hand.find(x => x.id === id);
+    if (!c) return;
+    const k = KD.sel.indexOf(id);
+    if (k >= 0) { KD.sel = KD.sel.slice(0, k); kdRender(); return; }      // re-toucher : la carte (et celles d'après) revient dans la main
+    if (!kdCanAdd(c)) {
+        const S = kdSelCards();
+        if (!S.length) kdMsg(`${kdArt(c)[0].toUpperCase() + kdArt(c).slice(1)} ne va pas. ${kdWhyNot(c)}`, true);
+        else { const p = S[S.length - 1]; kdMsg(kdIsQ(p) ? `Après ${kdArt(p)} (une question), il faut une réponse (4, 5, 6, 7, 9, 10) ou une autre question, de même couleur ou de même valeur.` : `Dans le même coup, on ne pose que des cartes de même valeur (ou une question suivie de sa réponse) : après ${kdArt(p)}, ${kdArt(c)} ne va pas.`, true); }
+        return;
+    }
+    KD.sel.push(id);
+    kdRender();
+}
+function kdHumanPlay(suit) {
+    if (!kdCanAct() || !KD.sel.length) return;
+    const S = kdSelCards();
+    if (S.length === KD.players[0].hand.length && !kdWinOK(0, S)) {
+        kdMsg(!KD.niko[0] ? 'Pour finir, il faut avoir dit « Niko Kadi ! » au tour d\'avant. Garde une carte, ou pioche.' : 'On ne peut finir qu\'avec des réponses (4, 5, 6, 7, 9, 10), et des questions suivies de leur réponse : pas avec un 2, un 3, un joker, un Valet, un Roi ou un As.', true);
+        return;
+    }
+    const asWant = S.some(c => c.r === 'A') && !(KD.pen && S[0].r === 'A');
+    if (asWant && !suit) { KD.pickSuit = true; kdRender(); kdMsg('<b>As :</b> quelle couleur demandes-tu ? (entre parenthèses : combien tu en as)'); return; }
+    const r = kdPlay(0, KD.sel.slice(), suit);
+    if (!r.ok) { kdMsg('Ce coup n\'est pas permis.', true); return; }
+    if (TEST && TEST.check) TEST.check(KD, r);
+    kdAfter(r);
+}
+function kdHumanDraw() {
+    if (!kdCanAct()) return;
+    KD.sel = []; KD.pickSuit = false;
+    const r = kdDraw(0);
+    if (!r.ok) return;
+    if (TEST && TEST.check) TEST.check(KD, r);
+    kdAfter(r);
+}
+function kdHint() {
+    if (!kdCanAct()) return;
+    const ch = kdAiChoice(0);
+    if (!ch) { hintBox(`<p>💡 ${KD.pen ? `Pioche les ${KD.pen.n} cartes${KD.players[0].hand.some(c => c.r === 'A') ? ' (garde ton As pour une plus grosse pénalité)' : ''}.` : 'Tu n\'as rien à poser : pioche.'}</p>`); return; }
+    KD.sel = ch.ids.slice(); kdRender();
+    const S = kdSelCards();
+    const fin = kdFinishable(KD.players[0].hand.filter(c => !ch.ids.includes(c.id)));
+    hintBox(`<p>💡 Pose <b>${kdList(S)}</b>${ch.suit ? ` et demande du <b>${SUITNAME[ch.suit]}</b>` : ''}.</p>` +
+        (S.length === KD.players[0].hand.length ? '<p>Tu gagnes la donne !</p>' : fin ? '<p>Ensuite, ta main pourra partir d\'un coup : « Niko Kadi ! »</p>' : '') + '<p><small>Les cartes sont déjà choisies : touche « Poser ».</small></p>');
+}
+
+// --- Démarrage, menu, règles ---
+function kdStart(opts) {
+    KD.active = true;
+    $('kadi').hidden = false;
+    KD.errs = [];
+    const sv = opts.resume ? loadJSON('kadi_game', null) : null;
+    if (sv && sv.players) {
+        Object.assign(KD, sv, { busy: false, aiRunning: false, sel: [], pickSuit: false, saidNiko: false });
+        kdRender();
+        if (KD.over) { kdShowResult(); return; }
+        kdMsg('Partie reprise.');
+        setTimeout(() => kdContinue('Partie reprise. '), 400);
+        return;
+    }
+    KD.n = Math.max(2, Math.min(5, (+opts.nai || 2) + 1));
+    KD.nb = [3, 4, 5].includes(+opts.nb) ? +opts.nb : 4;
+    KD.target = [1, 3, 5].includes(+opts.target) ? +opts.target : 3;
+    KD.nikoManual = !!opts.nikoManual;
+    KD.players = Array.from({ length: KD.n }, () => ({ hand: [] }));
+    KD.wins = KD.players.map(() => 0);
+    kdNewPartie();
+}
+async function kdMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les scores repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'stats') {
+        const s = kdStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Kadi</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr>
+            <tr><td>Donnes</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie, scores à 0 ?')) kdNewPartie(); }
+    else if (v === 'home') { kdSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function kdRulesHTML() {
+    const ex = (r, s) => kdCardEl({ r, s, id: 'x' }, 'kdex').outerHTML;
+    const lex = [['Kadi', '« carte » (en swahili)', 'le jeu'], ['Niko Kadi !', '« je suis carte ! » : je suis prêt', 'je peux finir au prochain tour'],
+        ['Question', '', 'le 8 et la Dame : il faut y répondre'], ['Jump', '« saut »', 'le Valet : le suivant saute son tour'], ['Kickback', '« retour »', 'le Roi : le sens change']];
+    return `<h3>Règles : Kadi</h3>${originHTML('kadi')}
+    <h4>But</h4><p>Être le premier à poser toutes ses cartes. La partie se gagne en <b>${KD.target} donne${KD.target > 1 ? 's' : ''}</b>.</p>
+    <h4>Le jeu</h4><ul>
+        <li>52 cartes et 2 jokers, ${KD.nb} cartes à chacun. On retourne une carte (un 4, 5, 6, 7, 9 ou 10) pour commencer le talon.</li>
+        <li>À ton tour, pose une carte de <b>même couleur</b> ou de <b>même valeur</b> que celle du talon. L'<b>As</b> et le <b>joker</b> se posent sur tout.</li>
+        <li>Tu peux poser <b>plusieurs cartes d'un coup</b> : des cartes de même valeur ${ex('7', 'H')}${ex('7', 'S')}, ou une question suivie de sa réponse ${ex('D', 'H')}${ex('5', 'H')}.</li>
+        <li>Sinon, <b>pioche</b> une carte ; ton tour est fini. Pioche vide : on mélange le talon (sauf la carte du dessus).</li></ul>
+    <h4>Les cartes</h4><ul>
+        <li><b>Réponses</b> : 4, 5, 6, 7, 9, 10 — les seules avec lesquelles on peut gagner.</li>
+        <li><b>Questions</b> : le <b>8</b> et la <b>Dame</b>. Il faut les suivre, dans le même coup, d'une réponse de même couleur ou de même valeur (ou d'une autre question, puis d'une réponse). Une question sans réponse : on pioche une carte.</li>
+        <li><b>Pénalités</b> : le <b>2</b> fait piocher 2 cartes au suivant, le <b>3</b> en fait piocher 3, le <b>joker</b> 5. Le suivant peut la <b>renvoyer</b> en posant la même carte (un 2 sur un 2 : le suivant pioche 4…), ou l'<b>arrêter avec un As</b> (on continue dans la couleur de la pénalité).</li>
+        <li><b>Valet</b> (« jump ») : le suivant saute son tour (deux Valets : les deux suivants).</li>
+        <li><b>Roi</b> (« kickback ») : le sens du jeu change.</li>
+        <li><b>As</b> : tu choisis la couleur que le suivant doit jouer.</li></ul>
+    <h4>Gagner : « Niko Kadi ! »</h4><p>Quand ta main peut partir en un seul coup, dis « <b>Niko Kadi !</b> » à la fin de ton tour. Au tour suivant, tu gagnes si tu poses <b>toutes</b> tes cartes d'un coup, <b>rien que des réponses</b> (et des questions suivies de leur réponse) : on ne finit jamais sur un 2, un 3, un joker, un Valet, un Roi ou un As.
+        ${KD.nikoManual ? 'Ici, c\'est à toi de toucher « Dire Niko Kadi ! » pendant ton tour, sinon tu ne pourras pas finir au tour suivant.' : 'Ici, le jeu le dit pour toi dès que ta main peut partir d\'un coup.'}</p>
+    <h4>Les mots du jeu</h4><table class="sheet"><tr><th>Mot</th><th>Traduction</th><th></th></tr>${lex.map(([a, b, c]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join('')}</table>
+    <h4>Sur cet écran</h4><ul><li>Touche les cartes à poser, dans l'ordre (un petit numéro les montre), puis « Poser ». Touche une carte choisie pour la remettre (avec celles d'après). Les cartes qu'on ne peut pas ajouter sont grisées.</li>
+        <li>Touche la pioche (ou « Piocher ») pour piocher. 💡 propose un coup et choisit les cartes pour toi.</li></ul>
+    <h4>Conseils</h4><ul><li>Garde un As pour arrêter une grosse pénalité.</li><li>Place tôt tes cartes spéciales : on ne peut pas finir avec elles.</li><li>Une question et sa réponse, ou deux cartes de même valeur, font partir plusieurs cartes d'un coup.</li></ul>`;
+}
+$('kd-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) kdSelect(el.dataset.id); });
+$('kd-center').addEventListener('click', e => { if (e.target.closest('[data-pile="stock"]')) kdHumanDraw(); });
+$('kd-acts').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b || !kdCanAct()) return;
+    if (b.dataset.suit) kdHumanPlay(b.dataset.suit);
+    else if (b.dataset.kd === 'play') kdHumanPlay();
+    else if (b.dataset.kd === 'draw') kdHumanDraw();
+    else if (b.dataset.kd === 'cancel') { KD.pickSuit = false; kdRender(); kdContinue(); }
+    else if (b.dataset.kd === 'niko') { KD.saidNiko = !KD.saidNiko; kdRender(); kdMsg(KD.saidNiko ? '« Niko Kadi ! » : il sera dit à la fin de ton tour.' : 'Annonce retirée.'); }
+});
+$('kd-hint').addEventListener('click', kdHint);
+$('kd-rules').addEventListener('click', () => showHelp(kdRulesHTML()));
+$('kd-menu').addEventListener('click', kdMenu);
+window.addEventListener('resize', () => { if (KD.active) kdRender(); });
+document.addEventListener('visibilitychange', () => { if (KD.active) kdSave(); });
+window.kadi = { KD, kdPlay, kdDraw, kdCanFirst, kdCanFollow, kdSeqOK, kdWinOK, kdFinishable, kdMoves, kdAiChoice, kdRender, kdSelect, kdHumanPlay, kdHumanDraw, kdNewDeal };
+// Kadi : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'kadi',
+    pays: 'Kenya',
+    nom: 'Kadi',
+    famille: 'defausse',
+    sous: '2 à 5 joueurs',
+    desc: 'Le grand jeu de cartes du Kenya, de la famille du Mau-Mau : on pose plusieurs cartes d\'un coup, les questions (8, Dame) attendent leur réponse, les 2, 3 et jokers font piocher, et pour gagner il faut avoir dit « Niko Kadi ! ».',
+    origine: `Jeu populaire au Kenya (« kadi » veut dire « carte » en swahili), joué avec 52 cartes et 2 jokers. Les règles changent d'une région à l'autre ; on suit ici celles du programme kényan « Kadi » de Jcardif (github.com/Jcardif/Kadi).`,
+    actif: () => KD.active,
+    enregistrer: () => kdSave(),
+    partie: () => { const s = loadJSON('kadi_game', null); return s && s.players && !(s.over && s.partieOver) ? s : null; },
+    reprise: s => `Reprendre le Kadi · donne ${s.manche} · ${s.wins.map((x, i) => (i ? 'O' + i : 'Toi') + ' ' + x).join(' – ')}`,
+    enregistree: s => `Kadi enregistré : donne ${s.manche}, ${s.wins.map((x, i) => (i ? 'O' + i : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
+    reprendre: () => kdStart({ resume: true }),
+    ordis: o => o.kdN,
+    reglages: [{
+        lignes: [
+            { titre: 'Kadi : adversaires', cle: 'kdN', choix: [[1, '1 ordi'], [2, '2 ordis'], [3, '3 ordis'], [4, '4 ordis']], defaut: 2 },
+            TON_NOM,
+            { titre: 'Cartes au départ', cle: 'kdNb', choix: [[4, '4'], [3, '3'], [5, '5']], defaut: 4 },
+            { titre: '« Niko Kadi ! »', cle: 'kdNiko', choix: [[false, 'Le jeu le dit pour toi'], [true, 'À dire soi-même']], defaut: false },
+            { titre: 'La partie se gagne en', cle: 'kdBut', choix: [[3, '3 donnes'], [1, '1 donne'], [5, '5 donnes']], defaut: 3 },
+            TIRAGE,
+            VITESSE,
+        ],
+        texte: o => `52 cartes et 2 jokers, ${o.kdNb} chacun. Même couleur ou même valeur, plusieurs cartes d'un coup. 8 et Dame : questions (avec leur réponse). 2, 3, joker : pioche 2, 3, 5 (renvoyer, ou arrêter avec un As). Valet : saute ; Roi : retour ; As : couleur. ` +
+            `Pour gagner : « Niko Kadi ! » au tour d'avant, puis tout poser d'un coup, rien que des réponses (4, 5, 6, 7, 9, 10).` + resultatsHTML(kdStats(), 'donne'),
+    }],
+    lancer: o => kdStart({ nai: o.kdN, nb: o.kdNb, nikoManual: o.kdNiko, target: o.kdBut }),
+    regles: o => avecTemp(KD, { nb: o.kdNb, nikoManual: o.kdNiko, target: o.kdBut }, kdRulesHTML),
+    test: T => kdStart({ nai: T.n || 2, nb: T.nb || 4, nikoManual: T.nikoManual, target: T.target || 3 }),
 });
 // =====================================================================
 // DOU DIZHU (斗地主, Chine) — « combattre le propriétaire ». Règles de Pagat (pagat.com/climbing/doudizhu.html), à 3.
