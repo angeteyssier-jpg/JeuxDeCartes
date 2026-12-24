@@ -816,6 +816,62 @@
     .pnitem { margin: 2px 0 2px 6px; line-height: 1.5; }
     .pnic { white-space: nowrap; }
     .pnneed { background: rgba(0,0,0,0.05); border-radius: 8px; padding: 6px 8px; }
+    /* ===================== ROOK ===================== */
+    #rook { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #rook[hidden] { display: none; }
+    #ro-stats { height: 46px; overflow: hidden; align-content: center; }
+    #ro-stats .chip { font-size: 12px; padding: 2px 7px; }
+    #ro-top { display: flex; justify-content: center; padding: 4px 8px 0; flex-shrink: 0; height: 74px; box-sizing: border-box; }
+    #ro-top .ropp { max-width: 220px; flex: 0 1 220px; }
+    #rook .ropp { font-size: 12px; line-height: 1.3; }
+    #ro-info { text-align: center; font-size: 13px; padding: 3px 8px 0; flex-shrink: 0; line-height: 1.35; height: 52px; box-sizing: border-box; overflow: hidden; }
+    #ro-info b.big { font-size: 16px; }
+    #ro-info small { font-size: 11.5px; }
+    .rotag { display: inline-block; background: #ffd54f; color: #222; border-radius: 6px; padding: 0 5px; font-size: 11px; font-weight: 700; margin-top: 2px; }
+    .rotag.def { background: #90caf9; }
+    .robub { display: inline-block; background: #fff; color: #222; border-radius: 8px; padding: 1px 6px; font-size: 11.5px; margin-top: 3px; font-weight: 600; }
+    #ro-mid { flex: 1; min-height: 0; display: flex; align-items: center; gap: 6px; padding: 6px; }
+    #ro-mid .sqside { width: 84px; flex-shrink: 0; }
+    #ro-center { flex: 1; min-width: 0; max-height: 100%; display: flex; align-items: center; justify-content: center; }
+    .robidc { text-align: center; font-size: 13px; line-height: 1.35; }
+    .robidc .robig { font-size: 30px; color: #ffd54f; }
+    .ronest { display: flex; justify-content: center; margin-top: 6px; }
+    .ronest .card { width: calc(var(--tw) * .7); height: calc(var(--th) * .7); }
+    .ronest .card + .card { margin-left: calc(var(--tw) * -0.45); }
+    #ro-trick { display: grid; grid-template-columns: auto auto auto; grid-template-areas: ". s2 ." "s1 . s3" ". s0 ."; justify-content: center; align-content: center; gap: 0 8px; }
+    #ro-trick .ros2 { grid-area: s2; } #ro-trick .ros1 { grid-area: s1; } #ro-trick .ros3 { grid-area: s3; } #ro-trick .ros0 { grid-area: s0; }
+    #ro-trick .ros1, #ro-trick .ros3 { margin: calc(var(--th) * -0.3) 0; }
+    /* les cartes Rook : un numéro en couleur ; l'oiseau en noir */
+    .card.roR, .card.roJ, .card.roV, .card.roN { font-weight: 800; }
+    .card.roR { color: #c62828; } .card.roJ { color: #b07d00; } .card.roV { color: #2e7d32; } .card.roN { color: #222; }
+    .card.roR { box-shadow: inset 0 -5px 0 #c62828, 0 1px 3px rgba(0,0,0,0.35); } .card.roJ { box-shadow: inset 0 -5px 0 #f2b600, 0 1px 3px rgba(0,0,0,0.35); }
+    .card.roV { box-shadow: inset 0 -5px 0 #2e7d32, 0 1px 3px rgba(0,0,0,0.35); } .card.roN { box-shadow: inset 0 -5px 0 #333, 0 1px 3px rgba(0,0,0,0.35); }
+    .card.roR .mid, .card.roJ .mid, .card.roV .mid, .card.roN .mid { font-size: calc(var(--w, var(--cw)) * 0.46); letter-spacing: -1px; }
+    .card.roB { background: #e3eaee; color: #111; box-shadow: inset 0 -5px 0 #111, 0 1px 3px rgba(0,0,0,0.35); }
+    .card.roB .rk { color: #111; font-weight: 800; }
+    .card.roB .mid { width: 78%; top: 60%; }
+    .rocnt { display: inline-block; min-width: 1.35em; padding: 0 3px; border-radius: 9px; color: #fff; font-weight: 800; font-size: 12px; line-height: 1.45; text-align: center; }
+    .rocnt.roR { background: #c62828; } .rocnt.roJ { background: #e0a800; color: #222; } .rocnt.roV { background: #2e7d32; } .rocnt.roN { background: #111; border: 1px solid #777; }
+    .robird { width: 100%; height: auto; display: block; }
+    #rook .card.rotr { background-color: #fff7d6; }
+    #rook .card.roB.rotr { background: #f3e7b5; }
+    .rocol { font-weight: 800; padding: 0 4px; border-radius: 4px; background: #fff; }
+    .rocol.roR { color: #c62828; } .rocol.roJ { color: #9a6c00; background: #fff3c4; } .rocol.roV { color: #2e7d32; } .rocol.roN { color: #222; }
+    .romini { display: inline-block; background: #fff; border: 1px solid #bbb; border-radius: 4px; padding: 0 4px; margin: 0 1px; font-weight: 800; font-size: 12px; line-height: 1.35; }
+    .romini.roR { color: #c62828; } .romini.roJ { color: #9a6c00; background: #fff3c4; } .romini.roV { color: #2e7d32; } .romini.roN { color: #222; } .romini.roB { background: #e3eaee; color: #111; }
+    #ro-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; box-sizing: border-box; }
+    #ro-msg.err { color: #ffe082; }
+    #ro-acts { display: flex; justify-content: center; gap: 5px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; flex-wrap: nowrap; }
+    #ro-acts .act { padding: 5px 9px; font-size: 13px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; white-space: normal; }
+    #ro-acts .act small { display: block; font-size: 10.5px; font-weight: 400; opacity: .8; }
+    #ro-acts .rocount { font-size: 13px; opacity: .85; }
+    #ro-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; }
+    #ro-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 32px); }
+    #ro-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #ro-hand .card.newc { outline: 3px solid #4fc3f7; outline-offset: -1px; }
+    #ro-hand .card.sel { transform: translateY(-16px); outline: 3px solid #ffd54f; outline-offset: -1px; }   /* pas de z-index : la carte suivante reste facile à toucher */
+    #ro-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    .rores td, .rores th { text-align: center; } .rores td:first-child, .rores th:first-child { text-align: left; }
     /* ===================== DAME DE PIQUE (HEARTS) ===================== */
     #hearts { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #hearts[hidden] { display: none; }
@@ -2742,6 +2798,22 @@
     <span id="pn-me" class="pname t0"></span>
     <div id="pn-hand"></div>
 </div>
+<div id="rook" hidden>
+    <header>
+        <button class="top-btn" id="ro-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Rook</span>
+        <div id="ro-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="ro-hint" title="Indice">💡</button>
+        <button class="top-btn" id="ro-rules" title="Règles">?</button>
+    </header>
+    <div id="ro-top"></div>
+    <div id="ro-info"></div>
+    <div id="ro-mid"><div id="ro-left" class="sqside"></div><div id="ro-center"></div><div id="ro-right" class="sqside"></div></div>
+    <div id="ro-msg"></div>
+    <div id="ro-acts"></div>
+    <span id="ro-me" class="pname t0"></span>
+    <div id="ro-hand"></div>
+</div>
 <div id="hearts" hidden>
     <header>
         <button class="top-btn" id="ht-menu" title="Menu : feuille de marque, donne précédente, écran de départ">☰</button>
@@ -3283,7 +3355,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.19';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.21';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -11151,9 +11223,13 @@ function pnCardEl(c, cls = '') {
 }
 
 // --- Les annonces, en clair ---
+// deux annonces pareilles (les deux 9 d'atout, deux mariages à trèfle) : une seule ligne, « les deux … »
+const PN_MK2 = { dix: 'les deux 9 d\'atout (« dix »)', royal: 'deux mariages d\'atout, Roi et Dame (« royal marriage »)', mar: 'deux mariages, Roi et Dame (« marriage »)' };
 function pnMeldItems(m) {
     if (!m.items.length) return '<i>aucune annonce</i>';
-    return m.items.map(i => `<div class="pnitem"><span class="pnic">${i.cards.map(pnMini).join('')}</span> ${PN_MK[i.k]}${i.k === 'mar' ? ' à ' + SUI(i.s) : ''} : <b>${pnPts(i.pts)}</b></div>`).join('');
+    const G = [];
+    for (const i of m.items) { const g = G.find(x => x.k === i.k && x.s === i.s && PN_MK2[i.k]); if (g) { g.n++; g.cards = g.cards.concat(i.cards); g.pts += i.pts; } else G.push({ ...i, n: 1 }); }
+    return G.map(i => `<div class="pnitem"><span class="pnic">${i.cards.map(pnMini).join('')}</span> ${i.n > 1 ? PN_MK2[i.k] : PN_MK[i.k]}${i.k === 'mar' ? ' à ' + SUI(i.s) : ''}${i.n > 1 ? `, ${pnPts(i.pts / i.n)} chacun` : ''} : <b>${pnPts(i.pts)}</b></div>`).join('');
 }
 function pnMeldHTML(S = PN.S) {
     const dk = pnTeam(S.decl), mm = [pnTeamMeld(S, 0), pnTeamMeld(S, 1)];
@@ -11161,7 +11237,7 @@ function pnMeldHTML(S = PN.S) {
     const need = S.bid.cur - mm[dk];
     return `<h3>Les annonces (« meld »)</h3><p>Atout ${pnSuit(S.trump)} · enchère <b>${pnPts(S.bid.cur)}</b> (${S.decl === 0 ? 'toi' : pnName(S.decl)}).</p>` +
         `<h4>Vous : ${pnPts(mm[0])}</h4>${row(0)}${row(2)}<h4>Eux : ${pnPts(mm[1])}</h4>${row(1)}${row(3)}` +
-        `<p class="pnneed">${need <= 0 ? `Les annonces suffisent déjà : ${dk === 0 ? 'votre' : 'leur'} enchère est faite.` : need > 25 ? `Il ${dk === 0 ? 'vous' : 'leur'} faudrait ${pnPts(need)} de plis : il n'y en a que ${pnPts(25)}. Le preneur n'est pas « sur le tableau » (« on the board ») : la donne n'est pas jouée.` :
+        `<p class="pnneed">${need <= 0 ? `Les annonces suffisent déjà : ${dk === 0 ? 'votre' : 'leur'} enchère est faite.` : need > 25 ? `Même en faisant tous les plis (${pnPts(25)}), ${dk === 0 ? 'vous n\'arriveriez' : 'ils n\'arriveraient'} qu'à ${pnPts(mm[dk])} + ${pnPts(25)} = <b>${pnPts(mm[dk] + 25)}</b>, moins que l'enchère de ${pnPts(S.bid.cur)}. Le preneur n'est pas « sur le tableau » (« on the board ») : la donne n'est pas jouée, il perd ${pnPts(S.bid.cur)}, et la défense marque ses annonces.` :
             `Il ${dk === 0 ? 'vous' : 'leur'} faut <b>${pnPts(need)}</b> points de plis sur ${pnPts(25)}.`}<br><small>La défense ne marque ses annonces que si elle fait au moins un point de plis (sauf le 9 d'atout, qui compte toujours).</small></p>`;
 }
 function pnShowMelds() { if (PN.S && PN.S.melds) modal(pnMeldHTML(), [{ label: 'Fermer', value: 1 }], 2); }
@@ -11265,7 +11341,7 @@ function pnShowResult() {
     const cell = (k, v) => (v === null ? '–' : pnPts(v));
     const row = k => `<tr><td>${k === 0 ? 'Vous' : 'Eux'}</td><td>${cell(k, o.mm[k])}</td><td>${o.thrown ? '–' : pnPts(o.tt[k])}</td><td><b>${o.pts[k] > 0 ? '+' : ''}${pnPts(o.pts[k])}</b></td><td><b>${pnPts(PN.scores[k])}</b></td></tr>`;
     let note = '';
-    if (o.thrown) note = o.thrown === 'tableau' ? 'Le preneur n\'était pas « sur le tableau » : la donne n\'a pas été jouée. La défense marque ses annonces.' : 'Le preneur a abandonné : la défense marque ses annonces.';
+    if (o.thrown) note = o.thrown === 'tableau' ? `Le preneur n'était pas « sur le tableau » : même avec tous les plis, ${pnPts(o.mm[dk])} + ${pnPts(25)} = ${pnPts(o.mm[dk] + 25)}, moins que ${pnPts(R.bid)}. La donne n'a pas été jouée ; la défense marque ses annonces.` : 'Le preneur a abandonné : la défense marque ses annonces.';
     else if (!o.saved) note = `${us ? 'Eux n\'ont' : 'Vous n\'avez'} fait aucun point de plis : ${us ? 'leurs' : 'vos'} annonces ne comptent pas (sauf le 9 d'atout).`;
     else if (!o.made) note = `Il fallait ${pnPts(R.bid)} : ${pnPts(o.mm[dk])} d'annonces + ${pnPts(o.tt[dk])} de plis = ${pnPts(o.mm[dk] + o.tt[dk])}.`;
     const body = `<p>Atout ${pnSuit(R.trump)}, ${R.decl === 0 ? 'pris par toi' : 'pris par ' + pnName(R.decl)} à ${pnPts(R.bid)}.${note ? '<br>' + note : ''}</p>` +
@@ -11403,7 +11479,7 @@ function pnRulesHTML() {
         <li>Le preneur choisit l'<b>atout</b>.${PN.pass ? ' Puis son partenaire lui <b>passe 4 cartes</b>, face cachée, et le preneur lui en <b>rend 4</b> (il peut rendre des cartes qu\'il vient de recevoir).' : ''}</li></ul>
     <h4>Les annonces (« meld »)</h4><p>Chacun montre ses combinaisons, puis les reprend en main. Une carte peut servir dans deux annonces de <b>familles différentes</b> (la Dame de pique dans un mariage et dans un « pinochle »), jamais deux fois dans la même famille.</p>
         <table class="sheet pnres"><tr><th>1re famille : suites et mariages</th><th></th></tr>${T('Suite d\'atout A-10-R-D-V (« run »)', 15)}${T('… avec un Roi ou une Dame d\'atout en plus', 19)}${T('… avec les deux en plus', 23)}${T('Double suite d\'atout (« double run »)', 150)}
-        ${T('Mariage d\'atout, Roi et Dame (« royal marriage »)', 4)}${T('Mariage dans une autre couleur (« marriage »)', 2)}${T('Le 9 d\'atout (« dix »), chacun', 1)}
+        ${T('Mariage d\'atout, Roi et Dame (« royal marriage »)', 4)}${T('Mariage dans une autre couleur (« marriage »)', 2)}${T('Le 9 d\'atout (« dix ») : il y en a deux, chacun vaut', 1)}
         <tr><th>2e famille</th><th></th></tr>${T('« Pinochle » : Dame de pique et Valet de carreau', 4)}${T('Double « pinochle »', 30)}
         <tr><th>3e famille : un de chaque couleur (« around »)</th><th></th></tr>${T('Quatre As (« aces around »)', 10)}${T('Quatre Rois', 8)}${T('Quatre Dames', 6)}${T('Quatre Valets', 4)}${T('Les huit As (« double »)', 100)}${T('Les huit Rois', 80)}${T('Les huit Dames', 60)}${T('Les huit Valets', 40)}</table>
         <p>Si ses annonces et les ${P(25)} de plis ne peuvent pas atteindre l'enchère, le preneur n'est pas « sur le tableau » (« on the board ») : la donne n'est pas jouée, il perd son enchère. Il peut aussi <b>abandonner</b> après les annonces : même chose.</p>
@@ -11466,6 +11542,772 @@ declareJeu({
     lancer: o => pnStart({ target: o.pnTarget, mult: o.pnMult, pass: o.pnPass, modern: o.pnModern }),
     regles: o => avecTemp(PN, { target: o.pnTarget, mult: o.pnMult, pass: o.pnPass, modern: o.pnModern }, pnRulesHTML),
     test: T => pnStart({ target: T.target || 150, mult: T.mult === 1 ? 1 : 10, pass: T.pass !== false, modern: !!T.modern }),
+});
+// =====================================================================
+// ROOK (États-Unis) — la partie officielle à 4 de la notice Hasbro (« The Original ROOK Partnership Game »),
+// et en réglage le « Kentucky Rook » de Pagat (pagat.com/kt5/rook.html).
+// 4 joueurs, en équipes (toi et l'Ordi 2 en face). Les cartes Rook : 4 couleurs (rouge, jaune, vert, noir) de 1 à 14, et l'oiseau « Rook ».
+// Officiel : sans les 1, 2, 3, 4 (41 cartes) ; 9 cartes chacun, 5 au nid. Enchères à partir de 70, de 5 en 5, du voisin de gauche du donneur ;
+// qui passe ne reparle plus ; si les trois premiers passent, le donneur est pris au minimum. Le preneur ramasse le nid, en écarte 5, nomme l'atout.
+// Le voisin de gauche du donneur entame. Fournir à la couleur demandée ; l'oiseau est le plus fort atout et se joue à tout moment ;
+// si on l'entame, il faut jouer atout ; si l'atout est demandé et qu'on n'a pas d'autre atout, il faut le jouer.
+// Les points : 5 = 5, 10 et 14 = 10, l'oiseau 20 (120). Le nid va au dernier pli. Le preneur doit faire son enchère, sinon il la perd ;
+// la défense marque toujours ses points. Partie en 300.
+// Kentucky Rook : avec les 1 (au-dessus du 14, 15 points ; 45 cartes, 180 points), 10 cartes chacun, enchère dès 100, pas de points au nid,
+// le voisin de gauche du preneur entame, partie en 500.
+// =====================================================================
+const RO = {
+    active: false, S: null, dealer: 0, scores: [0, 0], version: 'off', bird: 'joker', history: [], over: false, manche: 0, winner: -1,
+    busy: false, aiRunning: false, gen: 0, sel: [], log: [], errs: [], newIds: [], result: null,
+};
+const RO_COLS = ['R', 'J', 'V', 'N'];                                          // rouge, jaune, vert, noir
+const RO_CNAME = { R: 'rouge', J: 'jaune', V: 'vert', N: 'noir' };
+const roKy = () => RO.version === 'ky';
+const roNums = () => (roKy() ? [1, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] : [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+const roDeck = () => { const a = []; for (const c of RO_COLS) for (const n of roNums()) a.push({ c, n, id: c + n }); a.push({ c: 'B', n: 0, id: 'ROOK' }); return a; };
+const roMin = () => (roKy() ? 100 : 70);
+const roTotal = () => (roKy() ? 180 : 120);
+const roTarget = () => (roKy() ? 500 : 300);
+const roHandN = () => (roKy() ? 10 : 9);
+const roIsB = c => c.c === 'B';
+const roVal = c => (roIsB(c) ? 20 : c.n === 5 ? 5 : c.n === 10 || c.n === 14 ? 10 : c.n === 1 ? 15 : 0);
+const roRank = c => (c.n === 1 ? 15 : c.n);                                    // le 1 au-dessus du 14 (Kentucky)
+const roCol = (c, t) => (roIsB(c) ? t : c.c);                                  // l'oiseau est de la couleur d'atout
+const roPow = (c, t) => (roIsB(c) ? (RO.bird === 'bas' ? 0 : 100) : roRank(c) + (c.c === t ? 50 : 0));
+const roTeam = p => p % 2;
+const roName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const roSubj = p => (p === 0 ? 'Tu' : roName(p));
+const roIsHuman = p => p === 0 && !(TEST && TEST.roBots);
+const roSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const roWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const roPartner = p => (p + 2) % 4;
+function roSort(H, t) {
+    const order = t ? [t, ...RO_COLS.filter(s => s !== t)] : RO_COLS;
+    const k = c => (roIsB(c) ? -1000 : order.indexOf(c.c) * 100 - roRank(c));
+    return H.sort((a, b) => k(a) - k(b));
+}
+
+// ================= La donne =================
+function roNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = roDeck();
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const d = RO.dealer, hands = [[], [], [], []], nest = [];
+    // une carte à chacun, puis une au nid, cinq fois ; puis le reste une par une
+    for (let k = 0; k < roHandN(); k++) { for (let i = 1; i <= 4; i++) hands[(d + i) % 4].push(deck.pop()); if (k < 5) nest.push(deck.pop()); }
+    hands.forEach(H => roSort(H, null));
+    RO.S = {
+        phase: 'bid', hands, nest, disc: [], bid: { cur: 0, by: -1, passed: [false, false, false, false], said: {}, turn: (d + 1) % 4 }, decl: -1, trump: null,
+        trick: [], played: [], voids: [{}, {}, {}, {}], noBird: [false, false, false, false], pts: [0, 0, 0, 0], nTr: 0, leader: -1, turn: -1, done: false, last: null, lastW: -1,
+    };
+    RO.sel = []; RO.newIds = []; RO.result = null;
+}
+
+// ================= Les enchères =================
+const roNextBid = S => (S.bid.cur ? S.bid.cur + 5 : roMin());
+const roBidder = () => { const S = RO.S; return S && S.phase === 'bid' ? S.bid.turn : null; };
+function roBid(p, b) {
+    const S = RO.S;
+    if (!S || roBidder() !== p) return { ok: false };
+    const B = S.bid, r = { ok: true, p, b };
+    if (b === 'pass') { B.passed[p] = true; B.said[p] = 'pass'; }
+    else {
+        if (typeof b !== 'number' || b % 5 || b < roNextBid(S) || b > roTotal()) return { ok: false };
+        B.cur = b; B.by = p; B.said[p] = b;
+    }
+    const left = [0, 1, 2, 3].filter(q => !B.passed[q]);
+    if (B.by < 0 && left.length === 1) { B.cur = roMin(); B.by = left[0]; B.said[left[0]] = roMin(); r.stuck = left[0]; }    // le donneur est pris au minimum
+    if (B.by >= 0 && (left.length === 1 || B.cur >= roTotal())) {
+        S.decl = B.by; S.phase = 'nest'; S.turn = S.decl; r.won = S.decl;
+        S.hands[S.decl] = roSort(S.hands[S.decl].concat(S.nest), null);          // le preneur ramasse le nid
+        if (S.decl === 0) RO.newIds = S.nest.map(c => c.id);
+        return r;
+    }
+    let q = p; do { q = (q + 1) % 4; } while (B.passed[q]);
+    B.turn = q;
+    return r;
+}
+// l'écart : 5 cartes (Kentucky : pas de cartes qui comptent, sauf s'il n'y a pas assez d'autres cartes)
+function roDiscOk(H, ids) {
+    if (!Array.isArray(ids) || ids.length !== 5 || new Set(ids).size !== 5) return false;
+    const cs = ids.map(id => H.find(c => c.id === id));
+    if (cs.some(c => !c)) return false;
+    if (roKy()) { const nz = H.filter(c => !roVal(c)).length, k = cs.filter(c => roVal(c)).length; if (k > Math.max(0, 5 - nz)) return false; }
+    return true;
+}
+function roDiscard(p, ids) {
+    const S = RO.S;
+    if (!S || S.phase !== 'nest' || p !== S.decl || !roDiscOk(S.hands[p], ids)) return { ok: false };
+    S.disc = ids.map(id => S.hands[p].find(c => c.id === id));
+    S.hands[p] = S.hands[p].filter(c => !ids.includes(c.id));
+    S.phase = 'trump';
+    RO.newIds = [];
+    return { ok: true, p, disc: S.disc };
+}
+function roTrump(p, t) {
+    const S = RO.S;
+    if (!S || S.phase !== 'trump' || p !== S.decl || !RO_COLS.includes(t)) return { ok: false };
+    S.trump = t;
+    S.hands.forEach(H => roSort(H, t));
+    S.phase = 'play';
+    S.leader = S.turn = roKy() ? (S.decl + 1) % 4 : (RO.dealer + 1) % 4;      // officiel : à gauche du donneur ; Kentucky : à gauche du preneur
+    return { ok: true, p, trump: t };
+}
+
+// ================= Le jeu de la carte =================
+function roBest(T, t) {
+    let w = T[0];
+    for (const x of T.slice(1)) {
+        const a = roCol(x.c, t) === t, b = roCol(w.c, t) === t;
+        if (a && !b) w = x;
+        else if (roCol(x.c, t) === roCol(w.c, t) && roPow(x.c, t) > roPow(w.c, t)) w = x;
+    }
+    return w;
+}
+// les cartes permises : fournir à la couleur demandée (l'oiseau est de l'atout) ; avec la règle officielle, l'oiseau se joue à tout moment,
+// et il faut le jouer si l'atout est demandé et qu'on n'a pas d'autre atout
+function roLegal(S, p) {
+    const H = S.hands[p], t = S.trump;
+    if (!S.trick.length) return H.slice();
+    const led = roCol(S.trick[0].c, t), bird = H.find(roIsB);
+    if (RO.bird === 'joker') {
+        const f = H.filter(c => !roIsB(c) && c.c === led);
+        if (f.length) return bird ? f.concat([bird]) : f;
+        if (led === t && bird) return [bird];
+        return H.slice();
+    }
+    const f = H.filter(c => roCol(c, t) === led);
+    return f.length ? f : H.slice();
+}
+function roStep(S, p, c) {
+    const t = S.trump;
+    if (S.trick.length) {
+        const led = roCol(S.trick[0].c, t);
+        if (roCol(c, t) !== led && !(RO.bird === 'joker' && roIsB(c))) { S.voids[p][led] = true; if (led === t) S.noBird[p] = true; }
+    }
+    S.hands[p] = S.hands[p].filter(x => x.id !== c.id);
+    S.trick.push({ p, c }); S.played.push(c.id);
+    if (S.trick.length < 4) { S.turn = (p + 1) % 4; return null; }
+    const w = roBest(S.trick, t).p, g = S.trick.reduce((x, y) => x + roVal(y.c), 0);
+    S.pts[w] += g; S.nTr++;
+    let nest = 0;
+    if (S.nTr === roHandN()) { nest = S.disc.reduce((x, y) => x + roVal(y), 0); S.pts[w] += nest; S.done = true; }
+    S.last = S.trick; S.lastW = w; S.trick = []; S.leader = w; S.turn = w;
+    return { w, g, nest, last: S.done };
+}
+function roPlay(p, id) {
+    const S = RO.S;
+    if (!S || S.phase !== 'play' || S.done || S.turn !== p) return { ok: false };
+    const c = roLegal(S, p).find(x => x.id === id);
+    if (!c) return { ok: false };
+    if (p === 0) RO.newIds = [];
+    const r = roStep(S, p, c) || {};
+    Object.assign(r, { ok: true, p, c, trickDone: r.w !== undefined });
+    if (S.done) { r.fin = true; roEndDeal(); }
+    return r;
+}
+function roOutcome(S) {
+    const d = roTeam(S.decl), tt = [S.pts[0] + S.pts[2], S.pts[1] + S.pts[3]], pts = [0, 0];
+    const made = tt[d] >= S.bid.cur;
+    pts[d] = made ? tt[d] : -S.bid.cur; pts[1 - d] = tt[1 - d];
+    return { d, tt, pts, made, bid: S.bid.cur };
+}
+function roEndDeal() {
+    const S = RO.S, o = roOutcome(S);
+    RO.scores[0] += o.pts[0]; RO.scores[1] += o.pts[1];
+    S.phase = 'end';
+    const T = roTarget(), a = RO.scores.map(x => x >= T);
+    // à la cible : la plus haute marque gagne ; à égalité, on joue une donne de plus
+    RO.over = (a[0] || a[1]) && RO.scores[0] !== RO.scores[1];
+    RO.winner = RO.over ? (RO.scores[0] > RO.scores[1] ? 0 : 1) : -1;
+    RO.result = { o, decl: S.decl, trump: S.trump, bid: S.bid.cur, disc: S.disc, nest: S.nest, lastW: S.lastW, pts: S.pts.slice() };
+    RO.history.push({ manche: RO.manche, decl: S.decl, trump: S.trump, bid: S.bid.cur, made: o.made, pts: o.pts.slice() });
+    RO.gen++;
+    if (!(TEST && TEST.roBots)) roStat(st => {
+        st.donnes++;
+        if (o.d === 0) { st.prises++; if (o.made) st.faites++; }
+        if (S.decl === 0) st.toi++;
+        if (o.tt[0] === roTotal()) st.tout++;
+        if (RO.over) { st.parties++; if (RO.winner === 0) st.gagnees++; }
+    });
+    roSave();
+}
+
+// ================= L'ordinateur =================
+// ce que p sait : ses cartes, les cartes jouées, l'écart s'il est le preneur
+function roUnseen(S, p) {
+    const known = new Set(S.played);
+    S.hands[p].forEach(c => known.add(c.id));
+    if (p === S.decl) S.disc.forEach(c => known.add(c.id));
+    return roDeck().filter(c => !known.has(c.id));
+}
+function roCopy(S) { return { ...S, hands: S.hands.map(H => H.slice()), trick: S.trick.slice(), played: S.played.slice(), voids: S.voids.map(v => ({ ...v })), noBird: S.noBird.slice(), pts: S.pts.slice(), disc: S.disc.slice() }; }
+// une partie imaginée : les cartes cachées (mains des autres et, pour les autres que le preneur, l'écart) redistribuées
+function roWorld(S, p, rnd = Math.random) {
+    const U = roUnseen(S, p), t = S.trump, slots = [];
+    for (const q of [0, 1, 2, 3]) if (q !== p) slots.push({ q, n: S.hands[q].length, v: S.voids[q], nb: S.noBird[q], got: [] });
+    if (p !== S.decl) slots.push({ q: 'nid', n: S.disc.length, v: {}, nb: false, nid: true, got: [] });
+    const fits = (s, c) => s.nid ? !(roKy() && roVal(c)) : !(roIsB(c) ? s.nb || (RO.bird !== 'joker' && s.v[t]) : s.v[c.c]);
+    for (let tries = 0; tries < 40; tries++) {
+        slots.forEach(s => { s.got = []; });
+        const A = U.slice();
+        for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; }
+        if (tries < 35) A.sort((a, b) => slots.filter(s => fits(s, a)).length - slots.filter(s => fits(s, b)).length);
+        let ok = true;
+        for (const c of A) {
+            const can = slots.filter(s => s.got.length < s.n && (tries >= 35 || fits(s, c)));
+            if (!can.length) { ok = false; break; }
+            can[Math.floor(rnd() * can.length)].got.push(c);
+        }
+        if (ok) break;
+    }
+    const W = roCopy(S);
+    for (const s of slots) if (s.nid) W.disc = s.got; else W.hands[s.q] = s.got;
+    return W;
+}
+// le jeu « à vue de nez » (rapide, sert dans les parties imaginées)
+function roHeur(S, p) {
+    const L = roLegal(S, p);
+    if (L.length <= 1) return L[0];
+    const t = S.trump, mine = roTeam(p) === roTeam(S.decl), U = roUnseen(S, p);
+    const val = c => roVal(c) * 3 + roRank(c) + (roCol(c, t) === t ? 40 : 0) + (roIsB(c) ? 200 : 0);
+    const low = A => A.reduce((a, b) => (val(b) < val(a) ? b : a));
+    const high = A => A.reduce((a, b) => (val(b) > val(a) ? b : a));
+    const topU = s => { let m = -1; for (const x of U) if (roCol(x, t) === s) { const v = roPow(x, t); if (v > m) m = v; } return m; };
+    const nb = L.filter(c => !roIsB(c));
+    if (!S.trick.length) {
+        const trumps = L.filter(c => roCol(c, t) === t), side = L.filter(c => roCol(c, t) !== t);
+        if (mine && trumps.length && U.some(x => roCol(x, t) === t)) { const hi = trumps.reduce((a, b) => (roPow(b, t) > roPow(a, t) ? b : a)); if (roPow(hi, t) > topU(t)) return hi; }
+        const foes = [1, 3].map(k => (p + k) % 4);
+        const top = side.filter(c => roPow(c, t) > topU(c.c) && !foes.some(q => S.voids[q][c.c] && !S.voids[q][t]));
+        if (top.length) return high(top);
+        if (side.length) return low(side);
+        return low(trumps);
+    }
+    const w = roBest(S.trick, t), led = roCol(S.trick[0].c, t), wc = w.c;
+    const pot = S.trick.reduce((x, y) => x + roVal(y.c), 0);
+    const after = []; for (let q = (p + 1) % 4; q !== S.trick[0].p; q = (q + 1) % 4) after.push(q);
+    const foes = after.filter(q => roTeam(q) !== roTeam(p));
+    const beats = (c, x) => { const a = roCol(c, t) === t, b = roCol(x, t) === t; return (a && !b) || (roCol(c, t) === roCol(x, t) && roPow(c, t) > roPow(x, t)); };
+    const holds = c => {
+        if (!foes.length) return true;
+        const cs = roCol(c, t);
+        for (const q of foes) {
+            const hasLed = !S.voids[q][led];
+            if (U.some(x => roCol(x, t) === cs && roPow(x, t) > roPow(c, t)) && (cs === led ? hasLed || RO.bird === 'joker' : !S.voids[q][t] || (RO.bird === 'joker' && !S.noBird[q]))) return false;
+            if (cs !== t && !hasLed && (!S.voids[q][t] || (RO.bird === 'joker' && !S.noBird[q])) && U.some(x => roCol(x, t) === t)) return false;
+        }
+        return true;
+    };
+    if (roTeam(w.p) === roTeam(p) && holds(wc)) {
+        const cnt = nb.filter(x => roVal(x) && roCol(x, t) !== t);                  // le partenaire gagne : on lui donne des points
+        return cnt.length ? high(cnt) : low(nb.length ? nb : L);
+    }
+    const win = L.filter(c => beats(c, wc)).sort((a, b) => roPow(a, t) - roPow(b, t) + ((roCol(a, t) === t) - (roCol(b, t) === t)) * 1000);
+    const winNB = win.filter(c => !roIsB(c));
+    if (win.length) {
+        if (!after.length) { const pick = winNB.length ? winNB : (pot + 20 >= 15 ? win : []); if (pick.length) { const wcn = pick.filter(roVal); return wcn.length ? high(wcn) : pick[0]; } }
+        else {
+            const sure = winNB.filter(holds);
+            if (sure.length) return sure[0];
+            const b = win.find(roIsB);
+            if (b && pot >= 10) return b;                                              // l'oiseau pour un pli qui rapporte
+            if (winNB.length) return winNB[0].c === t || roCol(winNB[0], t) === t ? winNB[0] : low(winNB);
+        }
+    }
+    return low(nb.length ? nb : L);
+}
+function roPlayout(W) { let k = 0; while (!W.done && k++ < 70) { const q = W.turn; roStep(W, q, roHeur(W, q)); } return W; }
+function roEval(W, p) {
+    const d = roTeam(W.decl), me = roTeam(p), tt = [W.pts[0] + W.pts[2], W.pts[1] + W.pts[3]], pts = [0, 0];
+    pts[d] = tt[d] >= W.bid.cur ? tt[d] : -W.bid.cur; pts[1 - d] = tt[1 - d];
+    return pts[me] - pts[1 - me];
+}
+function roAiCard(p) {
+    const S = RO.S, L = roLegal(S, p);
+    if (TEST && TEST.roRandom && TEST.roRandom[p]) return L[Math.floor(Math.random() * L.length)];
+    if (L.length <= 1) return L[0];
+    const K = TEST && TEST.roMC !== undefined ? TEST.roMC : 40;
+    if (!K) return roHeur(S, p);
+    const tot = L.map(() => 0);
+    for (let k = 0; k < K; k++) {
+        const W0 = roWorld(S, p);
+        L.forEach((c, i) => { const W = roCopy(W0); roStep(W, p, c); roPlayout(W); tot[i] += roEval(W, p); });
+    }
+    const h = roHeur(S, p);
+    let best = 0;
+    L.forEach((c, i) => { if (tot[i] > tot[best] + 1e-9 || (Math.abs(tot[i] - tot[best]) < 1e-9 && c.id === h.id)) best = i; });
+    return L[best];
+}
+// la force d'une main de 9 (ou 10) cartes avec l'atout t (pour choisir l'écart et l'atout)
+function roHandVal(H, t) {
+    let v = 0;
+    const tr = H.filter(c => roCol(c, t) === t), nt = tr.length;
+    v += nt * 4 + tr.reduce((x, c) => x + (roIsB(c) ? 8 : Math.max(0, roRank(c) - 9)), 0);
+    for (const s of RO_COLS) if (s !== t) {
+        const X = H.filter(c => !roIsB(c) && c.c === s);
+        if (!X.length) { v += nt >= 3 ? 5 : 2; continue; }
+        const top = Math.max(...X.map(roRank));
+        if (top === (roKy() ? 15 : 14)) v += 6;
+        v -= X.filter(c => roVal(c) && roRank(c) < top).length * (top >= 14 ? 0.5 : 2);   // des points mal gardés
+        if (X.length === 1 && roVal(X[0]) && top < 14) v -= 2;
+    }
+    return v;
+}
+// le preneur, 14 (15) cartes : l'écart et l'atout ensemble (fast : carte par carte, pour les donnes imaginées)
+function roChooseDisc(H, fast) {
+    let best = null;
+    for (const t of RO_COLS) {
+        const can = c => !(roKy() && roVal(c) && H.filter(x => !roVal(x)).length >= 5);
+        if (fast) {
+            let R = H.slice(); const D = [];
+            for (let k = 0; k < 5; k++) {
+                let bi = -1, bv = -1e9;
+                R.forEach((c, i) => { if (!can(c)) return; const v = roHandVal(R.filter((x, j) => j !== i), t) + (roVal(c) && !roKy() ? 0.5 : 0); if (v > bv) { bv = v; bi = i; } });
+                if (bi < 0) bi = 0;
+                D.push(R[bi]); R = R.filter((x, j) => j !== bi);
+            }
+            const v = roHandVal(R, t);
+            if (!best || v > best.v) best = { t, D, v };
+            continue;
+        }
+        const n = H.length;
+        for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) for (let d = c + 1; d < n; d++) for (let e = d + 1; e < n; e++) {
+            const D = [H[a], H[b], H[c], H[d], H[e]];
+            if (roKy() && !roDiscOk(H, D.map(x => x.id))) continue;
+            const R = H.filter(x => !D.includes(x)), v = roHandVal(R, t) + D.reduce((x, y) => x + (roVal(y) ? 0.3 : 0), 0);
+            if (!best || v > best.v) best = { t, D, v };
+        }
+    }
+    return best;
+}
+function roAiDiscard(p) {
+    const S = RO.S;
+    if (TEST && TEST.roRandom && TEST.roRandom[p]) { for (let k = 0; k < 50; k++) { const ids = S.hands[p].slice().sort(() => Math.random() - 0.5).slice(0, 5).map(c => c.id); if (roDiscOk(S.hands[p], ids)) return ids; } }
+    const b = roChooseDisc(S.hands[p], false);
+    RO.aiTrump = b.t;
+    return b.D.map(c => c.id);
+}
+function roAiTrump(p) {
+    const S = RO.S;
+    if (TEST && TEST.roRandom && TEST.roRandom[p]) return RO_COLS[Math.floor(Math.random() * 4)];
+    let best = RO_COLS[0], bv = -1e9;
+    for (const t of RO_COLS) { const v = roHandVal(S.hands[p], t); if (v > bv) { bv = v; best = t; } }
+    return best;
+}
+// ce que ferait l'équipe de p si p prenait : K donnes imaginées (le nid ramassé, l'écart, l'atout, puis le jeu)
+function roSimDeclare(p, K, rnd = Math.random) {
+    const S = RO.S, H = S.hands[p], known = new Set(H.map(c => c.id));
+    const U = roDeck().filter(c => !known.has(c.id)), out = [], n = roHandN();
+    for (let k = 0; k < K; k++) {
+        const A = U.slice();
+        for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; }
+        const W = { phase: 'play', hands: [[], [], [], []], nest: [], disc: [], decl: p, bid: { cur: 0 }, trump: null, trick: [], played: [], voids: [{}, {}, {}, {}], noBird: [false, false, false, false], pts: [0, 0, 0, 0], nTr: 0, done: false };
+        let i = 0; for (const q of [0, 1, 2, 3]) W.hands[q] = q === p ? H.slice() : A.slice(i, i += n);
+        const nest = A.slice(i, i + 5);
+        const b = roChooseDisc(H.concat(nest), true);
+        W.trump = b.t; W.disc = b.D; W.hands[p] = H.concat(nest).filter(c => !b.D.includes(c));
+        W.leader = W.turn = roKy() ? (p + 1) % 4 : (RO.dealer + 1) % 4;
+        roPlayout(W);
+        const d = roTeam(p);
+        out.push(W.pts[d] + W.pts[d + 2]);
+    }
+    return out;
+}
+// les seuils (réglés « en duplicate », chaque donne jouée deux fois en échangeant les réglages des équipes, voir le todo) :
+// pass : le gain moyen d'une prise (en points, l'adversaire compté en moins) jusqu'où on monte ; −45 pour 120 points en jeu (Kentucky : à l'échelle, −67)
+const RO_TH = { pass: -45, partner: 10 };
+function roBidGain(R, b) { const T = roTotal(); let s = 0; for (const v of R) s += (v >= b ? v : -b) - (T - v); return s / R.length; }
+function roAiEstimate(p) {
+    const S = RO.S;
+    S.ai = S.ai || {};
+    if (!S.ai[p]) { const K = TEST && TEST.roBidMC !== undefined ? TEST.roBidMC : 40, R = roSimDeclare(p, K); S.ai[p] = { R, m: R.reduce((x, y) => x + y, 0) / K }; }
+    return S.ai[p];
+}
+function roAiBid(p) {
+    const S = RO.S, nb = roNextBid(S);
+    if (TEST && TEST.roRandom && TEST.roRandom[p]) return Math.random() < 0.35 && nb <= roTotal() ? nb : 'pass';
+    const E = roAiEstimate(p), th = (TEST && TEST.roTHt && TEST.roTHt[roTeam(p)]) || (TEST && TEST.roTH) || { pass: RO_TH.pass * roTotal() / 120, partner: RO_TH.partner };
+    let top = 0;
+    for (let b = roMin(); b <= roTotal(); b += 5) if (roBidGain(E.R, b) >= th.pass) top = b;
+    RO.lastEv = { m: E.m, top };
+    if (S.bid.by >= 0 && roTeam(S.bid.by) === roTeam(p) && nb + th.partner > top) return 'pass';    // le partenaire tient l'enchère
+    return nb <= top ? nb : 'pass';
+}
+
+function roStats() { return Object.assign({ donnes: 0, prises: 0, faites: 0, toi: 0, tout: 0, parties: 0, gagnees: 0 }, loadJSON('rook_stats', {})); }
+function roStat(fn) { const s = roStats(); fn(s); if (!(TEST && !TEST.roSave)) saveJSON('rook_stats', s); }
+const RO_SAVE = ['S', 'dealer', 'scores', 'version', 'bird', 'history', 'over', 'manche', 'winner', 'result'];
+function roSave() {
+    if (TEST && !TEST.roSave) return;
+    const o = {}; for (const k of RO_SAVE) o[k] = RO[k];
+    saveJSON('rook_game', o);
+}
+// =====================================================================
+// ROOK : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function roMsg(text, err = false) { const m = $('ro-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+// l'oiseau : une silhouette d'oiseau, simple
+const RO_BIRD = '<svg class="robird" viewBox="0 0 64 50" aria-hidden="true"><g fill="currentColor"><polygon points="2,31 18,23 20,33"/><ellipse cx="31" cy="28" rx="16" ry="10"/><circle cx="46" cy="17" r="7.5"/><polygon points="52,14 63,18 52,21"/></g>' +
+    '<path d="M21 25q10-9 21 0" stroke="#90a4ae" stroke-width="2.2" fill="none"/><path d="M28 37l-3 10M35 37l2 10" stroke="currentColor" stroke-width="2.4"/><circle cx="48.5" cy="15.5" r="1.6" fill="#fff"/></svg>';
+const roCardHTML = c => (roIsB(c) ? `<div class="rk">R</div><div class="mid">${RO_BIRD}</div>` : `<div class="rk">${c.n}</div><div class="mid">${c.n}</div>`);
+function roCardEl(c, cls = '') {
+    const d = document.createElement('div');
+    d.className = `card ro${roIsB(c) ? 'B' : c.c} ${cls}`;
+    d.innerHTML = roCardHTML(c);
+    d.dataset.id = c.id;
+    const t = RO.S && RO.S.trump;
+    if (t && roCol(c, t) === t) d.classList.add('rotr');
+    return d;
+}
+const roCn = c => (roIsB(c) ? 'l\'oiseau (« Rook »)' : `le ${c.n} ${RO_CNAME[c.c]}`);
+const roUp = s => s[0].toUpperCase() + s.slice(1);
+const roMini = c => `<span class="romini ro${roIsB(c) ? 'B' : c.c}">${roIsB(c) ? '🐦' : c.n}</span>`;
+const roColHTML = s => `<span class="rocol ro${s}">${RO_CNAME[s]}</span>`;
+const roCnt = (s, n) => `<span class="rocnt ro${s}" title="${RO_CNAME[s]}">${n}</span>`;      // le nombre de cartes d'une couleur, dans sa couleur
+const roPl = (n, w) => `${n} ${w}${Math.abs(n) > 1 ? 's' : ''}`;
+const roActor = () => {
+    const S = RO.S; if (!S) return null;
+    return { bid: () => S.bid.turn, nest: () => S.decl, trump: () => S.decl, play: () => (S.done ? null : S.turn) }[S.phase]?.() ?? null;
+};
+const roCanAct = () => RO.active && !RO.busy && RO.S && roActor() === 0 && roIsHuman(0);
+const roHandPts = H => H.reduce((x, c) => x + roVal(c), 0);
+function roBox(p) {
+    const S = RO.S, act = roActor();
+    let tag = '';
+    if (S.decl >= 0) tag = p === S.decl ? `<span class="rotag">preneur ${S.bid.cur}</span>` : roTeam(p) !== roTeam(S.decl) ? '<span class="rotag def">défense</span>' : '';
+    const said = S.phase === 'bid' && S.bid.said[p] !== undefined ? `<br><span class="robub">${S.bid.said[p] === 'pass' ? 'passe' : S.bid.said[p]}</span>` : '';
+    const pl = S.phase === 'play' ? `<br>points ${S.pts[p]}` : '';
+    return `<div class="ropp${act === p ? ' turn' : ''}"><b>${roName(p)}</b>${p === 2 ? ' <small>(partenaire)</small>' : ''}${RO.dealer === p ? '<br><small>donneur</small>' : ''}` +
+        `${tag ? '<br>' + tag : ''}${said}${pl}</div>`;
+}
+function roRender() {
+    if (!RO.active || !RO.S) return;
+    const S = RO.S, t = S.trump, H0 = S.hands[0];
+    $('ro-stats').innerHTML = `<span class="chip">Vous ${RO.scores[0]} – ${RO.scores[1]} Eux</span><span class="chip">en ${roTarget()}</span><span class="chip">donne ${RO.manche}</span>`;
+    $('ro-top').innerHTML = roBox(2); $('ro-left').innerHTML = roBox(1); $('ro-right').innerHTML = roBox(3);
+    // la ligne d'information
+    let inf = '';
+    const cnt = s => H0.filter(c => !roIsB(c) && c.c === s).length;
+    if (S.phase === 'bid') inf = `Ta main : <b>${roHandPts(H0)}</b> points · ${RO_COLS.map(s => roCnt(s, cnt(s))).join(' ')}${H0.some(roIsB) ? ' + l\'oiseau' : ''}<br>` +
+        `<small>Enchères dès ${roMin()}, de 5 en 5 · ${roTotal()} points en tout</small>`;
+    else if (S.phase === 'nest' || S.phase === 'trump') {
+        const sel = S.phase === 'nest' && RO.sel.length === 5 ? H0.filter(c => !RO.sel.includes(c.id)) : H0;
+        inf = S.decl === 0 ? `${S.phase === 'nest' ? (RO.sel.length === 5 ? 'Après l\'écart' : 'Avec le nid (en bleu)') : 'L\'écart est fait'} : ${RO_COLS.map(s => roCnt(s, sel.filter(c => !roIsB(c) && c.c === s).length)).join(' ')}${sel.some(roIsB) ? ' + l\'oiseau' : ''}<br>` +
+            `<small>${S.phase === 'nest' ? (roKy() ? 'Écarte 5 cartes qui ne comptent pas.' : 'Écarte 5 cartes : elles iront à l\'équipe du dernier pli.') : 'Choisis l\'atout : ta couleur la plus longue, en général.'}</small>`
+            : `${roName(S.decl)} prend à <b>${S.bid.cur}</b><br><small>${S.phase === 'nest' ? 'il ramasse le nid et écarte 5 cartes…' : 'il choisit l\'atout…'}</small>`;
+    } else if (t) {
+        const dk = roTeam(S.decl), us = dk === 0, tt = [S.pts[0] + S.pts[2], S.pts[1] + S.pts[3]], need = Math.max(0, S.bid.cur - tt[dk]);
+        inf = `Atout <b class="big">${roColHTML(t)}</b> · enchère <b>${S.bid.cur}</b> (${S.decl === 0 ? 'toi' : roName(S.decl)})<br>` +
+            `<small>Points : vous <b>${tt[0]}</b> – <b>${tt[1]}</b> eux · ${need ? `il ${us ? 'vous' : 'leur'} faut encore ${need}` : `enchère faite${us ? '' : ' par eux'}`}</small>`;
+    }
+    $('ro-info').innerHTML = inf;
+    // le centre
+    const cen = $('ro-center');
+    cen.innerHTML = '';
+    if (S.phase !== 'play' && !(S.phase === 'end' && S.nTr)) {
+        const b = S.bid;
+        let h;
+        if (S.phase === 'bid') h = b.by >= 0 ? `Enchère<br><b class="robig">${b.cur}</b><br><small>${b.by === 0 ? 'toi' : roName(b.by)}</small>` : `Enchères<br><small>à partir de ${roMin()}</small>`;
+        else h = `${S.decl === 0 ? 'Tu prends' : roName(S.decl) + ' prend'} à<br><b class="robig">${b.cur}</b>`;
+        cen.innerHTML = `<div class="robidc">${h}<div class="ronest">${S.phase === 'bid' ? '<div class="card back"></div>'.repeat(5) : ''}</div><small>${S.phase === 'bid' ? 'le nid' : ''}</small></div>`;
+    } else {
+        const tr = document.createElement('div'); tr.id = 'ro-trick';
+        const show = S.trick.length ? S.trick : (S.last || []), done = !S.trick.length && S.last;
+        const w = done ? roBest(S.last, t).p : -1;
+        for (const p of [2, 1, 3, 0]) {
+            const x = show.find(y => y.p === p), slot = document.createElement('div');
+            slot.className = `skslot ros${p}` + (done ? ' done' : '') + (done && w === p ? ' win' : '');
+            slot.appendChild(x ? roCardEl(x.c) : Object.assign(document.createElement('div'), { className: 'card skvide' }));
+            tr.appendChild(slot);
+        }
+        cen.appendChild(tr);
+    }
+    // les boutons
+    const acts = $('ro-acts'), can = roCanAct();
+    acts.innerHTML = '';
+    if (can) {
+        if (S.phase === 'bid') {
+            const nb = roNextBid(S), L = [nb, nb + 5, nb + 15].filter(v => v <= roTotal());
+            acts.innerHTML = `<button class="act" data-ro="pass">Passer</button>` + L.map((v, i) => `<button class="act${i ? '' : ' go'}" data-ro="n${v}">${v}<small>${i === 0 ? (S.bid.by >= 0 ? 'je monte' : 'au minimum') : 'je saute'}</small></button>`).join('');
+        } else if (S.phase === 'nest') acts.innerHTML = RO.sel.length === 5 ? `<button class="act go" data-ro="disc">Écarter ces 5 cartes</button>` : `<span class="rocount">${RO.sel.length} carte${RO.sel.length > 1 ? 's' : ''} sur 5</span>`;
+        else if (S.phase === 'trump') acts.innerHTML = RO_COLS.map(s => `<button class="act" data-ro="t${s}">${roColHTML(s)}<small>${roPl(cnt(s), 'carte')}</small></button>`).join('');
+        else if (S.phase === 'play' && RO.sel.length) { const c = H0.find(x => x.id === RO.sel[0]); if (c) acts.innerHTML = `<button class="act go" data-ro="play">Jouer ${roCn(c)}</button>`; }
+    }
+    $('ro-hint').disabled = !can;
+    // la main
+    const h = $('ro-hand');
+    h.innerHTML = '';
+    const legal = can && S.phase === 'play' ? new Set(roLegal(S, 0).map(c => c.id)) : null;
+    H0.forEach(c => h.appendChild(roCardEl(c, [RO.sel.includes(c.id) ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : '', (RO.newIds || []).includes(c.id) ? 'newc' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = H0.length;
+    const step = n > 1 ? Math.min(cw + 4, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('ro-me');
+    me.className = 'pname t0' + (roActor() === 0 ? ' turn' : '');
+    let role = '';
+    if (S.decl >= 0) role = S.decl === 0 ? ' · preneur' : roTeam(S.decl) === 0 ? ' · ton partenaire a pris' : ' · défense';
+    me.innerHTML = `${roName(0)}${RO.dealer === 0 ? ' · donneur' : ''}${role}${S.phase === 'play' ? ` · points ${S.pts[0]}` : ''}`;
+}
+
+// --- Le déroulement ---
+function roLog(m) { RO.log.push(m); if (RO.log.length > 3) RO.log.shift(); roMsg(RO.log.join('<br>')); }
+function roAfter(r) {
+    RO.busy = RO.aiRunning = false;
+    RO.sel = [];
+    const S = RO.S, t = r.p === 0, who = r.p === 0 ? 'Toi' : roName(r.p);
+    if (r.b !== undefined) {
+        let m = r.b === 'pass' ? `${who} : je passe.` : `${who} : ${r.b}.`;
+        if (r.stuck !== undefined) m += ` Personne n'a parlé : ${r.stuck === 0 ? 'tu es' : roName(r.stuck) + ', le donneur, est'} pris à ${roMin()}.`;
+        if (r.won !== undefined) m += ` ${r.won === 0 ? 'Tu prends' : roName(r.won) + ' prend'} à ${S.bid.cur} et ramasse le nid.`;
+        roLog(m);
+    } else if (r.disc) roLog(t ? `Tu écartes ${r.disc.map(roMini).join(' ')}.` : `${roName(r.p)} écarte 5 cartes.`);
+    else if (r.trump) roLog(`${t ? 'Tu choisis' : roName(r.p) + ' choisit'} l'atout : ${roColHTML(r.trump)} ! ${S.turn === 0 ? 'Tu entames' : roName(S.turn) + ' entame'}.`);
+    else if (r.c) roLog(`${roSubj(r.p)} joue${t ? 's' : ''} ${roCn(r.c)}.${r.trickDone ? ` ${r.w === 0 ? 'Tu gagnes' : roName(r.w) + ' gagne'} le pli${r.g ? ` (${r.g} points)` : ''}${r.last ? ` et le nid${r.nest ? ` (${r.nest} points)` : ''}` : ''}.` : ''}`);
+    if (S.phase === 'end') { roRender(); setTimeout(roShowResult, TEST && !TEST.realtime ? 0 : 1000); return; }
+    roSave(); roRender();
+    setTimeout(roContinue, r.trickDone && !(TEST && !TEST.realtime) ? 800 : 0);
+}
+function roContinue() {
+    if (!RO.active || !RO.S || RO.S.phase === 'end') return;
+    const a = roActor();
+    if (a === null) return;
+    if (!roIsHuman(a)) { setTimeout(roAiTurn, 0); return; }
+    roRender(); roPrompt();
+}
+function roPrompt() {
+    const S = RO.S;
+    let q;
+    if (S.phase === 'bid') q = S.bid.by >= 0 ? `À toi : monte au-dessus de ${S.bid.cur} (les points que ton équipe pense faire), ou passe.` : `À toi de parler : ${roMin()} au moins, ou passe.${RO.dealer === 0 ? ` Si tout le monde passe, tu es pris à ${roMin()}.` : ''}`;
+    else if (S.phase === 'nest') q = 'Touche 5 cartes à écarter, puis le bouton.';
+    else if (S.phase === 'trump') q = 'Choisis la couleur d\'atout.';
+    else if (!S.trick.length) q = 'À toi d\'entamer.';
+    else q = roRuleTxt(S, 0);
+    roMsg(RO.log.join('<br>') + (RO.log.length ? '<br>' : '') + '<b>' + q + '</b>');
+}
+// ce que la règle demande dans ce pli
+function roRuleTxt(S, p) {
+    const t = S.trump, led = roCol(S.trick[0].c, t), H = S.hands[p], bird = H.some(roIsB), jk = RO.bird === 'joker';
+    const has = H.some(c => (jk ? !roIsB(c) && c.c === led : roCol(c, t) === led));
+    const ledTxt = roIsB(S.trick[0].c) ? 'l\'oiseau est entamé : il faut jouer atout' : `fournis à ${RO_CNAME[led]}`;
+    if (has) return `${roUp(ledTxt)}${jk && bird ? ' (ou joue l\'oiseau, il se joue à tout moment)' : ''}${!jk && led === t && bird ? ' (l\'oiseau est un atout)' : ''}.`;
+    if (jk && led === t && bird) return 'Tu n\'as pas d\'autre atout : tu dois jouer l\'oiseau.';
+    return `Tu n'as pas de ${RO_CNAME[led]} : joue ce que tu veux (un atout pour prendre le pli).`;
+}
+async function roAiTurn() {
+    if (RO.aiRunning || !RO.active || !RO.S) return;
+    const p = roActor();
+    if (p === null || roIsHuman(p)) return;
+    const gen = RO.gen, S = RO.S;
+    RO.aiRunning = RO.busy = true;
+    roRender();
+    try {
+        await roWait(S.phase === 'nest' ? roSpeed() * 1.5 : roSpeed());
+        if (HALTED || !RO.active || gen !== RO.gen || roActor() !== p) return;
+        let r;
+        if (S.phase === 'bid') r = roBid(p, roAiBid(p));
+        else if (S.phase === 'nest') r = roDiscard(p, roAiDiscard(p));
+        else if (S.phase === 'trump') r = roTrump(p, RO.aiTrump && !(TEST && TEST.roRandom && TEST.roRandom[p]) ? RO.aiTrump : roAiTrump(p));
+        else r = roPlay(p, roAiCard(p).id);
+        if (TEST && TEST.check) TEST.check(RO, r);
+        if (!r.ok) { RO.errs.push(['coup refusé', p, S.phase]); return; }
+        RO.aiRunning = false;
+        roAfter(r);
+    } finally { RO.aiRunning = false; RO.busy = false; }
+}
+function roShowResult() {
+    const R = RO.result;
+    if (!R) return;
+    if (TEST && TEST.roBots) { hook('onRookDonne', R, RO); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (RO.over) roNewPartie(); else roNewManche(); } }, 0); return; }
+    const o = R.o, dk = o.d, us = dk === 0;
+    const head = o.made ? `Enchère faite : ${o.tt[dk]} pour ${R.bid}` : `${us ? 'Vous chutez' : 'Ils chutent'} : ${o.tt[dk]} pour ${R.bid}, −${R.bid}`;
+    const row = k => `<tr><td>${k === 0 ? 'Vous' : 'Eux'}</td><td>${o.tt[k]}</td><td><b>${o.pts[k] > 0 ? '+' : ''}${o.pts[k]}</b></td><td><b>${RO.scores[k]}</b></td></tr>`;
+    const np = R.disc.reduce((x, y) => x + roVal(y), 0);
+    const body = `<p>Atout ${roColHTML(R.trump)}, ${R.decl === 0 ? 'pris par toi' : 'pris par ' + roName(R.decl)} à ${R.bid}.<br>` +
+        `<small>L'écart (le nid) : ${R.disc.map(roMini).join(' ')}${np ? ` — ${np} points, gagnés par ${roTeam(R.lastW) === 0 ? 'vous' : 'eux'} avec le dernier pli` : ''}.</small></p>` +
+        `<table class="sheet rores"><tr><th></th><th>Points</th><th>Donne</th><th>Total</th></tr>${row(0)}${row(1)}</table>`;
+    modal(`<div class="endgame"><h3>${head}</h3>${body}<div class="next">${RO.over ? 'La partie est finie.' : `Partie en ${roTarget()}.`}${!RO.over && RO.scores.some(x => x >= roTarget()) ? ' Égalité au-dessus de la cible : une donne de plus.' : ''}</div></div>`,
+        [{ label: RO.over ? 'Voir le résultat' : 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') roNext();
+        else { roSave(); location.reload(); }
+    });
+}
+function roNext() { if (RO.over) roShowFinal(); else roNewManche(); }
+function roShowFinal() {
+    const w = RO.winner === 0;
+    roSave();
+    modal(`<div class="endgame"><div class="trophy">${w ? '🏆' : '🃏'}</div><h3>${w ? 'Vous gagnez' : 'Eux gagnent'} : ${RO.scores[0]} à ${RO.scores[1]}</h3>
+        <div class="next">${RO.manche} donnes. ${w ? 'Bravo à toi et à ton partenaire !' : 'Ce sera pour la prochaine fois.'}</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'new') roNewPartie();
+        else { saveJSON('rook_game', null); location.reload(); }
+    });
+}
+function roNewPartie() {
+    tirageAuSort({
+        paquet: () => roDeck().filter(c => !roIsB(c)), force: c => roRank(c),
+        carte: c => ({ r: String(c.n), s: '', rouge: c.c === 'R', nom: `le ${c.n} ${RO_CNAME[c.c]}` }),
+        carteHTML: c => `<div class="card ro${c.c}" style="--w:40px;width:40px;height:58px;position:relative">${roCardHTML(c)}</div>`,
+        jeu: 'rook', n: 4, nom: roName, suivant: p => (p + 1) % 4, regle: 'donne', defaut: () => 3,
+        quoi: 'le plus grand numéro',
+        intro: `Chacun tire une carte : le plus grand numéro donne${roKy() ? ' (le 1 est la plus forte)' : ''}. Son voisin de gauche parle le premier.`,
+    }, d => {
+        Object.assign(RO, { scores: [0, 0], history: [], manche: 0, over: false, winner: -1, dealer: (d + 3) % 4 });
+        roNewManche();
+    });
+}
+function roNewManche(seed) {
+    RO.gen++;
+    RO.manche++;
+    RO.dealer = (RO.dealer + 1) % 4;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (RO.deals = (RO.deals || 0) + 1);
+    roNewDeal(seed);
+    roSave(); roRender();
+    RO.log = [`Donne ${RO.manche} : ${RO.dealer === 0 ? 'tu donnes' : roName(RO.dealer) + ' donne'} ${roHandN()} cartes chacun, et 5 au nid.`];
+    roMsg(RO.log[0]);
+    setTimeout(roContinue, TEST && !TEST.realtime ? 0 : 700);
+}
+
+// --- Le joueur ---
+function roSelect(id) {
+    if (!roCanAct()) return;
+    const S = RO.S, c = S.hands[0].find(x => x.id === id);
+    if (!c) return;
+    if (S.phase === 'nest') {
+        if (RO.sel.includes(id)) RO.sel = RO.sel.filter(x => x !== id);
+        else if (RO.sel.length >= 5) { roMsg('Tu as déjà choisi 5 cartes : touche une carte choisie pour la reprendre.', true); return; }
+        else if (roKy() && roVal(c) && RO.sel.filter(x => roVal(S.hands[0].find(y => y.id === x))).length + 1 > Math.max(0, 5 - S.hands[0].filter(x => !roVal(x)).length)) { roMsg(`${roUp(roCn(c))} vaut ${roVal(c)} points : au Kentucky Rook, on n'écarte pas de cartes qui comptent.`, true); return; }
+        else RO.sel.push(id);
+        if ($('ro-msg').className === 'err') roPrompt();
+        roRender(); return;
+    }
+    if (S.phase !== 'play') return;
+    if (RO.sel[0] === id) { RO.sel = []; roRender(); return; }
+    if (!roLegal(S, 0).some(x => x.id === id)) { roMsg(`${roUp(roCn(c))} ne va pas. ${roRuleTxt(S, 0)}`, true); return; }
+    RO.sel = [id];
+    if ($('ro-msg').className === 'err') roPrompt();
+    roRender();
+}
+function roHuman(fn) { if (!roCanAct()) return; const r = fn(); if (r && r.ok) { if (TEST && TEST.check) TEST.check(RO, r); roAfter(r); } }
+function roHint() {
+    if (!roCanAct()) return;
+    const S = RO.S;
+    if (S.phase === 'bid') {
+        const b = roAiBid(0), ev = RO.lastEv;
+        hintBox(`<p>💡 ${b === 'pass' ? 'Passe' : `Dis <b>${b}</b>`}.</p><p>Dans 40 donnes imaginées avec ta main (les autres cartes et le nid redistribués au hasard), ton équipe ferait en moyenne <b>${Math.round(ev.m)}</b> points si tu prenais. ` +
+            `Jusqu'à ${ev.top || '–'}, prendre rapporte plus que laisser jouer l'adversaire.${S.bid.by === 2 ? ' Ton partenaire tient l\'enchère : ne monte que si ta main l\'aide beaucoup.' : ''}</p>`);
+        return;
+    }
+    if (S.phase === 'nest') { RO.sel = roAiDiscard(0); roRender(); hintBox(`<p>💡 Écarte ${RO.sel.map(id => roMini(S.hands[0].find(c => c.id === id))).join(' ')}, puis prends l'atout ${roColHTML(RO.aiTrump)}.</p><p>Tu gardes tes atouts et tes cartes maîtresses ; les cartes isolées partent, pour pouvoir couper.${roKy() ? '' : ' Les points écartés ne sont pas perdus : ils iront à l\'équipe du dernier pli.'}</p><p><small>Les cartes sont choisies : touche « Écarter ».</small></p>`); return; }
+    if (S.phase === 'trump') { const s = roAiTrump(0); hintBox(`<p>💡 Choisis ${roColHTML(s)} comme atout.</p><p>C'est la couleur où ta main est la plus forte (le nombre de cartes compte d'abord).</p>`); return; }
+    const c = roAiCard(0);
+    RO.sel = [c.id]; roRender();
+    hintBox(`<p>💡 Joue <b>${roCn(c)}</b>.</p><p>Cette carte a donné le meilleur résultat dans 40 donnes imaginées (les cartes cachées redistribuées au hasard).</p><p><small>La carte est choisie : touche « Jouer ».</small></p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function roStart(opts) {
+    RO.active = true;
+    $('rook').hidden = false;
+    RO.errs = [];
+    const sv = opts.resume ? loadJSON('rook_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(RO, sv, { busy: false, aiRunning: false, sel: [], log: ['Partie reprise.'], newIds: [] });
+        roRender();
+        if (RO.S.phase === 'end') { roShowResult(); return; }
+        setTimeout(roContinue, 400);
+        return;
+    }
+    RO.version = opts.version === 'ky' ? 'ky' : 'off';
+    RO.bird = ['joker', 'atout', 'bas'].includes(opts.bird) ? opts.bird : 'joker';
+    roNewPartie();
+}
+async function roMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Les donnes jouées</small></button>
+        <button data-v="stats">📊 Statistiques<small>Prises, enchères faites, parties</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const rows = RO.history.map(h => `<tr><td>${h.manche}</td><td>${roColHTML(h.trump)} ${h.bid} ${h.decl === 0 ? 'toi' : roName(h.decl)}${h.made ? '' : ' (chute)'}</td><td>${h.pts[0]}</td><td>${h.pts[1]}</td></tr>`).join('');
+        modal(`<h3>Feuille de marque</h3><table class="sheet rores"><tr><th>#</th><th>Atout, enchère</th><th>Vous</th><th>Eux</th></tr>${rows}<tr><td></td><td><b>Total</b></td><td><b>${RO.scores[0]}</b></td><td><b>${RO.scores[1]}</b></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = roStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Rook</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Donnes jouées</td><td>${s.donnes}</td><td></td></tr><tr><td>Prises de votre équipe</td><td>${s.prises}</td><td>${pc(s.prises, s.donnes)}</td></tr>
+            <tr><td>… faites</td><td>${s.faites}</td><td>${pc(s.faites, s.prises)}</td></tr><tr><td>Tes prises</td><td>${s.toi}</td><td></td></tr>
+            <tr><td>Tous les points pour vous</td><td>${s.tout}</td><td></td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td></td></tr><tr><td>Gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les points repartent à 0 ?')) roNewPartie(); }
+    else if (v === 'home') { roSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function roRulesHTML() {
+    const ky = roKy(), jk = RO.bird === 'joker', bas = RO.bird === 'bas';
+    return `<h3>Règles : Rook</h3>${originHTML('rook')}
+    <h4>But</h4><p>Deux équipes de deux : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. On gagne des points en ramassant certaines cartes dans les plis. La première équipe à <b>${roTarget()}</b> gagne (si les deux y arrivent, la plus haute marque).</p>
+    <h4>Les cartes</h4><p>Un jeu spécial : quatre couleurs, <b>rouge, jaune, vert, noir</b>, numérotées ${ky ? 'de 5 à 14, et le 1' : 'de 5 à 14'}, et une carte à part : l'<b>oiseau</b> (« Rook », un corbeau freux). ${ky ? 'Le <b>1</b> est la plus forte carte de sa couleur, puis 14, 13… jusqu\'au 5.' : 'Le 14 est la plus forte carte de sa couleur, le 5 la plus faible.'} ${ky ? '45' : '41'} cartes en tout.</p>
+        <p>Ce qui rapporte (les « counters ») : chaque <b>5</b> vaut 5, chaque <b>10</b> et chaque <b>14</b> 10${ky ? ', chaque <b>1</b> 15' : ''}, l'<b>oiseau</b> 20 : ${roTotal()} points en tout.</p>
+    <h4>Les enchères</h4><ul><li>${roHandN()} cartes chacun ; 5 cartes face cachée au milieu : le <b>nid</b> (« nest »).</li>
+        <li>À partir du voisin de gauche du donneur, chacun passe ou annonce les points que son équipe pense ramasser : au moins <b>${roMin()}</b>, puis de 5 en 5. Qui a passé ne reparle plus. Si les trois premiers passent, le donneur est pris à ${roMin()}.</li>
+        <li>Le <b>preneur</b> ramasse le nid, en écarte 5 cartes${ky ? ' qui ne rapportent pas' : ' (il peut y mettre des cartes qui comptent)'}, puis nomme la couleur d'<b>atout</b>.</li></ul>
+    <h4>Le jeu</h4><ul><li>${ky ? 'Le voisin de gauche du preneur' : 'Le voisin de gauche du donneur'} entame. Il faut <b>fournir</b> à la couleur demandée ; sinon, on joue ce qu'on veut (un atout prend le pli).</li>
+        <li>L'oiseau est ${bas ? 'le plus <b>faible</b> atout' : 'le plus <b>fort</b> atout'} : il compte dans la couleur d'atout.${jk ? ' Il se joue <b>à tout moment</b>, même si on a la couleur demandée. Si on l\'entame, il faut jouer atout ; si l\'atout est demandé et qu\'on n\'a pas d\'autre atout, il faut le jouer.' : ''}</li>
+        <li>Le plus fort atout gagne le pli ; sans atout, la plus forte carte de la couleur demandée.</li>
+        <li>L'écart (le nid) va à l'équipe qui gagne le <b>dernier pli</b>${ky ? '' : ', avec ses points'}.</li></ul>
+    <h4>La marque</h4><ul><li>Si l'équipe du preneur ramasse au moins son enchère, elle marque tous ses points ; sinon elle « chute » : elle perd son enchère.</li><li>La défense marque toujours les points qu'elle a ramassés.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte puis « Jouer » ; les cartes qu'on ne peut pas jouer sont grisées, et le message dit pourquoi.</li><li>Pour l'écart, touche 5 cartes puis le bouton ; les cartes du nid sont entourées de bleu. Les atouts ont un fond doré.</li><li>💡 conseille l'enchère, l'écart, l'atout et la carte.</li></ul>
+    <h4>Conseils</h4><ul><li>L'équipe du preneur tire les atouts tôt pour protéger ses 10 et ses 14.</li><li>Quand ton partenaire gagne le pli, donne-lui tes cartes qui comptent ; sinon, garde-les.</li>${jk ? '<li>L\'oiseau vaut 20 : garde-le pour un pli qui rapporte, ou pour prendre le dernier pli et le nid.</li>' : ''}</ul>`;
+}
+$('ro-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) roSelect(el.dataset.id); });
+$('ro-acts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.ro;
+    if (k === 'pass') roHuman(() => roBid(0, 'pass'));
+    else if (k[0] === 'n') roHuman(() => roBid(0, +k.slice(1)));
+    else if (k === 'disc') roHuman(() => roDiscard(0, RO.sel.slice()));
+    else if (k[0] === 't' && k.length === 2) roHuman(() => roTrump(0, k[1]));
+    else if (k === 'play') roHuman(() => roPlay(0, RO.sel[0])); });
+$('ro-hint').addEventListener('click', roHint);
+$('ro-rules').addEventListener('click', () => showHelp(roRulesHTML()));
+$('ro-menu').addEventListener('click', roMenu);
+window.addEventListener('resize', () => { if (RO.active) roRender(); });
+document.addEventListener('visibilitychange', () => { if (RO.active) roSave(); });
+window.rook = { RO, roBid, roDiscard, roTrump, roPlay, roLegal, roAiCard, roAiBid, roAiDiscard, roAiTrump, roRender, roSelect, roNewDeal, roOutcome };
+// Rook : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'rook',
+    pays: 'États-Unis',
+    nom: 'Rook',
+    famille: 'plis',
+    sous: 'à 4, en équipes',
+    desc: 'Le jeu de plis au jeu de cartes spécial : quatre couleurs numérotées, un oiseau « Rook » plus fort que tout ; on enchérit sur les points (les 5, les 10, les 14, l\'oiseau), le preneur prend le nid et choisit l\'atout.',
+    origine: `Créé par Parker Brothers en 1906, avec un jeu de cartes à numéros : dans les régions où les cartes ordinaires étaient mal vues (on les associait au jeu d'argent), on l'appelait parfois les « cartes des missionnaires ». Règles de la notice officielle (Hasbro, « The Original ROOK Partnership Game ») ; la version « Kentucky Rook » d'après Pagat.`,
+    actif: () => RO.active,
+    enregistrer: () => roSave(),
+    partie: () => { const s = loadJSON('rook_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le Rook · vous ${s.scores[0]} – ${s.scores[1]} eux (en ${s.version === 'ky' ? 500 : 300})`,
+    enregistree: s => `Rook enregistré : vous <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> eux.`,
+    reprendre: () => roStart({ resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Rook : la version', cle: 'roVersion', choix: [['off', 'Officielle (Hasbro) : 41 cartes, enchère dès 70, partie en 300'], ['ky', 'Kentucky Rook (Pagat) : avec les 1, enchère dès 100, partie en 500']], defaut: 'off' },
+            { titre: 'L\'oiseau (« Rook »)', cle: 'roBird', choix: [['joker', 'Le plus fort atout, jouable à tout moment (officiel)'], ['atout', 'Le plus fort atout, joué comme un atout'], ['bas', 'Le plus faible atout']], defaut: 'joker' },
+            TIRAGE,
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `À 4, en équipes, avec les cartes Rook : quatre couleurs numérotées${o.roVersion === 'ky' ? ' (le 1 en tête)' : ' de 5 à 14'} et l'oiseau. On enchérit sur les points à ramasser (dès ${o.roVersion === 'ky' ? 100 : 70}, de 5 en 5) ; le preneur ramasse les 5 cartes du nid, en écarte 5 et nomme l'atout. ` +
+            `Il faut fournir ; les 5, les 10, les 14${o.roVersion === 'ky' ? ', les 1' : ''} et l'oiseau rapportent. Partie en ${o.roVersion === 'ky' ? 500 : 300}.` +
+            (() => { const s = roStats(); return s.parties ? `<br><b>Tes résultats</b> : ${s.gagnees} parties gagnées sur ${s.parties}` : ''; })(),
+    }],
+    lancer: o => roStart({ version: o.roVersion, bird: o.roBird }),
+    regles: o => avecTemp(RO, { version: o.roVersion, bird: o.roBird }, roRulesHTML),
+    test: T => roStart({ version: T.version || 'off', bird: T.bird || 'joker' }),
 });
 // =====================================================================
 // DAME DE PIQUE (Hearts) : 4 joueurs, chacun pour soi ; 52 cartes, 13 chacun, pas d'atout. Il faut éviter de prendre des points :
