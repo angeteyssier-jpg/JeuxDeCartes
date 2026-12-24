@@ -769,6 +769,53 @@
     #eu-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); z-index: 2; }
     #eu-hand .card.no { filter: brightness(0.64) saturate(1.45); }
     .eures td, .eures th { text-align: center; } .eures td:first-child { text-align: left; }
+    /* ===================== PINOCHLE ===================== */
+    #pinochle { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #pinochle[hidden] { display: none; }
+    #pn-stats { height: 46px; overflow: hidden; align-content: center; }
+    #pn-stats .chip { font-size: 12px; padding: 2px 7px; }
+    #pn-top { display: flex; justify-content: center; padding: 4px 8px 0; flex-shrink: 0; height: 74px; box-sizing: border-box; }
+    #pn-top .ropp { max-width: 220px; flex: 0 1 220px; }
+    #pinochle .ropp { font-size: 12px; line-height: 1.3; }
+    #pn-info { text-align: center; font-size: 13px; padding: 3px 8px 0; flex-shrink: 0; line-height: 1.35; height: 52px; box-sizing: border-box; overflow: hidden; }
+    #pn-info b.big { font-size: 16px; color: #ffd54f; }
+    #pn-info small { font-size: 11.5px; }
+    #pn-info .su, #pn-msg .su, #pn-acts .su, .pnbidc .su { width: 1em; height: 1em; vertical-align: -2px; }
+    #pn-info .pnvoir { font-size: 11px; padding: 0 7px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.55); background: rgba(0,0,0,0.2); color: #fff; vertical-align: 1px; }
+    .pntag { display: inline-block; background: #ffd54f; color: #222; border-radius: 6px; padding: 0 5px; font-size: 11px; font-weight: 700; margin-top: 2px; }
+    .pntag.def { background: #90caf9; }
+    .pnbub { display: inline-block; background: #fff; color: #222; border-radius: 8px; padding: 1px 6px; font-size: 11.5px; margin-top: 3px; font-weight: 600; }
+    #pn-mid { flex: 1; min-height: 0; display: flex; align-items: center; gap: 6px; padding: 6px; }
+    #pn-mid .sqside { width: 84px; flex-shrink: 0; }
+    #pn-center { flex: 1; min-width: 0; max-height: 100%; display: flex; align-items: center; justify-content: center; }
+    .pnbidc { text-align: center; font-size: 13px; line-height: 1.35; }
+    .pnbidc .pnbig { font-size: 30px; color: #ffd54f; }
+    #pn-trick { display: grid; grid-template-columns: auto auto auto; grid-template-areas: ". s2 ." "s1 . s3" ". s0 ."; justify-content: center; align-content: center; gap: 0 8px; }
+    #pn-trick .pns2 { grid-area: s2; } #pn-trick .pns1 { grid-area: s1; } #pn-trick .pns3 { grid-area: s3; } #pn-trick .pns0 { grid-area: s0; }
+    #pn-trick .pns1, #pn-trick .pns3 { margin: calc(var(--th) * -0.3) 0; }
+    #pinochle .card.pntr { background: linear-gradient(#fffdf3, #ffe9a6); border-color: #e0a800; }
+    #pn-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; box-sizing: border-box; }
+    #pn-msg.err { color: #ffe082; }
+    #pn-msg .su { width: 1em; height: 1em; }
+    #pn-acts { display: flex; justify-content: center; gap: 5px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; flex-wrap: nowrap; }
+    #pn-acts .act { padding: 5px 9px; font-size: 13px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; white-space: normal; }
+    #pn-acts .act small { display: block; font-size: 10.5px; font-weight: 400; opacity: .8; }
+    #pn-acts .pncount { font-size: 13px; opacity: .85; }
+    #pn-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; }
+    #pn-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 32px); }
+    #pn-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #pn-hand .card.newc { box-shadow: 0 0 0 3px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
+    #pn-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }   /* pas de z-index : la carte suivante reste facile à toucher (on en choisit 4) */
+    #pn-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    .pnres td, .pnres th { text-align: center; } .pnres td:first-child, .pnres th:first-child { text-align: left; }
+    .pnmini { display: inline-block; background: #fff; color: #222; border: 1px solid #bbb; border-radius: 4px; padding: 0 3px; margin: 0 1px; font-weight: 700; font-size: 12px; line-height: 1.35; white-space: nowrap; }
+    .pnmini.red { color: #c62828; }
+    .pnmini .su { width: .95em; height: .95em; vertical-align: -1px; }
+    .pnmrow { margin: 4px 0 8px; font-size: 13px; }
+    .pnmname { font-weight: 600; margin-bottom: 2px; }
+    .pnitem { margin: 2px 0 2px 6px; line-height: 1.5; }
+    .pnic { white-space: nowrap; }
+    .pnneed { background: rgba(0,0,0,0.05); border-radius: 8px; padding: 6px 8px; }
     /* ===================== DAME DE PIQUE (HEARTS) ===================== */
     #hearts { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #hearts[hidden] { display: none; }
@@ -2679,6 +2726,22 @@
     <span id="eu-me" class="pname t0"></span>
     <div id="eu-hand"></div>
 </div>
+<div id="pinochle" hidden>
+    <header>
+        <button class="top-btn" id="pn-menu" title="Menu : annonces, feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Pinochle</span>
+        <div id="pn-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="pn-hint" title="Indice">💡</button>
+        <button class="top-btn" id="pn-rules" title="Règles">?</button>
+    </header>
+    <div id="pn-top"></div>
+    <div id="pn-info"></div>
+    <div id="pn-mid"><div id="pn-left" class="sqside"></div><div id="pn-center"></div><div id="pn-right" class="sqside"></div></div>
+    <div id="pn-msg"></div>
+    <div id="pn-acts"></div>
+    <span id="pn-me" class="pname t0"></span>
+    <div id="pn-hand"></div>
+</div>
 <div id="hearts" hidden>
     <header>
         <button class="top-btn" id="ht-menu" title="Menu : feuille de marque, donne précédente, écran de départ">☰</button>
@@ -3220,7 +3283,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.18';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.19';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -10418,6 +10481,991 @@ declareJeu({
     lancer: o => euStart({ target: o.euTarget, stick: o.euStick, canada: o.euCanada, defAlone: o.euDefAlone }),
     regles: o => avecTemp(EU, { target: o.euTarget, stick: o.euStick, canada: o.euCanada, defAlone: o.euDefAlone }, euRulesHTML),
     test: T => euStart({ target: T.target || 10, stick: !!T.stick, canada: !!T.canada, defAlone: !!T.defAlone }),
+});
+// =====================================================================
+// PINOCHLE (États-Unis) — « Single Deck Partnership Pinochle » de Pagat (pagat.com/marriage/pinmain.html, d'après David Dailey),
+// avec les valeurs habituelles de cardgames.io et de World of Card Games.
+// 4 joueurs, en équipes (toi et l'Ordi 2 en face). 48 cartes : deux de chaque As, 10, Roi, Dame, Valet, 9 (dans cet ordre).
+// 12 cartes chacun. Enchères à partir de 250, de 10 en 10, du voisin de gauche du donneur ; celui qui a passé ne reparle plus ;
+// si les trois autres passent, le donneur est pris à 250. Le preneur nomme l'atout ; son partenaire lui passe 4 cartes, il en rend 4.
+// Les annonces (« meld »), en trois familles : une carte peut servir dans deux familles différentes, pas deux fois dans la même.
+// Le jeu : fournir, et monter si on peut ; sinon couper, et surcouper si on peut. De deux cartes pareilles, la première gagne.
+// As, 10, Roi : 10 points chacun, le dernier pli 10 (250 en tout). Le preneur doit faire son enchère (annonces + plis), sinon il la perd ;
+// la défense marque ses annonces si elle fait au moins un point de plis. Partie en 1 500 ; si les deux y arrivent, l'équipe du preneur gagne.
+// Tout est compté en « unités » de 10 points (PN.mult = 10 pour l'affichage habituel, 1 pour l'échelle divisée par 10).
+// =====================================================================
+const PN = {
+    active: false, S: null, dealer: 0, scores: [0, 0], target: 150, mult: 10, pass: true, modern: false, history: [], over: false, manche: 0, winner: -1,
+    busy: false, aiRunning: false, gen: 0, sel: [], log: [], errs: [], newIds: [], result: null, meldSeen: false,
+};
+const PN_ORD = ['9', 'V', 'D', 'R', '10', 'A'];                                  // du plus faible au plus fort
+const PN_SUITS = ['S', 'H', 'C', 'D'];
+const PN_ALL = (() => { const a = []; for (const s of PN_SUITS) for (const r of PN_ORD) for (const k of [0, 1]) a.push({ r, s, id: r + s + k }); return a; })();
+const pnMin = () => (PN.pass ? 25 : 19);                                       // l'enchère minimale : 250 (190 sans échange, comme à Stonebridge chez Pagat)
+const pnPow = (c, t) => PN_ORD.indexOf(c.r) + (c.s === t ? 100 : 0);
+const pnCnt = c => (c.r === 'A' || c.r === '10' || c.r === 'R' ? 1 : 0);        // les « counters »
+const pnTeam = p => p % 2;
+const pnName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const pnSubj = p => (p === 0 ? 'Tu' : pnName(p));
+const pnIsHuman = p => p === 0 && !(TEST && TEST.pnBots);
+const pnSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const pnWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const pnP = u => u * PN.mult;                                                   // des unités aux points affichés
+function pnSort(H, t) {
+    const order = t ? [t, ...['S', 'H', 'C', 'D'].filter(s => s !== t)] : ['S', 'H', 'C', 'D'];       // l'atout d'abord
+    return H.sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s) || PN_ORD.indexOf(b.r) - PN_ORD.indexOf(a.r) || (a.id < b.id ? -1 : 1));
+}
+
+// ================= Les annonces (« meld ») =================
+// le compte d'une main (en unités) pour l'atout t, avec le détail ; k : la sorte d'annonce (voir PN_MK)
+const PN_ARD = { A: [10, 100], R: [8, 80], D: [6, 60], V: [4, 40] };              // « around » : un de chaque couleur, ou les deux
+function pnMeld(H, t) {
+    const n = {}, by = {};
+    for (const c of H) { const k = c.r + c.s; n[k] = (n[k] || 0) + 1; (by[k] = by[k] || []).push(c); }
+    const N = (r, s) => n[r + s] || 0, C = (r, s, i) => by[r + s][i];
+    const items = [];
+    // 1re famille : la suite d'atout (« run »), les mariages, le 9 d'atout (« dix »)
+    if (t) {
+        const runs = Math.min(N('A', t), N('10', t), N('R', t), N('D', t), N('V', t));
+        if (runs === 2) items.push({ k: 'drun', pts: 150, cards: ['A', '10', 'R', 'D', 'V'].flatMap(r => by[r + t]) });
+        else if (runs === 1) {
+            items.push({ k: 'run', pts: 15, cards: ['A', '10', 'R', 'D', 'V'].map(r => C(r, t, 0)) });
+            if (N('R', t) === 2) items.push({ k: 'runR', pts: 4, cards: [C('R', t, 1)] });       // un Roi d'atout en plus : il se marie avec la Dame de la suite
+            if (N('D', t) === 2) items.push({ k: 'runD', pts: 4, cards: [C('D', t, 1)] });
+        } else for (let i = 0; i < Math.min(N('R', t), N('D', t)); i++) items.push({ k: 'royal', pts: 4, cards: [C('R', t, i), C('D', t, i)] });
+        for (let i = 0; i < N('9', t); i++) items.push({ k: 'dix', pts: 1, cards: [C('9', t, i)] });
+    }
+    for (const s of PN_SUITS) if (s !== t) for (let i = 0; i < Math.min(N('R', s), N('D', s)); i++) items.push({ k: 'mar', pts: 2, cards: [C('R', s, i), C('D', s, i)], s });
+    // 2e famille : le « pinochle » (Dame de pique + Valet de carreau)
+    const pin = Math.min(N('D', 'S'), N('V', 'D'));
+    if (pin === 2) items.push({ k: 'dpin', pts: 30, cards: by.DS.concat(by.VD) });
+    else if (pin === 1) items.push({ k: 'pin', pts: 4, cards: [C('D', 'S', 0), C('V', 'D', 0)] });
+    // 3e famille : les « around » (un As, un Roi, une Dame, un Valet de chaque couleur)
+    for (const r of ['A', 'R', 'D', 'V']) {
+        const m = Math.min(...PN_SUITS.map(s => N(r, s)));
+        if (m) items.push({ k: m === 2 ? 'd' + r : 'a' + r, r, pts: PN_ARD[r][m - 1], cards: PN_SUITS.flatMap(s => by[r + s].slice(0, m)) });
+    }
+    return { total: items.reduce((x, i) => x + i.pts, 0), items, dix: items.filter(i => i.k === 'dix').length };
+}
+// le compte seul, plus vite (pour l'ordinateur)
+function pnMeldN(H, t) {
+    const n = {};
+    for (const c of H) n[c.r + c.s] = (n[c.r + c.s] || 0) + 1;
+    const N = (r, s) => n[r + s] || 0;
+    let v = 0;
+    if (t) {
+        const runs = Math.min(N('A', t), N('10', t), N('R', t), N('D', t), N('V', t));
+        if (runs === 2) v += 150;
+        else if (runs === 1) v += 15 + 4 * (N('R', t) - 1) + 4 * (N('D', t) - 1);
+        else v += 4 * Math.min(N('R', t), N('D', t));
+        v += N('9', t);
+    }
+    for (const s of PN_SUITS) if (s !== t) v += 2 * Math.min(N('R', s), N('D', s));
+    const pin = Math.min(N('D', 'S'), N('V', 'D'));
+    v += pin === 2 ? 30 : pin === 1 ? 4 : 0;
+    for (const r of ['A', 'R', 'D', 'V']) { const m = Math.min(N(r, 'S'), N(r, 'H'), N(r, 'C'), N(r, 'D')); if (m) v += PN_ARD[r][m - 1]; }
+    return v;
+}
+
+// ================= La donne (l'état S sert aussi aux parties imaginées) =================
+function pnNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = PN_ALL.map(c => ({ ...c }));
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const d = PN.dealer, hands = [[], [], [], []];
+    for (let k = 0; k < 4; k++) for (let i = 1; i <= 4; i++) for (let j = 0; j < 3; j++) hands[(d + i) % 4].push(deck.pop());     // par 3
+    hands.forEach(H => pnSort(H, null));
+    PN.S = {
+        phase: 'bid', hands, bid: { cur: 0, by: -1, passed: [false, false, false, false], said: {}, turn: (d + 1) % 4 }, decl: -1, trump: null,
+        passIn: [], passOut: [], melds: null, shown: [[], [], [], []], trick: [], played: [], voids: [{}, {}, {}, {}], caps: [{}, {}, {}, {}],
+        pts: [0, 0, 0, 0], nTr: 0, leader: -1, turn: -1, done: false, last: null, conceded: false,
+    };
+    PN.sel = []; PN.newIds = []; PN.result = null; PN.meldSeen = false;
+}
+const pnPartner = p => (p + 2) % 4;
+
+// ================= Les enchères =================
+// b : 'pass' ou un nombre (en unités) au moins égal à l'enchère suivante
+const pnNextBid = S => (S.bid.cur ? S.bid.cur + 1 : pnMin());
+const pnBidder = () => { const S = PN.S; return S && S.phase === 'bid' ? S.bid.turn : null; };
+function pnBid(p, b) {
+    const S = PN.S;
+    if (!S || pnBidder() !== p) return { ok: false };
+    const B = S.bid, r = { ok: true, p, b };
+    if (b === 'pass') { B.passed[p] = true; B.said[p] = 'pass'; }
+    else {
+        if (typeof b !== 'number' || b !== Math.floor(b) || b < pnNextBid(S) || b > 200) return { ok: false };
+        B.cur = b; B.by = p; B.said[p] = b;
+    }
+    const left = [0, 1, 2, 3].filter(q => !B.passed[q]);
+    // le donneur est « sous » : si les trois autres passent sans enchère, il est pris au minimum
+    if (B.by < 0 && left.length === 1) { B.cur = pnMin(); B.by = left[0]; B.said[left[0]] = pnMin(); r.stuck = left[0]; }
+    if (B.by >= 0 && left.length === 1) { pnWonBid(r); return r; }
+    let q = p; do { q = (q + 1) % 4; } while (B.passed[q]);
+    B.turn = q;
+    return r;
+}
+function pnWonBid(r) {
+    const S = PN.S;
+    S.decl = S.bid.by; S.phase = 'trump'; S.turn = S.decl;
+    r.won = S.decl;
+}
+function pnTrump(p, s) {
+    const S = PN.S;
+    if (!S || S.phase !== 'trump' || S.decl !== p || !PN_SUITS.includes(s)) return { ok: false };
+    S.trump = s;
+    S.hands.forEach(H => pnSort(H, s));
+    if (PN.pass) { S.phase = 'give'; S.turn = pnPartner(p); }
+    else pnStartMeld();
+    return { ok: true, p, trump: s };
+}
+// le partenaire du preneur lui passe 4 cartes, face cachée
+function pnGive(p, ids) {
+    const S = PN.S;
+    if (!S || S.phase !== 'give' || p !== pnPartner(S.decl) || !Array.isArray(ids) || ids.length !== 4 || new Set(ids).size !== 4) return { ok: false };
+    const cs = ids.map(id => S.hands[p].find(c => c.id === id));
+    if (cs.some(c => !c)) return { ok: false };
+    S.hands[p] = S.hands[p].filter(c => !ids.includes(c.id));
+    S.hands[S.decl] = pnSort(S.hands[S.decl].concat(cs), S.trump);
+    S.passIn = cs;
+    S.phase = 'back'; S.turn = S.decl;
+    if (S.decl === 0) PN.newIds = ids.slice();
+    return { ok: true, p, give: cs };
+}
+// le preneur en rend 4 (il peut rendre des cartes qu'il vient de recevoir)
+function pnBack(p, ids) {
+    const S = PN.S;
+    if (!S || S.phase !== 'back' || p !== S.decl || !Array.isArray(ids) || ids.length !== 4 || new Set(ids).size !== 4) return { ok: false };
+    const cs = ids.map(id => S.hands[p].find(c => c.id === id));
+    if (cs.some(c => !c)) return { ok: false };
+    const q = pnPartner(p);
+    S.hands[p] = S.hands[p].filter(c => !ids.includes(c.id));
+    S.hands[q] = pnSort(S.hands[q].concat(cs), S.trump);
+    S.passOut = cs;
+    PN.newIds = q === 0 ? ids.slice() : [];
+    pnStartMeld();
+    return { ok: true, p, back: cs };
+}
+function pnStartMeld() {
+    const S = PN.S;
+    S.melds = S.hands.map(H => pnMeld(H, S.trump));
+    S.shown = S.melds.map(m => [...new Set(m.items.flatMap(i => i.cards.map(c => c.id)))]);
+    S.phase = 'meld'; S.turn = S.decl;
+}
+const pnTeamMeld = (S, k) => S.melds[k].total + S.melds[k + 2].total;
+// le preneur est « sur le tableau » (« on the board ») si ses annonces et les 25 unités de plis peuvent atteindre l'enchère
+const pnOnBoard = S => pnTeamMeld(S, pnTeam(S.decl)) + 25 >= S.bid.cur;
+// après les annonces : on joue, ou le preneur abandonne (il perd son enchère, la défense marque ses annonces)
+function pnGo(p, concede) {
+    const S = PN.S;
+    if (!S || S.phase !== 'meld' || p !== S.decl) return { ok: false };
+    if (concede || !pnOnBoard(S)) { S.conceded = !pnOnBoard(S) ? 'tableau' : 'oui'; pnEndDeal(); return { ok: true, p, concede: S.conceded }; }
+    S.phase = 'play'; S.leader = S.turn = S.decl;
+    return { ok: true, p, go: true };
+}
+
+// ================= Le jeu de la carte =================
+function pnBest(T, t) {
+    let w = T[0];
+    for (const x of T.slice(1)) {
+        if (x.c.s === t && w.c.s !== t) w = x;
+        else if (x.c.s === w.c.s && pnPow(x.c, t) > pnPow(w.c, t)) w = x;      // de deux cartes pareilles, la première gagne
+    }
+    return w;
+}
+// les cartes permises : fournir (et monter si on peut) ; sinon couper (et surcouper si on peut) ; sinon n'importe laquelle
+function pnLegal(S, p) {
+    const H = S.hands[p], t = S.trump;
+    if (!S.trick.length) return H.slice();
+    const led = S.trick[0].c.s, fol = H.filter(c => c.s === led);
+    if (fol.length) {
+        if (PN.modern && led !== t) return fol;
+        if (led !== t && S.trick.some(x => x.c.s === t)) return fol;              // déjà coupé : on fournit, sans obligation de monter
+        const hi = Math.max(...S.trick.filter(x => x.c.s === led).map(x => pnPow(x.c, t)));
+        const up = fol.filter(c => pnPow(c, t) > hi);
+        return up.length ? up : fol;
+    }
+    const tr = H.filter(c => c.s === t);
+    if (tr.length) {
+        if (PN.modern) return tr;
+        const T = S.trick.filter(x => x.c.s === t);
+        if (!T.length) return tr;
+        const hi = Math.max(...T.map(x => pnPow(x.c, t))), up = tr.filter(c => pnPow(c, t) > hi);
+        return up.length ? up : tr;
+    }
+    return H.slice();
+}
+// une carte jouée, et ce qu'elle apprend aux autres (couleur qui manque, pas de carte plus forte)
+function pnStep(S, p, c) {
+    const t = S.trump;
+    if (S.trick.length) {
+        const led = S.trick[0].c.s;
+        if (c.s !== led) { S.voids[p][led] = true; if (c.s !== t) S.voids[p][t] = true; }
+        const cap = (s, v) => { if (S.caps[p][s] === undefined || S.caps[p][s] > v) S.caps[p][s] = v; };
+        if (c.s === led && !(PN.modern && led !== t) && !(led !== t && S.trick.some(x => x.c.s === t))) {
+            const hi = Math.max(...S.trick.filter(x => x.c.s === led).map(x => pnPow(x.c, t)));
+            if (pnPow(c, t) <= hi) cap(led, hi);
+        }
+        if (c.s === t && led !== t && !PN.modern) {
+            const T = S.trick.filter(x => x.c.s === t);
+            if (T.length) { const hi = Math.max(...T.map(x => pnPow(x.c, t))); if (pnPow(c, t) <= hi) cap(t, hi); }
+        }
+    }
+    S.hands[p] = S.hands[p].filter(x => x.id !== c.id);
+    S.trick.push({ p, c }); S.played.push(c.id);
+    if (S.trick.length < 4) { S.turn = (p + 1) % 4; return null; }
+    const w = pnBest(S.trick, t).p;
+    const g = S.trick.reduce((x, y) => x + pnCnt(y.c), 0);
+    S.pts[w] += g; S.nTr++;
+    let last = false;
+    if (S.nTr === 12) { S.pts[w] += 1; S.done = true; last = true; }
+    S.last = S.trick; S.trick = []; S.leader = w; S.turn = w;
+    return { w, g, last };
+}
+function pnPlay(p, id) {
+    const S = PN.S;
+    if (!S || S.phase !== 'play' || S.done || S.turn !== p) return { ok: false };
+    const c = pnLegal(S, p).find(x => x.id === id);
+    if (!c) return { ok: false };
+    if (p === 0) PN.newIds = [];
+    const r = pnStep(S, p, c) || {};
+    Object.assign(r, { ok: true, p, c, trickDone: r.w !== undefined });
+    if (S.done) { r.fin = true; pnEndDeal(); }
+    return r;
+}
+// le résultat d'une donne (en unités) : pour chaque équipe, annonces, plis, points marqués
+function pnOutcome(S) {
+    const d = pnTeam(S.decl), o = 1 - d, bid = S.bid.cur;
+    const mm = [pnTeamMeld(S, 0), pnTeamMeld(S, 1)], tt = [S.pts[0] + S.pts[2], S.pts[1] + S.pts[3]];
+    const dix = [S.melds[0].dix + S.melds[2].dix, S.melds[1].dix + S.melds[3].dix];
+    const pts = [0, 0], R = { d, bid, mm, tt, pts };
+    if (S.conceded) { pts[d] = -bid; pts[o] = mm[o]; R.made = false; R.thrown = S.conceded; tt[0] = tt[1] = 0; return R; }
+    R.made = mm[d] + tt[d] >= bid;
+    pts[d] = R.made ? mm[d] + tt[d] : -bid;
+    R.saved = tt[o] > 0;                                                          // la défense « sauve » ses annonces avec un point de plis
+    pts[o] = R.saved ? mm[o] + tt[o] : dix[o];
+    return R;
+}
+function pnEndDeal() {
+    const S = PN.S, o = pnOutcome(S);
+    PN.scores[0] += o.pts[0]; PN.scores[1] += o.pts[1];
+    S.phase = 'end';
+    const a = PN.scores.map(x => x >= PN.target);
+    PN.over = a[0] || a[1];
+    PN.winner = !PN.over ? -1 : a[0] && a[1] ? o.d : a[0] ? 0 : 1;               // les deux à la cible : l'équipe du preneur gagne
+    PN.result = { o, decl: S.decl, trump: S.trump, bid: S.bid.cur, melds: S.melds, passIn: S.passIn, passOut: S.passOut, pts: S.pts.slice() };
+    PN.history.push({ manche: PN.manche, decl: S.decl, trump: S.trump, bid: S.bid.cur, made: o.made, pts: o.pts.slice(), thrown: o.thrown || null });
+    PN.gen++;
+    if (!(TEST && TEST.pnBots)) pnStat(st => {
+        st.donnes++;
+        if (o.d === 0) { st.prises++; if (o.made) st.faites++; }
+        if (S.decl === 0) st.toi++;
+        if (PN.over) { st.parties++; if (PN.winner === 0) st.gagnees++; }
+        st.meldMax = Math.max(st.meldMax || 0, S.melds[0].total);
+    });
+    pnSave();
+}
+
+// ================= L'ordinateur =================
+// ce que p sait des mains des autres : les cartes annoncées (encore en main), et les cartes passées entre partenaires
+function pnFixed(S, p, q) {
+    const ids = new Set(S.shown[q]);
+    if (p === S.decl && q === pnPartner(p)) S.passOut.forEach(c => ids.add(c.id));
+    if (p === pnPartner(S.decl) && q === S.decl) S.passIn.forEach(c => ids.add(c.id));
+    return S.hands[q].filter(c => ids.has(c.id));
+}
+function pnUnseen(S, p) {
+    const known = new Set(S.played);
+    S.hands[p].forEach(c => known.add(c.id));
+    for (const q of [0, 1, 2, 3]) if (q !== p) pnFixed(S, p, q).forEach(c => known.add(c.id));
+    return PN_ALL.filter(c => !known.has(c.id));
+}
+// une partie imaginée : les cartes cachées redistribuées (couleurs qui manquent et cartes trop fortes respectées)
+function pnWorld(S, p, rnd = Math.random) {
+    const U = pnUnseen(S, p), t = S.trump, slots = [];
+    for (const q of [0, 1, 2, 3]) if (q !== p) { const F = pnFixed(S, p, q); slots.push({ q, F, n: S.hands[q].length - F.length, v: S.voids[q], cp: S.caps[q], got: [] }); }
+    const fits = (s, c) => !s.v[c.s] && (s.cp[c.s] === undefined || pnPow(c, t) <= s.cp[c.s]);
+    for (let tries = 0; tries < 40; tries++) {
+        slots.forEach(s => { s.got = []; });
+        const A = U.slice();
+        for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; }
+        // les cartes les plus contraintes d'abord
+        if (tries < 35) A.sort((a, b) => slots.filter(s => fits(s, a)).length - slots.filter(s => fits(s, b)).length);
+        let ok = true;
+        for (const c of A) {
+            const can = slots.filter(s => s.got.length < s.n && (tries >= 35 || fits(s, c)));
+            if (!can.length) { ok = false; break; }
+            can[Math.floor(rnd() * can.length)].got.push(c);
+        }
+        if (ok) break;
+    }
+    const W = pnCopy(S);
+    for (const s of slots) W.hands[s.q] = s.F.concat(s.got);
+    return W;
+}
+function pnCopy(S) {
+    return { ...S, hands: S.hands.map(H => H.slice()), trick: S.trick.slice(), played: S.played.slice(), voids: S.voids.map(v => ({ ...v })), caps: S.caps.map(v => ({ ...v })), pts: S.pts.slice(), bid: { ...S.bid } };
+}
+// le jeu « à vue de nez » (rapide, sert dans les parties imaginées)
+function pnHeur(S, p) {
+    const L = pnLegal(S, p);
+    if (L.length <= 1) return L[0];
+    const t = S.trump, mine = pnTeam(p) === pnTeam(S.decl);
+    const U = pnUnseen(S, p);
+    const val = c => pnCnt(c) * 10 + PN_ORD.indexOf(c.r) + (c.s === t ? 20 : 0);
+    const low = A => A.reduce((a, b) => (val(b) < val(a) ? b : a));
+    const topU = s => { let m = -1; for (const x of U) if (x.s === s) { const v = pnPow(x, t); if (v > m) m = v; } return m; };
+    if (!S.trick.length) {
+        const trumps = L.filter(c => c.s === t), side = L.filter(c => c.s !== t);
+        const tU = topU(t);
+        if (mine && trumps.length) { const hi = trumps.reduce((a, b) => (pnPow(b, t) > pnPow(a, t) ? b : a)); if (pnPow(hi, t) >= tU && U.some(x => x.s === t)) return hi; }
+        // une carte maîtresse hors atout (personne n'a plus fort, et les adversaires ont encore de la couleur)
+        const foes = [1, 3].map(k => (p + k) % 4);
+        const top = side.filter(c => pnPow(c, t) >= topU(c.s) && !foes.some(q => S.voids[q][c.s] && !S.voids[q][t]));
+        if (top.length) return top.reduce((a, b) => (val(b) > val(a) ? b : a));
+        if (side.length) return low(side);
+        return low(trumps);
+    }
+    const w = pnBest(S.trick, t), led = S.trick[0].c.s;
+    const after = []; for (let q = (p + 1) % 4; q !== S.trick[0].p; q = (q + 1) % 4) after.push(q);
+    const foes = after.filter(q => pnTeam(q) !== pnTeam(p));
+    const beats = (c, x) => (c.s === t && x.s !== t) || (c.s === x.s && pnPow(c, t) > pnPow(x, t));
+    // la carte c, gagnante maintenant, le restera-t-elle ? (aucun adversaire après ne peut sûrement pas la battre)
+    const holds = c => {
+        if (!foes.length) return true;
+        for (const q of foes) {
+            const hasLed = !S.voids[q][led];
+            if (c.s === led || c.s === t) {
+                if (c.s === led && hasLed && U.some(x => x.s === led && pnPow(x, t) > pnPow(c, t))) return false;
+                if (c.s === t && U.some(x => x.s === t && pnPow(x, t) > pnPow(c, t)) && (led === t ? hasLed : (S.voids[q][led] || false) && !S.voids[q][t])) return false;
+                if (c.s === led && led !== t && !hasLed && !S.voids[q][t] && U.some(x => x.s === t)) return false;
+            }
+        }
+        return true;
+    };
+    const wc = w.c;
+    if (pnTeam(w.p) === pnTeam(p) && holds(wc)) {
+        // le partenaire gagne : on lui donne des points si on peut
+        const c = L.filter(x => !beats(x, wc) || true);
+        const cnt = c.filter(x => pnCnt(x) && !(x.s === t && x.r === 'A'));
+        return cnt.length ? cnt.reduce((a, b) => (val(b) > val(a) ? b : a)) : low(c);
+    }
+    const win = L.filter(c => beats(c, wc)).sort((a, b) => pnPow(a, t) - pnPow(b, t) + ((a.s === t) - (b.s === t)) * 1000);
+    if (win.length) {
+        if (!after.length) { const wcn = win.filter(pnCnt); return wcn.length ? wcn.reduce((a, b) => (val(b) > val(a) ? b : a)) : win[0]; }
+        const sure = win.filter(holds);
+        if (sure.length) { const sc = sure.filter(pnCnt); return sc.length && sc[0].s !== t ? sc.reduce((a, b) => (val(b) > val(a) ? b : a)) : sure[0]; }
+        return win[0].s === t ? win[0] : low(win);
+    }
+    return low(L);
+}
+function pnPlayout(W) { let k = 0; while (!W.done && k++ < 60) { const q = W.turn; pnStep(W, q, pnHeur(W, q)); } return W; }
+function pnEval(W, p) {
+    const S = W, d = pnTeam(S.decl), me = pnTeam(p);
+    const mm = [pnTeamMeld(S, 0), pnTeamMeld(S, 1)], tt = [S.pts[0] + S.pts[2], S.pts[1] + S.pts[3]], dix = [S.melds[0].dix + S.melds[2].dix, S.melds[1].dix + S.melds[3].dix];
+    const pts = [0, 0];
+    pts[d] = mm[d] + tt[d] >= S.bid.cur ? mm[d] + tt[d] : -S.bid.cur;
+    pts[1 - d] = tt[1 - d] > 0 ? mm[1 - d] + tt[1 - d] : dix[1 - d];
+    return pts[me] - pts[1 - me] + (tt[me] - tt[1 - me]) * 0.05;
+}
+function pnAiCard(p) {
+    const S = PN.S, L = pnLegal(S, p);
+    if (TEST && TEST.pnRandom && TEST.pnRandom[p]) return L[Math.floor(Math.random() * L.length)];
+    if (L.length <= 1) return L[0];
+    // des cartes pareilles (deux 9 de trèfle) se valent : on n'en essaie qu'une
+    const C = []; for (const c of L) if (!C.some(x => x.r === c.r && x.s === c.s)) C.push(c);
+    if (C.length === 1) return C[0];
+    const K = TEST && TEST.pnMC !== undefined ? TEST.pnMC : 30;
+    if (!K) return pnHeur(S, p);
+    const tot = C.map(() => 0);
+    for (let k = 0; k < K; k++) {
+        const W0 = pnWorld(S, p);
+        C.forEach((c, i) => { const W = pnCopy(W0); pnStep(W, p, c); pnPlayout(W); tot[i] += pnEval(W, p); });
+    }
+    const h = pnHeur(S, p);
+    let best = 0;
+    C.forEach((c, i) => { if (tot[i] > tot[best] + 1e-9 || (Math.abs(tot[i] - tot[best]) < 1e-9 && c.r === h.r && c.s === h.s)) best = i; });
+    return C[best];
+}
+// la force d'une main pour les plis (une estimation rapide, en unités)
+function pnTrickVal(H, t) {
+    let v = 0;
+    const nt = H.filter(c => c.s === t).length;
+    v += nt * 1.1 + H.filter(c => c.s === t && (c.r === 'A' || c.r === '10')).length * 0.6;
+    for (const s of PN_SUITS) if (s !== t) {
+        const X = H.filter(c => c.s === s), a = X.filter(c => c.r === 'A').length;
+        v += a * 0.9 + (a && X.some(c => c.r === '10') ? 0.4 : 0);
+        if (!X.length && nt >= 3) v += 0.6;
+    }
+    return v;
+}
+// le partenaire donne 4 cartes au preneur : des atouts, des As, sans trop casser ses propres annonces
+// (fast : carte par carte, pour les donnes imaginées ; sinon toutes les façons de choisir 4 cartes)
+const pnGiveV = (c, t) => (c.s === t ? 5 + PN_ORD.indexOf(c.r) * 0.5 : c.r === 'A' ? 3 : 0) + ((c.r === 'D' && c.s === 'S') || (c.r === 'V' && c.s === 'D') ? 0.8 : 0);
+function pnGreedy(H, t, score) {
+    let R = H.slice(); const G = [];
+    for (let k = 0; k < 4; k++) {
+        let bi = 0, bv = -1e9;
+        R.forEach((c, i) => { const v = score(c, R.filter((x, j) => j !== i)); if (v > bv) { bv = v; bi = i; } });
+        G.push(R[bi]); R = R.filter((x, j) => j !== bi);
+    }
+    return G;
+}
+function pnChooseGive(H, t, fast) {
+    const gv = c => pnGiveV(c, t);
+    const m0 = pnMeldN(H, t);
+    if (fast) return pnGreedy(H, t, (c, R) => gv(c) - (pnMeldN(R.concat([c]), t) - pnMeldN(R, t)) * 0.9);
+    let best = null, bv = -1e9;
+    const n = H.length;
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) for (let d = c + 1; d < n; d++) {
+        const G = [H[a], H[b], H[c], H[d]], R = H.filter((x, i) => i !== a && i !== b && i !== c && i !== d);
+        const v = G.reduce((x, y) => x + gv(y), 0) - (m0 - pnMeldN(R, t)) * 0.9;
+        if (v > bv) { bv = v; best = G; }
+    }
+    return best;
+}
+// le preneur rend 4 cartes : il garde ses annonces et sa force aux plis
+function pnChooseBack(H, t, fast) {
+    if (fast) return pnGreedy(H, t, (c, R) => pnMeldN(R, t) + pnTrickVal(R, t) + (c.s !== t && pnCnt(c) ? 0.15 : 0));
+    let best = null, bv = -1e9;
+    const n = H.length;
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) for (let d = c + 1; d < n; d++) {
+        const R = H.filter((x, i) => i !== a && i !== b && i !== c && i !== d), G = [H[a], H[b], H[c], H[d]];
+        const v = pnMeldN(R, t) + pnTrickVal(R, t) + G.reduce((x, y) => x + (y.s !== t && pnCnt(y) ? 0.15 : 0), 0);
+        if (v > bv) { bv = v; best = G; }
+    }
+    return best;
+}
+function pnAiGive(p) {
+    const S = PN.S;
+    if (TEST && TEST.pnRandom && TEST.pnRandom[p]) return S.hands[p].slice().sort(() => Math.random() - 0.5).slice(0, 4).map(c => c.id);
+    return pnChooseGive(S.hands[p], S.trump).map(c => c.id);
+}
+function pnAiBack(p) {
+    const S = PN.S;
+    if (TEST && TEST.pnRandom && TEST.pnRandom[p]) return S.hands[p].slice().sort(() => Math.random() - 0.5).slice(0, 4).map(c => c.id);
+    return pnChooseBack(S.hands[p], S.trump).map(c => c.id);
+}
+// ce que vaudrait une prise de p en t (annonces + plis de son équipe), dans K donnes imaginées : la liste des résultats
+function pnSimDeclare(p, t, K, rnd = Math.random) {
+    const S = PN.S, H = S.hands[p], known = new Set(H.map(c => c.id));
+    const U = PN_ALL.filter(c => !known.has(c.id)), out = [];
+    for (let k = 0; k < K; k++) {
+        const A = U.slice();
+        for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; }
+        const W = { phase: 'play', hands: [[], [], [], []], trump: t, decl: p, bid: { cur: 0 }, passIn: [], passOut: [], shown: [[], [], [], []], trick: [], played: [], voids: [{}, {}, {}, {}], caps: [{}, {}, {}, {}], pts: [0, 0, 0, 0], nTr: 0, done: false };
+        let i = 0; for (const q of [0, 1, 2, 3]) W.hands[q] = q === p ? H.slice() : A.slice(i, i += 12);
+        if (PN.pass) {
+            const q = pnPartner(p), G = pnChooseGive(W.hands[q], t, true);
+            W.hands[q] = W.hands[q].filter(c => !G.includes(c)); W.hands[p] = W.hands[p].concat(G);
+            const B = pnChooseBack(W.hands[p], t, true);
+            W.hands[p] = W.hands[p].filter(c => !B.includes(c)); W.hands[q] = W.hands[q].concat(B);
+        }
+        W.melds = W.hands.map(X => ({ total: pnMeldN(X, t), dix: X.filter(c => c.s === t && c.r === '9').length }));
+        W.leader = W.turn = p;
+        pnPlayout(W);
+        const d = pnTeam(p);
+        out.push({ v: W.melds[d].total + W.melds[d + 2].total + W.pts[d] + W.pts[d + 2], o: W.melds[1 - d].total + W.melds[3 - d].total + W.pts[1 - d] + W.pts[3 - d], ot: W.pts[1 - d] + W.pts[3 - d] });
+    }
+    return out;
+}
+// le gain moyen (en unités, l'adversaire compté en moins) d'une prise à b, d'après les donnes imaginées
+function pnBidGain(R, b) {
+    let s = 0;
+    for (const x of R) s += (x.v >= b ? x.v : -b) - (x.ot > 0 ? x.o : 0);
+    return s / R.length;
+}
+const PN_TH = { pass: -6, partner: 3 };       // pass : le gain moyen d'une prise contre celui de laisser l'adversaire (estimé plus bas)
+function pnAiEstimate(p) {
+    const S = PN.S;
+    S.ai = S.ai || {};
+    if (S.ai[p]) return S.ai[p];
+    const K = TEST && TEST.pnBidMC !== undefined ? TEST.pnBidMC : 24;
+    let best = null;
+    for (const t of PN_SUITS) {
+        const R = pnSimDeclare(p, t, K), m = R.reduce((x, y) => x + y.v, 0) / K;
+        if (!best || m > best.m) best = { t, R, m };
+    }
+    S.ai[p] = { t: best.t, m: best.m, R: best.R };
+    return S.ai[p];
+}
+function pnAiBid(p) {
+    const S = PN.S, nb = pnNextBid(S);
+    if (TEST && TEST.pnRandom && TEST.pnRandom[p]) return Math.random() < 0.35 ? nb + Math.floor(Math.random() * 3) : 'pass';
+    const E = pnAiEstimate(p), th = (TEST && TEST.pnTHt && TEST.pnTHt[pnTeam(p)]) || (TEST && TEST.pnTH) || PN_TH;
+    // la plus haute enchère qui rapporte encore plus que de laisser jouer l'adversaire
+    let top = 0;
+    for (let b = pnMin(); b <= 60; b++) if (pnBidGain(E.R, b) >= th.pass) top = b;
+    PN.lastEv = { t: E.t, m: E.m, top };
+    if (S.bid.by >= 0 && pnTeam(S.bid.by) === pnTeam(p) && nb + th.partner > top) return 'pass';   // le partenaire tient l'enchère
+    return nb <= top ? nb : 'pass';
+}
+function pnAiTrump(p) {
+    const S = PN.S;
+    if (TEST && TEST.pnRandom && TEST.pnRandom[p]) return PN_SUITS[Math.floor(Math.random() * 4)];
+    const K = TEST && TEST.pnBidMC !== undefined ? TEST.pnBidMC : 24;
+    // l'enchère est connue : on choisit l'atout qui la fait le plus souvent (puis le plus de points)
+    let best = null, bv = -1e9;
+    const b = S.bid.cur;
+    for (const t of PN_SUITS) {
+        const R = S.ai && S.ai[p] && S.ai[p].t === t ? S.ai[p].R : pnSimDeclare(p, t, K);
+        const v = pnBidGain(R, b);
+        if (v > bv) { bv = v; best = t; }
+    }
+    return best;
+}
+// abandonner ? on compare, dans des donnes imaginées, jouer la donne et abandonner
+function pnAiConcede(p) {
+    const S = PN.S;
+    if (!pnOnBoard(S)) return true;
+    if (TEST && TEST.pnRandom && TEST.pnRandom[p]) return false;
+    const d = pnTeam(p), need = S.bid.cur - pnTeamMeld(S, d);
+    if (need <= 12) return false;
+    const K = TEST && TEST.pnBidMC !== undefined ? Math.max(8, TEST.pnBidMC) : 24;
+    let play = 0;
+    const mo = pnTeamMeld(S, 1 - d), give = -S.bid.cur - mo;
+    for (let k = 0; k < K; k++) { const W = pnWorld({ ...S, phase: 'play', leader: S.decl, turn: S.decl }, p); W.phase = 'play'; W.leader = W.turn = S.decl; pnPlayout(W); play += pnEval(W, p); }
+    PN.lastConcede = { play: play / K, give };
+    return play / K < give - 1;
+}
+
+function pnStats() { return Object.assign({ donnes: 0, prises: 0, faites: 0, toi: 0, parties: 0, gagnees: 0, meldMax: 0 }, loadJSON('pinochle_stats', {})); }
+function pnStat(fn) { const s = pnStats(); fn(s); if (!(TEST && !TEST.pnSave)) saveJSON('pinochle_stats', s); }
+const PN_SAVE = ['S', 'dealer', 'scores', 'target', 'mult', 'pass', 'modern', 'history', 'over', 'manche', 'winner', 'result', 'meldSeen'];
+function pnSave() {
+    if (TEST && !TEST.pnSave) return;
+    const o = {}; for (const k of PN_SAVE) o[k] = PN[k];
+    saveJSON('pinochle_game', o);
+}
+// =====================================================================
+// PINOCHLE : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function pnMsg(text, err = false) { const m = $('pn-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const pnRN = { A: 'As', R: 'Roi', D: 'Dame', V: 'Valet' };
+const pnCn = c => `${c.r === 'D' ? 'la Dame' : c.r === 'A' ? "l'As" : 'le ' + (pnRN[c.r] || c.r)} de ${SUIT_NAME[c.s]}`;
+const pnUp = s => s[0].toUpperCase() + s.slice(1);
+const pnSuit = s => `${SUI(s)} ${SUIT_NAME[s]}`;
+const pnMini = c => `<span class="pnmini${RED[c.s] ? ' red' : ''}">${c.r}${SUI(c.s)}</span>`;
+const pnPl = (n, w) => `${n} ${w}${Math.abs(n) > 1 ? 's' : ''}`;
+const pnPts = u => `${pnP(u)}`;
+const pnActor = () => {
+    const S = PN.S; if (!S) return null;
+    return { bid: () => S.bid.turn, trump: () => S.decl, give: () => pnPartner(S.decl), back: () => S.decl, meld: () => S.decl, play: () => (S.done ? null : S.turn) }[S.phase]?.() ?? null;
+};
+const pnCanAct = () => PN.active && !PN.busy && PN.S && pnActor() === 0 && pnIsHuman(0);
+// les noms des annonces (le mot américain gardé, avec sa traduction)
+const PN_MK = {
+    run: 'la suite d\'atout A-10-R-D-V (« run »)', drun: 'la double suite d\'atout (« double run »)', runR: 'un Roi d\'atout en plus (marié à la Dame de la suite)',
+    runD: 'une Dame d\'atout en plus (mariée au Roi de la suite)', royal: 'un mariage d\'atout, Roi et Dame (« royal marriage »)', dix: 'le 9 d\'atout (« dix »)',
+    mar: 'un mariage, Roi et Dame (« marriage »)', pin: 'un « pinochle » : Dame de pique et Valet de carreau', dpin: 'le double « pinochle » (les deux Dames de pique et les deux Valets de carreau)',
+    aA: 'quatre As de couleurs différentes (« aces around »)', aR: 'quatre Rois (« kings around »)', aD: 'quatre Dames (« queens around »)', aV: 'quatre Valets (« jacks around »)',
+    dA: 'les huit As (« double aces around »)', dR: 'les huit Rois (« double kings »)', dD: 'les huit Dames (« double queens »)', dV: 'les huit Valets (« double jacks »)',
+};
+function pnBox(p) {
+    const S = PN.S, act = pnActor();
+    let tag = '';
+    if (S.decl >= 0) tag = p === S.decl ? `<span class="pntag">preneur ${pnPts(S.bid.cur)}</span>` : pnTeam(p) !== pnTeam(S.decl) ? '<span class="pntag def">défense</span>' : '';
+    const said = S.phase === 'bid' && S.bid.said[p] !== undefined ? `<br><span class="pnbub">${S.bid.said[p] === 'pass' ? 'passe' : pnPts(S.bid.said[p])}</span>` : '';
+    const meld = S.melds && S.phase !== 'end' ? `<br>annonces <b>${pnPts(S.melds[p].total)}</b>${S.phase === 'play' ? ` · plis ${pnPts(S.pts[p])}` : ''}` : '';
+    return `<div class="ropp${act === p ? ' turn' : ''}"><b>${pnName(p)}</b>${p === 2 ? ' <small>(partenaire)</small>' : ''}${PN.dealer === p ? '<br><small>donneur</small>' : ''}` +
+        `${tag ? '<br>' + tag : ''}${said}${meld}</div>`;
+}
+function pnRender() {
+    if (!PN.active || !PN.S) return;
+    const S = PN.S, t = S.trump;
+    $('pn-stats').innerHTML = `<span class="chip">Vous ${pnPts(PN.scores[0])} – ${pnPts(PN.scores[1])} Eux</span><span class="chip">en ${pnPts(PN.target)}</span><span class="chip">donne ${PN.manche}</span>`;
+    $('pn-top').innerHTML = pnBox(2); $('pn-left').innerHTML = pnBox(1); $('pn-right').innerHTML = pnBox(3);
+    // la ligne d'information
+    let inf = '';
+    const H0 = S.hands[0];
+    if (S.phase === 'bid' || (S.phase === 'trump' && S.decl === 0)) inf = `Tes annonces : ${PN_SUITS.map(s => `${SUI(s)} <b>${pnPts(pnMeldN(H0, s))}</b>`).join(' · ')}<br>` +
+        `<small>selon l'atout · enchères dès ${pnPts(pnMin())}, de ${pnPts(1)} en ${pnPts(1)} · plis : ${pnPts(25)} en tout</small>`;
+    else if (t) {
+        const dk = pnTeam(S.decl), us = dk === 0, who = S.decl === 0 ? 'toi' : pnName(S.decl);
+        inf = `Atout <b class="big">${pnSuit(t)}</b> · enchère <b>${pnPts(S.bid.cur)}</b> (${who})${S.melds ? ' <button class="pnvoir" data-pn="voir">annonces</button>' : ''}<br>`;
+        if (S.phase === 'give' || S.phase === 'back') {
+            const sel = PN.sel.length === 4 ? H0.filter(c => !PN.sel.includes(c.id)) : null;
+            inf += S.phase === 'back' && S.decl === 0 ? `<small>Tes annonces ${sel ? 'avec les 12 cartes qui te restent' : 'avec tes 16 cartes'} : <b>${pnPts(pnMeldN(sel || H0, t))}</b></small>` :
+                S.phase === 'give' && pnPartner(S.decl) === 0 ? `<small>Tes annonces ${sel ? 'sans ces 4 cartes' : 'pour l\'instant'} : <b>${pnPts(pnMeldN(sel || H0, t))}</b></small>` : '<small>Les partenaires s\'échangent 4 cartes…</small>';
+        } else if (S.melds) {
+            const mm = [pnTeamMeld(S, 0), pnTeamMeld(S, 1)], tt = [S.pts[0] + S.pts[2], S.pts[1] + S.pts[3]];
+            const need = Math.max(0, S.bid.cur - mm[dk] - tt[dk]);
+            inf += `<small>Plis : vous <b>${pnPts(tt[0])}</b> – <b>${pnPts(tt[1])}</b> eux · ${need ? `il ${us ? 'vous' : 'leur'} faut encore ${pnPts(need)}` : `enchère faite${us ? '' : ' par eux'}`}</small>`;
+        }
+    }
+    $('pn-info').innerHTML = inf;
+    // le centre
+    const cen = $('pn-center');
+    cen.innerHTML = '';
+    if (S.phase === 'bid' || S.phase === 'trump' || S.phase === 'give' || S.phase === 'back' || S.phase === 'meld' || (S.phase === 'end' && !S.nTr)) {
+        const b = S.bid;
+        let h;
+        if (S.phase === 'bid') h = b.by >= 0 ? `Enchère<br><b class="pnbig">${pnPts(b.cur)}</b><br><small>${b.by === 0 ? 'toi' : pnName(b.by)}</small>` : `Enchères<br><small>à partir de ${pnPts(pnMin())}</small>`;
+        else if (S.phase === 'trump') h = `${S.decl === 0 ? 'Tu prends' : pnName(S.decl) + ' prend'} à<br><b class="pnbig">${pnPts(b.cur)}</b><br><small>${S.decl === 0 ? 'choisis l\'atout' : 'il choisit l\'atout…'}</small>`;
+        else if (S.phase === 'give' || S.phase === 'back') h = `Atout ${SUI(t)}<br><b class="pnbig">${pnPts(b.cur)}</b><br><small>${S.phase === 'give' ? `${pnPartner(S.decl) === 0 ? 'tu passes' : pnName(pnPartner(S.decl)) + ' passe'} 4 cartes à ${S.decl === 0 ? 'toi' : pnName(S.decl)}` : `${S.decl === 0 ? 'tu rends' : pnName(S.decl) + ' rend'} 4 cartes`}</small>`;
+        else h = `Atout ${t ? SUI(t) : ''}<br><b class="pnbig">${pnPts(b.cur)}</b><br><small>les annonces</small>`;
+        cen.innerHTML = `<div class="pnbidc">${h}</div>`;
+    } else {
+        const tr = document.createElement('div'); tr.id = 'pn-trick';
+        const show = S.trick.length ? S.trick : (S.last || []), done = !S.trick.length && S.last;
+        const w = done ? pnBest(S.last, t).p : -1;
+        for (const p of [2, 1, 3, 0]) {
+            const x = show.find(y => y.p === p), slot = document.createElement('div');
+            slot.className = `skslot pns${p}` + (done ? ' done' : '') + (done && w === p ? ' win' : '');
+            slot.appendChild(x ? pnCardEl(x.c) : Object.assign(document.createElement('div'), { className: 'card skvide' }));
+            tr.appendChild(slot);
+        }
+        cen.appendChild(tr);
+    }
+    // les boutons
+    const acts = $('pn-acts'), can = pnCanAct();
+    acts.innerHTML = '';
+    if (can) {
+        if (S.phase === 'bid') {
+            const nb = pnNextBid(S), L = [nb, nb + 1, nb + 5];
+            acts.innerHTML = `<button class="act" data-pn="pass">Passer</button>` + L.map((v, i) => `<button class="act${i ? '' : ' go'}" data-pn="n${v}">${pnPts(v)}<small>${i === 0 ? (S.bid.by >= 0 ? 'je monte' : 'au minimum') : 'je saute'}</small></button>`).join('');
+        } else if (S.phase === 'trump') acts.innerHTML = PN_SUITS.map(s => `<button class="act" data-pn="t${s}">${SUI(s)}<small>annonces ${pnPts(pnMeldN(H0, s))}</small></button>`).join('');
+        else if (S.phase === 'give' || S.phase === 'back') acts.innerHTML = PN.sel.length === 4 ? `<button class="act go" data-pn="${S.phase}">${S.phase === 'give' ? 'Donner' : 'Rendre'} ces 4 cartes</button>` : `<span class="pncount">${PN.sel.length} carte${PN.sel.length > 1 ? 's' : ''} sur 4</span>`;
+        else if (S.phase === 'meld') acts.innerHTML = `<button class="act go" data-pn="go">Jouer les cartes</button><button class="act" data-pn="concede">Abandonner<small>perdre ${pnPts(S.bid.cur)}</small></button>`;
+        else if (S.phase === 'play' && PN.sel.length) { const c = H0.find(x => x.id === PN.sel[0]); if (c) acts.innerHTML = `<button class="act go" data-pn="play">Jouer ${pnCn(c)}</button>`; }
+    }
+    $('pn-hint').disabled = !can;
+    // la main
+    const h = $('pn-hand');
+    h.innerHTML = '';
+    const legal = can && S.phase === 'play' ? new Set(pnLegal(S, 0).map(c => c.id)) : null;
+    H0.forEach(c => h.appendChild(pnCardEl(c, [PN.sel.includes(c.id) ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : '', (PN.newIds || []).includes(c.id) ? 'newc' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = H0.length;
+    const step = n > 1 ? Math.min(cw + 4, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('pn-me');
+    me.className = 'pname t0' + (pnActor() === 0 ? ' turn' : '');
+    let role = '';
+    if (S.decl >= 0) role = S.decl === 0 ? ' · preneur' : pnTeam(S.decl) === 0 ? ' · ton partenaire a pris' : ' · défense';
+    me.innerHTML = `${pnName(0)}${PN.dealer === 0 ? ' · donneur' : ''}${role}${S.melds && S.phase !== 'end' ? ` · annonces ${pnPts(S.melds[0].total)}` : ''}${S.phase === 'play' ? ` · plis ${pnPts(S.pts[0])}` : ''}`;
+}
+function pnCardEl(c, cls = '') {
+    const d = rmCardEl(c, cls), t = PN.S && PN.S.trump;
+    if (t && c.s === t) d.classList.add('pntr');
+    return d;
+}
+
+// --- Les annonces, en clair ---
+function pnMeldItems(m) {
+    if (!m.items.length) return '<i>aucune annonce</i>';
+    return m.items.map(i => `<div class="pnitem"><span class="pnic">${i.cards.map(pnMini).join('')}</span> ${PN_MK[i.k]}${i.k === 'mar' ? ' à ' + SUI(i.s) : ''} : <b>${pnPts(i.pts)}</b></div>`).join('');
+}
+function pnMeldHTML(S = PN.S) {
+    const dk = pnTeam(S.decl), mm = [pnTeamMeld(S, 0), pnTeamMeld(S, 1)];
+    const row = p => `<div class="pnmrow"><div class="pnmname">${p === 0 ? 'Toi' : pnName(p)}${p === 2 ? ' <small>(partenaire)</small>' : ''}${p === S.decl ? ' <small>· preneur</small>' : ''} : <b>${pnPts(S.melds[p].total)}</b></div>${pnMeldItems(S.melds[p])}</div>`;
+    const need = S.bid.cur - mm[dk];
+    return `<h3>Les annonces (« meld »)</h3><p>Atout ${pnSuit(S.trump)} · enchère <b>${pnPts(S.bid.cur)}</b> (${S.decl === 0 ? 'toi' : pnName(S.decl)}).</p>` +
+        `<h4>Vous : ${pnPts(mm[0])}</h4>${row(0)}${row(2)}<h4>Eux : ${pnPts(mm[1])}</h4>${row(1)}${row(3)}` +
+        `<p class="pnneed">${need <= 0 ? `Les annonces suffisent déjà : ${dk === 0 ? 'votre' : 'leur'} enchère est faite.` : need > 25 ? `Il ${dk === 0 ? 'vous' : 'leur'} faudrait ${pnPts(need)} de plis : il n'y en a que ${pnPts(25)}. Le preneur n'est pas « sur le tableau » (« on the board ») : la donne n'est pas jouée.` :
+            `Il ${dk === 0 ? 'vous' : 'leur'} faut <b>${pnPts(need)}</b> points de plis sur ${pnPts(25)}.`}<br><small>La défense ne marque ses annonces que si elle fait au moins un point de plis (sauf le 9 d'atout, qui compte toujours).</small></p>`;
+}
+function pnShowMelds() { if (PN.S && PN.S.melds) modal(pnMeldHTML(), [{ label: 'Fermer', value: 1 }], 2); }
+
+// --- Le déroulement ---
+function pnLog(m) { PN.log.push(m); if (PN.log.length > 3) PN.log.shift(); pnMsg(PN.log.join('<br>')); }
+function pnAfter(r) {
+    PN.busy = PN.aiRunning = false;
+    PN.sel = [];
+    const S = PN.S, t = r.p === 0, who = r.p === 0 ? 'Toi' : pnName(r.p);
+    if (r.b !== undefined) {
+        let m = r.b === 'pass' ? `${who} : je passe.` : `${who} : ${pnPts(r.b)}.`;
+        if (r.stuck !== undefined) m += ` Personne n'a parlé : ${r.stuck === 0 ? 'tu es' : pnName(r.stuck) + ', le donneur, est'} pris à ${pnPts(pnMin())}.`;
+        if (r.won !== undefined && r.stuck === undefined) m += ` ${r.won === 0 ? 'Tu prends' : pnName(r.won) + ' prend'} à ${pnPts(S.bid.cur)}.`;
+        pnLog(m);
+    } else if (r.trump) pnLog(`${t ? 'Tu choisis' : pnName(r.p) + ' choisit'} l'atout : ${pnSuit(r.trump)} !${PN.pass ? ` ${pnPartner(r.p) === 0 ? 'Tu lui passes' : pnName(pnPartner(r.p)) + ' lui passe'} 4 cartes.` : ''}`);
+    else if (r.give) pnLog(t ? `Tu donnes ${r.give.map(pnMini).join(' ')} à ${pnName(S.decl)}.` : S.decl === 0 ? `Ton partenaire te passe 4 cartes (entourées de bleu) : ${r.give.map(pnMini).join(' ')}. Rends-lui-en 4.` : `${pnName(r.p)} passe 4 cartes à ${pnName(S.decl)}.`);
+    else if (r.back) pnLog(t ? `Tu rends ${r.back.map(pnMini).join(' ')} à ${pnName(pnPartner(0))}.` : pnPartner(r.p) === 0 ? `${pnName(r.p)} te rend 4 cartes (entourées de bleu) : ${r.back.map(pnMini).join(' ')}.` : `${pnName(r.p)} rend 4 cartes à ${pnName(pnPartner(r.p))}.`);
+    else if (r.go) pnLog(`On joue les cartes : ${S.decl === 0 ? 'tu entames' : pnName(S.decl) + ' entame'}.`);
+    else if (r.concede) pnLog(r.concede === 'tableau' ? `${S.decl === 0 ? 'Tu n\'es' : pnName(S.decl) + ' n\'est'} pas « sur le tableau » : même avec tous les plis, l'enchère est impossible. La donne n'est pas jouée.` : `${t ? 'Tu abandonnes' : pnName(r.p) + ' abandonne'} : l'enchère est perdue, la défense marque ses annonces.`);
+    else if (r.c) pnLog(`${pnSubj(r.p)} joue${t ? 's' : ''} ${pnCn(r.c)}.${r.trickDone ? ` ${r.w === 0 ? 'Tu gagnes' : pnName(r.w) + ' gagne'} le pli${r.g ? ` (${pnPts(r.g)})` : ''}${r.last ? ` et ${pnPts(1)} pour le dernier pli` : ''}.` : ''}`);
+    if (S.phase === 'meld' && (r.back || r.trump)) {
+        const mm = [pnTeamMeld(S, 0), pnTeamMeld(S, 1)];
+        pnLog(`Les annonces : vous ${pnPts(mm[0])}, eux ${pnPts(mm[1])}.`);
+    }
+    if (S.phase === 'end') { pnRender(); setTimeout(pnShowResult, TEST && !TEST.realtime ? 0 : 1000); return; }
+    pnSave(); pnRender();
+    setTimeout(pnContinue, r.trickDone && !(TEST && !TEST.realtime) ? 800 : 0);
+}
+function pnContinue() {
+    if (!PN.active || !PN.S || PN.S.phase === 'end') return;
+    const S = PN.S;
+    // les annonces : on les montre d'abord (sauf entre ordinateurs)
+    if (S.phase === 'meld' && !PN.meldSeen && !(TEST && TEST.pnBots)) {
+        PN.meldSeen = true; pnSave(); pnRender();
+        const mine = S.decl === 0 && pnOnBoard(S);
+        const B = mine ? [{ label: 'Jouer les cartes', value: 'go' }, { label: `Abandonner (perdre ${pnPts(S.bid.cur)})`, value: 'concede', sec: true }] : [{ label: 'Continuer', value: 'go' }];
+        modal(pnMeldHTML(), B, 2).then(v => {
+            if (!PN.active || PN.S !== S || S.phase !== 'meld') return;
+            if (S.decl === 0) pnHuman(() => pnGo(0, v === 'concede'));
+            else pnContinue();
+        });
+        return;
+    }
+    const a = pnActor();
+    if (a === null) return;
+    if (!pnIsHuman(a)) { setTimeout(pnAiTurn, 0); return; }
+    pnRender(); pnPrompt();
+}
+function pnPrompt() {
+    const S = PN.S;
+    let q;
+    if (S.phase === 'bid') q = S.bid.by >= 0 ? `À toi : monte au-dessus de ${pnPts(S.bid.cur)} (annonces + plis que ton équipe pense faire), ou passe.` : `À toi de parler : ${pnPts(pnMin())} au moins, ou passe.${PN.dealer === 0 ? ' Si tout le monde passe, tu es pris à ' + pnPts(pnMin()) + '.' : ''}`;
+    else if (S.phase === 'trump') q = 'Choisis l\'atout : regarde tes annonces avec chaque couleur, et tes cartes de la couleur.';
+    else if (S.phase === 'give') q = `Touche 4 cartes à donner à ${pnName(S.decl)}, puis le bouton : des atouts, des As, des cartes pour ses annonces.`;
+    else if (S.phase === 'back') q = 'Touche 4 cartes à rendre à ton partenaire (pas tes atouts ni tes annonces), puis le bouton.';
+    else if (S.phase === 'meld') q = S.decl === 0 ? 'Joue les cartes, ou abandonne (tu perds ton enchère, et la défense ne marque que ses annonces).' : 'Les annonces sont faites.';
+    else if (!S.trick.length) q = 'À toi d\'entamer.';
+    else q = pnRuleTxt(S, 0);
+    pnMsg(PN.log.join('<br>') + (PN.log.length ? '<br>' : '') + '<b>' + q + '</b>');
+}
+// ce que la règle demande dans ce pli
+function pnRuleTxt(S, p) {
+    const t = S.trump, led = S.trick[0].c.s, H = S.hands[p], L = pnLegal(S, p);
+    if (H.some(c => c.s === led)) {
+        if (L.length < H.filter(c => c.s === led).length) return `Fournis à ${SUIT_NAME[led]}, et monte : tu as plus fort que ce qui est posé (« head the trick »).`;
+        return `Fournis à ${SUIT_NAME[led]}.`;
+    }
+    if (H.some(c => c.s === t)) return L.length < H.filter(c => c.s === t).length ? `Tu n'as pas de ${SUIT_NAME[led]} : coupe, et surcoupe (tu as un atout plus fort).` : `Tu n'as pas de ${SUIT_NAME[led]} : coupe (atout ${SUI(t)}).`;
+    return `Tu n'as ni ${SUIT_NAME[led]} ni atout : joue ce que tu veux.`;
+}
+async function pnAiTurn() {
+    if (PN.aiRunning || !PN.active || !PN.S) return;
+    const p = pnActor();
+    if (p === null || pnIsHuman(p)) return;
+    const gen = PN.gen, S = PN.S;
+    PN.aiRunning = PN.busy = true;
+    pnRender();
+    try {
+        await pnWait(S.phase === 'give' || S.phase === 'back' ? pnSpeed() * 1.5 : pnSpeed());
+        if (HALTED || !PN.active || gen !== PN.gen || pnActor() !== p) return;
+        let r;
+        if (S.phase === 'bid') r = pnBid(p, pnAiBid(p));
+        else if (S.phase === 'trump') r = pnTrump(p, pnAiTrump(p));
+        else if (S.phase === 'give') r = pnGive(p, pnAiGive(p));
+        else if (S.phase === 'back') r = pnBack(p, pnAiBack(p));
+        else if (S.phase === 'meld') r = pnGo(p, pnAiConcede(p));
+        else r = pnPlay(p, pnAiCard(p).id);
+        if (TEST && TEST.check) TEST.check(PN, r);
+        if (!r.ok) { PN.errs.push(['coup refusé', p, S.phase]); return; }
+        PN.aiRunning = false;
+        pnAfter(r);
+    } finally { PN.aiRunning = false; PN.busy = false; }
+}
+function pnShowResult() {
+    const R = PN.result;
+    if (!R) return;
+    if (TEST && TEST.pnBots) { hook('onPinochleDonne', R, PN); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (PN.over) pnNewPartie(); else pnNewManche(); } }, 0); return; }
+    const o = R.o, dk = o.d, us = dk === 0, who = R.decl === 0 ? 'Tu' : pnName(R.decl);
+    const head = o.thrown ? `${who} ${R.decl === 0 ? 'perds' : 'perd'} l'enchère de ${pnPts(R.bid)}` : o.made ? `Enchère faite : ${pnPts(o.mm[dk] + o.tt[dk])} pour ${pnPts(R.bid)}` : `${us ? 'Vous chutez' : 'Ils chutent'} (« set ») : −${pnPts(R.bid)}`;
+    const cell = (k, v) => (v === null ? '–' : pnPts(v));
+    const row = k => `<tr><td>${k === 0 ? 'Vous' : 'Eux'}</td><td>${cell(k, o.mm[k])}</td><td>${o.thrown ? '–' : pnPts(o.tt[k])}</td><td><b>${o.pts[k] > 0 ? '+' : ''}${pnPts(o.pts[k])}</b></td><td><b>${pnPts(PN.scores[k])}</b></td></tr>`;
+    let note = '';
+    if (o.thrown) note = o.thrown === 'tableau' ? 'Le preneur n\'était pas « sur le tableau » : la donne n\'a pas été jouée. La défense marque ses annonces.' : 'Le preneur a abandonné : la défense marque ses annonces.';
+    else if (!o.saved) note = `${us ? 'Eux n\'ont' : 'Vous n\'avez'} fait aucun point de plis : ${us ? 'leurs' : 'vos'} annonces ne comptent pas (sauf le 9 d'atout).`;
+    else if (!o.made) note = `Il fallait ${pnPts(R.bid)} : ${pnPts(o.mm[dk])} d'annonces + ${pnPts(o.tt[dk])} de plis = ${pnPts(o.mm[dk] + o.tt[dk])}.`;
+    const body = `<p>Atout ${pnSuit(R.trump)}, ${R.decl === 0 ? 'pris par toi' : 'pris par ' + pnName(R.decl)} à ${pnPts(R.bid)}.${note ? '<br>' + note : ''}</p>` +
+        `<table class="sheet pnres"><tr><th></th><th>Annonces</th><th>Plis</th><th>Donne</th><th>Total</th></tr>${row(0)}${row(1)}</table>`;
+    modal(`<div class="endgame"><h3>${head}</h3>${body}<div class="next">${PN.over ? 'La partie est finie.' : `Partie en ${pnPts(PN.target)}.`}</div></div>`,
+        [{ label: PN.over ? 'Voir le résultat' : 'Donne suivante', value: 'next' }, { label: '📋 Les annonces', sec: true, action: () => modal(pnMeldHTML(), [{ label: 'Fermer', value: 1 }], 3) }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') pnNext();
+        else { pnSave(); location.reload(); }
+    });
+}
+function pnNext() { if (PN.over) pnShowFinal(); else pnNewManche(); }
+function pnShowFinal() {
+    const w = PN.winner === 0;
+    pnSave();
+    modal(`<div class="endgame"><div class="trophy">${w ? '🏆' : '🃏'}</div><h3>${w ? 'Vous gagnez' : 'Eux gagnent'} : ${pnPts(PN.scores[0])} à ${pnPts(PN.scores[1])}</h3>
+        <div class="next">${PN.manche} donnes. ${w ? 'Bravo à toi et à ton partenaire !' : 'Ce sera pour la prochaine fois.'}${PN.scores[0] >= PN.target && PN.scores[1] >= PN.target ? '<br>Les deux équipes ont passé la cible : c\'est l\'équipe du preneur qui gagne.' : ''}</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'new') pnNewPartie();
+        else { saveJSON('pinochle_game', null); location.reload(); }
+    });
+}
+function pnNewPartie() {
+    tirageAuSort(Object.assign(tirFr(['9', 'V', 'D', 'R', '10', 'A']), {
+        jeu: 'pinochle', n: 4, nom: pnName, suivant: p => (p + 1) % 4, regle: 'donne', defaut: () => 3,
+        intro: 'Chacun tire une carte : la plus forte donne (au Pinochle, le 10 est juste sous l\'As). Son voisin de gauche parle le premier.',
+    }), d => {
+        Object.assign(PN, { scores: [0, 0], history: [], manche: 0, over: false, winner: -1, dealer: (d + 3) % 4 });
+        pnNewManche();
+    });
+}
+function pnNewManche(seed) {
+    PN.gen++;
+    PN.manche++;
+    PN.dealer = (PN.dealer + 1) % 4;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (PN.deals = (PN.deals || 0) + 1);
+    pnNewDeal(seed);
+    pnSave(); pnRender();
+    PN.log = [`Donne ${PN.manche} : ${PN.dealer === 0 ? 'tu donnes' : pnName(PN.dealer) + ' donne'} 12 cartes chacun.`];
+    pnMsg(PN.log[0]);
+    setTimeout(pnContinue, TEST && !TEST.realtime ? 0 : 700);
+}
+
+// --- Le joueur ---
+function pnSelect(id) {
+    if (!pnCanAct()) return;
+    const S = PN.S, c = S.hands[0].find(x => x.id === id);
+    if (!c) return;
+    if (S.phase === 'give' || S.phase === 'back') {
+        if (PN.sel.includes(id)) PN.sel = PN.sel.filter(x => x !== id);
+        else if (PN.sel.length >= 4) { pnMsg('Tu as déjà choisi 4 cartes : touche une carte choisie pour la reprendre.', true); return; }
+        else PN.sel.push(id);
+        if ($('pn-msg').className === 'err') pnPrompt();
+        pnRender(); return;
+    }
+    if (S.phase !== 'play') return;
+    if (PN.sel[0] === id) { PN.sel = []; pnRender(); return; }
+    if (!pnLegal(S, 0).some(x => x.id === id)) { pnMsg(`${pnUp(pnCn(c))} ne va pas. ${pnRuleTxt(S, 0)}`, true); return; }
+    PN.sel = [id];
+    if ($('pn-msg').className === 'err') pnPrompt();
+    pnRender();
+}
+function pnHuman(fn) { if (!pnCanAct()) return; const r = fn(); if (r && r.ok) { if (TEST && TEST.check) TEST.check(PN, r); pnAfter(r); } }
+function pnHint() {
+    if (!pnCanAct()) return;
+    const S = PN.S;
+    if (S.phase === 'bid') {
+        const b = pnAiBid(0), ev = PN.lastEv;
+        hintBox(`<p>💡 ${b === 'pass' ? 'Passe' : `Dis <b>${pnPts(b)}</b>`}.</p><p>Dans des donnes imaginées avec ta main (les autres cartes redistribuées au hasard, l'échange de cartes compris), ton équipe ferait en moyenne <b>${pnPts(Math.round(ev.m))}</b> (annonces + plis) avec l'atout ${pnSuit(ev.t)}. ` +
+            `Jusqu'à ${pnPts(ev.top)}, prendre rapporte plus que laisser jouer l'adversaire.${S.bid.by === 2 ? ' Ton partenaire tient l\'enchère : ne monte que si ta main l\'aide beaucoup.' : ''}</p>`);
+        return;
+    }
+    if (S.phase === 'trump') { const s = pnAiTrump(0); hintBox(`<p>💡 Choisis ${pnSuit(s)}.</p><p>C'est l'atout qui fait le plus souvent ton enchère dans des donnes imaginées (tes annonces avec cette couleur : ${pnPts(pnMeldN(S.hands[0], s))}).</p>`); return; }
+    if (S.phase === 'give') { PN.sel = pnAiGive(0); pnRender(); hintBox(`<p>💡 Donne ${PN.sel.map(id => pnMini(S.hands[0].find(c => c.id === id))).join(' ')}.</p><p>Des atouts et des As : ils aident ton partenaire à faire des plis et des annonces, sans trop casser les tiennes.</p><p><small>Les cartes sont choisies : touche « Donner ».</small></p>`); return; }
+    if (S.phase === 'back') { PN.sel = pnAiBack(0); pnRender(); hintBox(`<p>💡 Rends ${PN.sel.map(id => pnMini(S.hands[0].find(c => c.id === id))).join(' ')}.</p><p>Tu gardes tes annonces et tes atouts ; ces cartes ne te servent ni aux annonces ni aux plis.</p><p><small>Les cartes sont choisies : touche « Rendre ».</small></p>`); return; }
+    if (S.phase === 'meld') { const c = pnAiConcede(0); hintBox(`<p>💡 ${c ? 'Abandonne : l\'enchère semble impossible, et la défense ne marquera pas ses plis.' : 'Joue les cartes.'}</p>`); return; }
+    const c = pnAiCard(0);
+    PN.sel = [c.id]; pnRender();
+    hintBox(`<p>💡 Joue <b>${pnCn(c)}</b>.</p><p>Cette carte a donné le meilleur résultat dans 30 donnes imaginées (les cartes cachées redistribuées au hasard, les annonces montrées gardées à leur place).</p><p><small>La carte est choisie : touche « Jouer ».</small></p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function pnStart(opts) {
+    PN.active = true;
+    $('pinochle').hidden = false;
+    PN.errs = [];
+    const sv = opts.resume ? loadJSON('pinochle_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(PN, sv, { busy: false, aiRunning: false, sel: [], log: ['Partie reprise.'], newIds: [] });
+        if (PN.S.phase === 'meld') PN.meldSeen = false;                       // on remontre les annonces
+        pnRender();
+        if (PN.S.phase === 'end') { pnShowResult(); return; }
+        setTimeout(pnContinue, 400);
+        return;
+    }
+    PN.target = opts.target ? +opts.target : 150;
+    PN.mult = opts.mult === 1 ? 1 : 10;
+    PN.pass = opts.pass !== false; PN.modern = !!opts.modern;
+    pnNewPartie();
+}
+async function pnMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="melds">📋 Les annonces<small>De cette donne</small></button>
+        <button data-v="sheet">📋 Feuille de marque<small>Les donnes jouées</small></button>
+        <button data-v="stats">📊 Statistiques<small>Prises, enchères faites, parties</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'melds') { if (PN.S && PN.S.melds) pnShowMelds(); else modal('<p>Les annonces se font quand l\'atout est choisi et les cartes échangées.</p>', [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'sheet') {
+        const rows = PN.history.map(h => `<tr><td>${h.manche}</td><td>${SUI(h.trump)} ${pnPts(h.bid)} ${h.decl === 0 ? 'toi' : pnName(h.decl)}${h.made ? '' : h.thrown ? ' (abandon)' : ' (chute)'}</td><td>${pnPts(h.pts[0])}</td><td>${pnPts(h.pts[1])}</td></tr>`).join('');
+        modal(`<h3>Feuille de marque</h3><table class="sheet pnres"><tr><th>#</th><th>Atout, enchère</th><th>Vous</th><th>Eux</th></tr>${rows}<tr><td></td><td><b>Total</b></td><td><b>${pnPts(PN.scores[0])}</b></td><td><b>${pnPts(PN.scores[1])}</b></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = pnStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Pinochle</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Donnes jouées</td><td>${s.donnes}</td><td></td></tr><tr><td>Prises de votre équipe</td><td>${s.prises}</td><td>${pc(s.prises, s.donnes)}</td></tr>
+            <tr><td>… faites</td><td>${s.faites}</td><td>${pc(s.faites, s.prises)}</td></tr><tr><td>Tes prises</td><td>${s.toi}</td><td></td></tr>
+            <tr><td>Ta plus belle annonce</td><td>${pnPts(s.meldMax)}</td><td></td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td></td></tr><tr><td>Gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les points repartent à 0 ?')) pnNewPartie(); }
+    else if (v === 'home') { pnSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function pnRulesHTML() {
+    const P = pnPts, T = (k, v) => `<tr><td>${k}</td><td>${P(v)}</td></tr>`;
+    return `<h3>Règles : Pinochle</h3>${originHTML('pinochle')}
+    <h4>But</h4><p>Deux équipes de deux : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. On marque des points avec ses <b>annonces</b> (« meld ») et avec les cartes gagnées dans les <b>plis</b>. La première équipe à <b>${P(PN.target)}</b> gagne ; si les deux y arrivent dans la même donne, c'est l'équipe du preneur.</p>
+    <h4>Les cartes</h4><p>48 cartes : <b>deux</b> de chaque As, 10, Roi, Dame, Valet, 9, dans chaque couleur. L'ordre, du plus fort au plus faible : <b>As, 10, Roi, Dame, Valet, 9</b> (le 10 est juste sous l'As). De deux cartes pareilles, <b>la première jouée gagne</b>.</p>
+        <p>Dans les plis, seuls l'As, le 10 et le Roi rapportent (les « counters ») : <b>${P(1)}</b> chacun, et ${P(1)} pour le dernier pli : ${P(25)} en tout.</p>
+    <h4>Les enchères</h4><ul><li>12 cartes chacun. À partir du voisin de gauche du donneur, chacun passe ou annonce un nombre : les points (annonces + plis) que son équipe pense faire. Au moins <b>${P(pnMin())}</b>, puis de ${P(1)} en ${P(1)} (on peut sauter).</li>
+        <li>Qui a passé ne reparle plus. Le dernier qui reste est le <b>preneur</b>. Si les trois autres passent sans rien dire, le donneur est pris à ${P(pnMin())} (il est « sous »).</li>
+        <li>Le preneur choisit l'<b>atout</b>.${PN.pass ? ' Puis son partenaire lui <b>passe 4 cartes</b>, face cachée, et le preneur lui en <b>rend 4</b> (il peut rendre des cartes qu\'il vient de recevoir).' : ''}</li></ul>
+    <h4>Les annonces (« meld »)</h4><p>Chacun montre ses combinaisons, puis les reprend en main. Une carte peut servir dans deux annonces de <b>familles différentes</b> (la Dame de pique dans un mariage et dans un « pinochle »), jamais deux fois dans la même famille.</p>
+        <table class="sheet pnres"><tr><th>1re famille : suites et mariages</th><th></th></tr>${T('Suite d\'atout A-10-R-D-V (« run »)', 15)}${T('… avec un Roi ou une Dame d\'atout en plus', 19)}${T('… avec les deux en plus', 23)}${T('Double suite d\'atout (« double run »)', 150)}
+        ${T('Mariage d\'atout, Roi et Dame (« royal marriage »)', 4)}${T('Mariage dans une autre couleur (« marriage »)', 2)}${T('Le 9 d\'atout (« dix »), chacun', 1)}
+        <tr><th>2e famille</th><th></th></tr>${T('« Pinochle » : Dame de pique et Valet de carreau', 4)}${T('Double « pinochle »', 30)}
+        <tr><th>3e famille : un de chaque couleur (« around »)</th><th></th></tr>${T('Quatre As (« aces around »)', 10)}${T('Quatre Rois', 8)}${T('Quatre Dames', 6)}${T('Quatre Valets', 4)}${T('Les huit As (« double »)', 100)}${T('Les huit Rois', 80)}${T('Les huit Dames', 60)}${T('Les huit Valets', 40)}</table>
+        <p>Si ses annonces et les ${P(25)} de plis ne peuvent pas atteindre l'enchère, le preneur n'est pas « sur le tableau » (« on the board ») : la donne n'est pas jouée, il perd son enchère. Il peut aussi <b>abandonner</b> après les annonces : même chose.</p>
+    <h4>Le jeu</h4><ul><li>Le preneur entame. Il faut <b>fournir</b> à la couleur demandée${PN.modern ? '' : ', et <b>monter</b> (jouer plus fort que la plus forte carte posée) si on peut, même sur son partenaire (« head the trick »)'}.${PN.modern ? ' Quand l\'atout est demandé, il faut monter si on peut.' : ''}</li>
+        <li>Sans carte de la couleur, il faut <b>couper</b> (jouer atout)${PN.modern ? '' : ', et <b>surcouper</b> si le pli est déjà coupé et qu\'on a plus fort'} ; sans atout, on joue ce qu'on veut.</li>
+        <li>Le plus fort atout gagne le pli ; sans atout, la plus forte carte de la couleur demandée.</li></ul>
+    <h4>La marque</h4><ul><li>Si l'équipe du preneur atteint son enchère (annonces + plis), elle marque tout ce qu'elle a fait. Sinon, elle « chute » (« set ») : elle ne marque rien et perd son enchère.</li>
+        <li>La défense marque ses annonces et ses plis, à condition de faire <b>au moins un point de plis</b> (un As, un 10, un Roi, ou le dernier pli) : c'est « sauver ses annonces ». Le 9 d'atout compte toujours.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte puis « Jouer » ; les cartes qu'on ne peut pas jouer sont grisées, et le message dit pourquoi.</li><li>Pour l'échange, touche 4 cartes puis le bouton. Les cartes reçues sont entourées de bleu.</li>
+        <li>La ligne du haut donne tes annonces avec chaque atout pendant les enchères ; pendant le jeu, le bouton « annonces » remontre celles de tout le monde.</li><li>💡 conseille l'enchère, l'atout, l'échange et la carte.</li></ul>
+    <h4>Conseils</h4><ul><li>Une enchère se compte : tes annonces, ce que ton partenaire apportera (souvent ${P(5)} à ${P(10)} avec l'échange) et environ la moitié des plis.</li>
+        <li>Au partenaire du preneur : donne des atouts et des As. Au preneur : rends des cartes qui ne servent à rien, garde ta suite et tes atouts.</li><li>En défense, garde de quoi faire au moins un point de plis, sinon vos annonces sont perdues.</li></ul>`;
+}
+$('pn-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) pnSelect(el.dataset.id); });
+$('pn-acts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.pn;
+    if (k === 'pass') pnHuman(() => pnBid(0, 'pass'));
+    else if (k[0] === 'n') pnHuman(() => pnBid(0, +k.slice(1)));
+    else if (k[0] === 't' && k.length === 2) pnHuman(() => pnTrump(0, k[1]));
+    else if (k === 'give') pnHuman(() => pnGive(0, PN.sel.slice()));
+    else if (k === 'back') pnHuman(() => pnBack(0, PN.sel.slice()));
+    else if (k === 'go' || k === 'concede') pnHuman(() => pnGo(0, k === 'concede'));
+    else if (k === 'play') pnHuman(() => pnPlay(0, PN.sel[0])); });
+$('pn-info').addEventListener('click', e => { if (e.target.closest('[data-pn="voir"]')) pnShowMelds(); });
+$('pn-hint').addEventListener('click', pnHint);
+$('pn-rules').addEventListener('click', () => showHelp(pnRulesHTML()));
+$('pn-menu').addEventListener('click', pnMenu);
+window.addEventListener('resize', () => { if (PN.active) pnRender(); });
+document.addEventListener('visibilitychange', () => { if (PN.active) pnSave(); });
+window.pinochle = { PN, pnBid, pnTrump, pnGive, pnBack, pnGo, pnPlay, pnLegal, pnAiCard, pnAiBid, pnAiTrump, pnAiGive, pnAiBack, pnAiConcede, pnMeld, pnMeldN, pnRender, pnSelect, pnNewDeal, pnOutcome };
+// Pinochle : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'pinochle',
+    pays: 'États-Unis',
+    nom: 'Pinochle',
+    famille: 'plis',
+    sous: 'à 4, en équipes',
+    desc: 'Le jeu des familles américaines : 48 cartes (deux de chaque, de l\'As au 9), des enchères, l\'atout choisi par le preneur, 4 cartes échangées entre partenaires, puis des annonces (suite, mariages, « pinochle ») et 12 plis.',
+    origine: `Venu aux États-Unis au XIXe siècle avec les immigrés allemands : c'est un cousin du Binokel souabe et du Bésigue français, et son nom viendrait de « binocle » (la Dame de pique et le Valet de carreau, les « deux yeux »). Règles de Pagat (« Single Deck Partnership Pinochle », d'après David Dailey), avec les valeurs habituelles de cardgames.io et de World of Card Games.`,
+    actif: () => PN.active,
+    enregistrer: () => pnSave(),
+    partie: () => { const s = loadJSON('pinochle_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le Pinochle · vous ${s.scores[0] * s.mult} – ${s.scores[1] * s.mult} eux (en ${s.target * s.mult})`,
+    enregistree: s => `Pinochle enregistré : vous <b>${s.scores[0] * s.mult}</b> – <b>${s.scores[1] * s.mult}</b> eux.`,
+    reprendre: () => pnStart({ resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Pinochle : partie en', cle: 'pnTarget', choix: [[100, '1 000 points'], [150, '1 500 points'], [250, '2 500 points']], defaut: 150 },
+            { titre: 'Les points', cle: 'pnMult', choix: [[10, 'Enchère à 250, partie en 1 500 (Pagat)'], [1, 'Tout divisé par 10 : enchère à 25 (World of Card Games)']], defaut: 10 },
+            { titre: 'Échange entre partenaires', cle: 'pnPass', choix: [[true, '4 cartes données au preneur, 4 rendues'], [false, 'Pas d\'échange (enchères à partir de 190)']], defaut: true },
+            { titre: 'Monter dans la couleur', cle: 'pnModern', choix: [[false, 'Obligatoire (et surcouper)'], [true, 'Seulement à l\'atout (règle « moderne »)']], defaut: false },
+            TIRAGE,
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `À 4, en équipes, avec 48 cartes : deux de chaque As, 10, Roi, Dame, Valet, 9. Enchères à partir de ${(o.pnPass ? 25 : 19) * o.pnMult} ; le preneur choisit l'atout${o.pnPass ? ', reçoit 4 cartes de son partenaire et lui en rend 4' : ''}. ` +
+            `Chacun montre ses annonces (suite d'atout, mariages, « pinochle » Dame de pique + Valet de carreau, quatre As…), puis on joue 12 plis : il faut fournir${o.pnModern ? '' : ' et monter'}, sinon couper. As, 10 et Roi rapportent. Partie en ${o.pnTarget * o.pnMult}.` +
+            (() => { const s = pnStats(); return s.parties ? `<br><b>Tes résultats</b> : ${s.gagnees} parties gagnées sur ${s.parties}` : ''; })(),
+    }],
+    lancer: o => pnStart({ target: o.pnTarget, mult: o.pnMult, pass: o.pnPass, modern: o.pnModern }),
+    regles: o => avecTemp(PN, { target: o.pnTarget, mult: o.pnMult, pass: o.pnPass, modern: o.pnModern }, pnRulesHTML),
+    test: T => pnStart({ target: T.target || 150, mult: T.mult === 1 ? 1 : 10, pass: T.pass !== false, modern: !!T.modern }),
 });
 // =====================================================================
 // DAME DE PIQUE (Hearts) : 4 joueurs, chacun pour soi ; 52 cartes, 13 chacun, pas d'atout. Il faut éviter de prendre des points :
