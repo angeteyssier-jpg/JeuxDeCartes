@@ -1126,6 +1126,41 @@
     /* la table ne bouge plus quand un message s'allonge ou qu'une rangée de boutons apparaît */
     #br-msg { min-height: 4.5em; }
     #br-acts { min-height: 40px; align-content: center; }
+    /* Spar */
+    #spar { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 58px; --ch: 84px; }
+    @media (min-width: 700px) and (min-height: 600px) { #spar { --cw: 74px; --ch: 107px; } }
+    #spar[hidden] { display: none; }
+    #spar .chip.tchip { background: #ffd54f; color: #222; }
+    #sr-stats { height: 46px; overflow: hidden; align-content: center; }
+    #sr-stats .chip { font-size: 12px; padding: 1px 6px; }
+    #sr-opps { display: flex; gap: 6px; padding: 6px 8px 2px; justify-content: center; flex-shrink: 0; }
+    #sr-opps .ropp { height: 70px; }
+    .srvoid { font-size: 11px; margin-top: 1px; }
+    .srvoid .r, .srmini.r, .srpli .r { color: #d32f2f; }
+    #sr-center { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 6px 8px; }
+    .srlbl { font-size: 13px; opacity: .9; }
+    .srtrick { display: flex; gap: 10px; justify-content: center; align-items: flex-end; min-height: calc(var(--ch) + 24px); }
+    .srslot { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .srslot .card { cursor: default; }
+    .srslot.win .card { box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,.45); }
+    .srwho { font-size: 12px; background: rgba(0,0,0,.28); border-radius: 8px; padding: 0 6px; }
+    .srslot.win .srwho { background: #ffd54f; color: #222; font-weight: 700; }
+    .srempty { opacity: .75; font-size: 14px; align-self: center; }
+    #sr-plis { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 2px 8px; font-size: 12px; min-height: 22px; flex-shrink: 0; }
+    .srpli { background: rgba(0,0,0,.25); border-radius: 8px; padding: 1px 6px; }
+    .srpli.moi { background: rgba(255,213,79,.3); }
+    .srmini { background: #fff; color: #222; border-radius: 4px; padding: 0 3px; font-weight: 700; }
+    #sr-msg { text-align: center; font-size: 14px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; }
+    #sr-msg.err { color: #ffe082; }
+    #sr-acts { display: flex; justify-content: center; gap: 6px; padding: 2px 8px; flex-shrink: 0; min-height: 40px; align-items: center; }
+    #sr-acts .act { padding: 8px 14px; font-size: 14px; }
+    #sr-me { display: block; width: max-content; max-width: 96%; margin: 6px auto 0; text-align: center; }
+    #sr-hand { display: flex; justify-content: center; gap: 6px; padding: 22px 6px calc(12px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 34px); }
+    #sr-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #sr-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
+    #sr-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    tr.srlast td { background: #fff8e1; } td.srw { font-weight: 800; }
+    td.srw .srmini { box-shadow: 0 0 0 2px #f0b400; }
     /* ===================== ALUETTE ===================== */
     #aluette { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
                --cw: min(52px, calc((100vw - 20px) / 7.2)); --ch: calc(var(--cw) * 1.45); --tw: 50px; --th: 72px; }
@@ -1851,6 +1886,37 @@
     #kd-hand .card.newc { box-shadow: 0 0 0 3px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
     #kd-hand .card.sel.newc { box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
     #kd-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    /* Ristiseiska (Sjuan) */
+    #sjuan { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 54px; --ch: 78px; }
+    @media (min-width: 700px) and (min-height: 600px) { #sjuan { --cw: 70px; --ch: 101px; } }
+    #sjuan[hidden] { display: none; }
+    #sjuan .chip.tchip { background: #ffd54f; color: #222; }
+    #sj-stats { height: 46px; overflow: hidden; align-content: center; }
+    #sj-stats .chip { font-size: 12px; padding: 1px 6px; }
+    #sj-opps { display: flex; gap: 6px; padding: 6px 8px 2px; justify-content: center; flex-shrink: 0; }
+    #sj-opps .ropp { height: 40px; }
+    #sj-center { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 4px 6px; }
+    #sj-grid { display: flex; flex-direction: column; gap: 5px; }
+    .sjrow { display: flex; gap: 2px; align-items: center; }
+    .sjsu { width: 20px; text-align: center; font-size: 18px; }
+    .sjsu.r, .sjc.r { color: #d32f2f; }
+    .sjc { width: calc(min(25px, (100vw - 50px) / 13)); height: 34px; border-radius: 4px; background: rgba(0,0,0,.22); display: flex; align-items: center; justify-content: center;
+           font-size: 12px; font-weight: 800; color: #222; }
+    .sjc.sept { outline: 1px dashed rgba(255,255,255,.35); color: rgba(255,255,255,.4); }
+    .sjc.on { background: #fff; color: #222; outline: none; }
+    .sjc.on.r { color: #d32f2f; }
+    .sjc.nx { background: rgba(255,213,79,.55); box-shadow: 0 0 0 2px #ffd54f; color: #5d4500; }
+    .sjc.nx.sept { color: #5d4500; }
+    #sj-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; }
+    #sj-msg.err { color: #ffe082; }
+    #sj-acts { display: flex; justify-content: center; gap: 6px; padding: 2px 8px; flex-shrink: 0; min-height: 40px; align-items: center; flex-wrap: wrap; }
+    #sj-acts .act { padding: 8px 14px; font-size: 14px; }
+    #sj-me { display: block; width: max-content; max-width: 96%; margin: 6px auto 0; text-align: center; }
+    #sj-hand { display: flex; justify-content: center; padding: 22px 6px calc(12px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 34px); }
+    #sj-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #sj-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
+    #sj-hand .card.newc { box-shadow: 0 0 0 3px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
+    #sj-hand .card.no { filter: brightness(0.64) saturate(1.45); }
     /* ===================== DOU DIZHU ===================== */
     #doudizhu { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
                 --cw: min(50px, calc((100vw - 20px) / 7.5)); --ch: calc(var(--cw) * 1.45); }
@@ -2419,6 +2485,22 @@
     <span id="br-me" class="pname t0"></span>
     <div id="br-hand"></div>
 </div>
+<div id="spar" hidden>
+    <header>
+        <button class="top-btn" id="sr-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Spar</span>
+        <div id="sr-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="sr-hint" title="Indice">💡</button>
+        <button class="top-btn" id="sr-rules" title="Règles">?</button>
+    </header>
+    <div id="sr-opps"></div>
+    <div id="sr-center"></div>
+    <div id="sr-plis"></div>
+    <div id="sr-msg"></div>
+    <div id="sr-acts"></div>
+    <span id="sr-me" class="pname t0"></span>
+    <div id="sr-hand"></div>
+</div>
 <div id="aluette" hidden>
     <header>
         <button class="top-btn" id="al-menu" title="Menu : statistiques, écran de départ">☰</button>
@@ -2615,6 +2697,21 @@
     <span id="kd-me" class="pname t0"></span>
     <div id="kd-hand"></div>
 </div>
+<div id="sjuan" hidden>
+    <header>
+        <button class="top-btn" id="sj-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Ristiseiska</span>
+        <div id="sj-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="sj-hint" title="Indice">💡</button>
+        <button class="top-btn" id="sj-rules" title="Règles">?</button>
+    </header>
+    <div id="sj-opps"></div>
+    <div id="sj-center"><div id="sj-grid"></div></div>
+    <div id="sj-msg"></div>
+    <div id="sj-acts"></div>
+    <span id="sj-me" class="pname t0"></span>
+    <div id="sj-hand"></div>
+</div>
 <div id="doudizhu" hidden>
     <header>
         <button class="top-btn" id="dz-menu" title="Menu : statistiques, écran de départ">☰</button>
@@ -2750,7 +2847,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.08';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.10';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -2993,7 +3090,7 @@ function flashBox(html, ms = 2400) {
 //   T.carte(c)    { r: rang affiché, s: html du symbole, rouge, nom: « le Roi de pique » }
 //   T.departage   (facultatif) c => nombre pour départager deux cartes de même force (l'ordre des couleurs)
 //   T.regle       'commence' (défaut : la plus forte commence) | 'donne' (la plus forte donne) | 'petite' (la plus petite donne)
-//   T.premier(d)  (facultatif) qui commence quand d donne (défaut : le suivant de d)
+//   T.premier(d)  (facultatif) qui commence quand d donne (défaut : le suivant de d ; null : la règle le dit, comme le 7 de trèfle)
 //   T.melangeur(d) (facultatif) qui mélange quand d donne (défaut : d ; au Tarot, le joueur d'en face)
 //   T.piece       vrai : jeu à deux, le réglage « Pile ou face » est possible
 //   T.note        (facultatif) les particularités du jeu, en une phrase
@@ -3074,7 +3171,7 @@ const tirNomM = (T, p) => (p === 0 ? 'Toi' : T.nom(p));
 function tirRolesHTML(T, R) {
     return `<div class="tirroles">${R.mel === R.d ? `<div>🃏 Donne et mélange : <b>${tirNom(T, R.d)}</b></div>` : `<div>🔀 Mélange : <b>${tirNom(T, R.mel)}</b></div><div>🃏 Donne : <b>${tirNom(T, R.d)}</b></div>`}` +
         (R.coupe !== R.d ? `<div>✂️ Coupe : <b>${tirNom(T, R.coupe)}</b></div>` : '') +
-        `<div>▶ Commence : <b>${tirNom(T, R.premier)}</b></div></div>`;
+        (R.premier === null ? '' : `<div>▶ Commence : <b>${tirNom(T, R.premier)}</b></div>`) + '</div>';
 }
 function tirCarteHTML(T, c) {
     if (T.carteHTML) return `<div class="tirc img" title="${T.carte(c).nom}">${T.carteHTML(c)}</div>`;
@@ -14319,6 +14416,477 @@ declareJeu({
     test: T => brStart({ goal: T.goal || 2, es: T.es !== false }),
 });
 // =====================================================================
+// SPAR (Ghana) — règles de Pagat (pagat.com/last/spar.html), version d'Eric Aboagye
+// 35 cartes : As, Roi, Dame, Valet, 10, 9, 8, 7, 6 dans chaque couleur, sans l'As de pique (réglage : avec, 36 cartes).
+// 5 cartes chacun (3 puis 2) ; 5 plis sans atout ; on fournit si on peut ; la plus forte de la couleur demandée gagne.
+// Seul compte le dernier pli : 1 point, 2 s'il est gagné avec un 7, 3 avec un 6. Le gagnant donne la donne suivante.
+// Réglage « Essilfy » : deux derniers plis gagnés avec des 6 et des 7 : 6 points (deux 6), 5 (un 6 et un 7), 4 (deux 7).
+// =====================================================================
+const SR = {
+    active: false, n: 2, players: [], dealer: 0, leader: 0, turn: 0, trick: [], tricks: [], scores: [], target: 10, ace: false, essilfy: false,
+    voids: [], over: false, partieOver: false, result: null, history: [], manche: 0, busy: false, aiRunning: false, gen: 0, sel: null, errs: [], showLast: null,
+};
+const SR_RANKS = ['6', '7', '8', '9', '10', 'V', 'D', 'R', 'A'];             // du plus faible au plus fort
+const SR_RN = { A: 'As', R: 'Roi', D: 'Dame', V: 'Valet' };
+const srPow = c => SR_RANKS.indexOf(c.r);
+const srName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, SR.n === 2 ? 'Ordi' : 'Ordi ' + p));
+const srSubj = p => (p === 0 ? 'Tu' : srName(p));
+const srIsHuman = p => p === 0 && !(TEST && TEST.srBots);
+const srNext = p => (p + 1) % SR.n;
+const srSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const srWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const srArt = c => `${c.r === 'A' ? "l'" : c.r === 'D' ? 'la ' : 'le '}${SR_RN[c.r] || c.r} de ${SUITNAME[c.s]}`;
+const srPts = c => (c.r === '6' ? 3 : c.r === '7' ? 2 : 1);
+
+// --- Donne ---
+function srDeck() {
+    const d = [];
+    for (const s of SUITS) for (const r of SR_RANKS) if (SR.ace || !(s === 'S' && r === 'A')) d.push({ s, r, id: r + s });
+    return d;
+}
+function srSort(H) { return H.sort((a, b) => SUITS.indexOf(a.s) - SUITS.indexOf(b.s) || srPow(b) - srPow(a)); }
+function srNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = srDeck();
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    SR.players.forEach(P => { P.hand = []; });
+    for (const k of [3, 2]) for (let i = 1; i <= SR.n; i++) { const P = SR.players[(SR.dealer + i) % SR.n]; for (let j = 0; j < k; j++) P.hand.push(deck.pop()); }
+    SR.players.forEach(P => srSort(P.hand));
+    SR.stockN = deck.length;
+    Object.assign(SR, { trick: [], tricks: [], voids: SR.players.map(() => []), over: false, result: null, sel: null, showLast: null });
+    SR.leader = SR.turn = srNext(SR.dealer);
+}
+
+// --- Jouer ---
+function srLegalH(H, trick) {
+    if (!trick.length) return H.slice();
+    const s = trick[0].c.s, f = H.filter(c => c.s === s);
+    return f.length ? f : H.slice();
+}
+const srLegal = p => srLegalH(SR.players[p].hand, SR.trick);
+function srBest(trick) { const s = trick[0].c.s; let b = trick[0]; for (const x of trick) if (x.c.s === s && srPow(x.c) > srPow(b.c)) b = x; return b; }
+function srPlay(p, id) {
+    const P = SR.players[p], c = P.hand.find(x => x.id === id);
+    if (SR.over || SR.turn !== p || !c) return { ok: false };
+    if (!srLegal(p).includes(c)) return { ok: false, why: 'fournir' };
+    P.hand = P.hand.filter(x => x !== c);
+    if (SR.trick.length && c.s !== SR.trick[0].c.s && !SR.voids[p].includes(SR.trick[0].c.s)) SR.voids[p].push(SR.trick[0].c.s);
+    SR.trick.push({ p, c });
+    const r = { ok: true, p, c };
+    if (SR.trick.length < SR.n) { SR.turn = srNext(p); return r; }
+    const b = srBest(SR.trick);
+    const T = { leader: SR.leader, cards: SR.trick.slice(), winner: b.p, card: b.c };
+    SR.tricks.push(T);
+    SR.showLast = T;
+    SR.trick = [];
+    SR.leader = SR.turn = b.p;
+    r.trick = T;
+    if (SR.tricks.length === 5) { r.end = true; srEndManche(); }
+    return r;
+}
+function srEndManche() {
+    const L = SR.tricks[4], w = L.winner;
+    let pts = srPts(L.card), why = L.card.r === '6' ? 'six' : L.card.r === '7' ? 'sept' : 'autre';
+    // Essilfy : les deux derniers plis gagnés par le même joueur, avec des 6 et des 7
+    const P4 = SR.tricks[3];
+    if (SR.essilfy && P4.winner === w && ['6', '7'].includes(P4.card.r) && ['6', '7'].includes(L.card.r)) {
+        const six = [P4.card, L.card].filter(c => c.r === '6').length;
+        pts = six === 2 ? 6 : six === 1 ? 5 : 4; why = 'double';
+    }
+    SR.scores[w] += pts;
+    SR.partieOver = SR.scores[w] >= SR.target;
+    SR.result = { winner: w, card: L.card, pts, why, tricks: SR.tricks.slice() };
+    SR.history.push({ manche: SR.manche, winner: w, pts, card: L.card, totals: SR.scores.slice() });
+    SR.dealer = w;                                                            // le gagnant donne la donne suivante
+    SR.over = true; SR.gen++;
+    if (!(TEST && TEST.srBots)) srStat(st => { st.manches++; if (w === 0) st.gagnees++; if (SR.partieOver) { st.parties++; if (w === 0) st.partiesGagnees++; } });
+    srSave();
+}
+
+// --- L'ordinateur : il imagine les mains cachées, puis joue la fin de la donne avec une règle simple, des dizaines de fois ---
+// la règle simple : garder ses grosses cartes pour le dernier pli
+function srPolicy(H, trick, k) {
+    const L = srLegalH(H, trick);
+    if (L.length === 1) return L[0];
+    const low = A => A.reduce((m, c) => (srPow(c) < srPow(m) ? c : m), A[0]);
+    if (!trick.length) return low(L);                                         // entamer avec sa plus petite carte
+    const s = trick[0].c.s;
+    if (L[0].s === s) {
+        if (k === 3) {                                                          // l'avant-dernier pli : le gagner pour entamer le dernier, si la carte qui reste est bonne
+            const best = srPow(srBest(trick).c), win = L.filter(c => srPow(c) > best);
+            if (win.length && L.length < H.length) return low(win);
+        }
+        return low(L);
+    }
+    return low(L);                                                            // pas de la couleur : on se défausse de la plus petite
+}
+// une partie imaginée : les mains des autres, tirées au hasard parmi les cartes qu'on ne voit pas (en tenant compte des couleurs manquantes)
+function srSample(p) {
+    const seen = new Set(SR.players[p].hand.map(c => c.id).concat(SR.tricks.flatMap(T => T.cards.map(x => x.c.id)), SR.trick.map(x => x.c.id)));
+    let pool = srDeck().filter(c => !seen.has(c.id));
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    const hands = SR.players.map((P, q) => (q === p ? P.hand.slice() : null));
+    // d'abord ceux qui ont des couleurs manquantes
+    const order = SR.players.map((_, q) => q).filter(q => q !== p).sort((a, b) => SR.voids[b].length - SR.voids[a].length);
+    for (const q of order) {
+        const need = SR.players[q].hand.length, ok = pool.filter(c => !SR.voids[q].includes(c.s));
+        const take = (ok.length >= need ? ok : pool).slice(0, need);
+        hands[q] = take;
+        pool = pool.filter(c => !take.includes(c));
+    }
+    return hands;
+}
+// on joue la fin de la donne avec la règle simple ; le résultat : les points de p (0 s'il ne gagne pas le dernier pli)
+function srPlayout(hands, trick, leader, k, p) {
+    hands = hands.map(H => H.slice()); trick = trick.slice();
+    let turn = trick.length ? (trick[trick.length - 1].p + 1) % SR.n : leader, last = null, prev = null;
+    for (; k < 5; k++) {
+        while (trick.length < SR.n) {
+            const c = srPolicy(hands[turn], trick, k);
+            hands[turn] = hands[turn].filter(x => x !== c);
+            trick.push({ p: turn, c });
+            turn = (turn + 1) % SR.n;
+        }
+        const b = srBest(trick);
+        prev = last; last = b;
+        trick = []; turn = b.p;
+    }
+    if (last.p !== p) return 0;
+    if (SR.essilfy && prev && prev.p === p && ['6', '7'].includes(prev.c.r) && ['6', '7'].includes(last.c.r)) return [prev.c, last.c].filter(c => c.r === '6').length === 2 ? 6 : [prev.c, last.c].some(c => c.r === '6') ? 5 : 4;
+    return srPts(last.c);
+}
+// la fin de la donne calculée exactement, toutes les mains connues : chacun joue au mieux pour lui-même ;
+// le résultat : les points de chaque joueur (seul le gagnant du dernier pli en a)
+function srSolve(hands, trick, leader, k, memo) {
+    const n = SR.n, turn = trick.length ? (trick[trick.length - 1].p + 1) % n : leader;
+    const key = k + '|' + leader + '|' + trick.map(x => x.c.id).join(',') + '|' + hands.map(H => H.map(c => c.id).join('.')).join('/');
+    if (memo.has(key)) return memo.get(key);
+    let best = null;
+    for (const c of srLegalH(hands[turn], trick)) {
+        const h2 = hands.slice(); h2[turn] = hands[turn].filter(x => x !== c);
+        const tr = trick.concat([{ p: turn, c }]);
+        let v;
+        if (tr.length === n) {
+            const b = srBest(tr);
+            if (k === 4) { v = new Array(n).fill(0); v[b.p] = srPts(b.c); if (SR.essilfy && memo.prev && memo.prev[k - 1] === b.p) { /* (Essilfy : compté à part) */ } }
+            else v = srSolve(h2, [], b.p, k + 1, memo);
+        } else v = srSolve(h2, tr, leader, k, memo);
+        if (!best || v[turn] > best[turn] || (v[turn] === best[turn] && v.reduce((t, x) => t + x, 0) - v[turn] < best.reduce((t, x) => t + x, 0) - best[turn])) best = v;
+    }
+    memo.set(key, best);
+    return best;
+}
+// pour chaque carte permise : les points espérés et la chance de gagner le dernier pli
+function srEval(p, N) {
+    const L = srLegal(p);
+    N = N || (TEST && TEST.srMC) || 60;
+    const out = L.map(c => ({ c, pts: 0, win: 0 }));
+    if (L.length === 1) { out[0].pts = 1; return out; }
+    const k = SR.tricks.length, exact = SR.n === 2 || k >= 2;                // à 3 ou 4, le calcul exact seulement vers la fin
+    for (let i = 0; i < N; i++) {
+        const hands = srSample(p);
+        for (const o of out) {
+            const h2 = hands.slice(); h2[p] = hands[p].filter(x => x.id !== o.c.id);
+            const tr = SR.trick.concat([{ p, c: o.c }]);
+            let v;
+            if (exact && !SR.essilfy) {                                            // la fin calculée exactement (mains imaginées connues)
+                const memo = new Map();
+                if (tr.length === SR.n) { const b = srBest(tr); v = k === 4 ? (b.p === p ? srPts(b.c) : 0) : srSolve(h2, [], b.p, k + 1, memo)[p]; }
+                else v = srSolve(h2, tr, SR.leader, k, memo)[p];
+            } else if (tr.length === SR.n) {                                      // le pli est complet : on continue au pli suivant
+                const b = srBest(tr);
+                if (k === 4) v = b.p === p ? srPts(b.c) : 0;
+                else v = srPlayout(h2, [], b.p, k + 1, p);
+            } else v = srPlayout(h2, tr, SR.leader, k, p);
+            o.pts += v; if (v) o.win++;
+        }
+    }
+    out.forEach(o => { o.pts /= N; o.win /= N; });
+    return out;
+}
+function srAiCard(p) {
+    if (TEST && TEST.srRandom && TEST.srRandom[p]) { const L = srLegal(p); return L[Math.floor(Math.random() * L.length)]; }
+    const E = srEval(p);
+    return E.slice().sort((a, b) => b.pts - a.pts || srPow(a.c) - srPow(b.c))[0].c;
+}
+async function srAiTurn() {
+    if (SR.aiRunning || !SR.active || SR.over || srIsHuman(SR.turn)) return;
+    const p = SR.turn, gen = SR.gen;
+    SR.aiRunning = SR.busy = true;
+    srRender();
+    try {
+        await srWait(srSpeed());
+        if (HALTED || !SR.active || SR.over || gen !== SR.gen || SR.turn !== p) return;
+        const c = srAiCard(p);
+        const r = srPlay(p, c.id);
+        if (TEST && TEST.check) TEST.check(SR, r);
+        if (!r.ok) { SR.errs.push(['coup refusé', p, c.id]); return; }
+        await srAfter(r);
+    } finally { SR.aiRunning = false; SR.busy = false; }
+}
+function srStats() { return Object.assign({ manches: 0, gagnees: 0, parties: 0, partiesGagnees: 0 }, loadJSON('spar_stats', {})); }
+function srStat(fn) { const s = srStats(); fn(s); if (!(TEST && !TEST.srSave)) saveJSON('spar_stats', s); }
+const SR_SAVE = ['n', 'players', 'dealer', 'leader', 'turn', 'trick', 'tricks', 'scores', 'target', 'ace', 'essilfy', 'voids', 'over', 'partieOver', 'result', 'history', 'manche', 'stockN'];
+function srSave() {
+    if (TEST && !TEST.srSave) return;
+    const o = {}; for (const k of SR_SAVE) o[k] = SR[k];
+    saveJSON('spar_game', o);
+}
+// =====================================================================
+// SPAR : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function srMsg(text, err = false) { const m = $('sr-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const srShort = i => (i === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiSh(i, SR.n === 2 ? 'Ordi' : 'O' + i));
+const srMini = c => `<span class="srmini${RED[c.s] ? ' r' : ''}">${c.r}${SYM[c.s]}</span>`;
+const srCanAct = () => SR.active && !SR.over && !SR.busy && srIsHuman(SR.turn) && SR.players.length > 0;
+
+function srRender() {
+    if (!SR.active || !SR.players.length) return;
+    const P = SR.players;
+    $('sr-stats').innerHTML = P.map((_, i) => `<span class="chip${SR.turn === i && !SR.over ? ' tchip' : ''}">${srShort(i)} ${SR.scores[i] || 0}</span>`).join('') + `<span class="chip">en ${SR.target}</span>`;
+    $('sr-opps').innerHTML = P.slice(1).map((Q, k) => { const i = k + 1, n = Q.hand.length;
+        return `<div class="ropp${SR.turn === i && !SR.over ? ' turn' : ''}"><b>${srName(i)}</b>${SR.dealer === i ? ' <small>· donne</small>' : ''}` +
+            `<br>${n} carte${n > 1 ? 's' : ''}<div class="minib">${'<i></i>'.repeat(n)}</div>${SR.voids[i] && SR.voids[i].length ? `<div class="srvoid">plus de ${SR.voids[i].map(s => `<span class="${RED[s] ? 'r' : ''}">${SYM[s]}</span>`).join(' ')}</div>` : ''}</div>`; }).join('');
+    // le pli en cours (ou le pli qui vient de finir)
+    const T = SR.trick.length ? { cards: SR.trick, winner: null } : SR.showLast;
+    const k = SR.trick.length ? SR.tricks.length : SR.showLast ? SR.tricks.length - 1 : SR.tricks.length;
+    const z = $('sr-center');
+    z.innerHTML = `<div class="srlbl">${k === 4 ? '<b>Dernier pli</b> : c\'est lui qui compte !' : `Pli ${k + 1} sur 5`}${SR.trick.length ? '' : T ? ' — terminé' : ''}</div><div class="srtrick"></div>`;
+    const zt = z.querySelector('.srtrick');
+    if (T) T.cards.forEach(x => {
+        const d = document.createElement('div');
+        d.className = 'srslot' + (T.winner === x.p ? ' win' : '');
+        d.appendChild(rmCardEl(x.c));
+        d.insertAdjacentHTML('beforeend', `<div class="srwho">${x.p === 0 ? 'Toi' : srShort(x.p)}</div>`);
+        zt.appendChild(d);
+    });
+    else zt.innerHTML = '<div class="srempty">' + (SR.turn === 0 ? 'À toi d\'entamer' : `${srName(SR.turn)} entame`) + '</div>';
+    // les plis déjà joués
+    $('sr-plis').innerHTML = SR.tricks.length ? SR.tricks.map((t, i) => `<span class="srpli${t.winner === 0 ? ' moi' : ''}"><b>${i + 1}</b> ${t.winner === 0 ? 'toi' : srShort(t.winner)} ${srMini(t.card)}</span>`).join('') : '<span class="srpli">Seul le dernier pli compte : garde de quoi le gagner.</span>';
+    // les boutons
+    const acts = $('sr-acts');
+    acts.innerHTML = '';
+    const can = srCanAct();
+    const sel = SR.sel && P[0].hand.find(c => c.id === SR.sel);
+    if (can && sel) acts.innerHTML = `<button class="act go" data-sr="play">Jouer ${srArt(sel)}</button>`;
+    $('sr-hint').disabled = !can;
+    const legal = can ? new Set(srLegal(0).map(c => c.id)) : null;
+    const h = $('sr-hand');
+    h.innerHTML = '';
+    P[0].hand.forEach(c => h.appendChild(rmCardEl(c, [SR.sel === c.id ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : ''].join(' '))));
+    const me = $('sr-me');
+    me.className = 'pname t0' + (SR.turn === 0 && !SR.over ? ' turn' : '');
+    me.innerHTML = `${srName(0)}${SR.dealer === 0 ? ' · donne' : ''} · ${P[0].hand.length} carte${P[0].hand.length > 1 ? 's' : ''}`;
+}
+
+// --- Le déroulement ---
+async function srAfter(r) {
+    SR.busy = SR.aiRunning = false;
+    SR.sel = null;
+    const t = r.p === 0;
+    let m = `${srSubj(r.p)} joue${t ? 's' : ''} ${srArt(r.c)}.`;
+    if (r.trick) {
+        const w = r.trick.winner, k = SR.tricks.length;
+        m += k === 5 ? ` <b>Dernier pli pour ${w === 0 ? 'toi' : srName(w)}</b> avec ${srArt(r.trick.card)} : ${SR.result.pts} point${SR.result.pts > 1 ? 's' : ''} !`
+            : ` Pli ${k} pour ${w === 0 ? 'toi' : srName(w)} (${srArt(r.trick.card)}).`;
+    }
+    srMsg(m);
+    srSave(); srRender();
+    if (r.trick) {
+        SR.busy = true; srRender();
+        await srWait(srSpeed() * 1.8);
+        SR.busy = false;
+        if (HALTED || !SR.active) return;
+        SR.showLast = null;
+        if (SR.over) { srRender(); srShowResult(); return; }
+    }
+    srContinue(m + ' ');
+}
+function srContinue(pre = '') {
+    if (!SR.active || SR.over) return;
+    if (!srIsHuman(SR.turn)) { setTimeout(srAiTurn, 0); return; }
+    srRender();
+    const k = SR.tricks.length, L = srLegal(0);
+    const quoi = !SR.trick.length ? 'entame' : L[0].s === SR.trick[0].c.s ? `fournis à ${SUITNAME[SR.trick[0].c.s]} ${SYM[SR.trick[0].c.s]}` : `tu n'as pas de ${SUITNAME[SR.trick[0].c.s]} : mets n'importe quelle carte`;
+    srMsg(pre + `<br><b>À toi (${k === 4 ? 'dernier pli' : `pli ${k + 1}`}) : ${quoi}.</b>`);
+}
+
+// --- Fin de donne, partie ---
+function srShowResult() {
+    const R = SR.result;
+    if (!R) return;
+    if (TEST && TEST.srBots) {
+        hook('onSparManche', R, SR);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) (SR.partieOver ? srNewPartie() : srNewManche()); }, 0);
+        return;
+    }
+    const w = R.winner, order = SR.players.map((_, i) => i);
+    const rows = R.tricks.map((T, i) => `<tr${i === 4 ? ' class="srlast"' : ''}><td>${i + 1}</td>${order.map(p => { const x = T.cards.find(y => y.p === p); return `<td${T.winner === p ? ' class="srw"' : ''}>${x ? srMini(x.c) : ''}</td>`; }).join('')}<td>${T.winner === 0 ? 'toi' : srShort(T.winner)}</td></tr>`).join('');
+    const why = R.why === 'double' ? 'les deux derniers plis avec des 6 et des 7' : R.why === 'six' ? 'avec un 6' : R.why === 'sept' ? 'avec un 7' : `avec ${srArt(R.card)}`;
+    const sheet = SR.history.slice(-10).map(h => `<tr><td>Donne ${h.manche}</td>${h.totals.map((t, i) => `<td>${i === h.winner ? '+' + h.pts : ''}</td>`).join('')}</tr>`).join('');
+    const next = SR.partieOver ? `<b>${w === 0 ? 'Tu gagnes la partie !' : srName(w) + ' gagne la partie.'}</b>` : `${w === 0 ? 'Tu as gagné : tu donnes' : srName(w) + ' a gagné : il donne'} la donne suivante.`;
+    const buttons = SR.partieOver ? [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }] : [{ label: 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    modal(`<div class="endgame"><div class="trophy">${w === 0 ? '🏆' : '🃏'}</div><h3>Donne ${SR.manche} terminée</h3>
+        <div class="winner t${w === 0 ? 0 : 1}">${w === 0 ? 'Tu gagnes' : srName(w) + ' gagne'} le dernier pli ${why} : ${R.pts} point${R.pts > 1 ? 's' : ''}.</div>
+        <table class="sheet"><tr><th>Pli</th>${order.map(p => `<th>${srShort(p)}</th>`).join('')}<th></th></tr>${rows}</table>
+        <table class="sheet"><tr><th></th>${order.map(p => `<th>${srShort(p)}</th>`).join('')}</tr>${sheet}<tr><td><b>Total</b> <small>(en ${SR.target})</small></td>${SR.scores.map(s => `<td><b>${s}</b></td>`).join('')}</tr></table>
+        <div class="next">${next}</div></div>`, buttons, 2).then(v => {
+        if (v === 'next') srNewManche();
+        else if (v === 'new') srNewPartie();
+        else { srSave(); location.reload(); }
+    });
+}
+function srNewPartie() {
+    // qui donne la première donne : tirage au sort (commun/tirage.js) ; ensuite, le gagnant de chaque donne donne la suivante
+    tirageAuSort(Object.assign(tirFr(SR_RANKS.slice()), {
+        jeu: 'spar', n: SR.n, nom: srName, suivant: srNext, piece: true, defaut: () => SR.n - 1,
+        note: 'L\'As est la plus forte, le 6 la plus faible. Ensuite, c\'est le gagnant de chaque donne qui donne la suivante.',
+    }), d => {
+        Object.assign(SR, { scores: SR.players.map(() => 0), history: [], manche: 0, partieOver: false, dealer: d });
+        srNewManche();
+    });
+}
+function srNewManche(seed) {
+    SR.gen++;
+    SR.manche++;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (SR.deals = (SR.deals || 0) + 1);
+    srNewDeal(seed);
+    srSave(); srRender();
+    const m = `Donne ${SR.manche} : ${SR.dealer === 0 ? 'tu donnes' : srName(SR.dealer) + ' donne'} 5 cartes à chacun ; ${SR.leader === 0 ? 'tu entames' : srName(SR.leader) + ' entame'}.`;
+    srMsg(m);
+    setTimeout(() => srContinue(m + ' '), TEST && !TEST.realtime ? 0 : 600);
+}
+
+// --- Le joueur ---
+function srSelect(id) {
+    if (!srCanAct()) return;
+    const c = SR.players[0].hand.find(x => x.id === id);
+    if (!c) return;
+    if (SR.sel === id) { SR.sel = null; srRender(); return; }
+    if (!srLegal(0).includes(c)) { srMsg(`Tu dois fournir à ${SUITNAME[SR.trick[0].c.s]} ${SYM[SR.trick[0].c.s]} : tu en as.`, true); return; }
+    SR.sel = id; srRender();
+}
+function srHumanPlay() {
+    if (!srCanAct() || !SR.sel) return;
+    const r = srPlay(0, SR.sel);
+    if (!r.ok) return;
+    if (TEST && TEST.check) TEST.check(SR, r);
+    srAfter(r);
+}
+function srHint() {
+    if (!srCanAct()) return;
+    const E = srEval(0).sort((a, b) => b.pts - a.pts);
+    SR.sel = E[0].c.id; srRender();
+    hintBox(`<p>💡 Joue <b>${srArt(E[0].c)}</b>.</p>` + (E.length > 1 ? `<table class="sheet"><tr><th>Carte</th><th>Dernier pli gagné</th><th>Points espérés</th></tr>${E.map(o => `<tr><td>${srMini(o.c)}</td><td>${Math.round(o.win * 100)} %</td><td>${o.pts.toFixed(2)}</td></tr>`).join('')}</table>` +
+        '<p><small>L\'ordinateur a imaginé des dizaines de fois les cartes des autres, puis joué la fin de la donne.</small></p>' : '<p>C\'est ta seule carte possible.</p>'));
+}
+
+// --- Démarrage, menu, règles ---
+function srStart(opts) {
+    SR.active = true;
+    $('spar').hidden = false;
+    SR.errs = [];
+    const sv = opts.resume ? loadJSON('spar_game', null) : null;
+    if (sv && sv.players) {
+        Object.assign(SR, sv, { busy: false, aiRunning: false, sel: null, showLast: null });
+        srRender();
+        if (SR.over) { srShowResult(); return; }
+        srMsg('Partie reprise.');
+        setTimeout(() => srContinue('Partie reprise. '), 400);
+        return;
+    }
+    SR.n = Math.max(2, Math.min(4, (+opts.nai || 1) + 1));
+    SR.target = [10, 24].includes(+opts.target) ? +opts.target : 10;
+    SR.ace = !!opts.ace;
+    SR.essilfy = !!opts.essilfy;
+    SR.players = Array.from({ length: SR.n }, () => ({ hand: [] }));
+    SR.scores = SR.players.map(() => 0);
+    SR.voids = SR.players.map(() => []);
+    srNewPartie();
+}
+async function srMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les scores repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'stats') {
+        const s = srStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Spar</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr>
+            <tr><td>Donnes</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie, scores à 0 ?')) srNewPartie(); }
+    else if (v === 'home') { srSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function srRulesHTML() {
+    return `<h3>Règles : Spar</h3>${originHTML('spar')}
+    <h4>But</h4><p>Gagner le <b>dernier pli</b> (le 5e) : c'est le seul qui compte. La partie se gagne en <b>${SR.target} points</b>.</p>
+    <h4>Les cartes</h4><p>${SR.ace ? '36' : '35'} cartes : As, Roi, Dame, Valet, 10, 9, 8, 7, 6 dans chaque couleur${SR.ace ? '' : ', <b>sans l\'As de pique</b> (le Roi est la plus forte des piques)'}. Pas d'atout.</p>
+    <h4>Le jeu</h4><ul>
+        <li>5 cartes chacun (3, puis 2). Le joueur après le donneur entame.</li>
+        <li>On doit <b>fournir</b> (jouer la couleur demandée) si on peut ; sinon, on met n'importe quelle carte.</li>
+        <li>La plus forte carte de la couleur demandée gagne le pli ; son joueur entame le suivant.</li>
+        <li>Les cartes jouées restent visibles : tu peux compter ce qui est sorti.</li></ul>
+    <h4>Les points (seul le dernier pli compte)</h4><ul>
+        <li><b>1 point</b> si on le gagne avec un 8 ou plus ;</li>
+        <li><b>2 points</b> avec un <b>7</b> ;</li>
+        <li><b>3 points</b> avec un <b>6</b> (il faut l'avoir entamé, et que personne n'ait plus de cette couleur).</li>
+        ${SR.essilfy ? '<li>Décompte <b>Essilfy</b> : si le même joueur gagne les deux derniers plis avec des 6 et des 7 : <b>6 points</b> (deux 6), <b>5</b> (un 6 et un 7), <b>4</b> (deux 7).</li>' : ''}</ul>
+    <p>Le gagnant de la donne <b>donne la suivante</b>.</p>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte pour la choisir, puis « Jouer » ; touche-la encore pour la remettre. Les cartes que tu ne peux pas jouer sont grisées.</li>
+        <li>En haut, sous chaque adversaire : les couleurs qu'il n'a plus (il n'a pas fourni). En dessous du pli : les plis déjà joués.</li>
+        <li>💡 : la carte conseillée, avec tes chances de gagner le dernier pli pour chaque carte.</li></ul>
+    <h4>Conseils</h4><ul><li>Garde une grosse carte (ou une couleur que les autres n'ont plus) pour la fin, et débarrasse-toi des petites au début.</li>
+        <li>Gagner l'avant-dernier pli te fait entamer le dernier : si ta dernière carte est la plus forte de sa couleur, ou d'une couleur que les autres n'ont plus, tu gagnes.</li>
+        <li>Un 6 ou un 7 qu'on entame au dernier pli, dans une couleur que personne n'a plus, rapporte 3 ou 2 points.</li></ul>`;
+}
+$('sr-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) srSelect(el.dataset.id); });
+$('sr-acts').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.sr === 'play') srHumanPlay(); });
+$('sr-hint').addEventListener('click', srHint);
+$('sr-rules').addEventListener('click', () => showHelp(srRulesHTML()));
+$('sr-menu').addEventListener('click', srMenu);
+window.addEventListener('resize', () => { if (SR.active) srRender(); });
+document.addEventListener('visibilitychange', () => { if (SR.active) srSave(); });
+window.spar = { SR, srPlay, srLegal, srEval, srAiCard, srRender, srSelect, srHumanPlay, srNewDeal, srBest, srPts };
+// Spar : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'spar',
+    pays: 'Ghana',
+    nom: 'Spar',
+    famille: 'plis',
+    sous: '2 à 4 joueurs',
+    desc: 'Le jeu de cartes le plus joué au Ghana : 5 cartes, 5 plis sans atout, et seul le dernier pli compte (3 points s\'il est gagné avec un 6, 2 avec un 7).',
+    origine: `Le jeu le plus populaire du Ghana, sans doute venu d'un jeu scandinave (le Femkort) ; cousin de la Sipa du Togo et de l'Agram du Niger. Règles de Pagat, d'après Eric Aboagye.`,
+    actif: () => SR.active,
+    enregistrer: () => srSave(),
+    partie: () => { const s = loadJSON('spar_game', null); return s && s.players && !(s.over && s.partieOver) ? s : null; },
+    reprise: s => `Reprendre le Spar · donne ${s.manche} · ${s.scores.map((x, i) => (i ? 'O' + i : 'Toi') + ' ' + x).join(' – ')}`,
+    enregistree: s => `Spar enregistré : donne ${s.manche}, ${s.scores.map((x, i) => (i ? 'O' + i : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
+    reprendre: () => srStart({ resume: true }),
+    ordis: o => o.srN,
+    reglages: [{
+        lignes: [
+            { titre: 'Spar : adversaires', cle: 'srN', choix: [[1, '1 ordi'], [2, '2 ordis'], [3, '3 ordis']], defaut: 1 },
+            TON_NOM,
+            { titre: 'L\'As de pique', cle: 'srAce', choix: [[false, 'Enlevé (35 cartes)'], [true, 'Gardé (36 cartes)']], defaut: false },
+            { titre: 'Les points', cle: 'srEss', choix: [[false, 'Dernier pli : 1, 2 (7), 3 (6)'], [true, 'Essilfy : aussi les deux derniers plis']], defaut: false },
+            { titre: 'La partie se gagne en', cle: 'srBut', choix: [[10, '10 points'], [24, '24 points']], defaut: 10 },
+            TIRAGE,
+            VITESSE,
+        ],
+        texte: o => `${o.srAce ? 36 : 35} cartes (As au 6), 5 chacun, 5 plis sans atout ; on fournit si on peut. Seul le dernier pli compte : 1 point, 2 avec un 7, 3 avec un 6` +
+            (o.srEss ? ' (et 4 à 6 points avec des 6 et des 7 aux deux derniers plis)' : '') + `. Partie en ${o.srBut} points.` + resultatsHTML(srStats(), 'donne'),
+    }],
+    lancer: o => srStart({ nai: o.srN, ace: o.srAce, essilfy: o.srEss, target: o.srBut }),
+    regles: o => avecTemp(SR, { ace: o.srAce, essilfy: o.srEss, target: o.srBut }, srRulesHTML),
+    test: T => srStart({ nai: T.n || 1, ace: T.ace, essilfy: T.essilfy, target: T.target || 10 }),
+});
+// =====================================================================
 // ALUETTE (Vendée, Bretagne) — « la Vache ». Règles de Pagat (pagat.com/put/aluette.html) et de Wikipédia.
 // 48 cartes espagnoles (deniers, coupes, bâtons, épées ; As, 2…9, Valet, Cavalière, Roi). 4 joueurs, 2 équipes face à face :
 // 0 Sud (toi) et 2 Nord contre 1 Ouest et 3 Est. On joue dans le sens des aiguilles d'une montre : Sud → Ouest → Nord → Est.
@@ -24027,6 +24595,415 @@ declareJeu({
     lancer: o => kdStart({ nai: o.kdN, nb: o.kdNb, nikoManual: o.kdNiko, target: o.kdBut }),
     regles: o => avecTemp(KD, { nb: o.kdNb, nikoManual: o.kdNiko, target: o.kdBut }, kdRulesHTML),
     test: T => kdStart({ nai: T.n || 2, nb: T.nb || 4, nikoManual: T.nikoManual, target: T.target || 3 }),
+});
+// =====================================================================
+// RISTISEISKA / SJUAN (Finlande, Suède) — la famille du « Domino » (Sevens, Fan Tan, Parliament : pagat.com/layout/sevens.html)
+// 52 cartes, toutes distribuées. Celui qui a le 7 de trèfle commence (« risti seiska » : le sept de trèfle).
+// On pose un 7 pour ouvrir sa couleur, ou la carte qui suit (vers le haut ou vers le bas) une carte de la même couleur déjà posée.
+// Règles finnoises (réglage, par défaut) : le 8 seulement quand le 6 est posé, le 5 seulement quand le 8 est posé ;
+// après un Roi ou un As, on peut poser une carte de plus ; si on ne peut pas jouer, « lappu » : on prend une carte au joueur d'avant.
+// Règle simple (Pagat) : on passe son tour. Le premier sans cartes gagne ; les autres comptent leurs cartes (As 1, figures 10).
+// =====================================================================
+const SJ = {
+    active: false, n: 4, players: [], lay: {}, turn: 0, fin: true, extra: false, scores: [], target: 100, manche: 0, history: [], over: false, partieOver: false,
+    result: null, dealer: 0, busy: false, aiRunning: false, gen: 0, sel: null, log: [], errs: [], lastTaken: null,
+};
+const SJ_R = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R'];
+const SJ_SUITS = ['C', 'H', 'S', 'D'];                                      // trèfle d'abord : c'est lui qui ouvre
+const sjV = c => SJ_R.indexOf(c.r) + 1;
+const sjPts = c => Math.min(10, sjV(c));
+const sjName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const sjSubj = p => (p === 0 ? 'Tu' : sjName(p));
+const sjIsHuman = p => p === 0 && !(TEST && TEST.sjBots);
+const sjNext = p => (p + 1) % SJ.n;
+const sjPrev = p => (p + SJ.n - 1) % SJ.n;
+const sjSpeed = () => ({ lente: 900, normale: 560, rapide: 220 })[OPT.speed] || 560;
+const sjWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const sjArt = c => `${c.r === 'A' ? "l'" : c.r === 'D' ? 'la ' : 'le '}${({ A: 'As', V: 'Valet', D: 'Dame', R: 'Roi' })[c.r] || c.r} de ${SUITNAME[c.s]}`;
+const sjStarted = () => Object.values(SJ.lay).some(Boolean);
+
+// --- Donne : toutes les cartes ---
+function sjNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = [];
+    for (const s of SJ_SUITS) for (const r of SJ_R) deck.push({ s, r, id: r + s });
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    SJ.players.forEach(P => { P.hand = []; });
+    let p = sjNext(SJ.dealer);
+    while (deck.length) { SJ.players[p].hand.push(deck.pop()); p = sjNext(p); }
+    SJ.players.forEach(P => sjSort(P.hand));
+    SJ.lay = { C: null, H: null, S: null, D: null };
+    Object.assign(SJ, { extra: false, over: false, result: null, sel: null, log: [], lastTaken: null });
+    SJ.turn = SJ.players.findIndex(P => P.hand.some(c => c.id === '7C'));     // le 7 de trèfle commence
+}
+function sjSort(H) { return H.sort((a, b) => SJ_SUITS.indexOf(a.s) - SJ_SUITS.indexOf(b.s) || sjV(a) - sjV(b)); }
+
+// --- Ce qu'on peut poser ---
+function sjCanPlay(c) {
+    const v = sjV(c), L = SJ.lay[c.s];
+    if (!sjStarted()) return c.id === '7C';                                  // la première carte : le 7 de trèfle
+    if (v === 7) return !L;
+    if (!L) return false;
+    if (v === L.hi + 1) return !(SJ.fin && v === 8 && L.lo > 6);             // (finnois) le 8 seulement après le 6
+    if (v === L.lo - 1) return !(SJ.fin && v === 5 && L.hi < 8);             // (finnois) le 5 seulement après le 8
+    return false;
+}
+const sjLegal = p => SJ.players[p].hand.filter(sjCanPlay);
+function sjWhyNot(c) {
+    const v = sjV(c), L = SJ.lay[c.s];
+    if (!sjStarted()) return 'La première carte est le 7 de trèfle.';
+    if (!L) return `Le ${SUITNAME[c.s]} n'est pas ouvert : il faut d'abord son 7.`;
+    if (SJ.fin && v === 8 && L.lo > 6 && L.hi === 7) return `Règle finnoise : le 8 de ${SUITNAME[c.s]} attend que le 6 soit posé.`;
+    if (SJ.fin && v === 5 && L.lo === 6 && L.hi < 8) return `Règle finnoise : le 5 de ${SUITNAME[c.s]} attend que le 8 soit posé.`;
+    const lo = SJ_R[L.lo - 2], hi = SJ_R[L.hi];
+    return `En ${SUITNAME[c.s]}, on peut poser ${[lo, hi].filter(Boolean).join(' ou ')} (à la suite de ce qui est posé).`;
+}
+
+// --- Jouer ---
+function sjPlay(p, id) {
+    const P = SJ.players[p], c = P.hand.find(x => x.id === id);
+    if (SJ.over || SJ.turn !== p || !c || !sjCanPlay(c)) return { ok: false };
+    P.hand = P.hand.filter(x => x !== c);
+    const v = sjV(c), L = SJ.lay[c.s];
+    if (!L) SJ.lay[c.s] = { lo: v, hi: v };
+    else if (v > L.hi) L.hi = v; else L.lo = v;
+    const r = { ok: true, p, c };
+    const wasExtra = SJ.extra;
+    SJ.extra = false;
+    if (!P.hand.length) { r.win = true; sjEndManche(p); return r; }
+    // (finnois) après un Roi ou un As, une carte de plus (une seule fois)
+    if (SJ.fin && !wasExtra && (c.r === 'R' || c.r === 'A') && sjLegal(p).length) { SJ.extra = true; r.extra = true; return r; }
+    SJ.turn = sjNext(p);
+    return r;
+}
+// ne pas jouer : « lappu » (prendre une carte au joueur d'avant) ou passer ; après un Roi ou un As, s'arrêter là
+function sjPass(p) {
+    if (SJ.over || SJ.turn !== p) return { ok: false };
+    if (SJ.extra) { SJ.extra = false; SJ.turn = sjNext(p); return { ok: true, p, stop: true }; }
+    if (sjLegal(p).length) return { ok: false, why: 'peut' };                 // on doit jouer si on peut
+    const r = { ok: true, p };
+    if (SJ.fin) {
+        const q = sjPrev(p), H = SJ.players[q].hand;
+        if (H.length > 1) {
+            const k = Math.floor(Math.random() * H.length), c = H[k];
+            SJ.players[q].hand = H.filter((_, i) => i !== k);
+            SJ.players[p].hand.push(c); sjSort(SJ.players[p].hand);
+            r.lappu = q; r.card = c; SJ.lastTaken = { p, id: c.id };
+        } else r.lappu = q;
+    }
+    SJ.turn = sjNext(p);
+    return r;
+}
+function sjEndManche(w) {
+    const pts = SJ.players.map((P, i) => (i === w ? 0 : P.hand.reduce((t, c) => t + sjPts(c), 0)));
+    SJ.scores = SJ.scores.map((s, i) => s + pts[i]);
+    SJ.partieOver = SJ.scores.some(s => s >= SJ.target);
+    SJ.result = { winner: w, pts, hands: SJ.players.map(P => P.hand.slice()) };
+    SJ.history.push({ manche: SJ.manche, winner: w, pts, totals: SJ.scores.slice() });
+    SJ.over = true; SJ.gen++;
+    if (!(TEST && TEST.sjBots)) sjStat(st => { st.manches++; if (w === 0) st.gagnees++; if (SJ.partieOver) { st.parties++; if (SJ.scores[0] === Math.min(...SJ.scores)) st.partiesGagnees++; } });
+    sjSave();
+}
+
+// --- L'ordinateur : poser ce qui ouvre le chemin vers ses propres cartes, garder ce qui bloque les autres ---
+function sjAiScore(p, c) {
+    const H = SJ.players[p].hand, v = sjV(c), L = SJ.lay[c.s];
+    const mine = x => H.some(y => y.s === c.s && sjV(y) === x);
+    let own = 0, theirs = 0, gap = 0, first = 0;
+    const dirs = v === 7 ? [1, -1] : [L && v > L.hi ? 1 : -1];
+    for (const d of dirs) {
+        let g = 0, seen = false;
+        for (let x = v + d; x >= 1 && x <= 13; x += d) {
+            if (mine(x)) { own++; if (!seen) { first += 1 / (1 + g); seen = true; } } else { theirs++; if (!seen) g++; }
+        }
+        gap += g;
+    }
+    let s = own * 2.2 + first * 3 - theirs * 0.9 - (dirs.length === 2 ? 0.5 : 0);
+    if (SJ.fin && (c.r === 'R' || c.r === 'A')) s += 1.5;                    // on rejoue
+    s += sjPts(c) * 0.08;                                                    // les grosses cartes coûtent cher à la fin
+    return s + Math.random() * 0.2;
+}
+function sjAiChoice(p) {
+    const L = sjLegal(p);
+    if (!L.length) return null;
+    if (TEST && TEST.sjRandom && TEST.sjRandom[p]) return L[Math.floor(Math.random() * L.length)];   // (tests : un joueur au hasard)
+    const best = L.slice().sort((a, b) => sjAiScore(p, b) - sjAiScore(p, a))[0];
+    // après un Roi ou un As : on s'arrête si la carte de plus ouvrirait surtout le jeu des autres
+    if (SJ.extra && sjAiScore(p, best) < -1.5 && SJ.players[p].hand.length > 3) return null;
+    return best;
+}
+async function sjAiTurn() {
+    if (SJ.aiRunning || !SJ.active || SJ.over || sjIsHuman(SJ.turn)) return;
+    const p = SJ.turn, gen = SJ.gen;
+    SJ.aiRunning = SJ.busy = true;
+    sjRender();
+    try {
+        await sjWait(sjSpeed());
+        if (HALTED || !SJ.active || SJ.over || gen !== SJ.gen || SJ.turn !== p) return;
+        const c = sjAiChoice(p);
+        const r = c ? sjPlay(p, c.id) : sjPass(p);
+        if (TEST && TEST.check) TEST.check(SJ, r);
+        if (!r.ok) { SJ.errs.push(['coup refusé', p, c && c.id]); return; }
+        sjAfter(r);
+    } finally { SJ.aiRunning = false; SJ.busy = false; }
+}
+function sjStats() { return Object.assign({ manches: 0, gagnees: 0, parties: 0, partiesGagnees: 0 }, loadJSON('sjuan_stats', {})); }
+function sjStat(fn) { const s = sjStats(); fn(s); if (!(TEST && !TEST.sjSave)) saveJSON('sjuan_stats', s); }
+const SJ_SAVE = ['n', 'players', 'lay', 'turn', 'fin', 'extra', 'scores', 'target', 'manche', 'history', 'over', 'partieOver', 'result', 'dealer'];
+function sjSave() {
+    if (TEST && !TEST.sjSave) return;
+    const o = {}; for (const k of SJ_SAVE) o[k] = SJ[k];
+    saveJSON('sjuan_game', o);
+}
+// =====================================================================
+// RISTISEISKA : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function sjMsg(text, err = false) { const m = $('sj-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const sjShort = i => (i === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiSh(i, 'O' + i));
+const sjCanAct = () => SJ.active && !SJ.over && !SJ.busy && sjIsHuman(SJ.turn) && SJ.players.length > 0;
+
+function sjRender() {
+    if (!SJ.active || !SJ.players.length) return;
+    const P = SJ.players;
+    $('sj-stats').innerHTML = P.map((_, i) => `<span class="chip${SJ.turn === i && !SJ.over ? ' tchip' : ''}">${sjShort(i)} ${SJ.scores[i] || 0}</span>`).join('') + `<span class="chip">→ ${SJ.target}</span>`;
+    $('sj-opps').innerHTML = P.slice(1).map((Q, k) => { const i = k + 1, n = Q.hand.length;
+        return `<div class="ropp${SJ.turn === i && !SJ.over ? ' turn' : ''}"><b>${sjName(i)}</b><br>${n} carte${n > 1 ? 's' : ''}</div>`; }).join('');
+    // la table : une rangée par couleur, de l'As au Roi ; le 7 au milieu
+    const g = $('sj-grid');
+    const legal = sjCanAct() ? sjLegal(0) : [];
+    g.innerHTML = SJ_SUITS.map(s => {
+        const L = SJ.lay[s];
+        return `<div class="sjrow"><span class="sjsu ${RED[s] ? 'r' : ''}">${SYM[s]}</span>` + SJ_R.map((r, i) => {
+            const v = i + 1, on = L && v >= L.lo && v <= L.hi, next = legal.some(c => c.s === s && c.r === r);
+            return `<span class="sjc${on ? ' on' : ''}${v === 7 ? ' sept' : ''}${next ? ' nx' : ''}${on && RED[s] ? ' r' : ''}">${on || next ? r : v === 7 ? '7' : ''}</span>`;
+        }).join('') + '</div>';
+    }).join('');
+    const acts = $('sj-acts');
+    acts.innerHTML = '';
+    const can = sjCanAct();
+    const sel = SJ.sel && P[0].hand.find(c => c.id === SJ.sel);
+    if (can) {
+        if (sel) acts.insertAdjacentHTML('beforeend', `<button class="act go" data-sj="play">Poser ${sjArt(sel)}</button>`);
+        if (SJ.extra) acts.insertAdjacentHTML('beforeend', '<button class="act" data-sj="pass">Finir mon tour</button>');
+        else if (!legal.length) acts.insertAdjacentHTML('beforeend', `<button class="act go" data-sj="pass">${SJ.fin ? '« Lappu ! » (prendre une carte)' : 'Passer'}</button>`);
+    }
+    $('sj-hint').disabled = !can;
+    const h = $('sj-hand');
+    h.innerHTML = '';
+    const L = new Set(legal.map(c => c.id));
+    P[0].hand.forEach(c => h.appendChild(rmCardEl(c, [SJ.sel === c.id ? 'sel' : '', can && !L.has(c.id) ? 'no' : '', SJ.lastTaken && SJ.lastTaken.p === 0 && SJ.lastTaken.id === c.id ? 'newc' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = P[0].hand.length;
+    const step = n > 1 ? Math.min(cw + 4, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('sj-me');
+    me.className = 'pname t0' + (SJ.turn === 0 && !SJ.over ? ' turn' : '');
+    me.innerHTML = `${sjName(0)} · ${n} carte${n > 1 ? 's' : ''}`;
+}
+
+// --- Le déroulement ---
+function sjAfter(r) {
+    SJ.busy = SJ.aiRunning = false;
+    SJ.sel = null;
+    const t = r.p === 0;
+    let m;
+    if (r.c) {
+        m = `${sjSubj(r.p)} pose${t ? 's' : ''} ${sjArt(r.c)}.`;
+        if (r.win) m += ` ${t ? 'Tu n\'as' : 'Il n\'a'} plus de cartes !`;
+        else if (r.extra) m += ` ${r.c.r === 'R' ? 'Un Roi' : 'Un As'} : ${t ? 'tu peux' : 'il peut'} poser une carte de plus.`;
+    } else if (r.stop) m = `${sjSubj(r.p)} s'arrête${t ? 's' : ''} là.`;
+    else if (r.lappu !== undefined) m = `${sjSubj(r.p)} ne peu${t ? 'x' : 't'} pas jouer : « Lappu ! » — ${r.card ? `${t ? 'tu prends' : 'il prend'} une carte à ${r.lappu === 0 ? 'toi' : sjName(r.lappu)}${t ? ` (${sjArt(r.card)})` : r.lappu === 0 ? ` (${sjArt(r.card)})` : ''}` : `${r.lappu === 0 ? 'tu n\'as' : sjName(r.lappu) + ' n\'a'} plus qu'une carte, ${t ? 'tu ne prends' : 'il ne prend'} rien`}.`;
+    else m = `${sjSubj(r.p)} passe${t ? 's' : ''}.`;
+    SJ.log.push(m); if (SJ.log.length > 3) SJ.log.shift();
+    sjMsg(SJ.log.join('<br>'));
+    if (SJ.over) { sjRender(); setTimeout(sjShowResult, TEST && !TEST.realtime ? 0 : 900); return; }
+    sjSave(); sjRender();
+    sjContinue();
+}
+function sjContinue() {
+    if (!SJ.active || SJ.over) return;
+    if (!sjIsHuman(SJ.turn)) { setTimeout(sjAiTurn, 0); return; }
+    sjRender();
+    const L = sjLegal(0);
+    const t = SJ.extra ? 'Une carte de plus, si tu veux (sinon « Finir mon tour »).' : !sjStarted() ? 'Tu as le 7 de trèfle : pose-le pour commencer.'
+        : L.length ? 'À toi : pose une carte (en clair dans ta main ; sur la table, les cases jaunes).' : (SJ.fin ? 'Tu ne peux rien poser : dis « Lappu ! » et prends une carte au joueur d\'avant.' : 'Tu ne peux rien poser : passe.');
+    sjMsg(SJ.log.join('<br>') + (SJ.log.length ? '<br>' : '') + '<b>' + t + '</b>');
+}
+function sjShowResult() {
+    const R = SJ.result;
+    if (!R) return;
+    if (TEST && TEST.sjBots) {
+        hook('onSjuanManche', R, SJ);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) (SJ.partieOver ? sjNewPartie() : sjNewManche()); }, 0);
+        return;
+    }
+    const mini = c => `<span class="${RED[c.s] ? 'r' : ''}">${cname(c)}</span>`;
+    const rows = SJ.players.map((P, i) => `<tr><td>${sjName(i)}</td><td style="text-align:left">${R.hands[i].map(mini).join(' ') || '—'}</td><td>${R.pts[i] ? '+' + R.pts[i] : '0'}</td><td><b>${SJ.scores[i]}</b></td></tr>`).join('');
+    let next, buttons;
+    if (SJ.partieOver) {
+        const best = Math.min(...SJ.scores), w = SJ.scores.indexOf(best);
+        next = `<b>${w === 0 ? 'Tu gagnes la partie !' : sjName(w) + ' gagne la partie.'}</b> (quelqu'un a atteint ${SJ.target} points ; le plus petit total gagne)`;
+        buttons = [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    } else {
+        next = `La partie s'arrête quand quelqu'un atteint ${SJ.target} points ; le plus petit total gagne.`;
+        buttons = [{ label: 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
+    }
+    modal(`<div class="endgame"><div class="trophy">${R.winner === 0 ? '🏆' : '🃏'}</div><h3>${R.winner === 0 ? 'Tu as posé toutes tes cartes !' : sjName(R.winner) + ' a posé toutes ses cartes'}</h3>
+        <table class="sheet"><tr><th>Joueur</th><th style="text-align:left">Cartes restées</th><th>Points</th><th>Total</th></tr>${rows}</table>
+        <p style="font-size:12px;color:#777;margin:6px 0 0">As 1, 2 à 10 leur valeur, figures 10.</p><div class="next">${next}</div></div>`, buttons, 2).then(v => {
+        if (v === 'next') sjNewManche();
+        else if (v === 'new') sjNewPartie();
+        else { sjSave(); location.reload(); }
+    });
+}
+function sjNewPartie() {
+    // qui commence : la règle le dit (le 7 de trèfle) ; le premier donneur est tiré au sort (commun/tirage.js), puis la donne tourne
+    tirageAuSort(Object.assign(tirFr(SJ_R.slice(1).concat(['A'])), {
+        jeu: 'sjuan', n: SJ.n, nom: sjName, suivant: sjNext, regle: 'donne', premier: () => null, defaut: () => SJ.n - 1,
+        intro: 'Chacun tire une carte : la plus forte donne. (C\'est celui qui reçoit le 7 de trèfle qui commencera.)',
+    }), d => {
+        Object.assign(SJ, { scores: SJ.players.map(() => 0), history: [], manche: 0, partieOver: false, dealer: (d + SJ.n - 1) % SJ.n });
+        sjNewManche();
+    });
+}
+function sjNewManche(seed) {
+    SJ.gen++;
+    SJ.manche++;
+    SJ.dealer = sjNext(SJ.dealer);
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (SJ.deals = (SJ.deals || 0) + 1);
+    sjNewDeal(seed);
+    sjSave(); sjRender();
+    SJ.log = [`Donne ${SJ.manche} : ${SJ.dealer === 0 ? 'tu donnes' : sjName(SJ.dealer) + ' donne'} toutes les cartes ; ${SJ.turn === 0 ? 'tu as' : sjName(SJ.turn) + ' a'} le 7 de trèfle.`];
+    sjMsg(SJ.log[0]);
+    setTimeout(sjContinue, TEST && !TEST.realtime ? 0 : 700);
+}
+
+// --- Le joueur ---
+function sjSelect(id) {
+    if (!sjCanAct()) return;
+    const c = SJ.players[0].hand.find(x => x.id === id);
+    if (!c) return;
+    if (SJ.sel === id) { SJ.sel = null; sjRender(); return; }
+    if (!sjCanPlay(c)) { sjMsg(`${sjArt(c)[0].toUpperCase() + sjArt(c).slice(1)} ne va pas encore. ${sjWhyNot(c)}`, true); return; }
+    SJ.sel = id; sjRender();
+}
+function sjHumanPlay() {
+    if (!sjCanAct() || !SJ.sel) return;
+    const r = sjPlay(0, SJ.sel);
+    if (!r.ok) return;
+    if (TEST && TEST.check) TEST.check(SJ, r);
+    SJ.lastTaken = null;
+    sjAfter(r);
+}
+function sjHumanPass() {
+    if (!sjCanAct()) return;
+    const r = sjPass(0);
+    if (!r.ok) { sjMsg('Tu peux poser une carte : il faut jouer quand on peut.', true); return; }
+    if (TEST && TEST.check) TEST.check(SJ, r);
+    sjAfter(r);
+}
+function sjHint() {
+    if (!sjCanAct()) return;
+    const c = sjAiChoice(0);
+    if (!c) { hintBox(`<p>💡 ${SJ.extra ? 'Arrête-toi là : la carte de plus ouvrirait surtout le jeu des autres.' : SJ.fin ? 'Tu ne peux rien poser : « Lappu ! ».' : 'Tu ne peux rien poser : passe.'}</p>`); return; }
+    SJ.sel = c.id; sjRender();
+    const H = SJ.players[0].hand, after = H.filter(x => x.s === c.s && x.id !== c.id).length;
+    hintBox(`<p>💡 Pose <b>${sjArt(c)}</b>.</p><p>${after ? `Elle ouvre le chemin vers tes autres cartes de ${SUITNAME[c.s]}.` : 'Elle ouvre peu de cartes aux autres.'} Garde les cartes qui bloquent les autres (un 7, un 6 ou un 8) quand tu n'as rien derrière.</p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function sjStart(opts) {
+    SJ.active = true;
+    $('sjuan').hidden = false;
+    SJ.errs = [];
+    const sv = opts.resume ? loadJSON('sjuan_game', null) : null;
+    if (sv && sv.players) {
+        Object.assign(SJ, sv, { busy: false, aiRunning: false, sel: null, log: ['Partie reprise.'] });
+        sjRender();
+        if (SJ.over) { sjShowResult(); return; }
+        setTimeout(sjContinue, 400);
+        return;
+    }
+    SJ.n = Math.max(3, Math.min(5, (+opts.nai || 3) + 1));
+    SJ.fin = opts.fin !== false;
+    SJ.target = [50, 100].includes(+opts.target) ? +opts.target : 100;
+    SJ.players = Array.from({ length: SJ.n }, () => ({ hand: [] }));
+    SJ.scores = SJ.players.map(() => 0);
+    sjNewPartie();
+}
+async function sjMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les scores repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'stats') {
+        const s = sjStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques de la Ristiseiska</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr>
+            <tr><td>Donnes</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie, scores à 0 ?')) sjNewPartie(); }
+    else if (v === 'home') { sjSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function sjRulesHTML() {
+    return `<h3>Règles : Ristiseiska (Sjuan)</h3>${originHTML('sjuan')}
+    <h4>But</h4><p>Être le premier à poser toutes ses cartes. Les autres comptent celles qui leur restent (As 1, 2 à 10 leur valeur, figures 10) ; à <b>${SJ.target} points</b>, la partie s'arrête et le plus petit total gagne.</p>
+    <h4>Le jeu</h4><ul>
+        <li>52 cartes, toutes distribuées. Celui qui a le <b>7 de trèfle</b> (« risti seiska ») le pose pour commencer.</li>
+        <li>À ton tour, tu poses <b>une</b> carte : un <b>7</b> pour ouvrir sa couleur, ou la carte <b>qui suit</b>, vers le haut ou vers le bas, une carte de la même couleur déjà posée (6 ou 8 à côté du 7, puis 5 ou 9, etc., jusqu'à l'As et au Roi).</li>
+        <li>On <b>doit</b> poser une carte si on peut.</li>
+        ${SJ.fin ? `<li>Si tu ne peux pas : dis « <b>Lappu !</b> » et prends une carte (au hasard) au joueur d'avant toi. On ne prend rien à quelqu'un qui n'a plus qu'une carte.</li>
+        <li>Règle finnoise : le <b>8</b> d'une couleur seulement quand son <b>6</b> est posé, et le <b>5</b> seulement quand son <b>8</b> est posé.</li>
+        <li>Après un <b>Roi</b> ou un <b>As</b>, tu peux poser une carte de plus.</li>` : '<li>Si tu ne peux pas, tu passes ton tour.</li>'}</ul>
+    <h4>D'où viennent ces règles</h4><p>Le jeu est de la famille du « Domino » (Sevens, Fan Tan, Parliament), décrite par Pagat. La Ristiseiska finlandaise commence au 7 de trèfle et ajoute le « lappu » ; ses règles écrites varient (on y parle aussi de « couvrir » une couleur avec le 2 ou le Roi) : on garde ici le plus courant.</p>
+    <h4>Sur cet écran</h4><ul><li>La table montre une rangée par couleur, de l'As (à gauche) au Roi ; les cases jaunes sont les cartes que tu peux poser.</li>
+        <li>Touche une carte pour la choisir, puis « Poser » ; touche-la encore pour la remettre. Une carte prise au joueur d'avant est entourée de bleu.</li></ul>
+    <h4>Conseils</h4><ul><li>Pose d'abord ce qui mène vers tes propres cartes.</li><li>Garde un 7, un 6 ou un 8 quand tu n'as rien derrière : il bloque toute la couleur pour les autres.</li><li>Les figures coûtent 10 points si quelqu'un finit avant toi.</li></ul>`;
+}
+$('sj-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) sjSelect(el.dataset.id); });
+$('sj-acts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.sj === 'play') sjHumanPlay(); else if (b.dataset.sj === 'pass') sjHumanPass(); });
+$('sj-hint').addEventListener('click', sjHint);
+$('sj-rules').addEventListener('click', () => showHelp(sjRulesHTML()));
+$('sj-menu').addEventListener('click', sjMenu);
+window.addEventListener('resize', () => { if (SJ.active) sjRender(); });
+document.addEventListener('visibilitychange', () => { if (SJ.active) sjSave(); });
+window.sjuan = { SJ, sjPlay, sjPass, sjLegal, sjCanPlay, sjAiChoice, sjRender, sjSelect, sjHumanPlay, sjHumanPass, sjNewDeal };
+// Ristiseiska (Sjuan) : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'sjuan',
+    pays: 'Finlande Suède',
+    nom: 'Ristiseiska',
+    nomOrigine: 'Sjuan',
+    famille: 'defausse',
+    sous: '3 à 5 joueurs',
+    desc: 'Le « Domino » des familles nordiques : le 7 de trèfle commence, on pose les cartes à la suite des 7, et on garde celles qui bloquent les autres. Qui ne peut pas jouer dit « Lappu ! » et prend une carte à son voisin.',
+    origine: `Jeu de la famille du « Domino » (Sevens, Fan Tan, Parliament), très joué en Finlande (Ristiseiska, « le sept de trèfle ») et en Suède (Sjuan, « le sept »). Règles de la famille d'après Pagat ; règles finnoises (lappu, le 8 après le 6, la carte de plus après un Roi ou un As) d'après Wikipédia.`,
+    actif: () => SJ.active,
+    enregistrer: () => sjSave(),
+    partie: () => { const s = loadJSON('sjuan_game', null); return s && s.players && !(s.over && s.partieOver) ? s : null; },
+    reprise: s => `Reprendre la Ristiseiska · donne ${s.manche} · ${s.scores.map((x, i) => (i ? 'O' + i : 'Toi') + ' ' + x).join(' – ')}`,
+    enregistree: s => `Ristiseiska enregistrée : donne ${s.manche}, ${s.scores.map((x, i) => (i ? 'O' + i : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
+    reprendre: () => sjStart({ resume: true }),
+    ordis: o => o.sjN,
+    reglages: [{
+        lignes: [
+            { titre: 'Ristiseiska : adversaires', cle: 'sjN', choix: [[2, '2 ordis'], [3, '3 ordis'], [4, '4 ordis']], defaut: 3 },
+            TON_NOM,
+            { titre: 'Les règles', cle: 'sjFin', choix: [[true, 'Finnoises (lappu, 8 après 6, As et Roi)'], [false, 'Simples (on passe)']], defaut: true },
+            { titre: 'Fin de la partie à', cle: 'sjBut', choix: [[100, '100 points'], [50, '50 points']], defaut: 100 },
+            VITESSE,
+        ],
+        texte: o => `52 cartes, toutes distribuées. Le 7 de trèfle commence ; on pose les 7 et les cartes qui suivent. ` +
+            (o.sjFin ? 'Qui ne peut pas jouer prend une carte à son voisin (« Lappu ! ») ; le 8 attend le 6 ; après un Roi ou un As, une carte de plus. ' : 'Qui ne peut pas jouer passe. ') +
+            `Les autres comptent leurs cartes ; à ${o.sjBut} points, le plus petit total gagne.` + resultatsHTML(sjStats(), 'donne'),
+    }],
+    lancer: o => sjStart({ nai: o.sjN, fin: o.sjFin, target: o.sjBut }),
+    regles: o => avecTemp(SJ, { fin: o.sjFin, target: o.sjBut }, sjRulesHTML),
+    test: T => sjStart({ nai: T.n || 3, fin: T.fin, target: T.target || 100 }),
 });
 // =====================================================================
 // DOU DIZHU (斗地主, Chine) — « combattre le propriétaire ». Règles de Pagat (pagat.com/climbing/doudizhu.html), à 3.
