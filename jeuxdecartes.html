@@ -725,6 +725,50 @@
     .pkhc { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; }
     .box .pkhands .sfr, .box .trick-line .sfr, .box .pkres .sfr { color: #d32f2f; }
     .pkres { text-align: left; font-size: 13px; line-height: 1.45; margin: 6px 0 0; color: #444; }
+    /* ===================== EUCHRE ===================== */
+    #euchre { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #euchre[hidden] { display: none; }
+    #euchre .chip.tchip { background: #ffd54f; color: #222; }
+    #eu-stats { height: 46px; overflow: hidden; align-content: center; }
+    #eu-stats .chip { font-size: 12px; padding: 2px 7px; }
+    #eu-top { display: flex; justify-content: center; padding: 4px 8px 0; flex-shrink: 0; height: 74px; box-sizing: border-box; }
+    #eu-top .ropp { max-width: 220px; flex: 0 1 220px; }
+    #euchre .ropp { font-size: 12px; line-height: 1.3; }
+    #eu-info { text-align: center; font-size: 13px; padding: 3px 8px 0; flex-shrink: 0; line-height: 1.35; height: 52px; box-sizing: border-box; }
+    #eu-info b.big { font-size: 16px; color: #ffd54f; }
+    #eu-info .su, #eu-msg .su, #eu-acts .su { width: 1em; height: 1em; vertical-align: -2px; }
+    .eutag { display: inline-block; background: #ffd54f; color: #222; border-radius: 6px; padding: 0 5px; font-size: 11px; font-weight: 700; margin-top: 2px; }
+    .eutag.def { background: #90caf9; } .eutag.out { background: rgba(255,255,255,0.25); color: inherit; }
+    .eubub { display: inline-block; background: #fff; color: #222; border-radius: 8px; padding: 1px 6px; font-size: 11.5px; margin-top: 3px; font-weight: 600; }
+    #eu-mid { flex: 1; min-height: 0; display: flex; align-items: center; gap: 6px; padding: 6px; }
+    #eu-mid .sqside { width: 84px; flex-shrink: 0; }
+    #eu-center { flex: 1; min-width: 0; max-height: 100%; display: flex; align-items: center; justify-content: center; }
+    #eu-trick { display: grid; grid-template-columns: auto auto auto; grid-template-areas: ". s2 ." "s1 . s3" ". s0 ."; justify-content: center; align-content: center; gap: 0 8px; }
+    #eu-trick .eus2 { grid-area: s2; } #eu-trick .eus1 { grid-area: s1; } #eu-trick .eus3 { grid-area: s3; } #eu-trick .eus0 { grid-area: s0; }
+    #eu-trick .eus1, #eu-trick .eus3 { margin: calc(var(--th) * -0.3) 0; }
+    #eu-trick .skslot.sleep .card { opacity: .25; }
+    .euup { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; text-align: center; }
+    .euup .row { display: flex; gap: 6px; align-items: flex-end; }
+    .euup .card { width: var(--tw); height: var(--th); --w: var(--tw); }
+    .euup .kit .card { width: calc(var(--tw) * .7); height: calc(var(--th) * .7); }
+    .euup .kit .card + .card { margin-left: calc(var(--tw) * -0.5); }
+    .euup .kit { display: flex; }
+    #euchre .card.eutr { background: linear-gradient(#fffdf3, #ffe9a6); border-color: #e0a800; }
+    #euchre .card .eujn { position: absolute; bottom: 2px; right: 2px; background: #e0a800; color: #fff; border-radius: 6px; padding: 0 3px; font-size: calc(var(--w, var(--cw)) * 0.2);
+        line-height: 1.2; font-weight: 900; box-shadow: 0 1px 2px rgba(0,0,0,0.3); z-index: 1; }
+    #euchre .card .eujn.bow { background: #c62828; }
+    #eu-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; box-sizing: border-box; }
+    #eu-msg.err { color: #ffe082; }
+    #eu-acts { display: flex; justify-content: center; gap: 5px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; flex-wrap: nowrap; }
+    #eu-acts .act { padding: 5px 9px; font-size: 13px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; white-space: normal; }
+    #eu-acts .act small { display: block; font-size: 10.5px; font-weight: 400; opacity: .8; }
+    #eu-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; }
+    #eu-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 32px); }
+    #eu-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #eu-hand .card.newc { box-shadow: 0 0 0 3px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
+    #eu-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); z-index: 2; }
+    #eu-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    .eures td, .eures th { text-align: center; } .eures td:first-child { text-align: left; }
     /* ===================== DAME DE PIQUE (HEARTS) ===================== */
     #hearts { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #hearts[hidden] { display: none; }
@@ -1696,6 +1740,106 @@
     .chleft { font-size: 12.5px; color: #444; text-align: left; line-height: 1.4; margin: 6px 0 3px; }
     .sheet.chsheet td, .sheet.chsheet th { font-size: 12px; padding: 2px 4px; }
     @media (min-width: 700px) and (min-height: 760px) { #chinchon { --cw: 64px; --tw: 66px; --th: 96px; } }
+    /* ===================== GIN RAMI ===================== */
+    #gin { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #gin[hidden] { display: none; }
+    #gi-stats { height: 46px; overflow: hidden; align-content: center; }
+    #gi-stats .chip { font-size: 12px; padding: 2px 7px; }
+    #gi-opp { display: flex; justify-content: center; padding: 6px 8px 0; flex-shrink: 0; height: 70px; box-sizing: border-box; }
+    #gi-opp .ropp { max-width: 240px; flex: 0 1 240px; font-size: 12px; }
+    #gi-info { text-align: center; font-size: 13px; padding: 4px 10px 0; flex-shrink: 0; line-height: 1.4; height: 50px; box-sizing: border-box; }
+    #gi-info b.big { color: #ffd54f; font-size: 16px; }
+    #gi-info .su, #gi-msg .su { width: 1em; height: 1em; vertical-align: -2px; }
+    #gi-center { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 28px; }
+    #gin .rpile .card, #gin .gidisc .card { width: var(--tw); height: var(--th); --w: var(--tw); }
+    .gidisc { position: relative; display: flex; align-items: flex-end; }
+    .gidisc .lbl { position: absolute; top: -15px; left: 0; right: 0; text-align: center; font-size: 10.5px; white-space: nowrap; }
+    .gidisc .card.old { margin-right: calc(var(--tw) * -0.72); filter: brightness(.82); }
+    .gidisc .card.top { box-shadow: 0 0 0 2px #ffd54f, 0 2px 6px rgba(0,0,0,0.35); }
+    #gin .rpile.go .card, .gidisc.go .card.top { cursor: pointer; }
+    #gi-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; box-sizing: border-box; }
+    #gi-msg.err { color: #ffe082; }
+    #gi-acts { display: flex; justify-content: center; gap: 5px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; flex-wrap: nowrap; }
+    #gi-acts .act { padding: 5px 9px; font-size: 13px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; white-space: normal; }
+    #gi-acts .act small { display: block; font-size: 10.5px; font-weight: 400; opacity: .8; }
+    #gi-acts .act.gin { background: #ffd54f; color: #222; font-weight: 800; }
+    #gi-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; }
+    #gi-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 32px); }
+    #gi-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #gi-hand .card.m0 { box-shadow: inset 0 -5px 0 #43a047, 0 1px 3px rgba(0,0,0,0.35); }
+    #gi-hand .card.m1 { box-shadow: inset 0 -5px 0 #1e88e5, 0 1px 3px rgba(0,0,0,0.35); }
+    #gi-hand .card.m2 { box-shadow: inset 0 -5px 0 #8e24aa, 0 1px 3px rgba(0,0,0,0.35); }
+    #gi-hand .card.newc { box-shadow: 0 0 0 3px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
+    #gi-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); z-index: 2; }
+    #gi-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    #gi-hand .card { touch-action: none; }
+    #gi-hand .card.aside { border-bottom: 3px solid #ffe082; }
+    #gi-hand .giaside-lbl { position: absolute; top: -15px; left: 0; font-size: 10px; font-weight: 800; color: #ffe082; white-space: nowrap; pointer-events: none; }
+    #gi-hand .card.dragging { transition: none; box-shadow: 0 8px 18px rgba(0,0,0,0.55); }
+    #gi-center { position: relative; }
+    #gi-center .gisort { position: absolute; left: 8px; bottom: 6px; font-size: 12px; padding: 4px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.55); background: rgba(0,0,0,0.22); color: #fff; }
+    #gi-acts .act.alt { background: rgba(255,255,255,0.18); color: #fff; }
+    .gires .zone { margin: 6px 0; text-align: left; }
+    .gires .zone > b { display: block; font-size: 13px; margin-bottom: 2px; }
+    .gicards { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; }
+    .gicards .grp { display: flex; }
+    .gicards .card { --w: 34px; width: 34px; height: 50px; }
+    .gicards .grp .card + .card { margin-left: -14px; }
+    .gicards .card.laid { box-shadow: 0 0 0 2px #1e88e5; }
+    .gicards .dead { opacity: .9; }
+    .gicards .dead .card { filter: grayscale(.2); }
+    .gires .lbl2 { font-size: 11px; color: #666; }
+    /* ===================== CRIBBAGE ===================== */
+    #cribbage { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #cribbage[hidden] { display: none; }
+    #cb-stats { height: 46px; overflow: hidden; align-content: center; }
+    #cb-stats .chip { font-size: 12px; padding: 2px 7px; }
+    /* la planche : deux pistes, la cheville de devant et celle de derrière */
+    #cb-board { flex-shrink: 0; padding: 6px 12px 2px; height: 58px; box-sizing: border-box; }
+    .cbtrack { position: relative; height: 18px; margin: 3px 0 5px 60px; background: linear-gradient(#8d6e63, #6d4c41); border-radius: 9px; box-shadow: inset 0 1px 3px rgba(0,0,0,.5); }
+    .cbtrack .nm { position: absolute; left: -60px; top: 1px; width: 50px; font-size: 11px; text-align: right; white-space: nowrap; overflow: hidden; }
+    .cbtrack .hole { position: absolute; top: 7px; width: 3px; height: 3px; border-radius: 50%; background: rgba(0,0,0,.45); }
+    .cbtrack .tick { position: absolute; top: 2px; bottom: 2px; width: 1px; background: rgba(255,255,255,.35); }
+    .cbtrack .tick.sk { background: #ffcc80; width: 2px; }
+    .cbtrack .peg { position: absolute; top: 2px; width: 10px; height: 14px; margin-left: -5px; border-radius: 5px 5px 3px 3px; box-shadow: 0 1px 2px rgba(0,0,0,.6); transition: left .5s; }
+    .cbtrack.t0 .peg { background: #ffd54f; } .cbtrack.t1 .peg { background: #e57373; }
+    .cbtrack .peg.back { opacity: .45; }
+    .cbtrack .sc { position: absolute; right: 4px; top: 1px; font-size: 11px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px #000; }
+    #cb-opp { display: flex; justify-content: center; padding: 2px 8px 0; flex-shrink: 0; height: 62px; box-sizing: border-box; }
+    #cb-opp .ropp { max-width: 240px; flex: 0 1 240px; font-size: 12px; }
+    #cb-center { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 6px; }
+    #cribbage .rpile .card, .cbseq .card, .cbstart .card { width: var(--tw); height: var(--th); --w: var(--tw); }
+    .cbstart { position: relative; text-align: center; font-size: 10.5px; }
+    .cbstart .lbl { margin-bottom: 2px; white-space: nowrap; }
+    .cbmid { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 130px; }
+    .cbtot { font-size: 13px; } .cbtot b { font-size: 26px; color: #ffd54f; }
+    .cbseq { display: flex; min-height: var(--th); }
+    .cbseq.fini .card { filter: brightness(0.72); }
+    .cbtot.cbfini { font-size: 12px; line-height: 1.25; } .cbtot.cbfini b { font-size: 20px; } .cbtot.cbfini small { font-size: 11px; opacity: .85; }
+    .cbseq .card + .card { margin-left: calc(var(--tw) * -0.55); }
+    .cbseq .card.o1 { transform: translateY(-6px); } .cbseq .card.o0 { transform: translateY(6px); }
+    .cbseq .card.rvide { background: transparent; border: 2px dashed rgba(255,255,255,0.3); box-shadow: none; }
+    .cbcrib .card { width: calc(var(--tw) * .8); height: calc(var(--th) * .8); }
+    .cbcrib .stack { display: flex; } .cbcrib .stack .card + .card { margin-left: calc(var(--tw) * -0.62); }
+    #cb-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; box-sizing: border-box; }
+    #cb-msg.err { color: #ffe082; }
+    #cb-msg .su { width: 1em; height: 1em; vertical-align: -2px; }
+    #cb-acts { display: flex; justify-content: center; gap: 5px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; flex-wrap: nowrap; }
+    #cb-acts .act { padding: 5px 10px; font-size: 13px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; white-space: normal; }
+    #cb-acts .act small { display: block; font-size: 10.5px; font-weight: 400; opacity: .8; }
+    #cb-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; }
+    #cb-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 32px); }
+    #cb-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #cb-hand .card + .card { margin-left: 4px; }
+    #cb-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); z-index: 2; }
+    #cb-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    .cbshow .zone { text-align: left; margin: 8px 0; }
+    .cbshow .zone > b { display: block; font-size: 13.5px; }
+    .cbshow .cards { display: flex; gap: 3px; margin: 3px 0; }
+    .cbshow .cards .card { --w: 36px; width: 36px; height: 52px; }
+    .cbshow .cards .card.st { box-shadow: 0 0 0 2px #ffb300; }
+    .cbshow ul { margin: 2px 0 0 18px; padding: 0; font-size: 12.5px; line-height: 1.4; }
+    .cbshow .su { width: 1em; height: 1em; vertical-align: -2px; }
     /* ===================== DURAK ===================== */
     #durak { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --dw: 50px; --dh: 72px; }
     #durak[hidden] { display: none; }
@@ -2519,6 +2663,22 @@
     <span id="pk-me" class="pname t0"></span>
     <div id="pk-hand"></div>
 </div>
+<div id="euchre" hidden>
+    <header>
+        <button class="top-btn" id="eu-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Euchre</span>
+        <div id="eu-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="eu-hint" title="Indice">💡</button>
+        <button class="top-btn" id="eu-rules" title="Règles">?</button>
+    </header>
+    <div id="eu-top"></div>
+    <div id="eu-info"></div>
+    <div id="eu-mid"><div id="eu-left" class="sqside"></div><div id="eu-center"></div><div id="eu-right" class="sqside"></div></div>
+    <div id="eu-msg"></div>
+    <div id="eu-acts"></div>
+    <span id="eu-me" class="pname t0"></span>
+    <div id="eu-hand"></div>
+</div>
 <div id="hearts" hidden>
     <header>
         <button class="top-btn" id="ht-menu" title="Menu : feuille de marque, donne précédente, écran de départ">☰</button>
@@ -2771,6 +2931,38 @@
     <div id="ch-acts"></div>
     <span id="ch-me" class="pname t0"></span>
     <div id="ch-hand"></div>
+</div>
+<div id="gin" hidden>
+    <header>
+        <button class="top-btn" id="gi-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Gin Rami</span>
+        <div id="gi-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="gi-hint" title="Indice">💡</button>
+        <button class="top-btn" id="gi-rules" title="Règles">?</button>
+    </header>
+    <div id="gi-opp"></div>
+    <div id="gi-info"></div>
+    <div id="gi-center"></div>
+    <div id="gi-msg"></div>
+    <div id="gi-acts"></div>
+    <span id="gi-me" class="pname t0"></span>
+    <div id="gi-hand"></div>
+</div>
+<div id="cribbage" hidden>
+    <header>
+        <button class="top-btn" id="cb-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Cribbage</span>
+        <div id="cb-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="cb-hint" title="Indice">💡</button>
+        <button class="top-btn" id="cb-rules" title="Règles">?</button>
+    </header>
+    <div id="cb-board"></div>
+    <div id="cb-opp"></div>
+    <div id="cb-center"></div>
+    <div id="cb-msg"></div>
+    <div id="cb-acts"></div>
+    <span id="cb-me" class="pname t0"></span>
+    <div id="cb-hand"></div>
 </div>
 <div id="durak" hidden>
     <header>
@@ -3028,7 +3220,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.14';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.18';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -9517,6 +9709,715 @@ declareJeu({
     lancer: o => pkStart({ but: o.pkBut, nil: o.pkNil, perte200: o.pkPerte }),
     regles: o => avecTemp(PK, { but: o.pkBut, nilOk: o.pkNil, perte200: o.pkPerte }, pkRulesHTML),
     test: T => pkStart({ but: T.but || 500, nil: T.nil !== false, perte200: !!T.perte200 }),
+});
+// =====================================================================
+// EUCHRE (États-Unis, Canada) — règles de Pagat (pagat.com/euchre/euchre.html, version nord-américaine),
+// complétées par BoardGameArena (le barème du « going alone », les options).
+// 4 joueurs, en équipes (toi et l'Ordi 2 en face). 24 cartes : As, Roi, Dame, Valet, 10, 9.
+// Atout : le Valet de l'atout (« Right Bower »), l'autre Valet de même couleur (« Left Bower », qui devient un atout),
+// puis As, Roi, Dame, 10, 9. 5 cartes chacun ; on retourne la carte du dessus des 4 qui restent.
+// 1er tour, à partir de la gauche du donneur : « pass », ou « order up » (sa couleur devient l'atout, le donneur la prend et écarte).
+// 2e tour : on peut nommer une autre couleur. Le preneur peut jouer seul (« going alone »), son partenaire ne joue pas.
+// On fournit à la couleur demandée (le Left Bower est un atout). Marque : 3 ou 4 plis 1 point, les 5 plis (« march ») 2,
+// seul les 5 plis 4 ; moins de 3 plis (« euchred ») : 2 points à la défense (4 à un défenseur seul). La partie se joue en 10 points.
+// =====================================================================
+const EU = {
+    active: false, S: null, dealer: 0, scores: [0, 0], target: 10, history: [], over: false, manche: 0,
+    busy: false, aiRunning: false, gen: 0, sel: null, log: [], errs: [], newIds: [], result: null,
+    stick: false, canada: false, defAlone: false,
+};
+const EU_SAME = { H: 'D', D: 'H', S: 'C', C: 'S' };
+const EU_PL = ['9', '10', 'V', 'D', 'R', 'A'];
+const EU_TRO = ['9', '10', 'D', 'R', 'A'];                                    // l'atout, sans les Valets
+const EU_ALL = (() => { const a = []; for (const s of ['C', 'S', 'H', 'D']) for (const r of ['A', 'R', 'D', 'V', '10', '9']) a.push({ r, s, id: r + s }); return a; })();
+const euES = (c, t) => (t && c.r === 'V' && c.s === EU_SAME[t] ? t : c.s);   // la couleur « vraie » (le Left Bower est un atout)
+const euIsT = (c, t) => !!t && euES(c, t) === t;
+const euPow = (c, t) => {
+    if (euIsT(c, t)) return c.r === 'V' ? (c.s === t ? 107 : 106) : 100 + EU_TRO.indexOf(c.r);
+    return EU_PL.indexOf(c.r);
+};
+const euTeam = p => p % 2;
+const euName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const euSubj = p => (p === 0 ? 'Tu' : euName(p));
+const euIsHuman = p => p === 0 && !(TEST && TEST.euBots);
+const euSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const euWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+function euSort(H, t) {
+    const ord = ['S', 'H', 'C', 'D'];
+    const k = c => (euIsT(c, t) ? -200 - euPow(c, t) : ord.indexOf(c.s) * 20 - EU_PL.indexOf(c.r));
+    return H.sort((a, b) => k(a) - k(b));
+}
+
+// ================= La donne (l'état S sert aussi aux parties imaginées) =================
+function euNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = EU_ALL.map(c => ({ ...c }));
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const d = EU.dealer, hands = [[], [], [], []];
+    for (const k of [3, 2]) for (let i = 1; i <= 4; i++) { const q = (d + i) % 4, n = (i % 2 === 1) === (k === 3) ? 3 : 2; for (let j = 0; j < n; j++) hands[q].push(deck.pop()); }   // 3-2 puis 2-3
+    hands.forEach(H => euSort(H, null));
+    const up = deck.pop();
+    EU.S = {
+        phase: 'bid1', hands, up, kitty: deck, disc: null, down: false, bid: { i: 0, said: {} }, trump: null, maker: -1, alone: -1, defAlone: -1,
+        out: [false, false, false, false], trick: [], played: [], voids: [{}, {}, {}, {}], tr: [0, 0, 0, 0], nTr: 0, leader: (d + 1) % 4, turn: (d + 1) % 4, done: false, last: null,
+    };
+    EU.sel = null; EU.newIds = []; EU.result = null;
+}
+const euBidOrder = () => [1, 2, 3, 4].map(k => (EU.dealer + k) % 4);
+const euBidder = () => { const S = EU.S; return S && (S.phase === 'bid1' || S.phase === 'bid2') ? euBidOrder()[S.bid.i] : null; };
+const euActive = (S, p) => !S.out[p];
+function euNextP(S, p) { let q = p; for (let i = 0; i < 4; i++) { q = (q + 1) % 4; if (!S.out[q]) return q; } return p; }
+const euNAct = S => S.out.filter(x => !x).length;
+function euLegal(S, p) {
+    const H = S.hands[p];
+    if (!S.trick.length) return H.slice();
+    const led = euES(S.trick[0].c, S.trump), f = H.filter(c => euES(c, S.trump) === led);
+    return f.length ? f : H.slice();
+}
+function euWinner(T, t) {
+    let w = T[0];
+    const led = euES(T[0].c, t);
+    for (const x of T.slice(1)) {
+        const a = euIsT(x.c, t), b = euIsT(w.c, t);
+        if (a && !b) w = x;
+        else if (a === b && (a || euES(x.c, t) === led) && euPow(x.c, t) > euPow(w.c, t)) w = x;
+    }
+    return w.p;
+}
+function euStep(S, p, c) {
+    S.hands[p] = S.hands[p].filter(x => x.id !== c.id);
+    if (S.trick.length && euES(c, S.trump) !== euES(S.trick[0].c, S.trump)) S.voids[p][euES(S.trick[0].c, S.trump)] = true;
+    S.trick.push({ p, c }); S.played.push(c.id);
+    if (S.trick.length < euNAct(S)) { S.turn = euNextP(S, p); return null; }
+    const w = euWinner(S.trick, S.trump);
+    S.tr[w]++; S.nTr++;
+    S.last = S.trick; S.trick = []; S.leader = w; S.turn = w;
+    if (S.nTr === 5) S.done = true;
+    return { w };
+}
+// le résultat d'une donne : les points de chaque équipe
+function euOutcome(S) {
+    const mk = euTeam(S.maker), m = S.tr[mk] + S.tr[mk + 2], pts = [0, 0];
+    let kind;
+    if (m >= 3) { kind = m === 5 ? (S.alone >= 0 ? 'seul5' : 'march') : (S.alone >= 0 ? 'seul' : 'fait'); pts[mk] = m === 5 ? (S.alone >= 0 ? 4 : 2) : 1; }
+    else { kind = S.defAlone >= 0 ? 'euchreSeul' : 'euchre'; pts[1 - mk] = S.defAlone >= 0 ? 4 : 2; }
+    return { kind, pts, m };
+}
+// le premier à jouer : à gauche du donneur, ou à gauche du joueur seul ; deux joueurs seuls : le défenseur
+function euFirstLeader(S) {
+    if (S.alone >= 0 && S.defAlone >= 0) return S.defAlone;
+    if (S.alone >= 0) return (S.alone + 1) % 4;
+    if (S.defAlone >= 0) return (S.defAlone + 1) % 4;
+    let q = (EU.dealer + 1) % 4; while (S.out[q]) q = (q + 1) % 4; return q;
+}
+
+// ================= Les annonces =================
+// b : 'pass' ; 1er tour 'order' ; 2e tour une couleur 'C' 'S' 'H' 'D'
+function euBid(p, b) {
+    const S = EU.S;
+    if (!S || euBidder() !== p) return { ok: false };
+    const r = { ok: true, p, b, round: S.phase === 'bid1' ? 1 : 2 };
+    if (b === 'pass') {
+        if (S.phase === 'bid2' && EU.stick && p === EU.dealer) return { ok: false };     // le donneur « coincé » doit nommer
+        S.bid.said[p] = 'pass';
+        S.bid.i++;
+        if (S.bid.i < 4) return r;
+        if (S.phase === 'bid1') { S.phase = 'bid2'; S.down = true; S.bid = { i: 0, said: {} }; r.down = true; return r; }
+        r.redeal = true; S.phase = 'end'; EU.result = { redeal: true }; EU.gen++; euSave();          // tout le monde passe deux fois : on redonne
+        return r;
+    }
+    if (S.phase === 'bid1' && b !== 'order') return { ok: false };
+    if (S.phase === 'bid2' && (!['C', 'S', 'H', 'D'].includes(b) || b === S.up.s)) return { ok: false };
+    S.bid.said[p] = b;
+    S.trump = S.phase === 'bid1' ? S.up.s : b;
+    S.maker = p; S.round = r.round;
+    S.hands.forEach(H => euSort(H, S.trump));
+    // la règle canadienne : le partenaire du donneur qui fait « order up » joue seul
+    if (EU.canada && r.round === 1 && p === (EU.dealer + 2) % 4) { euSetAlone(p, true); r.forced = true; }
+    else S.phase = 'alone';
+    return r;
+}
+function euSetAlone(p, alone) {
+    const S = EU.S;
+    if (alone) { S.alone = p; S.out[(p + 2) % 4] = true; }
+    S.phase = EU.defAlone ? 'defalone' : 'pickup';
+    S.dq = 0;
+    if (S.phase === 'pickup') euPickup();
+}
+function euAlone(p, alone) {
+    const S = EU.S;
+    if (!S || S.phase !== 'alone' || S.maker !== p) return { ok: false };
+    euSetAlone(p, !!alone);
+    return { ok: true, p, alone: !!alone };
+}
+// la défense seule (si permise) : les deux défenseurs sont consultés, à partir de la gauche du preneur
+const euDefender = () => { const S = EU.S; return S && S.phase === 'defalone' ? [(S.maker + 1) % 4, (S.maker + 3) % 4][S.dq] : null; };
+function euDefAlone(p, alone) {
+    const S = EU.S;
+    if (!S || S.phase !== 'defalone' || euDefender() !== p) return { ok: false };
+    if (alone) { S.defAlone = p; S.out[(p + 2) % 4] = true; }
+    else S.dq++;
+    if (alone || S.dq >= 2) { S.phase = 'pickup'; euPickup(); }
+    return { ok: true, p, defAlone: !!alone };
+}
+// le donneur prend la carte retournée (1er tour) et écarte une carte, sauf s'il ne joue pas
+function euPickup() {
+    const S = EU.S, d = EU.dealer;
+    if (S.round === 1 && !S.out[d]) { S.hands[d].push(S.up); euSort(S.hands[d], S.trump); S.phase = 'disc'; S.turn = d; if (d === 0) EU.newIds = [S.up.id]; S.picked = true; return; }
+    euStartPlay();
+}
+function euDiscard(p, id) {
+    const S = EU.S;
+    if (!S || S.phase !== 'disc' || p !== EU.dealer) return { ok: false };
+    const c = S.hands[p].find(x => x.id === id);
+    if (!c) return { ok: false };
+    S.hands[p] = S.hands[p].filter(x => x !== c); S.disc = c;
+    EU.newIds = [];
+    euStartPlay();
+    return { ok: true, p, disc: c };
+}
+function euStartPlay() { const S = EU.S; S.phase = 'play'; S.leader = S.turn = euFirstLeader(S); }
+function euPlay(p, id) {
+    const S = EU.S;
+    if (!S || S.phase !== 'play' || S.done || S.turn !== p) return { ok: false };
+    const c = euLegal(S, p).find(x => x.id === id);
+    if (!c) return { ok: false };
+    if (p === 0) EU.newIds = [];
+    const r = euStep(S, p, c) || {};
+    Object.assign(r, { ok: true, p, c, trickDone: r.w !== undefined });
+    if (S.done) { r.fin = true; euEndDeal(); }
+    return r;
+}
+function euEndDeal() {
+    const S = EU.S, o = euOutcome(S);
+    EU.scores[0] += o.pts[0]; EU.scores[1] += o.pts[1];
+    S.phase = 'end';
+    EU.result = { o, maker: S.maker, trump: S.trump, alone: S.alone, defAlone: S.defAlone, tr: S.tr.slice(), up: S.up, disc: S.disc, round: S.round };
+    EU.history.push({ manche: EU.manche, maker: S.maker, trump: S.trump, alone: S.alone, pts: o.pts.slice(), kind: o.kind });
+    EU.over = EU.scores.some(x => x >= EU.target);
+    EU.gen++;
+    if (!(TEST && TEST.euBots)) euStat(st => {
+        st.donnes++;
+        if (euTeam(S.maker) === 0) { st.prises++; if (o.pts[0] > 0) st.faites++; }
+        if (S.maker === 0 && S.alone === 0) { st.seul++; if (o.kind === 'seul5') st.seul5++; }
+        if (EU.over) { st.parties++; if (EU.scores[0] >= EU.target) st.gagnees++; }
+    });
+    euSave();
+}
+
+// ================= L'ordinateur =================
+function euUnseen(S, p) {
+    const known = new Set(S.played);
+    S.hands[p].forEach(c => known.add(c.id));
+    if (S.up) known.add(S.up.id);                                            // la carte retournée est connue de tous
+    if (S.disc && p === EU.dealer) known.add(S.disc.id);
+    return EU_ALL.filter(c => !known.has(c.id));
+}
+// le jeu « à vue de nez » (rapide, sert aussi dans les parties imaginées)
+function euHeur(S, p) {
+    const L = euLegal(S, p);
+    if (L.length <= 1) return L[0];
+    const t = S.trump, mine = euTeam(p) === euTeam(S.maker), U = euUnseen(S, p);
+    const outT = U.filter(c => euIsT(c, t)), topOut = outT.length ? Math.max(...outT.map(c => euPow(c, t))) : -1;
+    const low = A => A.slice().sort((a, b) => (euIsT(a, t) - euIsT(b, t)) || euPow(a, t) - euPow(b, t))[0];
+    if (!S.trick.length) {
+        const trumps = L.filter(c => euIsT(c, t)).sort((a, b) => euPow(b, t) - euPow(a, t)), side = L.filter(c => !euIsT(c, t));
+        if (mine && trumps.length && outT.length && euPow(trumps[0], t) > topOut) return trumps[0];
+        if (mine && p === S.maker && trumps.length >= 2) return trumps[0];
+        const aces = side.filter(c => c.r === 'A');
+        if (aces.length) return aces[0];
+        if (side.length) return low(side);
+        return mine ? trumps[0] : trumps[trumps.length - 1];
+    }
+    const w = euWinner(S.trick, t), wc = S.trick.find(x => x.p === w).c, led = euES(S.trick[0].c, t);
+    const after = []; for (let q = euNextP(S, p); q !== S.trick[0].p; q = euNextP(S, q)) after.push(q);
+    const foes = after.filter(q => euTeam(q) !== euTeam(p));
+    const beats = (c, x) => { const a = euIsT(c, t), b = euIsT(x, t); return a && !b ? true : a === b && (a || euES(c, t) === led) && euPow(c, t) > euPow(x, t); };
+    const holds = c => {
+        if (!foes.length) return true;
+        const s = euES(c, t);
+        if (U.some(x => euES(x, t) === s && euPow(x, t) > euPow(c, t)) && !foes.every(q => S.voids[q][s])) return false;
+        if (s !== t && outT.length && foes.some(q => S.voids[q][led] && !S.voids[q][t])) return false;
+        return true;
+    };
+    if (euTeam(w) === euTeam(p) && holds(wc)) return low(L);
+    const win = L.filter(c => beats(c, wc)).sort((a, b) => euPow(a, t) - euPow(b, t) + (euIsT(a, t) - euIsT(b, t)) * 1000);
+    if (win.length) {
+        if (!after.length) return win[0];
+        const sure = win.find(holds);
+        if (sure) return sure;
+        return foes.length ? win[win.length - 1] : win[0];
+    }
+    return low(L);
+}
+// une partie imaginée : les cartes cachées redistribuées (les couleurs qu'on sait manquer respectées)
+function euWorld(S, p, rnd = Math.random) {
+    const U = euUnseen(S, p);
+    const slots = [], d = EU.dealer;
+    // la carte retournée, prise par le donneur : les autres savent qu'il l'a (tant qu'elle n'est pas jouée)
+    const upIn = S.picked && p !== d && !S.out[d] && S.up && !S.played.includes(S.up.id) ? S.up : null;
+    for (const q of [0, 1, 2, 3]) if (q !== p && !S.out[q]) slots.push({ q, n: S.hands[q].length - (upIn && q === d ? 1 : 0), v: S.voids[q], got: [] });
+    let rest = U.length - slots.reduce((t, s) => t + s.n, 0);
+    if (rest > 0) slots.push({ q: 'x', n: rest, v: {}, got: [] });               // le talon, l'écart, les mains de ceux qui ne jouent pas
+    for (let tries = 0; tries < 30; tries++) {
+        slots.forEach(s => { s.got = []; });
+        const A = U.slice();
+        for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; }
+        let ok = true;
+        for (const c of A) {
+            const can = slots.filter(s => s.got.length < s.n && (tries > 25 || !s.v[euES(c, S.trump)]));
+            if (!can.length) { ok = false; break; }
+            can[Math.floor(rnd() * can.length)].got.push(c);
+        }
+        if (ok) break;
+    }
+    const W = { ...S, hands: S.hands.map(H => H.slice()), trick: S.trick.slice(), played: S.played.slice(), voids: S.voids.map(v => ({ ...v })), tr: S.tr.slice(), out: S.out.slice() };
+    for (const s of slots) if (s.q !== 'x') W.hands[s.q] = s.q === d && upIn ? s.got.concat([upIn]) : s.got;
+    W.extra = (slots.find(s => s.q === 'x') || { got: [] }).got;
+    return W;
+}
+function euPlayout(W) { let k = 0; while (!W.done && k++ < 30) { const q = W.turn; euStep(W, q, euHeur(W, q)); } return W; }
+function euEval(W, p) { const o = euOutcome(W), me = euTeam(p); return (o.pts[me] - o.pts[1 - me]) * 10 + (W.tr[me] + W.tr[me + 2]) * 0.3; }
+function euCopy(W) { return { ...W, hands: W.hands.map(H => H.slice()), trick: W.trick.slice(), played: W.played.slice(), voids: W.voids.map(v => ({ ...v })), tr: W.tr.slice(), out: W.out.slice() }; }
+function euAiCard(p) {
+    const S = EU.S, L = euLegal(S, p);
+    if (TEST && TEST.euRandom && TEST.euRandom[p]) return L[Math.floor(Math.random() * L.length)];
+    if (L.length <= 1) return L[0];
+    const K = TEST && TEST.euMC !== undefined ? TEST.euMC : 40;
+    if (!K) return euHeur(S, p);
+    const tot = L.map(() => 0);
+    for (let k = 0; k < K; k++) {
+        const W0 = euWorld(S, p);
+        L.forEach((c, i) => { const W = euCopy(W0); euStep(W, p, c); euPlayout(W); tot[i] += euEval(W, p); });
+    }
+    const h = euHeur(S, p);
+    let best = 0;
+    L.forEach((c, i) => { if (tot[i] > tot[best] + 1e-9 || (Math.abs(tot[i] - tot[best]) < 1e-9 && c.id === h.id)) best = i; });
+    return L[best];
+}
+// l'écart du donneur : sa plus petite carte hors atout, de préférence seule de sa couleur (pour couper)
+function euDiscHeur(H, t) {
+    const side = H.filter(c => !euIsT(c, t));
+    if (!side.length) return H.slice().sort((a, b) => euPow(a, t) - euPow(b, t))[0];
+    const n = s => side.filter(c => c.s === s).length;
+    return side.slice().sort((a, b) => ((a.r === 'A') - (b.r === 'A')) || (n(a.s) === 1 ? -1 : 0) - (n(b.s) === 1 ? -1 : 0) || EU_PL.indexOf(a.r) - EU_PL.indexOf(b.r))[0];
+}
+function euAiDiscard(p) {
+    const S = EU.S, H = S.hands[p];
+    if (TEST && TEST.euRandom && TEST.euRandom[p]) return H[Math.floor(Math.random() * H.length)].id;
+    return euDiscHeur(H, S.trump).id;
+}
+// évaluer un contrat (couleur t, preneur m, seul ou non) dans des parties imaginées, du point de vue de p
+function euSimContract(p, t, m, alone, round, K) {
+    const S = EU.S, d = EU.dealer;
+    let sum = 0;
+    for (let k = 0; k < K; k++) {
+        const W = euWorld({ ...S, trump: t, voids: [{}, {}, {}, {}], played: [], disc: null }, p);
+        W.trump = t; W.maker = m; W.alone = alone ? m : -1; W.defAlone = -1; W.out = [false, false, false, false]; W.tr = [0, 0, 0, 0]; W.nTr = 0; W.trick = []; W.played = []; W.done = false; W.phase = 'play';
+        if (alone) W.out[(m + 2) % 4] = true;
+        if (round === 1 && !W.out[d]) { const H = W.hands[d].concat([S.up]); const x = euDiscHeur(H, t); W.hands[d] = H.filter(c => c !== x); }
+        W.leader = W.turn = alone ? (m + 1) % 4 : (() => { let q = (d + 1) % 4; while (W.out[q]) q = (q + 1) % 4; return q; })();
+        euPlayout(W);
+        sum += euEval(W, p) / 10;
+    }
+    return sum / K;
+}
+// les seuils (réglés sur des milliers de donnes, voir le todo)
+const EU_TH = { order: 0.5, alone: 0.35, round2: 0.15 };   // order 0.5 : +0,03 point par donne contre 0,15 (3 séries de 1 000 à 1 200 donnes « en duplicate »)
+function euAiBid(p) {
+    const S = EU.S;
+    if (TEST && TEST.euRandom && TEST.euRandom[p]) { if (S.phase === 'bid1') return Math.random() < 0.3 ? 'order' : 'pass'; const o = ['C', 'S', 'H', 'D'].filter(s => s !== S.up.s); const forced = EU.stick && p === EU.dealer; return forced || Math.random() < 0.3 ? o[Math.floor(Math.random() * 3)] : 'pass'; }
+    const K = TEST && TEST.euBidMC !== undefined ? TEST.euBidMC : 40, th = (TEST && TEST.euTH) || EU_TH;
+    if (S.phase === 'bid1') {
+        const ev = euSimContract(p, S.up.s, p, false, 1, K);
+        EU.lastEv = { [S.up.s]: ev };
+        return ev > th.order ? 'order' : 'pass';
+    }
+    let best = null, bv = -1e9; EU.lastEv = {};
+    for (const s of ['C', 'S', 'H', 'D']) if (s !== S.up.s) { const ev = euSimContract(p, s, p, false, 2, K); EU.lastEv[s] = ev; if (ev > bv) { bv = ev; best = s; } }
+    if (bv > th.round2 || (EU.stick && p === EU.dealer)) return best;
+    return 'pass';
+}
+function euAiAlone(p) {
+    const S = EU.S;
+    if (TEST && TEST.euRandom && TEST.euRandom[p]) return Math.random() < 0.15;
+    const K = TEST && TEST.euBidMC !== undefined ? TEST.euBidMC : 40, th = (TEST && TEST.euTH) || EU_TH;
+    const a = euSimContract(p, S.trump, p, true, S.round, K), b = euSimContract(p, S.trump, p, false, S.round, K);
+    EU.lastAlone = { seul: a, avec: b };
+    return a > b + th.alone;
+}
+function euAiDefAlone(p) {
+    const S = EU.S, H = S.hands[p], t = S.trump;
+    if (TEST && TEST.euRandom && TEST.euRandom[p]) return false;
+    const nt = H.filter(c => euIsT(c, t)).length, bow = H.filter(c => euIsT(c, t) && c.r === 'V').length;
+    return nt >= 3 && bow >= 2;                                               // prudent : rare (le partenaire ne joue plus)
+}
+
+function euStats() { return Object.assign({ donnes: 0, prises: 0, faites: 0, seul: 0, seul5: 0, parties: 0, gagnees: 0 }, loadJSON('euchre_stats', {})); }
+function euStat(fn) { const s = euStats(); fn(s); if (!(TEST && !TEST.euSave)) saveJSON('euchre_stats', s); }
+const EU_SAVE = ['S', 'dealer', 'scores', 'target', 'history', 'over', 'manche', 'result', 'stick', 'canada', 'defAlone'];
+function euSave() {
+    if (TEST && !TEST.euSave) return;
+    const o = {}; for (const k of EU_SAVE) o[k] = EU[k];
+    saveJSON('euchre_game', o);
+}
+// =====================================================================
+// EUCHRE : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function euMsg(text, err = false) { const m = $('eu-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const euRN = { A: 'As', R: 'Roi', D: 'Dame', V: 'Valet' };
+const euCn = c => `${c.r === 'D' ? 'la Dame' : c.r === 'A' ? "l'As" : 'le ' + (euRN[c.r] || c.r)} de ${SUIT_NAME[c.s]}`;
+const euUp = s => s[0].toUpperCase() + s.slice(1);
+const euSuit = s => `${SUI(s)} ${SUIT_NAME[s]}`;
+const euActor = () => {
+    const S = EU.S; if (!S) return null;
+    return { bid1: euBidder, bid2: euBidder, alone: () => S.maker, defalone: euDefender, disc: () => EU.dealer, play: () => (S.done ? null : S.turn) }[S.phase]?.() ?? null;
+};
+const euCanAct = () => EU.active && !EU.busy && EU.S && euActor() === 0 && euIsHuman(0);
+const euTrumpShown = () => { const S = EU.S; return S.trump || (S.phase === 'bid1' ? S.up.s : null); };
+const euPl = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+function euCardEl(c, cls = '', t = euTrumpShown()) {
+    const d = rmCardEl(c, cls);
+    if (t && euIsT(c, t)) {
+        const p = euPow(c, t), n = p >= 106 ? 108 - p : 107 - p;
+        d.classList.add('eutr'); d.insertAdjacentHTML('beforeend', `<span class="eujn${n <= 2 ? ' bow' : ''}">${n}</span>`);
+    }
+    return d;
+}
+function euBox(p) {
+    const S = EU.S, act = euActor();
+    let tag = '';
+    if (S.trump) {
+        if (S.out[p]) tag = '<span class="eutag out">ne joue pas</span>';
+        else if (p === S.maker) tag = `<span class="eutag">preneur${S.alone === p ? ' seul' : ''}</span>`;
+        else if (euTeam(p) !== euTeam(S.maker)) tag = `<span class="eutag def">défense${S.defAlone === p ? ' seule' : ''}</span>`;
+    }
+    const said = (S.phase === 'bid1' || S.phase === 'bid2') && S.bid.said[p] ? `<br><span class="eubub">${S.bid.said[p] === 'pass' ? 'pass' : S.bid.said[p] === 'order' ? (p === EU.dealer ? 'pick up' : 'order up') : SUI(S.bid.said[p])}</span>` : '';
+    const play = S.phase === 'play' || S.phase === 'end';
+    return `<div class="ropp${act === p ? ' turn' : ''}"><b>${euName(p)}</b>${p === 2 ? ' <small>(partenaire)</small>' : ''}${EU.dealer === p ? '<br><small>donneur</small>' : ''}` +
+        `${play && !S.out[p] ? `<br>${euPl(S.tr[p], 'pli')}` : ''}${tag ? '<br>' + tag : ''}${said}</div>`;
+}
+function euRender() {
+    if (!EU.active || !EU.S) return;
+    const S = EU.S, t = S.trump;
+    $('eu-stats').innerHTML = `<span class="chip">Vous ${EU.scores[0]} – ${EU.scores[1]} Eux</span><span class="chip">en ${EU.target}</span><span class="chip">donne ${EU.manche}</span>`;
+    $('eu-top').innerHTML = euBox(2); $('eu-left').innerHTML = euBox(1); $('eu-right').innerHTML = euBox(3);
+    // la ligne d'information
+    let inf;
+    if (S.phase === 'bid1') inf = `Atout proposé : <b class="big">${euSuit(S.up.s)}</b> (la carte retournée)<br><small>Les numéros dorés : le rang de tes cartes si le ${SUIT_NAME[S.up.s]} devient l'atout.</small>`;
+    else if (S.phase === 'bid2') inf = `Le ${SUIT_NAME[S.up.s]} est refusé. 2e tour : chacun peut nommer une autre couleur.${EU.stick ? '<br><small>Le donneur, s\'il en est là, doit nommer (« stick the dealer »).</small>' : ''}`;
+    else if (t) {
+        const mk = euTeam(S.maker), m = S.tr[mk] + S.tr[mk + 2], o = S.tr[1 - mk] + S.tr[3 - mk];
+        inf = `Atout <b class="big">${euSuit(t)}</b> · Right Bower V${SUI(t)} · Left Bower V${SUI(EU_SAME[t])}<br>` +
+            `Plis : ${mk === 0 ? 'vous' : 'eux'} (preneurs) <b>${m}</b> – <b>${o}</b> ${mk === 0 ? 'eux' : 'vous'} · il faut 3 plis aux preneurs`;
+    } else inf = '';
+    $('eu-info').innerHTML = inf;
+    // le centre
+    const cen = $('eu-center');
+    cen.innerHTML = '';
+    if (S.phase === 'bid1' || S.phase === 'bid2' || S.phase === 'alone' || S.phase === 'defalone' || (S.phase === 'end' && EU.result && EU.result.redeal)) {
+        const showUp = S.phase === 'bid1' || (S.round === 1 && (S.phase === 'alone' || S.phase === 'defalone'));
+        cen.innerHTML = `<div class="euup"><div>${showUp ? 'Carte retournée' : 'Carte refusée'}</div><div class="row"><div class="kit"><div class="card back"></div><div class="card back"></div><div class="card back"></div></div></div></div>`;
+        const row = cen.querySelector('.row');
+        row.insertBefore(showUp ? euCardEl(S.up, '', S.up.s) : Object.assign(document.createElement('div'), { className: 'card back' }), row.firstChild);
+    } else {
+        const tr = document.createElement('div'); tr.id = 'eu-trick';
+        const show = S.trick.length ? S.trick : (S.last || []), done = !S.trick.length && S.last;
+        const w = done ? euWinner(S.last, t) : -1;
+        for (const p of [2, 1, 3, 0]) {
+            const x = show.find(y => y.p === p), slot = document.createElement('div');
+            slot.className = `skslot eus${p}` + (done ? ' done' : '') + (done && w === p ? ' win' : '') + (S.out[p] ? ' sleep' : '');
+            slot.appendChild(x ? euCardEl(x.c) : Object.assign(document.createElement('div'), { className: 'card skvide' }));
+            tr.appendChild(slot);
+        }
+        cen.appendChild(tr);
+    }
+    // les boutons
+    const acts = $('eu-acts'), can = euCanAct();
+    acts.innerHTML = '';
+    if (can) {
+        if (S.phase === 'bid1') acts.innerHTML = `<button class="act" data-eu="pass">Passer<small>« pass »</small></button>` +
+            `<button class="act go" data-eu="order">${EU.dealer === 0 ? 'Prendre' : 'Atout'} ${SUI(S.up.s)}<small>« ${EU.dealer === 0 ? 'pick up' : 'order up'} »</small></button>`;
+        else if (S.phase === 'bid2') acts.innerHTML = (EU.stick && EU.dealer === 0 ? '' : `<button class="act" data-eu="pass">Passer<small>« pass »</small></button>`) +
+            ['S', 'H', 'C', 'D'].filter(s => s !== S.up.s).map(s => `<button class="act" data-eu="${s}">${SUI(s)}<small>${SUIT_NAME[s]}</small></button>`).join('');
+        else if (S.phase === 'alone') acts.innerHTML = `<button class="act go" data-eu="avec">Avec mon partenaire</button><button class="act" data-eu="seul">Seul<small>« going alone »</small></button>`;
+        else if (S.phase === 'defalone') acts.innerHTML = `<button class="act go" data-eu="defavec">Défendre à deux</button><button class="act" data-eu="defseul">Défendre seul</button>`;
+        else if (S.phase === 'disc' && EU.sel) { const c = S.hands[0].find(x => x.id === EU.sel); if (c) acts.innerHTML = `<button class="act go" data-eu="disc">Écarter ${euCn(c)}</button>`; }
+        else if (S.phase === 'play' && EU.sel) { const c = S.hands[0].find(x => x.id === EU.sel); if (c) acts.innerHTML = `<button class="act go" data-eu="play">Jouer ${euCn(c)}</button>`; }
+    }
+    $('eu-hint').disabled = !can;
+    // la main
+    const h = $('eu-hand');
+    h.innerHTML = '';
+    const legal = can && S.phase === 'play' ? new Set(euLegal(S, 0).map(c => c.id)) : null;
+    S.hands[0].forEach(c => h.appendChild(euCardEl(c, [EU.sel === c.id ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : '', (EU.newIds || []).includes(c.id) ? 'newc' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = S.hands[0].length;
+    const step = n > 1 ? Math.min(cw + 4, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    if (S.out[0]) h.style.opacity = '.45'; else h.style.opacity = '';
+    const me = $('eu-me');
+    me.className = 'pname t0' + (euActor() === 0 ? ' turn' : '');
+    let role = '';
+    if (t) role = S.out[0] ? ' · tu ne joues pas' : S.maker === 0 ? (S.alone === 0 ? ' · preneur seul' : ' · preneur') : euTeam(S.maker) === 0 ? ' · ton partenaire a pris' : ` · défense${S.defAlone === 0 ? ' seul' : ''}`;
+    me.innerHTML = `${euName(0)}${EU.dealer === 0 ? ' · donneur' : ''}${role}${(S.phase === 'play' || S.phase === 'end') && !S.out[0] ? ` · ${euPl(S.tr[0], 'pli')}` : ''}`;
+}
+
+// --- Le déroulement ---
+function euLog(m) { EU.log.push(m); if (EU.log.length > 3) EU.log.shift(); euMsg(EU.log.join('<br>')); }
+function euAfter(r) {
+    EU.busy = EU.aiRunning = false;
+    EU.sel = null;
+    const S = EU.S, t = r.p === 0, who = r.p === 0 ? 'Toi' : euName(r.p);
+    if (r.b !== undefined) {
+        let m;
+        if (r.b === 'pass') m = `${who} : « pass » (je passe).`;
+        else if (r.round === 1) m = `${who} : « ${r.p === EU.dealer ? 'pick up' : 'order up'} » : le ${euSuit(S.trump)} devient l'atout${S.out[EU.dealer] ? '' : ` ; ${EU.dealer === 0 ? 'tu prends' : euName(EU.dealer) + ' (le donneur) prend'} ${euCn(S.up)}`}.`;
+        else m = `${who} : atout ${euSuit(S.trump)} !`;
+        if (r.forced) m += ` Règle canadienne : le partenaire du donneur qui prend ainsi joue seul.`;
+        if (r.down) m += ' Personne ne prend : la carte est retournée face cachée. 2e tour : chacun peut nommer une autre couleur.';
+        if (r.redeal) m += ' Tout le monde a passé deux fois : on redonne.';
+        euLog(m);
+    } else if (r.alone !== undefined) euLog(r.alone ? `${t ? 'Tu joues' : euName(r.p) + ' joue'} seul (« going alone ») : ${(r.p + 2) % 4 === 0 ? 'tu ne joues pas' : euName((r.p + 2) % 4) + ' ne joue pas'} cette donne.` : `${t ? 'Tu joues' : euName(r.p) + ' joue'} avec ${t ? 'ton' : 'son'} partenaire.`);
+    else if (r.defAlone !== undefined) { if (r.defAlone) euLog(`${t ? 'Tu défends' : euName(r.p) + ' défend'} seul : un « euchre » rapporterait 4 points.`); }
+    else if (r.disc) euLog(t ? `Tu écartes ${euCn(r.disc)}.` : `${euName(r.p)} prend ${euCn(S.up)} et écarte une carte.`);
+    else if (r.c) euLog(`${euSubj(r.p)} joue${t ? 's' : ''} ${euCn(r.c)}.${r.trickDone ? ` ${r.w === 0 ? 'Tu gagnes' : euName(r.w) + ' gagne'} le pli.` : ''}`);
+    if (S.phase === 'pickup') euPickup();
+    if (S.phase === 'end') { euRender(); setTimeout(euShowResult, TEST && !TEST.realtime ? 0 : (r.redeal ? 1500 : 1000)); return; }
+    euSave(); euRender();
+    setTimeout(euContinue, r.trickDone && !(TEST && !TEST.realtime) ? 700 : 0);
+}
+function euContinue() {
+    if (!EU.active || !EU.S || EU.S.phase === 'end') return;
+    const a = euActor();
+    if (a === null) return;
+    if (!euIsHuman(a)) { setTimeout(euAiTurn, 0); return; }
+    euRender(); euPrompt();
+}
+function euPrompt() {
+    const S = EU.S;
+    let q;
+    if (S.phase === 'bid1') q = EU.dealer === 0 ? `Prends-tu ${euCn(S.up)} (le ${SUIT_NAME[S.up.s]} devient l'atout, tu écarteras une carte) ?` : `Le ${SUIT_NAME[S.up.s]} comme atout ? « Order up » : le donneur prend la carte et ton équipe doit faire 3 plis.`;
+    else if (S.phase === 'bid2') q = EU.stick && EU.dealer === 0 ? 'Tu es le donneur : tu dois nommer l\'atout (« stick the dealer »).' : 'Nomme une couleur d\'atout, ou passe.';
+    else if (S.phase === 'alone') q = 'Joues-tu seul (« going alone ») ? Seul, les 5 plis rapportent 4 points au lieu de 2.';
+    else if (S.phase === 'defalone') q = 'Défends-tu seul ? Un « euchre » (le preneur fait moins de 3 plis) rapporterait 4 points au lieu de 2.';
+    else if (S.phase === 'disc') q = 'Touche la carte à écarter, puis « Écarter ».';
+    else if (!S.trick.length) q = 'À toi d\'entamer.';
+    else { const led = euES(S.trick[0].c, S.trump), L = euLegal(S, 0); q = L.length < S.hands[0].length ? `Fournis ${led === S.trump ? 'de l\'atout (le Left Bower en est un)' : 'à ' + SUIT_NAME[led]}.` : `Tu n'as pas ${led === S.trump ? 'd\'atout' : 'de ' + SUIT_NAME[led]} : joue ce que tu veux.`; }
+    euMsg(EU.log.join('<br>') + (EU.log.length ? '<br>' : '') + '<b>' + q + '</b>');
+}
+async function euAiTurn() {
+    if (EU.aiRunning || !EU.active || !EU.S) return;
+    const p = euActor();
+    if (p === null || euIsHuman(p)) return;
+    const gen = EU.gen, S = EU.S;
+    EU.aiRunning = EU.busy = true;
+    euRender();
+    try {
+        await euWait(euSpeed());
+        if (HALTED || !EU.active || gen !== EU.gen || euActor() !== p) return;
+        let r;
+        if (S.phase === 'bid1' || S.phase === 'bid2') r = euBid(p, euAiBid(p));
+        else if (S.phase === 'alone') r = euAlone(p, euAiAlone(p));
+        else if (S.phase === 'defalone') r = euDefAlone(p, euAiDefAlone(p));
+        else if (S.phase === 'disc') r = euDiscard(p, euAiDiscard(p));
+        else r = euPlay(p, euAiCard(p).id);
+        if (TEST && TEST.check) TEST.check(EU, r);
+        if (!r.ok) { EU.errs.push(['coup refusé', p, S.phase]); return; }
+        euAfter(r);
+    } finally { EU.aiRunning = false; EU.busy = false; }
+}
+const EU_KIND = { fait: '3 ou 4 plis : 1 point', march: 'les 5 plis (« march ») : 2 points', seul5: 'seul, les 5 plis : 4 points', seul: 'seul, 3 ou 4 plis : 1 point',
+    euchre: 'moins de 3 plis : « euchred » ! 2 points pour la défense', euchreSeul: 'moins de 3 plis contre un défenseur seul : 4 points pour lui' };
+function euShowResult() {
+    const R = EU.result;
+    if (!R) return;
+    if (TEST && TEST.euBots) { hook('onEuchreDonne', R, EU); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (EU.over) euNewPartie(); else euNewManche(); } }, 0); return; }
+    if (R.redeal) { euNext(); return; }
+    const o = R.o, mk = euTeam(R.maker), win = o.pts[0] > 0;
+    const head = `${win ? 'Vous marquez' : 'Eux marquent'} ${euPl(Math.max(...o.pts), 'point')}`;
+    const body = `<p>Atout ${euSuit(R.trump)}, pris par ${R.maker === 0 ? 'toi' : euName(R.maker)} (${R.round === 1 ? '1er tour' : '2e tour'}${R.alone >= 0 ? ', seul' : ''})${R.defAlone >= 0 ? ` ; ${R.defAlone === 0 ? 'tu as défendu' : euName(R.defAlone) + ' a défendu'} seul` : ''}.<br>` +
+        `Plis : preneurs <b>${o.m}</b> – <b>${5 - o.m}</b> défense → <b>${EU_KIND[o.kind]}</b>.</p>` +
+        (R.disc && R.maker !== null && euTeam(EU.dealer) === 0 ? `<p><small>${EU.dealer === 0 ? 'Tu avais écarté' : 'Ton partenaire avait écarté'} ${euCn(R.disc)}.</small></p>` : '') +
+        `<table class="sheet eures"><tr><th></th><th>Cette donne</th><th>Total</th></tr><tr><td>Vous</td><td>${o.pts[0] ? '+' + o.pts[0] : '0'}</td><td><b>${EU.scores[0]}</b></td></tr>` +
+        `<tr><td>Eux</td><td>${o.pts[1] ? '+' + o.pts[1] : '0'}</td><td><b>${EU.scores[1]}</b></td></tr></table>`;
+    modal(`<div class="endgame"><h3>${head}</h3>${body}<div class="next">${EU.over ? 'La partie est finie.' : `Partie en ${EU.target} points.`}</div></div>`,
+        [{ label: EU.over ? 'Voir le résultat' : 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') euNext();
+        else { euSave(); location.reload(); }
+    });
+}
+function euNext() { if (EU.over) euShowFinal(); else euNewManche(); }
+function euShowFinal() {
+    const w = EU.scores[0] >= EU.target && EU.scores[0] >= EU.scores[1];
+    euSave();
+    modal(`<div class="endgame"><div class="trophy">${w ? '🏆' : '🃏'}</div><h3>${w ? 'Vous gagnez' : 'Eux gagnent'} ${Math.max(...EU.scores)} à ${Math.min(...EU.scores)}</h3>
+        <div class="next">${EU.manche} donnes. ${w ? 'Bravo à toi et à ton partenaire !' : 'Ce sera pour la prochaine fois.'}</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'new') euNewPartie();
+        else { saveJSON('euchre_game', null); location.reload(); }
+    });
+}
+function euNewPartie() {
+    tirageAuSort(Object.assign(tirFr(['9', '10', 'V', 'D', 'R', 'A']), {
+        jeu: 'euchre', n: 4, nom: euName, suivant: p => (p + 1) % 4, regle: 'donne', defaut: () => 3,
+        intro: 'Chacun tire une carte : la plus forte donne. Son voisin de gauche parle le premier et entame.',
+    }), d => {
+        Object.assign(EU, { scores: [0, 0], history: [], manche: 0, over: false, dealer: (d + 3) % 4 });
+        euNewManche();
+    });
+}
+function euNewManche(seed) {
+    EU.gen++;
+    EU.manche++;
+    EU.dealer = (EU.dealer + 1) % 4;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (EU.deals = (EU.deals || 0) + 1);
+    euNewDeal(seed);
+    euSave(); euRender();
+    EU.log = [`Donne ${EU.manche} : ${EU.dealer === 0 ? 'tu donnes' : euName(EU.dealer) + ' donne'} 5 cartes chacun et retourne ${euCn(EU.S.up)}.`];
+    euMsg(EU.log[0]);
+    setTimeout(euContinue, TEST && !TEST.realtime ? 0 : 700);
+}
+
+// --- Le joueur ---
+function euSelect(id) {
+    if (!euCanAct()) return;
+    const S = EU.S, c = S.hands[0].find(x => x.id === id);
+    if (!c || (S.phase !== 'play' && S.phase !== 'disc')) return;
+    if (EU.sel === id) { EU.sel = null; euRender(); return; }
+    if (S.phase === 'play' && !euLegal(S, 0).some(x => x.id === id)) {
+        const led = euES(S.trick[0].c, S.trump), lb = c.r === 'V' && euIsT(c, S.trump) && c.s !== S.trump;
+        euMsg(`${euUp(euCn(c))} ne va pas : il faut fournir ${led === S.trump ? 'de l\'atout' : 'à ' + SUIT_NAME[led]}${lb ? ` (${euCn(c)} est le Left Bower : c'est un atout, pas un ${SUIT_NAME[c.s]})` : ''}.`, true);
+        return;
+    }
+    EU.sel = id;
+    if ($('eu-msg').className === 'err') euPrompt();
+    euRender();
+}
+function euHuman(fn) { if (!euCanAct()) return; const r = fn(); if (r && r.ok) { if (TEST && TEST.check) TEST.check(EU, r); euAfter(r); } }
+function euHint() {
+    if (!euCanAct()) return;
+    const S = EU.S, f = x => (x > 0 ? '+' : '') + x.toFixed(2).replace('.', ',');
+    if (S.phase === 'bid1' || S.phase === 'bid2') {
+        const b = euAiBid(0), ev = EU.lastEv;
+        const lst = Object.keys(ev).map(s => `${SUI(s)} ${f(ev[s])}`).join(' · ');
+        hintBox(`<p>💡 ${b === 'pass' ? 'Passe (« pass »)' : b === 'order' ? (EU.dealer === 0 ? 'Prends la carte (« pick up »)' : 'Fais monter la carte (« order up »)') : `Nomme ${euSuit(b)}`}.</p>` +
+            `<p>Dans des donnes imaginées avec ta main, ce que ton équipe gagnerait en moyenne (en points, la défense comptée en moins) : ${lst}. Je prends à partir de ${S.phase === 'bid1' ? '+0,5' : '+0,15'}.</p>`);
+        return;
+    }
+    if (S.phase === 'alone') { const a = euAiAlone(0), x = EU.lastAlone; hintBox(`<p>💡 ${a ? 'Joue seul' : 'Joue avec ton partenaire'}.</p><p>En moyenne : seul ${f(x.seul)}, avec ton partenaire ${f(x.avec)}.</p>`); return; }
+    if (S.phase === 'defalone') { const a = euAiDefAlone(0); hintBox(`<p>💡 ${a ? 'Défends seul : avec deux Bowers et un autre atout, le preneur peut tomber.' : 'Défends avec ton partenaire.'}</p>`); return; }
+    if (S.phase === 'disc') { EU.sel = euAiDiscard(0); euRender(); const c = S.hands[0].find(x => x.id === EU.sel); hintBox(`<p>💡 Écarte <b>${euCn(c)}</b>.</p><p>Garde tes atouts ; une couleur vide te permettra de couper.</p>`); return; }
+    const c = euAiCard(0);
+    EU.sel = c.id; euRender();
+    hintBox(`<p>💡 Joue <b>${euCn(c)}</b>.</p><p>Cette carte a donné le meilleur résultat dans 40 donnes imaginées (les cartes cachées redistribuées au hasard).</p><p><small>La carte est choisie : touche « Jouer ».</small></p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function euStart(opts) {
+    EU.active = true;
+    $('euchre').hidden = false;
+    EU.errs = [];
+    const sv = opts.resume ? loadJSON('euchre_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(EU, sv, { busy: false, aiRunning: false, sel: null, log: ['Partie reprise.'], newIds: [] });
+        euRender();
+        if (EU.S.phase === 'end') { euShowResult(); return; }
+        setTimeout(euContinue, 400);
+        return;
+    }
+    EU.target = opts.target ? +opts.target : 10;
+    EU.stick = !!opts.stick; EU.canada = !!opts.canada; EU.defAlone = !!opts.defAlone;
+    euNewPartie();
+}
+async function euMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Les donnes jouées</small></button>
+        <button data-v="stats">📊 Statistiques<small>Prises, « going alone », parties</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const rows = EU.history.map(h => `<tr><td>${h.manche}</td><td>${SUI(h.trump)} ${h.maker === 0 ? 'toi' : euName(h.maker)}${h.alone >= 0 ? ' (seul)' : ''}</td><td>${h.pts[0] || ''}</td><td>${h.pts[1] || ''}</td></tr>`).join('');
+        modal(`<h3>Feuille de marque</h3><table class="sheet eures"><tr><th>#</th><th>Atout, preneur</th><th>Vous</th><th>Eux</th></tr>${rows}<tr><td></td><td><b>Total</b></td><td><b>${EU.scores[0]}</b></td><td><b>${EU.scores[1]}</b></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = euStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques de l'Euchre</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Donnes jouées</td><td>${s.donnes}</td><td></td></tr><tr><td>Prises de votre équipe</td><td>${s.prises}</td><td>${pc(s.prises, s.donnes)}</td></tr>
+            <tr><td>… réussies</td><td>${s.faites}</td><td>${pc(s.faites, s.prises)}</td></tr><tr><td>Toi seul (« going alone »)</td><td>${s.seul}</td><td></td></tr>
+            <tr><td>… avec les 5 plis</td><td>${s.seul5}</td><td>${pc(s.seul5, s.seul)}</td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td></td></tr><tr><td>Gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les points repartent à 0 ?')) euNewPartie(); }
+    else if (v === 'home') { euSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function euRulesHTML() {
+    return `<h3>Règles : Euchre</h3>${originHTML('euchre')}
+    <h4>But</h4><p>Deux équipes de deux : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. La première équipe à <b>${EU.target} points</b> gagne.</p>
+    <h4>Les cartes</h4><p>24 cartes : As, Roi, Dame, Valet, 10, 9 de chaque couleur. Dans la couleur d'atout, l'ordre change :</p>
+        <ol><li>le <b>Right Bower</b> : le Valet de l'atout ;</li><li>le <b>Left Bower</b> : l'autre Valet de la même couleur (rouge ou noire). Il <b>devient un atout</b> : si cœur est atout, le Valet de carreau est un cœur ;</li><li>puis As, Roi, Dame, 10, 9.</li></ol>
+        <p>Dans les autres couleurs : As, Roi, Dame, Valet, 10, 9. Sur tes cartes, le numéro doré donne le rang de l'atout (rouge pour les deux Bowers).</p>
+    <h4>Les annonces</h4><ul><li>5 cartes chacun (3 puis 2). On retourne la carte du dessus des 4 qui restent.</li>
+        <li><b>1er tour</b>, à partir de la gauche du donneur : « <b>pass</b> » (je passe) ou « <b>order up</b> » (« fais-la monter ») : sa couleur devient l'atout, et le donneur prend cette carte et en écarte une. Le donneur lui-même dit « <b>pick up</b> » (je la prends).</li>
+        <li><b>2e tour</b>, si tout le monde a passé : la carte est retournée, et chacun peut nommer une autre couleur. ${EU.stick ? 'Si les trois premiers passent, le donneur <b>doit</b> nommer (« stick the dealer », le donneur coincé).' : 'Si tout le monde passe encore, on redonne.'}</li>
+        <li>Celui qui a choisi l'atout est le <b>preneur</b> (« maker ») : son équipe doit faire <b>au moins 3 plis sur 5</b>.</li>
+        <li>Il peut jouer <b>seul</b> (« going alone ») : son partenaire pose ses cartes et ne joue pas.${EU.canada ? ' Règle canadienne : le partenaire du donneur qui fait « order up » joue forcément seul.' : ''}${EU.defAlone ? ' Un défenseur peut aussi défendre seul.' : ''}</li></ul>
+    <h4>Le jeu</h4><ul><li>Le voisin de gauche du donneur entame (avec un joueur seul : son voisin de gauche). On doit <b>fournir</b> à la couleur demandée — le Left Bower compte comme un atout. Sinon, on joue ce qu'on veut.</li>
+        <li>Le plus fort atout gagne le pli ; sans atout, la plus forte carte de la couleur demandée.</li></ul>
+    <h4>La marque</h4><table class="sheet eures"><tr><th>Les preneurs font…</th><th>Points</th></tr><tr><td>3 ou 4 plis</td><td>1</td></tr><tr><td>les 5 plis (« march », la marche)</td><td>2</td></tr>
+        <tr><td>seul, les 5 plis</td><td>4</td></tr><tr><td>seul, 3 ou 4 plis</td><td>1</td></tr><tr><td>moins de 3 plis (« euchred ») : à la défense</td><td>2</td></tr>${EU.defAlone ? '<tr><td>… contre un défenseur seul</td><td>4</td></tr>' : ''}</table>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte puis « Jouer » ; les cartes qu'on ne peut pas jouer sont grisées.</li><li>💡 conseille l'annonce, le « going alone », l'écart et la carte.</li></ul>
+    <h4>Conseils</h4><ul><li>Avec les deux Bowers ou trois atouts forts, prends. Pour jouer seul, il faut presque les 5 plis assurés.</li><li>Les preneurs tirent les atouts ; la défense entame plutôt ses As hors atout.</li></ul>`;
+}
+$('eu-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) euSelect(el.dataset.id); });
+$('eu-acts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.eu;
+    if (k === 'pass' || k === 'order' || ['C', 'S', 'H', 'D'].includes(k)) euHuman(() => euBid(0, k));
+    else if (k === 'avec' || k === 'seul') euHuman(() => euAlone(0, k === 'seul'));
+    else if (k === 'defavec' || k === 'defseul') euHuman(() => euDefAlone(0, k === 'defseul'));
+    else if (k === 'disc') euHuman(() => euDiscard(0, EU.sel));
+    else if (k === 'play') euHuman(() => euPlay(0, EU.sel)); });
+$('eu-hint').addEventListener('click', euHint);
+$('eu-rules').addEventListener('click', () => showHelp(euRulesHTML()));
+$('eu-menu').addEventListener('click', euMenu);
+window.addEventListener('resize', () => { if (EU.active) euRender(); });
+document.addEventListener('visibilitychange', () => { if (EU.active) euSave(); });
+window.euchre = { EU, euBid, euAlone, euDefAlone, euDiscard, euPlay, euLegal, euAiCard, euAiBid, euRender, euSelect, euNewDeal };
+// Euchre : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'euchre',
+    pays: 'États-Unis, Canada',
+    nom: 'Euchre',
+    famille: 'plis',
+    sous: 'à 4, en équipes',
+    desc: 'Le grand jeu de plis du Midwest américain et de l\'Ontario : 24 cartes, 5 cartes chacun, les deux Valets de la couleur d\'atout (les « Bowers ») en tête ; il faut 3 plis sur 5, et on peut jouer seul.',
+    origine: `Né aux États-Unis au début du XIXe siècle, descendu du Juckerspiel d'Alsace (le « Jucker » a donné « euchre » et les Valets « Bauer », les Bowers) ; c'est pour lui qu'on a ajouté le Joker aux jeux de cartes. Règles de Pagat (version nord-américaine), complétées par BoardGameArena.`,
+    actif: () => EU.active,
+    enregistrer: () => euSave(),
+    partie: () => { const s = loadJSON('euchre_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre l'Euchre · vous ${s.scores[0]} – ${s.scores[1]} eux (en ${s.target})`,
+    enregistree: s => `Euchre enregistré : vous <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> eux.`,
+    reprendre: () => euStart({ resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Euchre : partie en', cle: 'euTarget', choix: [[5, '5 points'], [10, '10 points'], [15, '15 points']], defaut: 10 },
+            { titre: 'Tout le monde passe deux fois', cle: 'euStick', choix: [[false, 'On redonne'], [true, 'Le donneur doit nommer (« stick the dealer »)']], defaut: false },
+            { titre: 'Règle canadienne', cle: 'euCanada', choix: [[false, 'Non'], [true, 'Le partenaire du donneur qui fait « order up » joue seul']], defaut: false },
+            { titre: 'Défendre seul', cle: 'euDefAlone', choix: [[false, 'Non'], [true, 'Permis (4 points pour un « euchre »)']], defaut: false },
+            TIRAGE,
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `À 4, en équipes, avec 24 cartes (de l'As au 9). L'atout : le Valet de la couleur (« Right Bower »), puis l'autre Valet de même couleur (« Left Bower »), puis As, Roi, Dame, 10, 9. ` +
+            `On retourne une carte : « order up » (elle donne l'atout) ou « pass » ; au 2e tour on nomme une autre couleur. Le preneur doit faire 3 plis sur 5 ; seul (« going alone »), les 5 plis valent 4 points. Partie en ${o.euTarget} points.` +
+            (() => { const s = euStats(); return s.parties ? `<br><b>Tes résultats</b> : ${s.gagnees} parties gagnées sur ${s.parties}` : ''; })(),
+    }],
+    lancer: o => euStart({ target: o.euTarget, stick: o.euStick, canada: o.euCanada, defAlone: o.euDefAlone }),
+    regles: o => avecTemp(EU, { target: o.euTarget, stick: o.euStick, canada: o.euCanada, defAlone: o.euDefAlone }, euRulesHTML),
+    test: T => euStart({ target: T.target || 10, stick: !!T.stick, canada: !!T.canada, defAlone: !!T.defAlone }),
 });
 // =====================================================================
 // DAME DE PIQUE (Hearts) : 4 joueurs, chacun pour soi ; 52 cartes, 13 chacun, pas d'atout. Il faut éviter de prendre des points :
@@ -22627,6 +23528,1263 @@ declareJeu({
     lancer: o => chStart({ n: o.chN, limit: o.chLimit, reeng: o.chReeng, close: o.chClose, figs: o.chFigs, es: o.chEs, deck: o.chDeck, jokers: o.chJk }),
     regles: o => avecTemp(CH, { limit: o.chLimit, reengOpt: o.chReeng, close: o.chClose, figs: o.chFigs, es: o.chEs, deck: o.chDeck, jokers: o.chJk ? 2 : 0 }, chRulesHTML),
     test: T => chStart({ n: T.n || 3, limit: T.limit || 100, reeng: T.reeng !== false, close: T.close || 'pts5', figs: T.figs || 'num', es: T.es !== false, deck: T.deck || 40, jokers: !!T.jokers }),
+});
+// =====================================================================
+// GIN RAMI (Gin Rummy, États-Unis) — règles de Pagat (pagat.com/rummy/ginrummy.html)
+// À deux, 52 cartes ; l'As vaut 1 (A-2-3 se suit, pas D-R-A), les figures 10. 10 cartes chacun, une carte retournée.
+// 1er tour : celui qui ne donne pas peut prendre la carte retournée, sinon le donneur, sinon il pioche.
+// À son tour : piocher (pioche ou défausse), puis jeter une carte (pas celle qu'on vient de prendre à la défausse).
+// Séries : 3 ou 4 cartes de même valeur, ou 3 cartes ou plus à la suite dans une couleur.
+// « Knock » (frapper) : on termine si ses cartes libres (« deadwood ») font 10 points ou moins ; « gin » : aucune carte libre.
+// L'autre étale ses séries et pose ses cartes libres sur celles du frappeur (pas après un gin).
+// Marque : la différence des cartes libres ; « undercut » (l'autre fait autant ou moins) : la différence + 10 pour lui ;
+// gin : 20 + les cartes libres de l'autre. Partie en 100 points : 100 de bonus (200 si l'autre n'a rien), 20 par donne gagnée.
+// Il reste 2 cartes dans la pioche et personne ne frappe : la donne est annulée, le même donneur redonne.
+// =====================================================================
+const GI = {
+    active: false, S: null, dealer: 0, scores: [0, 0], boxes: [0, 0], target: 100, history: [], over: false, manche: 0,
+    busy: false, aiRunning: false, gen: 0, sel: null, log: [], errs: [], newIds: [], result: null, bonus: 'pagat', okla: false,
+    sortBy: 'series', order: [], aside: [],                                   // ta main : rangée en séries, par valeur, par couleur ou à la main ; les cartes mises à part
+};
+const GI_SUITS = ['S', 'H', 'C', 'D'];
+const GI_RK = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R'];
+const giN = c => GI_RK.indexOf(c.r) + 1;                                       // 1 (As) … 13 (Roi)
+const giVal = c => Math.min(10, giN(c));
+const giSum = A => A.reduce((t, c) => t + giVal(c), 0);
+const giName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi'));
+const giSubj = p => (p === 0 ? 'Tu' : giName(p));
+const giIsHuman = p => p === 0 && !(TEST && TEST.giBots);
+const giSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const giWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const giBon = () => (GI.bonus === '25' ? { gin: 25, under: 25, box: 25 } : { gin: 20, under: 10, box: 20 });
+
+// ================= Les séries : la meilleure façon de ranger une main =================
+// toutes les séries possibles dans des cartes : brelans et carrés (et leurs sous-brelans), suites de 3 et plus
+function giMeldsOf(cards) {
+    const out = [], byR = {}, byS = {};
+    for (const c of cards) { (byR[c.r] = byR[c.r] || []).push(c); (byS[c.s] = byS[c.s] || []).push(c); }
+    for (const r in byR) {
+        const g = byR[r];
+        if (g.length >= 3) out.push(g.slice());
+        if (g.length === 4) for (let i = 0; i < 4; i++) out.push(g.filter((_, j) => j !== i));
+    }
+    for (const s in byS) {
+        const g = byS[s].slice().sort((a, b) => giN(a) - giN(b));
+        for (let i = 0; i < g.length; i++) {
+            const run = [g[i]];
+            for (let j = i + 1; j < g.length && giN(g[j]) === giN(run[run.length - 1]) + 1; j++) { run.push(g[j]); if (run.length >= 3) out.push(run.slice()); }
+        }
+    }
+    return out;
+}
+// le meilleur rangement : { melds, dead, dw } (dw : les points des cartes libres, le plus petit possible)
+function giBest(cards) {
+    const M = giMeldsOf(cards);
+    let best = { melds: [], dead: cards.slice(), dw: giSum(cards) };
+    const rec = (i, chosen, used) => {
+        const dead = cards.filter(c => !used.has(c.id)), dw = giSum(dead);
+        if (dw < best.dw || (dw === best.dw && chosen.length < best.melds.length)) best = { melds: chosen.map(m => m.slice()), dead, dw };
+        for (let k = i; k < M.length; k++) {
+            const m = M[k];
+            if (m.some(c => used.has(c.id))) continue;
+            m.forEach(c => used.add(c.id)); chosen.push(m);
+            rec(k + 1, chosen, used);
+            chosen.pop(); m.forEach(c => used.delete(c.id));
+        }
+    };
+    rec(0, [], new Set());
+    return best;
+}
+// poser des cartes libres sur des séries (« lay off ») : une 4e carte de même valeur, ou au bout d'une suite ; on recommence tant que ça marche
+function giLayOff(melds, dead) {
+    const M = melds.map(m => m.slice()), D = dead.slice(), laid = [];
+    let changed = true;
+    while (changed) {
+        changed = false;
+        for (const c of D.slice()) {
+            for (const m of M) {
+                const isSet = m.every(x => x.r === m[0].r);
+                let ok = false;
+                if (isSet) ok = c.r === m[0].r && m.length < 4;
+                else if (c.s === m[0].s) { const ns = m.map(giN), lo = Math.min(...ns), hi = Math.max(...ns); ok = giN(c) === lo - 1 || giN(c) === hi + 1; }
+                if (ok) { m.push(c); if (!isSet) m.sort((a, b) => giN(a) - giN(b)); D.splice(D.indexOf(c), 1); laid.push({ c, on: m }); changed = true; break; }
+            }
+        }
+    }
+    return { melds: M, dead: D, laid, dw: giSum(D) };
+}
+// le défenseur : choisir ses séries pour que, après les poses sur le frappeur, il lui reste le moins de points
+function giDefend(hand, kMelds) {
+    const M = giMeldsOf(hand);
+    let best = null;
+    const rec = (i, chosen, used) => {
+        const dead = hand.filter(c => !used.has(c.id)), lo = giLayOff(kMelds, dead);
+        if (!best || lo.dw < best.dw) best = { melds: chosen.map(m => m.slice()), dead: lo.dead, laid: lo.laid, dw: lo.dw, kMelds: lo.melds };
+        for (let k = i; k < M.length; k++) {
+            const m = M[k];
+            if (m.some(c => used.has(c.id))) continue;
+            m.forEach(c => used.add(c.id)); chosen.push(m);
+            rec(k + 1, chosen, used);
+            chosen.pop(); m.forEach(c => used.delete(c.id));
+        }
+    };
+    rec(0, [], new Set());
+    return best;
+}
+
+// ================= La donne =================
+function giNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = [];
+    for (const s of GI_SUITS) for (const r of GI_RK) deck.push({ r, s, id: r + s });
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const d = GI.dealer, hands = [[], []];
+    for (let k = 0; k < 10; k++) for (const q of [1 - d, d]) hands[q].push(deck.pop());
+    const up = deck.pop();
+    GI.S = {
+        phase: 'first', hands, stock: deck, disc: [up], up, firstStep: 0, turn: 1 - d, took: null, drawn: null, knock: null, done: false,
+        seen: [[], []],                                                       // les cartes que chacun a prises à la défense (vues par l'autre)
+        thrown: [[], []],                                                     // les cartes que chacun a jetées
+        limit: GI.okla ? (up.r === 'A' ? 0 : giVal(up)) : 10, double: GI.okla && up.s === 'S',
+    };
+    GI.sel = null; GI.newIds = []; GI.result = null;
+}
+const giTop = () => { const D = GI.S.disc; return D[D.length - 1] || null; };
+// 1er tour : prendre la carte retournée, ou passer
+function giFirst(p, take) {
+    const S = GI.S;
+    if (!S || S.phase !== 'first' || S.turn !== p) return { ok: false };
+    const r = { ok: true, p, first: true, take: !!take };
+    if (take) { const c = S.disc.pop(); S.hands[p].push(c); S.took = c; S.seen[p].push(c.id); S.phase = 'discard'; r.c = c; if (p === 0) GI.newIds = [c.id]; return r; }
+    S.firstStep++;
+    if (S.firstStep === 1) { S.turn = GI.dealer; return r; }                 // le donneur peut la prendre à son tour
+    S.turn = 1 - GI.dealer; S.phase = 'draw'; S.mustStock = true; r.toStock = true;   // les deux passent : celui qui ne donne pas pioche (dans la pioche)
+    return r;
+}
+function giDraw(p, from) {
+    const S = GI.S;
+    if (!S || S.phase !== 'draw' || S.turn !== p || (from === 'disc' && (!S.disc.length || S.mustStock)) || (from === 'stock' && S.stock.length <= 2)) return { ok: false };
+    S.mustStock = false;
+    const c = from === 'disc' ? S.disc.pop() : S.stock.pop();
+    S.hands[p].push(c);
+    S.took = from === 'disc' ? c : null; S.drawn = c;
+    if (from === 'disc') S.seen[p].push(c.id);
+    S.phase = 'discard';
+    if (p === 0) GI.newIds = [c.id];
+    return { ok: true, p, from, c };
+}
+// jeter une carte ; knock : 'knock' (frapper) ou 'gin' — vérifiés ici
+function giCanKnockWith(p, id) {
+    const S = GI.S, H = S.hands[p].filter(c => c.id !== id);
+    if (H.length !== 10) return null;
+    const b = giBest(H);
+    return b.dw <= S.limit ? b : null;
+}
+function giDiscard(p, id, knock = false) {
+    const S = GI.S;
+    if (!S || S.phase !== 'discard' || S.turn !== p) return { ok: false };
+    const c = S.hands[p].find(x => x.id === id);
+    if (!c || (S.took && S.took.id === id)) return { ok: false };
+    let kb = null;
+    if (knock) { kb = giCanKnockWith(p, id); if (!kb) return { ok: false }; }
+    S.hands[p] = S.hands[p].filter(x => x !== c);
+    S.thrown[p].push(c.id);
+    const r = { ok: true, p, c };
+    if (knock) { S.discKnock = c; r.knock = true; r.gin = kb.dw === 0; giResolve(p, kb); return r; }
+    S.disc.push(c);
+    S.took = null; S.drawn = null;
+    if (p === 0) GI.newIds = [];
+    // la pioche est réduite à 2 cartes et personne n'a frappé : donne annulée
+    if (S.stock.length <= 2) { r.nul = true; S.phase = 'end'; S.done = true; GI.result = { nul: true }; GI.history.push({ manche: GI.manche, nul: true }); GI.gen++; giSave(); return r; }
+    S.turn = 1 - p; S.phase = 'draw';
+    return r;
+}
+// la fin de la donne : séries étalées, poses du défenseur, marque
+function giResolve(k, kb) {
+    const S = GI.S, d = 1 - k, B = giBon();
+    const gin = kb.dw === 0;
+    const def = gin ? (() => { const b = giBest(S.hands[d]); return { melds: b.melds, dead: b.dead, laid: [], dw: b.dw }; })() : giDefend(S.hands[d], kb.melds);
+    let winner, pts, kind;
+    if (gin) { winner = k; pts = B.gin + def.dw; kind = 'gin'; }
+    else if (def.dw <= kb.dw) { winner = d; pts = kb.dw - def.dw + B.under; kind = 'undercut'; }
+    else { winner = k; pts = def.dw - kb.dw; kind = 'knock'; }
+    if (S.double) pts *= 2;
+    GI.scores[winner] += pts; GI.boxes[winner]++;
+    S.phase = 'end'; S.done = true;
+    GI.result = { k, winner, pts, kind, kMelds: def.kMelds || kb.melds, kDead: kb.dead, kDw: kb.dw, dMelds: def.melds, dDead: def.dead, dLaid: def.laid, dDw: def.dw, disc: S.discKnock, double: S.double, limit: S.limit };
+    GI.history.push({ manche: GI.manche, winner, pts, kind, k });
+    GI.over = GI.scores.some(x => x >= GI.target);
+    if (GI.over) {
+        const w = GI.scores[0] >= GI.target ? 0 : 1, shut = GI.scores[1 - w] === 0;
+        GI.final = { w, game: shut ? 200 : 100, shut, tot: [0, 1].map(i => GI.scores[i] + GI.boxes[i] * B.box + (i === w ? (shut ? 200 : 100) : 0)) };
+    }
+    GI.gen++;
+    if (!(TEST && TEST.giBots)) giStat(st => {
+        st.donnes++; if (winner === 0) st.gagnees++; if (kind === 'gin' && k === 0) st.gins++; if (kind === 'undercut' && winner === 0) st.undercuts++;
+        if (GI.over) { st.parties++; if (GI.final.w === 0) st.partiesG++; }
+    });
+    giSave();
+}
+
+// ================= L'ordinateur =================
+const GI_ALL = (() => { const a = []; for (const s of GI_SUITS) for (const r of GI_RK) a.push({ r, s, id: r + s }); return a; })();
+// les cartes qu'on ne voit pas (ni dans sa main, ni jetées, ni prises par l'autre)
+function giUnseen(p) {
+    const S = GI.S, k = new Set(S.hands[p].map(c => c.id).concat(S.disc.map(c => c.id), S.seen[1 - p]));
+    return GI_ALL.filter(c => !k.has(c.id));
+}
+// la valeur d'une main de 10 cartes : ses points libres, moins ce qu'elle peut encore espérer (les cartes qui feraient une série)
+function giHandScore(H, U, oppSeen) {
+    const b = giBest(H);
+    let outs = 0;
+    const inMeld = new Set(b.melds.flat().map(c => c.id));
+    for (const c of b.dead) {
+        for (const u of U) {
+            if (u.r === c.r && b.dead.some(x => x !== c && x.r === c.r)) outs += 1;              // une paire attend sa 3e carte
+            else if (u.s === c.s && Math.abs(giN(u) - giN(c)) <= 2 && b.dead.some(x => x !== c && x.s === c.s && Math.abs(giN(x) - giN(c)) <= 2 && Math.abs(giN(x) - giN(u)) <= 2 && x.id !== u.id)) outs += 0.6;
+        }
+        if (U.some(u => u.r === c.r) && b.melds.some(m => m.length >= 3 && m.every(x => x.r === c.r))) outs += 0.2;
+    }
+    return b.dw - outs * 0.25 + (oppSeen || 0);
+}
+// le risque de jeter une carte : l'autre a pris à la défense des cartes de même valeur ou voisines
+function giDanger(c, p) {
+    const S = GI.S, took = S.seen[1 - p].map(id => GI_ALL.find(x => x.id === id));
+    let d = 0;
+    for (const t of took) { if (t.r === c.r) d += 3; else if (t.s === c.s && Math.abs(giN(t) - giN(c)) <= 2) d += 2; }
+    return d;
+}
+function giAiDiscard(p) {
+    const S = GI.S, H = S.hands[p], U = giUnseen(p);
+    if (TEST && TEST.giRandom && TEST.giRandom[p]) { const A = H.filter(c => !S.took || c.id !== S.took.id); return { id: A[Math.floor(Math.random() * A.length)].id, knock: false }; }
+    let best = null, bs = 1e9;
+    for (const c of H) {
+        if (S.took && c.id === S.took.id) continue;
+        const R = H.filter(x => x !== c), s = giHandScore(R, U) + giDanger(c, p) * 0.6 - giVal(c) * 0.05;
+        if (s < bs) { bs = s; best = c; }
+    }
+    // frapper ? dès que c'est permis (essais : attendre le gin rapporte moins), sauf s'il reste peu de cartes libres et beaucoup de pioche
+    let knock = false, kc = null, kdw = 99;
+    for (const c of H) { if (S.took && c.id === S.took.id) continue; const kb = giCanKnockWith(p, c.id); if (kb && kb.dw < kdw) { kdw = kb.dw; kc = c; } }
+    const KT = TEST && TEST.giKnockMax !== undefined ? TEST.giKnockMax : 10;
+    if (kc && (kdw === 0 || kdw <= KT) && !(TEST && TEST.giNoKnock)) { knock = true; best = kc; }   // giNoKnock : tests de la donne annulée
+    return { id: best.id, knock };
+}
+function giAiDraw(p) {
+    const S = GI.S, H = S.hands[p], t = giTop(), U = giUnseen(p);
+    if (TEST && TEST.giRandom && TEST.giRandom[p]) return S.phase === 'first' ? Math.random() < 0.3 : (Math.random() < 0.3 && t ? 'disc' : 'stock');
+    if (!t) return S.phase === 'first' ? false : 'stock';
+    // avec la carte de la défausse : la meilleure main après avoir jeté (pas cette carte-là)
+    const withT = H.concat([t]);
+    let bt = 1e9;
+    for (const c of H) { const R = withT.filter(x => x !== c); bt = Math.min(bt, giHandScore(R, U)); }
+    const now = giHandScore(H, U);
+    const DT = TEST && TEST.giDrawGain !== undefined ? TEST.giDrawGain : 4;   // essais « en duplicate » : 4 vaut +0,5 point par donne contre 1
+    const take = bt < now - DT;
+    if (S.phase === 'first') return take;
+    if (S.mustStock) return 'stock';
+    return take ? 'disc' : 'stock';
+}
+
+function giStats() { return Object.assign({ donnes: 0, gagnees: 0, gins: 0, undercuts: 0, parties: 0, partiesG: 0 }, loadJSON('gin_stats', {})); }
+function giStat(fn) { const s = giStats(); fn(s); if (!(TEST && !TEST.giSave)) saveJSON('gin_stats', s); }
+const GI_SAVE = ['S', 'dealer', 'scores', 'boxes', 'target', 'history', 'over', 'manche', 'result', 'bonus', 'okla', 'final', 'sortBy', 'order', 'aside'];
+function giSave() {
+    if (TEST && !TEST.giSave) return;
+    const o = {}; for (const k of GI_SAVE) o[k] = GI[k];
+    saveJSON('gin_game', o);
+}
+// =====================================================================
+// GIN RAMI : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function giMsg(text, err = false) { const m = $('gi-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const giRN = { A: 'As', R: 'Roi', D: 'Dame', V: 'Valet' };
+const giCn = c => `${c.r === 'D' ? 'la Dame' : c.r === 'A' ? "l'As" : 'le ' + (giRN[c.r] || c.r)} de ${SUIT_NAME[c.s]}`;
+const giMini = c => `${c.r === 'V' ? 'V' : c.r}${SUI(c.s)}`;
+const giUp = s => s[0].toUpperCase() + s.slice(1);
+const giPl = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+const giCanAct = () => GI.active && !GI.busy && GI.S && GI.S.phase !== 'end' && GI.S.turn === 0 && giIsHuman(0);
+// la main rangée : en séries (les séries d'abord, chacune avec sa couleur de trait, puis les cartes libres), par valeur, par couleur,
+// ou à la main (dans l'ordre où tu as glissé les cartes) ; les cartes mises à part restent au bout, à l'écart, et le tri ne les touche pas
+const GI_TRI = { series: 'séries', valeur: 'valeur', couleur: 'couleur', libre: 'à la main' };
+function giArrange(H) {
+    const b = giBest(H), grp = {};
+    b.melds.forEach((m, i) => m.forEach(c => { grp[c.id] = i; }));
+    GI.aside = (GI.aside || []).filter(id => H.some(c => c.id === id));
+    const side = GI.aside.map(id => H.find(c => c.id === id)), main = H.filter(c => !GI.aside.includes(c.id));
+    const so = c => GI_SUITS.indexOf(c.s);
+    let order;
+    if (GI.sortBy === 'valeur') order = main.slice().sort((x, y) => giN(x) - giN(y) || so(x) - so(y));
+    else if (GI.sortBy === 'couleur') order = main.slice().sort((x, y) => so(x) - so(y) || giN(x) - giN(y));
+    else if (GI.sortBy === 'libre') {
+        const pos = id => { const k = (GI.order || []).indexOf(id); return k < 0 ? 1e6 : k; };   // une carte nouvelle va au bout
+        order = main.slice().sort((x, y) => pos(x.id) - pos(y.id));
+    } else {
+        const inMain = c => !GI.aside.includes(c.id); order = [];            // les séries de toute la main (sans les cartes mises à part), puis les libres
+        b.melds.forEach(m => m.filter(inMain).sort((x, y) => giN(x) - giN(y) || so(x) - so(y)).forEach(c => order.push(c)));
+        b.dead.filter(inMain).sort((x, y) => so(x) - so(y) || giN(x) - giN(y)).forEach(c => order.push(c));
+    }
+    return { order: order.concat(side), nMain: order.length, grp, b };
+}
+function giRender() {
+    if (!GI.active || !GI.S) return;
+    const S = GI.S, can = giCanAct();
+    const B = giBon();
+    $('gi-stats').innerHTML = `<span class="chip">Toi ${GI.scores[0]} – ${GI.scores[1]} Ordi</span><span class="chip">en ${GI.target}</span><span class="chip">donnes ${GI.boxes[0]}–${GI.boxes[1]}</span>`;
+    const op = S.hands[1].length;
+    $('gi-opp').innerHTML = `<div class="ropp${S.turn === 1 && S.phase !== 'end' ? ' turn' : ''}"><b>${giName(1)}</b>${GI.dealer === 1 ? ' · <small>donneur</small>' : ''}<br>${giPl(op, 'carte')}` +
+        `<div class="minib">${'<i></i>'.repeat(Math.min(op, 11))}</div></div>`;
+    // l'information : tes points libres, la limite pour frapper, ce que l'Ordi a pris à la défausse
+    const jsel = GI.sel && !(S.took && S.took.id === GI.sel) ? GI.sel : null;      // la carte qu'on pourrait jeter (pas celle qu'on vient de prendre)
+    const mine = giBest(S.hands[0].length === 11 ? S.hands[0].filter(c => c.id !== (jsel || '')) : S.hands[0]);
+    const lim = S.limit === 0 ? 'seulement gin (carte retournée : un As)' : `${S.limit} ou moins${GI.okla ? ' (la carte retournée)' : ''}`;
+    const took = S.seen[1].map(id => GI_ALL.find(c => c.id === id)).filter(c => !S.thrown[1].includes(c.id));
+    $('gi-info').innerHTML = `${S.hands[0].length === 11 ? (jsel ? 'Si tu jettes cette carte, tes' : 'Tes') : 'Tes'} cartes libres : <b class="big">${S.hands[0].length === 11 && !jsel ? '…' : mine.dw}</b> points · pour frapper : ${lim}${S.double ? ' · ♠ : points doublés' : ''}<br>` +
+        `<small>${took.length ? `${giName(1)} a pris à la défausse : ${took.map(giMini).join(' ')}` : `${giName(1)} n'a encore rien pris à la défausse`}</small>`;
+    // le centre : la pioche et la défausse
+    const z = $('gi-center');
+    z.innerHTML = '';
+    const canDraw = can && S.phase === 'draw', canFirst = can && S.phase === 'first';
+    const pi = document.createElement('div'); pi.className = 'rpile' + (canDraw && S.stock.length > 2 ? ' go' : '');
+    pi.innerHTML = `<div class="lbl">Pioche</div><div class="card back"></div><div class="cnt">${S.stock.length}</div>`;
+    pi.onclick = () => { if (canDraw) giHumanDraw('stock'); };
+    z.appendChild(pi);
+    const ds = document.createElement('div'); ds.className = 'gidisc' + ((canDraw && !S.mustStock) || canFirst ? ' go' : '');
+    ds.innerHTML = `<div class="lbl">Défausse${S.phase === 'first' ? ' (carte retournée)' : ''}</div>`;
+    S.disc.slice(-3).forEach((c, i, A) => ds.appendChild(rmCardEl(c, i === A.length - 1 ? 'top' : 'old')));
+    if (!S.disc.length) ds.insertAdjacentHTML('beforeend', '<div class="card rvide"></div>');
+    ds.onclick = () => { if (canDraw && !S.mustStock) giHumanDraw('disc'); else if (canFirst) giHumanFirst(true); };
+    z.appendChild(ds);
+    // le bouton de tri, dans le coin du centre : il ne pousse rien
+    if (S.phase !== 'end') z.insertAdjacentHTML('beforeend', `<button class="gisort" data-act="sort">trier : ${GI_TRI[GI.sortBy] || 'séries'}</button>`);
+    // les boutons
+    const acts = $('gi-acts');
+    acts.innerHTML = '';
+    if (can) {
+        const t = giTop();
+        if (S.phase === 'first') acts.innerHTML = `<button class="act" data-gi="pass">Passer<small>je n'en veux pas</small></button><button class="act go" data-gi="ftake">Prendre ${giCn(t)}</button>`;
+        else if (S.phase === 'draw') acts.innerHTML = `<button class="act go" data-gi="stock">Piocher<small>la carte cachée</small></button>` + (t && !S.mustStock ? `<button class="act" data-gi="disc">Prendre ${giCn(t)}</button>` : '');
+        else if (S.phase === 'discard' && GI.sel) {
+            const c = S.hands[0].find(x => x.id === GI.sel), kb = GI.sel !== (S.took && S.took.id) ? giCanKnockWith(0, GI.sel) : null;
+            if (!(S.took && S.took.id === GI.sel)) acts.innerHTML = `<button class="act${kb ? '' : ' go'}" data-gi="throw">Jeter ${giCn(c)}</button>` +
+                (kb ? (kb.dw === 0 ? `<button class="act gin" data-gi="knock">Gin !<small>aucune carte libre</small></button>` : `<button class="act go" data-gi="knock">Frapper<small>« knock » : ${kb.dw} point${kb.dw > 1 ? 's' : ''}</small></button>`) : '');
+        }
+    }
+    // mettre une carte à part (au bout de la main, à l'écart), ou la remettre avec les autres : à tout moment
+    if (GI.sel && S.phase !== 'end' && S.hands[0].some(c => c.id === GI.sel))
+        acts.insertAdjacentHTML('beforeend', `<button class="act alt" data-gi="aside">${GI.aside.includes(GI.sel) ? 'Remettre' : 'Mettre à part'}</button>`);
+    $('gi-hint').disabled = !can;
+    // la main
+    const h = $('gi-hand');
+    h.innerHTML = '';
+    const A = giArrange(S.hands[0]);
+    let prev = null;
+    A.order.forEach((c, i) => {
+        const g = A.grp[c.id], aside = i >= A.nMain, cls = [GI.sel === c.id ? 'sel' : '', g !== undefined ? 'm' + (g % 3) : '', (GI.newIds || []).includes(c.id) ? 'newc' : '',
+            can && S.phase === 'discard' && S.took && S.took.id === c.id ? 'no' : '', aside ? 'aside' : ''].join(' ');
+        const el = rmCardEl(c, cls);
+        if (aside && i === A.nMain) { el.dataset.gap = '2'; el.appendChild(Object.assign(document.createElement('span'), { className: 'giaside-lbl', textContent: 'à part' })); }
+        else if (!aside && GI.sortBy === 'series' && prev !== null && (g !== prev || g === undefined) && prev !== 'dead') el.dataset.gap = '1';
+        prev = g === undefined ? 'dead' : g;
+        h.appendChild(el);
+    });
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = S.hands[0].length;
+    const gw = k => (k === '2' ? 18 : k === '1' ? 8 : 0), gaps = [...h.children].reduce((t, e) => t + gw(e.dataset.gap), 0);
+    const step = n > 1 ? Math.min(cw + 4, (W - cw - gaps) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw + gw(el.dataset.gap)) + 'px' : '0'; });
+    const me = $('gi-me');
+    me.className = 'pname t0' + (S.turn === 0 && S.phase !== 'end' ? ' turn' : '');
+    me.innerHTML = `${giName(0)}${GI.dealer === 0 ? ' · donneur' : ''} · ${giPl(A.b.melds.length, 'série')} · ${A.b.dw} point${A.b.dw > 1 ? 's' : ''} libre${A.b.dw > 1 ? 's' : ''}`;
+}
+
+// --- Le déroulement ---
+function giLog(m) { GI.log.push(m); if (GI.log.length > 3) GI.log.shift(); giMsg(GI.log.join('<br>')); }
+function giAfter(r) {
+    GI.busy = GI.aiRunning = false;
+    const S = GI.S, t = r.p === 0, nm = giSubj(r.p);
+    if (r.first) {
+        if (r.take) giLog(`${nm} prend${t ? 's' : ''} la carte retournée, ${giCn(r.c)}.`);
+        else giLog(`${nm} passe${t ? 's' : ''} : ${t ? 'tu ne veux' : 'il ne veut'} pas de ${giCn(giTop())}.${r.toStock ? ` ${GI.dealer === 1 ? 'Tu pioches' : giName(1) + ' pioche'} donc dans la pioche.` : ''}`);
+    } else if (r.from) giLog(r.from === 'disc' ? `${nm} prend${t ? 's' : ''} ${giCn(r.c)} à la défausse.` : `${nm} pioche${t ? 's' : ''}${t ? ' ' + giCn(r.c) : ''}.`);
+    else if (r.c) {
+        if (r.knock) giLog(r.gin ? `<b>${t ? 'Tu fais' : giName(1) + ' fait'} gin !</b> Aucune carte libre.` : `<b>${t ? 'Tu frappes' : giName(1) + ' frappe'}</b> (« knock »), avec ${giPl(GI.result.kDw, 'point')} de cartes libres.`);
+        else giLog(`${nm} jette${t ? 's' : ''} ${giCn(r.c)}.${r.nul ? ' La pioche est réduite à 2 cartes et personne n\'a frappé : la donne est annulée.' : ''}`);
+    }
+    if (t) GI.sel = null;
+    if (S.phase === 'end') { giRender(); setTimeout(giShowResult, TEST && !TEST.realtime ? 0 : 900); return; }
+    giSave(); giRender();
+    giContinue();
+}
+function giContinue() {
+    if (!GI.active || !GI.S || GI.S.phase === 'end') return;
+    if (!giIsHuman(GI.S.turn)) { setTimeout(giAiTurn, 0); return; }
+    giRender(); giPrompt();
+}
+function giPrompt() { giMsg(GI.log.join('<br>') + (GI.log.length ? '<br>' : '') + '<b>' + giQuestion() + '</b>'); }
+// une remarque (le tri, une carte mise à part) : à ton tour, la question reste en dessous
+function giNote(t) { giMsg(giCanAct() ? `${t}<br><b>${giQuestion()}</b>` : t); }
+function giQuestion() {
+    const S = GI.S;
+    let q;
+    if (S.phase === 'first') q = `Veux-tu ${giCn(giTop())} ? Prends cette carte, ou passe${GI.dealer === 1 ? '' : ' (tu es le donneur)'}.`;
+    else if (S.phase === 'draw') q = S.mustStock ? 'Pioche une carte dans la pioche.' : `Pioche une carte cachée, ou prends ${giCn(giTop())} à la défausse.`;
+    else {
+        let can = null; for (const c of S.hands[0]) { if (S.took && c.id === S.took.id) continue; const kb = giCanKnockWith(0, c.id); if (kb && (!can || kb.dw < can.dw)) can = { dw: kb.dw }; }
+        q = 'Touche la carte à jeter.' + (can ? (can.dw === 0 ? ' <b>Tu peux faire gin !</b>' : ` Tu peux frapper (${giPl(can.dw, 'point')} libre${can.dw > 1 ? 's' : ''}).`) : '');
+    }
+    return q;
+}
+async function giAiTurn() {
+    if (GI.aiRunning || !GI.active || !GI.S) return;
+    const S = GI.S, p = S.turn;
+    if (giIsHuman(p) || S.phase === 'end') return;
+    const gen = GI.gen;
+    GI.aiRunning = GI.busy = true;
+    giRender();
+    try {
+        await giWait(giSpeed());
+        if (HALTED || !GI.active || gen !== GI.gen || S.turn !== p || S.phase === 'end') return;
+        let r;
+        if (S.phase === 'first') r = giFirst(p, giAiDraw(p));
+        else if (S.phase === 'draw') { r = giDraw(p, giAiDraw(p)); if (!r.ok) r = giDraw(p, 'stock'); }
+        else { const d = giAiDiscard(p); r = giDiscard(p, d.id, d.knock); }
+        if (TEST && TEST.check) TEST.check(GI, r);
+        if (!r.ok) { GI.errs.push(['coup refusé', p, S.phase]); return; }
+        giAfter(r);
+    } finally { GI.aiRunning = false; GI.busy = false; }
+}
+const giCardsH = (A, laid = []) => `<div class="grp">${A.map(c => rmCardEl(c, laid.includes(c.id) ? 'laid' : '').outerHTML).join('')}</div>`;
+function giShowResult() {
+    const R = GI.result;
+    if (!R) return;
+    if (TEST && TEST.giBots) { hook('onGinDonne', R, GI); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (GI.over) giNewPartie(); else giNewManche(); } }, 0); return; }
+    if (R.nul) {
+        modal(`<div class="endgame"><h3>Donne annulée</h3><p>Il ne reste que 2 cartes dans la pioche et personne n'a frappé : personne ne marque. ${GI.dealer === 0 ? 'Tu redonnes' : giName(GI.dealer) + ' redonne'}.</p></div>`,
+            [{ label: 'Donne suivante', value: 'next' }], 2).then(() => giNewManche(true));
+        return;
+    }
+    const k = R.k, d = 1 - k, B = giBon();
+    const laidIds = R.dLaid.map(x => x.c.id);
+    const head = R.kind === 'gin' ? `${k === 0 ? 'Tu fais' : giName(k) + ' fait'} gin !` : R.kind === 'undercut' ? `« Undercut » : ${d === 0 ? 'tu passes' : giName(d) + ' passe'} sous ${k === 0 ? 'toi' : giName(k)} !` : `${k === 0 ? 'Tu as frappé' : giName(k) + ' a frappé'}`;
+    const body = `<div class="gires">
+        <div class="zone"><b>${k === 0 ? 'Toi' : giName(k)} (${R.kind === 'gin' ? 'gin' : 'frappe'}) — ${giPl(R.kDw, 'point')} libre${R.kDw > 1 ? 's' : ''}</b><div class="gicards">${R.kMelds.map(m => giCardsH(m, laidIds)).join('')}${R.kDead.length ? `<div class="grp dead">${giCardsH(R.kDead)}</div>` : ''}</div>
+            ${R.dLaid.length ? `<span class="lbl2">en bleu : les cartes posées par ${d === 0 ? 'toi' : giName(d)}</span>` : ''}</div>
+        <div class="zone"><b>${d === 0 ? 'Toi' : giName(d)} — ${giPl(R.dDw, 'point')} libre${R.dDw > 1 ? 's' : ''}</b><div class="gicards">${R.dMelds.map(m => giCardsH(m)).join('')}${R.dDead.length ? `<div class="grp dead">${giCardsH(R.dDead)}</div>` : ''}${!R.dMelds.length && !R.dDead.length ? '<i>toutes posées</i>' : ''}</div></div>
+        <p>${R.kind === 'gin' ? `Gin : ${B.gin} points + les ${R.dDw} points libres de l'autre` : R.kind === 'undercut' ? `L'autre a autant ou moins de points libres : la différence (${R.kDw - R.dDw}) + ${B.under}` : `La différence des points libres : ${R.dDw} − ${R.kDw}`}${R.double ? ', doublé (carte retournée à pique)' : ''} = <b>${R.pts} points</b> pour ${R.winner === 0 ? 'toi' : giName(R.winner)}.</p>
+        <table class="sheet"><tr><th></th><th>Points</th><th>Donnes gagnées</th></tr><tr><td>Toi</td><td><b>${GI.scores[0]}</b></td><td>${GI.boxes[0]}</td></tr><tr><td>${giName(1)}</td><td><b>${GI.scores[1]}</b></td><td>${GI.boxes[1]}</td></tr></table></div>`;
+    modal(`<div class="endgame"><h3>${head}</h3>${body}<div class="next">${GI.over ? 'La partie est finie.' : `Partie en ${GI.target} points. ${R.winner === 0 ? 'Tu donnes' : giName(R.winner) + ' donne'} la suivante.`}</div></div>`,
+        [{ label: GI.over ? 'Voir le résultat' : 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') { if (GI.over) giShowFinal(); else giNewManche(); }
+        else { giSave(); location.reload(); }
+    });
+}
+function giShowFinal() {
+    const F = GI.final, B = giBon(), w = F.w;
+    giSave();
+    modal(`<div class="endgame"><div class="trophy">${w === 0 ? '🏆' : '🃏'}</div><h3>${w === 0 ? 'Tu gagnes la partie !' : giName(1) + ' gagne la partie'}</h3>
+        <table class="sheet"><tr><th></th><th>Toi</th><th>${giName(1)}</th></tr><tr><td>Points</td><td>${GI.scores[0]}</td><td>${GI.scores[1]}</td></tr>
+        <tr><td>Donnes gagnées × ${B.box}</td><td>${GI.boxes[0] * B.box}</td><td>${GI.boxes[1] * B.box}</td></tr><tr><td>Partie${F.shut ? ' (blanchissage)' : ''}</td><td>${w === 0 ? F.game : 0}</td><td>${w === 1 ? F.game : 0}</td></tr>
+        <tr><td><b>Total</b></td><td><b>${F.tot[0]}</b></td><td><b>${F.tot[1]}</b></td></tr></table>
+        <div class="next">L'écart : ${Math.abs(F.tot[0] - F.tot[1])} points.</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'new') giNewPartie();
+        else { saveJSON('gin_game', null); location.reload(); }
+    });
+}
+function giNewPartie() {
+    tirageAuSort(Object.assign(tirFr(GI_RK.slice()), {
+        jeu: 'gin', n: 2, nom: giName, suivant: p => 1 - p, regle: 'petite', defaut: () => 1, premier: () => null,
+        intro: 'Chacun tire une carte : la plus petite donne (l\'As est la plus petite). L\'autre parle le premier.',
+    }), d => {
+        Object.assign(GI, { scores: [0, 0], boxes: [0, 0], history: [], manche: 0, over: false, final: null, result: null, dealer: d });
+        giNewManche(true);
+    });
+}
+// keep : le même donneur (début de partie, donne annulée) ; sinon le gagnant de la donne donne
+function giNewManche(keep) {
+    GI.gen++;
+    GI.manche++;
+    if (!keep && GI.result && GI.result.winner !== undefined) GI.dealer = GI.result.winner;
+    if (TEST && TEST.seed !== undefined) giNewDeal(TEST.seed * 1000 + (GI.deals = (GI.deals || 0) + 1)); else giNewDeal();
+    GI.aside = []; GI.order = [];
+    if (GI.sortBy === 'libre') GI.sortBy = (() => { try { return localStorage.getItem('gin_tri') || 'series'; } catch (_) { return 'series'; } })();
+    giSave(); giRender();
+    GI.log = [`Donne ${GI.manche} : ${GI.dealer === 0 ? 'tu donnes' : giName(GI.dealer) + ' donne'} 10 cartes chacun et retourne ${giCn(giTop())}.${GI.okla ? ` Oklahoma : pour frapper, ${GI.S.limit === 0 ? 'il faut gin' : GI.S.limit + ' points libres ou moins'}${GI.S.double ? ' ; carte à pique : points doublés' : ''}.` : ''}`];
+    giMsg(GI.log[0]);
+    setTimeout(giContinue, TEST && !TEST.realtime ? 0 : 700);
+}
+
+// --- Le joueur ---
+function giSelect(id) {
+    const S = GI.S;
+    if (!GI.active || !S || S.phase === 'end' || !giIsHuman(0)) return;
+    const c = S.hands[0].find(x => x.id === id);
+    if (!c) return;
+    if (GI.sel === id) { GI.sel = null; giRender(); return; }
+    GI.sel = id;
+    if (giCanAct() && S.phase === 'discard' && S.took && S.took.id === id) { giRender(); giMsg(`Tu viens de prendre ${giCn(c)} à la défausse : tu ne peux pas la rejeter tout de suite (mais tu peux la ranger ou la mettre à part).`, true); return; }
+    if ($('gi-msg').className === 'err' && giCanAct()) giPrompt();
+    giRender();
+}
+function giSort() {
+    const k = ['series', 'valeur', 'couleur'], i = k.indexOf(GI.sortBy);
+    GI.sortBy = k[(i + 1) % 3];                                              // « à la main » repasse aux séries
+    try { localStorage.setItem('gin_tri', GI.sortBy); } catch (_) { }
+    giSave(); giRender();
+    giNote(`Cartes triées par ${GI_TRI[GI.sortBy]}. Tu peux aussi les ranger en les faisant glisser.`);
+}
+function giAside() {
+    const id = GI.sel;
+    if (!id) return;
+    if (GI.aside.includes(id)) GI.aside = GI.aside.filter(x => x !== id);
+    else GI.aside.push(id);
+    const back = !GI.aside.includes(id);
+    GI.sel = null; giSave(); giRender();
+    giNote(back ? 'Carte remise avec les autres.' : 'Carte mise à part : elle reste au bout, et le tri ne la touche pas.');
+}
+// glisser une carte pour la ranger : vers la droite, après la dernière carte, elle va dans le groupe « à part »
+let gidrag = null;
+$('gi-hand').addEventListener('pointerdown', e => {
+    const el = e.target.closest('.card');
+    if (!el || !GI.active || !GI.S || GI.S.phase === 'end') return;
+    gidrag = { id: el.dataset.id, el, sx: e.clientX, moved: false };
+    try { $('gi-hand').setPointerCapture(e.pointerId); } catch (_) { }
+});
+$('gi-hand').addEventListener('pointermove', e => {
+    const d = gidrag;
+    if (!d) return;
+    const dx = e.clientX - d.sx;
+    if (!d.moved && Math.abs(dx) < 10) return;
+    d.moved = true;
+    d.el.classList.add('dragging');
+    d.el.style.zIndex = 50;
+    d.el.style.transform = `translate(${dx}px, -22px)`;
+});
+$('gi-hand').addEventListener('pointerup', e => {
+    const d = gidrag;
+    gidrag = null;
+    if (!d) return;
+    if (!d.moved) { giSelect(d.id); return; }
+    const S = GI.S, H = S.hands[0];
+    if (!H.some(c => c.id === d.id)) { giRender(); return; }
+    const A = giArrange(H), others = [...$('gi-hand').querySelectorAll('.card')].filter(x => x !== d.el);
+    const ids = others.map(x => x.dataset.id);
+    const idx = others.filter(x => { const r = x.getBoundingClientRect(); return r.left + r.width / 2 < e.clientX; }).length;
+    const aside = GI.aside.filter(id => id !== d.id), mainIds = ids.filter(id => !aside.includes(id));
+    const edge = mainIds.length ? others[mainIds.length - 1].getBoundingClientRect().right : -1e9;
+    if (idx > mainIds.length || (idx === mainIds.length && e.clientX > edge + (aside.length ? 0 : 4))) {
+        aside.splice(Math.max(0, idx - mainIds.length), 0, d.id);
+        GI.aside = aside;
+        giNote('Carte mise à part : elle reste au bout, et le tri ne la touche pas.');
+    } else {
+        GI.aside = aside;
+        mainIds.splice(idx, 0, d.id);
+        GI.order = mainIds; GI.sortBy = 'libre';
+    }
+    giSave(); giRender();
+});
+$('gi-hand').addEventListener('pointercancel', () => { gidrag = null; giRender(); });
+$('gi-center').addEventListener('click', e => { if (e.target.closest('button.gisort')) { e.stopPropagation(); giSort(); } });
+function giHuman(fn) { if (!giCanAct()) return; const r = fn(); if (r && r.ok) { if (TEST && TEST.check) TEST.check(GI, r); giAfter(r); } }
+const giHumanFirst = take => giHuman(() => giFirst(0, take));
+const giHumanDraw = from => giHuman(() => giDraw(0, from));
+function giHint() {
+    if (!giCanAct()) return;
+    const S = GI.S;
+    if (S.phase === 'first' || S.phase === 'draw') {
+        const a = giAiDraw(0), take = a === true || a === 'disc';
+        hintBox(`<p>💡 ${take ? `Prends ${giCn(giTop())}` : S.phase === 'first' ? 'Passe' : 'Pioche'}.</p><p>${take ? 'Elle fait une série (ou presque) avec tes cartes : tes points libres baissent nettement.' : 'Elle ne t\'aide pas assez : en la prenant, tu montrerais aussi à l\'autre ce que tu cherches.'}</p>`);
+        return;
+    }
+    const d = giAiDiscard(0), c = S.hands[0].find(x => x.id === d.id);
+    GI.sel = d.id; giRender();
+    const kb = d.knock ? giCanKnockWith(0, d.id) : null;
+    hintBox(`<p>💡 ${kb ? (kb.dw === 0 ? `<b>Gin !</b> Jette ${giCn(c)} en faisant gin.` : `Frappe en jetant ${giCn(c)} : il te restera ${giPl(kb.dw, 'point')} libre${kb.dw > 1 ? 's' : ''}.`) : `Jette ${giCn(c)}.`}</p>` +
+        `<p>${kb ? 'Frapper dès qu\'on peut rapporte le plus (des milliers de donnes d\'essai) : l\'autre n\'a pas le temps de finir ses séries.' : 'Garde les cartes qui font ou peuvent faire une série ; évite de donner à l\'autre des cartes voisines de celles qu\'il a prises.'}</p>` +
+        `<p><small>La carte est choisie : touche ${kb ? '« Frapper » (ou « Gin ! »)' : '« Jeter »'}.</small></p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function giStart(opts) {
+    GI.active = true;
+    $('gin').hidden = false;
+    GI.errs = [];
+    const sv = opts.resume ? loadJSON('gin_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(GI, sv, { busy: false, aiRunning: false, sel: null, log: ['Partie reprise.'], newIds: [] });
+        giRender();
+        if (GI.S.phase === 'end') { giShowResult(); return; }
+        setTimeout(giContinue, 400);
+        return;
+    }
+    GI.target = opts.target ? +opts.target : 100;
+    try { GI.sortBy = localStorage.getItem('gin_tri') || 'series'; } catch (_) { GI.sortBy = 'series'; }
+    GI.bonus = opts.bonus || 'pagat';
+    GI.okla = !!opts.okla;
+    giNewPartie();
+}
+async function giMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Les donnes jouées</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes gagnées, gins, parties</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const K = { knock: 'frappe', gin: 'gin', undercut: 'undercut' };
+        const rows = GI.history.map(h => h.nul ? `<tr><td>${h.manche}</td><td>annulée</td><td></td><td></td></tr>` : `<tr><td>${h.manche}</td><td>${K[h.kind]} (${h.k === 0 ? 'toi' : giName(1)})</td><td>${h.winner === 0 ? h.pts : ''}</td><td>${h.winner === 1 ? h.pts : ''}</td></tr>`).join('');
+        modal(`<h3>Feuille de marque</h3><table class="sheet"><tr><th>#</th><th>Fin</th><th>Toi</th><th>${giName(1)}</th></tr>${rows}<tr><td></td><td><b>Total</b></td><td><b>${GI.scores[0]}</b></td><td><b>${GI.scores[1]}</b></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = giStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Gin Rami</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Donnes</td><td>${s.donnes}</td><td></td></tr><tr><td>Gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.donnes)}</td></tr>
+            <tr><td>Tes gins</td><td>${s.gins}</td><td></td></tr><tr><td>Tes « undercuts »</td><td>${s.undercuts}</td><td></td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td></td></tr><tr><td>Gagnées</td><td>${s.partiesG}</td><td>${pc(s.partiesG, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les points repartent à 0 ?')) giNewPartie(); }
+    else if (v === 'home') { giSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function giRulesHTML() {
+    const B = giBon();
+    return `<h3>Règles : Gin Rami</h3>${originHTML('gin')}
+    <h4>But</h4><p>Ranger ses 10 cartes en <b>séries</b> et terminer la donne avant l'autre, avec le moins possible de cartes libres (« deadwood »). La partie se joue en <b>${GI.target} points</b>.</p>
+    <h4>Les cartes</h4><p>52 cartes. L'<b>As vaut 1</b> (A-2-3 se suit, mais pas Dame-Roi-As), 2 à 10 leur valeur, Valet, Dame et Roi <b>10</b>.</p>
+    <h4>Les séries</h4><ul><li>3 ou 4 cartes de même valeur (brelan, carré) ;</li><li>3 cartes ou plus à la suite dans la même couleur.</li><li>Une carte ne compte que dans une seule série. Les séries restent dans la main jusqu'à la fin.</li></ul>
+    <h4>Le jeu</h4><ul><li>10 cartes chacun ; on retourne la carte suivante (le début de la défausse).</li>
+        <li>1er tour : celui qui ne donne pas peut prendre la carte retournée ; s'il passe, le donneur peut la prendre ; si les deux passent, celui qui ne donne pas pioche.</li>
+        <li>Ensuite, à son tour : <b>prendre</b> une carte (la carte cachée de la pioche, ou la carte du dessus de la défausse), puis <b>jeter</b> une carte. On ne peut pas rejeter la carte qu'on vient de prendre à la défausse.</li></ul>
+    <h4>Finir la donne</h4><ul><li><b>Frapper</b> (« knock ») : si, après avoir jeté, tes cartes libres font <b>${GI.okla ? 'au plus la valeur de la carte retournée (Oklahoma)' : '10 points ou moins'}</b>, tu peux terminer.</li>
+        <li><b>Gin</b> : aucune carte libre. C'est permis n'importe quand.</li>
+        <li>L'autre étale ses séries ; ses cartes libres, il peut les <b>poser</b> sur les séries du frappeur (une 4e carte, ou au bout d'une suite) — pas après un gin. Le programme fait les poses au mieux.</li></ul>
+    <h4>La marque</h4><ul><li>Frappe : le frappeur marque la <b>différence</b> des points libres.</li><li><b>« Undercut »</b> : si l'autre a autant ou moins de points libres, c'est lui qui marque la différence + <b>${B.under}</b>.</li>
+        <li><b>Gin</b> : <b>${B.gin}</b> + les points libres de l'autre (pas d'undercut possible).</li>
+        <li>S'il ne reste que 2 cartes dans la pioche et que personne ne frappe : la donne est annulée.</li>
+        <li>Fin de partie : le premier à ${GI.target} gagne 100 points de bonus (200 si l'autre n'a rien marqué), et chacun ${B.box} points par donne gagnée.</li>
+        ${GI.okla ? '<li>Oklahoma : un As retourné oblige à faire gin ; une carte retournée à pique double les points de la donne.</li>' : ''}</ul>
+    <h4>Sur cet écran</h4><ul><li>Ta main est rangée toute seule en <b>séries</b> (soulignées en couleur), puis les cartes libres. Le bouton « trier » passe au tri par <b>valeur</b> ou par <b>couleur</b>.</li>
+        <li>Pour ranger ta main à ta façon, <b>fais glisser</b> une carte à sa nouvelle place. Pour <b>mettre une carte à part</b>, touche-la puis « Mettre à part », ou fais-la glisser tout à droite : elle reste au bout, à l'écart (soulignée en jaune), et le tri ne la touche pas. « Remettre » la rend aux autres.</li><li>Touche la pioche ou la défausse pour prendre ; touche une carte puis « Jeter », « Frapper » ou « Gin ! ».</li><li>En haut : les cartes que l'Ordi a prises à la défausse (ne lui donne pas leurs voisines !).</li></ul>`;
+}
+
+$('gi-acts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.gi;
+    if (k === 'pass') giHumanFirst(false); else if (k === 'ftake') giHumanFirst(true);
+    else if (k === 'stock' || k === 'disc') giHumanDraw(k);
+    else if (k === 'throw') giHuman(() => giDiscard(0, GI.sel, false));
+    else if (k === 'knock') giHuman(() => giDiscard(0, GI.sel, true));
+    else if (k === 'aside') giAside(); });
+$('gi-hint').addEventListener('click', giHint);
+$('gi-rules').addEventListener('click', () => showHelp(giRulesHTML()));
+$('gi-menu').addEventListener('click', giMenu);
+window.addEventListener('resize', () => { if (GI.active) giRender(); });
+document.addEventListener('visibilitychange', () => { if (GI.active) giSave(); });
+window.gin = { GI, giFirst, giDraw, giDiscard, giBest, giDefend, giLayOff, giAiDraw, giAiDiscard, giRender, giSelect, giNewDeal, giCanKnockWith };
+// Gin Rami : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'gin',
+    pays: 'États-Unis',
+    nom: 'Gin Rami',
+    nomOrigine: 'Gin Rummy',
+    famille: 'defausse',
+    sous: 'à deux',
+    desc: 'Le rami à deux de New York : 10 cartes, on forme des suites et des brelans sans les poser ; on « frappe » (knock) avec 10 points libres ou moins, ou on fait « gin » avec une main parfaite.',
+    origine: `Inventé vers 1909 à Brooklyn par Elwood T. Baker, professeur de whist, et son fils ; devenu la grande mode des années 1940 grâce aux vedettes d'Hollywood. Règles de Pagat.`,
+    actif: () => GI.active,
+    enregistrer: () => giSave(),
+    partie: () => { const s = loadJSON('gin_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le Gin Rami · toi ${s.scores[0]} – ${s.scores[1]} Ordi (en ${s.target})`,
+    enregistree: s => `Gin Rami enregistré : toi <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> Ordi.`,
+    reprendre: () => giStart({ resume: true }),
+    ordis: () => 1,
+    reglages: [{
+        lignes: [
+            { titre: 'Gin Rami : partie en', cle: 'giTarget', choix: [[50, '50 points'], [100, '100 points'], [150, '150 points']], defaut: 100 },
+            { titre: 'Les bonus', cle: 'giBonus', choix: [['pagat', 'Gin 20, undercut 10, donne 20 (Pagat)'], ['25', 'Tous à 25']], defaut: 'pagat' },
+            { titre: 'Oklahoma', cle: 'giOkla', choix: [[false, 'Non : frapper à 10 ou moins'], [true, 'La carte retournée fixe la limite (pique : double)']], defaut: false },
+            TIRAGE,
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `À deux, 52 cartes, 10 cartes chacun. On pioche, on jette, on range ses cartes en séries (brelans, suites). On frappe (« knock ») avec ${o.giOkla ? 'au plus la valeur de la carte retournée' : '10 points ou moins'} de cartes libres, ou on fait « gin » sans aucune. Partie en ${o.giTarget} points.` +
+            (() => { const s = giStats(); return s.parties ? `<br><b>Tes résultats</b> : ${s.partiesG} parties gagnées sur ${s.parties}` : ''; })(),
+    }],
+    lancer: o => giStart({ target: o.giTarget, bonus: o.giBonus, okla: o.giOkla }),
+    regles: o => avecTemp(GI, { target: o.giTarget, bonus: o.giBonus, okla: o.giOkla }, giRulesHTML),
+    test: T => giStart({ target: T.target || 100, bonus: T.bonus || 'pagat', okla: !!T.okla }),
+});
+// =====================================================================
+// CRIBBAGE (Angleterre, États-Unis, Canada) — règles de Pagat (pagat.com/adders/crib6.html), cribbage à 6 cartes, à deux
+// 52 cartes ; Roi (fort) … As (faible) ; en points : As 1, 2 à 10 leur valeur, figures 10.
+// Le donneur distribue 6 cartes ; chacun en met 2 dans le « crib » (la caisse), qui est au donneur.
+// On retourne une carte (le « starter ») : un Valet donne 2 points au donneur (« his heels »).
+// Le jeu (« pegging ») : on pose ses cartes à tour de rôle en annonçant le total, sans dépasser 31 :
+// 15 → 2 ; 31 → 2 ; paire 2, brelan 6, carré 12 ; suite de 3 cartes ou plus (dans n'importe quel ordre) → 1 par carte ;
+// qui ne peut pas jouer dit « go » : la dernière carte avant le recommencement vaut 1 (sauf 31). Puis on recommence à 0.
+// Le décompte (« show ») : la main de celui qui ne donne pas, celle du donneur, puis le crib, chacune avec le starter :
+// chaque 15 → 2, paires, suites, couleur (4 ou 5 ; le crib seulement 5), « his nobs » (le Valet de la couleur du starter) → 1.
+// Le premier à 121 gagne, tout de suite (même au milieu du jeu).
+// =====================================================================
+const CB = {
+    active: false, S: null, dealer: 0, scores: [0, 0], back: [0, 0], target: 121, history: [], over: false, manche: 0,
+    busy: false, aiRunning: false, gen: 0, sel: [], log: [], errs: [], newIds: [], result: null, winner: -1,
+};
+const CB_RK = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R'];
+const cbN = c => CB_RK.indexOf(c.r) + 1;
+const cbVal = c => Math.min(10, cbN(c));
+const cbName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi'));
+const cbSubj = p => (p === 0 ? 'Tu' : cbName(p));
+const cbIsHuman = p => p === 0 && !(TEST && TEST.cbBots);
+const cbSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const cbWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const CB_ALL = (() => { const a = []; for (const s of ['S', 'H', 'C', 'D']) for (const r of CB_RK) a.push({ r, s, id: r + s }); return a; })();
+const cbSort = H => H.sort((a, b) => cbN(a) - cbN(b) || 'SHCD'.indexOf(a.s) - 'SHCD'.indexOf(b.s));
+
+// ================= Le décompte d'une main (4 cartes + le starter) =================
+// renvoie { total, items: [{ k: '15'|'paire'|'suite'|'couleur'|'nobs', cards, pts }] }
+function cbScoreHand(hand, st, crib = false) {
+    const all = st ? hand.concat([st]) : hand.slice(), items = [];
+    // les quinze : toutes les façons de faire 15
+    for (let m = 1; m < (1 << all.length); m++) {
+        const g = all.filter((_, i) => m & (1 << i));
+        if (g.length >= 2 && g.reduce((t, c) => t + cbVal(c), 0) === 15) items.push({ k: '15', cards: g, pts: 2 });
+    }
+    // les paires (un brelan fait 3 paires, un carré 6)
+    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) if (all[i].r === all[j].r) items.push({ k: 'paire', cards: [all[i], all[j]], pts: 2 });
+    // les suites : la plus longue, autant de fois qu'il y a de façons de la faire
+    const cnt = {}; all.forEach(c => { cnt[cbN(c)] = (cnt[cbN(c)] || 0) + 1; });
+    let best = null;
+    for (let a = 1; a <= 13; a++) { let b = a; while (cnt[b]) b++; const L = b - a; if (L >= 3 && (!best || L > best.L)) best = { a, L }; }
+    if (best) {
+        const groups = []; for (let n = best.a; n < best.a + best.L; n++) groups.push(all.filter(c => cbN(c) === n));
+        const rec = (i, cur) => { if (i === groups.length) { items.push({ k: 'suite', cards: cur.slice(), pts: best.L }); return; } for (const c of groups[i]) { cur.push(c); rec(i + 1, cur); cur.pop(); } };
+        rec(0, []);
+    }
+    // la couleur : les 4 cartes de la main (5 avec le starter) ; le crib seulement à 5
+    if (hand.length === 4 && hand.every(c => c.s === hand[0].s)) {
+        if (st && st.s === hand[0].s) items.push({ k: 'couleur', cards: all, pts: 5 });
+        else if (!crib) items.push({ k: 'couleur', cards: hand.slice(), pts: 4 });
+    }
+    // « his nobs » : le Valet de la couleur du starter
+    if (st) { const j = hand.find(c => c.r === 'V' && c.s === st.s); if (j) items.push({ k: 'nobs', cards: [j], pts: 1 }); }
+    return { total: items.reduce((t, x) => t + x.pts, 0), items };
+}
+// les points d'une carte posée pendant le jeu (seq : les cartes de la manche en cours, la nouvelle comprise)
+function cbPegScore(seq, total) {
+    const items = [], n = seq.length, last = seq[n - 1];
+    if (total === 15) items.push({ k: '15', pts: 2 });
+    if (total === 31) items.push({ k: '31', pts: 2 });
+    let same = 1; for (let i = n - 2; i >= 0 && seq[i].r === last.r; i--) same++;
+    if (same >= 2) items.push({ k: same === 2 ? 'paire' : same === 3 ? 'brelan' : 'carré', pts: [0, 0, 2, 6, 12][same] });
+    for (let L = n; L >= 3; L--) {
+        const ns = seq.slice(n - L).map(cbN).sort((a, b) => a - b);
+        if (ns.every((x, i) => !i || x === ns[i - 1] + 1)) { items.push({ k: 'suite', pts: L, L }); break; }
+    }
+    return items;
+}
+
+// ================= La donne =================
+function cbNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = CB_ALL.map(c => ({ ...c }));
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const d = CB.dealer, hands = [[], []];
+    for (let k = 0; k < 6; k++) for (const q of [1 - d, d]) hands[q].push(deck.pop());
+    hands.forEach(cbSort);
+    CB.S = {
+        phase: 'discard', hands, deck, crib: [], cribFrom: [[], []], starter: null, kept: [[], []],
+        peg: { seq: [], total: 0, go: [false, false], last: -1, played: [[], []], round: 0 }, turn: 1 - d, done: false, show: null,
+    };
+    CB.sel = []; CB.newIds = []; CB.result = null;
+}
+// marquer des points (et regarder si la partie est finie : le premier à 121 gagne tout de suite)
+function cbScore(p, pts) {
+    if (!pts || CB.over) return false;
+    CB.back[p] = CB.scores[p]; CB.scores[p] = Math.min(CB.target, CB.scores[p] + pts);
+    if (CB.scores[p] >= CB.target) { CB.over = true; CB.winner = p; CB.S.phase = 'end'; CB.S.done = true; cbGameEnd(); return true; }
+    return false;
+}
+// mettre 2 cartes au crib ; quand les deux l'ont fait, on retourne le starter
+function cbDiscard(p, ids) {
+    const S = CB.S;
+    if (!S || S.phase !== 'discard' || S.cribFrom[p].length || ids.length !== 2 || ids[0] === ids[1]) return { ok: false };
+    const cs = ids.map(id => S.hands[p].find(c => c.id === id));
+    if (cs.some(c => !c)) return { ok: false };
+    S.hands[p] = S.hands[p].filter(c => !ids.includes(c.id));
+    S.cribFrom[p] = cs; S.crib.push(...cs);
+    const r = { ok: true, p, disc: cs };
+    if (S.cribFrom[0].length && S.cribFrom[1].length) {
+        S.kept = S.hands.map(H => H.slice());
+        S.starter = S.deck.splice(Math.floor((TEST && TEST.seed !== undefined ? 0.5 : Math.random()) * (S.deck.length - 8)) + 4, 1)[0];   // l'autre coupe, le donneur retourne
+        r.starter = S.starter;
+        S.phase = 'peg'; S.turn = 1 - CB.dealer;
+        if (S.starter.r === 'V') { r.heels = true; cbScore(CB.dealer, 2); }
+    } else S.turn = 1 - p;
+    return r;
+}
+const cbCanPlay = (p, S = CB.S) => S.hands[p].some(c => S.peg.total + cbVal(c) <= 31);
+// fin d'une manche du jeu : la dernière carte vaut 1 (sauf 31), on recommence à 0 ; celui qui n'a pas joué en dernier commence
+function cbEndRound(S, r, sim) {
+    const P = S.peg, last = P.last;
+    if (P.total !== 31 && last >= 0) { r.lastCard = last; if (sim) sim.pts[last] += 1; else if (cbScore(last, 1)) return; }
+    // la série finie reste à l'écran (en plus pâle) jusqu'à la première carte de la suivante : on voit comment elle s'est terminée
+    if (!sim) P.prev = { seq: P.seq.slice(), total: P.total, last, lastCard: r.lastCard !== undefined };
+    P.seq = []; P.total = 0; P.go = [false, false]; P.round++;
+    const q = 1 - last;
+    if (!S.hands[0].length && !S.hands[1].length) { S.phase = 'show'; r.endPeg = true; return; }
+    S.turn = S.hands[q].length ? q : last;
+}
+// après une carte ou un « go », à qui le tour ?
+function cbNext(S, p, r, sim) {
+    const P = S.peg, q = 1 - p;
+    if (!P.go[q] && S.hands[q].length) { S.turn = q; return; }             // l'autre joue, ou doit dire « go »
+    if (cbCanPlay(p, S)) { S.turn = p; return; }                            // l'autre a dit « go » (ou n'a plus de cartes) : on continue
+    cbEndRound(S, r, sim);                                                  // personne ne peut plus jouer : la dernière carte vaut 1
+}
+function cbPegStep(S, p, c, sim) {
+    const P = S.peg;
+    S.hands[p] = S.hands[p].filter(x => x.id !== c.id);
+    if (!sim && !P.seq.length) P.prev = null;                                // une nouvelle série commence : l'ancienne s'efface
+    P.seq.push(c); P.total += cbVal(c); P.played[p].push(c); P.last = p;
+    const items = cbPegScore(P.seq, P.total), pts = items.reduce((t, x) => t + x.pts, 0);
+    const r = { ok: true, p, c, items, pts, total: P.total };
+    if (sim) sim.pts[p] += pts; else if (cbScore(p, pts)) return r;
+    if (P.total === 31) { cbEndRound(S, r, sim); r.thirtyOne = true; return r; }
+    if (!S.hands[0].length && !S.hands[1].length) { cbEndRound(S, r, sim); return r; }
+    cbNext(S, p, r, sim);
+    return r;
+}
+function cbPlay(p, id) {
+    const S = CB.S;
+    if (!S || S.phase !== 'peg' || S.turn !== p || CB.over) return { ok: false };
+    const c = S.hands[p].find(x => x.id === id);
+    if (!c || S.peg.total + cbVal(c) > 31) return { ok: false };
+    if (p === 0) CB.newIds = [];
+    const r = cbPegStep(S, p, c);
+    if (S.phase === 'show' && !CB.over) cbShow(r);
+    return r;
+}
+// « go » : on ne peut pas jouer sans dépasser 31
+function cbGo(p) {
+    const S = CB.S;
+    if (!S || S.phase !== 'peg' || S.turn !== p || cbCanPlay(p) || CB.over) return { ok: false };
+    S.peg.go[p] = true;
+    const r = { ok: true, p, go: true };
+    const q = 1 - p;
+    if (cbCanPlay(q)) S.turn = q;
+    else cbEndRound(S, r);
+    if (S.phase === 'show' && !CB.over) cbShow(r);
+    return r;
+}
+// le décompte : la main de celui qui ne donne pas, celle du donneur, le crib — on s'arrête si quelqu'un atteint 121
+function cbShow(r) {
+    const S = CB.S, d = CB.dealer, nd = 1 - d, st = S.starter;
+    const steps = [{ p: nd, what: 'main', cards: S.kept[nd] }, { p: d, what: 'main', cards: S.kept[d] }, { p: d, what: 'crib', cards: S.crib }];
+    S.show = [];
+    for (const x of steps) {
+        const sc = cbScoreHand(x.cards, st, x.what === 'crib');
+        S.show.push({ ...x, sc });
+        if (cbScore(x.p, sc.total)) break;
+    }
+    if (!CB.over) { S.phase = 'end'; S.done = true; }
+    CB.result = { show: S.show, starter: st, heels: st && st.r === 'V' };
+    CB.history.push({ manche: CB.manche, dealer: d, show: S.show.map(x => [x.p, x.what, x.sc.total]), scores: CB.scores.slice() });
+    r.show = true;
+    CB.gen++;
+    if (!(TEST && TEST.cbBots)) cbStat(s => { s.donnes++; const m = S.show.find(x => x.p === 0 && x.what === 'main'); if (m && m.sc.total > s.best) s.best = m.sc.total; });
+    cbSave();
+}
+function cbGameEnd() {
+    const w = CB.winner, l = 1 - w, ls = CB.scores[l];
+    CB.final = { w, ls, skunk: ls <= 60 ? 'double' : ls <= 90 ? 'skunk' : null };
+    CB.gen++;
+    if (!(TEST && TEST.cbBots)) cbStat(s => { s.parties++; if (w === 0) { s.gagnees++; if (CB.final.skunk) s.skunks++; } });
+    cbSave();
+}
+
+// ================= L'ordinateur =================
+// l'écart : pour chacune des 15 façons de garder 4 cartes, la valeur moyenne de la main sur les 46 starters,
+// plus (ou moins, si le crib est à l'autre) la valeur du crib, estimée avec 2 cartes de l'autre tirées au hasard
+function cbAiDiscard(p) {
+    const S = CB.S, H = S.hands[p], mine = p === CB.dealer;
+    if (TEST && TEST.cbRandom && TEST.cbRandom[p]) { const A = H.slice().sort(() => Math.random() - 0.5); return [A[0].id, A[1].id]; }
+    const rest = CB_ALL.filter(c => !H.some(h => h.id === c.id));
+    const K = TEST && TEST.cbCribK !== undefined ? TEST.cbCribK : 3;
+    let best = null, bv = -1e9;
+    for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) {
+        const keep = H.filter((_, k) => k !== i && k !== j), disc = [H[i], H[j]];
+        let v = 0, n = 0;
+        for (const st of rest) {
+            v += cbScoreHand(keep, st).total;
+            const R = rest.filter(c => c.id !== st.id);
+            for (let k = 0; k < K; k++) {
+                const a = R[Math.floor(Math.random() * R.length)]; let b; do { b = R[Math.floor(Math.random() * R.length)]; } while (b === a);
+                v += (mine ? 1 : -1) * cbScoreHand(disc.concat([a, b]), st, true).total / K;
+            }
+            n++;
+        }
+        v /= n;
+        // pour le jeu : garder des petites cartes aide à dire « go » en dernier et à faire 31
+        v += keep.filter(c => cbVal(c) <= 4).length * 0.15;
+        if (v > bv) { bv = v; best = [H[i].id, H[j].id]; }
+    }
+    return best;
+}
+// le jeu : les points tout de suite, moins ce que l'autre peut marquer derrière (avec les cartes qu'on ne voit pas)
+function cbAiPeg(p) {
+    const S = CB.S, P = S.peg, H = S.hands[p], L = H.filter(c => P.total + cbVal(c) <= 31);
+    if (!L.length) return null;
+    if (TEST && TEST.cbRandom && TEST.cbRandom[p]) return L[Math.floor(Math.random() * L.length)].id;
+    const seen = new Set(H.map(c => c.id).concat(S.peg.played[0].map(c => c.id), S.peg.played[1].map(c => c.id), S.kept[p].map(c => c.id), S.cribFrom[p].map(c => c.id), [S.starter.id]));
+    const U = CB_ALL.filter(c => !seen.has(c.id));
+    const q = 1 - p, oppHas = S.hands[q].length > 0 && !P.go[q];
+    let best = null, bv = -1e9;
+    for (const c of L) {
+        const seq = P.seq.concat([c]), tot = P.total + cbVal(c);
+        let v = cbPegScore(seq, tot).reduce((t, x) => t + x.pts, 0);
+        if (oppHas && tot < 31) {                                            // la riposte moyenne de l'autre
+            let s = 0;
+            for (const u of U) { if (tot + cbVal(u) > 31) continue; s += cbPegScore(seq.concat([u]), tot + cbVal(u)).reduce((t, x) => t + x.pts, 0); }
+            v -= 0.9 * s / Math.max(1, U.length) * Math.min(4, S.hands[q].length);
+        }
+        if (!P.seq.length && cbVal(c) === 5) v -= 0.6;                       // ne pas entamer un 5
+        if (!P.seq.length && cbVal(c) < 5) v += 0.2;                          // entamer petit : l'autre ne peut pas faire 15
+        if (tot === 21) v -= 0.4;                                             // 21 : un 10 fait 31
+        v -= cbVal(c) * 0.01;
+        if (v > bv) { bv = v; best = c; }
+    }
+    return best.id;
+}
+
+function cbStats() { return Object.assign({ donnes: 0, best: 0, parties: 0, gagnees: 0, skunks: 0 }, loadJSON('cribbage_stats', {})); }
+function cbStat(fn) { const s = cbStats(); fn(s); if (!(TEST && !TEST.cbSave)) saveJSON('cribbage_stats', s); }
+const CB_SAVE = ['S', 'dealer', 'scores', 'back', 'target', 'history', 'over', 'manche', 'result', 'winner', 'final'];
+function cbSave() {
+    if (TEST && !TEST.cbSave) return;
+    const o = {}; for (const k of CB_SAVE) o[k] = CB[k];
+    saveJSON('cribbage_game', o);
+}
+// =====================================================================
+// CRIBBAGE : l'écran, la planche, les messages, le déroulement, les règles
+// =====================================================================
+function cbMsg(text, err = false) { const m = $('cb-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const cbRN = { A: 'As', R: 'Roi', D: 'Dame', V: 'Valet' };
+const cbCn = c => `${c.r === 'D' ? 'la Dame' : c.r === 'A' ? "l'As" : 'le ' + (cbRN[c.r] || c.r)} de ${SUIT_NAME[c.s]}`;
+const cbMini = c => `${c.r}${SUI(c.s)}`;
+const cbPl = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+const cbCanAct = () => CB.active && !CB.busy && CB.S && !CB.over && (CB.S.phase === 'discard' ? !CB.S.cribFrom[0].length : CB.S.phase === 'peg' && CB.S.turn === 0) && cbIsHuman(0);
+const cbCribOf = () => (CB.dealer === 0 ? 'ton crib' : 'le crib de l\'Ordi');
+const CB_PEG = { '15': '« fifteen » (15)', '31': '31', paire: 'paire', brelan: 'brelan (« pair royal »)', 'carré': 'carré', suite: 'suite' };
+// la planche : 0 à 121 (ou 61), des repères tous les 5, le trait du « skunk »
+function cbBoardHTML() {
+    const T = CB.target, pos = v => (100 * v / T).toFixed(2) + '%';
+    let marks = '';
+    for (let v = 5; v < T; v += 5) marks += `<i class="tick${(T === 121 && (v === 90 || v === 60)) || (T === 61 && v === 30) ? ' sk' : ''}" style="left:${pos(v)}"></i>`;
+    return [0, 1].map(p => `<div class="cbtrack t${p}"><span class="nm">${p === 0 ? 'Toi' : cbName(1)}</span>${marks}` +
+        `<i class="peg back" style="left:${pos(CB.back[p])}"></i><i class="peg" style="left:${pos(CB.scores[p])}"></i><span class="sc">${CB.scores[p]}</span></div>`).join('');
+}
+function cbRender() {
+    if (!CB.active || !CB.S) return;
+    const S = CB.S, can = cbCanAct();
+    $('cb-stats').innerHTML = `<span class="chip">Toi ${CB.scores[0]} – ${CB.scores[1]} Ordi</span><span class="chip">en ${CB.target}</span><span class="chip">donne ${CB.manche}</span>`;
+    $('cb-board').innerHTML = cbBoardHTML();
+    const n1 = S.hands[1].length;
+    $('cb-opp').innerHTML = `<div class="ropp${S.phase === 'peg' && S.turn === 1 ? ' turn' : ''}"><b>${cbName(1)}</b>${CB.dealer === 1 ? ' · <small>donneur (le crib est à lui)</small>' : ''}<br>${cbPl(n1, 'carte')}` +
+        `${S.peg.go[1] ? ' · <b>go</b>' : ''}<div class="minib">${'<i></i>'.repeat(n1)}</div></div>`;
+    // le centre : le starter, le total et les cartes de la manche, le crib
+    const z = $('cb-center');
+    z.innerHTML = '';
+    const st = document.createElement('div'); st.className = 'cbstart';
+    st.innerHTML = '<div class="lbl">Starter</div>';
+    st.appendChild(S.starter ? rmCardEl(S.starter) : Object.assign(document.createElement('div'), { className: 'card back' }));
+    z.appendChild(st);
+    const mid = document.createElement('div'); mid.className = 'cbmid';
+    if (S.phase === 'discard') mid.innerHTML = `<div class="cbtot">Chacun met 2 cartes<br>dans ${cbCribOf()}</div>`;
+    else {
+        const pv = !S.peg.seq.length && S.peg.prev && S.peg.prev.seq.length ? S.peg.prev : null;      // la série qui vient de finir, en plus pâle
+        mid.innerHTML = pv ? `<div class="cbtot cbfini">Série finie à <b>${pv.total}</b><br><small>${pv.total === 31 ? '31 !' : `dernière carte : ${pv.last === 0 ? 'toi' : cbName(1)}`} · on repart de 0</small></div>`
+                           : `<div class="cbtot">Total <b>${S.peg.total}</b> / 31</div>`;
+        const seq = document.createElement('div'); seq.className = 'cbseq' + (pv ? ' fini' : '');
+        if (!S.peg.seq.length && !pv) seq.innerHTML = '<div class="card rvide"></div>';
+        (pv ? pv.seq : S.peg.seq).forEach(c => { const o = S.peg.played[0].some(x => x.id === c.id) ? 0 : 1; seq.appendChild(rmCardEl(c, 'o' + o)); });
+        mid.appendChild(seq);
+    }
+    z.appendChild(mid);
+    const cr = document.createElement('div'); cr.className = 'cbstart cbcrib';
+    cr.innerHTML = `<div class="lbl">Crib ${CB.dealer === 0 ? '(à toi)' : '(à l\'Ordi)'}</div><div class="stack">${'<div class="card back"></div>'.repeat(S.crib.length) || '<div class="card rvide"></div>'}</div>`;
+    z.appendChild(cr);
+    // les boutons
+    const acts = $('cb-acts');
+    acts.innerHTML = '';
+    if (can) {
+        if (S.phase === 'discard') { if (CB.sel.length === 2) acts.innerHTML = `<button class="act go" data-cb="disc">Mettre ces 2 cartes au crib<small>${cbCribOf()}</small></button>`; }
+        else if (!cbCanPlay(0)) acts.innerHTML = `<button class="act go" data-cb="go">« Go »<small>je ne peux pas jouer</small></button>`;
+        else if (CB.sel.length) { const c = S.hands[0].find(x => x.id === CB.sel[0]); if (c) acts.innerHTML = `<button class="act go" data-cb="play">Jouer ${cbCn(c)}<small>total ${S.peg.total + cbVal(c)}</small></button>`; }
+    }
+    $('cb-hint').disabled = !can;
+    // la main
+    const h = $('cb-hand');
+    h.innerHTML = '';
+    S.hands[0].forEach(c => h.appendChild(rmCardEl(c, [CB.sel.includes(c.id) ? 'sel' : '', can && S.phase === 'peg' && S.peg.total + cbVal(c) > 31 ? 'no' : ''].join(' '))));
+    const me = $('cb-me');
+    me.className = 'pname t0' + (can ? ' turn' : '');
+    const kept = S.phase === 'peg' && S.starter ? cbScoreHand(S.kept[0], S.starter).total : null;
+    me.innerHTML = `${cbName(0)}${CB.dealer === 0 ? ' · donneur (le crib est à toi)' : ''}${S.peg.go[0] ? ' · go' : ''}${kept !== null ? ` · ta main vaudra ${cbPl(kept, 'point')}` : ''}`;
+}
+
+// --- Le déroulement ---
+function cbLog(m) { CB.log.push(m); if (CB.log.length > 3) CB.log.shift(); cbMsg(CB.log.join('<br>')); }
+function cbPegTxt(r) {
+    const t = r.p === 0;
+    let m = `${cbSubj(r.p)} pose${t ? 's' : ''} ${cbCn(r.c)} : <b>${r.total}</b>`;
+    if (r.items && r.items.length) m += ' — ' + r.items.map(x => `${x.k === 'suite' ? 'suite de ' + x.L : CB_PEG[x.k]} : ${x.pts}`).join(', ') + ` → <b>${cbPl(r.pts, 'point')}</b>`;
+    m += '.';
+    return m;
+}
+function cbAfter(r) {
+    CB.busy = CB.aiRunning = false;
+    CB.sel = [];
+    const S = CB.S, t = r.p === 0;
+    if (r.disc) {
+        cbLog(t ? `Tu mets ${cbCn(r.disc[0])} et ${cbCn(r.disc[1])} dans ${cbCribOf()}.` : `${cbName(1)} met 2 cartes dans ${cbCribOf()}.`);
+        if (r.starter) cbLog(`${CB.dealer === 0 ? 'L\'Ordi coupe, tu retournes' : 'Tu coupes, l\'Ordi retourne'} le starter : <b>${cbCn(r.starter)}</b>.${r.heels ? ` Un Valet : « two for his heels », 2 points pour ${CB.dealer === 0 ? 'toi' : cbName(1)} !` : ''}`);
+    } else if (r.go) cbLog(`${t ? 'Tu dis' : cbName(1) + ' dit'} « go » : ${t ? 'tu ne peux' : 'il ne peut'} pas jouer sans dépasser 31.${r.lastCard !== undefined ? lastTxt(r) : ''}`);
+    else if (r.c) cbLog(cbPegTxt(r) + (r.lastCard !== undefined ? lastTxt(r) : '') + (r.thirtyOne ? ' On recommence à 0.' : ''));
+    function lastTxt(x) { return ` Dernière carte : 1 point pour ${x.lastCard === 0 ? 'toi' : cbName(1)}. On recommence à 0.`; }
+    if (CB.over) { cbRender(); setTimeout(() => cbShowResult(true), TEST && !TEST.realtime ? 0 : 900); return; }
+    if (S.phase === 'end') { cbRender(); setTimeout(() => cbShowResult(false), TEST && !TEST.realtime ? 0 : 900); return; }
+    cbSave(); cbRender();
+    cbContinue();
+}
+function cbContinue() {
+    if (!CB.active || !CB.S || CB.over || CB.S.phase === 'end') return;
+    const S = CB.S;
+    if (S.phase === 'discard') { if (!S.cribFrom[1].length) { setTimeout(cbAiTurn, 0); if (cbIsHuman(0) && !S.cribFrom[0].length) cbPrompt(); return; } if (!cbIsHuman(0)) { setTimeout(cbAiTurn, 0); return; } cbRender(); cbPrompt(); return; }
+    if (!cbIsHuman(S.turn)) { setTimeout(cbAiTurn, 0); return; }
+    cbRender(); cbPrompt();
+}
+function cbPrompt() {
+    const S = CB.S;
+    let q;
+    if (S.phase === 'discard') q = S.cribFrom[0].length ? 'L\'Ordi choisit ses 2 cartes…' : `Touche 2 cartes à mettre dans ${cbCribOf()}, puis le bouton.`;
+    else if (!cbCanPlay(0)) q = 'Tu ne peux pas jouer sans dépasser 31 : dis « go ».';
+    else q = S.peg.seq.length ? `À toi : le total est ${S.peg.total}. Joue une carte (sans dépasser 31).` : 'À toi d\'entamer : joue une carte.';
+    cbMsg(CB.log.join('<br>') + (CB.log.length ? '<br>' : '') + '<b>' + q + '</b>');
+}
+async function cbAiTurn() {
+    if (CB.aiRunning || !CB.active || !CB.S || CB.over) return;
+    const S = CB.S;
+    let p;
+    if (S.phase === 'discard') { p = !S.cribFrom[1].length ? 1 : !cbIsHuman(0) && !S.cribFrom[0].length ? 0 : null; }
+    else if (S.phase === 'peg') p = S.turn;
+    if (p === null || p === undefined || (S.phase === 'peg' && cbIsHuman(p))) return;
+    const gen = CB.gen;
+    CB.aiRunning = true;
+    if (S.phase === 'peg') CB.busy = true;
+    cbRender();
+    try {
+        // après une série finie, l'Ordi attend avant d'entamer la suivante : le temps de voir comment elle s'est terminée
+        // et quand tu as dit « go », il pose ses cartes l'une après l'autre un peu plus lentement
+        const pause = S.phase === 'peg' && !S.peg.seq.length && S.peg.prev ? Math.max(2200, 3 * cbSpeed()) : S.phase === 'peg' && S.peg.go[0] ? 1.6 * cbSpeed() : cbSpeed();
+        await cbWait(S.phase === 'discard' ? 300 : pause);
+        if (HALTED || !CB.active || gen !== CB.gen || CB.over) return;
+        let r;
+        if (S.phase === 'discard') r = cbDiscard(p, cbAiDiscard(p));
+        else { if (S.turn !== p) return; const id = cbAiPeg(p); r = id ? cbPlay(p, id) : cbGo(p); }
+        if (TEST && TEST.check) TEST.check(CB, r);
+        if (!r.ok) { CB.errs.push(['coup refusé', p, S.phase]); return; }
+        CB.aiRunning = false;
+        cbAfter(r);
+    } finally { CB.aiRunning = false; CB.busy = false; }
+}
+// le décompte, en clair : chaque 15, chaque paire, chaque suite…
+function cbItemsHTML(sc) {
+    const L = [], by = k => sc.items.filter(x => x.k === k);
+    const f = by('15'); if (f.length) L.push(`${f.length === 1 ? 'un 15' : f.length + ' fois 15'} (${f.map(x => x.cards.map(cbMini).join('+')).join(', ')}) → ${f.length * 2}`);
+    const pr = by('paire'); if (pr.length) { const g = {}; pr.forEach(x => { g[x.cards[0].r] = (g[x.cards[0].r] || 0) + 1; }); for (const r in g) L.push(`${g[r] === 1 ? 'une paire' : g[r] === 3 ? 'un brelan (3 paires)' : 'un carré (6 paires)'} de ${cbRN[r] ? cbRN[r] + (g[r] > 1 ? 's' : '') : r} → ${g[r] * 2}`); }
+    const su = by('suite'); if (su.length) L.push(`${su.length === 1 ? 'une suite' : su.length + ' suites'} de ${su[0].pts} (${su.map(x => x.cards.map(cbMini).join('-')).join(', ')}) → ${su.length * su[0].pts}`);
+    const co = by('couleur'); if (co.length) L.push(`couleur ${SUI(co[0].cards[0].s)} de ${co[0].pts} cartes → ${co[0].pts}`);
+    const nb = by('nobs'); if (nb.length) L.push(`« his nobs » (${cbCn(nb[0].cards[0])}, la couleur du starter) → 1`);
+    return L.length ? `<ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>` : '<ul><li>rien : « nineteen » (zéro)</li></ul>';
+}
+function cbShowResult(gameOver) {
+    if (TEST && TEST.cbBots) {
+        hook('onCribbageDonne', CB.result, CB);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (CB.over) cbNewPartie(); else cbNewManche(); } }, 0);
+        return;
+    }
+    const R = CB.result, S = CB.S;
+    let body = '';
+    if (R && R.show) {
+        body = `<div class="cbshow">` + R.show.map(x => `<div class="zone"><b>${x.what === 'crib' ? (x.p === 0 ? 'Ton crib' : 'Le crib de l\'Ordi') : x.p === 0 ? 'Ta main' : 'La main de l\'Ordi'} : ${cbPl(x.sc.total, 'point')}</b>` +
+            `<div class="cards">${x.cards.map(c => rmCardEl(c).outerHTML).join('')}${rmCardEl(R.starter, 'st').outerHTML}</div>${cbItemsHTML(x.sc)}</div>`).join('') + '</div>';
+    }
+    if (CB.over) {
+        const F = CB.final, w = F.w;
+        const sk = F.skunk === 'double' ? ` <b>Double « skunk »</b> : ${w === 0 ? 'l\'Ordi' : 'tu'} n'${w === 0 ? 'a' : 'as'} pas passé 60 (la partie compte triple).` : F.skunk ? ` <b>« Skunk »</b> : ${w === 0 ? 'l\'Ordi' : 'tu'} n'${w === 0 ? 'a' : 'as'} pas passé 90 (la partie compte double).` : '';
+        modal(`<div class="endgame"><div class="trophy">${w === 0 ? '🏆' : '🃏'}</div><h3>${w === 0 ? 'Tu gagnes' : cbName(1) + ' gagne'} ${CB.scores[w]} à ${CB.scores[1 - w]}</h3>${body}<p>${w === 0 ? 'Tu as atteint' : 'L\'Ordi a atteint'} ${CB.target} : la partie s'arrête tout de suite.${sk}</p></div>`,
+            [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+            if (v === 'new') cbNewPartie(); else { saveJSON('cribbage_game', null); location.reload(); }
+        });
+        return;
+    }
+    modal(`<div class="endgame"><h3>Le décompte (« the show »)</h3>${body}<table class="sheet"><tr><th></th><th>Toi</th><th>${cbName(1)}</th></tr><tr><td>Points</td><td><b>${CB.scores[0]}</b></td><td><b>${CB.scores[1]}</b></td></tr></table>` +
+        `<div class="next">Partie en ${CB.target}. ${CB.dealer === 0 ? 'L\'Ordi donne' : 'Tu donnes'} la suivante.</div></div>`,
+        [{ label: 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') cbNewManche(); else { cbSave(); location.reload(); }
+    });
+}
+function cbNewPartie() {
+    tirageAuSort(Object.assign(tirFr(CB_RK.slice()), {
+        jeu: 'cribbage', n: 2, nom: cbName, suivant: p => 1 - p, regle: 'petite', defaut: () => 1, premier: () => null,
+        intro: 'Chacun coupe une carte : la plus petite donne et a le premier crib (l\'As est la plus petite).',
+    }), d => {
+        Object.assign(CB, { scores: [0, 0], back: [0, 0], history: [], manche: 0, over: false, final: null, winner: -1, result: null, dealer: 1 - d });
+        cbNewManche();
+    });
+}
+function cbNewManche() {
+    CB.gen++;
+    CB.manche++;
+    CB.dealer = 1 - CB.dealer;                                               // le donneur change à chaque donne
+    if (TEST && TEST.seed !== undefined) cbNewDeal(TEST.seed * 1000 + (CB.deals = (CB.deals || 0) + 1)); else cbNewDeal();
+    cbSave(); cbRender();
+    CB.log = [`Donne ${CB.manche} : ${CB.dealer === 0 ? 'tu donnes' : cbName(1) + ' donne'} 6 cartes ; le crib est ${CB.dealer === 0 ? 'à toi' : 'à l\'Ordi'}.`];
+    cbMsg(CB.log[0]);
+    setTimeout(cbContinue, TEST && !TEST.realtime ? 0 : 500);
+}
+
+// --- Le joueur ---
+function cbSelect(id) {
+    if (!cbCanAct()) return;
+    const S = CB.S, c = S.hands[0].find(x => x.id === id);
+    if (!c) return;
+    if (S.phase === 'discard') {
+        if (CB.sel.includes(id)) CB.sel = CB.sel.filter(x => x !== id);
+        else { CB.sel.push(id); if (CB.sel.length > 2) CB.sel.shift(); }
+        cbRender(); return;
+    }
+    if (CB.sel[0] === id) { CB.sel = []; cbRender(); return; }
+    if (S.peg.total + cbVal(c) > 31) { cbMsg(`${cbCn(c)[0].toUpperCase() + cbCn(c).slice(1)} ferait ${S.peg.total + cbVal(c)} : on ne peut pas dépasser 31.`, true); return; }
+    CB.sel = [id];
+    if ($('cb-msg').className === 'err') cbPrompt();
+    cbRender();
+}
+function cbHuman(fn) { if (!cbCanAct()) return; const r = fn(); if (r && r.ok) { if (TEST && TEST.check) TEST.check(CB, r); cbAfter(r); } }
+function cbHint() {
+    if (!cbCanAct()) return;
+    const S = CB.S;
+    if (S.phase === 'discard') {
+        const ids = cbAiDiscard(0); CB.sel = ids.slice(); cbRender();
+        const keep = S.hands[0].filter(c => !ids.includes(c.id)), rest = CB_ALL.filter(c => !S.hands[0].some(h => h.id === c.id));
+        const avg = rest.reduce((t, st) => t + cbScoreHand(keep, st).total, 0) / rest.length;
+        hintBox(`<p>💡 Mets au crib <b>${ids.map(id => cbCn(S.hands[0].find(c => c.id === id))).join('</b> et <b>')}</b>.</p>` +
+            `<p>Tu gardes ${keep.map(cbMini).join(' ')} : en moyenne ${avg.toFixed(1).replace('.', ',')} points au décompte, selon le starter. ${CB.dealer === 0 ? 'Le crib est à toi : de bonnes cartes y comptent pour toi.' : 'Le crib est à l\'Ordi : évite de lui donner des 5, des paires ou des cartes qui se suivent.'}</p><p><small>Les cartes sont choisies : touche le bouton.</small></p>`);
+        return;
+    }
+    if (!cbCanPlay(0)) { hintBox('<p>💡 Dis « go » : aucune de tes cartes ne passe sous 31.</p>'); return; }
+    const id = cbAiPeg(0), c = S.hands[0].find(x => x.id === id), tot = S.peg.total + cbVal(c), it = cbPegScore(S.peg.seq.concat([c]), tot);
+    CB.sel = [id]; cbRender();
+    const why = it.length ? `Elle marque tout de suite : ${it.map(x => (x.k === 'suite' ? 'suite de ' + x.L : CB_PEG[x.k]) + ' ' + x.pts).join(', ')}.` : !S.peg.seq.length ? 'Entame petit (sous 5) : l\'autre ne peut pas faire 15 d\'un coup.' : 'C\'est la carte qui laisse le moins de points à l\'autre derrière (évite 5 et 21, et les paires qu\'il pourrait faire en brelan).';
+    hintBox(`<p>💡 Joue <b>${cbCn(c)}</b> (total ${tot}).</p><p>${why}</p><p><small>La carte est choisie : touche « Jouer ».</small></p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function cbStart(opts) {
+    CB.active = true;
+    $('cribbage').hidden = false;
+    CB.errs = [];
+    const sv = opts.resume ? loadJSON('cribbage_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(CB, sv, { busy: false, aiRunning: false, sel: [], log: ['Partie reprise.'], newIds: [] });
+        cbRender();
+        if (CB.S.phase === 'end') { cbShowResult(false); return; }
+        setTimeout(cbContinue, 400);
+        return;
+    }
+    CB.target = opts.target ? +opts.target : 121;
+    cbNewPartie();
+}
+async function cbMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Les donnes et les décomptes</small></button>
+        <button data-v="stats">📊 Statistiques<small>Parties, « skunks », ta meilleure main</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const rows = CB.history.map(h => `<tr><td>${h.manche}</td><td>${h.dealer === 0 ? 'toi' : 'Ordi'}</td><td>${h.show.map(([p, w, t]) => `${p === 0 ? 'toi' : 'Ordi'} ${w} ${t}`).join(' · ')}</td><td>${h.scores[0]}–${h.scores[1]}</td></tr>`).join('');
+        modal(`<h3>Feuille de marque</h3><table class="sheet"><tr><th>#</th><th>Donne</th><th>Décompte</th><th>Points</th></tr>${rows}</table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = cbStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Cribbage</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Donnes</td><td>${s.donnes}</td><td></td></tr><tr><td>Ta meilleure main</td><td>${s.best}</td><td></td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td></td></tr><tr><td>Gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.parties)}</td></tr><tr><td>… avec « skunk »</td><td>${s.skunks}</td><td></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les points repartent à 0 ?')) cbNewPartie(); }
+    else if (v === 'home') { cbSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function cbRulesHTML() {
+    return `<h3>Règles : Cribbage</h3>${originHTML('cribbage')}
+    <h4>But</h4><p>Être le premier à <b>${CB.target} points</b>, comptés sur la planche. On marque pendant le jeu et au décompte des mains ; on gagne dès qu'on atteint ${CB.target}, même au milieu d'une donne.</p>
+    <h4>Les cartes</h4><p>52 cartes. Pour l'ordre (les suites) : As, 2, 3 … 10, Valet, Dame, Roi ; l'As est en bas (Dame-Roi-As ne se suit pas). Pour compter : <b>As 1</b>, 2 à 10 leur valeur, <b>figures 10</b>.</p>
+    <h4>La donne et le crib</h4><ul><li>Le donneur change à chaque donne. Il distribue 6 cartes à chacun.</li>
+        <li>Chacun met <b>2 cartes</b> face cachée dans le <b>crib</b> (la caisse), qui appartient au donneur.</li>
+        <li>On retourne une carte, le <b>starter</b> : il compte avec chaque main au décompte. Si c'est un Valet, le donneur marque 2 (« two for his heels »).</li></ul>
+    <h4>Le jeu (« pegging »)</h4><ul><li>Celui qui ne donne pas commence. On pose une carte à tour de rôle en annonçant le total, <b>sans dépasser 31</b>.</li>
+        <li><b>15</b> tout juste : 2 points. <b>31</b> tout juste : 2 points.</li><li>La même valeur que la carte d'avant : <b>paire</b> 2 ; trois de suite (« pair royal ») 6 ; quatre 12.</li>
+        <li><b>Suite</b> de 3 cartes ou plus (dans n'importe quel ordre, sans carte au milieu) : 1 point par carte.</li>
+        <li>Qui ne peut pas jouer sans dépasser 31 dit <b>« go »</b> ; l'autre continue s'il peut. La dernière carte posée vaut 1 point (sauf si elle fait 31). Puis le total repart de 0 ; celui qui n'a pas joué en dernier commence.</li></ul>
+    <h4>Le décompte (« the show »)</h4><p>Dans l'ordre : la main de celui qui ne donne pas, la main du donneur, puis le crib — chaque fois avec le starter en 5e carte :</p>
+        <ul><li>chaque façon de faire <b>15</b> : 2 points ;</li><li>chaque <b>paire</b> : 2 (un brelan fait 3 paires : 6 ; un carré 12) ;</li><li>chaque <b>suite</b> de 3 cartes ou plus : 1 par carte (une suite double comme 6-7-7-8 compte deux suites) ;</li>
+        <li><b>couleur</b> : les 4 cartes de la main de la même couleur : 4, et 5 avec le starter ; le crib seulement 5 ;</li><li><b>« his nobs »</b> : le Valet de la couleur du starter, dans la main : 1.</li></ul>
+        <p>La meilleure main possible vaut 29 (trois 5 et le Valet, avec le 5 de la couleur du Valet en starter). Aucune main ne vaut 19 : « nineteen » veut dire zéro.</p>
+    <h4>La fin</h4><p>Le premier à ${CB.target} gagne. ${CB.target === 121 ? 'Si le perdant n\'a pas passé 90 : « skunk », la partie compte double ; pas passé 60 : double « skunk ».' : 'Si le perdant n\'a pas passé 30 : « skunk ».'}</p>
+    <h4>Sur cet écran</h4><ul><li>En haut, la planche : la cheville de devant (ton score) et celle de derrière (ton score d'avant), un repère tous les 5 points.</li><li>Le programme compte tout pour toi, et le décompte explique chaque point.</li><li>💡 conseille l'écart et la carte.</li></ul>`;
+}
+$('cb-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) cbSelect(el.dataset.id); });
+$('cb-acts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.cb;
+    if (k === 'disc') cbHuman(() => cbDiscard(0, CB.sel.slice())); else if (k === 'go') cbHuman(() => cbGo(0)); else if (k === 'play') cbHuman(() => cbPlay(0, CB.sel[0])); });
+$('cb-hint').addEventListener('click', cbHint);
+$('cb-rules').addEventListener('click', () => showHelp(cbRulesHTML()));
+$('cb-menu').addEventListener('click', cbMenu);
+window.addEventListener('resize', () => { if (CB.active) cbRender(); });
+document.addEventListener('visibilitychange', () => { if (CB.active) cbSave(); });
+window.cribbage = { CB, cbDiscard, cbPlay, cbGo, cbScoreHand, cbPegScore, cbAiDiscard, cbAiPeg, cbRender, cbSelect, cbNewDeal, cbCanPlay };
+// Cribbage : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'cribbage',
+    pays: 'Angleterre, États-Unis, Canada',
+    nom: 'Cribbage',
+    famille: 'defausse',
+    sous: 'à deux',
+    desc: 'Le jeu de la planche à chevilles : on compte les 15, les paires et les suites, en posant les cartes (sans dépasser 31) puis au décompte des mains et du « crib ». Le premier à 121 gagne.',
+    origine: `Inventé vers 1630 par le poète anglais Sir John Suckling, à partir du vieux jeu de Noddy ; très joué en Amérique du Nord (Charles Dickens le met en scène dans « Le Magasin d'antiquités »). Règles de Pagat (cribbage à 6 cartes).`,
+    actif: () => CB.active,
+    enregistrer: () => cbSave(),
+    partie: () => { const s = loadJSON('cribbage_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le Cribbage · toi ${s.scores[0]} – ${s.scores[1]} Ordi (en ${s.target})`,
+    enregistree: s => `Cribbage enregistré : toi <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> Ordi.`,
+    reprendre: () => cbStart({ resume: true }),
+    ordis: () => 1,
+    reglages: [{
+        lignes: [
+            { titre: 'Cribbage : partie en', cle: 'cbTarget', choix: [[121, '121 points (la planche entière)'], [61, '61 points (partie courte)']], defaut: 121 },
+            TIRAGE,
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `À deux, 52 cartes, 6 cartes chacun dont 2 au « crib » du donneur. On pose ses cartes sans dépasser 31 : 15 et 31 valent 2, les paires et les suites aussi. Au décompte, chaque main compte avec la carte retournée (le « starter »). Partie en ${o.cbTarget} points.` +
+            (() => { const s = cbStats(); return s.parties ? `<br><b>Tes résultats</b> : ${s.gagnees} parties gagnées sur ${s.parties} ; ta meilleure main : ${s.best}` : ''; })(),
+    }],
+    lancer: o => cbStart({ target: o.cbTarget }),
+    regles: o => avecTemp(CB, { target: o.cbTarget }, cbRulesHTML),
+    test: T => cbStart({ target: T.target || 121 }),
 });
 // =====================================================================
 // DURAK (Russie) — le « Podkidnoy Durak » (l'idiot, avec ajout), règles de Pagat.
