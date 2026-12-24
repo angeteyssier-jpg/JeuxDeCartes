@@ -1020,6 +1020,61 @@
     #dk-info .sford.one > span { font-size: min(11.5px, 2.95vw); padding: 0 1px 0 2px; }
     #dk-info .sford.one sup { font-size: 8px; margin-left: 0; }
     .infopage .ifk sup { font-size: 9px; color: #a07800; margin-left: 1px; }
+    /* Zole */
+    #zole { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 52px; --ch: 75px; --tw: 54px; --th: 78px; }
+    @media (min-width: 700px) and (min-height: 600px) { #zole { --cw: 70px; --ch: 101px; --tw: 74px; --th: 107px; } }
+    #zole[hidden] { display: none; }
+    #zole .chip.tchip { background: #ffd54f; color: #222; }
+    #zl-stats { height: 46px; overflow: hidden; align-content: center; }
+    #zl-stats .chip { font-size: 12px; padding: 1px 6px; }
+    #zl-tr { display: flex; justify-content: center; flex-wrap: nowrap; gap: 2px; padding: 5px 4px 0; font-size: 11px; flex-shrink: 0; }
+    #zl-tr span { background: rgba(0,0,0,0.25); border-radius: 5px; padding: 1px 2px; white-space: nowrap; }
+    #zl-tr span.gone { opacity: .35; text-decoration: line-through; }
+    #zl-tr span.mine { box-shadow: inset 0 0 0 1.5px #ffd54f; }
+    #zl-tr .su { width: .95em; height: .95em; vertical-align: -2px; }
+    #zl-tr b { color: #ffd54f; font-weight: 700; margin-right: 3px; }
+    #zl-prog { height: 34px; flex-shrink: 0; padding: 4px 12px 0; font-size: 12px; }
+    #zl-prog .labels { display: flex; justify-content: space-between; }
+    #zl-prog .bar { position: relative; height: 8px; background: rgba(255,255,255,0.15); border-radius: 4px; margin-top: 3px; overflow: hidden; }
+    #zl-prog .bar i { position: absolute; top: 0; bottom: 0; }
+    #zl-prog .bar .dpart { left: 0; background: #ffd54f; } #zl-prog .bar .opart { right: 0; background: #90caf9; }
+    #zl-prog .bar em { position: absolute; left: 50.8%; top: -2px; bottom: -2px; width: 2px; background: #fff; }
+    #zl-prog .one { text-align: center; padding-top: 6px; }
+    #zl-mid { flex: 1; min-height: 0; display: flex; align-items: center; gap: 6px; padding: 6px; }
+    #zl-mid .sqside { width: 84px; flex-shrink: 0; }
+    #zl-mid .ropp { max-width: none; min-width: 74px; font-size: 12px; line-height: 1.3; }
+    .zltag { display: inline-block; background: #ffd54f; color: #222; border-radius: 6px; padding: 0 5px; font-size: 11px; font-weight: 700; margin-top: 2px; }
+    .zltag.def { background: #90caf9; }
+    .zlbub { display: inline-block; background: #fff; color: #222; border-radius: 8px; padding: 1px 6px; font-size: 11.5px; margin-top: 3px; font-weight: 600; }
+    #zl-tbl { flex: 1; display: grid; grid-template-columns: auto auto auto; grid-template-rows: repeat(3, minmax(calc(var(--th) / 2 - 1px), auto)); justify-content: center; align-content: center; gap: 2px 8px; }
+    #zl-s1 { grid-area: 1 / 1 / 3 / 2; } #zl-s2 { grid-area: 1 / 3 / 3 / 4; } #zl-s0 { grid-area: 2 / 2 / 4 / 3; }
+    #zl-ctr { grid-area: 1 / 1 / -1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; text-align: center; }
+    #zl-ctr:empty { display: none; }
+    #zl-ctr .zltal { display: flex; gap: 4px; }
+    #zl-ctr .card { width: var(--tw); height: var(--th); --w: var(--tw); }
+    #zl-tbl.bid .zlslot { display: none; }
+    .zlslot { min-width: var(--tw); min-height: var(--th); }
+    .zlslot .card { width: var(--tw); height: var(--th); --w: var(--tw); cursor: default; }
+    .zlslot.done { opacity: .55; } .zlslot.done.win { opacity: 1; } .zlslot.done.win .card { box-shadow: 0 0 0 3px #fff, 0 2px 6px rgba(0,0,0,0.4); }
+    #zole .card.zltr { background: linear-gradient(#fffdf3, #ffe9a6); border-color: #e0a800; }
+    #zole .card .zljn { position: absolute; bottom: 2px; right: 2px; background: #e0a800; color: #fff; border-radius: 6px; padding: 0 3px; font-size: calc(var(--w, var(--cw)) * 0.2);
+        line-height: 1.2; font-weight: 900; box-shadow: 0 1px 2px rgba(0,0,0,0.3); z-index: 1; }
+    #zl-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; }
+    #zl-msg.err { color: #ffe082; }
+    #zl-msg .su { width: 1em; height: 1em; vertical-align: -2px; }
+    #zl-acts { display: flex; justify-content: center; gap: 5px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; flex-wrap: nowrap; }
+    #zl-acts .act { padding: 5px 9px; font-size: 13px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; white-space: normal; }
+    #zl-acts .act small { display: block; font-size: 10.5px; font-weight: 400; opacity: .8; }
+    #zl-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; }
+    #zl-hand { display: flex; justify-content: center; padding: 22px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 34px); }
+    #zl-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #zl-hand .card.newc { box-shadow: 0 0 0 3px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
+    #zl-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); z-index: 2; }
+    #zl-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    .zlres td, .zlres th { text-align: center; } .zlres td:first-child { text-align: left; }
+    .zlres .pos { color: #2e7d32; font-weight: 700; } .zlres .neg { color: #c62828; font-weight: 700; }
+    .zlcards { display: flex; gap: 3px; justify-content: center; flex-wrap: wrap; margin: 4px 0; }
+    .zlcards .card { --w: 40px; width: 40px; height: 58px; }
     /* ===================== GANJIFA ===================== */
     #ganjifa { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --gw: 44px; --gt: 52px; }
     @media (min-width: 700px) and (min-height: 600px) { #ganjifa { --gw: 56px; --gt: 66px; } }
@@ -2533,6 +2588,22 @@
     <div id="dk-hand"></div>
     <div id="dk-flash" hidden></div>
 </div>
+<div id="zole" hidden>
+    <header>
+        <button class="top-btn" id="zl-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Zole</span>
+        <div id="zl-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="zl-hint" title="Indice">💡</button>
+        <button class="top-btn" id="zl-rules" title="Règles">?</button>
+    </header>
+    <div id="zl-tr"></div>
+    <div id="zl-prog"></div>
+    <div id="zl-mid"><div id="zl-left" class="sqside"></div><div id="zl-tbl"><div class="zlslot" id="zl-s1"></div><div id="zl-ctr"></div><div class="zlslot" id="zl-s2"></div><div class="zlslot" id="zl-s0"></div></div><div id="zl-right" class="sqside"></div></div>
+    <div id="zl-msg"></div>
+    <div id="zl-acts"></div>
+    <span id="zl-me" class="pname t0"></span>
+    <div id="zl-hand"></div>
+</div>
 <div id="ganjifa" hidden>
     <header>
         <button class="top-btn" id="gj-menu" title="Menu : cartes encore en jeu, feuille de marque, écran de départ">☰</button>
@@ -2957,7 +3028,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.12';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.14';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -13427,6 +13498,848 @@ declareJeu({
     test: T => dkStart({ n: T.n || 12, nines: T.nines !== false }),
 });
 // =====================================================================
+// ZOLE (Lettonie) — règles de Pagat (pagat.com/schafk/zole.html), complétées par Wikipédia
+// 3 joueurs, 26 cartes : 14 atouts (Dame ♣ ♠ ♥ ♦, Valet ♣ ♠ ♥ ♦, puis As, 10, Roi, 9, 8, 7 de carreau) ;
+// trèfle, pique et cœur : As, 10, Roi, 9. Points : As 11, 10 10, Roi 4, Dame 3, Valet 2 (120 en tout).
+// 8 cartes chacun (4 + 4), 2 au talon. Chacun parle une fois, à partir de la gauche du donneur : « garām » (je passe),
+// « ņemu » (je prends le talon et j'écarte 2 cartes), « zole » (sans le talon), et, si on l'a permise, « mazā zole »
+// (perdre tous les plis). Le premier qui ne passe pas joue seul contre les deux autres ; il lui faut 61 points.
+// Tous passent : « galdiņš » (chacun pour soi, le plus de plis paie), ou, si on l'a choisi, une « pule » (pot commun).
+// On fournit à la couleur demandée (les Dames et Valets sont des atouts) ; sinon on joue ce qu'on veut.
+// Paiements (en jetons, par adversaire) : voir ZL_PAY. Abandon : le preneur avant le 3e pli (comme 31-60),
+// la défense peut le proposer (comme 61-90 si le preneur accepte).
+// =====================================================================
+const ZL = {
+    active: false, S: null, dealer: 0, scores: [0, 0, 0], pools: { coll: 0, pers: [0, 0, 0] }, manche: 0, donnes: 12, history: [], over: false, fin: false,
+    busy: false, aiRunning: false, gen: 0, sel: [], log: [], errs: [], newIds: [], result: null, mazaOk: false, allPass: 'galds',
+};
+const ZL_SUITS = ['C', 'S', 'H', 'D'];
+const ZL_TR = ['DC', 'DS', 'DH', 'DD', 'VC', 'VS', 'VH', 'VD', 'AD', '10D', 'RD', '9D', '8D', '7D'];       // les atouts, du plus fort au plus faible
+const ZL_PL = ['A', '10', 'R', '9'];                                                                       // trèfle, pique, cœur
+const ZL_PTS = { A: 11, '10': 10, R: 4, D: 3, V: 2 };
+const ZL_ALL = (() => { const a = []; for (const s of ['C', 'S', 'H']) for (const r of ['A', '10', 'R', 'D', 'V', '9']) a.push({ r, s, id: r + s });
+    for (const r of ['A', '10', 'R', 'D', 'V', '9', '8', '7']) a.push({ r, s: 'D', id: r + 'D' }); return a; })();
+const ZL_BYID = Object.fromEntries(ZL_ALL.map(c => [c.id, c]));
+// les paiements par adversaire, selon le résultat du preneur
+const ZL_PAY = { L: { all: 3, 91: 2, 61: 1, 31: -2, 30: -3, none: -4 }, Z: { all: 6, 91: 5, 61: 4, 31: -5, 30: -6, none: -7 } };
+const zlT = c => c.r === 'D' || c.r === 'V' || c.s === 'D';
+const zlCat = c => (zlT(c) ? 'T' : c.s);
+const zlPow = c => (zlT(c) ? 100 - ZL_TR.indexOf(c.id) : ZL_PL.length - ZL_PL.indexOf(c.r));
+const zlPts = c => ZL_PTS[c.r] || 0;
+const zlSum = A => A.reduce((t, c) => t + zlPts(c), 0);
+const zlBeats = (c, w) => { const a = zlCat(c), b = zlCat(w); return a === b ? zlPow(c) > zlPow(w) : a === 'T'; };
+const zlName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const zlSubj = p => (p === 0 ? 'Tu' : zlName(p));
+const zlIsHuman = p => p === 0 && !(TEST && TEST.zlBots);
+const zlSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const zlWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+function zlSort(H) {
+    const k = c => (zlT(c) ? ZL_TR.indexOf(c.id) : 20 + ['C', 'S', 'H'].indexOf(c.s) * 10 + ZL_PL.indexOf(c.r));
+    return H.sort((a, b) => k(a) - k(b));
+}
+const zlCt = () => ZL.S && ZL.S.ct;
+
+// ================= La donne (l'état S sert aussi aux parties imaginées par l'ordinateur) =================
+function zlNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = ZL_ALL.map(c => ({ ...c }));
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const d = ZL.dealer, hands = [[], [], []];
+    for (let k = 0; k < 4; k++) for (let i = 1; i <= 3; i++) hands[(d + i) % 3].push(deck.pop());
+    const talon = [deck.pop(), deck.pop()];
+    for (let k = 0; k < 4; k++) for (let i = 1; i <= 3; i++) hands[(d + i) % 3].push(deck.pop());
+    hands.forEach(zlSort);
+    ZL.S = {
+        phase: 'bid', hands, talon, disc: [], won: [[], [], []], pts: [0, 0, 0], tr: [0, 0, 0], nTr: 0, trick: [], played: [], voids: [{}, {}, {}],
+        ct: null, bid: { order: [(d + 1) % 3, (d + 2) % 3, d], i: 0, said: {} }, leader: (d + 1) % 3, turn: (d + 1) % 3, done: false,
+        last: null, galTalon: [], sur: null, offered: false, talonShown: false,
+    };
+    ZL.sel = []; ZL.newIds = []; ZL.result = null;
+}
+function zlLegal(S, p) {
+    const H = S.hands[p];
+    if (!S.trick.length) return H.slice();
+    const led = zlCat(S.trick[0].c), f = H.filter(c => zlCat(c) === led);
+    return f.length ? f : H.slice();
+}
+function zlTrickWinner(T) {
+    let w = T[0];
+    for (const x of T.slice(1)) if (zlBeats(x.c, w.c)) w = x;
+    return w.p;
+}
+// jouer une carte dans l'état S (le vrai, ou une partie imaginée)
+function zlStep(S, p, c) {
+    S.hands[p] = S.hands[p].filter(x => x.id !== c.id);
+    if (S.trick.length && zlCat(c) !== zlCat(S.trick[0].c)) S.voids[p][zlCat(S.trick[0].c)] = true;
+    S.trick.push({ p, c }); S.played.push(c.id);
+    if (S.trick.length < 3) { S.turn = (p + 1) % 3; return null; }
+    const w = zlTrickWinner(S.trick), T = S.trick;
+    const r = { w, cards: T.map(x => x.c), pts: T.reduce((t, x) => t + zlPts(x.c), 0) };
+    S.tr[w]++; S.nTr++;
+    if (S.ct.type === 'G' && S.talon.length && S.nTr <= 2) {                  // galdiņš : une carte du talon au gagnant des deux premiers plis
+        const tc = S.talon.shift(); r.talon = tc; r.pts += zlPts(tc); S.galTalon.push({ p: w, c: tc }); S.played.push(tc.id);
+        if (S.won) S.won[w].push(tc);
+    }
+    S.pts[w] += r.pts;
+    if (S.won) S.won[w].push(...r.cards);
+    S.last = T; S.trick = []; S.leader = w; S.turn = w;
+    if (S.nTr === 8 || (S.ct.type === 'M' && w === S.ct.p)) S.done = true;   // petite zole : le preneur a fait un pli, c'est perdu
+    return r;
+}
+// le résultat d'une donne : { level, stake } (jetons par adversaire pour le preneur), ou les paiements du galdiņš
+function zlOutcome(S) {
+    const ct = S.ct, d = ct.p;
+    if (ct.type === 'G') {
+        const pay = [0, 0, 0], mx = Math.max(...S.tr), top = [0, 1, 2].filter(i => S.tr[i] === mx);
+        let losers = top;
+        if (top.length > 1) { const pm = Math.max(...top.map(i => S.pts[i])); const t2 = top.filter(i => S.pts[i] === pm); losers = t2.length === 1 ? t2 : t2; }
+        if (losers.length === 1) { const l = losers[0]; for (const i of [0, 1, 2]) if (i !== l) { pay[i] += 2; pay[l] -= 2; } }
+        else { const third = [0, 1, 2].find(i => !losers.includes(i)); for (const l of losers) { pay[l] -= 2; pay[third] += 2; } }
+        return { type: 'G', pay, losers };
+    }
+    if (ct.type === 'M') { const won = S.tr[d] === 0; return { type: 'M', level: won ? 'win' : 'lose', stake: won ? 6 : -7 }; }
+    const dp = S.pts[d] + (ct.type === 'L' ? zlSum(S.disc) : 0);
+    let level;
+    if (S.sur === 'preneur') level = 31;
+    else if (S.sur === 'defense') level = 61;
+    else if (S.tr[d] === 8) level = 'all';
+    else if (S.tr[d] === 0) level = 'none';
+    else level = dp >= 91 ? 91 : dp >= 61 ? 61 : dp >= 31 ? 31 : 30;
+    return { type: ct.type, level, stake: ZL_PAY[ct.type][level], dp };
+}
+
+// ================= Les annonces, l'écart, le jeu, l'abandon =================
+const zlBidder = () => (ZL.S && ZL.S.phase === 'bid' ? ZL.S.bid.order[ZL.S.bid.i] : null);
+function zlBid(p, b) {
+    const S = ZL.S;
+    if (!S || S.phase !== 'bid' || zlBidder() !== p || !['pass', 'L', 'Z', 'M'].includes(b) || (b === 'M' && !ZL.mazaOk)) return { ok: false };
+    S.bid.said[p] = b;
+    const r = { ok: true, p, b };
+    if (b !== 'pass') {
+        S.ct = { type: b, p };
+        if (b === 'L') { S.hands[p].push(...S.talon); r.talon = S.talon.slice(); S.talon = []; zlSort(S.hands[p]); S.phase = 'discard'; S.turn = p; if (p === 0) ZL.newIds = r.talon.map(c => c.id); }
+        else { S.phase = 'play'; S.turn = S.leader; }
+        return r;
+    }
+    S.bid.i++;
+    if (S.bid.i < 3) { S.turn = S.bid.order[S.bid.i]; return r; }
+    r.allPass = true;                                                       // tout le monde passe
+    if (ZL.allPass === 'pule') { ZL.pools.coll++; r.pule = true; zlEndDeal({ type: 'P' }); return r; }
+    S.ct = { type: 'G', p: -1 }; S.phase = 'play'; S.turn = S.leader;
+    return r;
+}
+function zlDiscard(p, ids) {
+    const S = ZL.S;
+    if (!S || S.phase !== 'discard' || S.ct.p !== p || ids.length !== 2 || ids[0] === ids[1]) return { ok: false };
+    const cs = ids.map(id => S.hands[p].find(c => c.id === id));
+    if (cs.some(c => !c)) return { ok: false };
+    S.hands[p] = S.hands[p].filter(c => !ids.includes(c.id)); S.disc = cs;
+    S.phase = 'play'; S.turn = S.leader;
+    ZL.newIds = [];
+    return { ok: true, p, disc: cs };
+}
+function zlPlay(p, id) {
+    const S = ZL.S;
+    if (!S || S.phase !== 'play' || S.done || S.turn !== p) return { ok: false };
+    const c = zlLegal(S, p).find(x => x.id === id);
+    if (!c) return { ok: false };
+    if (p === 0) ZL.newIds = [];
+    const r = zlStep(S, p, c) || {};
+    Object.assign(r, { ok: true, p, c, trickDone: !!r.cards });
+    if (S.done) { r.fin = true; zlEndDeal(zlOutcome(S)); }
+    return r;
+}
+// le preneur abandonne (avant l'entame du 3e pli) ; la défense propose d'abandonner (le preneur accepte ou non)
+const zlCanSurrender = p => { const S = ZL.S; return S && S.phase === 'play' && !S.done && S.ct && ['L', 'Z'].includes(S.ct.type) && S.ct.p === p && (S.nTr < 2 || (S.nTr === 2 && !S.trick.length)); };
+const zlCanOffer = p => { const S = ZL.S; return S && S.phase === 'play' && !S.done && S.ct && ['L', 'Z'].includes(S.ct.type) && S.ct.p !== p && !S.offered; };
+function zlSurrender(p) {
+    if (!zlCanSurrender(p)) return { ok: false };
+    ZL.S.sur = 'preneur'; ZL.S.done = true;
+    zlEndDeal(zlOutcome(ZL.S));
+    return { ok: true, p, sur: true, fin: true };
+}
+function zlOffer(p, accept) {                                               // accept : la réponse du preneur
+    if (!zlCanOffer(p)) return { ok: false };
+    const S = ZL.S; S.offered = true;
+    if (!accept) return { ok: true, p, offer: true, insist: true };
+    S.sur = 'defense'; S.done = true;
+    zlEndDeal(zlOutcome(S));
+    return { ok: true, p, offer: true, accepted: true, fin: true };
+}
+// la fin de la donne : les jetons, les pules
+function zlEndDeal(o) {
+    const S = ZL.S, d = S.ct ? S.ct.p : -1, pay = [0, 0, 0], notes = [];
+    if (o.type === 'G') o.pay.forEach((x, i) => { pay[i] += x; });
+    else if (o.type !== 'P') {
+        for (const i of [0, 1, 2]) if (i !== d) { pay[i] -= o.stake; pay[d] += o.stake; }
+        const any = ZL.pools.coll > 0 || ZL.pools.pers.some(x => x > 0);
+        if (ZL.allPass === 'pule' && any) {
+            if (o.stake < 0) { ZL.pools.pers[d]++; notes.push({ k: 'perso', p: d }); }
+            else if (ZL.pools.pers[d] > 0) { ZL.pools.pers[d]--; notes.push({ k: 'efface', p: d }); }
+            else if (ZL.pools.coll > 0) { ZL.pools.coll--; for (const i of [0, 1, 2]) if (i !== d) { pay[i]--; pay[d]++; } notes.push({ k: 'commune', p: d }); }
+            else {
+                const q = [1, 2].map(k => (d + k) % 3).filter(i => ZL.pools.pers[i] > 0).sort((a, b) => ZL.pools.pers[b] - ZL.pools.pers[a])[0];
+                ZL.pools.pers[q]--; pay[q] -= 3; pay[d] += 3; notes.push({ k: 'autre', p: d, q });
+            }
+        }
+    }
+    pay.forEach((x, i) => { ZL.scores[i] += x; });
+    S.phase = 'end'; S.done = true;
+    ZL.result = { o, pay, notes, ct: S.ct, pts: S.pts.slice(), tr: S.tr.slice(), disc: S.disc.slice(), talon: S.talon.slice(), galTalon: S.galTalon.slice(), sur: S.sur };
+    ZL.history.push({ manche: ZL.manche, type: o.type, p: d, pay });
+    ZL.fin = ZL.donnes > 0 && ZL.manche >= ZL.donnes;
+    ZL.gen++;
+    if (!(TEST && TEST.zlBots)) zlStat(st => {
+        st.donnes++;
+        if (d === 0 && o.type !== 'G' && o.type !== 'P') { st.prises++; if (o.stake > 0) st.gagnees++; }
+        if (ZL.fin) { st.parties++; if (ZL.scores[0] >= Math.max(...ZL.scores)) st.premier++; }
+    });
+    zlSave();
+}
+
+// ================= L'ordinateur =================
+function zlUnseen(S, p) {
+    const known = new Set(S.played);
+    S.hands[p].forEach(c => known.add(c.id));
+    if (S.ct && S.ct.type === 'L' && S.ct.p === p) S.disc.forEach(c => known.add(c.id));
+    return ZL_ALL.filter(c => !known.has(c.id));
+}
+const zlTeam = (S, a, b) => (S.ct.type === 'G' ? a === b : (a === S.ct.p) === (b === S.ct.p));
+const zlLow = A => A.slice().sort((a, b) => zlPts(a) - zlPts(b) || zlPow(a) - zlPow(b))[0];
+// le jeu « à vue de nez » : rapide, sert aussi dans les parties imaginées
+function zlHeur(S, p) {
+    const L = zlLegal(S, p);
+    if (L.length <= 1) return L[0];
+    const t = S.ct.type;
+    if (t === 'G' || (t === 'M' && p === S.ct.p)) return zlHeurAvoid(S, p, L);
+    if (t === 'M') return zlHeurForce(S, p, L);
+    const d = S.ct.p, isD = p === d, U = zlUnseen(S, p);
+    const outT = U.filter(zlT), topOut = outT.length ? Math.max(...outT.map(zlPow)) : -1;
+    if (!S.trick.length) {
+        const trumps = L.filter(zlT).sort((a, b) => zlPow(b) - zlPow(a)), side = L.filter(c => !zlT(c));
+        if (isD) {
+            if (trumps.length && outT.length) {
+                if (zlPow(trumps[0]) > topOut) return trumps[0];                 // l'atout maître : on tire les atouts
+                if (trumps.length >= 3) return trumps[trumps.length - 1];
+            }
+            const aces = side.filter(c => c.r === 'A');
+            if (aces.length) return aces[0];
+            if (side.length) return zlLow(side);
+            return trumps[trumps.length - 1];
+        }
+        const aces = side.filter(c => c.r === 'A' && !S.voids[d][c.s]);
+        if (aces.length) return aces[0];
+        const ok = side.filter(c => c.r !== '10' && !S.voids[d][c.s]);
+        if (ok.length) return zlLow(ok);
+        if (side.length) return zlLow(side);
+        return zlLow(L);
+    }
+    const w = zlTrickWinner(S.trick), wc = S.trick.find(x => x.p === w).c, last = S.trick.length === 2;
+    const trickPts = S.trick.reduce((a, x) => a + zlPts(x.c), 0), led = zlCat(S.trick[0].c);
+    const after = last ? [] : [(p + 1) % 3];
+    const foes = after.filter(q => !zlTeam(S, p, q));
+    const holds = c => {                                                     // personne d'en face, derrière, ne peut battre c
+        if (!foes.length) return true;
+        const s = zlCat(c);
+        if (U.some(x => zlCat(x) === s && zlPow(x) > zlPow(c)) && !foes.every(q => S.voids[q][s])) return false;
+        if (s !== 'T' && outT.length && foes.some(q => S.voids[q][led] && !S.voids[q].T)) return false;
+        return true;
+    };
+    if (zlTeam(S, p, w)) {                                                   // le pli est au partenaire : on le charge s'il tient
+        if (holds(wc)) {
+            const smear = L.filter(c => c.r !== 'D' && c.r !== 'V');
+            if (smear.length) return smear.sort((a, b) => zlPts(b) - zlPts(a) || zlPow(a) - zlPow(b))[0];
+        }
+        return zlLow(L);
+    }
+    const win = L.filter(c => zlBeats(c, wc)).sort((a, b) => zlPow(a) - zlPow(b) || zlPts(a) - zlPts(b));
+    if (win.length) {
+        if (last) { const w0 = win.find(c => !zlT(c)) || win[0]; if (trickPts + zlPts(w0) > 0 || !zlT(w0)) return w0; return zlLow(L); }
+        const sure = win.find(holds);
+        if (sure && (trickPts + zlPts(sure) >= 4 || (isD && zlT(sure)))) return sure;
+        if (trickPts >= 10) return win[win.length - 1];
+    }
+    return zlLow(L);
+}
+// ne pas faire de pli (galdiņš, ou le preneur de la petite zole)
+function zlHeurAvoid(S, p, L) {
+    if (!S.trick.length) return L.slice().sort((a, b) => zlPow(a) - zlPow(b) || zlPts(a) - zlPts(b))[0];
+    const w = zlTrickWinner(S.trick), wc = S.trick.find(x => x.p === w).c;
+    const lose = L.filter(c => !zlBeats(c, wc));
+    if (lose.length) return lose.sort((a, b) => (zlPow(b) + zlPts(b) * 0.3) - (zlPow(a) + zlPts(a) * 0.3))[0];   // la plus grosse qui passe dessous
+    return S.trick.length === 2 ? L.slice().sort((a, b) => zlPow(b) - zlPow(a))[0] : L.slice().sort((a, b) => zlPow(a) - zlPow(b))[0];
+}
+// la défense de la petite zole : faire gagner un pli au preneur
+function zlHeurForce(S, p, L) {
+    const d = S.ct.p;
+    if (!S.trick.length) return L.slice().sort((a, b) => zlPow(a) - zlPow(b))[0];
+    const w = zlTrickWinner(S.trick), wc = S.trick.find(x => x.p === w).c;
+    if (w === d) { const lose = L.filter(c => !zlBeats(c, wc)); if (lose.length) return lose.sort((a, b) => zlPow(b) - zlPow(a))[0]; }
+    return L.slice().sort((a, b) => zlPow(a) - zlPow(b))[0];
+}
+// la valeur d'une donne finie pour p (pour comparer les coups)
+function zlEval(S, p) {
+    const o = zlOutcome(S);
+    if (o.type === 'G') return o.pay[p] * 10 - S.tr[p] * 0.4 - S.pts[p] * 0.02;
+    const d = S.ct.p, v = o.stake * 10 + (o.type === 'M' ? 0 : (o.dp || 0) * 0.08);
+    return p === d ? v : -v;
+}
+// une partie imaginée : les cartes cachées sont redistribuées (en respectant les couleurs qu'on sait manquer)
+function zlWorld(S, p, rnd = Math.random) {
+    const U = zlUnseen(S, p);
+    const slots = [];
+    for (const q of [0, 1, 2]) if (q !== p) slots.push({ q, n: S.hands[q].length, v: S.voids[q], got: [] });
+    const t = S.ct ? S.ct.type : null;
+    let hidden = 0;
+    if (t === 'L' && S.ct.p !== p && S.phase !== 'bid') hidden = 2;          // l'écart du preneur
+    else if (t !== 'L' && t !== null && S.talon.length) hidden = S.talon.length;   // le talon, pas encore vu
+    else if (t === null) hidden = 2;
+    if (hidden) slots.push({ q: 'x', n: hidden, v: {}, got: [] });
+    for (let tries = 0; tries < 30; tries++) {
+        slots.forEach(s => { s.got = []; });
+        const A = U.slice();
+        for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; }
+        A.sort((a, b) => slots.filter(s => !s.v[zlCat(a)]).length - slots.filter(s => !s.v[zlCat(b)]).length);   // les cartes les plus contraintes d'abord
+        let ok = true;
+        for (const c of A) {
+            const can = slots.filter(s => s.got.length < s.n && (tries > 25 || !s.v[zlCat(c)]));
+            if (!can.length) { ok = false; break; }
+            can[Math.floor(rnd() * can.length)].got.push(c);
+        }
+        if (ok) break;
+    }
+    const W = {
+        phase: S.phase, hands: S.hands.map(H => H.slice()), talon: [], disc: S.disc.slice(), pts: S.pts.slice(), tr: S.tr.slice(), nTr: S.nTr,
+        trick: S.trick.slice(), played: S.played.slice(), voids: S.voids.map(v => ({ ...v })), ct: S.ct, leader: S.leader, turn: S.turn, done: S.done,
+        galTalon: [], sur: null, won: null,
+    };
+    for (const s of slots) {
+        if (s.q === 'x') { if (t === 'L') W.disc = s.got; else W.talon = s.got; }
+        else W.hands[s.q] = s.got;
+    }
+    return W;
+}
+function zlPlayout(W) { let k = 0; while (!W.done && k++ < 30) { const q = W.turn; zlStep(W, q, zlHeur(W, q)); } return W; }
+// choisir une carte : chaque carte permise est essayée dans des parties imaginées, jouées ensuite « à vue de nez »
+function zlAiCard(p) {
+    const S = ZL.S, L = zlLegal(S, p);
+    if (TEST && TEST.zlRandom && TEST.zlRandom[p]) return L[Math.floor(Math.random() * L.length)];
+    if (L.length <= 1) return L[0];
+    const K = TEST && TEST.zlMC !== undefined ? TEST.zlMC : 40;
+    if (!K) return zlHeur(S, p);
+    const tot = L.map(() => 0);
+    for (let k = 0; k < K; k++) {
+        const W0 = zlWorld(S, p);
+        L.forEach((c, i) => { const W = { ...W0, hands: W0.hands.map(H => H.slice()), trick: W0.trick.slice(), played: W0.played.slice(), voids: W0.voids.map(v => ({ ...v })), pts: W0.pts.slice(), tr: W0.tr.slice(), talon: W0.talon.slice(), galTalon: [] };
+            zlStep(W, p, c); zlPlayout(W); tot[i] += zlEval(W, p); });
+    }
+    const h = zlHeur(S, p);
+    let best = 0;
+    L.forEach((c, i) => { if (tot[i] > tot[best] + 1e-9 || (Math.abs(tot[i] - tot[best]) < 1e-9 && c.id === h.id)) best = i; });
+    return L[best];
+}
+// l'écart : les meilleures paires sont essayées dans des parties imaginées
+function zlDiscScore(H, a, b) {
+    const one = c => { if (zlT(c)) return -12 - zlPts(c);
+        const n = H.filter(x => !zlT(x) && x.s === c.s).length, hasA = H.some(x => x.s === c.s && x.r === 'A' && !zlT(x));
+        return (c.r === '10' && !hasA ? 12 : c.r === 'A' ? 2 : zlPts(c)) + (n === 1 ? 6 : 0); };
+    const voidPair = !zlT(a) && !zlT(b) && a.s === b.s && H.filter(x => !zlT(x) && x.s === a.s).length === 2;
+    return one(a) + one(b) + (voidPair ? 8 : 0);
+}
+function zlAiDiscard(p, K) {
+    const S = ZL.S, H = S.hands[p];
+    if (TEST && TEST.zlRandom && TEST.zlRandom[p]) { const A = H.slice().sort(() => Math.random() - 0.5); return [A[0].id, A[1].id]; }
+    const pairs = [];
+    for (let i = 0; i < H.length; i++) for (let j = i + 1; j < H.length; j++) pairs.push([H[i], H[j], zlDiscScore(H, H[i], H[j])]);
+    pairs.sort((x, y) => y[2] - x[2]);
+    K = K !== undefined ? K : (TEST && TEST.zlMC !== undefined ? Math.min(TEST.zlMC, 16) : 16);
+    const cand = pairs.slice(0, 6);
+    if (!K) return [cand[0][0].id, cand[0][1].id];
+    const vals = cand.map(() => 0);
+    for (let k = 0; k < K; k++) {
+        const W0 = zlWorld({ ...S, phase: 'play' }, p);
+        cand.forEach(([a, b], i) => {
+            const W = { ...W0, hands: W0.hands.map(X => X.slice()), trick: [], played: [], voids: [{}, {}, {}], pts: [0, 0, 0], tr: [0, 0, 0], talon: [], galTalon: [], phase: 'play' };
+            W.hands[p] = H.filter(c => c.id !== a.id && c.id !== b.id); W.disc = [a, b]; W.turn = W.leader;
+            zlPlayout(W); vals[i] += zlEval(W, p);
+        });
+    }
+    let best = 0; vals.forEach((v, i) => { if (v > vals[best]) best = i; });
+    return [cand[best][0].id, cand[best][1].id];
+}
+// les annonces : chaque contrat est essayé dans des parties imaginées (les autres mains et le talon au hasard)
+function zlAiBid(p) {
+    const S = ZL.S;
+    if (TEST && TEST.zlRandom && TEST.zlRandom[p]) { const o = ['pass', 'pass', 'L', 'Z'].concat(ZL.mazaOk ? ['M'] : []); return o[Math.floor(Math.random() * o.length)]; }
+    if (TEST && TEST.zlPassRate && Math.random() < TEST.zlPassRate) return 'pass';                   // tests : plus de galdiņš et de pules
+    const K = TEST && TEST.zlBidMC !== undefined ? TEST.zlBidMC : 40;
+    const H = S.hands[p], sum = { L: 0, Z: 0, M: 0 };
+    const types = ['L', 'Z'].concat(ZL.mazaOk ? ['M'] : []);
+    for (let k = 0; k < K; k++) {
+        const W0 = zlWorld({ ...S, ct: null, phase: 'bid', voids: [{}, {}, {}], played: [], disc: [] }, p);
+        for (const t of types) {
+            const W = { ...W0, hands: W0.hands.map(X => X.slice()), trick: [], played: [], voids: [{}, {}, {}], pts: [0, 0, 0], tr: [0, 0, 0], talon: W0.talon.slice(), disc: [], galTalon: [], phase: 'play', ct: { type: t, p }, turn: S.leader, leader: S.leader, nTr: 0, done: false };
+            if (t === 'L') {
+                const H10 = zlSort(W.hands[p].concat(W.talon)); W.talon = [];
+                let best = null, bs = -1e9;
+                for (let i = 0; i < H10.length; i++) for (let j = i + 1; j < H10.length; j++) { const s = zlDiscScore(H10, H10[i], H10[j]); if (s > bs) { bs = s; best = [H10[i], H10[j]]; } }
+                W.disc = best; W.hands[p] = H10.filter(c => c !== best[0] && c !== best[1]);
+            }
+            zlPlayout(W);
+            sum[t] += zlOutcome(W).stake;
+        }
+    }
+    const ev = { L: sum.L / K, Z: sum.Z / K, M: sum.M / K };
+    ZL.lastEv = ev;
+    // les seuils, réglés sur des centaines de donnes : le vrai jeu (avec les parties imaginées) fait mieux que l'estimation, d'environ 1 jeton
+    if (ZL.mazaOk && ev.M > 1.5 && ev.M > ev.Z) return 'M';
+    if (ev.Z > 1.5 && ev.Z > ev.L + 1.2) return 'Z';
+    if (ev.L > -0.9) return 'L';
+    return 'pass';
+}
+// le preneur (ordinateur) répond à la défense qui propose d'abandonner : il insiste s'il pense faire 91 points ou plus
+function zlAiAccept(p) {
+    const S = ZL.S, K = TEST && TEST.zlMC !== undefined ? Math.max(4, TEST.zlMC) : 24;
+    let s = 0;
+    for (let k = 0; k < K; k++) { const W = zlWorld(S, p); zlPlayout(W); s += zlOutcome(W).stake; }
+    return s / K <= ZL_PAY[S.ct.type][61] + 0.15;
+}
+// le preneur (ordinateur) abandonne-t-il, avant le 3e pli ?
+function zlAiSurrender(p) {
+    const S = ZL.S, K = TEST && TEST.zlMC !== undefined ? Math.max(4, TEST.zlMC) : 24;
+    let s = 0;
+    for (let k = 0; k < K; k++) { const W = zlWorld(S, p); zlPlayout(W); s += zlOutcome(W).stake; }
+    return s / K < ZL_PAY[S.ct.type][31] - 0.4;
+}
+
+function zlStats() { return Object.assign({ donnes: 0, prises: 0, gagnees: 0, parties: 0, premier: 0 }, loadJSON('zole_stats', {})); }
+function zlStat(fn) { const s = zlStats(); fn(s); if (!(TEST && !TEST.zlSave)) saveJSON('zole_stats', s); }
+const ZL_SAVE = ['S', 'dealer', 'scores', 'pools', 'manche', 'donnes', 'history', 'over', 'fin', 'result', 'mazaOk', 'allPass'];
+function zlSave() {
+    if (TEST && !TEST.zlSave) return;
+    const o = {}; for (const k of ZL_SAVE) o[k] = ZL[k];
+    saveJSON('zole_game', o);
+}
+// =====================================================================
+// ZOLE : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function zlMsg(text, err = false) { const m = $('zl-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const zlShort = i => (i === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiSh(i, 'O' + i));
+const zlRN = { A: 'As', R: 'Roi', D: 'Dame', V: 'Valet' };
+const zlCn = c => `${c.r === 'D' ? 'la Dame' : c.r === 'A' ? "l'As" : 'le ' + (zlRN[c.r] || c.r)} de ${SUIT_NAME[c.s]}`;
+const zlUp = s => s[0].toUpperCase() + s.slice(1);
+const zlMini = c => `${c.r}${SUI(c.s)}`;
+const zlActor = () => { const S = ZL.S; if (!S || ZL.over) return null; return S.phase === 'bid' ? zlBidder() : S.phase === 'discard' ? S.ct.p : S.phase === 'play' && !S.done ? S.turn : null; };
+const zlCanAct = () => ZL.active && !ZL.busy && ZL.S && zlActor() === 0 && zlIsHuman(0);
+const ZL_BIDTXT = { pass: '« garām » (je passe)', L: '« ņemu » (je prends le talon)', Z: '« zole » (je joue sans le talon)', M: '« mazā zole » (je ne ferai aucun pli)' };
+const ZL_CT = { L: 'prise avec le talon (« ņemu »)', Z: 'zole (sans le talon)', M: 'mazā zole (petite zole : aucun pli)', G: 'galdiņš (« petite table » : chacun pour soi)' };
+const ZL_LEV = { all: 'tous les plis', 91: '91 points ou plus', 61: '61 à 90 points', 31: '31 à 60 points', 30: '30 points ou moins', none: 'aucun pli' };
+const zlPl = (n, w) => `${n} ${w}${n > 1 ? 's' : ''}`;
+function zlCardEl(c, cls = '') {
+    const d = rmCardEl(c, cls);
+    if (zlT(c)) { d.classList.add('zltr'); d.insertAdjacentHTML('beforeend', `<span class="zljn">${ZL_TR.indexOf(c.id) + 1}</span>`); }
+    return d;
+}
+// la part visible du preneur : ses plis (et son écart, s'il s'agit de toi)
+const zlDecShown = S => S.pts[S.ct.p] + (S.ct.type === 'L' && S.ct.p === 0 ? zlSum(S.disc) : 0);
+function zlBox(p) {
+    const S = ZL.S, act = zlActor(), ct = S.ct;
+    let tag = '';
+    if (ct && ct.type !== 'G') tag = p === ct.p ? '<span class="zltag">preneur</span>' : '<span class="zltag def">défense</span>';
+    const said = S.phase === 'bid' && S.bid.said[p] ? `<br><span class="zlbub">${({ pass: 'garām', L: 'ņemu', Z: 'zole', M: 'mazā zole' })[S.bid.said[p]]}</span>` : '';
+    const play = S.phase === 'play' || S.phase === 'end';
+    return `<div class="ropp${act === p ? ' turn' : ''}"><b>${zlName(p).replace(' ', '<br>')}</b>${ZL.dealer === p ? '<br><small>donne</small>' : ''}` +
+        `<br>${zlPl(S.hands[p].length, 'carte')}${play && ct ? `<br>${zlPl(S.tr[p], 'pli')} · <b>${S.pts[p]}</b>` : ''}${tag ? '<br>' + tag : ''}${said}</div>`;
+}
+function zlRender() {
+    if (!ZL.active || !ZL.S) return;
+    const S = ZL.S, ct = S.ct;
+    const pools = ZL.pools.coll + ZL.pools.pers.reduce((a, b) => a + b, 0);
+    $('zl-stats').innerHTML = [0, 1, 2].map(i => `<span class="chip${zlActor() === i ? ' tchip' : ''}">${zlShort(i)} ${ZL.scores[i] > 0 ? '+' : ''}${ZL.scores[i]}</span>`).join('') +
+        `<span class="chip">donne ${ZL.manche}${ZL.donnes ? '/' + ZL.donnes : ''}</span>` + (pools ? `<span class="chip">pules ${pools}</span>` : '');
+    // la ligne des atouts : les 14, du plus fort au plus faible (barrés quand ils sont tombés, entourés dans ta main)
+    const gone = new Set(S.played), mine = new Set(S.hands[0].map(c => c.id));
+    $('zl-tr').innerHTML = ZL_TR.map(id => `<span class="${gone.has(id) ? 'gone' : ''}${mine.has(id) ? ' mine' : ''}">${zlMini(ZL_BYID[id])}</span>`).join('');
+    // la progression
+    let pg = '';
+    if (!ct) pg = `<div class="one">Annonces : chacun parle une fois, en commençant à gauche du donneur.</div>`;
+    else if (ct.type === 'G') pg = `<div class="one">Galdiņš : plis ${[0, 1, 2].map(i => `${zlShort(i)} <b>${S.tr[i]}</b>`).join(' · ')} (le plus de plis paie)</div>`;
+    else if (ct.type === 'M') pg = `<div class="one">Mazā zole : ${ct.p === 0 ? 'tu ne dois' : zlName(ct.p) + ' ne doit'} faire aucun pli · plis faits : <b>${S.tr[ct.p]}</b></div>`;
+    else if (S.phase !== 'discard') {
+        const dp = zlDecShown(S), op = [0, 1, 2].filter(i => i !== ct.p).reduce((t, i) => t + S.pts[i], 0), w = x => (100 * x / 120).toFixed(1) + '%';
+        const extra = ct.type === 'L' ? (ct.p === 0 ? ' (écart compris)' : ' + écart') : '';
+        pg = `<div class="labels"><span>${ct.p === 0 ? 'Toi' : zlName(ct.p)} <b>${dp}</b>${extra} / 61</span><span>défense <b>${op}</b>${ct.type === 'Z' ? ' + talon' : ''} / 60</span></div>` +
+            `<div class="bar"><i class="dpart" style="width:${w(dp)}"></i><i class="opart" style="width:${w(op)}"></i><em></em></div>`;
+    } else pg = `<div class="one">${ct.p === 0 ? 'Choisis 2 cartes à écarter' : zlName(ct.p) + ' écarte 2 cartes'} : leurs points comptent pour le preneur.</div>`;
+    $('zl-prog').innerHTML = pg;
+    $('zl-left').innerHTML = zlBox(1); $('zl-right').innerHTML = zlBox(2);
+    // la table : le talon pendant les annonces, puis le pli en cours (ou le dernier pli)
+    const tbl = $('zl-tbl'), ctr = $('zl-ctr');
+    tbl.classList.toggle('bid', S.phase === 'bid' || S.phase === 'discard');
+    ctr.innerHTML = '';
+    if (S.phase === 'bid') ctr.innerHTML = `<div>Talon</div><div class="zltal"><div class="card back"></div><div class="card back"></div></div>`;
+    else if (S.phase === 'discard') ctr.innerHTML = `<div>Écart</div><div class="zltal"><div class="card rvide"></div><div class="card rvide"></div></div>`;
+    const T = S.trick.length ? S.trick : (S.last || []), done = !S.trick.length && S.last;
+    const w = done ? zlTrickWinner(S.last) : -1;
+    for (const q of [0, 1, 2]) {
+        const sl = $('zl-s' + q), x = T.find(y => y.p === q);
+        sl.innerHTML = ''; sl.className = 'zlslot' + (done ? ' done' + (q === w ? ' win' : '') : '');
+        if (x && S.phase !== 'bid' && S.phase !== 'discard') sl.appendChild(zlCardEl(x.c));
+    }
+    // les boutons
+    const acts = $('zl-acts'), can = zlCanAct();
+    acts.innerHTML = '';
+    if (can && S.phase === 'bid') {
+        acts.innerHTML = `<button class="act" data-zl="pass">Garām<small>je passe</small></button><button class="act go" data-zl="L">Ņemu<small>je prends le talon</small></button>` +
+            `<button class="act" data-zl="Z">Zole<small>sans le talon</small></button>` + (ZL.mazaOk ? `<button class="act" data-zl="M">Mazā zole<small>aucun pli</small></button>` : '');
+    } else if (can && S.phase === 'discard') {
+        if (ZL.sel.length === 2) acts.innerHTML = `<button class="act go" data-zl="disc">Écarter ces 2 cartes<small>${zlSum(ZL.sel.map(id => S.hands[0].find(c => c.id === id)))} points pour toi</small></button>`;
+    } else if (can && S.phase === 'play') {
+        const c = ZL.sel.length && S.hands[0].find(x => x.id === ZL.sel[0]);
+        if (c) acts.insertAdjacentHTML('beforeend', `<button class="act go" data-zl="play">Jouer ${zlCn(c)}</button>`);
+        if (zlCanSurrender(0)) acts.insertAdjacentHTML('beforeend', `<button class="act" data-zl="sur">Abandonner<small>comme 31 à 60</small></button>`);
+        if (zlCanOffer(0)) acts.insertAdjacentHTML('beforeend', `<button class="act" data-zl="offer">Proposer l'abandon</button>`);
+    }
+    $('zl-hint').disabled = !can;
+    // la main
+    const h = $('zl-hand');
+    h.innerHTML = '';
+    const legal = can && S.phase === 'play' ? new Set(zlLegal(S, 0).map(c => c.id)) : null;
+    S.hands[0].forEach(c => h.appendChild(zlCardEl(c, [ZL.sel.includes(c.id) ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : '', (ZL.newIds || []).includes(c.id) ? 'newc' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 52, W = h.clientWidth - 12, n = S.hands[0].length;
+    const step = n > 1 ? Math.min(cw + 4, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('zl-me');
+    me.className = 'pname t0' + (zlActor() === 0 ? ' turn' : '');
+    const role = ct && ct.type !== 'G' ? (ct.p === 0 ? ' · preneur' : ' · défense') : '';
+    me.innerHTML = `${zlName(0)}${ZL.dealer === 0 ? ' · donne' : ''}${role}${ct && (S.phase === 'play' || S.phase === 'end') ? ` · ${zlPl(S.tr[0], 'pli')} · ${S.pts[0]} pts` : ''}`;
+}
+
+// --- Le déroulement ---
+function zlLog(m) { ZL.log.push(m); if (ZL.log.length > 3) ZL.log.shift(); zlMsg(ZL.log.join('<br>')); }
+function zlAfter(r) {
+    ZL.busy = ZL.aiRunning = false;
+    ZL.sel = [];
+    const S = ZL.S, t = r.p === 0, nm = zlSubj(r.p);
+    if (r.b) {
+        let m = `${r.p === 0 ? 'Toi' : zlName(r.p)} : ${ZL_BIDTXT[r.b]}.`;
+        if (r.b === 'L') m += ` ${t ? 'Tu joues' : 'Il joue'} seul contre ${t ? 'les deux autres' : 'vous deux'} et ${t ? 'écartes' : 'écarte'} 2 cartes.`;
+        if (r.b === 'Z') m += ` ${t ? 'Tu joues' : 'Il joue'} seul, sans le talon (ses points iront à la défense).`;
+        if (r.b === 'M') m += ` ${t ? 'Tu ne dois' : 'Il ne doit'} faire aucun pli.`;
+        if (r.allPass) m += r.pule ? ' Tout le monde passe : une <b>pule</b> (un pot commun de 3 jetons) est posée sur la table ; on redonne.'
+            : ' Tout le monde passe : <b>galdiņš</b> (« petite table ») : chacun pour soi, celui qui fait le plus de plis paie 2 jetons à chacun. Le talon ira aux gagnants des deux premiers plis.';
+        zlLog(m);
+    } else if (r.disc) zlLog(t ? `Tu écartes ${zlCn(r.disc[0])} et ${zlCn(r.disc[1])} (${zlSum(r.disc)} points pour toi).` : `${zlName(r.p)} a écarté 2 cartes (leurs points comptent pour lui).`);
+    else if (r.sur) zlLog(`${t ? 'Tu abandonnes' : zlName(r.p) + ' abandonne'} : compté comme 31 à 60 points.`);
+    else if (r.offer) zlLog(`${t ? 'Tu proposes' : zlName(r.p) + ' propose'} d'abandonner. ${zlName(S.ct.p)} ${r.accepted ? 'accepte : compté comme 61 à 90 points pour lui.' : 'refuse : on continue, il vise les 91 points.'}`);
+    else if (r.c) {
+        let m = `${nm} joue${t ? 's' : ''} ${zlCn(r.c)}.`;
+        if (r.trickDone) {
+            m += ` ${r.w === 0 ? 'Tu gagnes' : zlName(r.w) + ' gagne'} le pli (${zlPl(r.pts, 'point')}${r.talon ? `, avec ${zlCn(r.talon)} du talon` : ''}).`;
+            if (S.ct.type === 'M' && r.w === S.ct.p) m += ` ${r.w === 0 ? 'Tu as' : 'Il a'} fait un pli : la mazā zole est perdue.`;
+        }
+        zlLog(m);
+    }
+    if (S.phase === 'end') { zlRender(); setTimeout(zlShowResult, TEST && !TEST.realtime ? 0 : (r.pule ? 1600 : 1100)); return; }
+    zlSave(); zlRender();
+    setTimeout(zlContinue, r.trickDone && !(TEST && !TEST.realtime) ? 700 : 0);
+}
+function zlContinue() {
+    if (!ZL.active || !ZL.S || ZL.S.phase === 'end') return;
+    const a = zlActor();
+    if (a === null) return;
+    if (!zlIsHuman(a)) { setTimeout(zlAiTurn, 0); return; }
+    zlRender(); zlPrompt();
+}
+function zlPrompt() {
+    const S = ZL.S;
+    let q;
+    if (S.phase === 'bid') q = `À toi de parler : « garām » (passer), « ņemu » (prendre le talon), ou « zole » (sans le talon)${ZL.mazaOk ? ', ou « mazā zole » (aucun pli)' : ''}. Le preneur joue seul et doit faire 61 points.`;
+    else if (S.phase === 'discard') q = 'Touche 2 cartes à écarter (leurs points sont pour toi), puis « Écarter ».';
+    else if (!S.trick.length) q = 'À toi d\'entamer : joue la carte que tu veux.';
+    else { const led = zlCat(S.trick[0].c), L = zlLegal(S, 0); q = L.length < S.hands[0].length ? `Fournis ${led === 'T' ? 'de l\'atout (Dames, Valets ou carreau)' : 'à ' + SUIT_NAME[led]}.` : `Tu n'as pas ${led === 'T' ? 'd\'atout' : 'de ' + SUIT_NAME[led]} : joue ce que tu veux.`; }
+    zlMsg(ZL.log.join('<br>') + (ZL.log.length ? '<br>' : '') + '<b>' + q + '</b>');
+}
+async function zlAiTurn() {
+    if (ZL.aiRunning || !ZL.active || !ZL.S) return;
+    const p = zlActor();
+    if (p === null || zlIsHuman(p)) return;
+    const gen = ZL.gen, S = ZL.S;
+    ZL.aiRunning = ZL.busy = true;
+    zlRender();
+    try {
+        await zlWait(zlSpeed());
+        if (HALTED || !ZL.active || gen !== ZL.gen || zlActor() !== p) return;
+        let r;
+        if (S.phase === 'bid') r = zlBid(p, zlAiBid(p));
+        else if (S.phase === 'discard') r = zlDiscard(p, zlAiDiscard(p));
+        else {
+            if (zlCanSurrender(p) && !S.trick.length && S.surChk !== S.nTr && S.ct.p === p) { S.surChk = S.nTr; if (zlAiSurrender(p)) r = zlSurrender(p); }
+            if (!r) r = zlPlay(p, zlAiCard(p).id);
+        }
+        if (TEST && TEST.check) TEST.check(ZL, r);
+        if (!r.ok) { ZL.errs.push(['coup refusé', p, S.phase]); return; }
+        zlAfter(r);
+    } finally { ZL.aiRunning = false; ZL.busy = false; }
+}
+function zlShowResult() {
+    const R = ZL.result;
+    if (!R) return;
+    if (TEST && TEST.zlBots) {
+        hook('onZoleDonne', R, ZL);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) zlNext(); }, 0);
+        return;
+    }
+    const o = R.o, ct = R.ct, d = ct ? ct.p : -1;
+    const sg = x => `<span class="${x > 0 ? 'pos' : x < 0 ? 'neg' : ''}">${x > 0 ? '+' : ''}${x}</span>`;
+    let head, body = '';
+    if (o.type === 'P') { head = 'Tout le monde a passé'; body = '<p>Une <b>pule</b> commune (3 jetons) est posée sur la table. Le prochain preneur qui gagne la remporte : chacun des deux autres lui paie 1 jeton.</p>'; }
+    else if (o.type === 'G') {
+        const lz = o.losers.map(i => (i === 0 ? 'toi' : zlName(i))).join(' et ');
+        head = o.losers.includes(0) ? (o.losers.length > 1 ? 'Galdiņš : tu paies (à égalité)' : 'Galdiņš : tu paies') : `Galdiņš : ${zlUp(lz)} paie${o.losers.length > 1 ? 'nt' : ''}`;
+        body = `<p>Tout le monde a passé : chacun pour soi. Le plus de plis paie 2 jetons à chacun (à égalité de plis : le plus de points ; encore à égalité : les deux paient au troisième).</p>` +
+            `<table class="sheet zlres"><tr><th>Joueur</th><th>Plis</th><th>Points</th></tr>${[0, 1, 2].map(i => `<tr><td>${zlName(i)}</td><td>${R.tr[i]}</td><td>${R.pts[i]}</td></tr>`).join('')}</table>` +
+            (R.galTalon.length ? `<p><small>Le talon : ${R.galTalon.map(x => `${zlCn(x.c)} à ${x.p === 0 ? 'toi' : zlName(x.p)}`).join(', ')}.</small></p>` : '');
+    } else {
+        const win = o.stake > 0, who = d === 0 ? 'Tu' : zlName(d);
+        head = `${who} ${win ? (d === 0 ? 'gagnes' : 'gagne') : (d === 0 ? 'perds' : 'perd')} ${o.type === 'L' ? 'la prise' : o.type === 'Z' ? 'la zole' : 'la mazā zole'}`;
+        if (o.type === 'M') body = `<p>${d === 0 ? 'Tu as' : zlName(d) + ' a'} fait <b>${zlPl(R.tr[d], 'pli')}</b> : ${win ? 'aucun pli, c\'est gagné (6 jetons de chacun)' : 'la mazā zole est perdue (7 jetons à chacun)'}.</p>`;
+        else {
+            const dp = o.dp, op = 120 - dp;
+            const lev = R.sur === 'preneur' ? 'abandon du preneur (compté comme 31 à 60 points)' : R.sur === 'defense' ? 'abandon de la défense (compté comme 61 à 90 points)' : ZL_LEV[o.level];
+            body = `<p>Contrat : ${ZL_CT[o.type]}.<br>Points : ${d === 0 ? 'toi' : zlName(d)} <b>${dp}</b>${o.type === 'L' ? ` (dont ${zlSum(R.disc)} dans l'écart)` : ''} · défense <b>${op}</b>${o.type === 'Z' ? ` (dont ${zlSum(R.talon)} du talon)` : ''} · plis du preneur : ${R.tr[d]} sur 8.<br>` +
+                `Résultat : <b>${lev}</b> → ${o.stake > 0 ? `chacun des deux autres lui paie <b>${o.stake}</b>` : `il paie <b>${-o.stake}</b> à chacun des deux autres`}.</p>` +
+                `<div class="zlcards">${(o.type === 'L' ? R.disc : R.talon).map(c => zlCardEl(c).outerHTML).join('')}</div><p style="margin-top:0"><small>${o.type === 'L' ? 'l\'écart' : 'le talon'}</small></p>`;
+        }
+    }
+    for (const n of R.notes) {
+        if (n.k === 'perso') body += `<p>Il y a des pules sur la table : ${n.p === 0 ? 'tu reçois' : zlName(n.p) + ' reçoit'} une <b>pule personnelle</b> (3 jetons à payer à qui la gagnera).</p>`;
+        if (n.k === 'efface') body += `<p>${n.p === 0 ? 'Ta' : 'Sa'} pule personnelle est effacée.</p>`;
+        if (n.k === 'commune') body += `<p>${n.p === 0 ? 'Tu remportes' : zlName(n.p) + ' remporte'} la pule commune : 1 jeton de plus de chacun.</p>`;
+        if (n.k === 'autre') body += `<p>${n.p === 0 ? 'Tu remportes' : zlName(n.p) + ' remporte'} la pule de ${n.q === 0 ? 'toi' : zlName(n.q)} : 3 jetons de plus.</p>`;
+    }
+    body += `<table class="sheet zlres"><tr><th>Joueur</th><th>Cette donne</th><th>Total</th></tr>${[0, 1, 2].map(i => `<tr><td>${zlName(i)}</td><td>${sg(R.pay[i])}</td><td><b>${sg(ZL.scores[i])}</b></td></tr>`).join('')}</table>`;
+    const pools = ZL.pools.coll + ZL.pools.pers.reduce((a, b) => a + b, 0);
+    if (pools) body += `<p><small>Pules sur la table : ${ZL.pools.coll ? zlPl(ZL.pools.coll, 'commune') : ''}${ZL.pools.coll && ZL.pools.pers.some(x => x) ? ', ' : ''}${[0, 1, 2].filter(i => ZL.pools.pers[i]).map(i => `${ZL.pools.pers[i]} à ${i === 0 ? 'toi' : zlName(i)}`).join(', ')}.</small></p>`;
+    modal(`<div class="endgame"><h3>${head}</h3>${body}<div class="next">${ZL.fin ? 'C\'était la dernière donne.' : `Donne ${ZL.manche}${ZL.donnes ? ' sur ' + ZL.donnes : ''}.`}</div></div>`,
+        [{ label: ZL.fin ? 'Voir le classement' : 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') zlNext();
+        else { zlSave(); location.reload(); }
+    });
+}
+function zlNext() { if (ZL.fin) zlShowFinal(); else zlNewManche(); }
+function zlShowFinal() {
+    const order = [0, 1, 2].sort((a, b) => ZL.scores[b] - ZL.scores[a]);
+    const best = ZL.scores[order[0]];
+    ZL.over = true; zlSave();
+    modal(`<div class="endgame"><div class="trophy">${ZL.scores[0] === best ? '🏆' : '🃏'}</div><h3>${ZL.scores[0] === best ? 'Tu termines premier !' : zlName(order[0]) + ' termine premier'}</h3>
+        <table class="sheet zlres"><tr><th>Joueur</th><th>Jetons</th></tr>${order.map(i => `<tr><td>${zlName(i)}</td><td><b>${ZL.scores[i] > 0 ? '+' : ''}${ZL.scores[i]}</b></td></tr>`).join('')}</table>
+        <div class="next">${ZL.donnes} donnes jouées. Les jetons s'équilibrent : ce que l'un gagne, les autres le paient.</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'new') zlNewPartie();
+        else { saveJSON('zole_game', null); location.reload(); }
+    });
+}
+function zlNewPartie() {
+    tirageAuSort(Object.assign(tirFr(['7', '8', '9', '10', 'V', 'D', 'R', 'A']), {
+        jeu: 'zole', n: 3, nom: zlName, suivant: p => (p + 1) % 3, regle: 'donne', defaut: () => 2,
+        intro: 'Chacun tire une carte : la plus forte donne. Son voisin de gauche parle le premier et entame.',
+    }), d => {
+        Object.assign(ZL, { scores: [0, 0, 0], pools: { coll: 0, pers: [0, 0, 0] }, history: [], manche: 0, over: false, fin: false, dealer: (d + 2) % 3 });
+        zlNewManche();
+    });
+}
+function zlNewManche(seed) {
+    ZL.gen++;
+    ZL.manche++;
+    ZL.dealer = (ZL.dealer + 1) % 3;
+    ZL.fin = false;
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (ZL.deals = (ZL.deals || 0) + 1);
+    zlNewDeal(seed);
+    zlSave(); zlRender();
+    ZL.log = [`Donne ${ZL.manche} : ${ZL.dealer === 0 ? 'tu donnes' : zlName(ZL.dealer) + ' donne'} 8 cartes chacun ; 2 cartes au talon.`];
+    zlMsg(ZL.log[0]);
+    setTimeout(zlContinue, TEST && !TEST.realtime ? 0 : 700);
+}
+
+// --- Le joueur ---
+function zlSelect(id) {
+    if (!zlCanAct()) return;
+    const S = ZL.S, c = S.hands[0].find(x => x.id === id);
+    if (!c) return;
+    if (S.phase === 'discard') {
+        if (ZL.sel.includes(id)) ZL.sel = ZL.sel.filter(x => x !== id);
+        else { ZL.sel.push(id); if (ZL.sel.length > 2) ZL.sel.shift(); }
+        zlRender(); return;
+    }
+    if (S.phase !== 'play') return;
+    if (ZL.sel[0] === id) { ZL.sel = []; zlRender(); return; }
+    if (!zlLegal(S, 0).some(x => x.id === id)) {
+        const led = zlCat(S.trick[0].c);
+        zlMsg(`${zlUp(zlCn(c))} ne va pas : il faut fournir ${led === 'T' ? 'de l\'atout (les Dames, les Valets et le carreau sont des atouts)' : 'à ' + SUIT_NAME[led] + (zlT(c) && c.s === led ? ` (${zlCn(c)} est un atout, pas un ${SUIT_NAME[led]})` : '')}.`, true);
+        return;
+    }
+    ZL.sel = [id];
+    if ($('zl-msg').className === 'err') zlPrompt();
+    zlRender();
+}
+function zlHumanBid(b) { if (!zlCanAct() || ZL.S.phase !== 'bid') return; const r = zlBid(0, b); if (r.ok) { if (TEST && TEST.check) TEST.check(ZL, r); zlAfter(r); } }
+function zlHumanDiscard() { if (!zlCanAct() || ZL.sel.length !== 2) return; const r = zlDiscard(0, ZL.sel.slice()); if (r.ok) { if (TEST && TEST.check) TEST.check(ZL, r); zlAfter(r); } }
+function zlHumanPlay() { if (!zlCanAct() || !ZL.sel.length) return; const r = zlPlay(0, ZL.sel[0]); if (r.ok) { if (TEST && TEST.check) TEST.check(ZL, r); zlAfter(r); } }
+async function zlHumanSurrender() {
+    if (!zlCanAct() || !zlCanSurrender(0)) return;
+    const st = ZL_PAY[ZL.S.ct.type][31];
+    const v = await modal(`<h3>Abandonner ?</h3><p>Tu paies comme si tu avais fait 31 à 60 points : <b>${-st}</b> jetons à chacun. C'est moins cher que 30 points ou moins (${-ZL_PAY[ZL.S.ct.type][30]}).</p>`,
+        [{ label: 'Abandonner', value: 1 }, { label: 'Continuer', value: 0, sec: true }], 2);
+    if (!v || !zlCanSurrender(0)) return;
+    const r = zlSurrender(0); if (r.ok) zlAfter(r);
+}
+async function zlHumanOffer() {
+    if (!zlCanAct() || !zlCanOffer(0)) return;
+    const S = ZL.S, d = S.ct.p, st = ZL_PAY[S.ct.type][61];
+    const v = await modal(`<h3>Proposer l'abandon ?</h3><p>Ton partenaire est engagé par ta proposition. Si ${zlName(d)} accepte, il gagne comme avec 61 à 90 points : vous lui payez <b>${st}</b> chacun. S'il refuse, on continue et il vise les 91 points.</p>`,
+        [{ label: 'Proposer', value: 1 }, { label: 'Continuer', value: 0, sec: true }], 2);
+    if (!v || !zlCanOffer(0)) return;
+    const r = zlOffer(0, zlAiAccept(d)); if (r.ok) zlAfter(r);
+}
+function zlHint() {
+    if (!zlCanAct()) return;
+    const S = ZL.S;
+    if (S.phase === 'bid') {
+        const b = zlAiBid(0), ev = ZL.lastEv, f = x => (x > 0 ? '+' : '') + x.toFixed(1).replace('.', ',');
+        const nT = S.hands[0].filter(zlT).length, nQ = S.hands[0].filter(c => c.r === 'D').length;
+        hintBox(`<p>💡 ${b === 'pass' ? 'Passe (« garām »)' : b === 'L' ? 'Prends le talon (« ņemu »)' : b === 'Z' ? 'Annonce « zole »' : 'Annonce « mazā zole »'}.</p>` +
+            `<p>Tu as ${zlPl(nT, 'atout')} dont ${zlPl(nQ, 'Dame')}. Dans des donnes imaginées avec ta main, en jetons par adversaire : prendre ${f(ev.L)}, zole ${f(ev.Z)}${ZL.mazaOk ? ', mazā zole ' + f(ev.M) : ''}. (Le vrai jeu fait un peu mieux que ces essais.)</p>`);
+        return;
+    }
+    if (S.phase === 'discard') {
+        ZL.sel = zlAiDiscard(0); zlRender();
+        const cs = ZL.sel.map(id => S.hands[0].find(c => c.id === id));
+        hintBox(`<p>💡 Écarte <b>${zlCn(cs[0])}</b> et <b>${zlCn(cs[1])}</b>.</p><p>Leurs ${zlSum(cs)} points sont à toi d'office. Garde tes atouts ; vider une couleur te permet ensuite de couper.</p><p><small>Les cartes sont choisies : touche « Écarter ».</small></p>`);
+        return;
+    }
+    const c = zlAiCard(0);
+    ZL.sel = [c.id]; zlRender();
+    const ct = S.ct, mate = ct.type !== 'G' && ct.type !== 'M' && ct.p !== 0;
+    let why = 'Cette carte a donné le meilleur résultat dans des donnes imaginées (les cartes cachées redistribuées au hasard).';
+    if (ct.type === 'G') why = 'Galdiņš : fais le moins de plis possible ; passe sous la carte qui gagne quand tu peux.';
+    else if (S.trick.length) { const w = zlTrickWinner(S.trick); if (mate && w !== ct.p && zlPts(c) >= 10) why = 'Le pli est à ton partenaire : charge-le de points.'; }
+    hintBox(`<p>💡 Joue <b>${zlCn(c)}</b>.</p><p>${why}</p><p><small>La carte est choisie : touche « Jouer ».</small></p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function zlStart(opts) {
+    ZL.active = true;
+    $('zole').hidden = false;
+    ZL.errs = [];
+    const sv = opts.resume ? loadJSON('zole_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(ZL, sv, { busy: false, aiRunning: false, sel: [], log: ['Partie reprise.'], newIds: [] });
+        zlRender();
+        if (ZL.S.phase === 'end') { zlShowResult(); return; }
+        setTimeout(zlContinue, 400);
+        return;
+    }
+    ZL.donnes = opts.donnes !== undefined ? +opts.donnes : 12;
+    ZL.allPass = opts.pass || 'galds';
+    ZL.mazaOk = !!opts.maza;
+    zlNewPartie();
+}
+async function zlMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Les donnes jouées et les jetons</small></button>
+        <button data-v="stats">📊 Statistiques<small>Prises, prises gagnées, parties</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Les jetons repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const nm = { L: 'ņemu', Z: 'zole', M: 'mazā zole', G: 'galdiņš', P: 'pule' };
+        const rows = ZL.history.map(h => `<tr><td>${h.manche}</td><td>${nm[h.type] || h.type}${h.p >= 0 ? ' · ' + zlShort(h.p) : ''}</td>${h.pay.map(x => `<td>${x > 0 ? '+' : ''}${x}</td>`).join('')}</tr>`).join('');
+        modal(`<h3>Feuille de marque</h3><table class="sheet zlres"><tr><th>#</th><th>Jeu</th>${[0, 1, 2].map(i => `<th>${zlShort(i)}</th>`).join('')}</tr>${rows}
+            <tr><td></td><td><b>Total</b></td>${ZL.scores.map(x => `<td><b>${x > 0 ? '+' : ''}${x}</b></td>`).join('')}</tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = zlStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques de la Zole</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Donnes jouées</td><td>${s.donnes}</td><td></td></tr><tr><td>Tes prises</td><td>${s.prises}</td><td>${pc(s.prises, s.donnes)}</td></tr>
+            <tr><td>Prises gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.prises)}</td></tr>
+            <tr><td>Parties finies</td><td>${s.parties}</td><td></td></tr><tr><td>Premier</td><td>${s.premier}</td><td>${pc(s.premier, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les jetons repartent à 0 ?')) zlNewPartie(); }
+    else if (v === 'home') { zlSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function zlRulesHTML() {
+    const tr = ZL_TR.map((id, i) => `${i + 1}. ${zlMini(ZL_BYID[id])}`).join(' · ');
+    return `<h3>Règles : Zole</h3>${originHTML('zole')}
+    <h4>But</h4><p>À chaque donne, un joueur (le <b>preneur</b>, « lielais », le grand) joue seul contre les deux autres (la <b>défense</b>, « mazie », les petits). Il lui faut <b>61 points</b> sur 120.</p>
+    <h4>Les cartes</h4><p>26 cartes. <b>14 atouts</b>, du plus fort au plus faible : ${tr}.<br>Les <b>Dames et les Valets sont toujours des atouts</b>, et tout le carreau aussi. Trèfle, pique et cœur n'ont que 4 cartes : As, 10, Roi, 9.<br>
+        Points : As 11, 10 10, Roi 4, Dame 3, Valet 2, les autres 0. Sur les cartes, le petit numéro doré est le rang de l'atout.</p>
+    <h4>Les annonces</h4><ul><li>8 cartes chacun (4 + 4) et 2 au talon. En commençant à gauche du donneur, chacun parle <b>une fois</b> :</li>
+        <li>« <b>garām</b> » : je passe ;</li><li>« <b>ņemu</b> » (je prends) : je prends le talon, j'écarte 2 cartes (leurs points sont à moi) ;</li>
+        <li>« <b>zole</b> » : je joue sans le talon (ses points iront à la défense), pour des jetons plus gros ;</li>
+        ${ZL.mazaOk ? '<li>« <b>mazā zole</b> » (petite zole) : je ne ferai <b>aucun pli</b> ; le talon n\'est pas utilisé ;</li>' : ''}
+        <li>Le premier qui ne passe pas devient le preneur. Si tout le monde passe : ${ZL.allPass === 'pule' ? 'une <b>pule</b> (pot commun) est posée sur la table, et on redonne' : 'on joue le <b>galdiņš</b> (« petite table »)'}.</li></ul>
+    <h4>Le jeu</h4><ul><li>Le voisin de gauche du donneur entame. On doit <b>fournir</b> : à l'atout si on entame atout (une Dame ou un Valet <b>est</b> un atout, pas un trèfle ou un cœur), sinon à la couleur.</li>
+        <li>Si on ne peut pas fournir, on joue ce qu'on veut : couper n'est pas obligatoire, monter non plus.</li><li>Le plus fort atout gagne le pli ; sans atout, la plus forte carte de la couleur demandée.</li></ul>
+    <h4>Les jetons (par adversaire)</h4><table class="sheet zlres"><tr><th>Le preneur fait…</th><th>ņemu</th><th>zole</th></tr>
+        <tr><td>tous les plis</td><td>+3</td><td>+6</td></tr><tr><td>91 points ou plus</td><td>+2</td><td>+5</td></tr><tr><td>61 à 90</td><td>+1</td><td>+4</td></tr>
+        <tr><td>31 à 60</td><td>−2</td><td>−5</td></tr><tr><td>30 ou moins</td><td>−3</td><td>−6</td></tr><tr><td>aucun pli</td><td>−4</td><td>−7</td></tr></table>
+        <p>Par exemple, +1 : chacun des deux autres paie 1 jeton au preneur. ${ZL.mazaOk ? 'Mazā zole : +6 si aucun pli, sinon −7 (la donne s\'arrête au premier pli du preneur).' : ''}</p>
+    <h4>L'abandon</h4><p>Le preneur peut abandonner avant l'entame du 3e pli : compté comme 31 à 60. La défense peut proposer d'abandonner (cela engage les deux) : si le preneur accepte, c'est compté comme 61 à 90 ; il peut refuser pour viser 91.</p>
+    ${ZL.allPass === 'pule' ? `<h4>Les pules</h4><ul><li>Une pule vaut 3 jetons. Quand tout le monde passe, une pule <b>commune</b> va au milieu.</li>
+        <li>Un preneur qui perd alors qu'il y a des pules sur la table reçoit en plus une pule <b>personnelle</b> : une dette de 3 jetons envers celui qui la gagnera.</li>
+        <li>Un preneur qui gagne en enlève une : d'abord la sienne (sans rien de plus), sinon la commune (1 jeton de plus de chacun), sinon celle d'un adversaire (qui lui paie 3 jetons).</li></ul>`
+        : `<h4>Le galdiņš</h4><p>Chacun pour soi : il faut faire le moins de plis possible. Les 2 cartes du talon vont aux gagnants des deux premiers plis. Celui qui a le plus de plis paie 2 jetons à chacun ; à égalité de plis, celui qui a le plus de points ; encore à égalité, les deux paient 2 jetons au troisième.</p>`}
+    <h4>Sur cet écran</h4><ul><li>La ligne du haut montre les 14 atouts dans l'ordre : barrés quand ils sont tombés, entourés quand tu les as.</li><li>Touche une carte puis « Jouer » ; les cartes qu'on ne peut pas jouer sont grisées.</li><li>💡 conseille l'annonce, l'écart et la carte.</li></ul>`;
+}
+$('zl-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) zlSelect(el.dataset.id); });
+$('zl-acts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.zl;
+    if (['pass', 'L', 'Z', 'M'].includes(k)) zlHumanBid(k); else ({ disc: zlHumanDiscard, play: zlHumanPlay, sur: zlHumanSurrender, offer: zlHumanOffer })[k](); });
+$('zl-hint').addEventListener('click', zlHint);
+$('zl-rules').addEventListener('click', () => showHelp(zlRulesHTML()));
+$('zl-menu').addEventListener('click', zlMenu);
+window.addEventListener('resize', () => { if (ZL.active) zlRender(); });
+document.addEventListener('visibilitychange', () => { if (ZL.active) zlSave(); });
+window.zole = { ZL, zlBid, zlDiscard, zlPlay, zlLegal, zlAiCard, zlAiBid, zlAiDiscard, zlRender, zlSelect, zlNewDeal, zlSurrender, zlOffer };
+// Zole : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'zole',
+    pays: 'Lettonie',
+    nom: 'Zole',
+    famille: 'plis',
+    sous: 'à 3, un contre deux',
+    desc: 'Le jeu national letton, cousin du Schafkopf : 26 cartes, les Dames, les Valets et le carreau sont atouts ; un joueur prend le talon (ou joue « zole », sans lui) et doit faire 61 points contre les deux autres.',
+    origine: `Jeu national de la Lettonie (on dit aussi « zolīte »), de la famille du Schafkopf allemand ; décrit par Emanuel Lasker en 1931, règles officielles de la Fédération lettone de zole en 1996. Règles de Pagat, complétées par Wikipédia (le talon dans le galdiņš).`,
+    actif: () => ZL.active,
+    enregistrer: () => zlSave(),
+    partie: () => { const s = loadJSON('zole_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre la Zole · donne ${s.manche}${s.donnes ? '/' + s.donnes : ''} · ${s.scores.map((x, i) => (i ? 'O' + i : 'Toi') + ' ' + (x > 0 ? '+' : '') + x).join(' – ')}`,
+    enregistree: s => `Zole enregistrée : donne ${s.manche}, ${s.scores.map((x, i) => (i ? 'O' + i : 'toi') + ' <b>' + (x > 0 ? '+' : '') + x + '</b>').join(' – ')}.`,
+    reprendre: () => zlStart({ resume: true }),
+    ordis: () => 2,
+    reglages: [{
+        lignes: [
+            { titre: 'Zole : longueur de la partie', cle: 'zlDon', choix: [[6, '6 donnes'], [12, '12 donnes'], [24, '24 donnes'], [0, 'Sans fin']], defaut: 12 },
+            { titre: 'Quand tout le monde passe', cle: 'zlPass', choix: [['galds', 'Galdiņš (on joue, chacun pour soi)'], ['pule', 'Pule (un pot commun, on redonne)']], defaut: 'galds' },
+            { titre: 'Mazā zole (ne faire aucun pli)', cle: 'zlMaza', choix: [[false, 'Non'], [true, 'Permise']], defaut: false },
+            TIRAGE,
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `À 3 avec 26 cartes ; 14 atouts : les Dames, les Valets et le carreau. Chacun parle une fois : « garām » (je passe), « ņemu » (je prends le talon) ou « zole » (sans le talon)` +
+            (o.zlMaza ? ', ou « mazā zole » (aucun pli)' : '') + `. Le preneur joue seul et doit faire 61 points sur 120. ` +
+            (o.zlPass === 'pule' ? 'Si tout le monde passe, une pule (pot commun) va sur la table.' : 'Si tout le monde passe, galdiņš : le plus de plis paie.') +
+            (o.zlDon ? ` Partie en ${o.zlDon} donnes.` : '') +
+            (() => { const s = zlStats(); return s.prises ? `<br><b>Tes résultats</b> : ${s.gagnees} prises gagnées sur ${s.prises}` : ''; })(),
+    }],
+    lancer: o => zlStart({ donnes: o.zlDon, pass: o.zlPass, maza: o.zlMaza }),
+    regles: o => avecTemp(ZL, { mazaOk: o.zlMaza, allPass: o.zlPass }, zlRulesHTML),
+    test: T => zlStart({ donnes: T.donnes !== undefined ? T.donnes : 12, pass: T.pass || 'galds', maza: !!T.maza }),
+});
+// =====================================================================
 // GANJIFA : 96 cartes rondes (8 couleurs de 12), toi contre 2 ordinateurs
 // Version d'après le récit de John McLeod (pagat.com), simplifiée.
 // Joueurs : 0 toi (en bas), 1 ordinateur à droite, 2 ordinateur à gauche ; on joue 0 → 1 → 2 (sens inverse des aiguilles d'une montre)
@@ -23048,8 +23961,10 @@ const sgW = c => sgV(c.r) - 11;
 function sgAi1(p) {
     const H = SG.players[p].hand;
     if (TEST && TEST.sgRandom && TEST.sgRandom[p]) { const o = H.map(c => c.id).concat(sgCanTurn(p) ? ['pioche'] : []); return o[Math.floor(Math.random() * o.length)]; }
-    if (SG.step === 'lead')                                                  // entamer sa plus forte carte (essais : bien meilleur que la plus petite)
-        return H.slice().sort((a, b) => sgV(b.r) - sgV(a.r))[0].id;
+    // entamer : à 3 ou 4, sa plus petite carte (idée de TEYSSIER, vérifiée : l'ordinateur perd 31 % des parties au lieu de 34 % à 3, 20 % au lieu de 26 % à 4) ;
+    // à 2, sa plus forte (là, c'est l'inverse : 53 à 55 % de défaites en entamant petit)
+    if (SG.step === 'lead')
+        return H.slice().sort((a, b) => (SG.n >= 3 ? sgV(a.r) - sgV(b.r) : sgV(b.r) - sgV(a.r)))[0].id;
     const L = SG.table.filter(x => x.p === SG.lead).pop().c;
     const sc = c => (sgV(c.r) > sgV(L.r) ? 2 * sgW(L) : sgV(c.r) < sgV(L.r) ? -2 * sgW(c) : 0.3);
     let best = null, bs = -1e9;
@@ -23317,7 +24232,8 @@ function sgHint() {
         SG.sel = id; sgRender();
         const c = SG.players[0].hand.find(x => x.id === id);
         let why;
-        if (SG.step === 'lead') why = 'Entame fort : l\'autre ne peut pas gagner, et il te donne souvent une petite carte… ou lâche une carte forte pour égaliser.';
+        if (SG.step === 'lead') why = SG.n >= 3 ? 'Entame petit : garde tes fortes cartes ; ton voisin gagnera le pli avec ta petite carte, ou te donnera une plus petite encore.'
+            : 'À deux, entame fort : l\'autre ne peut pas gagner, et il te donne souvent une petite carte… ou lâche une carte forte pour égaliser.';
         else { const L = SG.table.filter(x => x.p === SG.lead).pop().c, d = sgV(c.r) - sgV(L.r);
             why = d < 0 ? 'Lâche une petite carte : il gagne le pli et la ramasse. En 2e phase, chaque carte est un poids à poser.'
                 : d === 0 ? 'Égalise : on rejoue, et tu évites de ramasser.' : 'Tu ne peux pas passer en dessous : gagne avec la carte la moins utile.'; }
@@ -23390,7 +24306,7 @@ function sgRulesHTML() {
         <li>Qui n'a plus de cartes est sorti. Le dernier qui en a est le skitgubbe ; il donne la partie suivante.</li></ul>
     ${SG.n === 2 ? '<h4>À deux</h4><p>12 cartes sont mises de côté au début (la réserve). Dans la 2e phase, à chaque pli retiré, chacun pioche une carte de la réserve, le dernier à avoir joué d\'abord. Qui entame sa dernière carte et la voit ramassée est sorti, même s\'il reste une réserve.</p>' : ''}
     <h4>Sur cet écran</h4><ul><li>Touche une carte puis « Jouer » ; retouche pour la reprendre. Dans la 2e phase, les cartes qui ne battent pas sont grisées, et les atouts ont un liseré doré.</li><li>💡 propose un coup et choisit la carte.</li></ul>
-    <h4>Conseils</h4><ul><li>1re phase : en 2e phase, chaque carte est un poids ; lâche tes petites cartes sur les plis des autres, et ne ramasse pas pour rien.</li><li>2e phase : garde tes atouts pour battre ; entame tes petites cartes.</li></ul>`;
+    <h4>Conseils</h4><ul><li>1re phase : à 3 ou 4, n'entame pas avec tes fortes cartes, entame petit (à 2, c'est l'inverse). En 2e phase, chaque carte est un poids : lâche tes petites cartes sur les plis des autres, et ne ramasse pas pour rien (des milliers de parties d'essai : ramasser beaucoup de cartes fortes fait perdre plus souvent).</li><li>2e phase : garde tes atouts pour battre ; entame tes petites cartes.</li></ul>`;
 }
 $('sg-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) sgSelect(el.dataset.id); });
 $('sg-acts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ({ play: sgHumanPlay, turn: sgHumanTurn, take: sgHumanTake })[b.dataset.sg](); });
