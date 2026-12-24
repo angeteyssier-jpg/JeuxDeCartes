@@ -1732,6 +1732,53 @@
     #ph-hand .card.newc { box-shadow: 0 0 0 3px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
     #ph-hand .card.no { filter: brightness(0.64) saturate(1.45); }
     tr.phlos td { background: #fbe9e7; font-weight: 700; }
+    /* Skitgubbe */
+    #skit { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 56px; --ch: 81px; --tw: 60px; --th: 87px; }
+    @media (min-width: 700px) and (min-height: 600px) { #skit { --cw: 72px; --ch: 104px; --tw: 78px; --th: 113px; } }
+    #skit[hidden] { display: none; }
+    #skit .chip.tchip { background: #ffd54f; color: #222; }
+    #skit .chip.sgout, #skit .ropp.sgout { opacity: .55; }
+    #skit .ropp.sgin { box-shadow: inset 0 0 0 2px rgba(255, 213, 79, .55); }
+    #sg-stats { height: 46px; overflow: hidden; align-content: center; }
+    #sg-stats .chip { font-size: 12px; padding: 1px 6px; }
+    #sg-stats .su { width: 1em; height: 1em; vertical-align: -2px; }
+    #sg-opps { display: flex; gap: 6px; padding: 6px 8px 2px; justify-content: center; flex-shrink: 0; }
+    #sg-opps .ropp { height: 58px; }
+    #sg-center { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 16px 8px 6px; }
+    .sgrow { display: flex; gap: 14px; align-items: center; justify-content: center; }
+    .sgcol { position: relative; padding: 2px 4px; border-radius: 10px; }
+    .sgcol.sgturn { box-shadow: 0 0 0 2px rgba(255, 213, 79, .8); }
+    .sgcol .lbl { position: absolute; top: -14px; left: 0; right: 0; text-align: center; font-size: 10px; opacity: .9; white-space: nowrap; }
+    .sgfan { display: flex; }
+    .sgfan .card { width: var(--tw); height: var(--th); --w: var(--tw); cursor: default; }
+    .sgfan .card + .card { margin-left: calc(var(--tw) * -0.68); }
+    .sgfan.sg2 .card + .card { margin-left: calc(var(--tw) * -0.6); }
+    .sgfan .card.rvide { background: transparent; border: 2px dashed rgba(255,255,255,0.35); box-shadow: none; }
+    .sgfan .card.sgturned { box-shadow: 0 0 0 2px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
+    #skit .rpile .card { width: calc(var(--tw) * .8); height: calc(var(--th) * .8); }
+    .sgtr { text-align: center; font-size: 12px; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 6px 10px; line-height: 1.5; }
+    .sgtr b { font-size: 16px; color: #ffd54f; }
+    .sgtr .su { width: 1.1em; height: 1.1em; vertical-align: -3px; }
+    .sgleg { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; max-width: 540px; font-size: 11.5px; line-height: 1.25; }
+    .sgleg span { background: rgba(0,0,0,0.25); border-radius: 8px; padding: 2px 7px; }
+    .sgleg b { color: #ffd54f; }
+    @media (max-height: 620px) { .sgleg { display: none; } }
+    #sg-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; }
+    #sg-msg.err { color: #ffe082; }
+    #sg-msg .su { width: 1em; height: 1em; vertical-align: -2px; }
+    #sg-acts { display: flex; justify-content: center; gap: 5px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; flex-wrap: nowrap; }
+    #sg-acts .act { padding: 5px 10px; font-size: 13.5px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; white-space: normal; }
+    #sg-me { display: block; width: max-content; max-width: 96%; margin: 6px auto 0; text-align: center; }
+    #sg-hand { display: flex; flex-direction: column; align-items: center; padding: 22px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; height: calc(var(--ch) * 1.5 + 34px); box-sizing: border-box; }
+    .sghrow { display: flex; justify-content: center; }
+    .sghrow.r2 { margin-top: calc(var(--ch) * -0.5); }
+    #sg-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #sg-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); z-index: 2; }
+    #sg-hand .card.newc { box-shadow: 0 0 0 3px #4fc3f7, 0 1px 3px rgba(0,0,0,0.35); }
+    #sg-hand .card.sgtrump { box-shadow: 0 0 0 2px #ffb300, 0 1px 3px rgba(0,0,0,0.35); }
+    #sg-hand .card.sel.sgtrump { box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
+    #sg-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    tr.sglos td { background: #fbe9e7; font-weight: 700; }
     /* ===================== YANIV ===================== */
     #yaniv { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #yaniv[hidden] { display: none; }
@@ -2685,6 +2732,21 @@
     <span id="ph-me" class="pname t0"></span>
     <div id="ph-hand"></div>
 </div>
+<div id="skit" hidden>
+    <header>
+        <button class="top-btn" id="sg-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Skitgubbe</span>
+        <div id="sg-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="sg-hint" title="Indice">💡</button>
+        <button class="top-btn" id="sg-rules" title="Règles">?</button>
+    </header>
+    <div id="sg-opps"></div>
+    <div id="sg-center"></div>
+    <div id="sg-msg"></div>
+    <div id="sg-acts"></div>
+    <span id="sg-me" class="pname t0"></span>
+    <div id="sg-hand"></div>
+</div>
 <div id="yaniv" hidden>
     <header>
         <button class="top-btn" id="yaniv-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
@@ -2895,7 +2957,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.11';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.12';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -22804,6 +22866,570 @@ declareJeu({
     lancer: o => phStart({ nai: o.phN }),
     regles: o => phRulesHTML(),
     test: T => phStart({ nai: T.n || 2 }),
+});
+// =====================================================================
+// SKITGUBBE (Suède) — règles de Pagat (pagat.com/beating/skitgubbe.html), version principale
+// 52 cartes, As (fort) … 2 (faible). Deux phases.
+// 1re phase : 3 cartes chacun, une pioche. Plis de deux cartes : celui qui entame contre son voisin de gauche ; la couleur ne compte pas,
+// la plus forte gagne (le gagnant pose les deux cartes devant lui et entame contre son voisin de gauche) ; égalité (« stunsa ») : les cartes
+// restent, on rejoue, le gagnant prend tout. On complète sa main à 3. On peut jouer la carte du dessus de la pioche (s'il en reste plus d'une).
+// La dernière carte de la pioche, prise face cachée par celui qui doit la tirer, donne l'atout. La pioche finie, on joue ses cartes
+// jusqu'à ce que celui dont c'est le tour n'en ait plus ; un pli incomplet est repris par chacun.
+// 2e phase : chacun reprend ses cartes gagnées et sa main ; celui qui a tiré la dernière carte entame. Il faut battre la carte du dessus
+// (plus forte dans la même couleur, ou un atout ; sur un atout, un atout plus fort), sinon on la ramasse (la carte du dessus seulement).
+// Un pli qui a autant de cartes que de joueurs au départ est retiré ; le dernier qui a joué entame. Qui n'a plus de cartes est sorti ;
+// le dernier qui en a est le « skitgubbe ». À deux : une réserve de 12 cartes, où chacun pioche une carte après chaque pli retiré.
+// =====================================================================
+const SG = {
+    active: false, n: 3, players: [], stock: [], reserve: [], phase: 1, dealer: 0, turn: 0, lead: 0, opp: 1, step: 'lead', table: [],
+    trumpCard: null, trumpHolder: -1, trump: null, pile: [], trickN: 0, burnt: 0, out: [], order: [], losses: [], manche: 0, history: [],
+    over: false, result: null, busy: false, aiRunning: false, gen: 0, sel: null, log: [], errs: [], seen: {}, newIds: [],
+};
+const SG_R = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R', 'A'];
+const SG_RN = { A: 'As', R: 'Roi', D: 'Dame', V: 'Valet' };
+const sgV = r => SG_R.indexOf(r);
+const sgName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const sgSubj = p => (p === 0 ? 'Tu' : sgName(p));
+const sgIsHuman = p => p === 0 && !(TEST && TEST.sgBots);
+const sgSpeed = () => ({ lente: 950, normale: 600, rapide: 240 })[OPT.speed] || 600;
+const sgWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const sgCn = c => `${c.r === 'D' ? 'la Dame' : c.r === 'A' ? "l'As" : 'le ' + (SG_RN[c.r] || c.r)} de ${SUIT_NAME[c.s]}`;   // « le 7 de cœur »
+const sgRk = r => (r === 'D' ? 'une Dame' : r === 'A' ? 'un As' : 'un ' + (SG_RN[r] || r));
+function sgNext(p) { let q = p; for (let i = 0; i < SG.n; i++) { q = (q + 1) % SG.n; if (!SG.out[q]) return q; } return p; }
+const sgActive = () => SG.players.map((_, i) => i).filter(i => !SG.out[i]);
+function sgSort(H) {
+    const ord = SG.trump ? ['S', 'H', 'C', 'D'].filter(s => s !== SG.trump).concat([SG.trump]) : null;
+    return H.sort((a, b) => (ord ? ord.indexOf(a.s) - ord.indexOf(b.s) : 0) || sgV(a.r) - sgV(b.r) || SUITS.indexOf(a.s) - SUITS.indexOf(b.s));
+}
+
+// --- Donne ---
+function sgNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = [];
+    for (const s of SUITS) for (const r of SG_R) deck.push({ s, r, id: r + s });
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    SG.players.forEach(P => { P.hand = []; P.won = []; });
+    for (let k = 0; k < 3; k++) for (let i = 1; i <= SG.n; i++) SG.players[(SG.dealer + i) % SG.n].hand.push(deck.pop());
+    SG.reserve = SG.n === 2 ? deck.splice(0, 12) : [];
+    SG.stock = deck;
+    Object.assign(SG, { phase: 1, trump: null, trumpCard: null, trumpHolder: -1, table: [], pile: [], trickN: 0, burnt: 0, out: SG.players.map(() => false), order: [],
+        over: false, result: null, sel: null, log: [], seen: {}, newIds: [] });
+    SG.players.forEach(P => sgSort(P.hand));
+    SG.lead = (SG.dealer + 1) % SG.n; SG.opp = (SG.lead + 1) % SG.n; SG.turn = SG.lead; SG.step = 'lead';
+}
+
+// ================= 1re phase =================
+const sgCanTurn = p => SG.phase === 1 && !SG.over && SG.turn === p && SG.stock.length > 1;
+function sgDraw1(p) {                                                       // compléter sa main à 3 ; la dernière carte : l'atout, mis de côté
+    const H = SG.players[p].hand, got = [];
+    while (H.length < 3 && SG.stock.length && SG.trumpHolder < 0) {
+        if (SG.stock.length === 1) { SG.trumpCard = SG.stock.pop(); SG.trumpHolder = p; break; }
+        const c = SG.stock.pop(); H.push(c); got.push(c);
+    }
+    sgSort(H);
+    if (p === 0) SG.newIds = got.map(c => c.id);
+    return got.length;
+}
+// jouer une carte de sa main (id), ou la carte du dessus de la pioche ('pioche')
+function sgPlay1(p, id) {
+    if (SG.phase !== 1 || SG.over || SG.turn !== p) return { ok: false };
+    const P = SG.players[p];
+    let c, turned = false;
+    if (id === 'pioche') { if (!sgCanTurn(p)) return { ok: false }; c = SG.stock.pop(); turned = true; }
+    else { c = P.hand.find(x => x.id === id); if (!c) return { ok: false }; P.hand = P.hand.filter(x => x !== c); }
+    if (p === 0) SG.newIds = [];
+    SG.table.push({ p, c, turned });
+    const r = { ok: true, p, c, turned, step: SG.step }, th = SG.trumpHolder;
+    if (!turned) r.drew = sgDraw1(p);
+    if (th < 0 && SG.trumpHolder === p) r.trumpTaken = true;
+    if (SG.step === 'lead') { SG.step = 'answer'; SG.turn = SG.opp; }
+    else {
+        const L = SG.table.filter(x => x.p === SG.lead).pop().c, A = c, d = sgV(A.r) - sgV(L.r);
+        if (d === 0) { r.tie = true; SG.step = 'lead'; SG.turn = SG.lead; }
+        else {
+            const w = d > 0 ? SG.opp : SG.lead;
+            r.winner = w; r.taken = SG.table.length;
+            SG.players[w].won.push(...SG.table.map(x => x.c));
+            SG.table = [];
+            SG.lead = w; SG.opp = (w + 1) % SG.n; SG.turn = w; SG.step = 'lead';
+        }
+    }
+    sgCheckEnd1(r);
+    return r;
+}
+// la pioche finie, la 1re phase s'arrête quand celui dont c'est le tour n'a plus de carte
+function sgCheckEnd1(r) {
+    if (SG.stock.length || SG.players[SG.turn].hand.length) return;
+    r.end1 = true;
+    r.back = SG.table.length;                                               // un pli incomplet : chacun reprend ses cartes
+    for (const x of SG.table) SG.players[x.p].hand.push(x.c);
+    SG.table = [];
+    sgStart2();
+}
+
+// ================= 2e phase =================
+function sgStart2() {
+    SG.phase = 2;
+    SG.trump = SG.trumpCard.s;
+    SG.players.forEach((P, i) => { P.hand = P.hand.concat(P.won); P.won = []; if (i === SG.trumpHolder) P.hand.push(SG.trumpCard); sgSort(P.hand); });
+    SG.newIds = [];
+    SG.out = SG.players.map(P => !P.hand.length);
+    SG.order = SG.players.map((_, i) => i).filter(i => SG.out[i]);
+    SG.pile = []; SG.seen = {};
+    SG.turn = SG.trumpHolder;
+    SG.trickN = sgActive().length;
+    if (SG.trickN <= 1) sgEnd(sgActive()[0]);
+}
+const sgTop = () => (SG.pile.length ? SG.pile[SG.pile.length - 1].c : null);
+function sgBeats(c, t) { return c.s === t.s ? sgV(c.r) > sgV(t.r) : c.s === SG.trump; }
+function sgMoves2(p) { const t = sgTop(); return SG.players[p].hand.filter(c => !t || sgBeats(c, t)); }
+function sgWhyNot(c) {
+    const t = sgTop();
+    if (c.s === t.s) return `Il faut une carte plus forte que ${sgCn(t)} (ou un atout${t.s === SG.trump ? ' plus fort' : ''}).`;
+    if (t.s === SG.trump) return `${sgCn(t)[0].toUpperCase() + sgCn(t).slice(1)} est un atout : seul un atout plus fort le bat.`;
+    return `Sur ${sgCn(t)}, il faut un ${SUIT_NAME[t.s]} plus fort, ou un atout (${SUIT_NAME[SG.trump]}).`;
+}
+// à deux, avec la réserve : on n'est sorti qu'après la pioche du pli (ou si l'autre ramasse sa dernière carte)
+const sgDiffer = () => SG.n === 2 && SG.reserve.length > 0;
+function sgOut(p, r) {
+    if (SG.out[p] || SG.players[p].hand.length) return;
+    SG.out[p] = true; SG.order.push(p); (r.sortis = r.sortis || []).push(p);
+}
+function sgPlay2(p, id) {
+    if (SG.phase !== 2 || SG.over || SG.turn !== p) return { ok: false };
+    const P = SG.players[p], c = P.hand.find(x => x.id === id), t = sgTop();
+    if (!c || (t && !sgBeats(c, t))) return { ok: false };
+    P.hand = P.hand.filter(x => x !== c);
+    if (p === 0) SG.newIds = [];
+    SG.pile.push({ p, c });
+    const r = { ok: true, p, c, beat: t };
+    if (SG.pile.length >= SG.trickN) {                                       // le pli est complet : retiré du jeu
+        r.avstick = SG.pile.length;
+        SG.burnt += SG.pile.length; SG.pile = [];
+        if (SG.reserve.length) {                                             // à deux : chacun pioche, le dernier à jouer d'abord
+            r.drawn = [];
+            for (const q of [p, sgNext(p)]) if (SG.reserve.length) { const d = SG.reserve.pop(); SG.players[q].hand.push(d); sgSort(SG.players[q].hand); r.drawn.push(q); if (q === 0) SG.newIds = [d.id]; }
+        }
+        sgOut(p, r); SG.players.forEach((_, q) => sgOut(q, r));
+        if (sgActive().length <= 1) { sgEnd(sgActive()[0]); r.fin = true; return r; }
+        SG.turn = SG.out[p] ? sgNext(p) : p;
+        SG.trickN = sgActive().length;
+    } else {
+        if (!sgDiffer()) sgOut(p, r);
+        if (sgActive().length <= 1) { sgEnd(sgActive()[0]); r.fin = true; return r; }
+        SG.turn = sgNext(p);
+    }
+    return r;
+}
+function sgTake(p) {
+    if (SG.phase !== 2 || SG.over || SG.turn !== p || !SG.pile.length) return { ok: false };
+    const x = SG.pile.pop();
+    SG.players[p].hand.push(x.c); sgSort(SG.players[p].hand);
+    if (p === 0) SG.newIds = [x.c.id];
+    const r = { ok: true, p, take: x.c, from: x.p };
+    SG.players.forEach((_, q) => sgOut(q, r));                              // à deux : celui qui avait posé sa dernière carte est sorti
+    if (sgActive().length <= 1) { sgEnd(sgActive()[0]); r.fin = true; return r; }
+    SG.turn = sgNext(p);
+    if (!SG.pile.length) SG.trickN = sgActive().length;                     // la table est vide : le suivant entame
+    return r;
+}
+function sgEnd(loser) {
+    SG.losses[loser] = (SG.losses[loser] || 0) + 1;
+    SG.result = { loser, order: SG.order.slice(), hand: SG.players[loser].hand.slice() };
+    SG.history.push({ manche: SG.manche, loser, order: SG.order.slice() });
+    SG.over = true; SG.gen++;
+    if (!(TEST && TEST.sgBots)) sgStat(st => { st.manches++; if (loser !== 0) st.gagnees++; if (SG.order[0] === 0) st.premier++; });
+    sgSave();
+}
+
+// ================= L'ordinateur =================
+// 1re phase : valeur d'une carte pour la 2e phase : toute carte est un poids, sauf l'As (essais : mieux vaut peu de cartes)
+const sgW = c => sgV(c.r) - 11;
+function sgAi1(p) {
+    const H = SG.players[p].hand;
+    if (TEST && TEST.sgRandom && TEST.sgRandom[p]) { const o = H.map(c => c.id).concat(sgCanTurn(p) ? ['pioche'] : []); return o[Math.floor(Math.random() * o.length)]; }
+    if (SG.step === 'lead')                                                  // entamer sa plus forte carte (essais : bien meilleur que la plus petite)
+        return H.slice().sort((a, b) => sgV(b.r) - sgV(a.r))[0].id;
+    const L = SG.table.filter(x => x.p === SG.lead).pop().c;
+    const sc = c => (sgV(c.r) > sgV(L.r) ? 2 * sgW(L) : sgV(c.r) < sgV(L.r) ? -2 * sgW(c) : 0.3);
+    let best = null, bs = -1e9;
+    for (const c of H) { const s = sc(c) - sgV(c.r) * 0.01 + Math.random() * 0.05; if (s > bs) { bs = s; best = c.id; } }
+    if (sgCanTurn(p)) {                                                       // la carte de la pioche : en moyenne
+        const known = new Set(H.concat(...SG.players.map(P => P.won), SG.table.map(x => x.c)).map(c => c.id));   // les cartes déjà vues
+        const R = SG_R.flatMap(r => SUITS.map(s => ({ r, s, id: r + s }))).filter(c => !known.has(c.id));
+        const e = R.reduce((t, c) => t + sc(c), 0) / R.length;
+        if (e > bs + 0.5) return 'pioche';
+    }
+    return best;
+}
+// 2e phase : battre avec la carte la moins chère ; entamer sa plus petite carte (pas d'atout si possible)
+function sgAi2(p, vary = false) {
+    const H = SG.players[p].hand, t = sgTop(), M = sgMoves2(p);
+    if (TEST && TEST.sgRandom && TEST.sgRandom[p]) { if (!M.length) return null; return M[Math.floor(Math.random() * M.length)].id; }
+    if (vary && Math.random() < 0.6) { const k = Math.floor(Math.random() * (M.length + (t ? 1 : 0))); return k >= M.length ? null : M[k].id; }
+    if (!M.length) return null;
+    const tr = c => c.s === SG.trump;
+    const cnt = s => H.filter(c => c.s === s).length;
+    if (!t) {
+        if (H.length === 1) return H[0].id;
+        const nt = H.filter(c => !tr(c)), pool = nt.length ? nt : H;
+        return pool.slice().sort((a, b) => sgV(a.r) - sgV(b.r) || cnt(a.s) - cnt(b.s))[0].id;
+    }
+    const cost = c => (tr(c) && !tr(t) ? 20 + sgV(c.r) : sgV(c.r));
+    const best = M.slice().sort((a, b) => cost(a) - cost(b))[0];
+    // garder un gros atout plutôt que de le donner pour une petite carte, quand on a encore beaucoup de cartes
+    if (tr(best) && !tr(t) && sgV(best.r) >= sgV('D') && sgV(t.r) <= sgV('6') && H.length >= 6 && SG.pile.length === 1 && Math.random() < 0.7) return null;
+    return best.id;
+}
+function sgSeen(p) {
+    const key = p + '|' + SG.players.map(P => P.hand.map(c => c.id).join('')).join('/') + '|' + SG.pile.map(x => x.c.id).join('');
+    const n = SG.seen[key] || 0; SG.seen[key] = n + 1;
+    return n;
+}
+async function sgAiTurn() {
+    if (SG.aiRunning || !SG.active || SG.over || sgIsHuman(SG.turn)) return;
+    const p = SG.turn, gen = SG.gen;
+    SG.aiRunning = SG.busy = true;
+    sgRender();
+    try {
+        await sgWait(sgSpeed());
+        if (HALTED || !SG.active || SG.over || gen !== SG.gen || SG.turn !== p) return;
+        let r;
+        if (SG.phase === 1) r = sgPlay1(p, sgAi1(p));
+        else { const id = sgAi2(p, sgSeen(p) > 0); r = id ? sgPlay2(p, id) : sgTake(p); }
+        if (TEST && TEST.check) TEST.check(SG, r);
+        if (!r.ok) { SG.errs.push(['coup refusé', p, SG.phase]); return; }
+        sgAfter(r);
+    } finally { SG.aiRunning = false; SG.busy = false; }
+}
+function sgStats() { return Object.assign({ manches: 0, gagnees: 0, premier: 0 }, loadJSON('skit_stats', {})); }
+function sgStat(fn) { const s = sgStats(); fn(s); if (!(TEST && !TEST.sgSave)) saveJSON('skit_stats', s); }
+const SG_SAVE = ['n', 'players', 'stock', 'reserve', 'phase', 'dealer', 'turn', 'lead', 'opp', 'step', 'table', 'trumpCard', 'trumpHolder', 'trump', 'pile', 'trickN',
+    'burnt', 'out', 'order', 'losses', 'manche', 'history', 'over', 'result'];
+function sgSave() {
+    if (TEST && !TEST.sgSave) return;
+    const o = {}; for (const k of SG_SAVE) o[k] = SG[k];
+    saveJSON('skit_game', o);
+}
+// =====================================================================
+// SKITGUBBE : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function sgMsg(text, err = false) { const m = $('sg-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const sgShort = i => (i === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiSh(i, SG.n === 2 ? 'Ordi' : 'O' + i));
+const sgCanAct = () => SG.active && !SG.over && !SG.busy && sgIsHuman(SG.turn) && SG.players.length > 0;
+const sgUp = s => s[0].toUpperCase() + s.slice(1);
+const sgA = c => ('à ' + sgCn(c)).replace(/^à le /, 'au ');                 // « au Valet de carreau », « à la Dame »
+const sgTrumpHTML = () => `${SUI(SG.trump)} ${SUIT_NAME[SG.trump]}`;
+
+function sgRender() {
+    if (!SG.active || !SG.players.length) return;
+    const P = SG.players, ph1 = SG.phase === 1;
+    $('sg-stats').innerHTML = P.map((_, i) => `<span class="chip${SG.turn === i && !SG.over ? ' tchip' : ''}${SG.out[i] ? ' sgout' : ''}">${sgShort(i)} ${SG.losses[i] || 0}</span>`).join('') +
+        `<span class="chip">${ph1 ? '1re phase' : '2e phase · atout ' + SUI(SG.trump)}</span>`;
+    const inTrick = i => ph1 && (i === SG.lead || i === SG.opp);
+    $('sg-opps').innerHTML = P.slice(1).map((Q, k) => { const i = k + 1, n = Q.hand.length;
+        // 1re phase : la main et les cartes gagnées, sur deux lignes ; 2e phase : le nombre de cartes et leurs dos
+        const info = ph1 ? `${n} en main${SG.trumpHolder === i ? ' · 🂠 atout' : ''}<br>${Q.won.length} gagnée${Q.won.length > 1 ? 's' : ''}` : SG.out[i] ? 'sorti ✓' : `${n} carte${n > 1 ? 's' : ''}`;
+        return `<div class="ropp${SG.turn === i && !SG.over ? ' turn' : ''}${SG.out[i] ? ' sgout' : ''}${inTrick(i) ? ' sgin' : ''}"><b>${sgName(i)}</b><br>${info}` +
+            (ph1 ? '' : `<div class="minib">${'<i></i>'.repeat(Math.min(n, 12))}</div>`) + '</div>'; }).join('');
+    const z = $('sg-center');
+    z.innerHTML = '';
+    const row = document.createElement('div'); row.className = 'sgrow'; z.appendChild(row);
+    const pileEl = (lbl, n, cls = 'back') => { const d = document.createElement('div'); d.className = 'rpile'; d.innerHTML = `<div class="lbl">${lbl}</div><div class="card ${n ? cls : 'rvide'}"></div>${n ? `<div class="cnt">${n}</div>` : ''}`; return d; };
+    if (ph1) {
+        row.appendChild(pileEl('Pioche', SG.stock.length));
+        // le pli : les cartes de celui qui entame, puis celles de l'autre (les égalités restent sur la table)
+        for (const q of [SG.lead, SG.opp]) {
+            const col = document.createElement('div'); col.className = 'sgcol' + (SG.turn === q && !SG.over ? ' sgturn' : '');
+            col.innerHTML = `<div class="lbl">${sgShort(q)}${q === SG.lead ? ' entame' : ''}</div>`;
+            const fan = document.createElement('div'); fan.className = 'sgfan';
+            const C = SG.table.filter(x => x.p === q);
+            if (!C.length) fan.innerHTML = '<div class="card rvide"></div>';
+            C.forEach(x => fan.appendChild(rmCardEl(x.c, x.turned ? 'sgturned' : '')));
+            col.appendChild(fan); row.appendChild(col);
+        }
+        if (SG.trumpHolder >= 0) row.appendChild(pileEl(`Atout · ${sgShort(SG.trumpHolder)}`, 1));
+        if (SG.reserve.length) row.appendChild(pileEl('Réserve', SG.reserve.length));
+        z.insertAdjacentHTML('beforeend', `<div class="sgleg"><span><b>1re phase</b> : on ramasse des cartes</span><span>la plus forte gagne (couleur sans importance)</span>` +
+            `<span>égalité : on rejoue</span><span>la dernière carte de la pioche donne l'atout</span></div>`);
+    } else {
+        row.insertAdjacentHTML('beforeend', `<div class="sgtr">Atout<br><b>${sgTrumpHTML()}</b></div>`);
+        const col = document.createElement('div'); col.className = 'sgcol';
+        col.innerHTML = `<div class="lbl">${SG.pile.length ? `Pli : ${SG.pile.length} / ${SG.trickN}` : 'Table vide'}</div>`;
+        const fan = document.createElement('div'); fan.className = 'sgfan sg2';
+        if (!SG.pile.length) fan.innerHTML = '<div class="card rvide"></div>';
+        SG.pile.slice(-5).forEach(x => fan.appendChild(rmCardEl(x.c)));
+        col.appendChild(fan); row.appendChild(col);
+        if (SG.reserve.length) row.appendChild(pileEl('Réserve', SG.reserve.length));
+        const t = sgTop();
+        z.insertAdjacentHTML('beforeend', `<div class="sgleg"><span><b>2e phase</b> : se débarrasser de ses cartes</span>` +
+            (t ? `<span>à battre : <b>${sgCn(t)}</b></span>` : '<span>on entame ce qu\'on veut</span>') +
+            `<span>même couleur plus forte, ou atout</span><span>sinon : ramasser la carte du dessus</span>${SG.burnt ? `<span>retirées : ${SG.burnt}</span>` : ''}</div>`);
+    }
+    // les boutons
+    const acts = $('sg-acts');
+    acts.innerHTML = '';
+    const can = sgCanAct(), sel = SG.sel && P[0].hand.find(c => c.id === SG.sel);
+    if (can) {
+        if (sel) acts.insertAdjacentHTML('beforeend', `<button class="act go" data-sg="play">Jouer ${ph1 ? sgCn(sel).replace(/ de \S+$/, '') : sgCn(sel)}</button>`);
+        if (ph1 && sgCanTurn(0)) acts.insertAdjacentHTML('beforeend', `<button class="act" data-sg="turn">Retourner la pioche</button>`);
+        if (!ph1 && SG.pile.length) acts.insertAdjacentHTML('beforeend', `<button class="act${!sgMoves2(0).length ? ' go' : ''}" data-sg="take">Ramasser ${sgCn(sgTop())}</button>`);
+    }
+    $('sg-hint').disabled = !can;
+    // la main : une ou deux rangées
+    const h = $('sg-hand');
+    h.innerHTML = '';
+    const H = P[0].hand, n = H.length;
+    const legal = ph1 || !can ? null : new Set(sgMoves2(0).map(c => c.id));
+    const els = H.map(c => rmCardEl(c, [SG.sel === c.id ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : '', (SG.newIds || []).includes(c.id) ? 'newc' : '', SG.trump && c.s === SG.trump ? 'sgtrump' : ''].join(' ')));
+    const W = h.clientWidth - 12;
+    const probe = els[0]; let cw = 56;
+    if (probe) { h.appendChild(probe); cw = probe.getBoundingClientRect().width || 56; h.innerHTML = ''; }
+    const per = Math.max(1, Math.floor((W - cw) / 26) + 1), rows = n > per ? 2 : 1, k1 = rows === 2 ? Math.ceil(n / 2) : n;
+    [els.slice(0, k1), els.slice(k1)].forEach((E, ri) => {
+        if (!E.length) return;
+        const r = document.createElement('div'); r.className = 'sghrow' + (ri ? ' r2' : '');
+        const step = E.length > 1 ? Math.min(cw + 4, (W - cw) / (E.length - 1)) : cw;
+        E.forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; r.appendChild(el); });
+        h.appendChild(r);
+    });
+    h.classList.toggle('two', rows === 2);
+    const me = $('sg-me');
+    me.className = 'pname t0' + (SG.turn === 0 && !SG.over ? ' turn' : '');
+    me.innerHTML = SG.out[0] ? `${sgName(0)} · sorti ✓` : ph1 ? `${sgName(0)} · ${n} en main · ${P[0].won.length} gagnée${P[0].won.length > 1 ? 's' : ''}${SG.trumpHolder === 0 ? ' · 🂠 atout' : ''}` : `${sgName(0)} · ${n} carte${n > 1 ? 's' : ''}`;
+}
+
+// --- Le déroulement ---
+function sgAfter(r) {
+    SG.busy = SG.aiRunning = false;
+    SG.sel = null;
+    const t = r.p === 0, S = sgSubj(r.p), es = t ? 's' : '';
+    let m;
+    if (SG.phase === 1 || r.end1) {
+        const cn = sgCn(r.c);
+        if (r.step === 'lead') m = r.turned ? `${S} retourne${es} la pioche : ${cn}.` : `${S} entame${es} ${cn} contre ${SG.opp === 0 ? 'toi' : sgName(SG.opp)}.`;
+        else {
+            m = r.turned ? `${S} retourne${es} la pioche : ${cn}` : `${S} pose${es} ${cn}`;
+            if (r.tie) m += ' : <b>égalité</b> (« stunsa ») ! Les cartes restent, on rejoue.';
+            else if (r.winner !== undefined) m += ` : ${r.winner === 0 ? 'tu gagnes' : sgName(r.winner) + ' gagne'} le pli et ${r.winner === 0 ? 'ramasses' : 'ramasse'} ${r.taken} cartes.`;
+        }
+        if (r.trumpTaken) m += ` ${t ? 'Tu prends' : sgName(r.p) + ' prend'} la dernière carte de la pioche, face cachée : elle donnera l'atout.`;
+        if (r.end1) {
+            m += `<br><b>Fin de la 1re phase.</b> ${r.back ? 'Le pli inachevé est repris. ' : ''}L'atout est <b>${sgTrumpHTML()}</b> (${sgCn(SG.trumpCard)}, ${SG.trumpHolder === 0 ? 'pour toi' : 'pour ' + sgName(SG.trumpHolder)}). ` +
+                `Chacun reprend ses cartes gagnées ; ${SG.trumpHolder === 0 ? 'tu entames' : sgName(SG.trumpHolder) + ' entame'}.`;
+            if (SG.order.length) m += ` ${SG.order.map(i => (i === 0 ? 'Tu n\'as' : sgName(i) + ' n\'a')).join(', ')} aucune carte : sorti !`;
+        }
+    } else if (r.take) m = `${S} ramasse${es} ${sgCn(r.take)}.`;
+    else {
+        m = r.beat ? `${S} ba${t ? 's' : 't'} ${sgCn(r.beat)} avec ${sgCn(r.c)}${r.c.s === SG.trump && r.beat.s !== SG.trump ? ' (atout)' : ''}.` : `${S} entame${es} ${sgCn(r.c)}.`;
+        if (r.avstick) m += ` Le pli est complet (${r.avstick} cartes) : retiré du jeu.`;
+        if (r.drawn && r.drawn.length) m += ` Chacun pioche dans la réserve (${SG.reserve.length} restante${SG.reserve.length > 1 ? 's' : ''}).`;
+    }
+    if (r.sortis && SG.phase === 2 && !r.end1) m += ' ' + r.sortis.map(i => (i === 0 ? 'Tu n\'as plus de cartes : sorti' : sgName(i) + ' n\'a plus de cartes : sorti') + (SG.order[0] === i ? ' en premier' : '') + ' !').join(' ');
+    SG.log.push(m); if (SG.log.length > 3) SG.log.shift();
+    sgMsg(SG.log.join('<br>'));
+    if (SG.over) { sgRender(); setTimeout(sgShowResult, TEST && !TEST.realtime ? 0 : 900); return; }
+    sgSave(); sgRender();
+    sgContinue();
+}
+function sgContinue() {
+    if (!SG.active || SG.over) return;
+    if (!sgIsHuman(SG.turn)) { setTimeout(sgAiTurn, 0); return; }
+    sgRender();
+    sgPrompt();
+}
+function sgPrompt() {
+    let q;
+    if (SG.phase === 1) {
+        if (SG.step === 'lead') q = `À toi d'entamer contre ${sgName(SG.opp)} : la plus forte carte gagnera le pli (la couleur ne compte pas)${sgCanTurn(0) ? ' ; tu peux aussi retourner la pioche' : ''}.`;
+        else { const L = SG.table.filter(x => x.p === SG.lead).pop().c; q = `Réponds ${sgA(L)} : plus fort, tu gagnes le pli ; plus faible, ${sgName(SG.lead)} le gagne (avec ta carte) ; égal, on rejoue.`; }
+    } else {
+        const t = sgTop();
+        q = !t ? 'À toi d\'entamer : pose la carte que tu veux.' : sgMoves2(0).length ? `Bats ${sgCn(t)} (${t.s === SG.trump ? 'un atout plus fort' : `un ${SUIT_NAME[t.s]} plus fort, ou un atout`}), ou ramasse-le.` : `Tu ne peux pas battre ${sgCn(t)} : ramasse-le.`;
+    }
+    sgMsg(SG.log.join('<br>') + (SG.log.length ? '<br>' : '') + '<b>' + q + '</b>');
+}
+function sgShowResult() {
+    const R = SG.result;
+    if (!R) return;
+    if (TEST && TEST.sgBots) {
+        hook('onSkitManche', R, SG);
+        setTimeout(() => { if (!(TEST.stop && TEST.stop())) sgNewManche(); }, 0);
+        return;
+    }
+    const rows = SG.players.map((_, i) => { const k = R.order.indexOf(i); return `<tr${i === R.loser ? ' class="sglos"' : ''}><td>${sgName(i)}</td><td>${i === R.loser ? `🧔 skitgubbe (${R.hand.length} carte${R.hand.length > 1 ? 's' : ''})` : k === 0 ? '1er sorti' : (k + 1) + 'e sorti'}</td><td><b>${SG.losses[i] || 0}</b></td></tr>`; }).join('');
+    modal(`<div class="endgame"><div class="trophy">${R.loser === 0 ? '🧔' : '🏆'}</div><h3>${R.loser === 0 ? 'Tu es le skitgubbe !' : sgName(R.loser) + ' est le skitgubbe'}</h3>
+        <p>${R.loser === 0 ? 'Tu as encore des cartes quand tous les autres sont sortis.' : (R.order[0] === 0 ? 'Tu es sorti le premier !' : 'Tu es sorti à temps.')}</p>
+        <table class="sheet"><tr><th>Joueur</th><th>Cette partie</th><th>Skitgubbe</th></tr>${rows}</table>
+        <div class="next">La colonne « Skitgubbe » compte les parties perdues : le moins possible ! ${R.loser === 0 ? 'Tu' : sgName(R.loser)} donne${R.loser === 0 ? 's' : ''} la partie suivante.</div></div>`,
+        [{ label: 'Partie suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') sgNewManche();
+        else { sgSave(); location.reload(); }
+    });
+}
+function sgNewPartie() {
+    // le premier donneur : tirage au sort (commun/tirage.js) ; son voisin de gauche entame
+    tirageAuSort(Object.assign(tirFr(SG_R.slice()), {
+        jeu: 'skit', n: SG.n, nom: sgName, suivant: p => (p + 1) % SG.n, regle: 'donne', defaut: () => SG.n - 1,
+        intro: 'Chacun tire une carte : la plus forte donne (l\'As est la plus forte). Son voisin de gauche entame.',
+    }), d => {
+        Object.assign(SG, { losses: SG.players.map(() => 0), history: [], manche: 0, result: null, dealer: d });
+        sgNewManche();
+    });
+}
+function sgNewManche(seed) {
+    SG.gen++;
+    SG.manche++;
+    if (SG.result) SG.dealer = SG.result.loser;                              // le skitgubbe donne la partie suivante
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (SG.deals = (SG.deals || 0) + 1);
+    sgNewDeal(seed);
+    sgSave(); sgRender();
+    SG.log = [`Partie ${SG.manche} : ${SG.dealer === 0 ? 'tu donnes' : sgName(SG.dealer) + ' donne'} 3 cartes${SG.n === 2 ? ' et met 12 cartes en réserve' : ''}. 1re phase : on ramasse des cartes.`];
+    sgMsg(SG.log[0]);
+    setTimeout(sgContinue, TEST && !TEST.realtime ? 0 : 700);
+}
+
+// --- Le joueur ---
+function sgSelect(id) {
+    if (!sgCanAct()) return;
+    const c = SG.players[0].hand.find(x => x.id === id);
+    if (!c) return;
+    if (SG.sel === id) { SG.sel = null; sgRender(); return; }
+    if (SG.phase === 2 && sgTop() && !sgBeats(c, sgTop())) { sgMsg(`${sgUp(sgCn(c))} ne bat pas. ${sgWhyNot(c)}`, true); return; }
+    SG.sel = id;
+    if ($('sg-msg').className === 'err') sgPrompt();
+    sgRender();
+}
+function sgHumanPlay() {
+    if (!sgCanAct() || !SG.sel) return;
+    const r = SG.phase === 1 ? sgPlay1(0, SG.sel) : sgPlay2(0, SG.sel);
+    if (!r.ok) return;
+    if (TEST && TEST.check) TEST.check(SG, r);
+    sgAfter(r);
+}
+function sgHumanTurn() { if (!sgCanAct() || !sgCanTurn(0)) return; const r = sgPlay1(0, 'pioche'); if (r.ok) { if (TEST && TEST.check) TEST.check(SG, r); sgAfter(r); } }
+function sgHumanTake() { if (!sgCanAct()) return; const r = sgTake(0); if (r.ok) { if (TEST && TEST.check) TEST.check(SG, r); sgAfter(r); } }
+function sgHint() {
+    if (!sgCanAct()) return;
+    if (SG.phase === 1) {
+        const id = sgAi1(0);
+        if (id === 'pioche') { hintBox('<p>💡 <b>Retourne la pioche</b> : tes cartes valent mieux que celle, au hasard, du dessus.</p>'); return; }
+        SG.sel = id; sgRender();
+        const c = SG.players[0].hand.find(x => x.id === id);
+        let why;
+        if (SG.step === 'lead') why = 'Entame fort : l\'autre ne peut pas gagner, et il te donne souvent une petite carte… ou lâche une carte forte pour égaliser.';
+        else { const L = SG.table.filter(x => x.p === SG.lead).pop().c, d = sgV(c.r) - sgV(L.r);
+            why = d < 0 ? 'Lâche une petite carte : il gagne le pli et la ramasse. En 2e phase, chaque carte est un poids à poser.'
+                : d === 0 ? 'Égalise : on rejoue, et tu évites de ramasser.' : 'Tu ne peux pas passer en dessous : gagne avec la carte la moins utile.'; }
+        hintBox(`<p>💡 Joue <b>${sgCn(c)}</b>.</p><p>${why}</p><p><small>La carte est déjà choisie : touche « Jouer ».</small></p>`);
+        return;
+    }
+    const id = sgAi2(0);
+    if (!id) { hintBox(`<p>💡 ${sgMoves2(0).length ? 'Ramasse : battre te coûterait un gros atout pour une petite carte.' : 'Tu ne peux pas battre : ramasse la carte du dessus.'}</p>`); return; }
+    SG.sel = id; sgRender();
+    const c = SG.players[0].hand.find(x => x.id === id), t = sgTop();
+    const why = !t ? 'Entame ta plus petite carte (pas d\'atout) : garde les fortes et les atouts pour battre.' : c.s === SG.trump && t.s !== SG.trump ? 'Pas de carte de cette couleur assez forte : coupe avec ton plus petit atout.' : 'Bats avec la plus petite carte qui suffit.';
+    hintBox(`<p>💡 Joue <b>${sgCn(c)}</b>.</p><p>${why}</p><p><small>La carte est déjà choisie : touche « Jouer ».</small></p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function sgStart(opts) {
+    SG.active = true;
+    $('skit').hidden = false;
+    SG.errs = [];
+    const sv = opts.resume ? loadJSON('skit_game', null) : null;
+    if (sv && sv.players) {
+        Object.assign(SG, sv, { busy: false, aiRunning: false, sel: null, log: ['Partie reprise.'], newIds: [], seen: {} });
+        sgRender();
+        if (SG.over) { sgShowResult(); return; }
+        setTimeout(sgContinue, 400);
+        return;
+    }
+    SG.n = Math.max(2, Math.min(4, (+opts.nai || 2) + 1));
+    SG.players = Array.from({ length: SG.n }, () => ({ hand: [], won: [] }));
+    SG.losses = SG.players.map(() => 0);
+    SG.result = null;
+    sgNewPartie();
+}
+async function sgMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Parties jouées, sorties en premier</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Les compteurs repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'stats') {
+        const s = sgStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Skitgubbe</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Parties jouées</td><td>${s.manches}</td><td></td></tr><tr><td>Pas skitgubbe</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
+            <tr><td>Sorti en premier</td><td>${s.premier}</td><td>${pc(s.premier, s.manches)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les compteurs repartent à 0 ?')) { SG.result = null; sgNewPartie(); } }
+    else if (v === 'home') { sgSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function sgRulesHTML() {
+    return `<h3>Règles : Skitgubbe</h3>${originHTML('skit')}
+    <h4>But</h4><p>Ne pas être le dernier avec des cartes en main : celui-là est le <b>skitgubbe</b> (« le vieux crasseux »). La partie a deux phases : d'abord on ramasse des cartes, puis on s'en débarrasse.</p>
+    <h4>Les cartes</h4><p>52 cartes. De la plus forte à la plus faible : <b>As, Roi, Dame, Valet, 10, 9 … 2</b>.</p>
+    <h4>1re phase : ramasser</h4><ul>
+        <li>3 cartes chacun ; le reste fait la pioche. Le voisin de gauche du donneur entame.</li>
+        <li>Chaque pli se joue <b>à deux</b> : celui qui entame pose une carte, son voisin de gauche répond. <b>La couleur ne compte pas</b> : la plus forte gagne.</li>
+        <li>Le gagnant pose les deux cartes devant lui (elles seront à lui dans la 2e phase), puis entame contre son voisin de gauche.</li>
+        <li><b>Égalité</b> (« stunsa ») : les cartes restent sur la table, on rejoue ; le gagnant prend tout.</li>
+        <li>On n'est <b>pas obligé de battre</b> : lâcher une petite carte exprès est permis (et souvent malin).</li>
+        <li>Après avoir joué, on complète sa main à 3 cartes. À son tour, on peut aussi <b>retourner la pioche</b> (s'il y reste plus d'une carte) et jouer cette carte-là.</li>
+        <li>La <b>dernière carte de la pioche</b> est prise face cachée par celui qui doit la tirer : elle donnera l'atout. Ensuite on joue ses cartes jusqu'à ce que celui dont c'est le tour n'en ait plus ; un pli inachevé est repris par chacun.</li></ul>
+    <h4>2e phase : se débarrasser</h4><ul>
+        <li>Chacun prend ses cartes gagnées et celles qui lui restent en main. La carte cachée est retournée : sa couleur est l'<b>atout</b>. Celui qui l'a tirée la prend et entame.</li>
+        <li>Chacun à son tour doit <b>battre la carte du dessus</b> : une carte plus forte de la même couleur, ou un atout (sur un atout : un atout plus fort). On ne peut pas jouer plus faible.</li>
+        <li>Si on ne peut pas (ou ne veut pas) battre, on <b>ramasse la carte du dessus</b> (seulement elle) ; le suivant doit alors battre celle d'en dessous. Si la table est vide, le suivant entame.</li>
+        <li>Quand il y a sur la table autant de cartes que de joueurs au début du pli, le pli est <b>retiré du jeu</b>, et le dernier qui a joué entame.</li>
+        <li>Qui n'a plus de cartes est sorti. Le dernier qui en a est le skitgubbe ; il donne la partie suivante.</li></ul>
+    ${SG.n === 2 ? '<h4>À deux</h4><p>12 cartes sont mises de côté au début (la réserve). Dans la 2e phase, à chaque pli retiré, chacun pioche une carte de la réserve, le dernier à avoir joué d\'abord. Qui entame sa dernière carte et la voit ramassée est sorti, même s\'il reste une réserve.</p>' : ''}
+    <h4>Sur cet écran</h4><ul><li>Touche une carte puis « Jouer » ; retouche pour la reprendre. Dans la 2e phase, les cartes qui ne battent pas sont grisées, et les atouts ont un liseré doré.</li><li>💡 propose un coup et choisit la carte.</li></ul>
+    <h4>Conseils</h4><ul><li>1re phase : en 2e phase, chaque carte est un poids ; lâche tes petites cartes sur les plis des autres, et ne ramasse pas pour rien.</li><li>2e phase : garde tes atouts pour battre ; entame tes petites cartes.</li></ul>`;
+}
+$('sg-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) sgSelect(el.dataset.id); });
+$('sg-acts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ({ play: sgHumanPlay, turn: sgHumanTurn, take: sgHumanTake })[b.dataset.sg](); });
+$('sg-hint').addEventListener('click', sgHint);
+$('sg-rules').addEventListener('click', () => showHelp(sgRulesHTML()));
+$('sg-menu').addEventListener('click', sgMenu);
+window.addEventListener('resize', () => { if (SG.active) sgRender(); });
+document.addEventListener('visibilitychange', () => { if (SG.active) sgSave(); });
+window.skit = { SG, sgPlay1, sgPlay2, sgTake, sgMoves2, sgBeats, sgAi1, sgAi2, sgRender, sgSelect, sgNewDeal };
+// Skitgubbe : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'skit',
+    pays: 'Suède',
+    nom: 'Skitgubbe',
+    famille: 'attaque',
+    sous: '2 à 4 joueurs',
+    desc: 'Le jeu suédois du « vieux crasseux », en deux temps : on ramasse des cartes en plis de deux (la plus forte gagne), puis il faut battre la carte du dessus ou la ramasser. Le dernier avec des cartes a perdu.',
+    origine: `Jeu de Suède, de Norvège et de Finlande, sans doute descendu du Myllymatti finlandais (cité dès 1808) ; on l'appelle aussi Mas, Mjölnarmatte ou Mattis. Règles de Pagat (version principale, plis de deux cartes dans la 1re phase), confirmées par Wikipédia.`,
+    actif: () => SG.active,
+    enregistrer: () => sgSave(),
+    partie: () => { const s = loadJSON('skit_game', null); return s && s.players && !s.over ? s : null; },
+    reprise: s => `Reprendre le Skitgubbe · partie ${s.manche} (${s.phase === 1 ? '1re' : '2e'} phase) · 🧔 ${s.losses.map((x, i) => (i ? 'O' + i : 'Toi') + ' ' + x).join(' – ')}`,
+    enregistree: s => `Skitgubbe enregistré : partie ${s.manche}, ${s.phase === 1 ? '1re' : '2e'} phase (fois skitgubbe : ${s.losses.map((x, i) => (i ? 'O' + i : 'toi') + ' <b>' + x + '</b>').join(' – ')}).`,
+    reprendre: () => sgStart({ resume: true }),
+    ordis: o => o.sgN,
+    reglages: [{
+        lignes: [
+            { titre: 'Skitgubbe : adversaires', cle: 'sgN', choix: [[1, '1 ordi'], [2, '2 ordis'], [3, '3 ordis']], defaut: 2 },
+            TIRAGE,
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `52 cartes. 1re phase : 3 cartes en main et une pioche ; plis à deux, la plus forte gagne (couleur sans importance) ; la dernière carte de la pioche donne l'atout. 2e phase : battre la carte du dessus (même couleur plus forte, ou atout), sinon la ramasser. Le dernier avec des cartes est le « skitgubbe ».` +
+            (o.sgN === 1 ? ' À deux : 12 cartes de réserve pour la 2e phase.' : '') +
+            (() => { const s = sgStats(); return s.manches ? `<br><b>Tes résultats</b> : ${s.manches - s.gagnees} fois skitgubbe sur ${s.manches} parties` : ''; })(),
+    }],
+    lancer: o => sgStart({ nai: o.sgN }),
+    regles: o => sgRulesHTML(),
+    test: T => sgStart({ nai: T.n || 2 }),
 });
 // =====================================================================
 // YANIV : 54 cartes (52 + 2 jokers), 5 cartes chacun ; toi (joueur 0) contre 1 à 4 ordinateurs
