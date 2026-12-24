@@ -114,6 +114,21 @@
     .fam-chips button small { font-size: 11px; opacity: 0.7; font-weight: 600; }
     .fam-chips button.sel { background: #fff; color: #0b5d2b; border-color: #ffd54f; }
     .gnone { width: 100%; text-align: center; font-size: 14px; opacity: 0.85; margin: 6px 0; }
+    #btn-install-help { font-size: 13px; padding: 8px 14px; }
+    /* l'aide à l'installation */
+    .box .inst .inst-t { font-size: 13px; font-weight: 700; color: #0b5d2b; margin: 10px 0 4px; }
+    .box .inst .inst-seg { display: flex; flex-wrap: wrap; gap: 5px; }
+    .box .inst .inst-seg button { flex: 1 1 auto; border: 2px solid #c8e6c9; background: #fff; color: #0b5d2b; border-radius: 9px; padding: 6px 8px; font-size: 13px; font-weight: 700; }
+    .box .inst .inst-seg button.sel { background: #0b5d2b; color: #fff; border-color: #0b5d2b; }
+    .box .inst .inst-seg small { font-weight: 400; opacity: 0.85; }
+    .box .inst .inst-steps { background: #f1f8e9; border-radius: 8px; padding: 6px 10px 2px; margin-top: 10px; }
+    .box .inst .inst-steps.non { background: #fff8e1; }
+    .box .inst .inst-steps ol { margin: 4px 0; padding-left: 20px; }
+    .box .inst .inst-steps li { margin: 4px 0; }
+    .box .inst .inst-url { font-size: 13px; word-break: break-all; }
+    .box .inst .inst-url span { font-family: monospace; background: #f3f3f3; padding: 1px 4px; border-radius: 4px; }
+    .box .inst button[data-inst] { border: none; border-radius: 8px; padding: 5px 10px; font-size: 13px; font-weight: 700; background: #0b5d2b; color: #fff; }
+    .box .inst .inst-maj { font-size: 12.5px; color: #555; }
     /* --- Fenêtres (résultats, options, règles) --- */
     .overlay {
         position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex;
@@ -1568,6 +1583,57 @@
     .box .munote { color: #6a1b9a; }
     /* le message ne déborde plus sur les coups : au-delà de 6 lignes, il défile */
     #mu-msg { max-height: 8em; overflow-y: auto; }
+    /* ===================== POKER ===================== */
+    #poker { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #poker[hidden] { display: none; }
+    #po-stats { height: 46px; overflow: hidden; align-content: center; }
+    #po-stats .chip { font-size: 12px; padding: 2px 7px; }
+    /* les adversaires : une ou deux rangées, de hauteur fixe */
+    .poopps { display: grid; gap: 5px; padding: 6px 6px 2px; flex-shrink: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 84px; }
+    .poopps.n1 { grid-template-columns: minmax(0, 200px); justify-content: center; }
+    .poopps.n2 { grid-template-columns: repeat(2, minmax(0, 170px)); justify-content: center; }
+    .pobox { font-size: 11.5px; line-height: 1.25; padding: 3px 4px !important; overflow: hidden; text-align: center; }
+    .pobox.out { opacity: .4; }
+    .post { opacity: .9; }
+    .potag { display: inline-block; background: #fff; color: #222; border-radius: 6px; padding: 0 3px; font-size: 10px; font-weight: 800; margin-left: 2px; }
+    .potag.d { background: #ffd54f; }
+    .pocards { height: 22px; display: flex; justify-content: center; align-items: center; gap: 2px; }
+    .poback { display: inline-block; width: 13px; height: 19px; border-radius: 2px; background: repeating-linear-gradient(45deg, #2d6cdf 0 3px, #4f86ea 3px 6px); border: 1px solid #fff; }
+    .pofold { font-size: 10.5px; opacity: .7; }
+    .posaid { height: 16px; }
+    .pobub { display: inline-block; background: #fff; color: #222; border-radius: 8px; padding: 0 6px; font-size: 11px; font-weight: 700; }
+    .pobub.f { background: rgba(255,255,255,0.35); color: #fff; } .pobub.w { background: #ffd54f; }
+    .pohn { font-size: 10px; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pomini { display: inline-block; background: #fff; color: #222; border: 1px solid #bbb; border-radius: 3px; padding: 0 2px; margin: 0 1px; font-weight: 800; font-size: 11px; line-height: 1.3; white-space: nowrap; }
+    .pomini.red { color: #c62828; }
+    .pomini .su { width: .9em; height: .9em; vertical-align: -1px; }
+    #po-center { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 4px; }
+    .popot { text-align: center; font-size: 14px; line-height: 1.25; }
+    .popot b { font-size: 22px; color: #ffd54f; }
+    .poboard { display: flex; gap: 4px; justify-content: center; }
+    .poboard .card { width: min(var(--tw), 17.5vw); height: calc(min(var(--tw), 17.5vw) * 1.45); --w: min(var(--tw), 17.5vw); }
+    #poker .card.pobest { box-shadow: 0 0 0 3px #ffd54f, 0 1px 3px rgba(0,0,0,0.35); }
+    #po-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; box-sizing: border-box; }
+    #po-msg.err { color: #ffe082; }
+    #po-msg .pomini { font-size: 12px; }
+    #po-acts { display: flex; justify-content: center; gap: 5px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; flex-wrap: nowrap; }
+    #po-acts .act { padding: 5px 9px; font-size: 13px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; white-space: normal; }
+    #po-acts .act small { display: block; font-size: 10.5px; font-weight: 400; opacity: .8; }
+    #po-acts .act.allin { background: #c62828; color: #fff; }
+    #po-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; }
+    #po-hand { display: flex; justify-content: center; gap: 8px; padding: 14px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 26px); }
+    /* petit écran, deux rangées d'adversaires : des cases plus basses */
+    .poopps.compact { grid-auto-rows: 52px; }
+    .poopps.compact .pobox { line-height: 1.2; }
+    .pol1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pol2 { height: 19px; display: flex; justify-content: center; align-items: center; gap: 3px; white-space: nowrap; }
+    .pol2 .pocards { height: 19px; }
+    .pol2 .poback { width: 11px; height: 16px; }
+    .poopps.compact .pohn { line-height: 1.1; }
+    #poker.pobas .poboard .card { width: min(var(--tw), 15vw); height: calc(min(var(--tw), 15vw) * 1.45); --w: min(var(--tw), 15vw); }
+    #poker.pobas #po-center { gap: 4px; }
+    #po-hand .card.no { filter: brightness(0.64) saturate(1.45); }
+    .pores td, .pores th { text-align: center; } .pores td:first-child { text-align: left; }
     /* ===================== TRUC, TRUCO ===================== */
     #truc { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
             --cw: 72px; --ch: 104px; --tw: 54px; --th: 78px; }
@@ -2710,6 +2776,7 @@
     <div class="start-bar"><button class="start-btn" id="btn-start">▶ Jouer</button><button class="resume-btn" id="btn-start-rules">📖 Règles</button></div>
     <button class="resume-btn" id="btn-quit-start">Quitter</button>
     <button class="resume-btn" id="btn-install" hidden>📲 Installer comme une appli</button>
+    <button class="resume-btn" id="btn-install-help">📲 Installer l'appli : mode d'emploi</button>
     <p class="hint-txt" id="install-txt" hidden></p>
     <div class="opt-block" id="c4-block">
         <div class="seg-title">Cartes françaises</div>
@@ -3046,6 +3113,21 @@
     <div id="mu-acts"></div>
     <span id="mu-me" class="pname t0"></span>
     <div id="mu-hand"></div>
+</div>
+<div id="poker" hidden>
+    <header>
+        <button class="top-btn" id="po-menu" title="Menu : les mains, les donnes, statistiques, écran de départ">☰</button>
+        <span class="title">Poker</span>
+        <div id="po-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="po-hint" title="Indice">💡</button>
+        <button class="top-btn" id="po-rules" title="Règles">?</button>
+    </header>
+    <div id="po-opps" class="poopps"></div>
+    <div id="po-center"></div>
+    <div id="po-msg"></div>
+    <div id="po-acts"></div>
+    <span id="po-me" class="pname t0"></span>
+    <div id="po-hand"></div>
 </div>
 <div id="truc" hidden>
     <header>
@@ -3417,7 +3499,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.22';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.23';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -3881,22 +3963,115 @@ $('btn-reopen').addEventListener('click', () => location.reload());
         if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
     }
     let evt = null;
+    window.installPrompt = () => evt;                                          // pour l'aide : « Installer maintenant », si le navigateur le permet
     const btn = $('btn-install'), txt = $('install-txt');
     window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); evt = e; btn.hidden = false; });
     btn.addEventListener('click', async () => {
         if (!evt) return;
+        await installNow();
+    });
+    window.installNow = async () => {
+        if (!evt) return null;
         evt.prompt();
         const r = await evt.userChoice;
         evt = null; btn.hidden = true;
         if (r && r.outcome === 'accepted') { txt.textContent = 'Le jeu est installé : tu le retrouves avec tes applis.'; txt.hidden = false; }
-    });
+        return r;
+    };
     window.addEventListener('appinstalled', () => { btn.hidden = true; });
     // iPhone et iPad : Safari ne propose pas de bouton, on l'explique
     if (web && !standalone && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
-        txt.textContent = 'Pour l\'installer comme une appli : bouton Partager ⬆️ de Safari, puis « Sur l\'écran d\'accueil ».';
+        txt.textContent = 'Pour l\'installer comme une appli : « ••• » puis Partager ⬆️ dans Safari, et « Sur l\'écran d\'accueil » (le mode d\'emploi juste au-dessus).';
         txt.hidden = false;
     }
 })();
+
+// --- Aide à l'installation : pour chaque appareil et chaque navigateur, où trouver « Installer » (vérifié sur les pages d'aide de
+// Google Chrome, Microsoft Edge, Mozilla Firefox, Apple Safari et Samsung Internet, décembre 2026) ---
+const INST_CHROME = [
+    'Ouvre le lien GitHub du jeu dans <b>Chrome</b>.',
+    'Clique sur l\'icône <b>« Installer »</b> (un petit écran avec une flèche) à droite de la barre d\'adresse. Sinon : menu <b>⋮</b> (en haut à droite) › <b>« Caster, enregistrer et partager »</b> › <b>« Installer Jeux de cartes… »</b> (ou « Installer la page en tant qu\'appli… »).',
+    'Clique sur <b>« Installer »</b>.'];
+const INST_EDGE = [
+    'Ouvre le lien GitHub du jeu dans <b>Edge</b>.',
+    'Clique sur l\'icône <b>« Application disponible »</b> dans la barre d\'adresse. Sinon : menu <b>…</b> (« Paramètres et plus ») › <b>« Autres outils »</b> › <b>« Apps »</b> › <b>« Installez ce site en tant qu\'application »</b> (dans les versions plus anciennes : … › « Applications » › « Installer ce site en tant qu\'application »).',
+    'Clique sur <b>« Installer »</b> ; Edge propose ensuite de l\'épingler à la barre des tâches.'];
+const INST_FFNON = { non: true, etapes: ['Firefox ne sait pas encore installer un site comme une appli sur cet ordinateur (il le fait seulement sous Windows).', 'Copie le lien du jeu (bouton ci-dessus) et ouvre-le dans un autre navigateur de la liste.'] };
+const INST = {
+    win: { nom: '💻 PC Windows', defaut: 'edge', nav: {
+        chrome: { nom: 'Chrome', etapes: INST_CHROME, apres: 'Le jeu s\'ouvre dans sa propre fenêtre ; il est dans le menu Démarrer. Pour l\'avoir sous la main : clic droit sur son icône dans la barre des tâches › « Épingler à la barre des tâches ». Pour l\'enlever : dans l\'appli, menu ⋮ › « Désinstaller ».' },
+        edge: { nom: 'Edge', etapes: INST_EDGE, apres: 'Le jeu est dans le menu Démarrer ; toutes tes applis Edge sont aussi dans la page edge://apps (pour les ouvrir, les épingler ou les désinstaller).' },
+        firefox: { nom: 'Firefox', etapes: ['Il faut <b>Firefox 143</b> ou plus récent (150 si Firefox vient du Microsoft Store) : menu ≡ › Aide › « À propos de Firefox » le met à jour.', 'Ouvre le lien GitHub du jeu, puis clique sur le bouton des <b>applications web</b> qui apparaît dans la barre d\'adresse (« Ajouter à la barre des tâches »).', 'Le jeu s\'ajoute à la barre des tâches et au menu Démarrer ; si Windows propose de l\'épingler, réponds « Oui ».'], apres: 'Pour l\'enlever : dans la fenêtre du jeu, le même bouton le remet dans Firefox.' },
+        autres: { nom: 'Brave, Opera, Vivaldi…', etapes: ['<b>Brave</b> : menu ≡ › « Enregistrer et partager » › « Installer… », comme dans Chrome.', 'Les autres navigateurs faits sur la base de Chrome ont souvent une commande « Installer » dans leur menu.', 'Si tu ne la trouves pas, prends <b>Edge</b> (il est déjà dans Windows) ou Chrome.'] },
+    } },
+    mac: { nom: '🍎 Mac', defaut: 'safari', nav: {
+        safari: { nom: 'Safari', etapes: ['Il faut <b>macOS Sonoma (14)</b> ou plus récent.', 'Ouvre le lien GitHub du jeu dans <b>Safari</b>.', 'Menu <b>Fichier</b> › <b>« Ajouter au Dock »</b> (ou bouton Partager ⬆ de la barre d\'outils › « Ajouter au Dock »).', 'Garde le nom « Jeux de cartes » et clique sur <b>« Ajouter »</b>.'], apres: 'L\'appli est dans le Dock, dans le dossier Applications de ton dossier personnel et dans Spotlight. Pour l\'enlever : glisse-la du dossier Applications à la Corbeille.' },
+        chrome: { nom: 'Chrome', etapes: INST_CHROME, apres: 'L\'appli est dans le Launchpad et dans le dossier Applications (sous « Chrome Apps ») ; tu peux la garder dans le Dock.' },
+        edge: { nom: 'Edge', etapes: INST_EDGE },
+        firefox: Object.assign({ nom: 'Firefox' }, INST_FFNON),
+    } },
+    linux: { nom: '🐧 PC Linux', defaut: 'chrome', nav: {
+        chrome: { nom: 'Chrome, Chromium', etapes: INST_CHROME, apres: 'L\'appli apparaît dans le menu des applications du bureau.' },
+        edge: { nom: 'Edge', etapes: INST_EDGE },
+        firefox: Object.assign({ nom: 'Firefox' }, INST_FFNON),
+    } },
+    android: { nom: '📱 Android', defaut: 'chrome', nav: {
+        chrome: { nom: 'Chrome', etapes: ['Ouvre le lien GitHub du jeu dans <b>Chrome</b>.', 'Si Chrome propose « Installer l\'appli » en bas de l\'écran, accepte. Sinon : menu <b>⋮</b> (en haut à droite) › <b>« Ajouter à l\'écran d\'accueil »</b> › <b>« Installer »</b> (le menu dit parfois directement « Installer l\'application »).', 'Confirme <b>« Installer »</b>.'], apres: 'L\'icône est sur l\'écran d\'accueil et dans la liste des applis. Pour l\'enlever : appui long sur l\'icône › « Désinstaller ».' },
+        samsung: { nom: 'Samsung Internet', etapes: ['Ouvre le lien GitHub du jeu dans <b>Samsung Internet</b>.', 'Touche l\'icône d\'installation dans la barre d\'adresse (sur les téléphones Samsung). Sinon : menu <b>≡</b> (en bas à droite) › <b>« Ajouter la page à »</b> › <b>« Écran d\'accueil »</b>.', 'Confirme.'] },
+        firefox: { nom: 'Firefox', etapes: ['Ouvre le lien GitHub du jeu dans <b>Firefox</b>.', 'Menu <b>⋮</b> › <b>« Installer »</b> (ou « Ajouter à l\'écran d\'accueil »).', 'Touche « Ajouter automatiquement », ou fais glisser l\'icône où tu veux.'] },
+        edge: { nom: 'Edge', etapes: ['Ouvre le lien GitHub du jeu dans <b>Edge</b>.', 'Menu <b>…</b> (en bas) › <b>« Ajouter au téléphone »</b> › « Installer ».'], apres: 'Edge ne fait parfois qu\'un raccourci ; Chrome, lui, installe une vraie appli.' },
+    } },
+    ios: { nom: '📱 iPhone, iPad', defaut: 'safari', nav: {
+        safari: { nom: 'Safari', etapes: ['Ouvre le lien GitHub du jeu dans <b>Safari</b>.', 'Touche <b>« ••• »</b> à droite de la barre d\'adresse, puis <b>« Partager »</b> (sur les iOS plus anciens : le bouton Partager ⬆ en bas de l\'écran).', 'Touche <b>« Sur l\'écran d\'accueil »</b> (« Ajouter à l\'écran d\'accueil » selon la version ; il faut parfois d\'abord « Afficher plus » ou faire défiler).', 'Laisse <b>« Ouvrir en tant qu\'app web »</b> activé (iOS 26), puis touche <b>« Ajouter »</b>.'], apres: 'Sur iPhone, il n\'y a pas de bouton « Installer » : tout passe par Partager. L\'icône est sur l\'écran d\'accueil et le jeu s\'ouvre en plein écran. Pour l\'enlever : appui long sur l\'icône › « Supprimer ».' },
+        chrome: { nom: 'Chrome', etapes: ['Il faut iOS 16.4 ou plus récent.', 'Ouvre le lien GitHub du jeu dans <b>Chrome</b>.', 'Touche le bouton <b>Partager ⬆</b> dans la barre d\'adresse (en haut à droite).', 'Touche <b>« Sur l\'écran d\'accueil »</b>, puis <b>« Ajouter »</b>.'] },
+        edge: { nom: 'Edge', etapes: ['Ouvre le lien GitHub du jeu dans <b>Edge</b>.', 'Menu <b>…</b> › <b>« Partager »</b> › <b>« Sur l\'écran d\'accueil »</b>, puis « Ajouter ».', 'Si l\'option n\'y est pas, ouvre le lien dans Safari.'] },
+        firefox: { nom: 'Firefox', etapes: ['Ouvre le lien GitHub du jeu dans <b>Firefox</b>.', 'Menu <b>≡</b> › <b>« Partager »</b> › <b>« Sur l\'écran d\'accueil »</b>, si Firefox le propose.', 'Sinon, copie le lien (bouton ci-dessus) et ouvre-le dans Safari.'] },
+    } },
+};
+// l'appareil et le navigateur de celui qui regarde
+function instDetect() {
+    const u = navigator.userAgent;
+    const dev = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(u) ? 'android'
+        : /Windows/.test(u) ? 'win' : /Macintosh/.test(u) ? 'mac' : 'linux';
+    let nav = /SamsungBrowser/.test(u) ? 'samsung' : /Edg(e|A|iOS)?\//.test(u) ? 'edge' : /Firefox|FxiOS/.test(u) ? 'firefox'
+        : /OPR\/|Vivaldi/.test(u) || navigator.brave ? 'autres' : /Chrome|CriOS|Chromium/.test(u) ? 'chrome' : /Safari/.test(u) ? 'safari' : '';
+    if (!INST[dev].nav[nav]) nav = '';
+    return { dev, nav };
+}
+const nb = t => t.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»');      // pas de « seul en bout de ligne
+function showInstallHelp() {
+    const ici = instDetect(), web = /^https?:$/.test(location.protocol);
+    const inst = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    let dev = ici.dev, nav = ici.nav || INST[dev].defaut;
+    const etat = inst ? '<p class="verdict">✅ Le jeu est déjà installé : tu l\'utilises en ce moment comme une appli.</p>'
+        : !web ? '<p class="verdict bad">Ici, le jeu est ouvert depuis un fichier de l\'ordinateur : il ne peut pas s\'installer de cette façon. Ouvre-le par son <b>lien GitHub</b> (l\'adresse en https://…), puis reviens sur cette aide.</p>'
+        : `<p class="inst-url">Le lien du jeu : <span>${location.origin + location.pathname}</span> <button data-inst="copie">📋 Copier</button></p>` +
+          (window.installPrompt && window.installPrompt() ? '<p><button class="inst-now" data-inst="maintenant">📲 Installer maintenant</button> <small>(ton navigateur le permet directement)</small></p>' : '');
+    const draw = () => {
+        const D = INST[dev], N = D.nav[nav];
+        const seg = (k, list, cur, mark) => `<div class="inst-seg">${list.map(([v, t]) => `<button data-${k}="${v}" class="${v === cur ? 'sel' : ''}">${t}${v === mark ? ' <small>(ici)</small>' : ''}</button>`).join('')}</div>`;
+        return `<div class="inst">
+            <p>Une fois installé, le jeu a son icône comme une appli, s'ouvre dans sa propre fenêtre (ou en plein écran sur le téléphone) et marche même sans internet. Il faut l'ouvrir par son <b>lien GitHub</b>, pas par le fichier copié sur le disque.</p>
+            ${etat}
+            <div class="inst-t">Ton appareil</div>${seg('idev', Object.entries(INST).map(([k, v]) => [k, v.nom]), dev, ici.dev)}
+            <div class="inst-t">Ton navigateur</div>${seg('inav', Object.entries(D.nav).map(([k, v]) => [k, v.nom]), nav, dev === ici.dev ? ici.nav : '')}
+            <div class="inst-steps${N.non ? ' non' : ''}"><ol>${N.etapes.map(e => `<li>${nb(e)}</li>`).join('')}</ol>${N.apres ? `<p>${nb(N.apres)}</p>` : ''}</div>
+            <p class="inst-maj">Les nouvelles versions arrivent toutes seules : il suffit d'ouvrir l'appli avec internet (deux fois s'il le faut, la première charge la nouveauté).</p></div>`;
+    };
+    modal(draw(), [{ label: '✕ Fermer', value: 1, top: true }], 2, '📲 Installer le jeu comme une appli');
+    const box = $('box2');
+    const redraw = () => { const t = box.scrollTop, old = box.querySelector('.inst'); if (old) { const w = document.createElement('div'); w.innerHTML = draw(); old.replaceWith(w.firstElementChild); } box.scrollTop = t; };
+    box.onclick = async e => {
+        const b = e.target.closest('button'); if (!b || !box.querySelector('.inst')) return;
+        if (b.dataset.idev) { dev = b.dataset.idev; nav = dev === ici.dev && ici.nav ? ici.nav : INST[dev].defaut; redraw(); }
+        else if (b.dataset.inav) { nav = b.dataset.inav; redraw(); }
+        else if (b.dataset.inst === 'copie') {
+            const url = location.origin + location.pathname;
+            try { await navigator.clipboard.writeText(url); b.textContent = '✔ Copié'; } catch (_) { b.textContent = 'Copie impossible : recopie l\'adresse'; }
+        } else if (b.dataset.inst === 'maintenant') { const r = await window.installNow(); if (r && r.outcome === 'accepted') b.closest('p').innerHTML = '✅ Installé : tu le retrouves avec tes applis.'; }
+    };
+}
+$('btn-install-help').addEventListener('click', showInstallHelp);
 // ---------------- Écran de départ ----------------
 // Les réglages de chaque jeu sont dans sa déclaration (reglages : des blocs de lignes ; voir commun/jeux.js).
 // Lignes toutes faites, communes à beaucoup de jeux :
@@ -21134,6 +21309,768 @@ declareJeu({
     lancer: o => muStart({ but: o.muBut, match: o.muMatch, reyes8: o.muReyes, es: o.muEs, signes: o.muSignes }),
     regles: o => avecTemp(MU, { but: o.muBut, match: o.muMatch, reyes8: o.muReyes, es: o.muEs, signes: o.muSignes }, muRulesHTML),
     test: T => muStart({ but: T.but || 40, match: T.match || 3, reyes8: T.reyes8 !== false, es: T.es !== false, signes: T.signes !== false }),
+});
+// =====================================================================
+// POKER : le Texas Hold'em (États-Unis) — règles de Pagat (pagat.com/poker/rules/, les mises et l'abattage) et des règles de salle
+// (Robert's Rules of Poker, l'usage du « bouton » et des blindes). Toi contre 1 à 5 ordinateurs, avec des jetons (1 000 chacun).
+// Le bouton (le donneur) tourne ; à sa gauche la petite blinde, puis la grosse blinde (à deux : le bouton paie la petite et parle le premier
+// avant le flop). 2 cartes cachées chacun ; 4 tours de mise : avant le flop (on commence à gauche de la grosse blinde), après le flop
+// (3 cartes communes), le turn (une 4e), la river (une 5e) — après le flop, on commence à gauche du bouton.
+// No limit : on mise au moins la grosse blinde ; une relance est au moins aussi grosse que la mise ou la relance d'avant ; tapis à tout moment ;
+// un tapis trop petit pour une vraie relance ne rouvre pas les relances à ceux qui ont déjà parlé. Limit : mises fixes (une grosse blinde
+// avant le flop et au flop, deux au turn et à la river), 4 mises au plus par tour (sauf à deux).
+// Pots séparés : chacun ne peut gagner que ce que tout le monde a pu payer face à lui. Abattage : la meilleure main de 5 cartes parmi ses 2 et
+// les 5 communes ; à égalité on partage (le jeton qui reste au premier gagnant à gauche du bouton).
+// =====================================================================
+const PO = {
+    active: false, n: 4, stacks: [], dealer: 0, hand: 0, level: 0, struct: 'nl', blindsUp: true, start: 1000, styles: [], S: null,
+    over: false, winner: -1, history: [], busy: false, aiRunning: false, gen: 0, log: [], errs: [], raising: false, out: [], placeOut: [],
+};
+const PO_RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R', 'A'];
+const poV = c => PO_RANKS.indexOf(c.r) + 2;                                  // 2 … 14
+const PO_LEVELS = [[10, 20], [15, 30], [25, 50], [40, 80], [50, 100], [75, 150], [100, 200], [150, 300], [200, 400], [300, 600], [500, 1000], [800, 1600], [1000, 2000]];
+const PO_PER_LEVEL = 10;                                                      // en tournoi : les blindes montent toutes les 10 donnes
+const poBlinds = () => PO_LEVELS[Math.min(PO.level, PO_LEVELS.length - 1)];
+const poName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const poSubj = p => (p === 0 ? 'Tu' : poName(p));
+const poIsHuman = p => p === 0 && !(TEST && TEST.poBots);
+const poSpeed = () => ({ lente: 1100, normale: 750, rapide: 300 })[OPT.speed] || 750;
+const poWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+
+// ================= Les mains : la valeur d'une main de 5 cartes, puis la meilleure de 7 =================
+// la valeur : catégorie (0 carte haute … 8 quinte flush) puis les cartes qui départagent, en un seul nombre
+function poEval5(cs) {
+    const v = cs.map(poV).sort((a, b) => b - a), fl = cs.every(c => c.s === cs[0].s);
+    let st = 0;
+    const u = [...new Set(v)];
+    if (u.length === 5) { if (v[0] - v[4] === 4) st = v[0]; else if (v[0] === 14 && v[1] === 5) st = 5; }   // la quinte « à l'As bas » (A-2-3-4-5)
+    const cnt = {}; v.forEach(x => { cnt[x] = (cnt[x] || 0) + 1; });
+    const g = Object.keys(cnt).map(Number).sort((a, b) => cnt[b] - cnt[a] || b - a);
+    const k = g.map(x => cnt[x]);
+    let cat, tb;
+    if (st && fl) { cat = 8; tb = [st]; }
+    else if (k[0] === 4) { cat = 7; tb = g; }
+    else if (k[0] === 3 && k[1] === 2) { cat = 6; tb = g; }
+    else if (fl) { cat = 5; tb = v; }
+    else if (st) { cat = 4; tb = [st]; }
+    else if (k[0] === 3) { cat = 3; tb = g; }
+    else if (k[0] === 2 && k[1] === 2) { cat = 2; tb = g; }
+    else if (k[0] === 2) { cat = 1; tb = g; }
+    else { cat = 0; tb = v; }
+    let x = cat; for (let i = 0; i < 5; i++) x = x * 15 + (tb[i] || 0);
+    return x;
+}
+const PO_C21 = (() => { const r = []; for (let a = 0; a < 7; a++) for (let b = a + 1; b < 7; b++) r.push([a, b]); return r; })();   // les 2 cartes laissées de côté
+function poBest(cards) {
+    let best = -1, five = null;
+    const n = cards.length, k = n - 5;                                       // les cartes à laisser de côté : 0, 1 ou 2
+    const tryF = F => { const v = poEval5(F); if (v > best) { best = v; five = F; } };
+    if (k <= 0) tryF(cards.slice());
+    else if (k === 1) for (let a = 0; a < n; a++) tryF(cards.filter((x, i) => i !== a));
+    else for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) tryF(cards.filter((x, i) => i !== a && i !== b));
+    return { v: best, five };
+}
+// la valeur seule, plus vite (pour l'ordinateur)
+function poBestV(cards) {
+    const n = cards.length;
+    if (n === 5) return poEval5(cards);
+    let best = -1;
+    if (n === 7) { for (const [a, b] of PO_C21) { const F = []; for (let i = 0; i < 7; i++) if (i !== a && i !== b) F.push(cards[i]); const v = poEval5(F); if (v > best) best = v; } return best; }
+    for (let a = 0; a < n; a++) { const F = cards.filter((x, i) => i !== a); const v = poEval5(F); if (v > best) best = v; }
+    return best;
+}
+const PO_CAT = ['carte haute', 'paire', 'deux paires', 'brelan', 'quinte', 'couleur', 'full', 'carré', 'quinte flush'];
+const PO_CATEN = ['high card', 'pair', 'two pair', 'three of a kind', 'straight', 'flush', 'full house', 'four of a kind', 'straight flush'];
+const poCat = v => Math.floor(v / 759375);                                     // 15^5
+const PO_RN = { 14: 'As', 13: 'Roi', 12: 'Dame', 11: 'Valet' };
+const poRn = x => PO_RN[x] || String(x);
+const poRns = x => ({ 14: 'As', 13: 'Rois', 12: 'Dames', 11: 'Valets' })[x] || x;
+// le nom d'une main en clair : « paire de Rois », « full aux 7 par les As »…
+function poHandName(v) {
+    const c = poCat(v), d = []; let x = v; for (let i = 0; i < 5; i++) { d.unshift(x % 15); x = Math.floor(x / 15); }
+    if (c === 8) return d[0] === 14 ? 'quinte flush royale' : `quinte flush au ${poRn(d[0])}`;
+    if (c === 7) return `carré de ${poRns(d[0])}`;
+    if (c === 6) return `full aux ${poRns(d[0])} par les ${poRns(d[1])}`;
+    if (c === 5) return `couleur à l'${d[0] === 14 ? 'As' : poRn(d[0])}`.replace("à l'Roi", 'au Roi').replace("à l'Dame", 'à la Dame').replace("à l'Valet", 'au Valet').replace(/à l'(\d+)/, 'au $1');
+    if (c === 4) return `quinte au ${poRn(d[0])}`.replace('au As', "à l'As").replace('au Dame', 'à la Dame');
+    if (c === 3) return `brelan de ${poRns(d[0])}`;
+    if (c === 2) return `deux paires, ${poRns(d[0])} et ${poRns(d[1])}`;
+    if (c === 1) return `paire de ${poRns(d[0])}`;
+    return `carte haute ${d[0] === 14 ? "à l'As" : d[0] === 12 ? 'à la Dame' : 'au ' + poRn(d[0])}`;
+}
+
+// ================= La donne =================
+const poLive = () => [...Array(PO.n).keys()].filter(p => PO.stacks[p] > 0);
+function poNextLive(p, live) { for (let k = 1; k <= PO.n; k++) { const q = (p + k) % PO.n; if (live.includes(q)) return q; } return p; }
+function poNewHand(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = [];
+    for (const s of SUITS) for (const r of PO_RANKS) deck.push({ s, r, id: r + s });
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const live = poLive();
+    PO.hand++;
+    if (PO.blindsUp) PO.level = Math.floor((PO.hand - 1) / PO_PER_LEVEL);
+    const [sb, bb] = poBlinds();
+    // le bouton avance au joueur suivant encore assis
+    PO.dealer = PO.hand === 1 && live.includes(PO.dealer) ? PO.dealer : poNextLive(PO.dealer, live);
+    const heads = live.length === 2;
+    const sbp = heads ? PO.dealer : poNextLive(PO.dealer, live), bbp = poNextLive(sbp, live);
+    const n = PO.n, S = {
+        phase: 'pre', deck, board: [], hole: Array.from({ length: n }, () => []), inHand: Array(n).fill(false), allin: Array(n).fill(false),
+        bet: Array(n).fill(0), total: Array(n).fill(0), acted: Array(n).fill(false), reopen: Array(n).fill(true), said: {},
+        curBet: 0, lastRaise: bb, raises: 1, limBase: bb, sb, bb, sbp, bbp, toAct: -1, lastAggr: -1, aggr: Array(n).fill(0), pre: Array(n).fill(0), done: false, result: null, startStacks: PO.stacks.slice(),
+    };
+    PO.S = S;
+    live.forEach(p => { S.inHand[p] = true; });
+    for (let k = 0; k < 2; k++) for (let i = 1; i <= n; i++) { const p = (PO.dealer + i) % n; if (S.inHand[p]) S.hole[p].push(deck.pop()); }
+    poPost(sbp, sb); poPost(bbp, bb);
+    S.curBet = bb; S.lastRaise = bb;                                          // même si la grosse blinde est à tapis plus court, on suit la grosse blinde entière
+    S.toAct = heads ? sbp : poNextLive(bbp, live);
+    poSkipToActor();
+    if (S.toAct < 0) poNextStreet();                                         // tout le monde est à tapis avec les blindes : on retourne les cartes
+}
+function poPost(p, a) {
+    const S = PO.S, x = Math.min(a, PO.stacks[p]);
+    PO.stacks[p] -= x; S.bet[p] += x; S.total[p] += x;
+    if (!PO.stacks[p]) S.allin[p] = true;
+}
+// en limit : la mise fixe du tour (une grosse blinde avant le flop et au flop, deux au turn et à la river)
+const poLimSize = () => PO.S.phase === 'pre' || PO.S.phase === 'flop' ? PO.S.bb : 2 * PO.S.bb;
+// ceux qui peuvent encore parler dans ce tour de mise
+const poCanBet = p => PO.S.inHand[p] && !PO.S.allin[p];
+const poNeedAct = p => poCanBet(p) && (PO.S.bet[p] < PO.S.curBet || !PO.S.acted[p]);
+const poInHand = () => [...Array(PO.n).keys()].filter(p => PO.S.inHand[p]);
+// le joueur suivant qui doit parler ; sinon le tour de mise est fini
+function poSkipToActor() {
+    const S = PO.S;
+    let p = S.toAct;
+    for (let k = 0; k < PO.n; k++) { if (poNeedAct(p)) { S.toAct = p; return; } p = (p + 1) % PO.n; }
+    S.toAct = -1;
+}
+// ce qu'un joueur peut faire : se coucher, parole, suivre, miser / relancer (de combien à combien), tapis
+function poOptions(p) {
+    const S = PO.S, st = PO.stacks[p], toCall = Math.max(0, S.curBet - S.bet[p]), max = S.bet[p] + st;
+    const o = { toCall: Math.min(toCall, st), canCheck: toCall === 0, canRaise: false, minTo: 0, maxTo: max, allinTo: max };
+    const nIn = poInHand().filter(q => !S.allin[q]).length;
+    if (st > toCall && S.reopen[p] && nIn > 1) {
+        if (PO.struct === 'limit') {
+            // une mise et 3 relances au plus quand 3 joueurs (pas à tapis) ou plus sont dans le coup ; la grosse blinde compte comme la mise
+            const size = poLimSize(), cap = poInHand().filter(q => !S.allin[q]).length > 2 && S.raises >= 4;
+            if (!cap) { o.canRaise = true; o.minTo = o.maxTo = Math.min(S.limBase + size, max); o.limit = true; }
+        } else {
+            o.canRaise = true;
+            o.minTo = Math.min(S.curBet + Math.max(S.lastRaise, S.bb), max);
+        }
+    }
+    return o;
+}
+// une action : 'fold' | 'check' | 'call' | 'raise' (to : la mise totale de ce tour) ; 'allin' (pour raise ou call)
+function poAct(p, a, to) {
+    const S = PO.S;
+    if (!S || S.done || S.toAct !== p || PO.over) return { ok: false };
+    const o = poOptions(p), r = { ok: true, p, a };
+    if (a === 'fold') { S.inHand[p] = false; S.said[p] = 'couché'; }
+    else if (a === 'check') { if (!o.canCheck) return { ok: false }; S.said[p] = 'parole'; }
+    else if (a === 'call') {
+        if (o.canCheck) return { ok: false };
+        const x = o.toCall; PO.stacks[p] -= x; S.bet[p] += x; S.total[p] += x; r.amount = x;
+        if (!PO.stacks[p]) { S.allin[p] = true; r.allin = true; }
+        S.said[p] = r.allin ? 'tapis' : 'suit';
+    } else if (a === 'raise' || a === 'allin') {
+        if (a === 'allin') to = o.allinTo;
+        if (typeof to !== 'number' || to !== Math.floor(to) || to > o.maxTo) return { ok: false };
+        if (to <= S.curBet || (a === 'allin' && !o.canRaise)) {
+            // un tapis qui ne fait que suivre (ou qui ne peut pas relancer) : c'est un « suivre »
+            if (a !== 'allin' || o.canCheck) return { ok: false };
+            const x = o.toCall; PO.stacks[p] -= x; S.bet[p] += x; S.total[p] += x; r.a = 'call'; r.amount = x;
+            if (!PO.stacks[p]) { S.allin[p] = true; r.allin = true; }
+            S.said[p] = r.allin ? 'tapis' : 'suit';
+        } else {
+            if (!o.canRaise || (to < o.minTo && to !== o.allinTo)) return { ok: false };
+            const x = to - S.bet[p], inc = to - S.curBet;
+            // une vraie relance ? (sinon : un tapis trop court, qui ne rouvre pas les relances à ceux qui ont déjà parlé)
+            // en limit, un tapis d'une demi-mise ou plus compte comme une mise entière ; en no limit, il faut au moins la relance d'avant
+            const full = PO.struct === 'limit' ? 2 * (to - S.limBase) >= poLimSize() : inc >= S.lastRaise;
+            PO.stacks[p] -= x; S.bet[p] = to; S.total[p] += x;
+            if (!PO.stacks[p]) { S.allin[p] = true; r.allin = true; }
+            r.bet = !S.curBet; r.to = to; r.full = full;
+            if (full) { if (PO.struct !== 'limit') S.lastRaise = inc; else S.limBase = to; for (let q = 0; q < PO.n; q++) if (q !== p) S.reopen[q] = true; S.raises++; }
+            S.curBet = to; S.lastAggr = p; S.aggr[p]++;
+            if (S.phase === 'pre') S.pre[p]++;
+            S.said[p] = r.allin ? 'tapis' : r.bet ? 'mise' : 'relance';
+            r.a = 'raise';
+        }
+    } else return { ok: false };
+    S.acted[p] = true; S.reopen[p] = false;
+    if (a !== 'fold' && S.phase === 'pre' && r.a === 'call') S.pre[p] = Math.max(S.pre[p], 0.5);
+    // un seul joueur reste : il gagne tout sans montrer ses cartes
+    if (poInHand().length === 1) { poFinish(true); r.end = true; return r; }
+    S.toAct = (p + 1) % PO.n;
+    poSkipToActor();
+    if (S.toAct < 0) poNextStreet(r);
+    return r;
+}
+function poNextStreet(r) {
+    const S = PO.S;
+    // le tour de mise est fini : les mises vont au pot ; plus personne (ou un seul) ne peut miser : on retourne toutes les cartes
+    const canStill = poInHand().filter(q => !S.allin[q]).length;
+    const deal = k => { for (let i = 0; i < k; i++) S.board.push(S.deck.pop()); };
+    const go = () => {
+        if (S.phase === 'pre') { deal(3); S.phase = 'flop'; }
+        else if (S.phase === 'flop') { deal(1); S.phase = 'turn'; }
+        else if (S.phase === 'turn') { deal(1); S.phase = 'river'; }
+        else { poFinish(false); return false; }
+        S.bet.fill(0); S.curBet = 0; S.lastRaise = S.bb; S.raises = 0; S.limBase = 0; S.acted.fill(false); S.reopen.fill(true); S.said = {};
+        return true;
+    };
+    if (canStill <= 1) {                                                        // tout le monde est à tapis : on retourne la suite
+        while (S.phase !== 'river') go();
+        poFinish(false);
+        if (r) r.runout = true;
+        return;
+    }
+    if (!go()) return;
+    S.toAct = (PO.dealer + 1) % PO.n;
+    poSkipToActor();
+    if (S.toAct < 0) poNextStreet(r);
+    if (r) r.street = S.phase;
+}
+// les pots : le pot principal et les pots séparés, chacun avec ceux qui peuvent le gagner
+function poPots(S) {
+    const n = PO.n, c = S.total.slice(), alive = [...Array(n).keys()].filter(p => S.inHand[p] && c[p] > 0);
+    const levels = [...new Set(alive.map(p => c[p]))].sort((a, b) => a - b);
+    const pots = [];
+    let prev = 0;
+    for (const L of levels) {
+        let amt = 0;
+        for (let p = 0; p < n; p++) amt += Math.max(0, Math.min(c[p], L) - prev);
+        pots.push({ amt, elig: alive.filter(p => c[p] >= L) });
+        prev = L;
+    }
+    let rest = 0; for (let p = 0; p < n; p++) rest += Math.max(0, c[p] - prev);
+    if (rest && pots.length) pots[pots.length - 1].amt += rest;
+    return pots;
+}
+function poFinish(fold) {
+    const S = PO.S, n = PO.n;
+    S.done = true; S.phase = 'end'; S.toAct = -1;
+    const R = { fold, pots: [], hands: {}, won: Array(n).fill(0), board: S.board.slice() };
+    if (fold) {
+        const w = poInHand()[0], tot = S.total.reduce((a, b) => a + b, 0);
+        R.won[w] = tot; R.pots.push({ amt: tot, elig: [w], winners: [w] });
+    } else {
+        for (const p of poInHand()) { const b = poBest(S.hole[p].concat(S.board)); R.hands[p] = { v: b.v, five: b.five.map(c => c.id), name: poHandName(b.v) }; }
+        const pots = poPots(S);
+        for (const P of pots) {
+            const best = Math.max(...P.elig.map(p => R.hands[p].v)), W = P.elig.filter(p => R.hands[p].v === best);
+            // le jeton qui reste : au premier gagnant à gauche du bouton
+            const ord = W.slice().sort((a, b) => ((a - PO.dealer - 1 + n) % n) - ((b - PO.dealer - 1 + n) % n));
+            const share = Math.floor(P.amt / W.length), odd = P.amt - share * W.length;
+            ord.forEach((p, i) => { R.won[p] += share + (i < odd ? 1 : 0); });
+            R.pots.push({ amt: P.amt, elig: P.elig, winners: W, back: P.elig.length === 1 });     // seul à pouvoir le gagner : sa mise que personne n'a suivie lui revient
+        }
+    }
+    for (let p = 0; p < n; p++) PO.stacks[p] += R.won[p];
+    // ce que chacun a fait avant le flop, au fil de la partie (pour l'ordinateur)
+    PO.seen = PO.seen || [];
+    for (let p = 0; p < n; p++) if (S.hole[p].length) { const z = PO.seen[p] = PO.seen[p] || { h: 0, r: 0 }; z.h++; if (S.pre[p] >= 1) z.r++; }
+    R.delta = PO.stacks.map((x, p) => x - S.startStacks[p]);
+    S.result = R;
+    // les joueurs sans jetons quittent la table ; la partie finit quand tu n'as plus de jetons, ou quand tu as tout
+    const live = poLive();
+    for (let p = 0; p < n; p++) if (!PO.stacks[p] && !PO.out.includes(p)) { PO.out.push(p); PO.placeOut.push({ p, hand: PO.hand }); }
+    PO.over = !PO.stacks[0] || live.length === 1;
+    PO.winner = live.length === 1 ? live[0] : -1;
+    PO.history.push({ hand: PO.hand, won: R.won.slice(), delta: R.delta.slice(), fold, best: fold ? null : Object.keys(R.hands).map(Number).filter(p => R.won[p] > 0).map(p => R.hands[p].name)[0] });
+    PO.gen++;
+    if (!(TEST && TEST.poBots)) poStat(st => {
+        st.donnes++;
+        if (S.total[0] > 0 && (R.won[0] > S.total[0])) st.gagnees++;
+        st.maxPot = Math.max(st.maxPot || 0, S.total.reduce((a, b) => a + b, 0));
+        if (!fold && R.hands[0]) st.best = Math.max(st.best || 0, R.hands[0].v);
+        if (PO.over) { st.parties++; if (PO.winner === 0) st.premier++; }
+    });
+    poSave();
+}
+
+// ================= L'ordinateur =================
+// la force d'une main de départ (formule de Chen, une échelle de −1 à 20)
+function poChen(h) {
+    const [a, b] = h.map(poV).sort((x, y) => y - x), suited = h[0].s === h[1].s;
+    const base = x => (x === 14 ? 10 : x === 13 ? 8 : x === 12 ? 7 : x === 11 ? 6 : x / 2);
+    if (a === b) return Math.max(5, base(a) * 2);
+    let s = base(a) + (suited ? 2 : 0);
+    const gap = a - b - 1;
+    s -= [0, 1, 2, 4][Math.min(gap, 3)] + (gap >= 4 ? 1 : 0);
+    if (gap <= 1 && a < 12) s += 1;
+    return Math.ceil(s);
+}
+// la « fourchette » d'un adversaire : qui a relancé avant le flop a plutôt une bonne main
+// (un joueur qui relance très souvent — on le compte au fil de la partie — a une fourchette plus large)
+const poLoose = q => { const z = (PO.seen || [])[q] || { h: 0, r: 0 }; return (z.r + 1.5) / (z.h + 10) > 0.3; };
+function poRangeOk(S, q, h) {
+    const k = S.pre[q] - (poLoose(q) ? 1 : 0), c = poChen(h);
+    if (k >= 2) return c >= 8;
+    if (k >= 1) return c >= 5;
+    if (k > 0) return c >= 3;
+    return true;
+}
+// mes chances de gagner (équité) : K donnes imaginées, les cartes des adversaires et la suite du tableau tirées au hasard
+function poEquity(p, K) {
+    const S = PO.S, opp = poInHand().filter(q => q !== p);
+    const known = new Set(S.hole[p].concat(S.board).map(c => c.id));
+    const U = []; for (const s of SUITS) for (const r of PO_RANKS) { const id = r + s; if (!known.has(id)) U.push({ s, r, id }); }
+    let win = 0;
+    for (let k = 0; k < K; k++) {
+        const A = U.slice();
+        for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; }
+        let i = 0;
+        const hs = [];
+        for (const q of opp) {
+            let h = null;
+            for (let t = 0; t < 6; t++) { const cand = [A[i], A[i + 1]]; i += 2; if (t === 5 || poRangeOk(S, q, cand)) { h = cand; break; } }
+            hs.push(h);
+        }
+        const board = S.board.concat(A.slice(i, i + 5 - S.board.length));
+        const mine = poBestV(S.hole[p].concat(board));
+        let best = -1, tie = 0;
+        for (const h of hs) { const v = poBestV(h.concat(board)); if (v > best) { best = v; tie = 0; } if (v === best) tie++; }
+        if (mine > best) win += 1; else if (mine === best) win += 1 / (tie + 1);
+    }
+    return win / K;
+}
+// les tempéraments : prudent, normal, agressif
+const PO_STYLES = {
+    prudent: { margin: 0.06, raise: 0.08, bluff: 0.04, value: 0.06 },
+    normal: { margin: 0.02, raise: 0.0, bluff: 0.1, value: 0.0 },
+    agressif: { margin: -0.02, raise: -0.08, bluff: 0.2, value: -0.05 },
+};
+const poRound = (x, bb) => Math.max(bb, Math.round(x / (bb / 2)) * (bb / 2));
+function poAiDecide(p) {
+    const S = PO.S, o = poOptions(p), st = PO.stacks[p];
+    if (TEST && TEST.poRandom && TEST.poRandom[p]) {
+        const x = Math.random();
+        if (x < 0.15 && !o.canCheck) return { a: 'fold' };
+        if (x < 0.3 && o.canRaise) return { a: 'raise', to: o.minTo + Math.floor(Math.random() * Math.max(1, (o.maxTo - o.minTo) / 3)) };
+        return o.canCheck ? { a: 'check' } : { a: 'call' };
+    }
+    const sty = PO_STYLES[PO.styles[p] || 'normal'];
+    if (S.phase === 'pre') return poAiPre(p, o, sty);
+    const nOpp = poInHand().length - 1, pot = S.total.reduce((a, b) => a + b, 0);
+    const K = TEST && TEST.poMC !== undefined ? TEST.poMC : 300;
+    const e = poEquity(p, K);
+    const fair = 1 / (nOpp + 1);                                               // la part « normale » contre nOpp adversaires
+    const odds = o.toCall / (pot + o.toCall || 1);
+    const big = o.toCall > 0.45 * st;
+    PO.lastEv = { e, odds, fair, pot, toCall: o.toCall };
+    const raiseTo = f => {
+        if (!o.canRaise) return null;
+        if (o.limit) return o.minTo;
+        let to = S.curBet + Math.max(o.minTo - S.curBet, f * (pot + o.toCall));
+        to = poRound(to, S.bb);
+        if (to >= o.maxTo * 0.75) to = o.maxTo;                                // presque tout : autant tout mettre
+        return Math.max(o.minTo, Math.min(o.maxTo, to));
+    };
+    const strong = fair + (1 - fair) * (0.45 + sty.raise), value = fair + (1 - fair) * (0.2 + sty.value);
+    if (o.canCheck) {
+        if (e >= value && Math.random() < 0.85) { const to = raiseTo(e > strong ? 0.75 : 0.55); if (to) return { a: 'raise', to }; }
+        if (Math.random() < sty.bluff * (nOpp === 1 ? 1.6 : 0.7) && S.phase !== 'pre') { const to = raiseTo(0.5); if (to) return { a: 'raise', to, bluff: true }; }
+        return { a: 'check' };
+    }
+    if (e >= strong && o.canRaise && !(big && e < 0.75)) { const to = raiseTo(0.8); if (to) return { a: 'raise', to }; }
+    const need = odds + sty.margin + (big ? 0.08 : 0);
+    if (e >= need) return { a: 'call' };
+    if (Math.random() < sty.bluff * 0.25 && o.canRaise && !big && S.phase !== 'river') { const to = raiseTo(0.7); if (to) return { a: 'raise', to, bluff: true }; }
+    return { a: 'fold' };
+}
+
+// avant le flop : une table de mains de départ (la formule de Chen), selon la place, le nombre de joueurs, les relances, le tapis
+// (le calcul d'équité contre tout le monde serait trop pessimiste : il suppose que tous vont jusqu'au bout)
+const PO_PRE = { prudent: 1, normal: 0, agressif: -1 };
+function poAiPre(p, o, sty) {
+    const S = PO.S, h = S.hole[p], c = poChen(h), bb = S.bb, st = PO.stacks[p] + S.bet[p];
+    const k = PO_PRE[PO.styles[p] || 'normal'] || 0;
+    const live = poInHand().length, seats = poLive().length;
+    // la place : les derniers à parler (le bouton, juste avant) jouent plus de mains
+    const order = []; { let q = (S.bbp + 1) % PO.n; for (let i = 0; i < PO.n; i++) { if (S.hole[q].length) order.push(q); q = (q + 1) % PO.n; } }
+    const late = order.indexOf(p) >= order.length - 3, short = seats <= 3;
+    const raised = S.curBet > bb, bigBet = S.curBet >= 0.4 * st, nRaise = S.raises;
+    const pot = S.total.reduce((a, b) => a + b, 0);
+    const raiseTo = f => {
+        if (!o.canRaise) return null;
+        if (o.limit) return o.minTo;
+        let to = poRound(Math.max(o.minTo, raised ? S.curBet * 3 : bb * (2.5 + f)), bb);
+        if (to >= 0.6 * o.maxTo) to = o.maxTo;
+        return Math.max(o.minTo, Math.min(o.maxTo, to));
+    };
+    PO.lastEv = { pre: true, chen: c, pot, toCall: o.toCall, odds: o.toCall / (pot + o.toCall || 1) };
+    // peu de jetons (moins de 10 grosses blindes) : tapis ou rien
+    if (st <= 10 * bb && !o.limit) {
+        const push = 7 + k - (short ? 2 : 0) - (late ? 1 : 0) + (raised ? 2 : 0);
+        if (c >= push) return o.canRaise ? { a: 'allin' } : (o.canCheck ? { a: 'check' } : { a: 'call' });
+        return o.canCheck ? { a: 'check' } : { a: 'fold' };
+    }
+    if (!raised) {
+        const open = 9 + k - (short ? 2 : 0) - (late ? 1 : 0), call = 7 + k - (short ? 2 : 0) - (late ? 1 : 0);
+        if (c >= open || (Math.random() < sty.bluff * 0.5 && late && c >= call - 2)) { const to = raiseTo(c >= open + 2 ? 1 : 0); if (to) return { a: 'raise', to }; }
+        if (o.canCheck) return { a: 'check' };
+        if (c >= call || (o.toCall <= bb / 2 && c >= call - 2)) return { a: 'call' };
+        return { a: 'fold' };
+    }
+    // face à une relance : on relance encore avec les très grosses mains, on suit avec les bonnes
+    const loose = S.lastAggr >= 0 && poLoose(S.lastAggr) ? 2 : 0;                  // un relanceur qui relance tout le temps : on le croit moins
+    const re = 11 + k - (short ? 1 : 0) + (nRaise >= 3 ? 2 : 0) - loose, call = 8 + k - (short ? 2 : 0) - (late ? 1 : 0) + (bigBet ? 2 : 0) + (nRaise >= 3 ? 2 : 0) - loose;
+    if (c >= re) { const to = raiseTo(1); if (to) return { a: 'raise', to }; return { a: 'call' }; }
+    if (c >= call) return o.canCheck ? { a: 'check' } : { a: 'call' };
+    if (o.toCall <= bb && live > 2 && c >= call - 3) return { a: 'call' };            // pas cher, plusieurs joueurs : on va voir
+    return o.canCheck ? { a: 'check' } : { a: 'fold' };
+}
+
+function poStats() { return Object.assign({ donnes: 0, gagnees: 0, parties: 0, premier: 0, maxPot: 0, best: 0 }, loadJSON('poker_stats', {})); }
+function poStat(fn) { const s = poStats(); fn(s); if (!(TEST && !TEST.poSave)) saveJSON('poker_stats', s); }
+const PO_SAVE = ['n', 'stacks', 'dealer', 'hand', 'level', 'struct', 'blindsUp', 'start', 'styles', 'S', 'over', 'winner', 'history', 'out', 'placeOut', 'seen'];
+function poSave() {
+    if (TEST && !TEST.poSave) return;
+    const o = {}; for (const k of PO_SAVE) o[k] = PO[k];
+    saveJSON('poker_game', o);
+}
+// =====================================================================
+// POKER : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function poMsg(text, err = false) { const m = $('po-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const poCn = c => `${c.r === 'A' ? "l'As" : c.r === 'D' ? 'la Dame' : 'le ' + ({ R: 'Roi', V: 'Valet' }[c.r] || c.r)} de ${SUIT_NAME[c.s]}`;
+const poMini = c => `<span class="pomini${RED[c.s] ? ' red' : ''}">${c.r}${SUI(c.s)}</span>`;
+const poCanAct = () => PO.active && !PO.busy && PO.S && !PO.S.done && PO.S.toAct === 0 && poIsHuman(0);
+const PO_STREET = { pre: 'avant le flop', flop: 'le flop', turn: 'le turn', river: 'la river', end: '' };
+const PO_SAID = { couché: 'se couche', parole: 'parole', suit: 'suit', mise: 'mise', relance: 'relance', tapis: 'tapis !' };
+const poPot = () => PO.S.total.reduce((a, b) => a + b, 0);
+const PO_STYLE_TXT = { prudent: 'prudent', normal: 'équilibré', agressif: 'agressif' };
+function poBox(p) {
+    const S = PO.S, R = S && S.result, out = !PO.stacks[p] && !(S && S.total[p] > 0 && !S.done);
+    const tags = (PO.dealer === p ? '<span class="potag d">D</span>' : '') + (S && S.sbp === p ? '<span class="potag">PB</span>' : '') + (S && S.bbp === p ? '<span class="potag">GB</span>' : '');
+    let cards = '';
+    if (S && S.hole[p].length && !out) {
+        const show = R && !R.fold && R.hands[p];
+        cards = !S.inHand[p] ? (S.said[p] === 'couché' && !S.done ? '' : '<span class="pofold">couché</span>') : show ? S.hole[p].map(poMini).join('') : '<i class="poback"></i><i class="poback"></i>';
+    }
+    const said = S && S.said[p] && !S.done ? `<span class="pobub${S.said[p] === 'couché' ? ' f' : ''}">${PO_SAID[S.said[p]] || S.said[p]}${S.bet[p] && S.said[p] !== 'couché' ? ' ' + S.bet[p] : ''}</span>` : S && S.bet[p] && !S.done ? `<span class="pobub">${S.bet[p]}</span>` : '';
+    const won = R && R.won[p] ? `<span class="pobub w">+${R.won[p]}</span>` : '';
+    const hn = R && !R.fold && R.hands[p] && S.inHand[p] ? `<div class="pohn">${R.hands[p].name}</div>` : '';
+    const cls = `ropp pobox${S && S.toAct === p && !S.done ? ' turn' : ''}${out ? ' out' : ''}`;
+    // deux rangées d'adversaires sur un petit écran : chaque case sur 3 lignes (nom et jetons, cartes et mise, la main)
+    if (PO.compact) return `<div class="${cls}"><div class="pol1"><b>${poName(p)}</b>${tags} <span class="post">${out ? 'éliminé' : PO.stacks[p]}</span></div>` +
+        `<div class="pol2"><span class="pocards">${cards}</span>${won || said}</div>${hn}</div>`;
+    return `<div class="${cls}"><div><b>${poName(p)}</b> ${tags}</div>` +
+        `<div class="post">${out ? 'éliminé' : PO.stacks[p] + ' jetons'}</div><div class="pocards">${cards}</div><div class="posaid">${won || said}</div>${hn}</div>`;
+}
+function poRender() {
+    if (!PO.active || !PO.S) return;
+    const S = PO.S, [sb, bb] = [S.sb, S.bb];
+    $('po-stats').innerHTML = `<span class="chip">donne ${PO.hand}</span><span class="chip">blindes ${sb}/${bb}</span>${PO.blindsUp ? `<span class="chip">hausse dans ${PO_PER_LEVEL - ((PO.hand - 1) % PO_PER_LEVEL)}</span>` : ''}`;
+    PO.compact = PO.n - 1 >= 4 && innerHeight < 720;
+    $('po-opps').innerHTML = [...Array(PO.n).keys()].slice(1).map(poBox).join('');
+    $('po-opps').className = 'poopps n' + (PO.n - 1) + (PO.compact ? ' compact' : '');
+    $('poker').classList.toggle('pobas', innerHeight < 620);
+    // le centre : le tableau (les cartes communes) et le pot
+    const cen = $('po-center');
+    cen.innerHTML = '';
+    const top = document.createElement('div'); top.className = 'popot';
+    const pot = poPot(), cur = S.bet.reduce((a, b) => a + b, 0);
+    top.innerHTML = S.done ? `Pot : <b>${pot}</b>` : `Pot : <b>${pot}</b>${cur ? ` <small>(dont ${cur} misés à ce tour)</small>` : ''}<br><small>${PO_STREET[S.phase]}</small>`;
+    cen.appendChild(top);
+    const bd = document.createElement('div'); bd.className = 'poboard';
+    const R = S.result, best = R && !R.fold && R.hands[0] && S.inHand[0] ? R.hands[0].five : null;
+    for (let i = 0; i < 5; i++) {
+        const c = S.board[i];
+        bd.appendChild(c ? rmCardEl(c, best && best.includes(c.id) ? 'pobest' : '') : Object.assign(document.createElement('div'), { className: 'card skvide' }));
+    }
+    cen.appendChild(bd);
+    // les boutons
+    const acts = $('po-acts'), can = poCanAct();
+    acts.innerHTML = '';
+    if (can) {
+        const o = poOptions(0);
+        if (PO.raising && o.canRaise && !o.limit) {
+            const pot2 = pot + o.toCall, L = [];
+            const add = (lbl, v) => { v = Math.max(o.minTo, Math.min(o.maxTo, v)); if (!L.some(x => x.v === v)) L.push({ lbl, v }); };
+            add('min', o.minTo); add('½ pot', poRound(S.curBet + 0.5 * pot2, bb)); add('pot', poRound(S.curBet + pot2, bb)); add('tapis', o.maxTo);
+            acts.innerHTML = L.map(x => `<button class="act${x.v === o.maxTo ? ' allin' : ''}" data-po="to${x.v}">${x.v === o.maxTo ? 'Tapis' : x.v}<small>${x.v === o.maxTo ? x.v : x.lbl}</small></button>`).join('') + `<button class="act" data-po="back">✕</button>`;
+        } else {
+            acts.innerHTML = (o.canCheck ? '' : `<button class="act" data-po="fold">Se coucher</button>`) +
+                (o.canCheck ? `<button class="act go" data-po="check">Parole<small>« check »</small></button>` : `<button class="act go" data-po="call">${o.toCall >= PO.stacks[0] ? 'Tapis' : 'Suivre'} ${o.toCall}<small>« call »</small></button>`) +
+                (o.canRaise ? (o.limit ? `<button class="act" data-po="to${o.minTo}">${S.curBet ? 'Relancer' : 'Miser'} ${o.minTo - S.curBet}<small>à ${o.minTo}</small></button>` : `<button class="act" data-po="raise">${S.curBet ? 'Relancer' : 'Miser'}…<small>« ${S.curBet ? 'raise' : 'bet'} »</small></button>`) : '') +
+                (o.canCheck ? `<button class="act" data-po="fold">Se coucher</button>` : '');
+        }
+    } else if (S.done && !PO.over && !PO.busy) acts.innerHTML = `<button class="act go" data-po="next">Donne suivante</button>`;
+    else if (S.done && PO.over) acts.innerHTML = `<button class="act go" data-po="final">Voir le résultat</button>`;
+    $('po-hint').disabled = !can;
+    // ta main
+    const h = $('po-hand');
+    h.innerHTML = '';
+    S.hole[0].forEach(c => h.appendChild(rmCardEl(c, (best && best.includes(c.id) ? 'pobest ' : '') + (!S.inHand[0] && S.hole[0].length ? 'no' : ''))));
+    const me = $('po-me');
+    me.className = 'pname t0' + (S.toAct === 0 && !S.done ? ' turn' : '');
+    const mine = S.hole[0].length && S.inHand[0] && S.board.length >= 3 ? poHandName(poBest(S.hole[0].concat(S.board)).v) : S.hole[0].length === 2 && S.hole[0][0].r === S.hole[0][1].r ? 'une paire en main' : '';
+    me.innerHTML = `${poName(0)} · ${PO.stacks[0]} jetons${PO.dealer === 0 ? ' · D' : ''}${S.sbp === 0 ? ' · PB' : S.bbp === 0 ? ' · GB' : ''}${S.bet[0] && !S.done ? ` · mise ${S.bet[0]}` : ''}${mine ? ` · <b>${mine}</b>` : ''}${!S.inHand[0] && S.hole[0].length && !S.done ? ' · couché' : ''}`;
+}
+
+// --- Le déroulement ---
+function poLog(m) { PO.log.push(m); if (PO.log.length > 3) PO.log.shift(); poMsg(PO.log.join('<br>')); }
+function poActTxt(r) {
+    const t = r.p === 0, who = r.p === 0 ? 'Tu' : poName(r.p), S = PO.S;
+    if (r.a === 'fold') return `${who} ${t ? 'te couches' : 'se couche'}.`;
+    if (r.a === 'check') return `${who} ${t ? 'dis' : 'dit'} « parole » (check).`;
+    if (r.a === 'call') return `${who} ${t ? 'suis' : 'suit'} (${r.amount})${r.allin ? ' : tapis !' : ''}.`;
+    return `${who} ${r.bet ? (t ? 'mises' : 'mise') : (t ? 'relances à' : 'relance à')} ${r.to}${r.allin ? ' : tapis !' : ''}.`;
+}
+function poAfter(r) {
+    PO.busy = PO.aiRunning = false;
+    PO.raising = false;
+    const S = PO.S;
+    let m = poActTxt(r);
+    if (r.street || r.runout || (S.done && !S.result.fold)) {
+        const b = S.board;
+        if (r.runout) m += ` Tout le monde est à tapis : on retourne les cartes. ${b.map(poMini).join(' ')}`;
+        else if (r.street === 'flop') m += ` Le flop : ${b.slice(0, 3).map(poMini).join(' ')}.`;
+        else if (r.street === 'turn') m += ` Le turn : ${poMini(b[3])}.`;
+        else if (r.street === 'river') m += ` La river : ${poMini(b[4])}.`;
+    }
+    poLog(m);
+    if (S.done) { poEndHand(); return; }
+    poSave(); poRender();
+    setTimeout(poContinue, r.street && !(TEST && !TEST.realtime) ? 700 : 0);
+}
+function poContinue() {
+    if (!PO.active || !PO.S || PO.S.done) return;
+    const p = PO.S.toAct;
+    if (p < 0) return;
+    if (!poIsHuman(p)) { setTimeout(poAiTurn, 0); return; }
+    poRender(); poPrompt();
+}
+function poPrompt() {
+    const S = PO.S, o = poOptions(0);
+    const q = o.canCheck ? 'À toi : « parole » (on ne mise pas), ou mise.' : `À toi : il faut ${o.toCall} pour suivre${o.toCall >= PO.stacks[0] ? ' (c\'est tout ton tapis)' : ''} ; tu peux aussi te coucher${o.canRaise ? ' ou relancer' : ''}.`;
+    poMsg(PO.log.join('<br>') + (PO.log.length ? '<br>' : '') + '<b>' + q + '</b>');
+}
+async function poAiTurn() {
+    if (PO.aiRunning || !PO.active || !PO.S || PO.S.done) return;
+    const p = PO.S.toAct;
+    if (p < 0 || poIsHuman(p)) return;
+    const gen = PO.gen, S = PO.S;
+    PO.aiRunning = PO.busy = true;
+    poRender();
+    try {
+        await poWait(poSpeed() * (S.inHand[0] ? 1 : 0.6));
+        if (HALTED || !PO.active || gen !== PO.gen || PO.S.toAct !== p) return;
+        const d = poAiDecide(p);
+        let r = poAct(p, d.a, d.to);
+        if (!r.ok) { PO.errs.push(['coup refusé', p, d.a, d.to]); r = poAct(p, poOptions(p).canCheck ? 'check' : 'fold'); }
+        if (TEST && TEST.check) TEST.check(PO, r);
+        PO.aiRunning = false;
+        poAfter(r);
+    } finally { PO.aiRunning = false; PO.busy = false; }
+}
+function poEndHand() {
+    const S = PO.S, R = S.result;
+    const ws = [...Array(PO.n).keys()].filter(p => R.won[p] > 0);
+    if (R.fold) poLog(`${ws[0] === 0 ? 'Tu gagnes' : poName(ws[0]) + ' gagne'} le pot (${R.won[ws[0]]}) : tout le monde s'est couché, ${ws[0] === 0 ? 'tu ne montres' : 'il ne montre'} pas ses cartes.`);
+    else poLog(R.pots.map((P, i) => P.back ? `${P.winners[0] === 0 ? 'Tu récupères' : poName(P.winners[0]) + ' récupère'} ${P.amt} : la mise que personne n'a pu suivre.` :
+        `${R.pots.length > 1 ? (i ? `Pot séparé ${i} (${P.amt})` : `Pot principal (${P.amt})`) : `Le pot (${P.amt})`} : ${P.winners.map(p => p === 0 ? 'toi' : poName(p)).join(' et ')}${P.winners.length > 1 ? ' (partagé)' : ''}, ${R.hands[P.winners[0]].name}.`).join(' '));
+    poRender();
+    if (TEST && TEST.poBots) { hook('onPokerDonne', R, PO); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (PO.over) poNewPartie(); else poNewHand0(); } }, 0); return; }
+    if (!R.fold) setTimeout(poShowdown, TEST && !TEST.realtime ? 0 : 900);
+}
+// l'abattage : les mains de chacun, et qui gagne quoi
+function poShowdown() {
+    const S = PO.S, R = S.result;
+    if (!R || R.fold) return;
+    const rows = [...Array(PO.n).keys()].filter(p => R.hands[p]).sort((a, b) => R.hands[b].v - R.hands[a].v).map(p => {
+        return `<tr><td>${p === 0 ? 'Toi' : poName(p)}</td><td style="text-align:left">${S.hole[p].map(poMini).join('')} <small>${R.hands[p].name}</small></td><td>${R.won[p] ? '<b>+' + R.won[p] + '</b>' : ''}</td></tr>`;
+    }).join('');
+    const nm = p => p === 0 ? 'toi' : poName(p);
+    const pots = R.pots.length > 1 ? `<p><small>${R.pots.map((P, i) => P.back ? `${P.amt} rendus à ${nm(P.winners[0])} : la mise que personne n'a pu suivre` :
+        `${i ? 'Pot séparé ' + i : 'Pot principal'} : ${P.amt}, entre ${P.elig.map(nm).join(', ')} → ${P.winners.map(nm).join(' et ')}`).join('<br>')}</small></p>` : '';
+    modal(`<div class="endgame"><h3>${R.won[0] ? (R.won[0] >= poPot() ? 'Tu gagnes le pot !' : 'Tu gagnes une part du pot') : 'L\'abattage'}</h3><p>Le tableau : ${R.board.map(poMini).join(' ')}</p>
+        <table class="sheet pores"><tr><th></th><th style="text-align:left">Cartes et main</th><th>Gagne</th></tr>${rows}</table>${pots}
+        <div class="next">${PO.over ? 'La partie est finie.' : `Tes jetons : ${PO.stacks[0]}.`}</div></div>`,
+        [{ label: PO.over ? 'Voir le résultat' : 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') poNext();
+        else { poSave(); location.reload(); }
+    });
+}
+function poNext() { if (PO.over) poShowFinal(); else poNewHand0(); }
+function poShowFinal() {
+    const w = PO.winner === 0, n = PO.n;
+    const place = w ? 1 : n - PO.placeOut.findIndex(x => x.p === 0);
+    poSave();
+    modal(`<div class="endgame"><div class="trophy">${w ? '🏆' : '🃏'}</div><h3>${w ? 'Tu as tous les jetons !' : `Tu n'as plus de jetons : tu finis ${place === 1 ? '1er' : place + 'e'} sur ${n}`}</h3>
+        <div class="next">${PO.hand} donnes jouées.${w ? ' Bravo !' : ''}</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'new') poNewPartie();
+        else { saveJSON('poker_game', null); location.reload(); }
+    });
+}
+function poNewPartie() {
+    tirageAuSort(Object.assign(tirFr(PO_RANKS), {
+        jeu: 'poker', n: PO.n, nom: poName, suivant: p => (p + 1) % PO.n, regle: 'donne', defaut: () => PO.n - 1,
+        premier: d => (PO.n === 2 ? d : (d + 3) % PO.n),                      // le premier à parler : à gauche de la grosse blinde (à deux : le bouton)
+        intro: 'Chacun tire une carte : la plus forte prend le bouton (le donneur). Ses voisins de gauche paient les blindes.',
+    }), d => {
+        Object.assign(PO, { stacks: Array(PO.n).fill(PO.start), hand: 0, level: 0, over: false, winner: -1, history: [], out: [], placeOut: [], seen: [], dealer: d });
+        PO.styles = [...Array(PO.n).keys()].map(p => (p ? ['normal', 'prudent', 'agressif'][(p - 1 + (PO.styleShift || 0)) % 3] : 'normal'));
+        poNewHand0();
+    });
+}
+function poNewHand0() {
+    PO.gen++;
+    const seed = TEST && TEST.seed !== undefined ? TEST.seed * 1000 + (PO.deals = (PO.deals || 0) + 1) : undefined;
+    const lv = PO.level;
+    poNewHand(seed);
+    const S = PO.S;
+    PO.log = [`Donne ${PO.hand}${PO.level !== lv && PO.hand > 1 ? ` : les blindes montent à ${S.sb}/${S.bb}` : ''}. Petite blinde ${S.sbp === 0 ? 'toi' : poName(S.sbp)} (${S.sb}), grosse blinde ${S.bbp === 0 ? 'toi' : poName(S.bbp)} (${S.bb}).`];
+    poSave(); poRender(); poMsg(PO.log[0]);
+    if (S.done) { poEndHand(); return; }
+    setTimeout(poContinue, TEST && !TEST.realtime ? 0 : 700);
+}
+
+// --- Le joueur ---
+function poHuman(a, to) {
+    if (!poCanAct()) return;
+    const r = poAct(0, a, to);
+    if (!r.ok) return;
+    if (TEST && TEST.check) TEST.check(PO, r);
+    poAfter(r);
+}
+function poHint() {
+    if (!poCanAct()) return;
+    const d = poAiDecide(0), ev = PO.lastEv, pc = x => Math.round(100 * x) + ' %';
+    if (ev.pre) {
+        const what = d.a === 'fold' ? 'Couche-toi' : d.a === 'check' ? 'Dis « parole »' : d.a === 'call' ? `Suis (${ev.toCall})` : d.a === 'allin' ? 'Fais tapis' : `${PO.S.curBet > PO.S.bb ? 'Relance' : 'Relance'} : ${d.to}`;
+        hintBox(`<p>💡 ${what}.</p><p>Avant le flop, on juge sa main de départ (la « formule de Chen ») : la tienne vaut <b>${ev.chen}</b> sur 20. ` +
+            `Une paire d'As vaut 20, As-Roi de même couleur 12, une petite paire 5 à 7, des petites cartes dépareillées 0 ou moins.</p><p>Plus il reste de joueurs à parler après toi, plus il faut une bonne main ; face à une relance aussi.</p>`);
+        return;
+    }
+    const what = d.a === 'fold' ? 'Couche-toi' : d.a === 'check' ? 'Dis « parole »' : d.a === 'call' ? `Suis (${ev.toCall})` : `${PO.S.curBet ? 'Relance' : 'Mise'} : ${d.to}`;
+    hintBox(`<p>💡 ${what}.</p><p>Tes chances de gagner ce pot, dans des donnes imaginées (les cartes cachées et la suite tirées au hasard ; un adversaire qui a relancé avant le flop a plutôt une bonne main) : <b>${pc(ev.e)}</b> — contre ${poInHand().length - 1} adversaire${poInHand().length > 2 ? 's' : ''}, la part « normale » serait ${pc(ev.fair)}.</p>` +
+        (ev.toCall ? `<p>Pour suivre, tu mets ${ev.toCall} pour un pot de ${ev.pot + ev.toCall} : il faut gagner au moins <b>${pc(ev.odds)}</b> des fois pour que ça vaille le coup (la « cote du pot »).</p>` : '') +
+        (d.bluff ? '<p>Ici, une petite mise de bluff peut faire coucher l\'adversaire.</p>' : ''));
+}
+
+// --- Démarrage, menu, règles ---
+function poStart(opts) {
+    PO.active = true;
+    $('poker').hidden = false;
+    PO.errs = [];
+    const sv = opts.resume ? loadJSON('poker_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(PO, sv, { busy: false, aiRunning: false, raising: false, log: ['Partie reprise.'] });
+        poRender();
+        if (PO.S.done) { if (PO.over) poShowFinal(); else { poMsg('Partie reprise.'); poRender(); } return; }
+        setTimeout(poContinue, 400);
+        return;
+    }
+    PO.n = Math.max(2, Math.min(6, (opts.nai || 3) + 1));
+    PO.struct = opts.struct === 'limit' ? 'limit' : 'nl';
+    PO.blindsUp = opts.blinds !== 'fixe';
+    PO.start = 1000;
+    poNewPartie();
+}
+async function poMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="mains">🃏 Les mains<small>De la plus forte à la plus faible</small></button>
+        <button data-v="sheet">📋 Les donnes<small>Ce que chacun a gagné ou perdu</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes gagnées, parties</small></button>
+        <button data-v="newp">🔁 Recommencer<small>Tout le monde repart à ${PO.start} jetons</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'mains') modal(`<h3>Les mains</h3>${poHandsTable()}`, [{ label: 'Fermer', value: 1 }], 2);
+    else if (v === 'sheet') {
+        const rows = PO.history.slice(-30).map(h => `<tr><td>${h.hand}</td>${h.delta.map(x => `<td>${x > 0 ? '+' + x : x || ''}</td>`).join('')}<td style="text-align:left"><small>${h.fold ? 'sans abattage' : h.best || ''}</small></td></tr>`).join('');
+        modal(`<h3>Les donnes</h3><table class="sheet pores"><tr><th>#</th>${[...Array(PO.n).keys()].map(p => `<th>${p ? 'O' + p : 'Toi'}</th>`).join('')}<th></th></tr>${rows}<tr><td></td>${PO.stacks.map(x => `<td><b>${x}</b></td>`).join('')}<td></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = poStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Poker</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Donnes jouées</td><td>${s.donnes}</td><td></td></tr><tr><td>Donnes gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.donnes)}</td></tr>
+            <tr><td>Le plus gros pot</td><td>${s.maxPot}</td><td></td></tr><tr><td>Ta plus belle main</td><td colspan="2">${s.best ? poHandName(s.best) : '–'}</td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td></td></tr><tr><td>… finies avec tous les jetons</td><td>${s.premier}</td><td>${pc(s.premier, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : tout le monde repart à ' + PO.start + ' jetons ?')) poNewPartie(); }
+    else if (v === 'home') { poSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function poHandsTable() {
+    const L = [['Quinte flush royale', 'royal flush', 'A R D V 10 de la même couleur'], ['Quinte flush', 'straight flush', '5 cartes qui se suivent, de la même couleur'], ['Carré', 'four of a kind', '4 cartes de même valeur'],
+        ['Full', 'full house', 'un brelan et une paire'], ['Couleur', 'flush', '5 cartes de la même couleur'], ['Quinte (suite)', 'straight', '5 cartes qui se suivent (l\'As en haut ou en bas : A-2-3-4-5)'],
+        ['Brelan', 'three of a kind', '3 cartes de même valeur'], ['Deux paires', 'two pair', ''], ['Paire', 'pair', ''], ['Carte haute', 'high card', 'rien : la plus haute carte']];
+    return `<table class="sheet pores"><tr><th style="text-align:left">Main</th><th style="text-align:left">Exemple, explication</th></tr>${L.map(x => `<tr><td style="text-align:left"><b>${x[0]}</b><br><small>« ${x[1]} »</small></td><td style="text-align:left"><small>${x[2]}</small></td></tr>`).join('')}</table>` +
+        '<p><small>À égalité de main, ce sont les cartes qui départagent (la paire la plus haute, puis les autres cartes). Si tout est pareil, on partage le pot.</small></p>';
+}
+function poRulesHTML() {
+    const lim = PO.struct === 'limit';
+    return `<h3>Règles : Poker (Texas Hold'em)</h3>${originHTML('poker')}
+    <h4>But</h4><p>Gagner les jetons des autres. Toi contre ${PO.n - 1} ordinateur${PO.n > 2 ? 's' : ''}, ${PO.start} jetons chacun. La partie finit quand tu n'as plus de jetons, ou quand tu les as tous. On joue avec des jetons seulement, pour le plaisir.</p>
+    <h4>Une donne</h4><ul><li>Le <b>bouton</b> (« D », le donneur) tourne d'un joueur à chaque donne. Ses deux voisins de gauche paient les <b>blindes</b> : la petite (PB) et la grosse (GB)${PO.blindsUp ? ` ; elles <b>montent</b> toutes les ${PO_PER_LEVEL} donnes, comme en tournoi` : ''}. À deux, le bouton paie la petite blinde.</li>
+        <li>Chacun reçoit <b>2 cartes cachées</b>. Puis viennent les cartes communes, que tout le monde peut utiliser : le <b>flop</b> (3 cartes), le <b>turn</b> (une 4e), la <b>river</b> (une 5e).</li>
+        <li>Il y a un tour de mise avant le flop (on commence à gauche de la grosse blinde), puis un après chaque nouvelle carte (on commence à gauche du bouton).</li></ul>
+    <h4>Les mises</h4><ul><li>À son tour : <b>se coucher</b> (abandonner la donne et ce qu'on a mis), <b>parole</b> (« check » : ne rien miser, si personne n'a misé), <b>suivre</b> (« call » : mettre autant que la plus grosse mise), <b>miser</b> ou <b>relancer</b> (« bet », « raise »).</li>
+        <li>${lim ? 'En <b>limit</b>, les mises sont fixes : une grosse blinde avant le flop et au flop, deux au turn et à la river ; 4 mises au plus par tour (sauf à deux).' : 'En <b>no limit</b>, on mise au moins la grosse blinde, et une relance est au moins aussi grosse que la mise ou la relance d\'avant. On peut miser tous ses jetons à tout moment : c\'est le <b>tapis</b> (« all-in »).'}</li>
+        <li>Un tapis trop petit pour une vraie relance ne permet pas à ceux qui ont déjà parlé de relancer encore : ils suivent ou se couchent.</li>
+        <li>Celui qui est à tapis ne peut gagner que ce que chaque autre joueur a pu mettre face à lui : le reste forme un <b>pot séparé</b>, entre les autres.</li></ul>
+    <h4>L'abattage</h4><p>Si tout le monde se couche, le dernier gagne le pot sans montrer ses cartes. Sinon, après la river, chacun montre : la meilleure main de <b>5 cartes</b>, parmi ses 2 cartes et les 5 communes, gagne. À égalité, on partage (le jeton qui reste va au premier gagnant à gauche du bouton).</p>
+    <h4>Les mains, de la plus forte à la plus faible</h4>${poHandsTable()}
+    <h4>Sur cet écran</h4><ul><li>« Miser… » ou « Relancer… » propose les montants : le minimum, la moitié du pot, le pot, le tapis.</li><li>À l'abattage, les cartes de la meilleure main sont surlignées.</li><li>💡 donne tes chances de gagner le pot et la « cote du pot » (ce qu'il faut gagner pour que suivre vaille le coup).</li>
+        <li>Les Ordis ont chacun leur tempérament : prudent, équilibré, agressif.</li></ul>
+    <h4>Conseils</h4><ul><li>Ne joue pas toutes les mains : les paires, les As et les grosses cartes valent le coup ; les petites cartes dépareillées, non.</li><li>Suis quand tes chances dépassent la cote du pot ; sinon, couche-toi sans regret.</li><li>Une grosse relance d'un joueur prudent annonce souvent une très bonne main.</li></ul>`;
+}
+$('po-acts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.po;
+    if (k === 'fold' || k === 'check' || k === 'call') poHuman(k);
+    else if (k === 'raise') { PO.raising = true; poRender(); }
+    else if (k === 'back') { PO.raising = false; poRender(); }
+    else if (k && k.startsWith('to')) { const to = +k.slice(2), o = poOptions(0); poHuman(to >= o.allinTo ? 'allin' : 'raise', to); }
+    else if (k === 'next') poNewHand0();
+    else if (k === 'final') poShowFinal(); });
+$('po-hint').addEventListener('click', poHint);
+$('po-rules').addEventListener('click', () => showHelp(poRulesHTML()));
+$('po-menu').addEventListener('click', poMenu);
+window.addEventListener('resize', () => { if (PO.active) poRender(); });
+document.addEventListener('visibilitychange', () => { if (PO.active) poSave(); });
+window.poker = { PO, poAct, poOptions, poAiDecide, poRender, poNewHand, poBest, poEval5, poPots };
+// Poker (Texas Hold'em) : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'poker',
+    pays: 'États-Unis',
+    nom: 'Poker',
+    nomOrigine: 'Texas Hold\'em',
+    famille: 'bluff',
+    sous: '2 à 6 joueurs',
+    desc: 'Le Texas Hold\'em, avec des jetons : 2 cartes cachées, 5 cartes communes, des blindes et 4 tours de mise ; se coucher, suivre, relancer, ou faire tapis. La meilleure main de 5 cartes gagne.',
+    origine: `Le poker est né aux États-Unis au début du XIXe siècle, sur le Mississippi ; le Texas Hold'em vient de Robstown, au Texas, vers 1900, et il est devenu le poker le plus joué au monde après les championnats de Las Vegas (à partir de 1970). Règles de Pagat (les mises, les pots séparés, l'abattage) et des règles de salle (« Robert's Rules of Poker »).`,
+    actif: () => PO.active,
+    enregistrer: () => poSave(),
+    partie: () => { const s = loadJSON('poker_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le Poker · donne ${s.hand} · ${s.stacks[0]} jetons`,
+    enregistree: s => `Poker enregistré : donne ${s.hand}, tu as <b>${s.stacks[0]}</b> jetons.`,
+    reprendre: () => poStart({ resume: true }),
+    ordis: o => o.poN,
+    reglages: [{
+        lignes: [
+            { titre: 'Poker : adversaires', cle: 'poN', choix: [[1, '1 ordi (face à face)'], [2, '2 ordis'], [3, '3 ordis'], [4, '4 ordis'], [5, '5 ordis']], defaut: 3 },
+            TON_NOM,
+            { titre: 'Les mises', cle: 'poStruct', choix: [['nl', 'No limit (sans limite, tapis permis)'], ['limit', 'Limit (mises fixes)']], defaut: 'nl' },
+            { titre: 'Les blindes', cle: 'poBlinds', choix: [['tournoi', 'Elles montent toutes les 10 donnes (tournoi)'], ['fixe', 'Fixes (10 et 20)']], defaut: 'tournoi' },
+            TIRAGE,
+            VITESSE,
+        ],
+        texte: o => `Texas Hold'em contre ${o.poN} ordinateur${o.poN > 1 ? 's' : ''}, 1 000 jetons chacun (pour le plaisir). 2 cartes cachées, 5 communes ; blindes ${o.poBlinds === 'fixe' ? 'fixes, 10 et 20' : 'de 10 et 20, qui montent toutes les 10 donnes'} ; ` +
+            `${o.poStruct === 'limit' ? 'mises fixes' : 'mises sans limite, tapis permis'}. La meilleure main de 5 cartes gagne le pot.` +
+            (() => { const s = poStats(); return s.donnes ? `<br><b>Tes résultats</b> : ${s.gagnees} donnes gagnées sur ${s.donnes}${s.parties ? `, ${s.premier} parties finies avec tous les jetons sur ${s.parties}` : ''}` : ''; })(),
+    }],
+    lancer: o => poStart({ nai: o.poN, struct: o.poStruct, blinds: o.poBlinds }),
+    regles: o => avecTemp(PO, { n: o.poN + 1, struct: o.poStruct, blindsUp: o.poBlinds !== 'fixe' }, poRulesHTML),
+    test: T => poStart({ nai: T.n || 3, struct: T.struct || 'nl', blinds: T.blinds || 'tournoi' }),
 });
 // =====================================================================
 // TRUC (Catalogne, Roussillon) — règles de Pagat (pagat.com/put/truc.html). Le Truco argentin (dossier truco) s'appuie sur ce moteur (TC.v = 'arg').
