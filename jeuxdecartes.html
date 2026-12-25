@@ -2792,6 +2792,44 @@
     #pr-hand .card.no { filter: brightness(0.7); }
     .sheet.prres td, .sheet.prres th { text-align: center; } .sheet.prres td:nth-child(2) { text-align: left; }
     @media (min-width: 700px) and (min-height: 760px) { #president { --cw: 60px; } }
+    /* ===================== NAIN JAUNE ===================== */
+    #nainjaune { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #nainjaune[hidden] { display: none; }
+    #nj-stats { height: 46px; align-items: center; overflow: hidden; align-content: center; }
+    #nj-stats .chip { font-size: 12px; padding: 2px 7px; }
+    #nj-opps { display: grid; gap: 4px; padding: 5px 8px 0; flex-shrink: 0; }
+    #nj-opps .ropp { height: 38px; box-sizing: border-box; padding: 2px 4px; font-size: 11.5px; line-height: 1.3; overflow: hidden; white-space: nowrap; }
+    #nj-opps .ropp.dern { box-shadow: 0 0 0 2px #4fc3f7; }
+    #nj-opps .turn .njj { color: #6b4300; }
+    .njj { color: #ffd54f; font-weight: 800; } .njj::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 3px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3b0, #f4b400 60%, #9a6b00); }
+    /* le plateau : cinq cases dans une boîte en bois */
+    #nj-board { display: flex; gap: 5px; align-items: stretch; justify-content: center; margin: 6px 8px 0; padding: 6px; border-radius: 12px; flex-shrink: 0; background: linear-gradient(#a8713a, #7d4e22); box-shadow: inset 0 0 0 2px #5a3614, 0 2px 6px rgba(0,0,0,.4); }
+    .njcase { flex: 1 1 0; max-width: 96px; height: 78px; border-radius: 8px; background: #f7ecd2; color: #222; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 4px 2px 3px; box-sizing: border-box; box-shadow: inset 0 2px 5px rgba(0,0,0,.35); font-weight: 800; position: relative; }
+    .njcase.nain { flex: 1.35 1 0; max-width: 120px; background: #ffe27a; }
+    .njcase .njc { font-size: 16px; line-height: 1; } .njcase .njc.red { color: #c62828; } .njcase .njc .su { width: .9em; height: .9em; }
+    .njcase .njfig { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; } .njcase .njfig svg { height: 38px; width: auto; } .njcase:not(.nain) .njfig svg { height: 30px; }
+    .njcase .njn { font-size: 15px; line-height: 1; color: #7a4b00; } .njcase .njn.zero { color: #b9a67d; }
+    .njcase.mienne { outline: 3px solid #4fc3f7; } .njcase.vide .njfig, .njcase.tombee .njfig, .njcase.tombee .njc { opacity: .35; }
+    .njcase.gagne { animation: njgagne .9s ease-out; } @keyframes njgagne { 0% { transform: scale(1); } 35% { transform: scale(1.14); box-shadow: 0 0 0 4px #ffd54f; } 100% { transform: scale(1); } }
+    /* la suite posée au milieu */
+    #nj-pile { flex: 1; min-height: 88px; display: flex; align-items: center; justify-content: center; padding: 4px 8px; position: relative; overflow: hidden; }
+    #nj-pile .card { flex-shrink: 0; } #nj-pile .card:not(:first-child) { margin-left: -24px; } #nj-pile .card.der { box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,.5); }
+    .njneed { margin-left: 12px; text-align: center; font-size: 12.5px; line-height: 1.25; min-width: 74px; } .njneed b { display: block; font-size: 24px; color: #ffd54f; }
+    #nj-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; box-sizing: border-box; }
+    #nj-msg.err { color: #ffe082; }
+    #nj-acts { display: flex; justify-content: center; gap: 6px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; }
+    #nj-acts .act { padding: 4px 8px; font-size: 13px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; white-space: nowrap; }
+    #nj-acts .act small { display: block; font-size: 10.5px; font-weight: 400; opacity: .85; }
+    #nj-acts .act.prend { background: #ffd54f; color: #222; }
+    #nj-me { display: block; width: max-content; min-height: 19px; max-width: 96%; margin: 4px auto 0; text-align: center; }
+    #nj-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 32px); }
+    #nj-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #nj-hand .card.sel { transform: translateY(-16px); outline: 3px solid #ffd54f; outline-offset: -1px; }
+    #nj-hand .card.no { filter: brightness(0.62); }
+    #nainjaune .card.belle { background-color: #ffe99a; }
+    .njres td, .njres th { text-align: center; } .njres td:first-child, .njres th:first-child { text-align: left; }
+    .njmini { white-space: nowrap; font-weight: 700; } .njmini.r { color: #c62828; }
+    .njexp { font-size: 13px; }
     /* ===================== SCOPA ===================== */
     #scopa { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 64px; --ch: 93px; }
     @media (min-width: 700px) and (min-height: 600px) { #scopa { --cw: 84px; --ch: 122px; } }
@@ -3818,6 +3856,22 @@
     <span id="pr-me" class="pname t0"></span>
     <div id="pr-hand"></div>
 </div>
+<div id="nainjaune" hidden>
+    <header>
+        <button class="top-btn" id="nj-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Nain jaune</span>
+        <div id="nj-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="nj-hint" title="Indice">💡</button>
+        <button class="top-btn" id="nj-rules" title="Règles">?</button>
+    </header>
+    <div id="nj-opps"></div>
+    <div id="nj-board"></div>
+    <div id="nj-pile"></div>
+    <div id="nj-msg"></div>
+    <div id="nj-acts"></div>
+    <span id="nj-me" class="pname t0"></span>
+    <div id="nj-hand"></div>
+</div>
 <div id="scopa" hidden>
     <header>
         <button class="top-btn" id="scopa-menu" title="Menu : feuille de marque, statistiques, cartes, écran de départ">☰</button>
@@ -3939,7 +3993,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.30';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.31';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -13840,7 +13894,7 @@ function jaTag(d, c) {
 // 5 pour le dernier pli : 157. Tous les plis (« Match ») : +100. Les « Wys » (annonces) au premier pli, le « Stöck » (König et Ober d'atout) 20.
 // =====================================================================
 const JA = {
-    active: false, S: null, fore: 0, scores: [0, 0], wys: 'petits', compte: 'p', target: 2500, fr: false, history: [], over: false, manche: 0,
+    active: false, S: null, fore: 0, scores: [0, 0], wys: 'petits', compte: 'p', target: 2500, fr: false, zuruck: false, history: [], over: false, manche: 0,
     winner: -1, busy: false, aiRunning: false, gen: 0, sel: [], log: [], errs: [], result: null,
 };
 const JA_NOM = { E: 'glands', R: 'roses', S: 'écussons', L: 'grelots' };
@@ -13930,14 +13984,17 @@ function jaNewDeal(seed, first) {
     };
     JA.sel = []; JA.result = null;
 }
+const jaCanPush = S => !S.pushed || (JA.zuruck && !S.back);
 // le choix : une couleur, 'OB', 'UN', ou 'push' (schieben : le partenaire doit choisir)
 function jaChoose(p, k) {
     const S = JA.S;
     if (!S || S.phase !== 'choix' || S.chooser !== p) return { ok: false };
     if (k === 'push') {
-        if (S.pushed) return { ok: false };
+        if (!jaCanPush(S)) return { ok: false };
+        const back = S.pushed;                                                 // (réglage « zurückschieben ») le partenaire repousse : le premier doit choisir
+        if (back) S.back = true;
         S.pushed = true; S.chooser = jaPartner(p);
-        return { ok: true, p, push: true };
+        return { ok: true, p, push: true, back };
     }
     if (!JA_KS.includes(k)) return { ok: false };
     S.k = k; S.mult = jaMult(k); S.phase = 'play'; S.turn = JA.fore;
@@ -14050,7 +14107,7 @@ function jaEndDeal() {
     if (S.stock) tot[jaTeam(S.stock.p)] += S.stock.pts;
     const w = S.claim !== undefined ? S.claim : JA.scores[0] >= JA.target ? 0 : JA.scores[1] >= JA.target ? 1 : -1;
     JA.over = w >= 0; JA.winner = w;
-    JA.result = { k: S.k, mult: S.mult, chooser: S.chooser, pushed: S.pushed, tp: S.tp.slice(), pts, tot, wys: S.wys, ann: S.ann, stock: S.stock, match: S.match, claim: S.claim, nTr: S.nTr, tricks: S.tricks.slice(), init: S.init };
+    JA.result = { k: S.k, mult: S.mult, chooser: S.chooser, pushed: S.pushed, back: S.back, tp: S.tp.slice(), pts, tot, wys: S.wys, ann: S.ann, stock: S.stock, match: S.match, claim: S.claim, nTr: S.nTr, tricks: S.tricks.slice(), init: S.init };
     JA.history.push({ manche: JA.manche, k: S.k, mult: S.mult, chooser: S.chooser, tp: S.tp.slice(), tot });
     JA.gen++;
     if (!(TEST && TEST.jaBots)) jaStat(st => {
@@ -14183,19 +14240,19 @@ function jaSimContracts(p, K, rnd = Math.random) {
 }
 function jaAiChoose(p) {
     const S = JA.S;
-    if (TEST && TEST.jaRandom && TEST.jaRandom[p]) { const A = JA_KS.concat(S.pushed ? [] : ['push']); return A[Math.floor(Math.random() * A.length)]; }
+    if (TEST && TEST.jaRandom && TEST.jaRandom[p]) { const A = JA_KS.concat(jaCanPush(S) ? ['push'] : []); return A[Math.floor(Math.random() * A.length)]; }
     const K = TEST && TEST.jaBidMC !== undefined ? TEST.jaBidMC : 40, ev = jaSimContracts(p, K);
     let best = 'E';
     for (const k of JA_KS) if (ev[k] > ev[best]) best = k;
     JA.lastEv = { ev, best };
     const th = (TEST && TEST.jaTH ? TEST.jaTH[jaTeam(p)] : JA_TH.push) * (JA.compte === 'u' ? 0.45 : 1);
-    return !S.pushed && ev[best] < th ? 'push' : best;
+    return jaCanPush(S) && ev[best] < (S.pushed ? 0 : th) ? 'push' : best;
 }
 
 // ================= Enregistrement, statistiques =================
 function jaStats() { return Object.assign({ donnes: 0, gagnees: 0, choix: 0, choixGagnes: 0, matchs: 0, parties: 0, partiesGagnees: 0 }, loadJSON('jass_stats', {})); }
 function jaStat(fn) { const s = jaStats(); fn(s); if (!(TEST && !TEST.jaSave)) saveJSON('jass_stats', s); }
-const JA_SAVE = ['S', 'fore', 'scores', 'wys', 'compte', 'target', 'fr', 'history', 'over', 'manche', 'winner', 'result'];
+const JA_SAVE = ['S', 'fore', 'scores', 'wys', 'compte', 'target', 'fr', 'zuruck', 'history', 'over', 'manche', 'winner', 'result'];
 function jaSave() {
     if (TEST && !TEST.jaSave) return;
     const o = {}; for (const k of JA_SAVE) o[k] = JA[k];
@@ -14227,7 +14284,8 @@ const jaCanAct = () => JA.active && !JA.busy && JA.S && jaActor() === 0 && jaIsH
 
 function jaBox(p) {
     const S = JA.S;
-    const tag = S.k ? (p === S.chooser ? `<span class="jatag2">a choisi</span>` : S.pushed && p === JA.fore ? '<span class="jatag2">a poussé</span>' : '') : S.pushed && p === JA.fore ? '<span class="jabub">« geschoben »</span>' : '';
+    const tag = S.k ? (p === S.chooser ? `<span class="jatag2">a choisi</span>` : S.pushed && p === JA.fore ? '<span class="jatag2">a poussé</span>' : S.back && p === jaPartner(JA.fore) ? '<span class="jatag2">a repoussé</span>' : '')
+        : S.back && p === jaPartner(JA.fore) ? '<span class="jabub">« zurück »</span>' : S.pushed && p === JA.fore ? '<span class="jabub">« geschoben »</span>' : '';
     const wy = S.ann[p] && S.nTr === 0 ? `<br><span class="jabub">Wys ${jaMeldSum(S.ann[p])} !</span>` : '';
     return `<div class="ropp${jaActor() === p ? ' turn' : ''}"><b>${jaName(p)}</b>${p === 2 ? ' <small>(partenaire)</small>' : ''}${JA.fore === p ? '<br><small>premier</small>' : jaDealer() === p ? '<br><small>donneur</small>' : ''}` +
         `${tag ? '<br>' + tag : ''}${wy || (S.k ? `<br>${jaPl(S.tricks[p], 'pli')}` : '')}</div>`;
@@ -14238,7 +14296,7 @@ function jaRender() {
     $('ja-stats').innerHTML = `<span class="chip">Vous ${end ? JA.scores[0] : jaLive(0)} – ${end ? JA.scores[1] : jaLive(1)} Eux</span><span class="chip">en ${JA.target}</span><span class="chip">donne ${JA.manche}</span>`;
     $('ja-top').innerHTML = jaBox(2); $('ja-left').innerHTML = jaBox(1); $('ja-right').innerHTML = jaBox(3);
     $('ja-info').innerHTML = (S.k ? `${jaTr(S.k) ? 'Atout ' : ''}<b class="big">${jaKHTML(S.k)}</b>${JA.compte === 'u' ? '' : ` · tout compte <b>×${S.mult}</b>`}<br><small>Les plis : vous <b>${S.tp[0]}</b> – <b>${S.tp[1]}</b> eux (157 en tout)</small>`
-        : `<b>Le choix de l'atout</b><br><small>${S.chooser === 0 ? (S.pushed ? 'Ton partenaire a poussé : tu dois choisir.' : 'Tu es le premier : choisis, ou pousse vers ton partenaire.') : jaName(S.chooser) + ' réfléchit…'}</small>`) + ' ' + infoBtn('ja-ib');
+        : `<b>Le choix de l'atout</b><br><small>${S.chooser === 0 ? (S.back ? 'Ton partenaire a repoussé : tu dois choisir.' : S.pushed ? `Ton partenaire a poussé : ${jaCanPush(S) ? 'choisis, ou repousse.' : 'tu dois choisir.'}` : 'Tu es le premier : choisis, ou pousse vers ton partenaire.') : jaName(S.chooser) + ' réfléchit…'}</small>`) + ' ' + infoBtn('ja-ib');
     // le centre : le choix, ou le pli
     const cen = $('ja-center');
     cen.innerHTML = '';
@@ -14247,8 +14305,8 @@ function jaRender() {
             const m = k => (JA.compte === 'u' ? '' : ` ×${jaMult(k)}`), n = s => H0.filter(c => c.s === s).length;
             cen.innerHTML = `<div id="ja-choix">${JA_SUITS.map(s => `<button data-k="${s}">${jaIcon(s)} ${jaSn(s)}<small>${jaPl(n(s), 'carte')}${m(s)}</small></button>`).join('')}` +
                 `<button data-k="OB">⬇ Obenabe<small>As en tête${m('OB')}</small></button><button data-k="UN">⬆ Undenufe<small>6 en tête${m('UN')}</small></button>` +
-                (S.pushed ? '' : '<button class="push" data-k="push">Schieben — je pousse au partenaire</button>') + '</div>';
-        } else cen.innerHTML = `<div class="jawait">${S.pushed ? `${JA.fore === 0 ? 'Tu as' : jaName(JA.fore) + ' a'} poussé<br>` : ''}<b>${jaName(S.chooser)}</b><br>choisit l'atout…</div>`;
+                (jaCanPush(S) ? `<button class="push" data-k="push">${S.pushed ? 'Zurückschieben — je repousse' : 'Schieben — je pousse au partenaire'}</button>` : '') + '</div>';
+        } else cen.innerHTML = `<div class="jawait">${S.back ? 'Repoussé !<br>' : S.pushed ? `${JA.fore === 0 ? 'Tu as' : jaName(JA.fore) + ' a'} poussé<br>` : ''}<b>${jaName(S.chooser)}</b><br>choisit l'atout…</div>`;
     } else {
         const tr = document.createElement('div'); tr.id = 'ja-trick';
         const show = S.trick.length ? S.trick : (S.last || []), done = !S.trick.length && S.last;
@@ -14310,7 +14368,7 @@ function jaAfter(r) {
     JA.sel = [];
     const S = JA.S, t = r.p === 0;
     let pause = 0;
-    if (r.push) { jaLog(`${t ? 'Tu pousses' : jaName(r.p) + ' pousse'} (« geschoben ») : ${S.chooser === 0 ? 'à toi' : 'à ' + jaName(S.chooser)} de choisir.`); pause = 500; }
+    if (r.push) { jaLog(`${t ? (r.back ? 'Tu repousses' : 'Tu pousses') : jaName(r.p) + (r.back ? ' repousse' : ' pousse')} (« ${r.back ? 'zurückgeschoben' : 'geschoben'} ») : ${S.chooser === 0 ? 'à toi' : 'à ' + jaName(S.chooser)} de choisir.`); pause = 500; }
     else if (r.k) { jaLog(`${t ? 'Tu choisis' : jaName(r.p) + ' choisit'} <b>${jaKtxt(r.k)}</b>${JA.compte === 'u' ? '' : ` : tout compte ×${S.mult}`}. ${JA.fore === 0 ? 'Tu entames' : jaName(JA.fore) + ' entame'}.`); pause = 700; }
     else {
         let m = `${jaSubj(r.p)} joue${t ? 's' : ''} ${jaCn(r.c)}.`;
@@ -14339,7 +14397,7 @@ function jaContinue() {
 function jaPrompt() {
     const S = JA.S;
     let q;
-    if (S.phase === 'choix') q = S.pushed ? 'Ton partenaire a poussé : tu dois choisir l\'atout, Obenabe ou Undenufe.' : 'Choisis l\'atout, Obenabe ou Undenufe ; ou « Schieben » : ton partenaire choisira. Dans tous les cas, tu entames.';
+    if (S.phase === 'choix') q = S.back ? 'Ton partenaire a repoussé : cette fois, tu dois choisir.' : S.pushed ? (jaCanPush(S) ? 'Ton partenaire a poussé : choisis, ou repousse (« zurückschieben ») : il devra choisir.' : 'Ton partenaire a poussé : tu dois choisir l\'atout, Obenabe ou Undenufe.') : 'Choisis l\'atout, Obenabe ou Undenufe ; ou « Schieben » : ton partenaire choisira. Dans tous les cas, tu entames.';
     else {
         q = S.trick.length ? jaRuleTxt(S, 0) : 'À toi d\'entamer.';
         if (S.nTr === 0) { const L = jaMelds(S.init[0]); if (L.length) q += ` Tu peux annoncer : ${L.map(jaMeldTxt).join(', ')}.`; }
@@ -14380,7 +14438,7 @@ function jaShowResult() {
     const w = R.tot[0] === R.tot[1] ? -1 : R.tot[0] > R.tot[1] ? 0 : 1, M = R.mult > 1 ? ` × ${R.mult}` : '';
     const head = R.claim !== undefined ? (R.claim === 0 ? `Vous atteignez ${JA.target} !` : `Ils atteignent ${JA.target}`) : w < 0 ? 'Donne à égalité' : `${w === 0 ? 'Vous gagnez' : 'Ils gagnent'} la donne`;
     const cel = (f, k) => { const x = f(k); return `<td>${x || ''}</td>`; }, line = (n, f) => `<tr><td>${n}</td>${cel(f, 0)}${cel(f, 1)}</tr>`;
-    const body = `<p>${jaUp(jaKtxt(R.k))}, choisi par ${R.chooser === 0 ? 'toi' : jaName(R.chooser)}${R.pushed ? ' (poussé par son partenaire)' : ''}.</p>` +
+    const body = `<p>${jaUp(jaKtxt(R.k))}, choisi par ${R.chooser === 0 ? 'toi' : jaName(R.chooser)}${R.back ? ' (après « zurückschieben »)' : R.pushed ? ' (poussé par son partenaire)' : ''}.</p>` +
         `<table class="sheet jares"><tr><th></th><th>Vous</th><th>Eux</th></tr>${line('Les plis' + (M ? `<br><small>points${M}</small>` : ''), k => { const c = R.tp[k] - (R.match === k ? 100 : 0); return M && c ? `${c}${M} = ${c * R.mult}` : c; })}` +
         (R.match !== undefined ? line('Match (tous les plis)', k => (R.match === k ? 100 * R.mult : 0)) : '') +
         (R.wys ? line('Wys', k => (R.wys.team === k ? R.wys.pts : 0)) : '') + (R.stock ? line('Stöck', k => (jaTeam(R.stock.p) === k ? R.stock.pts : 0)) : '') +
@@ -14444,7 +14502,7 @@ function jaHint() {
     const S = JA.S;
     if (S.phase === 'choix') {
         const a = jaAiChoose(0), ev = JA.lastEv.ev, sg = x => (x >= 0 ? '+' : '−') + Math.abs(Math.round(x));
-        hintBox(`<p>💡 ${a === 'push' ? 'Pousse (« schieben ») : laisse ton partenaire choisir' : 'Choisis ' + jaKtxt(a)}.</p><p>Dans 40 donnes imaginées (les autres mains tirées au hasard), ce que rapporte en moyenne chaque choix (vos points moins les leurs, multipliés) :</p>` +
+        hintBox(`<p>💡 ${a === 'push' ? (S.pushed ? 'Repousse (« zurückschieben ») : ton partenaire devra choisir' : 'Pousse (« schieben ») : laisse ton partenaire choisir') : 'Choisis ' + jaKtxt(a)}.</p><p>Dans 40 donnes imaginées (les autres mains tirées au hasard), ce que rapporte en moyenne chaque choix (vos points moins les leurs, multipliés) :</p>` +
             `<table class="sheet">${JA_KS.map(k => `<tr><td style="text-align:left">${jaKHTML(k)}</td><td>${sg(ev[k])}</td></tr>`).join('')}</table>` +
             (a === 'push' ? '<p>Aucun choix ne rapporte assez : ton partenaire a peut-être mieux.</p>' : ''));
         return;
@@ -14471,6 +14529,7 @@ function jaStart(opts) {
     JA.compte = JA_MULTS[opts.compte] ? opts.compte : 'p';
     JA.target = opts.target || 2500;
     JA.fr = !!opts.fr;
+    JA.zuruck = !!opts.zuruck;
     jaNewPartie();
 }
 async function jaMenu() {
@@ -14520,7 +14579,7 @@ function jaRulesHTML() {
         <li>Le dernier pli : 5 de plus. En tout : 157. Une équipe qui fait les 9 plis (« <b>Match</b> ») : 100 de plus.</li></ul>
     <h4>Choisir l'atout</h4><ul>
         <li>À la première donne, le joueur qui a le 7 de grelots commence ; ensuite, chacun son tour, vers la droite (on tourne dans le sens inverse des aiguilles d'une montre).</li>
-        <li>Le premier joueur choisit un contrat, ou il pousse (« <b>schieben</b> », qui donne son nom au jeu) : son partenaire doit alors choisir. Le premier joueur entame dans tous les cas.</li>
+        <li>Le premier joueur choisit un contrat, ou il pousse (« <b>schieben</b> », qui donne son nom au jeu) : ${JA.zuruck ? 'son partenaire choisit, ou il repousse (« <b>zurückschieben</b> », option choisie), et le premier joueur doit alors choisir' : 'son partenaire doit alors choisir'}. Le premier joueur entame dans tous les cas.</li>
         ${u ? '<li>Tous les contrats comptent simple.</li>' : `<li>Tout ce qui se marque dans la donne est multiplié : ${jaSn('E')} et ${jaSn('R')} <b>×${m.E}</b>, ${jaSn('S')} et ${jaSn('L')} <b>×${m.S}</b>, Obenabe (« du haut vers le bas ») <b>×${m.OB}</b>, Undenufe (« du bas vers le haut ») <b>×${m.UN}</b>.</li>`}</ul>
     <h4>Jouer</h4><ul>
         <li>Il faut fournir la couleur demandée… <b>ou couper</b> : au Jass, on a toujours le droit de couper, même quand on a la couleur.</li>
@@ -14574,6 +14633,7 @@ declareJeu({
         lignes: [
             { titre: 'Les cartes', cle: 'jaFr', choix: [[false, 'Suisses (glands, roses…)'], [true, 'Françaises']], defaut: false },
             { titre: 'Ce que comptent les contrats', cle: 'jaCompte', choix: [['p', '×1, ×2, Obenabe ×3, Undenufe ×4'], ['t', 'Les deux sans-atout ×3'], ['u', 'Tout simple']], defaut: 'p' },
+            { titre: 'Quand ton partenaire a poussé (schieben)', cle: 'jaZuruck', choix: [[false, 'Tu dois choisir'], [true, 'Tu peux repousser']], defaut: false },
             { titre: 'Les Wys (annonces)', cle: 'jaWys', choix: [['petits', 'Petits (5 ou plus : 100)'], ['grands', 'Grands (jusqu\'à 300)'], ['non', 'Sans']], defaut: 'petits' },
             { titre: 'Partie en', cle: 'jaTarget', choix: [[1000, '1000'], [1500, '1500'], [2500, '2500'], [3000, '3000']], defaut: 2500 },
             TON_NOM,
@@ -14583,9 +14643,9 @@ declareJeu({
             `Partie en ${o.jaTarget}${o.jaCompte === 'u' ? '' : o.jaTarget <= 1000 ? ' (courte, avec les contrats multipliés)' : ''}.` +
             (() => { const s = jaStats(); return s.donnes ? `<br><b>Tes résultats</b> : ${s.gagnees} donnes gagnées sur ${s.donnes}${s.parties ? ` ; ${s.partiesGagnees} parties sur ${s.parties}` : ''}` : ''; })(),
     }],
-    lancer: o => jaStart({ wys: o.jaWys, compte: o.jaCompte, target: o.jaTarget, fr: o.jaFr }),
-    regles: o => avecTemp(JA, { wys: o.jaWys, compte: o.jaCompte, target: o.jaTarget, fr: o.jaFr }, jaRulesHTML),
-    test: T => jaStart({ wys: T.wys, compte: T.compte, target: T.target, fr: T.fr }),
+    lancer: o => jaStart({ wys: o.jaWys, compte: o.jaCompte, target: o.jaTarget, fr: o.jaFr, zuruck: o.jaZuruck }),
+    regles: o => avecTemp(JA, { wys: o.jaWys, compte: o.jaCompte, target: o.jaTarget, fr: o.jaFr, zuruck: o.jaZuruck }, jaRulesHTML),
+    test: T => jaStart({ wys: T.wys, compte: T.compte, target: T.target, fr: T.fr, zuruck: T.zuruck }),
 });
 // =====================================================================
 // LE KLAVERJAS (Pays-Bas) — règles de Pagat (pagat.com/jass/klaverjassen.html), recoupées avec Wikipédia.
@@ -38349,6 +38409,535 @@ declareJeu({
     lancer: o => prStart({ nai: o.prN, egal: o.prEgal, fin2: o.prFin2, revo: o.prRevo, noReplay: !o.prReplay, nb: o.prNb, decks: o.prJeux }),
     regles: o => avecTemp(PR, { n: o.prN + 1, nb: o.prNb, opts: { egal: o.prEgal, fin2: o.prFin2, revo: o.prRevo, noReplay: !o.prReplay, nEch: 2, decks: o.prJeux } }, prRulesHTML),
     test: T => prStart({ nai: T.n || 3, egal: T.egal || 'saute', fin2: T.fin2 !== false, revo: !!T.revo, noReplay: !!T.noReplay, nb: T.nb || 10, decks: T.decks }),
+});
+// =====================================================================
+// LE NAIN JAUNE (France) — règles croisées de Wikipédia (celles de 1789, encore jouées), de regles-du-jeu.net, et des notices Jumbo et Djeco.
+// 3 à 8 joueurs, 52 cartes, un plateau de cinq cases : 10♦ (mise 1), V♣ (2), D♠ (3), R♥ (4) et au milieu le 7♦, le « nain jaune » (5).
+// On pose des cartes à la suite (As, 2, 3 … Roi) sans regarder la couleur ; qui ne peut plus (ou ne veut plus) dit « sans… » et le suivant continue.
+// Quand personne n'a la carte, le dernier qui a posé repart avec la carte de son choix ; après un Roi, on repart aussi.
+// Qui pose une « belle carte » prend la case. Le premier sans cartes gagne la manche : les autres le paient, et qui garde une belle carte double sa case.
+// Tout poser d'un coup : le « Grand Opéra », on prend aussi tout le plateau.
+// =====================================================================
+const NJ = {
+    active: false, S: null, n: 4, chips: [], pots: [0, 0, 0, 0, 0], paie: 'points', arret: true, dire: false, duree: 0, depart: 120, dealer: 0, manche: 0, history: [], over: false,
+    winner: -1, busy: false, aiRunning: false, gen: 0, sel: [], log: [], errs: [], result: null, suite: [],
+};
+const NJ_R = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', 'R'];
+const NJ_BELLES = [{ id: '10D', mise: 1 }, { id: 'VC', mise: 2 }, { id: 'DS', mise: 3 }, { id: 'RH', mise: 4 }, { id: '7D', mise: 5 }];
+const njB = c => NJ_BELLES.findIndex(b => b.id === c.id);
+const NJ_DECK = ['H', 'S', 'D', 'C'].flatMap(s => NJ_R.map((r, i) => ({ s, r, v: i + 1, id: r + s })));
+const NJ_CARTES = { 3: 15, 4: 12, 5: 9, 6: 8, 7: 7, 8: 6 };                    // cartes par joueur ; le reste est le talon, que personne ne voit
+const njCost = c => (NJ.paie === 'cartes' ? 1 : Math.min(10, c.v));
+const njNext = p => (p + 1) % NJ.n;
+const njName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const njSubj = p => (p === 0 ? 'Tu' : njName(p));
+const njIsHuman = p => p === 0 && !(TEST && TEST.njBots);
+const njSpeed = () => ({ 'très lente': 1700, lente: 1000, normale: 620, rapide: 240 })[OPT.speed] || 620;
+const njWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const njSort = H => H.sort((a, b) => a.v - b.v || njB(b) - njB(a) || 'HSDC'.indexOf(a.s) - 'HSDC'.indexOf(b.s));
+
+// ================= La donne =================
+function njNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = NJ_DECK.slice();
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    // les mises : 1, 2, 3, 4 et 5 jetons par joueur ; ce qui n'a pas été pris reste sur le plateau
+    for (let p = 0; p < NJ.n; p++) NJ.chips[p] -= 15;
+    NJ_BELLES.forEach((b, i) => { NJ.pots[i] += b.mise * NJ.n; });
+    const k = NJ_CARTES[NJ.n], hands = Array.from({ length: NJ.n }, () => []), f = njNext(NJ.dealer);
+    for (let c = 0, p = f; c < k * NJ.n; c++) { hands[p].push(deck.pop()); if (hands[p].length % 3 === 0 || hands[p].length === k) p = njNext(p); }
+    hands.forEach(njSort);
+    NJ.S = {
+        phase: 'play', hands, init: hands.map(H => H.slice()), talon: deck.length, need: null, turn: f, first: f, last: -1, debut: k, posees: [], serie: [], lack: hands.map(() => ({})),
+        pris: [], done: false,
+    };
+    NJ.sel = []; NJ.result = null; NJ.suite = [];
+}
+const njRepart = S => S.need === null;                                         // on peut poser la carte de son choix
+const njCan = (S, p) => (njRepart(S) ? S.hands[p].slice() : S.hands[p].filter(c => c.v === S.need));
+// peut-il dire « sans… » ? toujours s'il n'a pas la carte ; s'il l'a, seulement si le réglage le permet
+const njCanStop = (S, p) => !njRepart(S) && (NJ.arret || !njCan(S, p).length);
+
+// poser une carte ; prend = « … qui prend ! » (oublié : la mise reste sur le plateau)
+function njStep(S, p, c) {
+    S.hands[p] = S.hands[p].filter(x => x.id !== c.id);
+    if (njRepart(S)) S.serie = [];
+    S.posees.push(c.id); S.serie.push({ p, id: c.id }); S.last = p;
+    S.need = c.v === 13 ? null : c.v + 1;
+    delete S.lack[p][c.v];                                                      // il en avait donc une : son « sans… » était exprès
+    if (!S.hands[p].length) { S.done = true; S.winner = p; S.opera = S.debut === NJ_CARTES[NJ.n]; }
+}
+function njStopStep(S, p) {
+    S.lack[p][S.need] = true;                                                   // ce que tout le monde entend, même si c'est un arrêt exprès
+    S.turn = njNext(p);
+    if (S.turn === S.last) S.need = null;                                       // le tour est fait : personne n'a pu ; le dernier qui a posé repart
+    S.debut = S.hands[S.turn].length;
+}
+function njPlay(p, id, prend = true) {
+    const S = NJ.S;
+    if (!S || S.done || S.turn !== p) return { ok: false };
+    const c = njCan(S, p).find(x => x.id === id);
+    if (!c) return { ok: false };
+    const libre = njRepart(S), b = njB(c), r = { ok: true, p, c, libre };
+    njStep(S, p, c);
+    if (b >= 0) {
+        if (prend) { r.prise = NJ.pots[b]; NJ.chips[p] += NJ.pots[b]; NJ.pots[b] = 0; S.pris.push({ p, b, n: r.prise }); }
+        else r.oubli = true;
+    }
+    if (S.done) { r.fin = true; njEndManche(); }
+    return r;
+}
+function njStop(p) {
+    const S = NJ.S;
+    if (!S || S.done || S.turn !== p || !njCanStop(S, p)) return { ok: false };
+    const r = { ok: true, p, sans: S.need, expres: S.hands[p].some(c => c.v === S.need) };
+    njStopStep(S, p);
+    r.repart = njRepart(S) ? S.turn : -1;
+    return r;
+}
+function njEndManche() {
+    const S = NJ.S, w = S.winner, n = NJ.n, paie = Array(n).fill(0), bete = Array(n).fill(0), betes = Array.from({ length: n }, () => []);
+    // 1. chacun paie le gagnant (ce qu'il peut) ; 2. qui garde une belle carte ajoute à sa case autant que ce qu'elle contient
+    for (let i = 1; i < n; i++) {
+        const p = (w + i) % n, d = Math.min(NJ.chips[p], S.hands[p].reduce((x, c) => x + njCost(c), 0));
+        paie[p] = d; NJ.chips[p] -= d; NJ.chips[w] += d;
+    }
+    for (let i = 1; i < n; i++) {
+        const p = (w + i) % n;
+        for (const c of S.hands[p]) { const b = njB(c); if (b < 0) continue; const d = Math.min(NJ.chips[p], NJ.pots[b]); NJ.chips[p] -= d; NJ.pots[b] += d; bete[p] += d; betes[p].push(c.id); }
+    }
+    let rafle = 0;
+    if (S.opera) { rafle = NJ.pots.reduce((x, y) => x + y, 0); NJ.chips[w] += rafle; NJ.pots = [0, 0, 0, 0, 0]; }
+    S.phase = 'end';
+    const ruines = NJ.chips.map((x, p) => (x < 15 ? p : -1)).filter(p => p >= 0);
+    NJ.over = ruines.length > 0 || (NJ.duree > 0 && NJ.manche >= NJ.duree);
+    const best = Math.max(...NJ.chips);
+    NJ.winner = NJ.over ? NJ.chips.indexOf(best) : -1;
+    const pris = Array(n).fill(0); S.pris.forEach(x => { pris[x.p] += x.n; });
+    NJ.result = { w, paie, bete, betes, rafle, opera: S.opera, pris, ruines, hands: S.hands.map(H => H.slice()), init: S.init, chips: NJ.chips.slice() };
+    NJ.history.push({ manche: NJ.manche, w, opera: S.opera, chips: NJ.chips.slice() });
+    NJ.gen++;
+    if (!(TEST && TEST.njBots)) njStat(st => {
+        st.manches++; if (w === 0) { st.gagnees++; if (S.opera) st.operas++; }
+        if (NJ.over) { st.parties++; if (NJ.chips[0] === best) st.partiesGagnees++; }
+    });
+    njSave();
+}
+
+// ================= L'ordinateur =================
+const njCopy = S => ({ ...S, hands: S.hands.map(H => H.slice()), posees: S.posees.slice(), serie: [], lack: S.lack });
+// une donne imaginée : les cartes qu'on ne voit pas, partagées entre les autres et le talon, selon les « sans… »
+function njWorld(S, p, rnd = Math.random) {
+    const seen = new Set(S.posees); S.hands[p].forEach(c => seen.add(c.id));
+    const U = NJ_DECK.filter(c => !seen.has(c.id));
+    for (let i = U.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [U[i], U[j]] = [U[j], U[i]]; }
+    const W = njCopy(S);
+    for (let q = 0; q < NJ.n; q++) if (q !== p) {
+        const H = [], n = S.hands[q].length, L = {};
+        for (const v in S.lack[q]) if (!(NJ.arret && rnd() < 0.15)) L[v] = true;   // un « sans… » peut être un arrêt exprès : on n'y croit pas toujours
+        for (let i = 0; i < U.length && H.length < n;) if (!L[U[i].v]) H.push(U.splice(i, 1)[0]); else i++;
+        while (H.length < n) H.push(U.pop());
+        W.hands[q] = H;
+    }
+    return W;
+}
+// repartir : la carte qui ouvre la plus longue suite, avec une belle carte dedans si possible
+function njHeur(S, p) {
+    const L = njCan(S, p);
+    if (!L.length) return null;
+    const belle = L.find(c => njB(c) >= 0);
+    if (!njRepart(S)) return belle || L[0];
+    const H = S.hands[p], has = {}, val = {};
+    H.forEach(c => { has[c.v] = 1; const b = njB(c); if (b >= 0) val[c.v] = (val[c.v] || 0) + NJ.pots[b]; });
+    let best = null, bs = -1;
+    for (const c of L) {
+        let s = 0, v = c.v;
+        while (v <= 13 && has[v]) { s += 2 + (val[v] || 0) / 8 + Math.min(10, v) / 20; v++; }
+        if (v > 13) s += 2;                                                     // finir sur un Roi : on repart
+        if (njB(c) >= 0) s += 0.5;
+        if (s > bs) { bs = s; best = c; }
+    }
+    return best;
+}
+// jouer la manche imaginée jusqu'au bout ; rend ce que gagne p en jetons
+function njPlayout(W, p) {
+    let g = 0, k = 0;
+    const pots = NJ.pots.slice();
+    const pose = (q, c) => { const b = njB(c); njStep(W, q, c); if (b >= 0) { if (q === p) g += pots[b]; pots[b] = 0; } };
+    if (W.coup) { const c = W.coup; W.coup = null; pose(p, c); }
+    while (!W.done && k++ < 400) { const q = W.turn, c = njHeur(W, q); if (c) pose(q, c); else njStopStep(W, q); }
+    if (!W.done) return g;
+    if (W.winner === p) { for (let q = 0; q < NJ.n; q++) if (q !== p) for (const c of W.hands[q]) g += njCost(c); if (W.opera) g += pots.reduce((x, y) => x + y, 0); }
+    else for (const c of W.hands[p]) { g -= njCost(c); const b = njB(c); if (b >= 0) g -= pots[b]; }
+    return g;
+}
+// rend une carte, ou null pour « sans… »
+function njAiChoice(p) {
+    const S = NJ.S, L0 = njCan(S, p), stop = njCanStop(S, p);
+    if (!L0.length) return null;
+    if (TEST && TEST.njRandom && TEST.njRandom[p]) { const k = Math.floor(Math.random() * (L0.length + (stop ? 0.3 : 0))); return L0[k] || null; }
+    // des cartes de même valeur se valent, sauf les belles cartes
+    const L = L0.filter((c, i) => njB(c) >= 0 || L0.findIndex(x => x.v === c.v && njB(x) < 0) === i);
+    if (L.length === 1 && !stop) return L[0];
+    const K = TEST && TEST.njMC !== undefined ? TEST.njMC : 60;
+    if (!K) return njHeur(S, p);
+    const C = stop ? [...L, null] : L, tot = C.map(() => 0);
+    for (let k = 0; k < K; k++) {
+        const W0 = njWorld(S, p);
+        C.forEach((c, i) => { const W = njCopy(W0); W.lack = W0.lack.map(x => ({ ...x })); if (c) W.coup = c; else njStopStep(W, p); tot[i] += njPlayout(W, p); });
+    }
+    let b = 0;
+    tot.forEach((x, i) => { if (x > tot[b] + (C[i] ? 0 : K * 2.5)) b = i; });         // s'arrêter exprès : seulement si c'est nettement mieux
+    NJ.lastEv = C.map((c, i) => ({ c, ev: tot[i] / K }));
+    return C[b];
+}
+
+// ================= Enregistrement, statistiques =================
+function njStats() { return Object.assign({ manches: 0, gagnees: 0, operas: 0, parties: 0, partiesGagnees: 0 }, loadJSON('nainjaune_stats', {})); }
+function njStat(fn) { const s = njStats(); fn(s); if (!(TEST && !TEST.njSave)) saveJSON('nainjaune_stats', s); }
+const NJ_SAVE = ['S', 'n', 'chips', 'pots', 'paie', 'arret', 'dire', 'duree', 'depart', 'dealer', 'manche', 'history', 'over', 'winner', 'result'];
+function njSave() {
+    if (TEST && !TEST.njSave) return;
+    const o = {}; for (const k of NJ_SAVE) o[k] = NJ[k];
+    saveJSON('nainjaune_game', o);
+}
+// =====================================================================
+// LE NAIN JAUNE : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function njMsg(text, err = false) { const m = $('nj-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const njPl = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
+const NJ_VN = v => ({ 1: 'As', 11: 'Valet', 12: 'Dame', 13: 'Roi' })[v] || String(v);
+const njCn = c => `${c.v === 1 ? "l'" : c.v === 12 ? 'la ' : 'le '}${NJ_VN(c.v)} de ${SUIT_NAME[c.s]}`;
+const njCard = id => NJ_DECK.find(c => c.id === id);
+const njMini = c => `<span class="njmini${RED[c.s] ? ' r' : ''}">${c.r}${SYM[c.s]}</span>`;
+const njShort = i => (i === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiSh(i, 'O' + i));
+const njCanAct = () => NJ.active && !NJ.busy && NJ.S && !NJ.S.done && NJ.S.turn === 0 && njIsHuman(0);
+const NJ_CRI = ['Dix', 'Valet', 'Dame', 'Roi', 'Nain jaune'];                   // « Dame qui prend ! »
+// les dessins du plateau : le nain au milieu, et une petite image pour chaque belle carte
+const NJ_NAIN = '<svg viewBox="0 0 100 110"><ellipse cx="50" cy="104" rx="34" ry="5" fill="rgba(0,0,0,.18)"/><path d="M30 100c-8 0-12-3-10-7h22v7zM70 100c8 0 12-3 10-7H58v7z" fill="#5d3a1a" stroke="#222" stroke-width="2"/><path d="M24 94c-4-26 8-40 26-40s30 14 26 40z" fill="#f4b400" stroke="#222" stroke-width="3"/><path d="M23 80h54" stroke="#5d3a1a" stroke-width="7"/><rect x="43" y="75" width="14" height="11" rx="2" fill="#ffe27a" stroke="#222" stroke-width="2"/><path d="M25 66c-8 4-13 10-12 18M75 66c8 4 13 10 12 18" stroke="#f4b400" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="50" cy="43" r="16" fill="#f7d3b0" stroke="#222" stroke-width="3"/><path d="M32 45c-2 22 8 32 18 34 10-2 20-12 18-34-5 6-11 6-18 5-7 1-13 1-18-5z" fill="#fff" stroke="#222" stroke-width="2.5"/><circle cx="44" cy="41" r="2.3"/><circle cx="56" cy="41" r="2.3"/><ellipse cx="50" cy="47" rx="4.5" ry="3.6" fill="#e58b6b" stroke="#222" stroke-width="1.6"/><path d="M44 56q6 4 12 0" stroke="#a33" stroke-width="2.2" fill="none"/><path d="M30 36C32 18 44 6 66 3c-3 6 2 18 5 33-12-5-29-5-41 0z" fill="#ffd21f" stroke="#222" stroke-width="3" stroke-linejoin="round"/><circle cx="67" cy="5" r="5" fill="#fff" stroke="#222" stroke-width="2"/></svg>';
+const njFig = i => (i === 4 ? NJ_NAIN : i === 0 ? `<svg viewBox="0 0 100 100"><g fill="#c62828">${[[28, 20], [72, 20], [28, 50], [72, 50], [28, 80], [72, 80], [50, 35], [50, 65]].map(([x, y]) => `<path d="M${x} ${y - 13}l11 13-11 13-11-13z"/>`).join('')}</g></svg>`
+    : `<svg viewBox="0 0 100 100" style="color:${['', '#2e7d32', '#6a1b9a', '#c62828'][i]}">${[null, JA_PERS.U, NJ_DAME, JA_PERS.K][i]}</svg>`);
+const NJ_DAME = '<path d="M14 100c0-24 14-32 36-32s36 8 36 32z" fill="currentColor" stroke="#222" stroke-width="3"/><path d="M27 40c-6 20-6 36 2 42h42c8-6 8-22 2-42z" fill="#6b3f1d" stroke="#222" stroke-width="2.5"/><circle cx="50" cy="48" r="18" fill="#f7d3b0" stroke="#222" stroke-width="3"/><circle cx="43" cy="47" r="2.6"/><circle cx="57" cy="47" r="2.6"/><path d="M43 57q7 5 14 0" stroke="#c2185b" stroke-width="3.4" fill="none"/><path d="M32 36l-3-20 11 9 10-13 10 13 11-9-3 20c-11-6-25-6-36 0z" fill="#ffc928" stroke="#222" stroke-width="3" stroke-linejoin="round"/>';
+
+function njCardEl(c, cls = '') { return rmCardEl(c, cls + (njB(c) >= 0 ? ' belle' : '')); }
+function njRender() {
+    if (!NJ.active || !NJ.S) return;
+    const S = NJ.S, H0 = S.hands[0], can = njCanAct(), n = NJ.n;
+    $('nj-stats').innerHTML = `<span class="chip">manche ${NJ.manche}${NJ.duree ? '/' + NJ.duree : ''}</span>${infoBtn('nj-ib')}`;
+    const op = $('nj-opps');
+    op.style.gridTemplateColumns = `repeat(${n - 1 > 4 ? Math.ceil((n - 1) / 2) : n - 1}, 1fr)`;
+    op.innerHTML = Array.from({ length: n - 1 }, (_, i) => { const p = i + 1, k = S.hands[p].length;
+        return `<div class="ropp${S.turn === p && !S.done ? ' turn' : ''}${S.last === p ? ' dern' : ''}"><b>${njName(p)}</b><br>🂠 ${k} · <span class="njj">${NJ.chips[p]}</span></div>`; }).join('');
+    // le plateau, dans l'ordre 10♦ V♣ [nain] D♠ R♥
+    $('nj-board').innerHTML = [0, 1, 4, 2, 3].map(i => { const c = njCard(NJ_BELLES[i].id);
+        return `<div class="njcase${i === 4 ? ' nain' : ''}${H0.some(x => x.id === c.id) ? ' mienne' : ''}${S.posees.includes(c.id) ? ' tombee' : ''}${NJ.flash === i ? ' gagne' : ''}"><span class="njc${RED[c.s] ? ' red' : ''}">${c.r}${SUI(c.s)}</span><span class="njfig">${njFig(i)}</span><span class="njn${NJ.pots[i] ? '' : ' zero'}">${NJ.pots[i]}</span></div>`; }).join('');
+    NJ.flash = -1;
+    // la suite en cours : ses dernières cartes, et ce qu'il faut maintenant
+    const pl = $('nj-pile');
+    pl.innerHTML = '';
+    const L = S.serie.slice(-7);
+    L.forEach((x, i) => pl.appendChild(njCardEl(njCard(x.id), i === L.length - 1 ? 'der' : '')));
+    pl.insertAdjacentHTML('beforeend', `<div class="njneed">${S.need === null ? (S.turn === 0 ? 'Repars avec<br>' : 'Il repart avec<br>') + '<b style="font-size:16px">la carte de<br>' + (S.turn === 0 ? 'ton' : 'son') + ' choix</b>' : `il faut<b>${NJ_VN(S.need)}</b>`}</div>`);
+    // les boutons
+    const acts = $('nj-acts');
+    acts.innerHTML = '';
+    if (can) {
+        const c = NJ.sel.length && H0.find(x => x.id === NJ.sel[0]);
+        if (c) {
+            const b = njB(c), V = njSuiteOf(c);
+            if (b >= 0 && NJ.dire) acts.innerHTML = `<button class="act go" data-nj="oublie">Poser<small>${c.r}${SYM[c.s]}</small></button><button class="act prend" data-nj="play">« ${NJ_CRI[b]} qui prend ! »<small>poser ${c.r}${SYM[c.s]} et le dire</small></button>`;
+            else acts.innerHTML = `<button class="act go" data-nj="play">Poser ${njCn(c)}${b >= 0 ? `<small>« ${NJ_CRI[b]} qui prend ! » +${NJ.pots[b]}</small>` : ''}</button>` +
+                (V.length > 1 ? `<button class="act go" data-nj="suite">Toute la suite<small>${V.map(x => x.r).join(' ')}</small></button>` : '');
+        }
+        if (!njRepart(S) && njCanStop(S, 0)) acts.insertAdjacentHTML('beforeend', `<button class="act" data-nj="stop">« Sans ${NJ_VN(S.need)} »<small>${njCan(S, 0).length ? 'arrêt exprès' : 'je ne l\'ai pas'}</small></button>`);
+    }
+    $('nj-hint').disabled = !can;
+    const h = $('nj-hand');
+    h.innerHTML = '';
+    const legal = can ? new Set(njCan(S, 0).map(c => c.id)) : null;
+    H0.forEach(c => h.appendChild(njCardEl(c, [NJ.sel.includes(c.id) ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, m = H0.length;
+    const step = m > 1 ? Math.min(cw + 4, (W - cw) / (m - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('nj-me');
+    me.className = 'pname t0' + (S.turn === 0 && !S.done ? ' turn' : '');
+    me.innerHTML = `${njName(0)} · ${njPl(m, 'carte')} · ${njPl(NJ.chips[0], 'jeton')}`;
+}
+// la suite qu'on peut poser d'un coup à partir de c (une belle carte d'abord ; si on doit l'annoncer soi-même, on s'arrête avant)
+function njSuiteOf(c) {
+    const H = NJ.S.hands[0], L = [c];
+    for (let v = c.v + 1; v <= 13; v++) { const A = H.filter(x => x.v === v); if (!A.length) break; const b = A.find(x => njB(x) >= 0); if (b && NJ.dire) break; L.push(b || A[0]); }
+    return L;
+}
+
+// --- Le déroulement ---
+function njLog(m) { NJ.log.push(m); if (NJ.log.length > 3) NJ.log.shift(); njMsg(NJ.log.join('<br>')); }
+function njAfter(r) {
+    NJ.busy = NJ.aiRunning = false;
+    NJ.sel = [];
+    const S = NJ.S, t = r.p === 0;
+    let pause = 0;
+    if (r.c) {
+        const b = njB(r.c), dern = NJ.lastRun && NJ.lastRun.p === r.p && !r.libre;
+        // les cartes d'une même suite sur une seule ligne : « Ordi 1 : 6, 7, 8 »
+        if (dern) { NJ.lastRun.L.push(NJ_VN(r.c.v)); NJ.log.pop(); } else NJ.lastRun = { p: r.p, L: [NJ_VN(r.c.v)], plus: '' };
+        if (r.prise !== undefined) {
+            NJ.flash = b;
+            NJ.lastRun.plus += ` <b>« ${NJ_CRI[b]} qui prend ! »</b> +${r.prise}.`;
+            flashBox(`<b>« ${NJ_CRI[b]} qui prend ! »</b><br>${t ? 'Tu ramasses' : njName(r.p) + ' ramasse'} ${njPl(r.prise, 'jeton')}`, 2200); pause = 900;
+        } else if (r.oubli) { NJ.lastRun.plus += ` Tu as oublié de dire « ${NJ_CRI[b]} qui prend ! » : les ${NJ.pots[b]} jetons restent sur le plateau.`; pause = 700; }
+        njLog(`${t ? 'Toi' : njName(r.p)} : ${NJ.lastRun.L.join(', ')}.${NJ.lastRun.plus}${S.done ? (t ? ' Tu n\'as plus de cartes !' : ' Plus de cartes !') : r.c.v === 13 ? (t ? ' Un Roi : tu repars.' : ' Un Roi : il repart.') : ''}`);
+    } else {
+        // les « sans 8 » de plusieurs joueurs de suite sur une seule ligne
+        const q = t ? 'toi' : njName(r.p), sL = NJ.lastRun && NJ.lastRun.sans === r.sans && NJ.lastRun.S;
+        if (sL) { sL.push(q); NJ.log.pop(); } else NJ.lastRun = { sans: r.sans, S: [q] };
+        NJ.suite = [];
+        njLog(`« Sans ${NJ_VN(r.sans)} » : ${r.repart >= 0 ? `tout le monde. ${r.repart === 0 ? 'Tu repars' : njName(r.repart) + ' repart'}.` : NJ.lastRun.S.join(', ') + '.'}`);
+    }
+    if (S.done) { njRender(); setTimeout(njShowResult, TEST && !TEST.realtime ? 0 : 1300); return; }
+    NJ.busy = true;                                                        // pendant la pause, on ne touche à rien
+    njSave(); njRender();
+    njPlusTard(TEST && !TEST.realtime ? 0 : pause);
+}
+function njPlusTard(ms) { const g = NJ.gen; setTimeout(() => { if (g === NJ.gen) njContinue(); }, ms); }
+function njContinue() {
+    if (!NJ.active || !NJ.S || NJ.S.done) return;
+    const S = NJ.S;
+    NJ.busy = false;
+    if (!njIsHuman(S.turn)) { NJ.suite = []; setTimeout(njAiTurn, 0); return; }
+    // ta suite, carte après carte ; ou « sans… » tout seul quand tu n'as pas la carte
+    const id = NJ.suite.shift(), rien = !njCan(S, 0).length;
+    if (id || rien) {
+        const gen = NJ.gen;
+        NJ.busy = true; njRender();
+        njWait(id ? Math.min(420, njSpeed() * 0.6) : njSpeed()).then(() => {
+            if (gen !== NJ.gen || NJ.S !== S || S.done) return;
+            const r = id ? njPlay(0, id) : njStop(0);
+            if (TEST && TEST.check) TEST.check(NJ, r);
+            if (r.ok) njAfter(r); else { NJ.busy = false; NJ.suite = []; njRender(); njPrompt(); }
+        });
+        return;
+    }
+    njRender(); njPrompt();
+}
+function njPrompt() {
+    const S = NJ.S;
+    const q = njRepart(S) ? `${S.serie.length ? 'Tu repars' : 'Tu commences'} : pose la carte de ton choix (la couleur ne compte pas).`
+        : `Il faut ${S.need === 12 ? 'une Dame' : 'un ' + NJ_VN(S.need)} : pose-${S.need === 12 ? 'la' : 'le'}${NJ.arret ? `, ou dis « sans ${NJ_VN(S.need)} »` : ' (tu dois continuer)'}.`;
+    njMsg(NJ.log.join('<br>') + (NJ.log.length ? '<br>' : '') + '<b>' + q + '</b>');
+}
+async function njAiTurn() {
+    if (NJ.aiRunning || !NJ.active || !NJ.S || NJ.S.done) return;
+    const S = NJ.S, p = S.turn;
+    if (njIsHuman(p)) return;
+    const gen = NJ.gen;
+    NJ.aiRunning = NJ.busy = true;
+    njRender();
+    try {
+        await njWait(!njCan(S, p).length ? njSpeed() * 0.6 : njSpeed());
+        if (HALTED || !NJ.active || gen !== NJ.gen || S.turn !== p) return;
+        const c = njAiChoice(p), r = c ? njPlay(p, c.id) : njStop(p);
+        if (TEST && TEST.check) TEST.check(NJ, r);
+        if (!r.ok) { NJ.errs.push(['coup refusé', p]); return; }
+        NJ.aiRunning = false;
+        njAfter(r);
+    } finally { if (gen === NJ.gen && NJ.aiRunning) { NJ.aiRunning = false; NJ.busy = false; } }
+}
+function njShowResult() {
+    const R = NJ.result;
+    if (!R) return;
+    if (TEST && TEST.njBots) { hook('onNainJauneManche', R, NJ); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (NJ.over) njNewPartie(); else njNewManche(); } }, 0); return; }
+    const rows = R.hands.map((H, p) => `<tr><td>${p === R.w ? '<b>' + njShort(p) + '</b>' : njShort(p)}</td><td>${H.map(njMini).join(' ') || '—'}</td><td>${R.pris[p] ? '+' + R.pris[p] : ''}</td><td>${p === R.w ? '<b>+' + R.paie.reduce((x, y) => x + y, 0) + '</b>' : '−' + R.paie[p]}</td><td>${R.bete[p] ? '−' + R.bete[p] : ''}</td><td><b>${R.chips[p]}</b></td></tr>`).join('');
+    const bt = R.betes.map((L, p) => (L.length ? `${p === 0 ? 'Tu as gardé' : njName(p) + ' a gardé'} ${L.map(id => njCn(njCard(id))).join(' et ')} : ${p === 0 ? 'tu doubles' : 'il double'} ${L.length > 1 ? 'ces cases' : 'cette case'} (${R.bete[p]}).` : '')).filter(Boolean);
+    const head = R.opera ? (R.w === 0 ? 'Grand Opéra ! Tout posé d\'un coup' : `Grand Opéra de ${njName(R.w)} !`) : R.w === 0 ? 'Tu as posé toutes tes cartes !' : njName(R.w) + ' a posé toutes ses cartes';
+    let next = NJ.duree ? `Manche ${NJ.manche} sur ${NJ.duree}.` : 'La partie s\'arrête quand un joueur ne peut plus miser 15 jetons.';
+    if (NJ.over) next = R.ruines.length ? `${R.ruines.map(p => (p === 0 ? 'Tu ne peux' : njName(p) + ' ne peut') + ' plus miser').join(', ')} : la partie est finie.` : 'La partie est finie.';
+    modal(`<div class="endgame"><div class="trophy">${R.opera ? '🎭' : R.w === 0 ? '🏆' : '🃏'}</div><h3>${head}</h3>
+        <table class="sheet njres"><tr><th></th><th>Reste</th><th>Cases</th><th>Paie</th><th>Double</th><th>Jetons</th></tr>${rows}</table>
+        <p class="njexp">${NJ.paie === 'cartes' ? 'On paie 1 jeton par carte restée en main.' : 'On paie la valeur des cartes restées en main (As 1, figures 10).'}${bt.length ? '<br>' + bt.join('<br>') : ''}${R.opera ? `<br>Le Grand Opéra ramasse aussi tout le plateau : +${R.rafle}.` : ''}</p>
+        <p class="njexp">Il reste ${njPl(NJ.pots.reduce((x, y) => x + y, 0), 'jeton')} sur le plateau.</p><div class="next">${next}</div></div>`,
+        [{ label: NJ.over ? 'Voir le résultat' : 'Manche suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') { if (NJ.over) njShowFinal(); else njNewManche(); }
+        else { njSave(); location.reload(); }
+    });
+}
+function njShowFinal() {
+    const O = NJ.chips.map((x, p) => ({ x, p })).sort((a, b) => b.x - a.x), w = O[0].x === NJ.chips[0];
+    njSave();
+    modal(`<div class="endgame"><div class="trophy">${w ? '🏆' : '🃏'}</div><h3>${w ? 'Tu gagnes la partie !' : njName(O[0].p) + ' gagne la partie'}</h3>
+        <table class="sheet njres">${O.map((o, i) => `<tr><td>${i + 1}. ${njName(o.p)}</td><td><b>${o.x}</b> jetons</td></tr>`).join('')}</table>
+        <div class="next">${njPl(NJ.manche, 'manche')}, ${NJ.depart} jetons au départ.</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'new') njNewPartie();
+        else { saveJSON('nainjaune_game', null); location.reload(); }
+    });
+}
+function njNewPartie() {
+    tirageAuSort(Object.assign(tirFr(NJ_R), {
+        jeu: 'nainjaune', n: NJ.n, nom: njName, suivant: njNext, defaut: () => NJ.n - 1,
+        note: 'Au Nain jaune, l\'As est la plus petite carte, le Roi la plus forte.',
+    }), d => {
+        Object.assign(NJ, { chips: Array(NJ.n).fill(NJ.depart), pots: [0, 0, 0, 0, 0], history: [], manche: 0, over: false, winner: -1, dealer: (d + NJ.n - 1) % NJ.n });
+        njNewManche();
+    });
+}
+function njNewManche(seed) {
+    NJ.gen++;
+    NJ.manche++;
+    NJ.dealer = njNext(NJ.dealer);
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (NJ.deals = (NJ.deals || 0) + 1);
+    njNewDeal(seed);
+    Object.assign(NJ, { busy: true, aiRunning: false, lastRun: null, flash: -1 });
+    njSave(); njRender();
+    const S = NJ.S;
+    NJ.log = [`Manche ${NJ.manche} : chacun mise 15 jetons. ${NJ.dealer === 0 ? 'Tu donnes' : njName(NJ.dealer) + ' donne'} ${NJ_CARTES[NJ.n]} cartes chacun ; ${S.talon} restent cachées. ${S.first === 0 ? 'Tu commences' : njName(S.first) + ' commence'}.`];
+    njMsg(NJ.log[0]);
+    njPlusTard(TEST && !TEST.realtime ? 0 : 1100);
+}
+
+// --- Le joueur ---
+function njSelect(id) {
+    if (!njCanAct()) return;
+    const S = NJ.S, c = S.hands[0].find(x => x.id === id);
+    if (!c) return;
+    if (NJ.sel[0] === id) { NJ.sel = []; njRender(); return; }
+    if (!njCan(S, 0).some(x => x.id === id)) { const m = njCn(c); njMsg(`${m[0].toUpperCase() + m.slice(1)} ne va pas : il faut ${S.need === 12 ? 'une Dame' : 'un ' + NJ_VN(S.need)}, de n'importe quelle couleur.`, true); return; }
+    NJ.sel = [id];
+    if ($('nj-msg').className === 'err') njPrompt();
+    njRender();
+}
+function njHuman(fn) { if (!njCanAct()) return; const r = fn(); if (r && r.ok) { if (TEST && TEST.check) TEST.check(NJ, r); njAfter(r); } }
+function njInfos() {
+    const S = NJ.S, gone = new Set(S.posees), mine = new Set(S.hands[0].map(c => c.id)), k = S.talon;
+    const vus = NJ_BELLES.map((b, i) => { const c = njCard(b.id); return `<tr><td style="text-align:left">${njMini(c)}</td><td>${NJ.pots[i]}</td><td>${gone.has(c.id) ? 'tombée' : mine.has(c.id) ? '<b>dans ta main</b>' : 'chez un autre, ou cachée'}</td></tr>`; }).join('');
+    infoPage(`Nain jaune, manche ${NJ.manche}`, [
+        { h: 'Les « sans » entendus', html: Array.from({ length: NJ.n }, (_, p) => { const L = Object.keys(S.lack[p]).map(Number).sort((a, b) => a - b); return L.length ? `<div>${njName(p)} : <b>${L.map(v => (v > 10 || v === 1 ? { 1: 'A', 11: 'V', 12: 'D', 13: 'R' }[v] : v)).join(' ')}</b></div>` : ''; }).join('') + (NJ.arret ? '<div class="ifn">Un « sans… » peut être un arrêt exprès.</div>' : '') },
+        { h: 'Le plateau', html: `<table class="sheet"><tr><th>Carte</th><th>Jetons</th><th></th></tr>${vus}</table>` },
+        { h: 'Les cartes', html: Array.from({ length: 13 }, (_, i) => infoRow(NJ_VN(i + 1), NJ_DECK.filter(c => c.v === i + 1).map(c => ({ h: njMini(c), g: gone.has(c.id), m: mine.has(c.id) })))).join('') + `<div class="ifleg"><span class="ifk g">barrée</span> déjà posée · <span class="ifk m">entourée</span> dans ta main · ${k} cartes restent cachées</div>` },
+        { h: 'La partie', html: `<div>${NJ.duree ? NJ.duree + ' manches ; le plus de jetons gagne.' : 'Jusqu\'à ce qu\'un joueur ne puisse plus miser 15 jetons.'}</div>` },
+    ]);
+}
+function njHint() {
+    if (!njCanAct()) return;
+    const S = NJ.S, libre = njRepart(S), c = njAiChoice(0), sg = x => (x >= 0 ? '+' : '−') + Math.abs(Math.round(x));
+    if (!c) { hintBox(`<p>💡 Dis « <b>sans ${NJ_VN(S.need)}</b> » et garde ta carte : dans les manches imaginées, elle te sert mieux plus tard (pour repartir, ou pour ne pas ouvrir la suite aux autres).</p>`); return; }
+    NJ.sel = [c.id]; njRender();
+    const V = njSuiteOf(c), ev = (NJ.lastEv || []).slice().sort((a, b) => b.ev - a.ev).slice(0, 4);
+    hintBox(`<p>💡 Pose <b>${njCn(c)}</b>${V.length > 1 ? `, puis la suite (${V.map(x => x.r).join(' ')})` : ''}.</p>` +
+        (libre && ev.length > 1 ? `<p>Dans 60 manches imaginées (les cartes cachées partagées au hasard, selon les « sans… »), ce que rapporte chaque départ, en jetons :</p><table class="sheet">${ev.map(x => `<tr><td style="text-align:left">${x.c ? njCn(x.c) : '« sans »'}</td><td>${sg(x.ev)}</td></tr>`).join('')}</table>` : '') +
+        '<p><small>La carte est choisie : touche « Poser ».</small></p>');
+}
+
+// --- Démarrage, menu, règles ---
+function njStart(opts) {
+    NJ.active = true;
+    $('nainjaune').hidden = false;
+    NJ.errs = [];
+    const sv = opts.resume ? loadJSON('nainjaune_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(NJ, sv, { busy: true, aiRunning: false, sel: [], suite: [], lastRun: null, flash: -1, log: ['Partie reprise.'] });
+        njRender();
+        if (NJ.S.done) { njShowResult(); return; }
+        njPlusTard(400);
+        return;
+    }
+    Object.assign(NJ, { n: Math.max(3, Math.min(8, (+opts.nai || 3) + 1)), paie: opts.paie === 'cartes' ? 'cartes' : 'points', arret: opts.arret !== false, dire: !!opts.dire, duree: +opts.duree || 0, depart: +opts.depart || 120 });
+    njNewPartie();
+}
+async function njMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Les jetons après chaque manche</small></button>
+        <button data-v="stats">📊 Statistiques<small>Manches et parties gagnées</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Chacun retrouve ses ${NJ.depart} jetons</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const T = Array.from({ length: NJ.n }, (_, p) => p);
+        modal(`<h3>Feuille de marque</h3><table class="sheet njres"><tr><th>#</th>${T.map(p => `<th>${njShort(p)}</th>`).join('')}</tr>${NJ.history.map(h => `<tr><td>${h.manche}${h.opera ? ' 🎭' : ''}</td>${T.map(p => `<td>${p === h.w ? '<b>' + h.chips[p] + '</b>' : h.chips[p]}</td>`).join('')}</tr>`).join('')}</table><p class="njexp">En gras, celui qui a gagné la manche.</p>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = njStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Nain jaune</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr>
+            <tr><td>Manches</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr>
+            <tr><td>Grands Opéras</td><td></td><td>${s.operas}</td><td></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie ?')) njNewPartie(); }
+    else if (v === 'home') { njSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function njRulesHTML() {
+    return `<h3>Règles : Nain jaune</h3>${originHTML('nainjaune')}
+    <h4>But</h4><p>Poser toutes ses cartes avant les autres, et ramasser au passage les jetons du plateau. ${NJ.duree ? `Au bout de <b>${NJ.duree} manches</b> (ou dès qu'un joueur ne peut plus miser)` : 'Quand un joueur ne peut plus miser'}, celui qui a le plus de jetons gagne.</p>
+    <h4>Le plateau</h4><p>Cinq cases, pour cinq « belles cartes ». À chaque manche, chacun mise <b>15 jetons</b> :</p>
+        <table class="sheet"><tr><th>Case</th><th>Mise</th></tr>${NJ_BELLES.map((b, i) => `<tr><td style="text-align:left">${njMini(njCard(b.id))} ${i === 4 ? 'le « nain jaune »' : njCn(njCard(b.id))}</td><td>${b.mise}</td></tr>`).join('')}</table>
+    <h4>La donne</h4><p>${njPl(NJ.n, 'joueur')} : ${NJ_CARTES[NJ.n]} cartes chacun. Les ${52 - NJ.n * NJ_CARTES[NJ.n]} autres restent cachées : ce sont elles qui coupent les suites. Celui qui suit le donneur commence.</p>
+    <h4>Jouer</h4><ul>
+        <li>On pose une carte, puis celles qui la suivent : As, 2, 3… 10, Valet, Dame, Roi. <b>La couleur ne compte pas.</b></li>
+        <li>Quand on n'a pas la carte qui suit, on dit « <b>sans…</b> » (« sans 8 »), et le joueur suivant continue s'il l'a.</li>
+        <li>${NJ.arret ? 'On peut aussi s\'arrêter <b>exprès</b>, même si on a la carte (option choisie, la règle de 1789).' : 'Option choisie : on doit continuer tant qu\'on peut.'}</li>
+        <li>Si personne ne continue, le dernier qui a posé <b>repart</b> avec la carte de son choix. Après un Roi aussi.</li></ul>
+    <h4>Les belles cartes</h4><ul>
+        <li>En posant une belle carte, on dit « <b>Dame qui prend !</b> », et on ramasse sa case. ${NJ.dire ? '<b>Option choisie : à toi de le dire</b>, avec le bouton jaune. Si tu oublies, les jetons restent sur le plateau.' : 'Le jeu le dit pour toi.'}</li>
+        <li>Si elle est parmi les cartes cachées, sa case reste pleine pour la manche suivante.</li></ul>
+    <h4>La fin de la manche</h4><ul>
+        <li>Le premier qui n'a plus de cartes a gagné. Chacun lui paie ${NJ.paie === 'cartes' ? '<b>1 jeton par carte</b> restée en main' : 'la <b>valeur des cartes</b> restées en main (As 1, 2 à 10 leur valeur, figures 10)'}.</li>
+        <li class="rappel">Qui garde une <b>belle carte</b> en main doit <b>doubler sa case</b> : il ajoute autant de jetons qu'elle en contient.</li>
+        <li>« <b>Grand Opéra</b> » : poser toutes ses cartes en une seule fois. On est payé, et on ramasse tout le plateau.</li></ul>
+    <h4>Sur cet écran</h4><ul>
+        <li>Touche une carte puis « Poser », ou « Toute la suite » pour poser d'un coup les cartes qui se suivent. Quand tu n'as pas la carte, le jeu dit « sans… » pour toi.</li>
+        <li>Les cases entourées de bleu : tu as leur belle carte. En pâle : la carte est déjà tombée. Le joueur entouré de bleu est le dernier qui a posé.</li></ul>
+    <h4>Conseils</h4><ul><li>Débarrasse-toi vite des belles cartes : une case pleine à doubler coûte cher.</li>
+        <li>Pour repartir, choisis la carte qui ouvre ta plus longue suite, surtout si elle passe par une belle carte ou finit sur un Roi.</li>
+        <li>Retiens les « sans » : si tout le monde a dit « sans 9 », les 9 sont cachés ou chez toi${NJ.arret ? ' (sauf si quelqu\'un s\'est arrêté exprès)' : ''}, et tu peux finir une suite sur un 8 pour repartir.</li></ul>`;
+}
+$('nj-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) njSelect(el.dataset.id); });
+$('nj-acts').addEventListener('click', e => { const b = e.target.closest('[data-nj]'); if (!b) return; const k = b.dataset.nj, id = NJ.sel[0];
+    if (k === 'stop') njHuman(() => njStop(0));
+    else if (k === 'play') njHuman(() => njPlay(0, id));
+    else if (k === 'oublie') njHuman(() => njPlay(0, id, false));
+    else if (k === 'suite' && njCanAct()) { const V = njSuiteOf(njCard(id)); NJ.suite = V.slice(1).map(c => c.id); njHuman(() => njPlay(0, id)); } });
+$('nj-stats').addEventListener('click', e => { if (e.target.closest('#nj-ib') && NJ.S) njInfos(); });
+$('nj-hint').addEventListener('click', njHint);
+$('nj-rules').addEventListener('click', () => showHelp(njRulesHTML()));
+$('nj-menu').addEventListener('click', njMenu);
+window.addEventListener('resize', () => { if (NJ.active) njRender(); });
+document.addEventListener('visibilitychange', () => { if (NJ.active) njSave(); });
+window.nainjaune = { NJ, njPlay, njStop, njCan, njCanStop, njAiChoice, njRender, njSuiteOf };
+// Le Nain jaune : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'nainjaune',
+    pays: 'France, Lorraine',
+    nom: 'Nain jaune',
+    famille: 'defausse',
+    sous: '3 à 8 joueurs, jetons',
+    desc: 'Le grand classique des familles, avec son plateau à cinq cases : pose tes cartes à la suite, ramasse les jetons des « belles cartes » (« Dame qui prend ! »), et vide ta main avant les autres.',
+    origine: `Né vers 1760 en Lorraine, sous le nom de « jeu du Nain » : il viendrait de Nicolas Ferry, dit « Bébé », le nain de Stanislas, duc de Lorraine et ancien roi de Pologne ; et aussi d'un conte de Madame d'Aulnoy, « Le Nain jaune » (1698). Les règles d'aujourd'hui datent de 1789, quand on l'appelait aussi « Lindor ». Règles croisées de Wikipédia, de regles-du-jeu.net et des notices des éditeurs Jumbo et Djeco.`,
+    actif: () => NJ.active,
+    enregistrer: () => njSave(),
+    partie: () => { const s = loadJSON('nainjaune_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le Nain jaune · manche ${s.manche} · tu as ${s.chips[0]} jetons`,
+    enregistree: s => `Nain jaune enregistré : manche ${s.manche}, tu as <b>${s.chips[0]}</b> jetons.`,
+    reprendre: () => njStart({ resume: true }),
+    ordis: o => o.njN,
+    reglages: [{
+        lignes: [
+            { titre: 'Nain jaune : adversaires', cle: 'njN', choix: [[2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6'], [7, '7']], defaut: 3 },
+            { titre: 'Les perdants paient', cle: 'njPaie', choix: [['points', 'La valeur de leurs cartes'], ['cartes', '1 jeton par carte']], defaut: 'points' },
+            { titre: 'Quand on a la carte qui suit', cle: 'njArret', choix: [[true, 'On peut s\'arrêter exprès'], [false, 'On doit continuer']], defaut: true },
+            { titre: '« Dame qui prend ! »', cle: 'njDire', choix: [[false, 'Le jeu le dit'], [true, 'À moi de le dire']], defaut: false },
+            { titre: 'La partie', cle: 'njDuree', choix: [[0, 'Jusqu\'à la ruine'], [5, '5 manches'], [10, '10 manches']], defaut: 0 },
+            { titre: 'Jetons au départ', cle: 'njDepart', choix: [[60, '60'], [120, '120'], [240, '240']], defaut: 120 },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `52 cartes, ${NJ_CARTES[o.njN + 1]} chacun. Chacun mise 15 jetons par manche : 10♦ 1, V♣ 2, D♠ 3, R♥ 4, et 5 sur le 7♦, le nain jaune. On pose des cartes à la suite, sans regarder la couleur.` + resultatsHTML(njStats(), 'manche'),
+    }],
+    lancer: o => njStart({ nai: o.njN, paie: o.njPaie, arret: o.njArret, dire: o.njDire, duree: o.njDuree, depart: o.njDepart }),
+    regles: o => avecTemp(NJ, { n: o.njN + 1, paie: o.njPaie, arret: o.njArret, dire: o.njDire, duree: o.njDuree, depart: o.njDepart }, njRulesHTML),
+    test: T => njStart({ nai: T.n || 3, paie: T.paie, arret: T.arret, dire: T.dire, duree: T.duree, depart: T.depart }),
 });
 // =====================================================================
 // SCOPA : 40 cartes (italiennes ou françaises), toi contre l'ordinateur
