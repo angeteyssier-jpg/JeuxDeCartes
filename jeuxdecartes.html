@@ -1033,6 +1033,50 @@
     .kvmini { display: inline-block; background: #fff; color: #222; border: 1px solid #bbb; border-radius: 4px; padding: 0 3px; margin: 0 1px; font-weight: 800; font-size: 12.5px; line-height: 1.4; white-space: nowrap; }
     .kvmini.red { color: #c62828; } .kvmini .su { width: .85em; height: .85em; }
     #kv-choix button .su { width: 22px; height: 22px; } #kv-choix button.red { color: #d32f2f; } #kv-choix button.seul { grid-column: 1 / 3; }
+    /* ===================== TRESSETTE ===================== */
+    #tressette { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #tressette[hidden] { display: none; }
+    #ts-stats { height: 46px; overflow: hidden; align-content: center; }
+    #ts-stats .chip { font-size: 12px; padding: 2px 7px; }
+    #ts-top { display: flex; justify-content: center; padding: 4px 8px 0; flex-shrink: 0; height: 74px; box-sizing: border-box; }
+    #ts-top .ropp { max-width: 220px; flex: 0 1 220px; }
+    #tressette .ropp { font-size: 12px; line-height: 1.3; }
+    #ts-info { text-align: center; font-size: 13px; padding: 3px 8px 0; flex-shrink: 0; line-height: 1.35; height: 50px; box-sizing: border-box; overflow: hidden; }
+    #ts-info b.big { font-size: 16px; }
+    .tstag2 { display: inline-block; background: #ffd54f; color: #222; border-radius: 6px; padding: 0 5px; font-size: 11px; font-weight: 700; margin-top: 2px; }
+    .tsbub { display: inline-block; background: #fff; color: #222; border-radius: 8px; padding: 1px 6px; font-size: 11.5px; margin-top: 2px; font-weight: 700; }
+    #ts-mid { flex: 1; min-height: 0; display: flex; align-items: center; gap: 6px; padding: 6px; }
+    #ts-mid .sqside { width: 84px; flex-shrink: 0; }
+    #ts-center { flex: 1; min-width: 0; max-height: 100%; display: flex; align-items: center; justify-content: center; }
+    #ts-trick { display: grid; grid-template-columns: auto auto auto; grid-template-areas: ". s2 ." "s1 . s3" ". s0 ."; justify-content: center; align-content: center; gap: 0 8px; }
+    #ts-trick .tss2 { grid-area: s2; } #ts-trick .tss1 { grid-area: s1; } #ts-trick .tss3 { grid-area: s3; } #ts-trick .tss0 { grid-area: s0; }
+    #ts-trick .tss1, #ts-trick .tss3 { margin: calc(var(--th) * -0.3) 0; }
+    #ts-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; box-sizing: border-box; }
+    #ts-msg.err { color: #ffe082; }
+    #ts-acts { display: flex; justify-content: center; gap: 6px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; }
+    #ts-acts .act { padding: 5px 10px; font-size: 13px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; white-space: normal; }
+    #ts-acts .act small { display: block; font-size: 10.5px; font-weight: 400; opacity: .85; }
+    #ts-me { display: block; min-height: 19px; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; }
+    #ts-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 32px); }
+    #ts-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #ts-hand .card.sel { transform: translateY(-16px); outline: 3px solid #ffd54f; outline-offset: -1px; }
+    #ts-hand .card.no { filter: brightness(0.62); }
+    .tsres td, .tsres th { text-align: center; } .tsres td:first-child, .tsres th:first-child { text-align: left; }
+    .tsexp { font-size: 13px; }
+    /* les cartes italiennes */
+    .card.tsc { background: #fffdf5; }
+    .card.tsc .tsart { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .card.tsc .rk { top: 2px; left: 3px; font-size: calc(var(--w, var(--cw)) * 0.29); }
+    .card.tsc .rk span { font-size: 1em; margin-top: 1px; } .card.tsc .rk svg { display: block; margin: 0 auto; width: 0.9em; height: 0.9em; }
+    .card.tsc.tsD, .tsmini.tsD { color: #9a6b00; } .card.tsc.tsC, .tsmini.tsC { color: #b71c1c; } .card.tsc.tsS, .tsmini.tsS { color: #1553a0; } .card.tsc.tsB, .tsmini.tsB { color: #2e7d32; }
+    .card .tstag { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: calc(var(--w, var(--cw)) * 0.17); line-height: 1.25; font-weight: 800; color: #4a3400; background: rgba(255,224,120,0.92); border-radius: 0 0 5px 5px; }
+    .tsmini { display: inline-block; background: #fff; border: 1px solid #bbb; border-radius: 4px; padding: 0 3px; margin: 0 1px; font-weight: 800; font-size: 12.5px; line-height: 1.4; white-space: nowrap; }
+    .tsmini.red { color: #c62828; } .tsmini.noir { color: #222; } .tsmini svg, .tssu svg { width: .95em; height: .95em; vertical-align: -0.14em; }
+    .ifl .tssu svg { width: 1.2em; height: 1.2em; }
+    .tscartes { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; } .tscartes .card { --w: 46px; width: 46px; height: 67px; }
+    #ts-acts .act.sig { background: #e3f2fd; color: #0d3c6e; }
+    .tssig { background: #4fc3f7; color: #06281a; }
+    .tirc.img .card.tsc { --w: 40px; width: 40px; height: 58px; margin-top: 3px; }
     /* ===================== DAME DE PIQUE (HEARTS) ===================== */
     #hearts { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #hearts[hidden] { display: none; }
@@ -3278,6 +3322,22 @@
     <span id="kv-me" class="pname t0"></span>
     <div id="kv-hand"></div>
 </div>
+<div id="tressette" hidden>
+    <header>
+        <button class="top-btn" id="ts-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Tressette</span>
+        <div id="ts-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="ts-hint" title="Indice">💡</button>
+        <button class="top-btn" id="ts-rules" title="Règles">?</button>
+    </header>
+    <div id="ts-top"></div>
+    <div id="ts-info"></div>
+    <div id="ts-mid"><div id="ts-left" class="sqside"></div><div id="ts-center"></div><div id="ts-right" class="sqside"></div></div>
+    <div id="ts-msg"></div>
+    <div id="ts-acts"></div>
+    <span id="ts-me" class="pname t0"></span>
+    <div id="ts-hand"></div>
+</div>
 <div id="hearts" hidden>
     <header>
         <button class="top-btn" id="ht-menu" title="Menu : feuille de marque, donne précédente, écran de départ">☰</button>
@@ -3879,7 +3939,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.29';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.30';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -15179,6 +15239,653 @@ declareJeu({
     lancer: o => kvStart({ ecole: o.kvEcole, choix: o.kvChoix, donnes: o.kvDonnes }),
     regles: o => avecTemp(KV, { ecole: o.kvEcole, choix: o.kvChoix, donnes: o.kvDonnes }, kvRulesHTML),
     test: T => kvStart({ ecole: T.ecole, choix: T.choix, donnes: T.donnes }),
+});
+// =====================================================================
+// LE TRESSETTE : les cartes italiennes, dessinées pour ce jeu (40 cartes)
+// D = denari (deniers), C = coppe (coupes), S = spade (épées), B = bastoni (bâtons) ; les symboles sont ceux de la Scopa (SC_ICON)
+// 1 = Asso, 2 à 7, 8 = Fante (F, le Valet), 9 = Cavallo (C, le Cavalier), 10 = Re (R, le Roi) ; le Fante et le Re viennent du Jass (JA_PERS)
+// =====================================================================
+const TS_LET = { 1: 'A', 8: 'F', 9: 'C', 10: 'R' };
+const TS_FRL = { 1: 'A', 8: 'V', 9: 'D', 10: 'R' };
+const TS_NOM = { D: 'deniers', C: 'coupes', S: 'épées', B: 'bâtons' };
+const TS_IT = { D: 'denari', C: 'coppe', S: 'spade', B: 'bastoni' };
+// le Cavallo (100 × 100) : le cavalier et la tête de son cheval
+const TS_CAV = '<path d="M34 100c0-22 10-34 28-34s30 10 32 34z" fill="currentColor" stroke="#222" stroke-width="3"/><circle cx="64" cy="48" r="17" fill="#f7d3b0" stroke="#222" stroke-width="3"/><circle cx="58" cy="47" r="2.4"/><circle cx="70" cy="47" r="2.4"/><path d="M58 56q6 4 12 0" stroke="#a33" stroke-width="2.6" fill="none"/><path d="M44 40c4-18 34-20 40-2-10-4-30-4-40 2z" fill="currentColor" stroke="#222" stroke-width="3"/><path d="M80 28c6-14 14-16 18-14-2 8-6 14-14 18z" fill="#fff" stroke="#222" stroke-width="2"/>' +
+    '<path d="M4 100V92c2-14 6-24 6-34L4 62c-5-2-5-9-2-12l14-20 2-12 8 8c14 4 20 18 20 34 0 14-2 28 2 40z" fill="#8a5a2b" stroke="#222" stroke-width="3" stroke-linejoin="round"/><path d="M27 27c14 6 20 22 19 44" fill="none" stroke="#3e2412" stroke-width="6" stroke-linecap="round"/><circle cx="18" cy="42" r="2.6"/><path d="M5 57l14-6 12 14" fill="none" stroke="#ffc928" stroke-width="3"/>';
+// la place des symboles (carte de 108 × 156 ; le coin en haut à gauche est pris)
+const TS_PIPS = {
+    2: [[56, 22, 40], [56, 94, 40]], 3: [[60, 10, 36], [60, 60, 36], [60, 110, 36]], 4: [[34, 22, 32], [72, 22, 32], [34, 102, 32], [72, 102, 32]],
+    5: [[34, 14, 30], [74, 14, 30], [54, 63, 30], [34, 112, 30], [74, 112, 30]], 6: [[36, 14, 30], [74, 14, 30], [36, 63, 30], [74, 63, 30], [36, 112, 30], [74, 112, 30]],
+    7: [[40, 8, 28], [76, 8, 28], [40, 44, 28], [76, 44, 28], [58, 80, 28], [40, 116, 28], [76, 116, 28]],
+};
+const tsIc = (s, x, y, w) => SC_ICON[s].replace('<svg ', `<svg x="${x}" y="${y}" width="${w}" height="${w}" `);
+function tsArt(c) {
+    if (TS_PIPS[c.v]) return TS_PIPS[c.v].map(([x, y, w]) => tsIc(c.s, x, y, w)).join('');
+    if (c.v === 1) return tsIc(c.s, 24, 52, 74);
+    const fig = `<svg x="18" y="${c.v === 9 ? 68 : 72}" width="86" height="86" viewBox="0 0 100 100">${c.v === 8 ? JA_PERS.U : c.v === 9 ? TS_CAV : JA_PERS.K}</svg>`;
+    return fig + tsIc(c.s, 58, 12, 42);
+}
+function tsCardEl(c, cls = '') {
+    let d;
+    if (TS.fr) d = rmCardEl({ r: TS_FRL[c.v] || String(c.v), s: SC_FR[c.s], id: c.id }, cls);
+    else {
+        d = document.createElement('div');
+        d.className = `card tsc ts${c.s} ${cls}`;
+        d.dataset.id = c.id;
+        d.innerHTML = `<svg class="tsart" viewBox="0 0 108 156">${tsArt(c)}</svg><div class="rk">${TS_LET[c.v] || c.v}<span>${SC_ICON[c.s]}</span></div>`;
+    }
+    if (c.v === 1) d.insertAdjacentHTML('beforeend', '<span class="tstag">1 point</span>');       // l'As : la seule carte qui vaut un point entier
+    return d;
+}
+// =====================================================================
+// LE TRESSETTE (Italie) — règles de Pagat (pagat.com/tressette/tressette.html), recoupées avec Wikipédia et la « Bibbia del Tressette ».
+// 4 joueurs en équipes (toi et l'Ordi 2 en face), 40 cartes italiennes, 10 chacun (par 5), dans le sens inverse des aiguilles d'une montre.
+// Pas d'atout. L'ordre : 3, 2, As, Re, Cavallo, Fante, 7, 6, 5, 4. Il faut fournir, c'est tout.
+// Les points, en tiers : l'As 1 point, le 3, le 2 et les figures 1/3 ; le dernier pli 1 point. 11 points et 2/3 en tout, les tiers seuls sont perdus : 11.
+// Les annonces (« accusi ») à la fin du premier pli : trois 3, trois 2 ou trois As 3 points (quatre : 4) ; 3, 2 et As d'une couleur (« napoletana ») 3.
+// Les signes, seulement en entamant : « busso » (mets ta plus forte et rejoue la couleur), « volo » (ma dernière), « striscio » (j'en ai d'autres, petites).
+// =====================================================================
+const TS = {
+    active: false, S: null, dealer: 0, scores: [0, 0], accusi: true, signes: true, cappotto: 'points', target: 21, fr: false, history: [], over: false, manche: 0,
+    winner: -1, busy: false, aiRunning: false, gen: 0, sel: [], log: [], errs: [], result: null,
+};
+const TS_SUITS = ['D', 'C', 'S', 'B'];                                        // deniers, coupes, épées, bâtons
+const TS_ORD = [4, 5, 6, 7, 8, 9, 10, 1, 2, 3];                                // du plus faible au plus fort (8 Fante, 9 Cavallo, 10 Re)
+const TS_DECK = TS_SUITS.flatMap(s => TS_ORD.map((v, i) => ({ s, v, i, id: v + s })));
+const tsVal = c => (c.v === 1 ? 3 : c.v < 4 || c.v > 7 ? 1 : 0);               // en tiers de point
+const tsNext = p => (p + 3) % 4;                                              // vers la droite : 0 toi, 3 à droite, 2 en face, 1 à gauche
+const tsTeam = p => p % 2;
+const tsPartner = p => (p + 2) % 4;
+const tsFirst = () => tsNext(TS.dealer);
+const tsName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const tsSubj = p => (p === 0 ? 'Tu' : tsName(p));
+const tsIsHuman = p => p === 0 && !(TEST && TEST.tsBots);
+const tsSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const tsWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const tsSort = H => H.sort((a, b) => TS_SUITS.indexOf(a.s) - TS_SUITS.indexOf(b.s) || b.i - a.i);
+const tsPts = x => Math.floor(x / 3);                                         // les tiers qui restent sont perdus
+
+// les annonces d'une main (une carte peut servir dans deux annonces)
+function tsAccusi(H) {
+    const L = [];
+    for (const v of [3, 2, 1]) { const C = H.filter(c => c.v === v); if (C.length >= 3) L.push({ k: 'tris', v, cards: C, pts: C.length, sans: TS_SUITS.find(s => !C.some(c => c.s === s)) || null }); }
+    for (const s of TS_SUITS) { const C = H.filter(c => c.s === s && c.v <= 3); if (C.length === 3) L.push({ k: 'nap', s, cards: C, pts: 3 }); }
+    return L;
+}
+
+// ================= La donne =================
+function tsNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = TS_DECK.slice();
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const hands = [[], [], [], []];
+    let p = tsFirst();
+    for (let k = 0; k < 8; k++) { hands[p].push(...deck.splice(0, 5)); p = tsNext(p); }
+    hands.forEach(tsSort);
+    TS.S = {
+        phase: 'play', hands, init: hands.map(H => H.slice()), acc: {}, accPts: [0, 0], sig: null, sigs: [], ret: null,
+        trick: [], played: [], voids: [{}, {}, {}, {}], known: [[], [], [], []], tp: [0, 0], tricks: [0, 0, 0, 0], nTr: 0, turn: tsFirst(), done: false, last: null, lastW: -1,
+    };
+    TS.sel = []; TS.result = null;
+}
+
+// ================= Le jeu de la carte =================
+function tsBest(T) { let w = T[0]; for (let i = 1; i < T.length; i++) if (T[i].c.s === w.c.s && T[i].c.i > w.c.i) w = T[i]; return w; }
+function tsLegal(S, p) {
+    const H = S.hands[p];
+    if (!S.trick.length) return H.slice();
+    const A = H.filter(c => c.s === S.trick[0].c.s);
+    return A.length ? A : H.slice();
+}
+// les signes permis en entamant cette carte ; volo et striscio disent toujours la vérité
+function tsSigOK(H, c) {
+    const R = H.filter(x => x.s === c.s && x.id !== c.id);
+    return ['busso', !R.length ? 'volo' : R.some(x => x.i <= 6) ? 'striscio' : null].filter(Boolean);
+}
+function tsStep(S, p, c) {
+    if (S.trick.length && c.s !== S.trick[0].c.s) S.voids[p][S.trick[0].c.s] = true;
+    S.hands[p] = S.hands[p].filter(x => x.id !== c.id);
+    S.trick.push({ p, c }); S.played.push(c.id);
+    if (S.trick.length < 4) { S.turn = tsNext(p); return null; }
+    const w = tsBest(S.trick).p;
+    let g = 0; for (const x of S.trick) g += tsVal(x.c);
+    S.tricks[w]++; S.nTr++;
+    if (S.nTr === 10) { g += 3; S.done = true; }
+    S.tp[tsTeam(w)] += g;
+    S.last = S.trick; S.lastW = w; S.trick = []; S.turn = w;
+    return { w, g };
+}
+const tsLive = k => TS.scores[k] + (TS.S && TS.S.phase !== 'end' ? tsPts(TS.S.tp[k]) : 0);
+function tsClaim(first = 0) { for (const k of [first, 1 - first]) if (tsLive(k) >= TS.target) return k; return -1; }
+function tsPlay(p, id, sig = null) {
+    const S = TS.S;
+    if (!S || S.phase !== 'play' || S.done || S.turn !== p) return { ok: false };
+    const c = tsLegal(S, p).find(x => x.id === id), lead = !S.trick.length;
+    if (!c || (sig && (!TS.signes || !lead || !tsSigOK(S.hands[p], c).includes(sig)))) return { ok: false };
+    if (lead) {
+        S.sig = sig ? { p, s: c.s, k: sig } : null; S.ret = null;
+        if (sig) S.sigs.push({ n: S.nTr + 1, p, s: c.s, k: sig });
+        if (sig === 'volo') S.voids[p][c.s] = true;                            // tout le monde l'a entendu
+    }
+    const res = tsStep(S, p, c), r = Object.assign({ ok: true, p, c, sig, trickDone: !!res }, res || {});
+    if (res) {
+        if (S.sig && S.sig.k === 'busso' && res.w === tsPartner(S.sig.p)) S.ret = { p: res.w, s: S.sig.s };      // à lui de rejouer la couleur
+        S.sig = null;
+        if (S.nTr === 1 && TS.accusi) {
+            // la fin du premier pli : les annonces ; si tu en as une, on te demande si tu la dis
+            S.accW = res.w;
+            if (tsIsHuman(0) && tsAccusi(S.init[0]).length) { S.phase = 'accuso'; r.ask = true; return r; }
+            Object.assign(r, tsDeclare([0, 1, 2, 3]));
+            if (r.fin) return r;
+        }
+        tsCheckEnd(r);
+    }
+    return r;
+}
+// les joueurs L disent leurs annonces, dans l'ordre à partir de celui qui a gagné le pli ; les points sont marqués tout de suite
+function tsDeclare(L) {
+    const S = TS.S, r = { acc: [] };
+    let q = S.accW, win = -1;
+    for (let i = 0; i < 4; i++, q = tsNext(q)) {
+        const A = L.includes(q) ? tsAccusi(S.init[q]) : [];
+        if (!A.length || win >= 0) continue;
+        const pts = A.reduce((x, a) => x + a.pts, 0);
+        S.acc[q] = A; S.accPts[tsTeam(q)] += pts; TS.scores[tsTeam(q)] += pts;
+        S.known[q] = [...new Set(A.flatMap(a => a.cards.map(c => c.id)))];       // on a dit la couleur : tout le monde connaît ces cartes
+        r.acc.push({ p: q, A, pts });
+        win = tsClaim(tsTeam(q));
+    }
+    if (win >= 0) { r.fin = true; S.claim = win; tsEndDeal(); }
+    return r;
+}
+function tsAnswer(p, yes) {
+    const S = TS.S;
+    if (!S || S.phase !== 'accuso' || p !== 0) return { ok: false };
+    S.phase = 'play';
+    const r = Object.assign({ ok: true, p, answer: true, yes }, tsDeclare(yes ? [0, 1, 2, 3] : [1, 2, 3]));
+    if (!r.fin) tsCheckEnd(r);
+    return r;
+}
+function tsCheckEnd(r) {
+    const S = TS.S;
+    if (S.done) { r.fin = true; tsEndDeal(); return; }
+    const k = tsClaim(tsTeam(S.lastW));                                         // le but est atteint : on « se déclare dehors » (chiamarsi fuori)
+    if (k >= 0) { r.fin = true; S.claim = k; tsEndDeal(); }
+}
+function tsEndDeal() {
+    const S = TS.S, pts = [tsPts(S.tp[0]), tsPts(S.tp[1])];
+    // cappotto : tous les plis ; stramazzo : tous les points, mais l'autre équipe a fait un pli
+    let slam = null;
+    if (S.done) for (const k of [0, 1]) if (S.tricks[1 - k] + S.tricks[3 - k] === 0) slam = { k: 'cappotto', t: k }; else if (pts[1 - k] === 0) slam = { k: 'stramazzo', t: k };
+    let annule = 0;
+    if (slam) { annule = S.accPts[1 - slam.t]; TS.scores[1 - slam.t] -= annule; }         // qui n'a rien fait perd aussi ses annonces
+    TS.scores[0] += pts[0]; TS.scores[1] += pts[1];
+    S.phase = 'end'; S.done = true;
+    const w = S.claim !== undefined ? S.claim : slam && TS.cappotto === 'partie' ? slam.t : TS.scores.every(x => x >= TS.target) ? tsTeam(S.lastW) : TS.scores[0] >= TS.target ? 0 : TS.scores[1] >= TS.target ? 1 : -1;
+    TS.over = w >= 0; TS.winner = w;
+    const accPts = S.accPts.slice(); if (slam) accPts[1 - slam.t] = 0;
+    const tot = [pts[0] + accPts[0], pts[1] + accPts[1]];
+    TS.result = { tp: S.tp.slice(), pts, accPts, annule, tot, acc: S.acc, slam, claim: S.claim, nTr: S.nTr, tricks: S.tricks.slice(), init: S.init, lastW: S.lastW };
+    TS.history.push({ manche: TS.manche, pts, accPts, tot, slam });
+    TS.gen++;
+    if (!(TEST && TEST.tsBots)) tsStat(st => {
+        st.donnes++;
+        if (tot[0] > tot[1]) st.gagnees++;
+        if (slam && slam.t === 0) st.cappotti++;
+        if (TS.over) { st.parties++; if (w === 0) st.partiesGagnees++; }
+    });
+    tsSave();
+}
+
+// ================= L'ordinateur =================
+const tsCopy = S => ({ ...S, hands: S.hands.map(H => H.slice()), trick: S.trick.slice(), played: S.played.slice(), voids: S.voids.map(v => ({ ...v })), tp: S.tp.slice(), tricks: S.tricks.slice() });
+function tsUnseen(S, p) {
+    const known = new Set(S.played);
+    for (const c of S.hands[p]) known.add(c.id);
+    return TS_DECK.filter(c => !known.has(c.id));
+}
+// une donne imaginée : les cartes inconnues redistribuées, selon les couleurs qui manquent et les annonces
+function tsWorld(S, p, rnd = Math.random) {
+    const U = tsUnseen(S, p), slots = [], fixed = {};
+    for (const q of [0, 1, 2, 3]) if (q !== p) { slots.push({ q, n: S.hands[q].length, v: S.voids[q], got: [] }); for (const id of S.known[q]) fixed[id] = q; }
+    const give = slots.map(s => U.filter(c => fixed[c.id] === s.q)), pool = U.filter(c => fixed[c.id] === undefined);
+    const fits = (s, c) => !s.v[c.s];
+    for (let tries = 0; tries < 40; tries++) {
+        slots.forEach((s, i) => { s.got = give[i].slice(); });
+        const A = pool.slice();
+        for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; }
+        if (tries < 35) A.sort((a, b) => slots.filter(s => fits(s, a)).length - slots.filter(s => fits(s, b)).length);
+        let ok = true;
+        for (const c of A) {
+            const can = slots.filter(s => s.got.length < s.n && (tries >= 35 || fits(s, c)));
+            if (!can.length) { ok = false; break; }
+            let x = rnd() * can.reduce((y, s) => y + s.n - s.got.length, 0), k = 0;
+            while (k < can.length - 1 && (x -= can[k].n - can[k].got.length) > 0) k++;
+            can[k].got.push(c);
+        }
+        if (ok) break;
+    }
+    const W = tsCopy(S);
+    for (const s of slots) W.hands[s.q] = s.got;
+    return W;
+}
+// une façon simple de jouer (pour les donnes imaginées)
+function tsHeur(S, p) {
+    const L = tsLegal(S, p);
+    if (L.length <= 1) return L[0];
+    const U = tsUnseen(S, p), top = {}, cnt = {}, foe = q => tsTeam(q) !== tsTeam(p);
+    for (const s of TS_SUITS) { top[s] = -1; cnt[s] = 0; }
+    for (const x of U) { cnt[x.s]++; if (x.i > top[x.s]) top[x.s] = x.i; }
+    const cost = c => tsVal(c) * 4 + c.i + (c.i > top[c.s] ? 6 : 0);
+    const low = A => A.reduce((a, b) => (cost(b) < cost(a) ? b : a));
+    if (!S.trick.length) {
+        const M = L.filter(c => c.i > top[c.s]);                                // les cartes maîtresses : l'As d'abord, puis la couleur la plus longue
+        if (M.length) { const n = s => L.filter(c => c.s === s).length; return M.reduce((a, b) => (tsVal(b) * 10 + n(b.s) > tsVal(a) * 10 + n(a.s) ? b : a)); }
+        // sinon une petite carte de sa couleur la plus longue
+        const n = s => L.filter(c => c.s === s).length, z = L.filter(c => !tsVal(c));
+        return z.length ? z.reduce((a, b) => (n(b.s) > n(a.s) || (n(b.s) === n(a.s) && b.i < a.i) ? b : a)) : low(L);
+    }
+    const w = tsBest(S.trick), led = S.trick[0].c.s, after = [];
+    for (let q = tsNext(p); q !== S.trick[0].p; q = tsNext(q)) after.push(q);
+    const holds = c => c.s === led && !(top[led] > c.i && after.some(q => foe(q) && !S.voids[q][led]));
+    if (!foe(w.p) && holds(w.c)) {
+        // le partenaire gagne : l'As, sinon une figure, sinon une petite
+        const A = L.filter(c => tsVal(c) && (c.v === 1 || c.i <= 6));
+        return A.length ? A.reduce((a, b) => (tsVal(b) > tsVal(a) || (tsVal(b) === tsVal(a) && b.i < a.i) ? b : a)) : low(L);
+    }
+    const win = L.filter(c => c.s === led && c.i > w.c.i);
+    if (win.length) {
+        const sure = win.filter(holds), pot = S.trick.reduce((x, y) => x + tsVal(y.c), 0);
+        if (sure.length) { const a = sure.find(c => c.v === 1); if (a) return a; if (pot || !after.length || S.nTr >= 7) return low(sure); }
+    }
+    return low(L);
+}
+function tsPlayout(W) { let n = 0; while (!W.done && n++ < 45) { const q = W.turn; tsStep(W, q, tsHeur(W, q)); } return W; }
+const tsEval = (W, me) => W.tp[me] - W.tp[1 - me] + (tsPts(W.tp[1 - me]) === 0 ? 6 : tsPts(W.tp[me]) === 0 ? -6 : 0);
+function tsAiCard(p, conv = true) {
+    const S = TS.S;
+    let L = tsLegal(S, p);
+    if (TEST && TEST.tsRandom && TEST.tsRandom[p]) return L[Math.floor(Math.random() * L.length)];
+    if (L.length <= 1) return L[0];
+    // les conventions : le partenaire a dit « busso » : sa plus forte carte, si elle peut gagner ; et quand elle a gagné, rejouer la couleur
+    if (conv && S.trick.length && S.sig && S.sig.k === 'busso' && S.sig.p === tsPartner(p) && L[0].s === S.sig.s) {
+        const hi = L.reduce((a, b) => (b.i > a.i ? b : a));
+        if (hi.i > tsBest(S.trick).c.i) return hi;
+    }
+    if (conv && !S.trick.length && S.ret && S.ret.p === p) { const A = L.filter(c => c.s === S.ret.s); if (A.length) L = A; }
+    if (L.length === 1) return L[0];
+    const K = TEST && TEST.tsMC !== undefined ? TEST.tsMC : 40, h = tsHeur(S, p);
+    if (!K) return L.includes(h) ? h : L[0];
+    const tot = L.map(() => 0), me = tsTeam(p);
+    for (let n = 0; n < K; n++) {
+        const W0 = tsWorld(S, p);
+        L.forEach((c, i) => { const W = tsCopy(W0); tsStep(W, p, c); tot[i] += tsEval(tsPlayout(W), me); });
+    }
+    let best = 0;
+    L.forEach((c, i) => { if (tot[i] > tot[best] + 1e-9 || (Math.abs(tot[i] - tot[best]) < 1e-9 && c.id === h.id)) best = i; });
+    return L[best];
+}
+// le signe de l'ordinateur en entamant c
+function tsAiSig(p, c) {
+    const S = TS.S;
+    if (!TS.signes || S.trick.length || (TEST && TEST.tsSig && !TEST.tsSig[tsTeam(p)])) return null;
+    const R = S.hands[p].filter(x => x.s === c.s && x.id !== c.id), U = tsUnseen(S, p).filter(x => x.s === c.s);
+    if (!U.length || S.nTr === 9) return null;                                  // plus personne n'a de cette couleur
+    if (!R.length) return 'volo';
+    const top = Math.max(...U.map(x => x.i));
+    // busso : une couleur longue, avec une carte forte derrière (il manque la maîtresse : que le partenaire la sorte)
+    if (c.i < top && R.length >= 2 && R.some(x => x.i >= 7)) return 'busso';
+    return R.some(x => x.i <= 6) && c.i > top ? null : R.some(x => x.i <= 6) ? 'striscio' : null;
+}
+
+// ================= Enregistrement, statistiques =================
+function tsStats() { return Object.assign({ donnes: 0, gagnees: 0, cappotti: 0, parties: 0, partiesGagnees: 0 }, loadJSON('tressette_stats', {})); }
+function tsStat(fn) { const s = tsStats(); fn(s); if (!(TEST && !TEST.tsSave)) saveJSON('tressette_stats', s); }
+const TS_SAVE = ['S', 'dealer', 'scores', 'accusi', 'signes', 'cappotto', 'target', 'fr', 'history', 'over', 'manche', 'winner', 'result'];
+function tsSave() {
+    if (TEST && !TEST.tsSave) return;
+    const o = {}; for (const k of TS_SAVE) o[k] = TS[k];
+    saveJSON('tressette_game', o);
+}
+// =====================================================================
+// LE TRESSETTE : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function tsMsg(text, err = false) { const m = $('ts-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const tsIcon = s => `<span class="tssu">${TS.fr ? SUI(SC_FR[s]) : SC_ICON[s]}</span>`;
+const tsSn = s => (TS.fr ? SUIT_NAME[SC_FR[s]] : TS_NOM[s]);
+const tsSd = s => (/^[aeiouyé]/.test(tsSn(s)) ? "d'" : 'de ') + tsSn(s);
+const tsL = v => (TS.fr ? TS_FRL : TS_LET)[v] || v;
+const tsMini = c => `<span class="tsmini ${TS.fr ? (RED[SC_FR[c.s]] ? 'red' : 'noir') : 'ts' + c.s}">${tsL(c.v)}${TS.fr ? SUI(SC_FR[c.s]) : SC_ICON[c.s]}</span>`;
+const tsCn = c => `${{ 1: "l'As", 8: TS.fr ? 'le Valet' : 'le Fante', 9: TS.fr ? 'la Dame' : 'le Cavallo', 10: TS.fr ? 'le Roi' : 'le Re' }[c.v] || 'le ' + c.v} ${tsSd(c.s)}`;
+const tsUp = s => s[0].toUpperCase() + s.slice(1);
+const tsPl = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
+// des tiers de point, en clair : 7 → « 2 et 1/3 »
+const tsT = x => { const q = Math.floor(x / 3), r = x % 3; return !r ? String(q) : `${q ? q + ' et ' : ''}${r}/3`; };
+const TS_SIG = { busso: ['✊', 'Busso', 'mets ta plus forte, et rejoue la couleur'], volo: ['🕊', 'Volo', 'c\'est ma dernière de cette couleur'], striscio: ['↔', 'Striscio', 'j\'ai d\'autres petites cartes de cette couleur'] };
+const tsAccTxt = a => (a.k === 'nap' ? `napoletana ${tsSd(a.s)}` : `${a.cards.length === 4 ? 'les quatre' : 'trois'} ${a.v === 1 ? 'As' : a.v}${a.sans ? ` (sans celui ${tsSd(a.sans)})` : ''}`) + ` : ${a.pts}`;
+const tsActor = () => { const S = TS.S; return !S || S.phase === 'end' ? null : S.phase === 'accuso' ? 0 : S.done ? null : S.turn; };
+const tsCanAct = () => TS.active && !TS.busy && TS.S && tsActor() === 0 && tsIsHuman(0);
+
+function tsBox(p) {
+    const S = TS.S, sg = S.sig && S.sig.p === p ? `<br><span class="tsbub tssig">${TS_SIG[S.sig.k][0]} ${TS_SIG[S.sig.k][1]} !</span>` : '';
+    const ac = !sg && S.acc[p] ? `<br><span class="tsbub">annonce ${S.acc[p].reduce((x, a) => x + a.pts, 0)}</span>` : '';
+    return `<div class="ropp${tsActor() === p ? ' turn' : ''}"><b>${tsName(p)}</b>${p === 2 ? ' <small>(partenaire)</small>' : ''}${TS.dealer === p ? '<br><small>donneur</small>' : tsFirst() === p ? '<br><small>premier</small>' : ''}<br>${tsPl(S.tricks[p], 'pli')}${sg || ac}</div>`;
+}
+function tsRender() {
+    if (!TS.active || !TS.S) return;
+    const S = TS.S, H0 = S.hands[0], can = tsCanAct();
+    $('ts-stats').innerHTML = `<span class="chip">Vous ${tsLive(0)} – ${tsLive(1)} Eux</span><span class="chip">en ${TS.target}</span><span class="chip">donne ${TS.manche}</span>`;
+    $('ts-top').innerHTML = tsBox(2); $('ts-left').innerHTML = tsBox(1); $('ts-right').innerHTML = tsBox(3);
+    $('ts-info').innerHTML = `<b>3 › 2 › A › ${tsL(10)} › ${tsL(9)} › ${tsL(8)} › 7 › 6 › 5 › 4</b><br><small>Les plis : vous <b>${tsT(S.tp[0])}</b> – <b>${tsT(S.tp[1])}</b> eux</small> ${infoBtn('ts-ib')}`;
+    const cen = $('ts-center'), tr = document.createElement('div');
+    cen.innerHTML = ''; tr.id = 'ts-trick';
+    const show = S.trick.length ? S.trick : (S.last || []), done = !S.trick.length && S.last;
+    for (const p of [2, 1, 3, 0]) {
+        const x = show.find(y => y.p === p), slot = document.createElement('div');
+        slot.className = `skslot tss${p}` + (done ? ' done' : '') + (done && S.lastW === p ? ' win' : '');
+        slot.appendChild(x ? tsCardEl(x.c) : Object.assign(document.createElement('div'), { className: 'card skvide' }));
+        tr.appendChild(slot);
+    }
+    cen.appendChild(tr);
+    // les boutons : jouer (avec ou sans signe quand on entame), ou dire ses annonces à la fin du premier pli
+    const acts = $('ts-acts');
+    acts.innerHTML = '';
+    if (can && S.phase === 'accuso') {
+        const n = tsAccusi(S.init[0]).reduce((x, a) => x + a.pts, 0);
+        acts.innerHTML = `<button class="act go" data-ts="oui">Annoncer<small>+${tsPl(n, 'point')}</small></button><button class="act" data-ts="non">Ne rien dire</button>`;
+    } else if (can && TS.sel.length) {
+        const c = H0.find(x => x.id === TS.sel[0]);
+        if (c) acts.innerHTML = `<button class="act go" data-ts="play">Jouer${TS.signes && !S.trick.length ? '<small>sans signe</small>' : ' ' + tsCn(c)}</button>` +
+            (TS.signes && !S.trick.length ? tsSigOK(H0, c).map(k => `<button class="act sig" data-ts="${k}">${TS_SIG[k][0]} ${TS_SIG[k][1]}<small>${{ busso: 'mets ta plus forte', volo: 'ma dernière', striscio: 'j\'en ai d\'autres' }[k]}</small></button>`).join('') : '');
+    }
+    $('ts-hint').disabled = !can;
+    const h = $('ts-hand');
+    h.innerHTML = '';
+    const legal = can && S.phase === 'play' ? new Set(tsLegal(S, 0).map(c => c.id)) : null;
+    H0.forEach(c => h.appendChild(tsCardEl(c, [TS.sel.includes(c.id) ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = H0.length;
+    const step = n > 1 ? Math.min(cw + 4, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('ts-me');
+    me.className = 'pname t0' + (tsActor() === 0 ? ' turn' : '');
+    me.innerHTML = `${tsName(0)}${TS.dealer === 0 ? ' · donneur' : tsFirst() === 0 ? ' · premier' : ''} · ${tsPl(S.tricks[0], 'pli')}${S.sig && S.sig.p === 0 ? ` · ${TS_SIG[S.sig.k][0]} ${TS_SIG[S.sig.k][1]} !` : ''}`;
+}
+
+// --- ℹ️ : toute la donne ---
+const tsAccHTML = acc => Object.keys(acc).map(q => `${+q === 0 ? 'Toi' : tsName(+q)} : ${acc[q].map(a => `${tsAccTxt(a)} ${a.cards.map(tsMini).join('')}`).join(' ; ')}`).join('<br>');
+function tsShowInfo() {
+    const S = TS.S;
+    if (!S) return;
+    const gone = new Set(S.played), mine = new Set(S.hands[0].map(c => c.id));
+    const row = s => infoRow(tsIcon(s), infoSuit(TS_DECK.filter(c => c.s === s).sort((a, b) => b.i - a.i), gone, mine, tsMini));
+    const vo = [1, 2, 3].map(p => { const L = TS_SUITS.filter(s => S.voids[p][s]); return L.length ? `${tsName(p)} : plus de ${L.map(tsSn).join(', ')}` : ''; }).filter(Boolean);
+    infoPage(`Tressette, donne ${TS.manche}`, [
+        { h: 'L\'ordre et les points', html: `<p>3 › 2 › As › ${tsL(10)} › ${tsL(9)} › ${tsL(8)} › 7 › 6 › 5 › 4, sans atout.<br>As : 1 point ; 3, 2 et figures : 1/3 ; dernier pli : 1 point.</p>` },
+        { h: 'La marque', html: `<p>Les plis : vous ${tsT(S.tp[0])}, eux ${tsT(S.tp[1])} (les tiers seuls ne comptent pas).${Object.keys(S.acc).length ? '<br>Les annonces :<br>' + tsAccHTML(S.acc) : ''}</p>` },
+        { h: 'Les signes de la donne', html: S.sigs.length ? `<p>${S.sigs.map(x => `Pli ${x.n}, ${x.p === 0 ? 'toi' : tsName(x.p)} : ${TS_SIG[x.k][0]} <b>${TS_SIG[x.k][1]}</b> à ${tsSn(x.s)}`).join('<br>')}</p>` : '' },
+        { h: 'Les cartes', html: TS_SUITS.map(row).join('') + INFO_LEG },
+        { h: 'Qui n\'a plus de quoi', html: vo.length ? `<p>${vo.join('<br>')}</p>` : '' },
+        { h: 'Le dernier pli', html: S.last ? infoTrick(S.last.map(x => ({ who: x.p === 0 ? 'Toi' : tsName(x.p), h: tsMini(x.c), w: x.p === S.lastW })), '') : '' },
+    ]);
+}
+
+// --- Le déroulement ---
+function tsLog(m) { TS.log.push(m); if (TS.log.length > 3) TS.log.shift(); tsMsg(TS.log.join('<br>')); }
+function tsAfter(r) {
+    TS.busy = TS.aiRunning = false;
+    TS.sel = [];
+    const S = TS.S, t = r.p === 0;
+    let pause = 0;
+    if (r.c) {
+        let m = `${tsSubj(r.p)} joue${t ? 's' : ''} ${tsCn(r.c)}.`;
+        if (r.sig) { m += ` <b>${TS_SIG[r.sig][0]} « ${TS_SIG[r.sig][1]} ! »</b> (${TS_SIG[r.sig][2]})`; if (!t) pause = 700; }
+        if (r.trickDone) { m += ` ${r.w === 0 ? 'Tu gagnes' : tsName(r.w) + ' gagne'} le pli (${tsT(r.g)}).`; pause = 850; }
+        tsLog(m);
+    } else if (r.answer && !r.yes) tsLog('Tu ne dis rien de tes annonces.');
+    if (r.acc && r.acc.length) {
+        const txt = r.acc.map(x => `${x.p === 0 ? 'Toi' : tsName(x.p)} : ${x.A.map(tsAccTxt).join(', ')}`);
+        tsLog(`Annonces : ${txt.join(' ; ')}.`);
+        flashBox(`<b>Annonces</b><br>${r.acc.map(x => `${x.p === 0 ? 'Toi' : tsName(x.p)} : ${x.A.map(tsAccTxt).join('<br>')}<br>${[...new Set(x.A.flatMap(a => a.cards))].map(tsMini).join('')}`).join('<br>')}`, 3600);
+        pause = 2800;
+    }
+    if (S.phase === 'end') { tsRender(); setTimeout(tsShowResult, TEST && !TEST.realtime ? 0 : Math.max(1000, pause)); return; }
+    tsSave(); tsRender();
+    if (tsActor() === 0) pause = Math.min(pause, 400);
+    setTimeout(tsContinue, TEST && !TEST.realtime ? 0 : pause);
+}
+function tsContinue() {
+    if (!TS.active || !TS.S || TS.S.phase === 'end') return;
+    const a = tsActor();
+    if (a === null) return;
+    if (!tsIsHuman(a)) { setTimeout(tsAiTurn, 0); return; }
+    tsRender(); tsPrompt();
+}
+function tsPrompt() {
+    const S = TS.S;
+    let q;
+    if (S.phase === 'accuso') q = `Fin du premier pli : tu peux annoncer ${tsAccusi(S.init[0]).map(tsAccTxt).join(', ')}. Tout le monde saura que tu as ces cartes.`;
+    else if (S.trick.length) q = tsRuleTxt(S);
+    else {
+        q = 'À toi d\'entamer.';
+        if (S.ret && S.ret.p === 0) q += ` Ton partenaire avait dit « busso » : il aimerait que tu rejoues ${tsSn(S.ret.s)}.`;
+    }
+    tsMsg(TS.log.join('<br>') + (TS.log.length ? '<br>' : '') + '<b>' + q + '</b>');
+}
+function tsRuleTxt(S) {
+    const led = S.trick[0].c.s, has = S.hands[0].some(c => c.s === led), b = S.sig && S.sig.p === 2 && S.sig.k === 'busso' && has;
+    return has ? `Fournis : une carte ${tsSd(led)}.${b ? ' Ton partenaire a dit « busso » : il attend ta plus forte.' : ''}` : `Tu n'as pas de carte ${tsSd(led)} : joue ce que tu veux (tu ne peux pas gagner le pli, il n'y a pas d'atout).`;
+}
+async function tsAiTurn() {
+    if (TS.aiRunning || !TS.active || !TS.S) return;
+    const p = tsActor();
+    if (p === null || tsIsHuman(p)) return;
+    const gen = TS.gen;
+    TS.aiRunning = TS.busy = true;
+    tsRender();
+    try {
+        await tsWait(tsSpeed());
+        if (HALTED || !TS.active || gen !== TS.gen || tsActor() !== p) return;
+        const c = tsAiCard(p), r = tsPlay(p, c.id, tsAiSig(p, c));
+        if (TEST && TEST.check) TEST.check(TS, r);
+        if (!r.ok) { TS.errs.push(['coup refusé', p]); return; }
+        TS.aiRunning = false;
+        tsAfter(r);
+    } finally { TS.aiRunning = false; TS.busy = false; }
+}
+function tsShowResult() {
+    const R = TS.result;
+    if (!R) return;
+    if (TEST && TEST.tsBots) { hook('onTressetteDonne', R, TS); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (TS.over) tsNewPartie(); else tsNewManche(); } }, 0); return; }
+    const who = k => (k === 0 ? 'vous' : 'eux');
+    const head = R.claim !== undefined ? (R.claim === 0 ? `Vous atteignez ${TS.target} !` : `Ils atteignent ${TS.target}`) : R.slam ? `« ${tsUp(R.slam.k)} » pour ${who(R.slam.t)} !` : R.tot[0] === R.tot[1] ? 'Donne à égalité' : R.tot[0] > R.tot[1] ? 'Vous gagnez la donne' : 'Ils gagnent la donne';
+    const line = (n, f) => `<tr><td>${n}</td><td>${f(0) || ''}</td><td>${f(1) || ''}</td></tr>`;
+    const body = `<table class="sheet tsres"><tr><th></th><th>Vous</th><th>Eux</th></tr>${line('Les plis', k => (R.tp[k] % 3 ? `${tsT(R.tp[k])} → <b>${R.pts[k]}</b>` : `<b>${R.pts[k]}</b>`))}` +
+        (R.accPts[0] || R.accPts[1] ? line('Les annonces', k => R.accPts[k]) : '') +
+        `<tr><td><b>La donne</b></td><td><b>+${R.tot[0]}</b></td><td><b>+${R.tot[1]}</b></td></tr><tr><td><b>Total</b></td><td><b>${TS.scores[0]}</b></td><td><b>${TS.scores[1]}</b></td></tr></table>` +
+        `<p class="tsexp">Les tiers de point qui restent sont perdus.${R.nTr === 10 ? ` Le dernier pli (1 point) est pour ${who(tsTeam(R.lastW))}.` : ''}</p>` +
+        (Object.keys(R.acc).length ? `<p class="tsexp"><b>Les annonces :</b><br>${tsAccHTML(R.acc)}</p>` : '') +
+        (R.slam ? `<p class="tsexp"><b>${tsUp(R.slam.k)}</b> : ${R.slam.k === 'cappotto' ? 'une équipe a fait tous les plis' : 'une équipe a pris tous les points, même si l\'autre a fait un pli'}.${R.annule ? ` L'autre équipe perd aussi ses annonces (${R.annule}).` : ''}${TS.cappotto === 'partie' ? ' Option choisie : la partie est gagnée d\'un coup.' : ''}</p>` : '') +
+        (R.claim !== undefined && R.nTr < 10 ? `<p class="tsexp">Dès qu'on a le compte, on se déclare « fuori » (dehors) : la partie s'arrête après ${tsPl(R.nTr, 'pli')}.</p>` : '');
+    const jeux = mhBtn(() => mhShow('Les jeux de la donne', [0, 1, 2, 3].map(p => mhRow(p === 0 ? 'Toi' : tsName(p), R.init[p], c => tsCardEl(c)))));
+    modal(`<div class="endgame"><h3>${head}</h3>${body}<div class="next">${TS.over ? 'La partie est finie.' : `Partie en ${TS.target}.`}</div></div>`,
+        [{ label: TS.over ? 'Voir le résultat' : 'Donne suivante', value: 'next' }, jeux, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') { if (TS.over) tsShowFinal(); else tsNewManche(); }
+        else { tsSave(); location.reload(); }
+    });
+}
+function tsShowFinal() {
+    const w = TS.winner === 0, sl = TS.result && TS.result.slam;
+    tsSave();
+    modal(`<div class="endgame"><div class="trophy">${w ? '🏆' : '🃏'}</div><h3>${w ? 'Vous gagnez' : 'Ils gagnent'} : ${TS.scores[0]} à ${TS.scores[1]}</h3>
+        <div class="next">${tsPl(TS.manche, 'donne')}.${sl && TS.cappotto === 'partie' ? ` Gagnée sur un ${sl.k} : elle vaut ${sl.k === 'cappotto' ? 'deux' : 'trois'} parties !` : ''} ${w ? 'Bravo à toi et à ton partenaire !' : 'Ce sera pour la prochaine fois.'}</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'new') tsNewPartie();
+        else { saveJSON('tressette_game', null); location.reload(); }
+    });
+}
+function tsNewPartie() {
+    const P = TS.fr ? tirFr(TS_ORD.map(v => TS_FRL[v] || String(v))) : Object.assign(tirEs(TS_ORD, { nom: c => tsCn(c) }), { carteHTML: c => tsCardEl({ ...c, id: '' }).outerHTML });
+    tirageAuSort(Object.assign(P, {
+        jeu: 'tressette', n: 4, nom: tsName, suivant: tsNext, defaut: () => 1,
+        note: 'Au Tressette, la plus forte carte est le 3, puis le 2, puis l\'As, le Roi…',
+    }), d => {
+        Object.assign(TS, { scores: [0, 0], history: [], manche: 0, over: false, winner: -1, dealer: (d + 1) % 4 });
+        tsNewManche();
+    });
+}
+function tsNewManche(seed) {
+    TS.gen++;
+    TS.manche++;
+    TS.dealer = tsNext(TS.dealer);
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (TS.deals = (TS.deals || 0) + 1);
+    tsNewDeal(seed);
+    tsSave(); tsRender();
+    const f = tsFirst();
+    TS.log = [`Donne ${TS.manche} : ${TS.dealer === 0 ? 'tu donnes' : tsName(TS.dealer) + ' donne'} 10 cartes chacun, ${f === 0 ? 'tu entames' : tsName(f) + ' entame'}.`];
+    tsMsg(TS.log[0]);
+    setTimeout(tsContinue, TEST && !TEST.realtime ? 0 : 700);
+}
+
+// --- Le joueur ---
+function tsSelect(id) {
+    if (!tsCanAct()) return;
+    const S = TS.S, c = S.hands[0].find(x => x.id === id);
+    if (!c || S.phase !== 'play') return;
+    if (TS.sel[0] === id) { TS.sel = []; tsRender(); return; }
+    if (!tsLegal(S, 0).some(x => x.id === id)) { tsMsg(`${tsUp(tsCn(c))} ne va pas. ${tsRuleTxt(S)}`, true); return; }
+    TS.sel = [id];
+    if ($('ts-msg').className === 'err') tsPrompt();
+    tsRender();
+}
+function tsHuman(fn) { if (!tsCanAct()) return; const r = fn(); if (r && r.ok) { if (TEST && TEST.check) TEST.check(TS, r); tsAfter(r); } }
+function tsHint() {
+    if (!tsCanAct()) return;
+    const S = TS.S;
+    if (S.phase === 'accuso') { hintBox('<p>💡 Annonce : les points sont marqués tout de suite, et ils peuvent être plus de la moitié de ce que rapporte une donne. Le seul inconvénient : les autres savent où sont ces cartes.</p>'); return; }
+    const conv = tsAiCard(0), free = tsAiCard(0, false), sg = tsAiSig(0, conv);
+    TS.sel = [conv.id]; tsRender();
+    const isConv = (S.sig && S.sig.k === 'busso' && S.sig.p === 2) || (S.ret && S.ret.p === 0 && !S.trick.length && conv.s === S.ret.s);
+    hintBox(`<p>💡 Joue <b>${tsCn(conv)}</b>${sg ? `, avec le signe <b>${TS_SIG[sg][0]} ${TS_SIG[sg][1]}</b> (${TS_SIG[sg][2]})` : ''}.</p>` +
+        `<p>${isConv ? `Ton partenaire a dit « busso » : c'est la réponse qu'il attend.${free.id !== conv.id ? ` (Sans son signe, le calcul préférait ${tsCn(free)}.)` : ''}` : 'Cette carte a donné le meilleur résultat dans 40 donnes imaginées (les cartes cachées redistribuées au hasard, selon ce que chacun a montré).'}</p><p><small>La carte est choisie : touche un des boutons.</small></p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function tsStart(opts) {
+    TS.active = true;
+    $('tressette').hidden = false;
+    TS.errs = [];
+    const sv = opts.resume ? loadJSON('tressette_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(TS, sv, { busy: false, aiRunning: false, sel: [], log: ['Partie reprise.'] });
+        tsRender();
+        if (TS.S.phase === 'end') { tsShowResult(); return; }
+        setTimeout(tsContinue, 400);
+        return;
+    }
+    Object.assign(TS, { accusi: opts.accusi !== false, signes: opts.signes !== false, cappotto: opts.cappotto === 'partie' ? 'partie' : 'points', target: opts.target || 21, fr: !!opts.fr });
+    tsNewPartie();
+}
+async function tsMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="cartes">🎴 Cartes ${TS.fr ? 'italiennes' : 'françaises'}<small>${TS.fr ? 'Deniers, coupes, épées, bâtons' : 'Carreau, cœur, pique, trèfle'}</small></button>
+        <button data-v="sheet">📋 Feuille de marque<small>Les donnes jouées</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'cartes') {
+        TS.fr = !TS.fr; TS.log = [];
+        OPT = Object.assign({}, OPT, { tsFr: TS.fr }); saveJSON('belote_options', OPT);
+        tsSave(); tsRender(); if (tsCanAct()) tsPrompt(); else tsMsg('');
+    } else if (v === 'sheet') {
+        const rows = TS.history.map(h => `<tr><td>${h.manche}</td><td>${h.pts[0]}–${h.pts[1]}${h.slam ? ' · ' + h.slam.k : ''}</td><td>${h.accPts[0] || ''}–${h.accPts[1] || ''}</td><td>${h.tot[0]}</td><td>${h.tot[1]}</td></tr>`).join('');
+        modal(`<h3>Feuille de marque</h3><table class="sheet tsres"><tr><th>#</th><th>Plis</th><th>Annonces</th><th>Vous</th><th>Eux</th></tr>${rows}<tr><td></td><td><b>Total</b></td><td></td><td><b>${TS.scores[0]}</b></td><td><b>${TS.scores[1]}</b></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = tsStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Tressette</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Donnes jouées</td><td>${s.donnes}</td><td></td></tr><tr><td>Donnes gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.donnes)}</td></tr>
+            <tr><td>Cappotto ou stramazzo</td><td>${s.cappotti}</td><td></td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td></td></tr><tr><td>Gagnées</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les points repartent à 0 ?')) tsNewPartie(); }
+    else if (v === 'home') { tsSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function tsRulesHTML() {
+    const show = L => `<div class="tscartes">${L.map(id => tsCardEl(TS_DECK.find(c => c.id === id)).outerHTML).join('')}</div>`;
+    return `<h3>Règles : Tressette</h3>${originHTML('tressette')}
+    <h4>En bref</h4><p>Deux équipes de deux : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. 40 cartes, 10 chacun, <b>sans atout</b>. On ramasse surtout les As. La première équipe à <b>${TS.target}</b> gagne.</p>
+    <h4>Les cartes italiennes</h4><p>Quatre couleurs : deniers (<i>denari</i>), coupes (<i>coppe</i>), épées (<i>spade</i>), bâtons (<i>bastoni</i>). Les figures : <b>Re</b> (le Roi, R), <b>Cavallo</b> (le Cavalier, C), <b>Fante</b> (le Valet, F). Pas de 8, 9 ni 10.</p>
+        ${show(['1D', '1C', '1S', '1B', '10C', '9S', '8B'])}<p><small>Dans ☰, tu peux passer aux cartes françaises et revenir.</small></p>
+    <h4>L'ordre et les points</h4><ul>
+        <li class="rappel"><b>Le 3 est la plus forte</b>, puis le 2, l'As, le Re, le Cavallo, le Fante, 7, 6, 5, 4.</li>
+        <li>Chaque <b>As</b> vaut <b>1 point</b> ; chaque 3, 2 et figure, <b>1/3 de point</b> ; les autres rien. Le <b>dernier pli</b> : 1 point.</li>
+        <li>Les tiers qui restent à la fin de la donne sont perdus : il y a donc 11 points à prendre.</li></ul>
+    <h4>Jouer</h4><ul>
+        <li>On tourne vers la droite. Le joueur à droite du donneur entame.</li>
+        <li>Il faut <b>fournir</b> la couleur demandée ; sinon, on joue ce qu'on veut. La plus forte carte de la couleur demandée gagne.</li></ul>
+    ${TS.accusi ? `<h4>Les annonces (« accusi »)</h4><ul>
+        <li>À la <b>fin du premier pli</b>, on peut annoncer : trois 3, trois 2 ou trois As (« buongioco »), <b>3 points</b> ; les quatre, <b>4 points</b> ; le 3, le 2 et l'As d'une couleur (« <b>napoletana</b> »), <b>3 points</b>.</li>
+        <li>Les points sont marqués tout de suite, pour les deux équipes. Une carte peut servir dans deux annonces. On dit la couleur (ou celle qui manque) : les autres savent où sont ces cartes.</li></ul>` : '<h4>Sans annonces</h4><p>Option choisie : on ne compte que les plis.</p>'}
+    ${TS.signes ? `<h4>Les signes</h4><p>On ne parle pas à son partenaire, sauf par trois signes, seulement <b>quand on entame</b> un pli. Tout le monde les entend :</p><ul>
+        <li>✊ « <b>Busso</b> » (je frappe) : partenaire, mets ta plus forte carte, et si tu gagnes, rejoue la couleur.</li>
+        <li>🕊 « <b>Volo</b> » (je vole) : c'est ma dernière carte de cette couleur.</li>
+        <li>↔ « <b>Striscio</b> » (je glisse) : j'ai d'autres petites cartes de cette couleur (le Re ou moins).</li>
+        <li>« Volo » et « striscio » ne sont proposés que quand c'est vrai. L'Ordi 2 répond à tes « busso », et il t'en fait aussi.</li></ul>` : '<h4>Sans signes</h4><p>Option choisie : les partenaires ne se disent rien.</p>'}
+    <h4>Les grands coups</h4><p>« <b>Cappotto</b> » : tous les plis. « <b>Stramazzo</b> » : tous les points, même si l'autre équipe a fait un pli. ${TS.cappotto === 'partie' ? 'Option choisie : la partie est gagnée tout de suite (à la bouteille, elle compte pour deux parties, ou pour trois).' : 'L\'équipe marque les 11 points, et l\'autre perd aussi ses annonces de la donne.'}</p>
+    <h4>La fin</h4><p>Dès qu'une équipe a le compte, elle se déclare « <b>fuori</b> » (dehors) et la partie s'arrête, même au milieu d'une donne : le jeu le fait tout seul.</p>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte puis « Jouer », ou un des signes quand tu entames. Les cartes interdites sont grisées ; en les touchant, le message dit pourquoi.</li>
+        <li>L'ordre des cartes est rappelé en haut. ℹ️ montre les cartes tombées, les annonces, les signes et le dernier pli ; 💡 conseille la carte et le signe.</li></ul>
+    <h4>Conseils</h4><ul><li>Ton As est en danger tant que le 3 et le 2 de sa couleur ne sont pas tombés : entame petit dans cette couleur, avec « busso », pour les faire sortir.</li>
+        <li>Quand ton partenaire tient le pli, donne-lui un As ou une figure.</li>
+        <li>Garde une carte maîtresse pour le dernier pli : il vaut un As.</li></ul>`;
+}
+$('ts-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) tsSelect(el.dataset.id); });
+$('ts-acts').addEventListener('click', e => { const b = e.target.closest('[data-ts]'); if (!b) return; const k = b.dataset.ts;
+    if (k === 'oui' || k === 'non') tsHuman(() => tsAnswer(0, k === 'oui'));
+    else tsHuman(() => tsPlay(0, TS.sel[0], k === 'play' ? null : k)); });
+$('ts-info').addEventListener('click', e => { if (e.target.closest('.infob')) tsShowInfo(); });
+$('ts-hint').addEventListener('click', tsHint);
+$('ts-rules').addEventListener('click', () => showHelp(tsRulesHTML()));
+$('ts-menu').addEventListener('click', tsMenu);
+window.addEventListener('resize', () => { if (TS.active) tsRender(); });
+document.addEventListener('visibilitychange', () => { if (TS.active) tsSave(); });
+window.tressette = { TS, tsPlay, tsAnswer, tsLegal, tsAccusi, tsSigOK, tsAiCard, tsAiSig, tsRender };
+// Le Tressette : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'tressette',
+    pays: 'Italie',
+    nom: 'Tressette',
+    famille: 'plis',
+    sous: 'à 4, en équipes, signes',
+    desc: 'Le grand jeu de plis italien, sans atout : le 3 est la plus forte carte, puis le 2 et l\'As, et les As valent les points. Des annonces à la fin du premier pli, et trois signes pour parler à ton partenaire : « busso », « volo », « striscio ».',
+    origine: `Avec la Scopa et la Briscola, l'un des grands jeux de cartes d'Italie ; on y joue aussi en Croatie, au Monténégro et au Tessin. On le connaît depuis le début du XVIII<sup>e</sup> siècle, mais l'absence d'atout laisse penser qu'il est plus vieux. Son nom veut peut-être dire « trois sept » : trois 7 en main se seraient annoncés autrefois, ou bien ce serait la partie en 21 points (3 fois 7). On raconte qu'il a été inventé par quatre muets (on n'a pas le droit de parler), et la Briscola par quatre menteurs. Règles de Pagat (pagat.com/tressette/tressette.html), recoupées avec Wikipédia et la « Bibbia del Tressette ».`,
+    actif: () => TS.active,
+    enregistrer: () => tsSave(),
+    partie: () => { const s = loadJSON('tressette_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le Tressette · vous ${s.scores[0]} – ${s.scores[1]} eux (en ${s.target})`,
+    enregistree: s => `Tressette enregistré : vous <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> eux.`,
+    reprendre: () => tsStart({ resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Les cartes', cle: 'tsFr', choix: [[false, 'Italiennes'], [true, 'Françaises']], defaut: false },
+            { titre: 'Les annonces (accusi)', cle: 'tsAccusi', choix: [[true, 'Avec'], [false, 'Sans']], defaut: true },
+            { titre: 'Les signes entre partenaires', cle: 'tsSignes', choix: [[true, 'Busso, volo, striscio'], [false, 'Sans']], defaut: true },
+            { titre: 'Cappotto (tout prendre)', cle: 'tsCappotto', choix: [['points', '11 points'], ['partie', 'La partie est gagnée']], defaut: 'points' },
+            { titre: 'Partie en', cle: 'tsTarget', choix: [[11, '11'], [21, '21'], [31, '31'], [41, '41']], defaut: 21 },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `40 cartes, 10 chacun, sans atout : 3 › 2 › As › Roi › Cavalier › Valet › 7 › 6 › 5 › 4. L'As vaut 1 point, le 3, le 2 et les figures 1/3, le dernier pli 1 : 11 points par donne${o.tsAccusi ? ', plus les annonces (3 ou 4 points)' : ''}. Partie en ${o.tsTarget}.` +
+            (() => { const s = tsStats(); return s.donnes ? `<br><b>Tes résultats</b> : ${s.gagnees} donnes gagnées sur ${s.donnes}${s.parties ? ` ; ${s.partiesGagnees} parties sur ${s.parties}` : ''}` : ''; })(),
+    }],
+    lancer: o => tsStart({ fr: o.tsFr, accusi: o.tsAccusi, signes: o.tsSignes, cappotto: o.tsCappotto, target: o.tsTarget }),
+    regles: o => avecTemp(TS, { fr: o.tsFr, accusi: o.tsAccusi, signes: o.tsSignes, cappotto: o.tsCappotto, target: o.tsTarget }, tsRulesHTML),
+    test: T => tsStart({ fr: T.fr, accusi: T.accusi, signes: T.signes, cappotto: T.cappotto, target: T.target }),
 });
 // =====================================================================
 // DAME DE PIQUE (Hearts) : 4 joueurs, chacun pour soi ; 52 cartes, 13 chacun, pas d'atout. Il faut éviter de prendre des points :
