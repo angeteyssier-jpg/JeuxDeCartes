@@ -2870,7 +2870,7 @@
     #partition { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --vw: 48px; --vh: 69.600px; }
     #partition[hidden] { display: none; }
     @media (min-height: 740px) { #partition { --vw: 58px; --vh: 84px; } } @media (min-width: 700px) and (min-height: 700px) { #partition { --vw: 62px; --vh: 90px; } }
-    #partition .vplarge { width: auto; padding: 0 9px; } @media (max-width: 640px) { #partition .vplarge span { display: none; } } @media (max-width: 480px) { #partition header .title { display: none; } }
+    #partition .vplarge { width: auto; padding: 0 9px; } #partition .vplarge { font-size: 13.500px; white-space: nowrap; } #partition .vplarge .pt { display: none; } @media (max-width: 640px) { #partition .vplarge .pt { display: inline; } #partition .vplarge .lg { display: none; } } @media (max-width: 480px) { #partition header .title { display: none; } }
     #vp-joueurs { display: flex; gap: 4px; padding: 4px 6px 3px; justify-content: center; flex-shrink: 0; }
     .vpj { flex: 1 1 0; max-width: 130px; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; height: 22px; border-radius: 11px; background: rgba(0,0,0,.28); font-size: 11.500px; font-weight: 600; white-space: nowrap; overflow: hidden; }
     .vpj i { width: 11px; height: 11px; border-radius: 50%; border: 1.500px solid #fff; flex-shrink: 0; } .vpj.turn { background: #ffd54f; color: #222; } .vpj.out { opacity: .5; text-decoration: line-through; }
@@ -2890,7 +2890,13 @@
     .vpsec { font-weight: 700; color: #0b5d2b; font-size: 14px; }
     /* le carnet */
     .vpcar { border-collapse: collapse; width: 100%; font-size: 13.500px; } .vpcar th { font-size: 11px; padding: 2px 1px; text-align: center; position: sticky; top: 0; background: #fff; } .vpcar td { border: 1px solid #d9d2bd; height: 27px; text-align: center; padding: 0; } .vpcar td:first-child { text-align: left; padding: 0 5px; font-weight: 600; white-space: nowrap; width: 38%; } .vpcar tr.vph td { background: #0b5d2b; color: #fff; font-weight: 700; height: 21px; border: 0; }
-    .vpcar td[data-vpn] { cursor: pointer; font-weight: 800; font-size: 16px; } .vpcar .x { color: #b9b1a0; } .vpcar .v { color: #1f7a3a; background: #e3f5e7; } .vpcar .q { color: #c77700; } .vpcar .sur { box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); } .vpcar tr.ex td:first-child { color: #a59d8c; text-decoration: line-through; font-weight: 400; } .vpcar tr.sol td:first-child { background: #ffe082; }
+    .vpcar td[data-vpn] { cursor: pointer; font-weight: 800; font-size: 16px; } .vpcar .x { color: #b9b1a0; } .vpcar .x.xr { color: #c62828; background: #fdf0ee; } .vpcar .v { color: #1f7a3a; background: #e3f5e7; } .vpcar .q { color: #c77700; } .vpcar .sur { box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); } .vpcar tr.ex td:first-child { color: #a59d8c; text-decoration: line-through; font-weight: 400; } .vpcar tr.sol td:first-child { background: #ffe082; }
+    .vphist .vpl3 span { display: inline-block; border: 1px solid #cfc7b0; border-radius: 7px; padding: 0 6px; margin: 2px 3px 2px 0; } .vphist .vpl3 .non { text-decoration: line-through; color: #a59d8c; background: #f3f0e6; } .vphist .vpl3 .peut { background: #fff3c4; border-color: #e0b400; font-weight: 700; } .vphist .vpl3 .sur1 { background: #2e8b47; border-color: #2e8b47; color: #fff; font-weight: 700; }
+    #box2 .topbar .tb button + button { margin-left: 8px; }
+    .vphist .vpl3 .env { background: #ffd54f; border-color: #c98a00; font-weight: 700; box-shadow: 0 0 0 1px #c98a00; } .vphist .pers { color: #8a1f3d; } .vprien { margin: 2px 0; } .vprien span { display: inline-block; background: #fbe3e1; color: #a3201a; border-radius: 7px; padding: 0 7px; margin: 1px 4px 1px 0; font-weight: 700; } #vp-hyp .vpr .rien0 { background: #fbe3e1; color: #a3201a; }
+    .vphist .ded { color: #7a4b00; } .vphist button { border: 0; border-radius: 8px; background: #0b5d2b; color: #fff; font-weight: 700; padding: 4px 9px; margin-left: 5px; font-size: 12.500px; }
+    .vpcar td small { font-size: 9.500px; color: #9a6300; font-weight: 700; } .vpcompact .vpcar td { height: 23px; } .vpcompact .vpsec { margin: 7px 0 3px; }
+    #vp-hyp .vpc > div { position: relative; } #vp-hyp .vpc .non svg { opacity: .3; } #vp-hyp .vpc .non::after { content: '✗'; position: absolute; inset: 0; display: grid; place-items: center; color: #c62828; font-size: 44px; font-weight: 900; } #vp-hyp .vpd { margin-top: 5px; font-size: 13px; line-height: 1.300; }
     .vphist { font-size: 13.500px; border-bottom: 1px solid #e2dcc9; padding: 5px 0; line-height: 1.350; } .vphist .n { color: #888; font-size: 11.500px; } .vpres { display: flex; justify-content: center; gap: 8px; margin: 8px 0; } .vpres svg { width: 82px; display: block; }
     #overlay2 .tirc.img .vptir { width: 60px; height: 34px; display: flex; gap: 3px; align-items: center; justify-content: center; } #overlay2 .tirc.img .vptir svg { width: 27px; height: 27px; }
     /* ===================== SCOPA ===================== */
@@ -3959,7 +3965,7 @@
         <span class="title">Qui a volé la partition ?</span>
         <span style="flex:1"></span>
         <button class="top-btn vplarge" id="vp-carnet" title="Mon carnet d'enquête">📓 <span>Carnet</span></button>
-        <button class="top-btn vplarge" id="vp-hist" title="Toutes les hypothèses">💬 <span>Hypothèses</span></button>
+        <button class="top-btn vplarge" id="vp-hist" title="Toutes les hypothèses">💬 <span class="lg">Hypothèses</span><span class="pt">Liste</span></button>
         <button class="top-btn" id="vp-hint" title="Indice">💡</button>
         <button class="top-btn" id="vp-rules" title="Règles">?</button>
     </header>
@@ -4090,7 +4096,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.33';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.35';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -39835,7 +39841,9 @@ const vpName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
 const vpIsHuman = p => p === 0 && !(TEST && TEST.vpBots);
 const vpSpeed = () => ({ 'très lente': 1700, lente: 1000, normale: 620, rapide: 240 })[OPT.speed] || 620;
 const vpFast = () => TEST && !TEST.realtime;
-const vpWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, vpFast() ? 0 : t));
+// l'ordinateur attend aussi tant que tu lis ton carnet ou la liste des hypothèses
+const vpLit = () => { const o = document.getElementById('overlay2'); return !!o && !o.hidden && !!o.querySelector('.vplit'); };
+const vpWait = t => new Promise(r => { const f = () => { if (HALTED) return; if (vpLit()) setTimeout(f, 150); else r(); }; setTimeout(f, vpFast() ? 0 : t); });
 const vpDe = () => 1 + Math.floor(Math.random() * 6);
 
 // ================= La mise en place =================
@@ -40087,13 +40095,31 @@ function vpRender() {
     const L = dm ? vpPeutMontrer(S, 0) : [];
     $('vp-hand').innerHTML = S.hands[0].map(c => `<div class="vpk${dm ? (L.includes(c) ? ' mont' : ' no') : ''}${dm && VP.sel === c ? ' sel' : ''}" data-id="${c}">${vpArt(c)}</div>`).join('');
 }
+// quand un joueur montre une carte à un autre : laquelle est-ce ? On barre celles qu'il ne peut pas avoir, d'après TON carnet
+// (chez quelqu'un d'autre, par exemple chez celui qui pose la question ; ou il a déjà dit non). Rend { non, L, txt, sur, su }.
+function vpDeduit(h) {
+    if (h.m <= 0 || h.p === 0) return null;
+    const N = vpNotes(), T = [h.qui, h.quoi, h.ou], q = h.m, imp = c => N[c][q] === 'x' || N[c].some((x, i) => i !== q && x === 'v'), L = T.filter(c => !imp(c)), non = T.filter(imp), su = L.filter(c => N[c][q] === 'v');
+    if (L.length === 1) return { non, L, sur: L[0], su: su.length > 0, txt: `C'est forcément <b>${vpBas(L[0])}</b>${su.length ? ', tu le savais déjà.' : ' !'}` };
+    if (su.length) return { non, L, txt: `Peut-être <b>${su.map(vpBas).join(' ou ')}</b>, que tu lui connais déjà : rien de sûr.` };
+    if (!L.length) return { non: [], L: T, txt: 'Impossible d\'après ton carnet : une de tes marques est fausse.' };
+    return { non, L, txt: `Il a montré <b>${L.map(vpBas).join('</b> ou <b>')}</b>.` };
+}
+// personne n'a montré de carte : chaque carte est chez celui qui a proposé, ou dans l'enveloppe. env : dans l'enveloppe, c'est sûr ; doute : l'un ou l'autre
+function vpPersonne(h) {
+    if (h.m >= 0) return null;
+    const N = vpNotes(), T = [h.qui, h.quoi, h.ou], env = T.filter(c => N[c][h.p] === 'x' || N[c][VP.n] === 'v'), chez = T.filter(c => !env.includes(c) && N[c][h.p] === 'v'), doute = T.filter(c => !env.includes(c) && !chez.includes(c)), g = L => L.map(c => `<b>${vpBas(c)}</b>`).join(' et ');
+    const t = []; if (env.length) t.push(`${g(env)} : dans l'enveloppe !`); if (chez.length) t.push(`${g(chez)} : ${h.p === 0 ? 'dans ta main' : 'chez ' + vpName(h.p)}.`); if (doute.length) t.push(`${g(doute)} : chez ${vpName(h.p)}, ou dans l'enveloppe.`);
+    return { env, chez, doute, txt: t.join('<br>') };
+}
 // l'hypothèse en cours, au milieu du plateau : les trois cartes, et les réponses une par une
 function vpHypPanel(fini = false) {
     const S = VP.S, h = S.h || S.hist[S.hist.length - 1];
     if (!h) { $('vp-hyp').hidden = true; return; }
-    const rep = h.non.map(q => `<span>${vpName(q)} : non</span>`);
+    const D = fini && vpIsHuman(0) ? vpDeduit(h) || (h.m < 0 ? { non: [], txt: vpPersonne(h).txt } : null) : null;
+    const rep = h.non.map(q => `<span class="rien0">✗ ${vpName(q)} : rien</span>`);
     if (h.m >= 0) rep.push(`<span class="oui">${vpName(h.m)} montre une carte</span>`); else if (fini) rep.push('<span class="rien">Personne ne montre de carte !</span>'); else if (h.q >= 0) rep.push(`<span class="att">${vpName(h.q)}…</span>`);
-    $('vp-hyp').innerHTML = `<div class="vpt">${h.p === 0 ? 'Ton hypothèse' : vpName(h.p) + ' propose'} :</div><div class="vpc">${[h.qui, h.quoi, h.ou].map(vpArt).join('')}</div><div class="vpr">${rep.join('')}</div>`;
+    $('vp-hyp').innerHTML = `<div class="vpt">${h.p === 0 ? 'Ton hypothèse' : vpName(h.p) + ' propose'} :</div><div class="vpc">${[h.qui, h.quoi, h.ou].map(c => `<div class="${D && D.non.includes(c) ? 'non' : ''}">${vpArt(c)}</div>`).join('')}</div><div class="vpr">${rep.join('')}</div>${D ? `<div class="vpd">${D.txt}</div>` : ''}`;
     $('vp-hyp').hidden = false;
 }
 
@@ -40173,7 +40199,7 @@ async function vpFinReponses() {
     if (vpIsHuman(p)) {
         if (h.m >= 0) {
             await vpWait(vpSpeed() * 0.500); if (!vpVu(gen)) return;
-            await modal(`<div class="endgame"><h3>${vpName(h.m)} te montre :</h3><div class="vpres">${vpArt(h.c).replace('<svg ', '<svg style="width:130px" ')}</div><p>${VP.carnet === 'auto' ? 'C\'est noté dans ton carnet.' : 'Pense à le noter dans ton carnet.'}</p></div>`, [{ label: 'D\'accord', value: 1 }], 2);
+            await modal(`<div class="endgame"><h3>${vpName(h.m)} te montre :</h3><div class="vpres">${vpArt(h.c).replace('<svg ', '<svg style="width:130px" ')}</div><p>${VP.carnet !== 'moi' ? 'C\'est noté dans ton carnet.' : 'Pense à le noter dans ton carnet.'}</p></div>`, [{ label: 'D\'accord', value: 1 }], 2);
             if (!vpVu(gen)) return;
         } else await vpWait(vpSpeed());
         VP.busy = false; $('vp-hyp').hidden = true;
@@ -40218,7 +40244,7 @@ function vpPrompt() {
     if (S.phase === 'lance') vpMsg(`<b>À toi</b>, ${VP_CARTES[S.perso[0]].nom} : ${S.tire[0] && VP_LIEUX[k] ? `on t'a amené ${VP_A[k]}, tu peux y rester pour une hypothèse, ou lancer les dés.` : VP_LIEUX[k] && VP_LIEUX[k].passage ? 'lance les dés, ou prends le passage secret.' : 'lance les dés.'}`);
     else if (S.phase === 'bouge') vpMsg(`Tu as fait <b>${S.des[0] + S.des[1]}</b> : touche une case bleue ou un lieu entouré.`);
     else if (S.phase === 'hypo') vpMsg(`Tu es <b>${VP_A[k]}</b>. Qui a volé la partition, et dans quoi est-elle cachée ?`);
-    else if (S.h && h && h.p === 0) vpMsg(h.m >= 0 ? `${vpName(h.m)} t'a montré <b>${vpBas(h.c)}</b>. Finis ton tour, ou accuse si tu es sûr.` : 'Personne n\'a montré de carte ! Finis ton tour, ou accuse si tu es sûr.');
+    else if (S.h && h && h.p === 0) vpMsg(h.m >= 0 ? `${vpName(h.m)} t'a montré <b>${vpBas(h.c)}</b>. Finis ton tour, ou accuse si tu es sûr.` : `Personne n'a montré de carte ! ${vpPersonne(h).env.length ? `${vpPersonne(h).env.map(c => `<b>${vpBas(c)}</b>`).join(' et ')} : dans l'enveloppe.` : 'Tout était dans ta main.'}`);
     else vpMsg('Tu n\'es pas dans un lieu : pas d\'hypothèse ce tour-ci.');
 }
 async function vpAiTurn() {
@@ -40276,8 +40302,8 @@ async function vpDemande(accuse) {
     const S = VP.S, gen = VP.gen, M = vpNotes(), ou = vpPos(S, 0), gr = (G, neuf) => `<div class="vpgrid${neuf ? ' neuf' : ''}">${G.map(c => `<button data-vpk="${c}" class="${vpPick[VP_C[c].t] === c ? 'sel' : ''}${M[c].slice(0, VP.n).includes('v') ? ' ex' : M[c][VP.n] === 'v' ? ' ouic' : ''}" title="${vpNom(c)}">${vpArt(c)}</button>`).join('')}</div>`;
     vpPick = {};
     for (let err = ''; ;) {
-        const v = await modal(`<h3>${accuse ? 'J\'accuse…' : `Hypothèse ${VP_A[ou]}`}</h3>${accuse ? '<p><b>Une seule accusation par partie !</b> Si elle est fausse, tu ne joues plus.</p>' : ''}<div class="vpsec">Qui ?</div>${gr(VP_QUI)}<div class="vpsec">Dans quoi ?</div>${gr(VP_QUOI)}${accuse ? `<div class="vpsec">Où ?</div>${gr(VP_OU, true)}` : ''}${err ? `<p style="color:#c62828"><b>${err}</b></p>` : '<p><small>✗ : une carte que tu as notée chez un joueur. ✓ : celle que tu as notée dans l\'enveloppe.</small></p>'}`,
-            [{ label: accuse ? 'J\'accuse !' : 'Je propose', value: 'ok' }, { label: 'Retour au plateau', value: 'non', sec: true }], 2);
+        const v = await modal(`${accuse ? '<p><b>Une seule accusation par partie !</b> Si elle est fausse, tu ne joues plus.</p>' : ''}${err ? `<p style="color:#c62828"><b>${err}</b></p>` : ''}<div class="vpsec">Qui ?</div>${gr(VP_QUI)}<div class="vpsec">Dans quoi ?</div>${gr(VP_QUOI)}${accuse ? `<div class="vpsec">Où ?</div>${gr(VP_OU, true)}` : ''}<div class="vpcompact"><div class="vpsec">📓 Mon carnet</div><div class="vpcarn">${vpCarnetHTML()}</div><div class="vpsec">💬 Les hypothèses</div><div class="vplist">${vpListeHTML()}</div></div>`,
+            [{ label: accuse ? 'J\'accuse !' : 'Je propose', value: 'ok', top: true }, { label: '✕', value: 'non', sec: true, top: true }], 2, accuse ? 'Accuser' : VP_A[ou][0].toUpperCase() + VP_A[ou].slice(1));
         if (v !== 'ok' || gen !== VP.gen) return null;
         if (vpPick.qui && vpPick.quoi && (!accuse || vpPick.ou)) return [vpPick.qui, vpPick.quoi, accuse ? vpPick.ou : ou];
         err = `Il manque ${!vpPick.qui ? 'le voleur' : !vpPick.quoi ? 'la cachette' : 'le lieu'}.`;
@@ -40290,27 +40316,52 @@ function vpAuto() {
     const S = VP.S, n = VP.n, N = Object.fromEntries(VP_CARTES.map(c => [c.id, Array(n + 1).fill('')]));
     const v = (c, q) => { for (let i = 0; i <= n; i++) N[c][i] = i === q ? 'v' : 'x'; };
     VP_CARTES.forEach(c => { if (S.hands[0].includes(c.id)) v(c.id, 0); else N[c.id][0] = 'x'; });
+    if (VP.carnet === 'tout') { const M = vpSait(0, 3); for (const c in M) M[c].forEach((x, q) => { if (x >= 0) N[c][q] = x ? 'v' : 'x'; }); return N; }
     if (VP.carnet === 'auto') for (const h of S.hist) { h.non.forEach(q => [h.qui, h.quoi, h.ou].forEach(c => { if (N[c][q] !== 'v') N[c][q] = 'x'; })); if (h.p === 0 && h.m > 0) v(h.c, h.m); }
     return N;
 }
 function vpNotes() { const N = vpAuto(); for (const c in VP.notes) for (const q in VP.notes[c]) if (!N[c][q]) N[c][q] = VP.notes[c][q]; return N; }
+// les petits numéros : « il a montré celle-ci, ou une des autres, à l'hypothèse n° 5 »
+function vpNumeros() {
+    const O = {}, N = vpNotes();
+    if (VP.carnet !== 'moi') VP.S.hist.forEach((h, i) => { const D = vpDeduit(h); if (D && D.L.length > 1 && !D.L.some(c => N[c][h.m] === 'v')) D.L.forEach(c => { (O[c + h.m] = O[c + h.m] || []).push(i + 1); });
+        const P = vpPersonne(h); if (P) P.doute.forEach(c => [h.p, VP.n].forEach(q => { (O[c + q] = O[c + q] || []).push(i + 1); })); });      // personne n'a montré : chez lui, ou dans l'enveloppe
+    return O;
+}
 function vpCarnetHTML() {
-    const A = vpAuto(), N = vpNotes(), n = VP.n, sg = { x: '✗', v: '✓', q: '?' };
-    const row = c => `<tr class="${N[c][n] === 'v' ? 'sol' : N[c].slice(0, n).includes('v') ? 'ex' : ''}"><td>${VP_C[c].t === 'qui' ? `<span style="color:${VP_C[c].col}">●</span> ` : ''}${VP_C[c].t === 'qui' ? VP_C[c].court : vpNom(c)}</td>${N[c].map((x, q) => `<td data-vpn="${c}" data-q="${q}" class="${x}${A[c][q] ? ' sur' : ''}">${sg[x] || ''}</td>`).join('')}</tr>`;
+    const A = vpAuto(), N = vpNotes(), n = VP.n, sg = { x: '✗', v: '✓', q: '?' }, O = vpNumeros(), R = new Set();
+    if (VP.carnet !== 'moi') VP.S.hist.forEach(h => h.non.forEach(q => { if (q) [h.qui, h.quoi, h.ou].forEach(c => R.add(c + q)); }));       // il n'a rien montré : ✗ rouge
+    const row = c => `<tr class="${N[c][n] === 'v' ? 'sol' : N[c].slice(0, n).includes('v') ? 'ex' : ''}"><td>${VP_C[c].t === 'qui' ? `<span style="color:${VP_C[c].col}">●</span> ` : ''}${VP_C[c].t === 'qui' ? VP_C[c].court : vpNom(c)}</td>${N[c].map((x, q) => `<td data-vpn="${c}" data-q="${q}" class="${x}${x === 'x' && R.has(c + q) ? ' xr' : ''}${A[c][q] ? ' sur' : ''}">${sg[x] || ''}${x !== 'x' && x !== 'v' && O[c + q] ? `<small>${O[c + q].slice(-2).join(', ')}</small>` : ''}</td>`).join('')}</tr>`;
     const bloc = (t, G) => `<tr class="vph"><td colspan="${n + 2}">${t}</td></tr>${G.map(row).join('')}`;
-    return `<table class="vpcar"><tr><th></th>${[...Array(n).keys()].map(q => `<th>${vpCourt(q)}</th>`).join('')}<th>✉️</th></tr>${bloc('Qui ?', VP_QUI)}${bloc('Dans quoi ?', VP_QUOI)}${bloc('Où ?', VP_OU)}</table><p style="font-size:12.500px">Touche une case pour la marquer : ✗ il ne l'a pas, ✓ il l'a, ? peut-être. ✉️ : l'enveloppe.${VP.carnet === 'auto' ? ' Le jeu note ce que tu as vu, et ceux qui ont dit non ; les déductions sont pour toi.' : ''}</p>`;
+    return `<table class="vpcar"><tr><th></th>${[...Array(n).keys()].map(q => `<th>${vpCourt(q)}</th>`).join('')}<th>✉️</th></tr>${bloc('Qui ?', VP_QUI)}${bloc('Dans quoi ?', VP_QUOI)}${bloc('Où ?', VP_OU)}</table><p style="font-size:12.500px">Touche une case pour la marquer : ✗ il ne l'a pas, ✓ il l'a, ? peut-être. ✉️ : l'enveloppe.${VP.carnet === 'moi' ? '' : ' <b style="color:#c62828">✗ rouge</b> : il n\'a rien montré quand on a demandé cette carte. Un petit numéro renvoie à la liste : ce joueur a montré une carte, peut-être celle-là (ou, sous ✉️, personne n\'en a montré).'}</p>`;
 }
 document.addEventListener('click', e => {
     const td = e.target.closest && e.target.closest('[data-vpn]'); if (!td || !VP.S) return;
     const c = td.dataset.vpn, q = +td.dataset.q; if (vpAuto()[c][q]) return;                 // ce que tu as vu ne s'efface pas
     const o = VP.notes[c] = VP.notes[c] || {}, s = { '': 'x', x: 'v', v: 'q', q: '' }[o[q] || '']; if (s) o[q] = s; else delete o[q];
     vpSave();
-    const box = td.closest('.vpcarn'); if (box) box.innerHTML = vpCarnetHTML();
+    vpRefait();
 });
-const vpCarnet = () => infoPage('Mon carnet d\'enquête', [{ h: '', html: `<div class="vpcarn">${vpCarnetHTML()}</div>` }]);
+// une marque a changé : le carnet, la liste et les cartes à choisir se remettent à jour, là où ils sont affichés
+function vpRefait() {
+    document.querySelectorAll('.vpcarn').forEach(x => { x.innerHTML = vpCarnetHTML(); }); document.querySelectorAll('.vplist').forEach(x => { x.innerHTML = vpListeHTML(); });
+    const M = vpNotes(); document.querySelectorAll('[data-vpk]').forEach(b => { const c = b.dataset.vpk, e = M[c].slice(0, VP.n).includes('v'); b.classList.toggle('ex', e); b.classList.toggle('ouic', !e && M[c][VP.n] === 'v'); });
+}
+const vpCarnet = () => infoPage('Mon carnet d\'enquête', [{ h: '', html: `<div class="vpcarn vplit">${vpCarnetHTML()}</div>` }, { h: 'Les hypothèses', html: `<div class="vplist">${vpListeHTML()}</div>` }]);
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-vpnote]'); if (!b) return; b.dataset.vpnote.split(' ').forEach(x => { const [c, q] = x.split('|'); (VP.notes[c] = VP.notes[c] || {})[q] = 'v'; }); vpSave(); vpRefait(); });
+function vpListeHTML() {
+    const S = VP.S, li = S.hist.map((h, i) => {
+        const D = vpDeduit(h), P = vpPersonne(h), T = [h.qui, h.quoi, h.ou], cl = c => (P ? (P.env.includes(c) ? 'env' : P.doute.includes(c) ? 'peut' : '') : h.p === 0 || h.m === 0 ? (h.c === c ? 'sur1' : '') : !D ? '' : D.non.includes(c) ? 'non' : D.sur === c ? 'sur1' : D.L.length < 3 ? 'peut' : '');
+        const fin = h.m < 0 ? '<b class="pers">Personne n\'a montré de carte !</b>' : h.p === 0 ? `<b style="color:#1f7a3a">${vpName(h.m)} t'a montré ${vpBas(h.c)}</b>` : h.m === 0 ? `<b style="color:#1f7a3a">Tu as montré ${vpBas(h.c)}</b>` : `<b style="color:#1f7a3a">${vpName(h.m)} a montré une carte</b>`;
+        const N = vpNotes(), aNoter = P ? P.env.filter(c => N[c][VP.n] !== 'v').map(c => c + '|' + VP.n) : D && D.sur && !D.su ? [D.sur + '|' + h.m] : [], note = aNoter.length ? `<button data-vpnote="${aNoter.join(' ')}">Noter</button>` : '';
+        const rien = h.non.length ? `<div class="vprien">${h.non.map(q => `<span>✗ ${vpName(q)}</span>`).join('')} ${h.non.length > 1 ? 'n\'ont' : h.non[0] === 0 && !pname0(0) ? 'n\'as' : 'n\'a'} <b>aucune des trois</b></div>` : '';
+        return `<div class="vphist"><span class="n">n° ${i + 1}</span> <b>${vpName(h.p)}</b> ${h.p === 0 && !pname0(0) ? 'as' : 'a'} proposé :<div class="vpl3">${T.map(c => `<span class="${cl(c)}">${VP_C[c].t === 'qui' ? VP_C[c].court : vpNom(c)}</span>`).join('')}</div>${rien}${fin}${P ? '' : '.'}${D || P ? `<div class="ded">→ ${(D || P).txt}${note}</div>` : ''}</div>`.replace('<b>Toi</b> as proposé', '<b>Tu</b> as proposé');
+    });
+    return (li.reverse().join('') || '<p>Aucune hypothèse pour l\'instant.</p>') + (li.length ? '<p style="font-size:12.500px"><s>Barrée</s> : ce joueur ne peut pas l\'avoir, d\'après ton carnet. En jaune : il a montré l\'une de celles-là. En vert : c\'est celle-ci. En or : elle est dans l\'enveloppe.</p>' : '');
+}
 function vpHistorique() {
     const S = VP.S;
-    infoPage('Les hypothèses', [{ h: '', html: S.hist.slice().reverse().map(h => `<div class="vphist"><span class="n">tour ${h.t}</span> <b>${vpName(h.p)}</b> : ${VP_C[h.qui].court} · ${vpBas(h.quoi)} · ${vpBas(h.ou)}<br>${h.non.map(q => `${vpName(q)} : non`).join(', ')}${h.non.length ? (h.m >= 0 ? ', ' : '') : ''}${h.m >= 0 ? `<b style="color:#1f7a3a">${vpName(h.m)} ${h.p === 0 ? `t'a montré ${vpBas(h.c)}` : h.m === 0 ? `: tu as montré ${vpBas(h.c)}` : 'a montré une carte'}</b>` : `<b style="color:#8a1f3d">${h.non.length ? '. ' : ''}Personne n'a montré de carte</b>`}</div>`).join('') || '<p>Aucune hypothèse pour l\'instant.</p>' },
+    infoPage('Les hypothèses', [{ h: '', html: `<div class="vplist vplit">${vpListeHTML()}</div>` },
         S.acc.length ? { h: 'Les accusations fausses', html: S.acc.filter(a => !a.juste).map(a => `<div>${vpName(a.p)} : ${vpPhrase(a)}</div>`).join('') } : null]);
 }
 // l'indice : ce qu'on peut déduire de tout ce que tu as vu et entendu
@@ -40345,7 +40396,7 @@ function vpStart(o) {
         const g = VP.gen; setTimeout(() => { if (g === VP.gen) vpReprend(); }, 500);
         return;
     }
-    Object.assign(VP, { n: Math.max(3, Math.min(6, (+o.nai || 3) + 1)), moi: Math.max(0, Math.min(5, +o.moi || 0)), niv: Math.max(1, Math.min(3, +o.niv || 2)), carnet: o.carnet === 'moi' ? 'moi' : 'auto', rester: !!o.rester, partie: 0 });
+    Object.assign(VP, { n: Math.max(3, Math.min(6, (+o.nai || 3) + 1)), moi: Math.max(0, Math.min(5, +o.moi || 0)), niv: Math.max(1, Math.min(3, +o.niv || 2)), carnet: ['moi', 'tout'].includes(o.carnet) ? o.carnet : 'auto', rester: !!o.rester, partie: 0 });
     vpNewPartie();
 }
 async function vpMenu() {
@@ -40374,11 +40425,11 @@ function vpRulesHTML() {
     <h4>L'hypothèse</h4><ul><li>Dans un lieu, tu nommes un choriste et une cachette, <b>toujours avec le lieu où tu es</b>. Le pion et l'objet nommés sont amenés avec toi.</li>
         <li>Les autres répondent dans l'ordre. Celui qui n'a aucune des trois cartes dit non. Le premier qui en a une <b>te la montre en secret</b>, une seule, et on s'arrête là.</li></ul>
     <h4>L'accusation</h4><ul><li>Quand tu es sûr, à ton tour, accuse : les trois cartes de ton choix, où que tu sois.</li><li class="rappel"><b>Une seule fois !</b> Si c'est faux, tu ne joues plus, mais tu réponds encore aux autres. S'il ne reste qu'un joueur, il gagne.</li></ul>
-    <h4>Sur cet écran</h4><ul><li>Après les dés, touche une case bleue ou un lieu entouré, puis « J'y vais ».</li><li><b>📓 Le carnet</b> : ${VP.carnet === 'auto' ? 'le jeu y note tes cartes, celles qu\'on t\'a montrées et ceux qui ont dit non. Les déductions sont pour toi' : 'option choisie : tu notes tout toi-même, sauf tes propres cartes'}. Touche une case pour la marquer.</li>
-        <li><b>💬 Les hypothèses</b> : tout ce qui a été dit, par qui, et qui a répondu.</li><li><b>💡</b> : une déduction que tu peux faire avec ce que tu sais.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>Après les dés, touche une case bleue ou un lieu entouré, puis « J'y vais ».</li><li><b>📓 Le carnet</b> : ${VP.carnet === 'auto' ? 'le jeu y note tes cartes, celles qu\'on t\'a montrées et ceux qui ont dit non. Les déductions sont pour toi' : VP.carnet === 'tout' ? 'option choisie : le jeu y note aussi toutes les déductions sûres' : 'option choisie : tu notes tout toi-même, sauf tes propres cartes'}. Touche une case pour la marquer. Il est aussi sous tes yeux quand tu fais une hypothèse.</li>
+        <li><b>💬 Les hypothèses</b> : tout ce qui a été dit, numéroté. Quand un joueur montre une carte à un autre, celles qu'il ne peut pas avoir sont barrées d'après ton carnet : il a montré l'une des autres. Les ordinateurs attendent pendant que tu lis.</li><li><b>💡</b> : une déduction que tu peux faire avec ce que tu sais.</li></ul>
     <h4>Les ordinateurs</h4><p>Ils ne trichent pas : ils ne connaissent que leurs cartes, celles qu'on leur montre et ce que tout le monde entend. Facile : ils ne retiennent que les cartes vues. Normal : aussi ceux qui disent non. Difficile : ils déduisent aussi quelle carte a été montrée aux autres.</p>
     <h4>Conseils</h4><ul><li>Personne ne répond à ton hypothèse ? Les cartes que tu n'as pas toi-même sont dans l'enveloppe !</li><li>Nomme une de tes propres cartes pour savoir laquelle des deux autres est la bonne.</li>
-        <li>Quelqu'un montre une carte à un autre : si tu sais qu'il n'a pas deux des trois, c'est forcément la troisième.</li></ul>`;
+        <li>Quelqu'un montre une carte à un autre : c'est l'une des trois. Si tu sais que celui qui demande a déjà l'une d'elles, c'est l'une des deux autres. Si tu en élimines deux, c'est forcément la troisième.</li></ul>`;
 }
 $('vp-board').addEventListener('click', e => {
     if (!vpTour() || VP.S.phase !== 'bouge') return;
@@ -40434,7 +40485,7 @@ declareJeu({
             { titre: 'La partition : adversaires', cle: 'vpN', choix: [[2, '2'], [3, '3'], [4, '4'], [5, '5']], defaut: 3 },
             { titre: 'Les ordinateurs', cle: 'vpNiv', choix: [[1, 'Facile'], [2, 'Normal'], [3, 'Difficile']], defaut: 2 },
             { titre: 'Ton personnage', cle: 'vpMoi', choix: VP_CARTES.slice(0, 6).map((c, i) => [i, c.court]), defaut: 0 },
-            { titre: 'Le carnet', cle: 'vpCarnet', choix: [['auto', 'Le jeu note ce que je vois'], ['moi', 'Je note tout']], defaut: 'auto' },
+            { titre: 'Le carnet', cle: 'vpCarnet', choix: [['moi', 'Je note tout'], ['auto', 'Le jeu note ce que je vois'], ['tout', 'Le jeu déduit aussi']], defaut: 'auto' },
             { titre: 'Dans un lieu', cle: 'vpRester', choix: [[false, 'Il faut en sortir et revenir'], [true, 'On peut y rester']], defaut: false },
             TON_NOM,
             VITESSE,
