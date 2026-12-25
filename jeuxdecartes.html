@@ -2830,6 +2830,42 @@
     .njres td, .njres th { text-align: center; } .njres td:first-child, .njres th:first-child { text-align: left; }
     .njmini { white-space: nowrap; font-weight: 700; } .njmini.r { color: #c62828; }
     .njexp { font-size: 13px; }
+    /* ===================== LA GRAND-ROUTE ===================== */
+    #grandroute { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --gw: 56px; --gh: 81px; --lw: 30px; --lh: 43.5px; }
+    #grandroute[hidden] { display: none; }
+    @media (min-width: 700px) and (min-height: 700px) { #grandroute { --gw: 84px; --gh: 122px; --lw: 40px; --lh: 58px; } }
+    @media (max-width: 374px) { #grandroute { --gw: 53px; --gh: 77px; } }
+    @media (min-height: 740px) { #grandroute { --lw: 36px; --lh: 52px; } #gr-dern .grc { width: 76px !important; height: 110px !important; } #gr-dern div.grt { font-size: 15px !important; } .grtas .grc { width: 48px !important; height: 70px !important; } }
+    #gr-stats { height: 46px; overflow: hidden; align-content: center; align-items: center; } #gr-stats .chip { font-size: 12px; padding: 2px 7px; }
+    .grc { flex-shrink: 0; box-sizing: border-box; border-radius: 6px; } .grc svg { display: block; width: 100%; height: 100%; border-radius: 6px; }
+    /* une route par joueur : son nom, son état, sa voiture qui avance, ses protections, ses deux piles */
+    #gr-routes { display: flex; flex-direction: column; gap: 4px; padding: 5px 6px 0; flex-shrink: 0; }
+    .grl { display: flex; align-items: center; gap: 5px; border-radius: 10px; background: rgba(0,0,0,.24); padding: 3px 6px; box-sizing: border-box; height: calc(var(--lh) + 14px); border: 2px solid transparent; }
+    .grl.turn { border-color: #ffd54f; } .grl.touche { animation: grtouche 1s ease-out; } .grl.bon { animation: grbon .9s ease-out; }
+    @keyframes grtouche { 0%, 40% { background: #c62828; transform: translateX(0); } 10%, 30% { transform: translateX(-5px); } 20% { transform: translateX(5px); } 100% { background: rgba(0,0,0,.24); } }
+    @keyframes grbon { 0% { background: #2e9e53; } 100% { background: rgba(0,0,0,.24); } }
+    .grg { flex: 1; min-width: 0; } .grh { display: flex; align-items: baseline; gap: 6px; font-size: 12.5px; white-space: nowrap; overflow: hidden; height: 17px; line-height: 17px; }
+    .grh b { overflow: hidden; text-overflow: ellipsis; } .grh .grkm { color: #ffd54f; font-weight: 800; } .grh .gre { font-size: 11px; opacity: .9; overflow: hidden; text-overflow: ellipsis; } .grh .gre.stop { color: #ff9c92; font-weight: 700; } .grh .gre.va { color: #9be8b2; }
+    .grv { position: relative; height: 24px; margin-top: 4px; border-radius: 5px; background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(255,255,255,.55) 9px 17px) 0 50% / 100% 1.500px no-repeat, #4a525b; border-top: 1.500px solid #cfd8dc; border-bottom: 1.500px solid #cfd8dc; box-sizing: border-box; }
+    .grv i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.4); } .grv .fin { left: auto; right: 0; width: 7px; background: repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0 / 7px 7px; border-radius: 0 4px 4px 0; }
+    .grauto { position: absolute; left: 0; top: -5px; width: 40px; height: 27px; transition: left .7s ease-in-out; } .grauto svg { width: 100%; height: 100%; }
+    .grps { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; flex-shrink: 0; } .grp { width: 19px; height: 21px; opacity: .22; filter: grayscale(1); } .grp svg { width: 100%; height: 100%; display: block; } .grp.la { opacity: 1; filter: none; } .grp.cf { filter: drop-shadow(0 0 3px #ffd54f) drop-shadow(0 0 2px #ffd54f); }
+    .grm { width: var(--lw); height: var(--lh); border-radius: 5px; flex-shrink: 0; box-sizing: border-box; } .grm.vide { border: 1.500px dashed rgba(255,255,255,.3); } .grm svg { width: 100%; height: 100%; display: block; border-radius: 5px; }
+    /* le milieu : la pioche, le dernier coup, la défausse */
+    #gr-table { flex: 1; min-height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 2px 12px; gap: 8px; overflow: hidden; }
+    .grtas { width: 48px; text-align: center; font-size: 10.500px; line-height: 1.2; flex-shrink: 0; } .grtas .grc { width: 40px; height: 58px; margin: 0 auto 1px; } .grdos { background: repeating-linear-gradient(45deg, #1c4f8a 0 6px, #2a66aa 6px 12px); border: 2px solid #fff; } .grvid { border: 1.500px dashed rgba(255,255,255,.35); }
+    #gr-dern { flex: 1; display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 0; } #gr-dern .grc { width: 50px; height: 72.500px; box-shadow: 0 0 0 2px #ffd54f, 0 3px 8px rgba(0,0,0,.5); } #gr-dern .grc.jette { opacity: .75; box-shadow: none; } #gr-dern div.grt { font-size: 13px; line-height: 1.3; max-width: 170px; }
+    #gr-msg { text-align: center; font-size: 13.500px; line-height: 1.3; padding: 2px 10px; height: 4.200em; overflow-y: auto; flex-shrink: 0; box-sizing: border-box; } #gr-msg.err { color: #ffe082; }
+    #gr-acts { display: flex; justify-content: center; gap: 6px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; }
+    #gr-acts .act { padding: 4px 9px; font-size: 13px; line-height: 1.15; min-height: 38px; white-space: nowrap; } #gr-acts .act small { display: block; font-size: 10.500px; font-weight: 400; opacity: .85; }
+    #gr-acts .act.at { background: #c62828; color: #fff; } #gr-acts .act.cf { background: #ffd54f; color: #222; }
+    #gr-hand { display: flex; justify-content: center; padding: 18px 4px calc(8px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--gh) + 26px); box-sizing: border-box; }
+    #gr-hand .grc { width: var(--gw); height: var(--gh); cursor: pointer; transition: transform .12s; position: relative; box-shadow: 0 2px 5px rgba(0,0,0,.4); } #gr-hand .grc.sel { transform: translateY(-14px); outline: 3px solid #ffd54f; outline-offset: -1px; } #gr-hand .grc.no { filter: brightness(.62); }
+    #gr-hand .grc.neuve::after { content: 'piochée'; position: absolute; left: 50%; top: -13px; transform: translateX(-50%); font-size: 9.500px; font-weight: 700; background: #4fc3f7; color: #06283a; border-radius: 6px; padding: 0 4px; }
+    .grvole { position: fixed; z-index: 70; pointer-events: none; box-shadow: 0 6px 16px rgba(0,0,0,.6); border-radius: 6px; }
+    .grres td, .grres th { text-align: center; padding: 3px 4px; } .grres td:first-child, .grres th:first-child { text-align: left; } .grres tr.tot td { font-weight: 800; border-top: 2px solid #0b5d2b; }
+    .grexp { font-size: 13px; } .grcartes { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; } .grcartes div { width: 58px; text-align: center; font-size: 11px; } .grcartes svg { width: 58px; display: block; }
+    #overlay2 .tirc.img .grtir { width: 38px; height: 55px; } #overlay2 .tirc.img .grtir svg { width: 100%; height: 100%; }
     /* ===================== SCOPA ===================== */
     #scopa { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 64px; --ch: 93px; }
     @media (min-width: 700px) and (min-height: 600px) { #scopa { --cw: 84px; --ch: 122px; } }
@@ -3872,6 +3908,24 @@
     <span id="nj-me" class="pname t0"></span>
     <div id="nj-hand"></div>
 </div>
+<div id="grandroute" hidden>
+    <header>
+        <button class="top-btn" id="gr-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">La Grand-Route</span>
+        <div id="gr-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="gr-hint" title="Indice">💡</button>
+        <button class="top-btn" id="gr-rules" title="Règles">?</button>
+    </header>
+    <div id="gr-routes"></div>
+    <div id="gr-table">
+        <div class="grtas" id="gr-pioche"></div>
+        <div id="gr-dern"></div>
+        <div class="grtas" id="gr-def"></div>
+    </div>
+    <div id="gr-msg"></div>
+    <div id="gr-acts"></div>
+    <div id="gr-hand"></div>
+</div>
 <div id="scopa" hidden>
     <header>
         <button class="top-btn" id="scopa-menu" title="Menu : feuille de marque, statistiques, cartes, écran de départ">☰</button>
@@ -3993,7 +4047,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.31';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.32';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -38938,6 +38992,674 @@ declareJeu({
     lancer: o => njStart({ nai: o.njN, paie: o.njPaie, arret: o.njArret, dire: o.njDire, duree: o.njDuree, depart: o.njDepart }),
     regles: o => avecTemp(NJ, { n: o.njN + 1, paie: o.njPaie, arret: o.njArret, dire: o.njDire, duree: o.njDuree, depart: o.njDepart }, njRulesHTML),
     test: T => njStart({ nai: T.n || 3, paie: T.paie, arret: T.arret, dire: T.dire, duree: T.duree, depart: T.depart }),
+});
+// =====================================================================
+// LA GRAND-ROUTE : les 106 cartes et leurs dessins (dessins originaux, en SVG 100 × 145)
+// =====================================================================
+// t : 'km' étape, 'mal' ennui, 'bon' remède, 'pro' protection ; f : la famille d'ennui (feu, vite, sec, pneu, choc)
+const GR_TYPES = [
+    { k: 'k25', t: 'km', v: 25, n: 10, nom: '25 km', sous: 'Le village' }, { k: 'k50', t: 'km', v: 50, n: 10, nom: '50 km', sous: 'Les vignes' },
+    { k: 'k75', t: 'km', v: 75, n: 10, nom: '75 km', sous: 'La forêt' }, { k: 'k100', t: 'km', v: 100, n: 12, nom: '100 km', sous: 'La montagne' },
+    { k: 'k200', t: 'km', v: 200, n: 4, nom: '200 km', sous: 'La mer' },
+    { k: 'mfeu', t: 'mal', f: 'feu', n: 5, nom: 'Feu rouge' }, { k: 'mvite', t: 'mal', f: 'vite', n: 4, nom: 'Limite 50' }, { k: 'msec', t: 'mal', f: 'sec', n: 3, nom: 'Panne sèche' },
+    { k: 'mpneu', t: 'mal', f: 'pneu', n: 3, nom: 'Crevaison' }, { k: 'mchoc', t: 'mal', f: 'choc', n: 3, nom: 'Accident' },
+    { k: 'bfeu', t: 'bon', f: 'feu', n: 14, nom: 'Feu vert' }, { k: 'bvite', t: 'bon', f: 'vite', n: 6, nom: 'Fin de limite' }, { k: 'bsec', t: 'bon', f: 'sec', n: 6, nom: 'Le plein' },
+    { k: 'bpneu', t: 'bon', f: 'pneu', n: 6, nom: 'Roue neuve' }, { k: 'bchoc', t: 'bon', f: 'choc', n: 6, nom: 'Garagiste' },
+    { k: 'pfeu', t: 'pro', f: 'feu', n: 1, nom: 'Escorte' }, { k: 'psec', t: 'pro', f: 'sec', n: 1, nom: 'Grand réservoir' },
+    { k: 'ppneu', t: 'pro', f: 'pneu', n: 1, nom: 'Pneus blindés' }, { k: 'pchoc', t: 'pro', f: 'choc', n: 1, nom: 'Fin pilote' },
+];
+const GR_T = Object.fromEntries(GR_TYPES.map(x => [x.k, x]));
+const GR_DECK = GR_TYPES.flatMap(x => Array.from({ length: x.n }, (_, i) => ({ ...x, id: x.k + '_' + i })));
+const GR_COUL = { km: '#1c4f8a', mal: '#b3261e', bon: '#1f7a3a', pro: '#a87400' };
+
+// --- Les morceaux communs (la voiture : une petite berline bleue, vue de côté) ---
+const grCar = (x, y, s, corps = '#2f7fd1', extra = '') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M4 26c0-7 3-9 10-10l9-11c2-2 4-3 7-3h17c4 0 6 1 8 4l7 10c7 1 10 3 10 9v5H4z" fill="${corps}" stroke="#1d2733" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 15l6-8c1-1 2-2 4-2h6v10zM40 5h7c3 0 4 1 5 3l5 7H40z" fill="#d9f1ff" stroke="#1d2733" stroke-width="1.6"/><path d="M38 16v13" stroke="#1d2733" stroke-width="1.4"/><circle cx="69" cy="23" r="2.4" fill="#ffe27a" stroke="#1d2733"/>${extra}<circle cx="19" cy="31" r="7.5" fill="#1d2733"/><circle cx="19" cy="31" r="3.2" fill="#cfd8dc"/><circle cx="57" cy="31" r="7.5" fill="#1d2733"/><circle cx="57" cy="31" r="3.2" fill="#cfd8dc"/></g>`;
+const grRoue = (cx, cy, r, pneu = '#1d2733', jante = '#cfd8dc') => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${pneu}"/><circle cx="${cx}" cy="${cy}" r="${r * 0.86}" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${cx}" cy="${cy}" r="${r * 0.55}" fill="${jante}" stroke="#1d2733" stroke-width="2"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${cx}" cy="${cy - r * 0.32}" r="${r * 0.08}" fill="#1d2733" transform="rotate(${a} ${cx} ${cy})"/>`).join('')}`;
+const grFeu = vert => `<rect x="35" y="32" width="30" height="72" rx="10" fill="#26323d" stroke="#111" stroke-width="2.5"/><rect x="46" y="104" width="8" height="14" fill="#26323d"/>${[['#ff3b30', '#5c2320'], ['#ffc400', '#5c4a1a'], ['#35d063', '#1d4a2b']].map(([a, b], i) => { const on = i === (vert ? 2 : 0), y = 46 + i * 22; return (on ? `<circle cx="50" cy="${y}" r="16" fill="${a}" opacity=".3"/>` : '') + `<circle cx="50" cy="${y}" r="8.5" fill="${on ? a : b}" stroke="#111" stroke-width="1.5"/>`; }).join('')}`;
+const grJauge = plein => `<path d="M16 92a34 34 0 0 1 68 0z" fill="#26323d" stroke="#111" stroke-width="2.5"/><path d="M24 90a26 26 0 0 1 7-17" stroke="#ff5a4d" stroke-width="6" fill="none"/><path d="M69 73a26 26 0 0 1 7 17" stroke="#35d063" stroke-width="6" fill="none"/><path d="M50 90L${plein ? '69 72' : '28 80'}" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><circle cx="50" cy="90" r="5" fill="#fff"/>`;
+const grPompe = '<rect x="30" y="34" width="32" height="66" rx="4" fill="#e8543f" stroke="#111" stroke-width="2.5"/><rect x="35" y="40" width="22" height="16" rx="2" fill="#eaf6ff" stroke="#111" stroke-width="1.6"/><path d="M26 100h40v6H26z" fill="#26323d"/><path d="M62 48h6c4 0 6 3 6 7v27c0 7 8 7 8 0V58l-7-8" fill="none" stroke="#26323d" stroke-width="4" stroke-linecap="round"/><path d="M46 64c-6 8-8 11-8 15a8 8 0 0 0 16 0c0-4-2-7-8-15z" fill="#ffd54f" stroke="#111" stroke-width="1.6"/>';
+const grEcu = '<path d="M50 28c12 7 22 9 33 9 1 34-9 56-33 69-24-13-34-35-33-69 11 0 21-2 33-9z" fill="#ffe9a8" stroke="#a87400" stroke-width="3.5"/>';
+
+// --- Un dessin par sorte de carte (entre le haut, 26, et le bandeau du nom, 120) ---
+const grPays = (ciel, fond) => `<svg x="0" y="26" width="100" height="94" viewBox="5 26 90 94" preserveAspectRatio="none"><rect x="5" y="26" width="90" height="94" fill="${ciel}"/>${fond}</svg>`;
+const GR_ART = {
+    k25: grPays('#bfe6fb', '<circle cx="78" cy="42" r="8" fill="#ffd54f"/><path d="M5 82q25-14 48-5t42-5v48H5z" fill="#8cc665"/><path d="M22 58l8-20 8 20v24H22z" fill="#e9dcc3" stroke="#7b6a4e" stroke-width="1.6"/><path d="M20 58l10-24 10 24z" fill="#5b6b7a"/><path d="M38 82V68l10-8 10 8v14z" fill="#f6ead2" stroke="#7b6a4e" stroke-width="1.6"/><path d="M36 69l12-10 12 10z" fill="#c4553b"/><path d="M60 82V71l8-7 9 7v11z" fill="#f6ead2" stroke="#7b6a4e" stroke-width="1.6"/><path d="M58 72l10-9 11 9z" fill="#c4553b"/><path d="M28 120q6-22 26-27t14-11h4q2 10-12 16t-8 22z" fill="#5d6670"/>'),
+    k50: grPays('#fde7b5', '<circle cx="24" cy="44" r="9" fill="#ff9d3c"/><path d="M5 74q28-16 52-4t38-4v54H5z" fill="#b9b04a"/>' + [0, 1, 2, 3].map(i => `<path d="M${8 + i * 2} ${84 + i * 10}q18-6 34 0" stroke="#4f7d2c" stroke-width="5" fill="none" stroke-dasharray="6 3" stroke-linecap="round"/><path d="M${62 + i * 2} ${80 + i * 10}q16-5 ${31 - i * 2} 0" stroke="#4f7d2c" stroke-width="5" fill="none" stroke-dasharray="6 3" stroke-linecap="round"/>`).join('') + '<path d="M40 120q10-24 10-34t6-17h3q0 12 2 22t1 29z" fill="#5d6670"/><g fill="#6a3d8f"><circle cx="76" cy="52" r="4"/><circle cx="83" cy="52" r="4"/><circle cx="79.500" cy="58" r="4"/><circle cx="73" cy="46" r="4"/><circle cx="86" cy="46" r="4"/><circle cx="79.500" cy="46" r="4"/></g><path d="M79 43q1-6 6-8" stroke="#4f7d2c" stroke-width="2.4" fill="none"/>'),
+    k75: grPays('#cdeee2', '<path d="M5 88h90v32H5z" fill="#4c8a4a"/>' + [[16, 92, 1], [33, 84, .8], [70, 84, .8], [86, 93, 1.05], [52, 78, .55]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0h6v10h-6z" fill="#6b4423"/><path d="M0-50l15 24H8l12 18H-20l12-18h-7z" fill="#23703f" stroke="#164d2b" stroke-width="1.6" stroke-linejoin="round"/></g>`).join('') + '<path d="M36 120q8-18 13-32h5q6 14 14 32z" fill="#5d6670"/><path d="M52 92v6M52 103v9" stroke="#fff" stroke-width="2"/>'),
+    k100: grPays('#a9d4f5', '<path d="M5 96l24-46 16 26 18-38 32 58v24H5z" fill="#7f92a6" stroke="#53677c" stroke-width="2" stroke-linejoin="round"/><path d="M29 50l-8 15 6-2 5 5 5-6zM63 38l-10 20 8-3 6 6 7-5z" fill="#fff"/><path d="M5 98q40-12 90 0v22H5z" fill="#5fa04e"/><path d="M20 120q50-5 44-11t-32-6 30-9h6q-22 6-10 9t18 6-18 11z" fill="#5d6670"/>'),
+    k200: grPays('#8fd8f7', '<circle cx="74" cy="46" r="10" fill="#ffe27a"/><path d="M5 72h90v22H5z" fill="#1f86c4"/><path d="M12 78h12M34 84h14M60 77h12" stroke="#bfe9ff" stroke-width="2" stroke-linecap="round"/><path d="M26 72l0-30 17 26H28zM24 72V48L13 68z" fill="#fff" stroke="#53677c" stroke-width="1.4"/><path d="M10 72h36l-6 8H16z" fill="#c4553b"/><path d="M5 92q40-8 90 2v26H5z" fill="#f3d99a"/><path d="M80 98q-2-16 2-24" stroke="#8a5a2b" stroke-width="4" fill="none"/><path d="M82 74q-14-6-18 6M82 74q-6-12-18-8M82 74q6-10 13-6M82 74q10 0 12 10" stroke="#2e8b47" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M20 120q8-12 26-16t22-9h6q-4 10-16 14t-12 11z" fill="#5d6670"/>'),
+    mfeu: grFeu(false), bfeu: grFeu(true),
+    mvite: '<circle cx="50" cy="66" r="29" fill="#fff" stroke="#d93025" stroke-width="9"/><text x="50" y="77" text-anchor="middle" font-size="31" font-weight="800" fill="#1d2733">50</text><rect x="46" y="99" width="8" height="19" fill="#7f8c97"/>',
+    bvite: '<circle cx="50" cy="66" r="32" fill="#fff" stroke="#7f8c97" stroke-width="3"/><text x="50" y="77" text-anchor="middle" font-size="31" font-weight="800" fill="#9aa5ae">50</text><path d="M29 87L71 45M34 91L75 50" stroke="#26323d" stroke-width="3.500"/><rect x="46" y="98" width="8" height="20" fill="#7f8c97"/>',
+    msec: grJauge(false) + '<path d="M50 32c-5 7-7 10-7 13a7 7 0 0 0 14 0c0-3-2-6-7-13z" fill="none" stroke="#b3261e" stroke-width="2.6" stroke-dasharray="4 2.500"/><path d="M36 54L64 32" stroke="#b3261e" stroke-width="3.6" stroke-linecap="round"/><text x="28" y="107" text-anchor="middle" font-size="12" font-weight="800" fill="#b3261e">0</text>',
+    bsec: grPompe,
+    mpneu: '<path d="M18 76a32 32 0 1 1 64 0c0 14 8 20 6 26H12c-2-6 6-12 6-26z" fill="#1d2733"/><circle cx="50" cy="76" r="18" fill="#cfd8dc" stroke="#111" stroke-width="2"/><circle cx="50" cy="76" r="4" fill="#1d2733"/><path d="M74 44l12-10M78 50l14-3M69 40l5-13" stroke="#b3261e" stroke-width="3" stroke-linecap="round"/><path d="M61 57l12-12" stroke="#dfe5e8" stroke-width="3.500"/><path d="M8 104h84" stroke="#7f8c97" stroke-width="4" stroke-linecap="round"/>',
+    bpneu: grRoue(50, 70, 32) + '<path d="M72 32l2.500 6 6 2.500-6 2.500-2.500 6-2.500-6-6-2.500 6-2.500z" fill="#ffd54f" stroke="#a87400" stroke-width="1.2"/><path d="M12 106h76" stroke="#7f8c97" stroke-width="4" stroke-linecap="round"/>',
+    mchoc: '<path d="M50 28l7 13 13-8-3 15 16 1-12 10 12 10-16 2 3 14-13-7-7 13-7-13-13 7 3-14-16-2 12-10-12-10 16-1-3-15 13 8z" fill="#ffc400" stroke="#b3261e" stroke-width="3" stroke-linejoin="round"/>' + `<g transform="rotate(-9 50 90)">${grCar(14, 70, .96, '#2f7fd1', '<path d="M62 14l4 5-5 3 6 4" stroke="#1d2733" stroke-width="2.4" fill="none"/>')}</g>`,
+    bchoc: grCar(14, 74, .96) + '<g transform="translate(0 5) rotate(38 50 46)"><path d="M46 38h8v30a4 4 0 0 1-8 0z" fill="#8e9aa4" stroke="#26323d" stroke-width="2"/><path d="M40 24v10l6 6h8l6-6V24l-6 7h-8z" fill="#8e9aa4" stroke="#26323d" stroke-width="2" stroke-linejoin="round"/></g>',
+    pfeu: grEcu + grCar(20, 58, .8, '#f4f6f8', '<path d="M4 23h70" stroke="#2f7fd1" stroke-width="4"/><path d="M34 2v-6h10v6z" fill="#2f7fd1" stroke="#1d2733" stroke-width="1.600"/><path d="M39-9v-6M29-6l-5-4M49-6l5-4" stroke="#2f7fd1" stroke-width="2.600" stroke-linecap="round"/>'),
+    psec: grEcu + '<rect x="29" y="48" width="42" height="42" rx="9" fill="#e8543f" stroke="#111" stroke-width="2.4"/><rect x="38" y="41" width="13" height="8" rx="2" fill="#26323d"/><path d="M50 55c-7 9-9 12-9 17a9 9 0 0 0 18 0c0-5-2-8-9-17z" fill="#ffd54f" stroke="#111" stroke-width="1.600"/>',
+    ppneu: grEcu + grRoue(50, 64, 23, '#1d2733', '#ffd54f'),
+    pchoc: grEcu + '<path d="M29 72c-2-20 8-31 22-31 13 0 22 10 21 25l-1 8H52l-3 12H36c-5-3-7-8-7-14z" fill="#e8543f" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/><path d="M48 58h23l1 14H50c-5-3-6-10-2-14z" fill="#bfe6fb" stroke="#111" stroke-width="2"/><path d="M34 50q8-7 18-6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
+};
+const GR_COIN = { mal: '!', bon: '✓', pro: '★' };
+function grArt(c) {
+    const col = GR_COUL[c.t], km = c.t === 'km', L = c.nom.length;
+    return `<svg viewBox="0 0 100 145"><rect width="100" height="145" rx="9" fill="${{ km: '#fff', mal: '#fdeceb', bon: '#ecf8ef', pro: '#fff8e1' }[c.t]}"/>${GR_ART[c.k]}` +
+        `<path d="M0 26V9a9 9 0 0 1 9-9h82a9 9 0 0 1 9 9v17z" fill="${col}"/><text x="${km ? 7 : 8}" y="21" font-size="22" font-weight="800" fill="#fff">${km ? c.v : GR_COIN[c.t]}</text>${km ? '<text x="93" y="20" text-anchor="end" font-size="13" font-weight="700" fill="#cfe3f7">km</text>' : ''}` +
+        `<path d="M0 120h100v16a9 9 0 0 1-9 9H9a9 9 0 0 1-9-9z" fill="${col}"/><text x="50" y="137" text-anchor="middle" font-size="${L > 13 ? 11.5 : L > 11 ? 13 : 14.5}" font-weight="700" fill="#fff">${km ? c.sous : c.nom}</text><rect x="1" y="1" width="98" height="143" rx="8" fill="none" stroke="${col}" stroke-width="2"/></svg>`;
+}
+// =====================================================================
+// LA GRAND-ROUTE : une course de 1000 km, avec des ennuis à envoyer aux autres. 106 cartes à elle (cartes.js).
+// Règles du genre « course aux étapes », croisées de plusieurs notices. 2 à 4 joueurs, chacun pour soi, ou 2 équipes de 2.
+// 6 cartes en main ; à son tour on pioche, puis on pose ou on jette une carte. Une protection fait rejouer.
+// Pour rouler : un feu vert (après chaque réparation aussi), sauf avec l'Escorte. Arriver pile. Deux étapes de 200 au plus.
+// Coup fourré : la protection posée dès qu'on reçoit l'ennui ; on rejoue aussitôt.
+// =====================================================================
+const GR = {
+    active: false, S: null, n: 2, eq: false, dist: 1000, primes: 'fr', cible: 5000, dealer: 0, manche: 0, scores: [], history: [], over: false, winner: -1,
+    busy: false, aiRunning: false, gen: 0, sel: null, log: [], errs: [], result: null, neuve: null,
+};
+const GR_F = ['feu', 'sec', 'pneu', 'choc'];                                   // les quatre protections ; l'Escorte (feu) protège aussi de la limite
+const grProOf = f => (f === 'vite' ? 'feu' : f);
+const GR_CT = Object.fromEntries(GR_DECK.map(c => [c.id, c]));
+const grSide = p => (GR.eq ? p % 2 : p);
+const grNb = () => (GR.eq ? 2 : GR.n);                                         // le nombre de routes
+const grOf = s => (GR.eq ? [s, s + 2] : [s]);                                  // les joueurs d'une route
+const grNext = p => (p + 1) % GR.n;
+const grName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const grIsHuman = p => p === 0 && !(TEST && TEST.grBots);
+const grSpeed = () => ({ 'très lente': 1700, lente: 1000, normale: 620, rapide: 240 })[OPT.speed] || 620;
+const grWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const GR_ORD = Object.fromEntries(['k25', 'k50', 'k75', 'k100', 'k200', 'bfeu', 'bvite', 'bsec', 'bpneu', 'bchoc', 'mfeu', 'mvite', 'msec', 'mpneu', 'mchoc', 'pfeu', 'psec', 'ppneu', 'pchoc'].map((k, i) => [k, i]));
+const grSort = H => H.sort((a, b) => GR_ORD[a.k] - GR_ORD[b.k]);
+
+// ================= La manche (fonctions pures sur S : l'ordinateur les utilise aussi pour imaginer) =================
+const grZone = () => ({ km: 0, n200: 0, kms: [], pro: {}, cf: {}, mal: null, roule: false, lim: false, top: null, vit: null });
+function grNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random, deck = GR_DECK.slice();
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const f = grNext(GR.dealer), hands = Array.from({ length: GR.n }, () => []);
+    for (let k = 0; k < 6; k++) for (let i = 0, p = f; i < GR.n; i++, p = grNext(p)) hands[p].push(deck.pop());
+    hands.forEach(grSort);
+    GR.S = { phase: 'play', hands, deck, def: [], Z: Array.from({ length: grNb() }, grZone), turn: f, first: f, but: GR.dist, prol: -1, cf: null, arrive: -1, tard: false, done: false, dern: null };
+    grPrend(GR.S, f);
+    GR.sel = null; GR.result = null;
+}
+function grPrend(S, p) { S.pris = null; if (S.deck.length) { const c = S.deck.pop(); S.hands[p].push(c); S.pris = c.id; } }
+// au suivant : il pioche ; on saute ceux qui n'ont plus rien ; plus de cartes nulle part, la manche s'arrête
+function grTour(S, p) {
+    for (let k = 0; k < GR.n; k++, p = grNext(p)) if (S.deck.length || S.hands[p].length) { S.turn = p; S.phase = 'play'; grPrend(S, p); return; }
+    grFin(S, -1);
+}
+function grFin(S, side) { S.phase = 'end'; S.done = true; S.arrive = side; S.tard = side >= 0 && !S.deck.length; }
+const grRoule = z => !z.mal && (z.roule || !!z.pro.feu);
+const grLimite = z => z.lim && !z.pro.feu;
+// pourquoi une carte ne va pas : '' si elle va (pour un ennui : sur la route de `side`)
+function grRefus(S, p, c, side) {
+    const me = grSide(p), z = S.Z[me];
+    if (c.t === 'pro') return '';
+    if (c.t === 'km') {
+        if (z.mal) return z.mal === 'feu' ? 'tu es au feu rouge' : 'il faut d\'abord réparer';
+        if (!grRoule(z)) return 'il te faut un feu vert pour rouler';
+        if (grLimite(z) && c.v > 50) return 'ta vitesse est limitée à 50';
+        if (c.v === 200 && z.n200 >= 2) return 'deux étapes de 200 au plus par manche';
+        if (z.km + c.v > S.but) return `il faut arriver pile à ${S.but} km`;
+        return '';
+    }
+    if (c.t === 'bon') {
+        if (c.f === 'feu') return z.mal && z.mal !== 'feu' ? 'il faut d\'abord réparer' : grRoule(z) ? 'tu roules déjà' : '';
+        if (c.f === 'vite') return grLimite(z) ? '' : 'ta vitesse n\'est pas limitée';
+        return z.mal === c.f ? '' : 'tu n\'as pas cet ennui';
+    }
+    if (side === undefined) { for (let s = 0; s < S.Z.length; s++) if (s !== me && !grRefus(S, p, c, s)) return ''; return S.Z.length === 2 ? grRefus(S, p, c, 1 - me) : 'personne ne peut le recevoir en ce moment'; }
+    const y = S.Z[side];
+    if (side === me) return 'pas sur ta propre route';
+    if (y.pro[grProOf(c.f)]) return 'une protection l\'en empêche';
+    if (c.f === 'vite') return y.lim ? 'sa vitesse est déjà limitée' : '';
+    return y.mal ? 'il est déjà arrêté' : !grRoule(y) ? 'il ne roule pas encore' : '';
+}
+const grCibles = (S, p, c) => S.Z.map((_, s) => s).filter(s => s !== grSide(p) && !grRefus(S, p, c, s));
+// jouer : a = { id, side } (side pour un ennui), ou { id, jette: true }
+function grStep(S, p, a) {
+    const H = S.hands[p], i = H.findIndex(c => c.id === a.id), c = H[i], me = grSide(p), z = S.Z[me], r = { ok: true, p, c, side: me };
+    H.splice(i, 1);
+    if (a.jette) { S.def.push(c); r.jette = true; grTour(S, grNext(p)); return r; }
+    if (c.t === 'km') {
+        z.km += c.v; z.kms.push(c.id); if (c.v === 200) z.n200++;
+        if (z.km === S.but) {
+            r.arrive = true;
+            if (S.but === 700 && GR.dist === 700) { S.phase = 'prol'; return r; }
+            grFin(S, me); return r;
+        }
+    } else if (c.t === 'bon') {
+        S.def.push(c);
+        if (c.f === 'vite') { z.lim = false; z.vit = c.k; }
+        else { z.mal = null; z.roule = c.f === 'feu'; z.top = c.k; }
+    } else if (c.t === 'pro') {
+        grProtege(S, me, c); r.rejoue = true;
+        if (!S.deck.length && !H.length) grTour(S, grNext(p)); else grPrend(S, p);
+        return r;
+    } else {
+        r.side = a.side;
+        const q = grOf(a.side).find(x => S.hands[x].some(y => y.t === 'pro' && y.f === grProOf(c.f)));
+        if (q !== undefined) { S.phase = 'cf'; S.cf = { q, by: p, id: c.id, side: a.side }; r.attente = true; return r; }
+        grEnnui(S, a.side, c);
+    }
+    grTour(S, grNext(p));
+    return r;
+}
+function grEnnui(S, side, c) { const y = S.Z[side]; S.def.push(c); if (c.f === 'vite') { y.lim = true; y.vit = c.k; } else { y.mal = c.f; y.roule = false; y.top = c.k; } }
+function grProtege(S, side, c, cf = false) {
+    const z = S.Z[side];
+    z.pro[c.f] = true; if (cf) z.cf[c.f] = true;
+    if (z.mal === c.f) { z.mal = null; z.roule = false; z.top = null; }
+    if (c.f === 'feu') { z.lim = false; z.vit = null; }
+}
+// le coup fourré : oui (la protection sort, l'ennui part à la défausse, on complète sa main et c'est à nous), ou non
+function grCfStep(S, oui) {
+    const { q, by, id, side } = S.cf, c = GR_CT[id];
+    S.cf = null; S.phase = 'play';
+    if (!oui) { grEnnui(S, side, c); grTour(S, grNext(by)); return { ok: true, p: q, c, side, non: true }; }
+    const H = S.hands[q], i = H.findIndex(x => x.t === 'pro' && x.f === grProOf(c.f)), k = H.splice(i, 1)[0];
+    S.def.push(c); grProtege(S, side, k, true); grPrend(S, q);
+    grTour(S, q);
+    return { ok: true, p: q, c: k, mal: c, side, cf: true };
+}
+function grProlStep(S, oui) {
+    const p = S.turn;
+    if (oui) { S.but = 1000; S.prol = grSide(p); grTour(S, grNext(p)); } else grFin(S, grSide(p));
+    return { ok: true, p, prol: oui };
+}
+// les points de la manche, route par route
+function grPoints(S) {
+    const mx = Math.max(...S.Z.map(z => z.km)), seuls = S.Z.filter(z => z.km === mx).length === 1;
+    // le gagnant : celui qui est arrivé ; sinon, avec les primes françaises, celui qui est allé seul le plus loin
+    const w = S.arrive >= 0 ? S.arrive : GR.primes === 'fr' && seuls && mx > 0 ? S.Z.findIndex(z => z.km === mx) : -1;
+    const T = S.Z.map((z, s) => {
+        const L = { km: z.km, pro: 100 * GR_F.filter(f => z.pro[f]).length, cf: 300 * GR_F.filter(f => z.cf[f]).length, tous: 0, gagne: 0, sans: 0, tard: 0, prol: 0, capot: 0 };
+        const nul = S.Z.filter((y, q) => q !== s && y.km === 0).length;
+        if (GR.primes === 'fr') { if (s === w) { L.gagne = 400; if (!z.n200) L.sans = 200; } if (z.km) L.capot = 500 * nul; }
+        else {
+            if (GR_F.every(f => z.pro[f])) L.tous = 300;
+            if (s === w) { L.gagne = 400; if (!z.n200) L.sans = 300; if (S.tard) L.tard = 300; if (nul) L.capot = 500 * nul; }
+        }
+        if (s === w && S.prol >= 0 && S.arrive === s) L.prol = 200;
+        L.total = Object.values(L).reduce((x, y) => x + y, 0);
+        return L;
+    });
+    return { w, T };
+}
+
+// ================= Les coups (vérifiés) =================
+function grApres(r) { const S = GR.S; S.dern = { p: r.p, id: r.c && r.c.id, side: r.side, jette: !!r.jette }; if (S.done) { r.fin = true; grEndManche(); } return r; }
+function grPlay(p, a) {
+    const S = GR.S;
+    if (!S || S.done || S.phase !== 'play' || S.turn !== p) return { ok: false };
+    const c = S.hands[p].find(x => x.id === a.id);
+    if (!c || (a.jette ? c.t === 'pro' : grRefus(S, p, c, c.t === 'mal' ? (a.side === undefined ? -1 : a.side) : undefined))) return { ok: false };
+    return grApres(grStep(S, p, a));
+}
+function grCoupFourre(oui) { const S = GR.S; return S && S.phase === 'cf' ? grApres(grCfStep(S, oui)) : { ok: false }; }
+function grProlonge(oui) { const S = GR.S; if (!S || S.phase !== 'prol') return { ok: false }; const r = grProlStep(S, oui); if (S.done) { r.fin = true; grEndManche(); } return r; }
+function grEndManche() {
+    const S = GR.S, R = grPoints(S);
+    R.T.forEach((L, s) => { GR.scores[s] += L.total; });
+    const best = Math.max(...GR.scores), ex = GR.scores.filter(x => x === best).length > 1;
+    if (GR.cible) { GR.over = best >= GR.cible && !ex; GR.winner = GR.over ? GR.scores.indexOf(best) : -1; }
+    else {                                                                     // une seule manche, sans points : le premier arrivé, sinon celui qui est allé le plus loin
+        const mx = Math.max(...S.Z.map(z => z.km)), L = S.Z.map((z, s) => (z.km === mx ? s : -1)).filter(s => s >= 0);
+        GR.over = true; GR.winner = S.arrive >= 0 ? S.arrive : L.length === 1 ? L[0] : -1;
+    }
+    GR.result = { w: R.w, T: R.T, arrive: S.arrive, but: S.but, km: S.Z.map(z => z.km), scores: GR.scores.slice() };
+    GR.history.push({ manche: GR.manche, w: R.w, pts: R.T.map(L => L.total), km: GR.result.km, scores: GR.scores.slice() });
+    GR.gen++;
+    if (!(TEST && TEST.grBots)) grStat(st => {
+        st.manches++; if (GR.cible ? R.w === 0 : GR.winner === 0) st.gagnees++;
+        st.fourres += Object.keys(S.Z[0].cf).length;
+        if (GR.over) { st.parties++; if (GR.winner === 0) st.partiesGagnees++; }
+    });
+    grSave();
+}
+
+// ================= L'ordinateur =================
+const grCopy = S => ({ ...S, hands: S.hands.map(H => H.slice()), deck: S.deck.slice(), def: S.def.slice(), Z: S.Z.map(z => ({ ...z, kms: [], pro: { ...z.pro }, cf: { ...z.cf } })), cf: S.cf && { ...S.cf } });
+// une donne imaginée : les cartes que p ne voit pas (les autres mains et la pioche), mélangées
+function grWorld(S, p) {
+    const W = grCopy(S), U = [...S.deck];
+    S.hands.forEach((H, q) => { if (q !== p) U.push(...H); });
+    for (let i = U.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [U[i], U[j]] = [U[j], U[i]]; }
+    for (let q = 0; q < GR.n; q++) if (q !== p) W.hands[q] = U.splice(0, S.hands[q].length);
+    W.deck = U;
+    return W;
+}
+// ce qu'il vaut mieux jeter : la note la plus basse
+function grGarde(S, p, c) {
+    const z = S.Z[grSide(p)], H = S.hands[p], m = H.filter(x => x.k === c.k).length;
+    if (c.t === 'pro') return 1000;
+    if (c.t === 'km') return z.km + c.v > S.but || (c.v === 200 && z.n200 >= 2) ? 0 : 20 + c.v / 5 + (S.but - z.km <= 200 ? 15 : 0);
+    if (c.t === 'bon') {
+        if (z.pro[grProOf(c.f)]) return 0;
+        if (c.f === 'feu') return m > 2 ? 18 : m > 1 ? 40 : 80;
+        return (m > 1 ? 4 : 30) + (z.mal === c.f ? 60 : 0) + (H.some(x => x.t === 'pro' && x.f === grProOf(c.f)) ? -25 : 0);
+    }
+    const o = S.Z.filter((y, s) => s !== grSide(p) && !y.pro[grProOf(c.f)]).length;
+    return o ? 34 - (m > 1 ? 8 : 0) : 0;
+}
+// la politique simple : se soigner, arrêter celui qui est devant, rouler, sinon jeter
+function grHeur(S, p) {
+    const me = grSide(p), z = S.Z[me], H = S.hands[p];
+    const P = H.find(c => c.t === 'pro' && (z.mal === c.f || (c.f === 'feu' && (z.lim || (!z.roule && !z.mal && !H.some(x => x.k === 'bfeu')))) || S.deck.length < GR.n * 3));
+    if (P) return { id: P.id };
+    const B = H.find(c => c.t === 'bon' && c.f !== 'vite' && !grRefus(S, p, c));
+    if (B) return { id: B.id };
+    let km = null;
+    for (const c of H) if (c.t === 'km' && !grRefus(S, p, c) && (!km || c.v > km.v)) km = c;
+    if (km && z.km + km.v === S.but) return { id: km.id };
+    let at = null, bk = -1;
+    for (const c of H) if (c.t === 'mal') for (const s of grCibles(S, p, c)) { const v = S.Z[s].km + (c.f === 'vite' ? -60 : 0); if (v > bk) { bk = v; at = { id: c.id, side: s }; } }
+    if (at) return at;
+    const L = H.find(c => c.k === 'bvite');
+    if (L && grLimite(z) && !(km && km.v === 50)) return { id: L.id };
+    if (km) return { id: km.id };
+    let b = null, bs = 1e9;
+    for (const c of H) { const g = grGarde(S, p, c); if (g < bs) { bs = g; b = c; } }
+    return b.t === 'pro' ? { id: b.id } : { id: b.id, jette: true };
+}
+const grHeurProl = (S, p) => { const o = Math.max(...S.Z.filter((_, s) => s !== grSide(p)).map(z => z.km)); return o < 400 && S.deck.length > 20; };
+function grPlayout(W, p) {
+    for (let k = 0; !W.done && k < 400; k++) {
+        if (W.phase === 'cf') grCfStep(W, true);
+        else if (W.phase === 'prol') grProlStep(W, grHeurProl(W, W.turn));
+        else grStep(W, W.turn, grHeur(W, W.turn));
+    }
+    const me = grSide(p), T = grPoints(W).T, o = Math.max(...T.filter((_, s) => s !== me).map(L => L.total));
+    if (!GR.cible) { const d = W.Z[me].km - Math.max(...W.Z.filter((_, s) => s !== me).map(z => z.km)); return (W.arrive === me ? 1000 : W.arrive >= 0 ? -1000 : d > 0 ? 600 : -600) + d / 10; }
+    return T[me].total - o;
+}
+// les coups possibles, sans répéter les cartes pareilles ; pour jeter, seulement les trois moins utiles
+function grCoups(S, p) {
+    const vu = new Set(), L = [], H = S.hands[p].filter(c => !vu.has(c.k) && vu.add(c.k));
+    for (const c of H) { if (c.t === 'mal') grCibles(S, p, c).forEach(side => L.push({ id: c.id, side })); else if (!grRefus(S, p, c)) L.push({ id: c.id }); }
+    H.filter(c => c.t !== 'pro').sort((a, b) => grGarde(S, p, a) - grGarde(S, p, b)).slice(0, 3).forEach(c => L.push({ id: c.id, jette: true }));
+    return L;
+}
+function grAiChoice(p) {
+    const S = GR.S, L = grCoups(S, p);
+    if (TEST && TEST.grRandom && TEST.grRandom[p]) return L[Math.floor(Math.random() * L.length)];
+    const K = TEST && TEST.grMC !== undefined ? TEST.grMC : 80;
+    if (!K) return grHeur(S, p);
+    if (L.length === 1) return L[0];
+    // chaque coup est comparé, dans les mêmes manches imaginées, à celui de la politique simple : on ne s'en écarte que si c'est nettement mieux
+    const h = grHeur(S, p), kh = GR_CT[h.id].k, i0 = Math.max(0, L.findIndex(a => GR_CT[a.id].k === kh && a.side === h.side && !a.jette === !h.jette));
+    const tot = L.map(() => 0), dif = L.map(() => 0), car = L.map(() => 0);
+    for (let k = 0; k < K; k++) {
+        const W0 = grWorld(S, p), v = L.map(a => { const W = grCopy(W0); grStep(W, p, a); return grPlayout(W, p); });
+        v.forEach((x, i) => { const d = x - v[i0]; tot[i] += x; dif[i] += d; car[i] += d * d; });
+    }
+    let b = i0, bs = 0;
+    dif.forEach((d, i) => { if (i === i0) return; const m = d / K, e = Math.sqrt(Math.max(1, car[i] / K - m * m) / K), g = m - (TEST && TEST.grZ !== undefined ? TEST.grZ : 1) * e; if (g > bs) { bs = g; b = i; } });
+    GR.lastEv = L.map((a, i) => ({ a, ev: tot[i] / K }));
+    return L[b];
+}
+function grAiProl(p) {
+    if (TEST && TEST.grRandom && TEST.grRandom[p]) return Math.random() < 0.5;
+    const S = GR.S; let d = 0;
+    for (let k = 0; k < 30; k++) { const W0 = grWorld(S, p), A = grCopy(W0); grProlStep(A, true); const B = grCopy(W0); grProlStep(B, false); d += grPlayout(A, p) - grPlayout(B, p); }
+    return d > 0;
+}
+
+// ================= Enregistrement, statistiques =================
+function grStats() { return Object.assign({ manches: 0, gagnees: 0, fourres: 0, parties: 0, partiesGagnees: 0 }, loadJSON('grandroute_stats', {})); }
+function grStat(fn) { const s = grStats(); fn(s); if (!(TEST && !TEST.grSave)) saveJSON('grandroute_stats', s); }
+const GR_SAVE = ['S', 'n', 'eq', 'dist', 'primes', 'cible', 'dealer', 'manche', 'scores', 'history', 'over', 'winner', 'result'];
+function grSave() {
+    if (TEST && !TEST.grSave) return;
+    const o = {}; for (const k of GR_SAVE) o[k] = GR[k];
+    saveJSON('grandroute_game', o);
+}
+// =====================================================================
+// LA GRAND-ROUTE : l'écran, les cartes qui volent d'une route à l'autre, le déroulement, les règles
+// =====================================================================
+const grPl = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
+const GR_AUTO = ['#2f7fd1', '#e8543f', '#f4b400', '#8e5bd0'];
+const GR_DE = { feu: 'le feu rouge', vite: 'la limite', sec: 'la panne sèche', pneu: 'la crevaison', choc: 'l\'accident' };
+const GR_ACC = { mfeu: 'un feu rouge', mvite: 'une limite à 50', msec: 'une panne sèche', mpneu: 'une crevaison', mchoc: 'un accident' };
+const grCardHTML = (k, cls = '', id = '') => `<div class="grc ${cls}"${id ? ` data-id="${id}"` : ''}>${grArt(GR_T[k])}</div>`;
+const grCanAct = () => GR.active && !GR.busy && GR.S && !GR.S.done && GR.S.phase === 'play' && GR.S.turn === 0 && grIsHuman(0);
+const grFast = () => TEST && !TEST.realtime;
+// le nom d'une route : le joueur, ou l'équipe
+const grLane = s => (GR.eq ? (s === 0 ? `${grName(0)} et ${grName(2)}` : `${grName(1)} et ${grName(3)}`) : grName(s));
+const grCourt = s => (GR.eq ? (s === 0 ? 'Nous' : 'Eux') : s === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiSh(s, 'O' + s));
+const grVers = s => (GR.eq ? (s === 0 ? 'nous' : 'eux') : s === 0 ? 'toi' : grName(s));
+function grMsg(t, err = false) { const m = $('gr-msg'); m.innerHTML = t; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const grLaneEl = s => document.querySelector(`#gr-routes .grl[data-s="${s}"]`);
+
+// --- Les routes : construites une fois par manche, puis mises à jour (la voiture glisse) ---
+function grBuild() {
+    const m = grNb(), O = [...Array(m - 1).keys()].map(i => i + 1).concat(0);
+    $('gr-routes').innerHTML = O.map(s => `<div class="grl" data-s="${s}"><div class="grg"><div class="grh"><b></b><span class="grkm"></span><span class="gre"></span></div>
+        <div class="grv"><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i class="fin"></i><div class="grauto"><svg viewBox="0 -4 78 46">${grCar(0, 0, 1, GR_AUTO[s])}</svg></div></div></div>
+        <div class="grps">${GR_F.map(f => `<span class="grp" data-f="${f}" title="${GR_T['p' + f].nom}"><svg viewBox="14 24 72 86">${GR_ART['p' + f]}</svg></span>`).join('')}</div>
+        <div class="grm" data-m="top"></div><div class="grm" data-m="vit"></div></div>`).join('');
+}
+const grEtat = z => (z.mal ? [{ feu: 'feu rouge', sec: 'panne sèche', pneu: 'crevaison', choc: 'accident' }[z.mal], 'stop'] : !grRoule(z) ? ['attend un feu vert', 'stop'] : grLimite(z) ? ['roule, 50 au plus', 'va'] : ['roule', 'va']);
+function grRender() {
+    if (!GR.active || !GR.S) return;
+    const S = GR.S, neuf = S.hands[0].find(c => c.id === GR.neuve), H0 = grSort(S.hands[0].filter(c => c !== neuf)).concat(neuf || []), can = grCanAct();   // la carte piochée reste à droite
+    if (document.querySelectorAll('#gr-routes .grl').length !== grNb()) grBuild();
+    $('gr-stats').innerHTML = `<span class="chip">manche ${GR.manche}</span>${infoBtn('gr-ib')}`;
+    S.Z.forEach((z, s) => {
+        const L = grLaneEl(s), q = sel => L.querySelector(sel), act = S.phase === 'cf' ? S.cf.q : S.turn;
+        L.classList.toggle('turn', !S.done && grSide(act) === s);
+        q('.grh b').textContent = GR.eq && s === 1 ? grLane(1) : grLane(s);
+        q('.grkm').textContent = z.km + ' km';
+        const [t, c] = grEtat(z); q('.gre').textContent = t; q('.gre').className = 'gre ' + c;
+        q('.grauto').style.left = `calc((100% - 44px) * ${Math.min(1, z.km / S.but)})`;
+        GR_F.forEach(f => { q(`.grp[data-f="${f}"]`).className = 'grp' + (z.pro[f] ? ' la' : '') + (z.cf[f] ? ' cf' : ''); });
+        for (const m of ['top', 'vit']) { const e = q(`[data-m="${m}"]`), k = m === 'vit' && !grLimite(z) && z.vit !== 'bvite' ? null : z[m]; if (e.dataset.k !== String(k)) { e.dataset.k = k; e.className = 'grm' + (k ? '' : ' vide'); e.innerHTML = k ? grArt(GR_T[k]) : ''; } }
+    });
+    $('gr-pioche').innerHTML = `<div class="grc ${S.deck.length ? 'grdos' : 'grvid'}"></div>${S.deck.length ? 'pioche ' + S.deck.length : 'pioche vide'}`;
+    const D = S.def[S.def.length - 1];
+    $('gr-def').innerHTML = (D ? grCardHTML(D.k) : '<div class="grc grvid"></div>') + 'défausse';
+    // les boutons
+    const A = [], c = can && GR.sel && H0.find(x => x.id === GR.sel), B = (k, cls, t, sous = '') => A.push(`<button class="act ${cls}" data-gr="${k}">${t}${sous ? `<small>${sous}</small>` : ''}</button>`);
+    if (!GR.busy && S.phase === 'cf' && grIsHuman(S.cf.q)) { B('cf', 'cf', '⚡ Coup fourré !', '+400, et tu rejoues'); B('noncf', '', 'Non', 'je la garde'); }
+    else if (!GR.busy && S.phase === 'prol' && grIsHuman(S.turn)) { B('stop', 'go', 'Je m\'arrête', 'à 700, j\'ai gagné'); B('prol', '', 'Je continue', 'jusqu\'à 1000 km'); }
+    else if (c) {
+        const no = grRefus(S, 0, c);
+        if (!no) {
+            if (c.t === 'km') B('play', 'go', `Rouler ${c.v} km`, S.Z[0].km + c.v === S.but ? 'et tu arrives !' : `→ ${S.Z[0].km + c.v} km`);
+            else if (c.t === 'bon') B('play', 'go', c.nom, { feu: 'et tu pourras rouler', vite: 'plus de limite' }[c.f] || 'je répare');
+            else if (c.t === 'pro') B('play', 'cf', c.nom, '+100, et tu rejoues');
+            else grCibles(S, 0, c).forEach(s => B('at' + s, 'at', `➜ ${grCourtLong(s)}`, c.nom));
+        }
+        if (c.t !== 'pro') B('jette', '', 'Jeter', no ? c.nom : '');
+    }
+    $('gr-acts').innerHTML = A.join('');
+    $('gr-hint').disabled = !can;
+    $('gr-hand').innerHTML = H0.map(x => grCardHTML(x.k, [GR.sel === x.id ? 'sel' : '', can && grRefus(S, 0, x) ? 'no' : '', GR.neuve === x.id ? 'neuve' : ''].join(' '), x.id)).join('');
+    const h = $('gr-hand'), K = [...h.children], cw = K[0] ? K[0].getBoundingClientRect().width : 56, W = h.clientWidth - 10, m = K.length, step = m > 1 ? Math.min(cw + 6, (W - cw) / (m - 1)) : cw;
+    K.forEach((e, i) => { e.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+}
+const grCourtLong = s => (GR.eq ? 'Eux' : grName(s));
+// le dernier coup, au milieu : la carte, et qui l'a jouée sur qui
+function grDern(k, txt, jette = false) { $('gr-dern').innerHTML = grCardHTML(k, jette ? 'jette' : '') + `<div class="grt">${txt}</div>`; }
+// une carte vole d'un endroit à l'autre
+function grVole(k, de, vers) {
+    if (grFast() || !de || !vers) return Promise.resolve();
+    const ms = Math.max(200, Math.min(1100, grSpeed() * 0.9)), a = de.getBoundingClientRect(), b = vers.getBoundingClientRect(), w = 56, h = 81, e = document.createElement('div');
+    e.className = 'grvole'; e.style.cssText = `width:${w}px;height:${h}px;left:0;top:0`; e.innerHTML = grArt(GR_T[k]);
+    document.body.appendChild(e);
+    const P = (r, z) => `translate(${r.left + r.width / 2 - w / 2}px, ${r.top + r.height / 2 - h / 2}px) scale(${z})`;
+    const an = e.animate([{ transform: P(a, .8) }, { transform: P({ left: (a.left + b.left + b.width / 2 - a.width / 2) / 2, top: (a.top + b.top + b.height / 2 - a.height / 2) / 2, width: a.width, height: a.height }, 1.35), offset: .5 }, { transform: P(b, .7) }], { duration: ms, easing: 'ease-in-out' });
+    return new Promise(r => { const f = () => { e.remove(); if (!HALTED) r(); }; an.onfinish = f; setTimeout(f, ms + 200); });
+}
+
+// --- Le déroulement ---
+function grLog(t) { GR.log.push(t); if (GR.log.length > 2) GR.log.shift(); grMsg(GR.log.join('<br>')); }
+const grAnim = (s, cls) => { const L = grLaneEl(s); if (!L) return; L.classList.remove('touche', 'bon'); void L.offsetWidth; L.classList.add(cls); };
+// jouer un coup avec son mouvement : `r` vient du moteur ; de = d'où part la carte
+async function grJoue(p, a) {
+    const S = GR.S, gen = GR.gen, c = S.hands[p].find(x => x.id === a.id), toi = p === 0 && grIsHuman(0);
+    if (!c) return;
+    GR.busy = true;
+    const src = toi ? document.querySelector(`#gr-hand [data-id="${c.id}"]`) : grLaneEl(grSide(p)).querySelector('.grh b');
+    const cote = c.t === 'mal' ? a.side : grSide(p), L = grLaneEl(cote);
+    const dst = a.jette ? $('gr-def') : c.t === 'km' ? L.querySelector('.grauto') : c.t === 'pro' ? L.querySelector('.grps') : L.querySelector(`[data-m="${c.f === 'vite' ? 'vit' : 'top'}"]`);
+    const qui = toi ? 'Toi' : grName(p), r0 = !a.jette && c.t === 'mal';
+    grDern(c.k, a.jette ? `<b>${qui}</b><br>jette` : r0 ? `<b>${qui}</b><br>➜ <b>${grVers(a.side)}</b> !` : `<b>${qui}</b>${c.t === 'km' ? '<br>roule ' + c.v + ' km' : ''}`, a.jette);
+    if (toi) { GR.sel = null; $('gr-acts').innerHTML = ''; }
+    await grVole(c.k, src, dst);
+    if (gen !== GR.gen || GR.S !== S) return;
+    const r = grPlay(p, a);
+    if (TEST && TEST.check) TEST.check(GR, r);
+    if (!r.ok) { GR.errs.push(['coup refusé', p, a]); GR.busy = false; grRender(); return; }
+    const s = grSide(p);
+    if (r.jette) grLog(`${toi ? 'Tu jettes' : qui + ' jette'} : ${c.nom.toLowerCase()}.`);
+    else if (c.t === 'km') grLog(`${qui} : ${c.v} km${S.Z[s].km ? `, ${toi ? 'tu es' : 'le voilà'} à <b>${S.Z[s].km}</b>` : ''}.`);
+    else if (c.t === 'bon') { grLog(`${qui} : ${c.nom.toLowerCase()}.`); grAnim(s, 'bon'); }
+    else if (c.t === 'pro') { grLog(`${qui} : ★ <b>${c.nom}</b>. ${toi ? 'Tu rejoues' : 'Il rejoue'}.`); grAnim(s, 'bon'); if (!toi) flashBox(`★ <b>${c.nom}</b><br>${grName(p)} est protégé contre ${GR_DE[c.f]}`, 1700); }
+    else {
+        grLog(`${toi ? 'Tu envoies' : qui + (a.side === 0 && !GR.eq ? ' t\'envoie' : ' envoie')} <b>${GR_ACC[c.k]}</b>${a.side === 0 && !GR.eq ? '' : ' à ' + grVers(a.side)} !`);
+        grAnim(a.side, 'touche');
+        if (a.side === grSide(0) && grSide(p) !== 0 && !r.attente) flashBox(`<b>${c.nom} !</b><br>${grName(p)} ${c.f === 'vite' ? (GR.eq ? 'vous ralentit' : 'te ralentit') : (GR.eq ? 'vous arrête' : 't\'arrête')}`, 1600);
+    }
+    grSuite(c.t === 'mal' && !r.jette ? 0.9 : 0.35);
+}
+async function grFourre(oui) {
+    const S = GR.S, q = S.cf.q, c = GR_CT[S.cf.id], s = S.cf.side, gen = GR.gen, toi = q === 0 && grIsHuman(0);
+    GR.busy = true; $('gr-acts').innerHTML = '';
+    if (oui) { const k = 'p' + grProOf(c.f); grDern(k, `⚡ <b>Coup fourré !</b><br>${toi ? 'Toi' : grName(q)}`); await grVole(k, toi ? $('gr-hand') : grLaneEl(s).querySelector('.grh b'), grLaneEl(s).querySelector('.grps')); if (gen !== GR.gen || GR.S !== S) return; }
+    const r = grCoupFourre(oui);
+    if (TEST && TEST.check) TEST.check(GR, r);
+    if (oui) { flashBox(`⚡ <b>Coup fourré !</b><br>${toi ? 'Tu avais' : grName(q) + ' avait'} « ${r.c.nom} »`, 2200); grLog(`⚡ <b>Coup fourré</b> : ${toi ? 'à toi' : 'à ' + grName(q)} de jouer.`); grAnim(s, 'bon'); }
+    else { grLog(`Tu gardes ta protection : ${GR_DE[c.f]} reste.`); grAnim(s, 'touche'); }
+    grSuite(oui ? 1.6 : 0.6);
+}
+function grFinProl(oui) {
+    const S = GR.S, p = S.turn, r = grProlonge(oui);
+    if (TEST && TEST.check) TEST.check(GR, r);
+    grLog(oui ? `${p === 0 ? 'Tu continues' : grName(p) + ' continue'} : la route va maintenant jusqu'à <b>1000 km</b> !` : `${p === 0 ? 'Tu t\'arrêtes' : grName(p) + ' s\'arrête'} à 700 km.`);
+    if (oui) flashBox('🏁 Prolongation : <b>1000 km</b>', 1800);
+    grSuite(1);
+}
+function grSuite(att) {
+    const S = GR.S, g = GR.gen;
+    GR.busy = true; GR.neuve = !S.done && S.phase === 'play' && S.turn === 0 && grIsHuman(0) ? S.pris : null;
+    grSave(); grRender();
+    if (S.done) { setTimeout(grShowResult, grFast() ? 0 : 1500); return; }
+    setTimeout(() => { if (g === GR.gen) grContinue(); }, grFast() ? 0 : grSpeed() * att);
+}
+function grContinue() {
+    if (!GR.active || !GR.S || GR.S.done) return;
+    const S = GR.S;
+    GR.busy = false;
+    if (S.phase === 'cf') {
+        if (!grIsHuman(S.cf.q)) { grFourre(true); return; }
+        const c = GR_CT[S.cf.id];
+        grRender(); grMsg(`${grName(S.cf.by)} t'envoie ${GR_ACC[c.k]}, et tu as « <b>${GR_T['p' + grProOf(c.f)].nom}</b> » !<br><b>Coup fourré ?</b>`); return;
+    }
+    if (S.phase === 'prol') {
+        if (!grIsHuman(S.turn)) { grFinProl(grAiProl(S.turn)); return; }
+        grRender(); grMsg('<b>700 km !</b> Tu t\'arrêtes là, ou tu prolonges jusqu\'à 1000 (+200 pour qui y arrive, mais les autres peuvent te doubler) ?'); return;
+    }
+    if (!grIsHuman(S.turn)) { grAiTurn(); return; }
+    GR.neuve = S.pris;
+    grRender(); grPrompt();
+}
+function grPrompt() {
+    const S = GR.S, z = S.Z[0];
+    const q = z.mal === 'feu' || (!z.mal && !grRoule(z)) ? 'il te faut un feu vert' : z.mal ? `il te faut « ${GR_T['b' + z.mal].nom} »` : grLimite(z) ? 'tu roules, 50 au plus' : 'tu roules';
+    grMsg((GR.log.length ? GR.log[GR.log.length - 1] + '<br>' : '') + `<b>À toi</b> : ${q}.`);
+}
+async function grAiTurn() {
+    if (GR.aiRunning || !GR.active || !GR.S || GR.S.done) return;
+    const S = GR.S, p = S.turn, gen = GR.gen;
+    GR.aiRunning = GR.busy = true;
+    grRender();
+    try {
+        await grWait(grSpeed() * 0.6);
+        if (HALTED || !GR.active || gen !== GR.gen || GR.S !== S) return;
+        const a = grAiChoice(p);
+        GR.aiRunning = false;
+        await grJoue(p, a);
+    } finally { if (gen === GR.gen) GR.aiRunning = false; }
+}
+function grShowResult() {
+    const R = GR.result;
+    if (!R) return;
+    if (TEST && TEST.grBots) { hook('onGrandRouteManche', R, GR); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (GR.over) grNewPartie(); else grNewManche(); } }, 0); return; }
+    const m = grNb(), O = [...Array(m).keys()], us = GR.primes !== 'fr', row = (t, k) => (O.some(s => R.T[s][k]) ? `<tr><td>${t}</td>${O.map(s => `<td>${R.T[s][k] || ''}</td>`).join('')}</tr>` : '');
+    const g = GR.cible ? R.w : GR.winner, moi = g === 0;
+    const head = R.arrive >= 0 ? (R.arrive === 0 ? (GR.eq ? 'Vous êtes arrivés !' : 'Tu es arrivé !') : `${grLane(R.arrive)} ${GR.eq ? 'sont arrivés' : 'est arrivé'}`) : 'Plus de cartes : la route s\'arrête là';
+    const table = GR.cible ? `<table class="sheet grres"><tr><th></th>${O.map(s => `<th>${grCourt(s)}</th>`).join('')}</tr>${row('Kilomètres', 'km')}${row('Protections', 'pro')}${row('Coups fourrés', 'cf')}${row('Les 4 protections', 'tous')}${row(R.arrive >= 0 ? 'Arrivé premier' : 'Le plus loin', 'gagne')}${row('Sans étape de 200', 'sans')}${row('Après la pioche', 'tard')}${row('Prolongation', 'prol')}${row('Un autre à 0 km', 'capot')}
+        <tr class="tot"><td>Manche</td>${O.map(s => `<td>${R.T[s].total}</td>`).join('')}</tr><tr class="tot"><td>Partie</td>${O.map(s => `<td>${R.scores[s]}</td>`).join('')}</tr></table>`
+        : `<table class="sheet grres">${O.map(s => `<tr><td>${grLane(s)}</td><td><b>${R.km[s]}</b> km</td></tr>`).join('')}</table>`;
+    const fin = GR.winner < 0 ? 'Personne ne l\'emporte : égalité.' : GR.winner === 0 ? (GR.eq ? 'Vous gagnez la partie !' : 'Tu gagnes la partie !') : `${grLane(GR.winner)} ${GR.eq ? 'gagnent' : 'gagne'} la partie.`;
+    modal(`<div class="endgame"><div class="trophy">${moi ? '🏆' : '🏁'}</div><h3>${head}</h3>${table}<div class="next">${GR.over ? fin : `La partie va jusqu'à ${GR.cible} points.`}</div></div>`,
+        [{ label: GR.over ? 'Nouvelle partie' : 'Manche suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') { if (GR.over) grNewPartie(); else grNewManche(); }
+        else { if (GR.over) saveJSON('grandroute_game', null); else grSave(); location.reload(); }
+    });
+}
+function grNewPartie() {
+    const V = [25, 50, 75, 100, 200];
+    tirageAuSort({
+        jeu: 'grandroute', n: GR.n, nom: grName, suivant: grNext, defaut: () => GR.n - 1,
+        paquet: () => GR_DECK.filter(c => c.t === 'km'), force: c => V.indexOf(c.v), departage: null,
+        carte: c => ({ r: c.v, s: 'km', nom: `l'étape de ${c.v} km` }), carteHTML: c => grCardHTML(c.k, 'grtir'),
+        note: 'Chacun tire une étape : la plus longue commence.',
+    }, d => {
+        Object.assign(GR, { scores: Array(grNb()).fill(0), history: [], manche: 0, over: false, winner: -1, dealer: (d + GR.n - 1) % GR.n });
+        grNewManche();
+    });
+}
+function grNewManche(seed) {
+    GR.gen++; GR.manche++; GR.dealer = grNext(GR.dealer);
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (GR.deals = (GR.deals || 0) + 1);
+    grNewDeal(seed);
+    const S = GR.S, g = GR.gen;
+    Object.assign(GR, { busy: true, aiRunning: false, neuve: null, log: [] });
+    $('gr-routes').innerHTML = ''; $('gr-dern').innerHTML = '';
+    grSave(); grRender();
+    grLog(`Manche ${GR.manche}, ${S.but} km : ${S.first === 0 ? 'tu commences' : grName(S.first) + ' commence'}.`);
+    setTimeout(() => { if (g === GR.gen) grContinue(); }, grFast() ? 0 : 1300);
+}
+
+// --- Le joueur ---
+function grSelect(id) {
+    if (!grCanAct()) return;
+    const S = GR.S, c = S.hands[0].find(x => x.id === id);
+    if (!c) return;
+    if (GR.sel === id) { GR.sel = null; grPrompt(); grRender(); return; }
+    GR.sel = id;
+    const no = grRefus(S, 0, c);
+    if (no) grMsg(`<b>${c.nom}</b> : ${no}. Tu peux la jeter.`, true); else grPrompt();
+    grRender();
+}
+function grHint() {
+    if (!grCanAct()) return;
+    const S = GR.S, a = grAiChoice(0), nom = x => { const c = GR_CT[x.id]; return x.jette ? `jeter ${c.nom}` : c.t === 'mal' ? `${c.nom} ➜ ${grVers(x.side)}` : c.t === 'km' ? `rouler ${c.v} km` : `poser ${c.nom}`; };
+    GR.sel = a.id; grRender();
+    const ev = (GR.lastEv || []).filter(x => S.hands[0].some(c => c.id === x.a.id)).sort((x, y) => y.ev - x.ev).slice(0, 5);
+    hintBox(`<p>💡 Je te conseille : <b>${nom(a)}</b>.</p>` + (ev.length > 1 ? `<p>Dans 80 manches imaginées (les cartes cachées mélangées au hasard), l'avance moyenne à la fin, en points :</p><table class="sheet">${ev.map(x => `<tr><td style="text-align:left">${nom(x.a)}</td><td>${x.ev >= 0 ? '+' : '−'}${Math.abs(Math.round(x.ev))}</td></tr>`).join('')}</table>` : '') + '<p><small>La carte est choisie : touche le bouton pour jouer.</small></p>');
+}
+function grInfos() {
+    const S = GR.S, H = S.hands[0], out = k => S.def.filter(c => c.k === k).length + S.Z.reduce((x, z) => x + z.kms.filter(id => GR_CT[id].k === k).length + (k[0] === 'p' && z.pro[k.slice(1)] ? 1 : 0), 0);
+    const T = (t, titre) => ({ h: titre, html: `<table class="sheet grres"><tr><th></th><th>Sorties</th><th>Ta main</th><th>Restent</th></tr>${GR_TYPES.filter(x => x.t === t).map(x => { const o = out(x.k), m = H.filter(c => c.k === x.k).length; return `<tr><td>${x.nom}</td><td>${o}</td><td>${m || ''}</td><td><b>${x.n - o - m}</b></td></tr>`; }).join('')}</table>` });
+    infoPage(`La Grand-Route, manche ${GR.manche}`, [
+        GR.cible ? { h: 'La partie', html: S.Z.map((_, s) => `<div>${grLane(s)} : <b>${GR.scores[s]}</b> points</div>`).join('') + `<div class="ifn">En ${GR.cible} points.</div>` } : null,
+        { h: 'La route', html: `<div>Arrivée à <b>${S.but} km</b>. Pioche : ${grPl(S.deck.length, 'carte')}.</div>` + S.Z.map((z, s) => `<div>${grLane(s)} : ${z.km} km, ${grPl(z.n200, 'étape')} de 200${GR_F.some(f => z.pro[f]) ? ', ' + GR_F.filter(f => z.pro[f]).map(f => '★ ' + GR_T['p' + f].nom + (z.cf[f] ? ' (coup fourré)' : '')).join(', ') : ''}</div>`).join('') },
+        T('mal', 'Les ennuis'), T('bon', 'Les remèdes'), T('km', 'Les étapes'), T('pro', 'Les protections'),
+    ]);
+}
+
+// --- Démarrage, menu, règles ---
+function grStart(o) {
+    GR.active = true; GR.errs = [];
+    $('grandroute').hidden = false;
+    const sv = o.resume ? loadJSON('grandroute_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(GR, sv, { busy: true, aiRunning: false, sel: null, neuve: null, log: ['Partie reprise.'] });
+        $('gr-routes').innerHTML = ''; grRender(); grMsg('Partie reprise.');
+        if (GR.S.done) { grShowResult(); return; }
+        const g = GR.gen; setTimeout(() => { if (g === GR.gen) grContinue(); }, 500);
+        return;
+    }
+    const nb = String(o.nb || '2');
+    Object.assign(GR, { n: nb === 'eq' ? 4 : Math.max(2, Math.min(4, +nb)), eq: nb === 'eq', dist: +o.dist === 700 ? 700 : 1000, primes: o.primes === 'us' ? 'us' : 'fr', cible: o.cible === undefined ? 5000 : +o.cible });
+    grNewPartie();
+}
+async function grMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Les kilomètres et les points de chaque manche</small></button>
+        <button data-v="stats">📊 Statistiques<small>Manches, parties, coups fourrés</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Une nouvelle partie</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const O = [...Array(grNb()).keys()];
+        modal(`<h3>Feuille de marque</h3><table class="sheet grres"><tr><th>#</th>${O.map(s => `<th>${grCourt(s)}</th>`).join('')}</tr>${GR.history.map(h => `<tr><td>${h.manche}</td>${O.map(s => `<td>${s === h.w ? '<b>' : ''}${h.pts[s]}${s === h.w ? '</b>' : ''}<br><small>${h.km[s]} km</small></td>`).join('')}</tr>`).join('')}<tr class="tot"><td>Total</td>${O.map(s => `<td>${GR.scores[s]}</td>`).join('')}</tr></table><p class="grexp">En gras, celui qui a gagné la manche.</p>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = grStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques de La Grand-Route</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr>
+            <tr><td>Manches</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table><p>Tes coups fourrés : <b>${s.fourres}</b>.</p>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie ?')) grNewPartie(); }
+    else if (v === 'home') { grSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function grRulesHTML() {
+    const f = GR.primes === 'fr', C = t => `<div class="grcartes">${GR_TYPES.filter(x => x.t === t).map(x => `<div>${grArt(x)}× ${x.n}</div>`).join('')}</div>`, d = GR.dist;
+    return `<h3>Règles : La Grand-Route</h3>${originHTML('grandroute')}
+    <h4>But</h4><p>Arriver le premier, <b>pile à ${d} km</b>, en empêchant les autres d'avancer. ${GR.cible ? `La partie se joue en plusieurs manches, jusqu'à <b>${GR.cible} points</b>.` : 'Option choisie : une seule manche, sans points. Si personne n\'arrive, celui qui est allé le plus loin gagne.'}${GR.eq ? ' À 4 en équipes : ton partenaire est en face, et vous avez <b>une seule route pour deux</b>.' : ''}</p>
+    <h4>Un tour</h4><ul><li>On a 6 cartes en main. On pioche une carte (le jeu le fait pour toi), puis on en <b>pose</b> une ou on en <b>jette</b> une.</li>
+        <li>Quand la pioche est vide, on continue avec les cartes en main, jusqu'au bout.</li></ul>
+    <h4>Rouler</h4>${C('km')}<ul><li>Pour rouler, il faut d'abord un <b>feu vert</b>.</li><li>Pas plus de <b>deux étapes de 200</b> par manche.</li><li>Il faut tomber juste : à ${d - 50} km, une étape de 75 ne va plus.</li></ul>
+    <h4>Les ennuis</h4>${C('mal')}<ul><li>On les envoie sur la route d'un adversaire <b>qui roule</b>. Il ne peut plus avancer.</li><li>La <b>limite à 50</b> peut être posée à tout moment : seules les étapes de 25 et 50 passent.</li></ul>
+    <h4>Les remèdes</h4>${C('bon')}<ul><li>Chaque ennui a le sien. Après une réparation, il faut <b>encore un feu vert</b> pour repartir.</li></ul>
+    <h4>Les protections</h4>${C('pro')}<ul><li>Elles protègent pour toute la manche, et soignent l'ennui si on l'a déjà. On <b>rejoue</b> aussitôt.</li>
+        <li><b>Escorte</b> : plus de feu rouge ni de limite, et plus besoin de feu vert. <b>Grand réservoir</b> : plus de panne sèche. <b>Pneus blindés</b> : plus de crevaison. <b>Fin pilote</b> : plus d'accident.</li></ul>
+    <h4>⚡ Le coup fourré</h4><p>On te lance un ennui, et tu as la protection en main ? Pose-la tout de suite : l'ennui est annulé, tu gagnes <b>400 points</b> au lieu de 100, et <b>c'est à toi de jouer</b> (les joueurs entre vous perdent leur tour). Le jeu te montre le bouton quand c'est possible.</p>
+    ${d === 700 ? '<h4>La prolongation</h4><p>Option choisie : la course fait 700 km. Celui qui y arrive peut s\'arrêter là, ou prolonger jusqu\'à 1000 km : <b>200 points</b> de plus pour qui y arrive, mais tout le monde peut encore gagner.</p>' : ''}
+    ${GR.cible ? `<h4>Les points</h4><table class="sheet"><tr><td>Chaque kilomètre</td><td>1</td></tr><tr><td>Chaque protection posée</td><td>100</td></tr><tr><td>Chaque coup fourré, en plus</td><td>300</td></tr>${f ? '' : '<tr><td>Les quatre protections</td><td>300</td></tr>'}<tr><td>${f ? 'Arrivé premier (ou seul le plus loin)' : 'Arrivé premier'}</td><td>400</td></tr><tr><td>… sans étape de 200</td><td>${f ? 200 : 300}</td></tr>${f ? '' : '<tr><td>… après la fin de la pioche</td><td>300</td></tr>'}<tr><td>${f ? 'Pour chaque adversaire resté à 0 km' : '… pour chaque adversaire à 0 km'}</td><td>500</td></tr></table>
+    <p class="grexp">${f ? 'Primes françaises.' : 'Option choisie : les primes américaines. Les lignes « … » sont pour celui qui arrive.'}</p>` : ''}
+    <h4>Sur cet écran</h4><ul><li>Une route par ${GR.eq ? 'équipe' : 'joueur'} : la voiture avance vers le drapeau. À droite, les quatre protections (en couleur quand elles sont posées, entourées d'or pour un coup fourré), puis l'ennui ou le remède en cours, puis la limite.</li>
+        <li>Touche une carte, puis le bouton. Une carte sombre ne peut pas être posée maintenant : le jeu te dit pourquoi, et tu peux la jeter.</li>
+        <li>Trop vite ? Change la vitesse dans ☰.</li></ul>
+    <h4>Conseils</h4><ul><li>Garde une protection en main tant que tu peux : le coup fourré rapporte quatre fois plus. Mais une protection jamais posée ne vaut rien.</li>
+        <li>Garde un ou deux feux verts d'avance.</li><li>Vers la fin, garde des petites étapes pour tomber juste.</li></ul>`;
+}
+$('gr-hand').addEventListener('click', e => { const el = e.target.closest('.grc'); if (el) grSelect(el.dataset.id); });
+$('gr-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-gr]'); if (!b || GR.busy) return;
+    const k = b.dataset.gr;
+    if (k === 'cf' || k === 'noncf') { if (GR.S.phase === 'cf') grFourre(k === 'cf'); }
+    else if (k === 'prol' || k === 'stop') { if (GR.S.phase === 'prol') { GR.busy = true; grFinProl(k === 'prol'); } }
+    else if (grCanAct() && GR.sel) grJoue(0, k === 'jette' ? { id: GR.sel, jette: true } : k === 'play' ? { id: GR.sel } : { id: GR.sel, side: +k.slice(2) });
+});
+$('gr-stats').addEventListener('click', e => { if (e.target.closest('#gr-ib') && GR.S) grInfos(); });
+$('gr-hint').addEventListener('click', grHint);
+$('gr-rules').addEventListener('click', () => showHelp(grRulesHTML()));
+$('gr-menu').addEventListener('click', grMenu);
+window.addEventListener('resize', () => { if (GR.active) grRender(); });
+document.addEventListener('visibilitychange', () => { if (GR.active) grSave(); });
+window.grandroute = { GR };
+// La Grand-Route : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, la reprendre, la tester
+declareJeu({
+    id: 'grandroute',
+    pays: 'France',
+    nom: 'La Grand-Route',
+    famille: 'defausse',
+    sous: '2 à 4 joueurs, course de 1000 km',
+    desc: 'Une course de 1000 km avec ses propres cartes : roule de village en montagne, envoie des pannes et des feux rouges aux autres, et garde tes protections pour le « coup fourré ».',
+    origine: `Une course aux étapes, dans l'esprit des jeux de route familiaux : le premier connu, « Touring », est américain et date de 1906 ; le genre est devenu un grand classique des vacances en France dans les années 1950. Cartes, dessins et noms de ce jeu-ci : originaux, faits pour ce programme.`,
+    actif: () => GR.active,
+    enregistrer: () => grSave(),
+    partie: () => { const s = loadJSON('grandroute_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre La Grand-Route · manche ${s.manche} · tu es à ${s.S.Z[0].km} km`,
+    enregistree: s => `La Grand-Route enregistrée : manche ${s.manche}, tu es à <b>${s.S.Z[0].km}</b> km.`,
+    reprendre: () => grStart({ resume: true }),
+    ordis: o => (o.grNb === 'eq' ? 3 : +o.grNb - 1),
+    reglages: [{
+        lignes: [
+            { titre: 'La Grand-Route : joueurs', cle: 'grNb', choix: [['2', '2'], ['3', '3'], ['4', '4'], ['eq', '4 en équipes']], defaut: '2' },
+            { titre: 'La course', cle: 'grDist', choix: [[1000, '1000 km'], [700, '700 km, avec prolongation']], defaut: 1000 },
+            { titre: 'La partie', cle: 'grCible', choix: [[0, 'Une manche, sans points'], [2500, '2500 points'], [5000, '5000 points']], defaut: 5000 },
+            { titre: 'Les primes', cle: 'grPrimes', choix: [['fr', 'Françaises'], ['us', 'Américaines']], defaut: 'fr' },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `106 cartes à elle : 46 étapes, 18 ennuis, 38 remèdes et 4 protections. 6 cartes en main, il faut arriver pile. À 3 ou 4 chacun pour soi, tout le monde s'arrête souvent : la course de 700 km est plus vive.` + resultatsHTML(grStats(), 'manche'),
+    }],
+    lancer: o => grStart({ nb: o.grNb, dist: o.grDist, cible: o.grCible, primes: o.grPrimes }),
+    regles: o => avecTemp(GR, { n: o.grNb === 'eq' ? 4 : +o.grNb, eq: o.grNb === 'eq', dist: o.grDist, cible: o.grCible, primes: o.grPrimes }, grRulesHTML),
+    test: T => grStart({ nb: T.nb, dist: T.dist, cible: T.cible, primes: T.primes }),
 });
 // =====================================================================
 // SCOPA : 40 cartes (italiennes ou françaises), toi contre l'ordinateur
