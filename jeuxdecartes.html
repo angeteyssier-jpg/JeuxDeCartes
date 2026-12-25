@@ -2887,6 +2887,7 @@
     /* le choix d'une hypothèse, l'accusation */
     .vpgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 4px 0 8px; } .vpgrid.neuf { grid-template-columns: repeat(5, 1fr); } @media (max-width: 480px) { .vpgrid { grid-template-columns: repeat(6, 1fr); gap: 4px; } }
     .vpgrid button { position: relative; border: 0; padding: 0; background: none; border-radius: 6px; cursor: pointer; } .vpgrid svg { width: 100%; display: block; } .vpgrid button.sel { box-shadow: 0 0 0 4px #ffb300; } .vpgrid button.ex svg { opacity: .38; } .vpgrid button.ex::after { content: '✗'; position: absolute; right: 2px; top: -3px; color: #c62828; font-weight: 900; font-size: 19px; } .vpgrid button.ouic::after { content: '✓'; position: absolute; right: 2px; top: -3px; color: #2e8b47; font-weight: 900; font-size: 19px; }
+    .vpmini { width: min(100%, 250px); margin: 6px auto 0; } .vpmini svg { display: block; width: 100%; border-radius: 6px; }
     .vpsec { font-weight: 700; color: #0b5d2b; font-size: 14px; }
     /* le carnet */
     .vpcar { border-collapse: collapse; width: 100%; font-size: 13.500px; } .vpcar th { font-size: 11px; padding: 2px 1px; text-align: center; position: sticky; top: 0; background: #fff; } .vpcar td { border: 1px solid #d9d2bd; height: 27px; text-align: center; padding: 0; } .vpcar td:first-child { text-align: left; padding: 0 5px; font-weight: 600; white-space: nowrap; width: 38%; } .vpcar tr.vph td { background: #0b5d2b; color: #fff; font-weight: 700; height: 21px; border: 0; }
@@ -4096,7 +4097,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.35';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.37';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -40171,7 +40172,7 @@ async function vpFaitHypo(p, qui, quoi) {
     const S = VP.S, gen = VP.gen; VP.busy = true;
     const r = vpHypo(p, qui, quoi); if (!vpApres(r)) return;
     vpSave(); vpRender(); vpHypPanel();
-    vpMsg(`${p === 0 ? 'Tu proposes' : vpName(p) + ' propose'} : <b>${vpPhrase(S.h)}</b>.${r.amene === 0 ? ' Ton pion y est amené.' : ''}`);
+    vpMsg(`${p === 0 ? 'Tu proposes' : vpName(p) + ' propose'} : <b>${vpPhrase(S.h)}</b>.${r.amene === 0 ? ' <b>Ton pion y est amené.</b>' : r.amene ? ` ${vpName(r.amene)} y est amené.` : ''}`);
     await vpWait(vpSpeed() * 1.300); if (!vpVu(gen)) return;
     vpReponses();
 }
@@ -40278,7 +40279,27 @@ function vpShowResult() {
         if (v === 'new') vpNewPartie(); else { saveJSON('partition_game', null); location.reload(); }
     });
 }
-function vpNewPartie(seed) {
+// --- Au début de chaque enquête : choisir son choriste, donc sa couleur et son point de départ ---
+const VP_DEB = VP_DEPARTS.map(([x, y]) => { const D = vpAtteint(vpK(x, y), 30), L = VP_OU.slice().sort((a, b) => D[a] - D[b]); return [L[0], D[L[0]], L[1], D[L[1]]]; });
+const VP_PRES = { l0: 'de la scène', l1: 'des coulisses', l2: 'de la loge', l3: 'de la tribune', l4: 'de la sacristie', l5: 'du clocher', l6: 'des archives', l7: 'du vestiaire', l8: 'de la buvette' };
+let vpMoi = 0;
+function vpPersoHTML() {
+    const c = VP_CARTES[vpMoi], [a, da, b, db] = VP_DEB[vpMoi], [x, y] = VP_DEPARTS[vpMoi], U = VP_U;
+    return `<div class="vpgrid">${VP_CARTES.slice(0, 6).map((k, i) => `<button data-vpm="${i}" class="${i === vpMoi ? 'sel' : ''}" title="${k.nom}">${vpArt(k.id)}</button>`).join('')}</div>
+        <p style="margin:4px 0"><b style="color:${c.col}">● ${c.nom}</b>, ${c.role.toLowerCase()}. Départ près <b>${VP_PRES[a]}</b> (${da} pas) et ${VP_PRES[b]} (${db} pas).</p>
+        <div class="vpmini">${vpPlateau(`<circle cx="${(x + .5) * U}" cy="${(y + .5) * U}" r="21" fill="${c.col}" opacity=".45"/>${vpPion(Math.max(16, Math.min(VP_COLS * U - 16, (x + .5) * U)), Math.max(20, Math.min(VP_LIGS * U - 20, (y + .5) * U)), vpMoi, 1.700)}`)}</div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-vpm]'); if (!b) return; vpMoi = +b.dataset.vpm; b.closest('.vpperso').innerHTML = vpPersoHTML(); });
+async function vpChoixPerso() {
+    vpMoi = Math.max(0, Math.min(5, loadJSON('partition_moi', 0) || 0));
+    const v = await modal(`<div class="vpperso">${vpPersoHTML()}</div>`, [{ label: 'C\'est moi !', value: 'ok', top: true }, { label: '🎲 Au hasard', value: 'dé', sec: true, top: true }], 2, 'Tu es…');
+    if (v === 'dé') vpMoi = Math.floor(Math.random() * 6);
+    saveJSON('partition_moi', vpMoi);
+    VP.moi = vpMoi;
+}
+async function vpNewPartie(seed) {
+    const g0 = ++VP.gen; VP.busy = true;                                       // l'enquête d'avant s'arrête là
+    if (!TEST || TEST.tirage) { await vpChoixPerso(); if (g0 !== VP.gen) return; }
     const paquet = () => { const P = []; for (let a = 1; a < 7; a++) for (let b = 1; b < 7; b++) P.push({ a, b }); return P; };
     tirageAuSort({
         jeu: 'partition', n: VP.n, nom: vpName, suivant: vpNext, defaut: () => VP.n - 1, paquet, force: c => c.a + c.b, departage: null,
@@ -40396,7 +40417,7 @@ function vpStart(o) {
         const g = VP.gen; setTimeout(() => { if (g === VP.gen) vpReprend(); }, 500);
         return;
     }
-    Object.assign(VP, { n: Math.max(3, Math.min(6, (+o.nai || 3) + 1)), moi: Math.max(0, Math.min(5, +o.moi || 0)), niv: Math.max(1, Math.min(3, +o.niv || 2)), carnet: ['moi', 'tout'].includes(o.carnet) ? o.carnet : 'auto', rester: !!o.rester, partie: 0 });
+    Object.assign(VP, { n: Math.max(3, Math.min(6, (+o.nai || 3) + 1)), moi: +o.moi || 0, niv: Math.max(1, Math.min(3, +o.niv || 2)), carnet: ['moi', 'tout'].includes(o.carnet) ? o.carnet : 'auto', rester: !!o.rester, partie: 0 });
     vpNewPartie();
 }
 async function vpMenu() {
@@ -40418,15 +40439,27 @@ function vpRulesHTML() {
     return `<h3>Règles : Qui a volé la partition ?</h3>${originHTML('partition')}
     <h4>But</h4><p>Trouver, avant les autres, <b>qui</b> a volé la partition, <b>dans quoi</b> elle est cachée et <b>où</b>.</p><div class="vpres">${['q3', 'c2', 'l8'].map(vpArt).join('')}</div>
     <h4>Le début</h4><p>Il y a 21 cartes : 6 choristes, 6 cachettes, 9 lieux. Une de chaque sorte est glissée dans l'enveloppe : c'est la solution. Les autres sont distribuées aux ${VP.n} joueurs. <b>Une carte que tu as en main n'est donc pas dans l'enveloppe.</b></p>
+    <p>Au début, tu choisis ton choriste : il te donne ta couleur et ta case de départ. Cela ne dit rien sur le coupable, qui peut même être toi !</p>
     <h4>Ton tour</h4><ul><li><b>Lance les dés</b> et avance d'autant de cases au plus, jamais en diagonale ni à travers un pion. On entre dans un lieu par une porte (en jaune) : on s'y arrête, sans avoir besoin du compte exact.</li>
         <li>Ou prends un <b>passage secret</b> (les petits escaliers), à la place des dés : clocher ↔ loge, sacristie ↔ buvette.</li>
         <li>${VP.rester ? 'Option choisie : tu peux aussi <b>rester</b> dans un lieu pour y faire une nouvelle hypothèse.' : 'On ne peut pas rester dans un lieu : pour une autre hypothèse au même endroit, il faut en sortir et y revenir plus tard. Exception : si un autre joueur t\'y a amené.'}</li>
         <li>Si tous les chemins sont bouchés, tu restes sur place.</li></ul>
     <h4>L'hypothèse</h4><ul><li>Dans un lieu, tu nommes un choriste et une cachette, <b>toujours avec le lieu où tu es</b>. Le pion et l'objet nommés sont amenés avec toi.</li>
+        <li><b>Amener un joueur</b> : chaque joueur est l'un des six choristes (la couleur de son pion). Nommer un choriste fait venir son pion dans ton lieu, même si un autre joueur le joue : il quitte l'endroit où il était. À son tour, ce joueur peut y rester pour faire une hypothèse sans lancer les dés, ou repartir de là.</li>
+        <li>Exemple : tu es à la buvette, et Ordi 2 joue Prosper. Tu proposes « Prosper, dans le panier, à la buvette » : le pion d'Ordi 2 arrive à la buvette. Cela ne veut pas dire qu'il est coupable, et cela peut l'éloigner du lieu où il allait.</li>
         <li>Les autres répondent dans l'ordre. Celui qui n'a aucune des trois cartes dit non. Le premier qui en a une <b>te la montre en secret</b>, une seule, et on s'arrête là.</li></ul>
     <h4>L'accusation</h4><ul><li>Quand tu es sûr, à ton tour, accuse : les trois cartes de ton choix, où que tu sois.</li><li class="rappel"><b>Une seule fois !</b> Si c'est faux, tu ne joues plus, mais tu réponds encore aux autres. S'il ne reste qu'un joueur, il gagne.</li></ul>
     <h4>Sur cet écran</h4><ul><li>Après les dés, touche une case bleue ou un lieu entouré, puis « J'y vais ».</li><li><b>📓 Le carnet</b> : ${VP.carnet === 'auto' ? 'le jeu y note tes cartes, celles qu\'on t\'a montrées et ceux qui ont dit non. Les déductions sont pour toi' : VP.carnet === 'tout' ? 'option choisie : le jeu y note aussi toutes les déductions sûres' : 'option choisie : tu notes tout toi-même, sauf tes propres cartes'}. Touche une case pour la marquer. Il est aussi sous tes yeux quand tu fais une hypothèse.</li>
         <li><b>💬 Les hypothèses</b> : tout ce qui a été dit, numéroté. Quand un joueur montre une carte à un autre, celles qu'il ne peut pas avoir sont barrées d'après ton carnet : il a montré l'une des autres. Les ordinateurs attendent pendant que tu lis.</li><li><b>💡</b> : une déduction que tu peux faire avec ce que tu sais.</li></ul>
+    <h4>Lire le carnet</h4><ul><li>✓ : il l'a. ✗ : il ne l'a pas. ? : ta marque « peut-être ». La colonne ✉️ est l'enveloppe.</li>
+        ${VP.carnet === 'moi' ? '<li>Option choisie : tu notes tout toi-même. Avec les autres réglages du carnet, le jeu met aussi des ✗ rouges et des petits chiffres, expliqués ici.</li>' : `<li><b style="color:#c62828">✗ rouge</b> : ce joueur n'a rien montré quand on a demandé cette carte. ✗ gris : tu sais que la carte est ailleurs.</li>
+        <li><b>Les petits chiffres</b> sont des numéros d'hypothèses de la liste 💬. Un 7 chez Ordi 2 veut dire : à l'hypothèse n° 7, Ordi 2 a montré une carte, et c'est <b>peut-être</b> celle-là.</li></ul>
+    <p>Exemple : à l'hypothèse n° 7, Ordi 1 propose Colette, l'accordéon et la buvette, et Ordi 2 lui montre une carte. Tu ne sais pas laquelle : un petit 7 se met aux trois. <b>Ordi 2 a au moins une des cartes marquées 7.</b></p>
+    <table class="vpcar" style="width:auto;margin:6px auto"><tr><th></th><th>D'abord</th><th>Plus tard</th></tr>${[['Colette', '✗', 'x xr'], ['L\'accordéon', '✗', 'x'], ['La buvette', '✓', 'v']].map(([n, m, c]) => `<tr><td>${n}</td><td style="width:70px"><small>7</small></td><td style="width:70px" class="${c}"><b>${m}</b></td></tr>`).join('')}</table>
+    <p>Plus tard, Ordi 2 ne montre rien quand on demande Colette, et tu vois l'accordéon chez Ordi 3. Il ne reste que la buvette : <b>c'est Ordi 2 qui l'a</b>. La liste te le dit aussi, avec le bouton « Noter ».</p>
+    <ul><li>Deux chiffres (3, 7) : la carte est possible pour ces deux hypothèses.</li>
+        <li>Un chiffre sous ✉️ : à cette hypothèse, personne n'a montré de carte. Elle est chez celui qui a proposé, ou dans l'enveloppe.</li>
+        <li>Pas de chiffre, alors qu'il a montré une carte : tu lui connais déjà une des trois, c'est peut-être elle qu'il a montrée.</li>`}</ul>
     <h4>Les ordinateurs</h4><p>Ils ne trichent pas : ils ne connaissent que leurs cartes, celles qu'on leur montre et ce que tout le monde entend. Facile : ils ne retiennent que les cartes vues. Normal : aussi ceux qui disent non. Difficile : ils déduisent aussi quelle carte a été montrée aux autres.</p>
     <h4>Conseils</h4><ul><li>Personne ne répond à ton hypothèse ? Les cartes que tu n'as pas toi-même sont dans l'enveloppe !</li><li>Nomme une de tes propres cartes pour savoir laquelle des deux autres est la bonne.</li>
         <li>Quelqu'un montre une carte à un autre : c'est l'une des trois. Si tu sais que celui qui demande a déjà l'une d'elles, c'est l'une des deux autres. Si tu en élimines deux, c'est forcément la troisième.</li></ul>`;
@@ -40484,7 +40517,6 @@ declareJeu({
         lignes: [
             { titre: 'La partition : adversaires', cle: 'vpN', choix: [[2, '2'], [3, '3'], [4, '4'], [5, '5']], defaut: 3 },
             { titre: 'Les ordinateurs', cle: 'vpNiv', choix: [[1, 'Facile'], [2, 'Normal'], [3, 'Difficile']], defaut: 2 },
-            { titre: 'Ton personnage', cle: 'vpMoi', choix: VP_CARTES.slice(0, 6).map((c, i) => [i, c.court]), defaut: 0 },
             { titre: 'Le carnet', cle: 'vpCarnet', choix: [['moi', 'Je note tout'], ['auto', 'Le jeu note ce que je vois'], ['tout', 'Le jeu déduit aussi']], defaut: 'auto' },
             { titre: 'Dans un lieu', cle: 'vpRester', choix: [[false, 'Il faut en sortir et revenir'], [true, 'On peut y rester']], defaut: false },
             TON_NOM,
@@ -40492,7 +40524,7 @@ declareJeu({
         ],
         texte: o => `21 cartes : 6 choristes, 6 cachettes et 9 lieux. Une de chaque est cachée dans l'enveloppe. Deux dés pour avancer, et une seule accusation.` + resultatsHTML(vpStats(), 'enquête'),
     }],
-    lancer: o => vpStart({ nai: o.vpN, niv: o.vpNiv, moi: o.vpMoi, carnet: o.vpCarnet, rester: o.vpRester }),
+    lancer: o => vpStart({ nai: o.vpN, niv: o.vpNiv, carnet: o.vpCarnet, rester: o.vpRester }),
     regles: o => avecTemp(VP, { n: o.vpN + 1, carnet: o.vpCarnet, rester: o.vpRester }, vpRulesHTML),
     test: T => vpStart({ nai: T.n || 3, niv: T.niv, moi: T.moi, carnet: T.carnet, rester: T.rester }),
 });
