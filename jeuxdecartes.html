@@ -991,6 +991,48 @@
     .jares td, .jares th { text-align: center; } .jares td:first-child, .jares th:first-child { text-align: left; }
     .jacartes { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; } .jacartes .card { --w: 46px; width: 46px; height: 67px; }
     .jaexp { font-size: 13px; }
+    /* ===================== KLAVERJAS ===================== */
+    #klaverjas { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #klaverjas[hidden] { display: none; }
+    #kv-stats { height: 46px; overflow: hidden; align-content: center; }
+    #kv-stats .chip { font-size: 12px; padding: 2px 7px; }
+    #kv-top { display: flex; justify-content: center; padding: 4px 8px 0; flex-shrink: 0; height: 74px; box-sizing: border-box; }
+    #kv-top .ropp { max-width: 220px; flex: 0 1 220px; }
+    #klaverjas .ropp { font-size: 12px; line-height: 1.3; }
+    #kv-info { text-align: center; font-size: 13px; padding: 3px 8px 0; flex-shrink: 0; line-height: 1.35; height: 50px; box-sizing: border-box; overflow: hidden; }
+    #kv-info b.big { font-size: 16px; }
+    .kvtag2 { display: inline-block; background: #ffd54f; color: #222; border-radius: 6px; padding: 0 5px; font-size: 11px; font-weight: 700; margin-top: 2px; }
+    .kvbub { display: inline-block; background: #fff; color: #222; border-radius: 8px; padding: 1px 6px; font-size: 11.5px; margin-top: 2px; font-weight: 700; }
+    #kv-mid { flex: 1; min-height: 0; display: flex; align-items: center; gap: 6px; padding: 6px; }
+    #kv-mid .sqside { width: 84px; flex-shrink: 0; }
+    #kv-center { flex: 1; min-width: 0; max-height: 100%; display: flex; align-items: center; justify-content: center; }
+    #kv-trick { display: grid; grid-template-columns: auto auto auto; grid-template-areas: ". s2 ." "s1 . s3" ". s0 ."; justify-content: center; align-content: center; gap: 0 8px; }
+    #kv-trick .kvs2 { grid-area: s2; } #kv-trick .kvs1 { grid-area: s1; } #kv-trick .kvs3 { grid-area: s3; } #kv-trick .kvs0 { grid-area: s0; }
+    #kv-trick .kvs1, #kv-trick .kvs3 { margin: calc(var(--th) * -0.3) 0; }
+    /* le choix du contrat, au milieu de la table */
+    #kv-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 100%; max-width: 320px; }
+    #kv-choix button { border: none; border-radius: 10px; background: #fff; color: #222; padding: 4px 2px; min-height: 42px; font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+    #kv-choix button small { display: block; font-size: 10.5px; font-weight: 500; color: #555; }
+    #kv-choix button .kvsu, #kv-choix button .su { width: 18px; height: 18px; vertical-align: -4px; }
+    #kv-choix button.push { grid-column: 1 / 3; background: #ffd54f; min-height: 36px; }
+    .kvwait { text-align: center; font-size: 14px; line-height: 1.5; }
+    #kv-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; box-sizing: border-box; }
+    #kv-msg.err { color: #ffe082; }
+    #kv-acts { display: flex; justify-content: center; gap: 6px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; }
+    #kv-acts .act { padding: 5px 10px; font-size: 13px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; white-space: normal; }
+    #kv-acts .act small { display: block; font-size: 10.5px; font-weight: 400; opacity: .85; }
+    #kv-me { display: block; min-height: 19px; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; }
+    #kv-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 32px); }
+    #kv-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #kv-hand .card.sel { transform: translateY(-16px); outline: 3px solid #ffd54f; outline-offset: -1px; }
+    #kv-hand .card.no { filter: brightness(0.62); }
+    .kvres td, .kvres th { text-align: center; } .kvres td:first-child, .kvres th:first-child { text-align: left; }
+    .kvexp { font-size: 13px; }
+    #klaverjas .card.kvtr, .mhrow .card.kvtr { background-color: #fff3c0; }
+    .card .kvtag { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: calc(var(--w, var(--cw)) * 0.19); line-height: 1.25; font-weight: 800; color: #4a3400; background: rgba(255,224,120,0.92); border-radius: 0 0 5px 5px; }
+    .kvmini { display: inline-block; background: #fff; color: #222; border: 1px solid #bbb; border-radius: 4px; padding: 0 3px; margin: 0 1px; font-weight: 800; font-size: 12.5px; line-height: 1.4; white-space: nowrap; }
+    .kvmini.red { color: #c62828; } .kvmini .su { width: .85em; height: .85em; }
+    #kv-choix button .su { width: 22px; height: 22px; } #kv-choix button.red { color: #d32f2f; } #kv-choix button.seul { grid-column: 1 / 3; }
     /* ===================== DAME DE PIQUE (HEARTS) ===================== */
     #hearts { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #hearts[hidden] { display: none; }
@@ -3220,6 +3262,22 @@
     <span id="ja-me" class="pname t0"></span>
     <div id="ja-hand"></div>
 </div>
+<div id="klaverjas" hidden>
+    <header>
+        <button class="top-btn" id="kv-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Klaverjas</span>
+        <div id="kv-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="kv-hint" title="Indice">💡</button>
+        <button class="top-btn" id="kv-rules" title="Règles">?</button>
+    </header>
+    <div id="kv-top"></div>
+    <div id="kv-info"></div>
+    <div id="kv-mid"><div id="kv-left" class="sqside"></div><div id="kv-center"></div><div id="kv-right" class="sqside"></div></div>
+    <div id="kv-msg"></div>
+    <div id="kv-acts"></div>
+    <span id="kv-me" class="pname t0"></span>
+    <div id="kv-hand"></div>
+</div>
 <div id="hearts" hidden>
     <header>
         <button class="top-btn" id="ht-menu" title="Menu : feuille de marque, donne précédente, écran de départ">☰</button>
@@ -3821,7 +3879,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.28';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.29';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -14468,6 +14526,659 @@ declareJeu({
     lancer: o => jaStart({ wys: o.jaWys, compte: o.jaCompte, target: o.jaTarget, fr: o.jaFr }),
     regles: o => avecTemp(JA, { wys: o.jaWys, compte: o.jaCompte, target: o.jaTarget, fr: o.jaFr }, jaRulesHTML),
     test: T => jaStart({ wys: T.wys, compte: T.compte, target: T.target, fr: T.fr }),
+});
+// =====================================================================
+// LE KLAVERJAS (Pays-Bas) — règles de Pagat (pagat.com/jass/klaverjassen.html), recoupées avec Wikipédia.
+// 4 joueurs en équipes (toi et l'Ordi 2 en face), 32 cartes, 8 chacun (par 3, 2, 3), dans le sens des aiguilles d'une montre.
+// Le joueur à gauche du donneur est le premier : il entame toujours. L'équipe qui choisit l'atout (« spelen ») doit faire plus de la moitié
+// des points, sinon elle est « nat » (mouillée) : l'autre équipe marque tout.
+// Le « roem » : 3 cartes à la suite dans un pli 20, 4 à la suite 50, quatre pareilles 100 (Valets 200), « stuk » (Roi et Dame d'atout) 20 ;
+// il va à l'équipe qui gagne le pli. Tous les plis (« pit ») : 100. Le dernier pli : 10. Total des cartes : 162.
+// Deux écoles pour couper : Amsterdam (rien d'obligé quand le partenaire est maître) et Rotterdam (on coupe toujours).
+// =====================================================================
+const KV = {
+    active: false, S: null, dealer: 0, scores: [0, 0], ecole: 'ams', choix: 'utrecht', donnes: 16, history: [], over: false, manche: 0,
+    winner: -1, busy: false, aiRunning: false, gen: 0, sel: [], log: [], errs: [], result: null,
+};
+const KV_RANKS = ['7', '8', '9', 'V', 'D', 'R', '10', 'A'];                    // hors atout, du plus faible au plus fort
+const KV_SEQ = ['7', '8', '9', '10', 'V', 'D', 'R', 'A'];                      // l'ordre des suites (roem), à l'atout comme ailleurs
+const KV_TORD = { 7: 0, 8: 1, D: 2, R: 3, 10: 4, A: 5, 9: 6, V: 7 };
+const KV_TVAL = { V: 20, 9: 14, A: 11, 10: 10, R: 4, D: 3 };
+const KV_VAL = { A: 11, 10: 10, R: 4, D: 3, V: 2 };
+const KV_DECK = SUITS.flatMap(s => KV_RANKS.map((r, i) => ({ s, r, i, q: KV_SEQ.indexOf(r), id: r + s })));
+const kvRank = (c, t) => (c.s === t ? KV_TORD[c.r] : c.i);
+const kvVal = (c, t) => (c.s === t ? KV_TVAL : KV_VAL)[c.r] || 0;
+const kvNext = p => (p + 1) % 4;                                              // vers la gauche : 0 toi, 1 à gauche, 2 en face, 3 à droite
+const kvTeam = p => p % 2;
+const kvPartner = p => (p + 2) % 4;
+const kvFirst = () => kvNext(KV.dealer);
+const kvName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const kvSubj = p => (p === 0 ? 'Tu' : kvName(p));
+const kvIsHuman = p => p === 0 && !(TEST && TEST.kvBots);
+const kvSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const kvWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+function kvSort(H, t) {
+    const order = t ? [t, ...SUITS.filter(s => s !== t)] : SUITS;
+    return H.sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s) || kvRank(b, t) - kvRank(a, t));
+}
+// le roem d'un pli : [{ k: 'suite' | 'carre' | 'stuk', cards, pts }]
+function kvRoem(cards, t) {
+    const L = [];
+    if (cards.length === 4 && cards.every(c => c.r === cards[0].r)) { if (KV_VAL[cards[0].r]) L.push({ k: 'carre', cards: cards.slice(), pts: cards[0].r === 'V' ? 200 : 100 }); return L; }
+    for (const s of SUITS) {
+        const C = cards.filter(c => c.s === s).sort((a, b) => a.q - b.q);
+        for (let a = 0; a + 2 < C.length; a++) {
+            let b = a; while (b + 1 < C.length && C[b + 1].q === C[b].q + 1) b++;
+            if (b - a >= 2) { L.push({ k: 'suite', cards: C.slice(a, b + 1), pts: b - a === 3 ? 50 : 20 }); break; }
+        }
+        if (s === t && C.some(c => c.r === 'R') && C.some(c => c.r === 'D')) L.push({ k: 'stuk', cards: C.filter(c => c.r === 'R' || c.r === 'D'), pts: 20 });
+    }
+    return L;
+}
+
+// ================= La donne et le choix de l'atout =================
+function kvNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = KV_DECK.slice();
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const hands = [[], [], [], []], f = kvFirst();
+    for (const k of [3, 2, 3]) for (let i = 0; i < 4; i++) hands[(f + i) % 4].push(...deck.splice(0, k));
+    hands.forEach(H => kvSort(H, null));
+    KV.S = {
+        phase: 'choix', hands, init: hands.map(H => H.slice()), asker: f, passes: [], tourne: KV.choix === 'hasard' ? SUITS[Math.floor(rnd() * 4)] : null, maker: -1, t: null,
+        trick: [], played: [], voids: [{}, {}, {}, {}], caps: [{}, {}, {}, {}], tp: [0, 0], roem: [0, 0], roems: [], tricks: [0, 0, 0, 0], nTr: 0, turn: -1, done: false, last: null, lastW: -1,
+    };
+    KV.sel = []; KV.result = null;
+}
+// ce que peut dire celui qui a la parole : des couleurs, ou 'pass'
+//   utrecht : le premier doit choisir ; vrij : chacun choisit ou passe, et si tout le monde passe le premier doit choisir ;
+//   hasard : une couleur est tirée d'un second paquet, on la joue ou on passe ; si tout le monde passe, le premier choisit une autre couleur
+function kvOptions(S) {
+    if (KV.choix === 'utrecht') return SUITS.slice();
+    const force = S.passes.length === 4;
+    if (KV.choix === 'hasard') return force ? SUITS.filter(s => s !== S.tourne) : [S.tourne, 'pass'];
+    return force ? SUITS.slice() : [...SUITS, 'pass'];
+}
+function kvChoose(p, k) {
+    const S = KV.S;
+    if (!S || S.phase !== 'choix' || S.asker !== p || !kvOptions(S).includes(k)) return { ok: false };
+    if (k === 'pass') { S.passes.push(p); S.asker = kvNext(p); return { ok: true, p, pass: true, force: S.passes.length === 4 }; }
+    S.t = k; S.maker = p; S.phase = 'play'; S.turn = kvFirst();
+    S.hands.forEach(H => kvSort(H, k));
+    return { ok: true, p, t: k };
+}
+
+// ================= Le jeu de la carte =================
+function kvBest(T, t) {
+    let w = T[0];
+    for (let i = 1; i < T.length; i++) { const x = T[i]; if (x.c.s === w.c.s ? kvRank(x.c, t) > kvRank(w.c, t) : x.c.s === t) w = x; }
+    return w;
+}
+// les cartes permises, et pourquoi (pour l'expliquer)
+function kvLegalWhy(S, p) {
+    const H = S.hands[p], t = S.t;
+    if (!S.trick.length) return { L: H.slice(), why: 'entame' };
+    const led = S.trick[0].c.s, w = kvBest(S.trick, t), suit = H.filter(c => c.s === led);
+    const over = A => A.filter(c => kvRank(c, t) > kvRank(w.c, t));
+    if (led === t) {
+        if (!suit.length) return { L: H.slice(), why: 'defausse' };
+        const O = over(suit);                                                  // atout demandé : on monte si l'on peut, même sur son partenaire
+        return O.length ? { L: O, why: 'monter' } : { L: suit, why: 'atout' };
+    }
+    if (suit.length) return { L: suit, why: 'fournir' };
+    const T = H.filter(c => c.s === t);
+    if (!T.length) return { L: H.slice(), why: 'defausse' };
+    const cut = w.c.s === t, O = cut ? over(T) : T;
+    if (KV.ecole === 'rot') return O.length ? { L: O, why: cut ? 'surcouper' : 'couper' } : { L: T, why: 'souscouper' };    // Rotterdam : toujours couper
+    const sans = () => { const N = H.filter(c => c.s !== t || kvRank(c, t) > kvRank(w.c, t)); return N.length ? N : H.slice(); };   // pas de sous-coupe, sauf sans autre carte
+    if (kvTeam(w.p) === kvTeam(p)) return cut ? { L: sans(), why: 'partenaire2' } : { L: H.slice(), why: 'partenaire' };
+    if (O.length) return { L: O, why: cut ? 'surcouper' : 'couper' };
+    const N = sans();
+    return { L: N, why: N.length < H.length ? 'souscoupe' : 'seulatout' };
+}
+const kvLegal = (S, p) => kvLegalWhy(S, p).L;
+function kvStep(S, p, c) {
+    const t = S.t;
+    if (S.trick.length) {
+        // ce que cette carte apprend : une couleur qui manque, ou des atouts plus forts qu'il n'a pas
+        const led = S.trick[0].c.s, w = kvBest(S.trick, t), cap = r => { if (!(S.caps[p][t] <= r)) S.caps[p][t] = r; };
+        if (c.s !== led) {
+            S.voids[p][led] = true;
+            if (led !== t && c.s !== t && (KV.ecole === 'rot' || kvTeam(w.p) !== kvTeam(p))) { if (w.c.s === t && KV.ecole !== 'rot') cap(kvRank(w.c, t)); else S.voids[p][t] = true; }
+        }
+        if (c.s === t && w.c.s === t && kvRank(c, t) < kvRank(w.c, t)) cap(kvRank(w.c, t));
+    }
+    S.hands[p] = S.hands[p].filter(x => x.id !== c.id);
+    S.trick.push({ p, c }); S.played.push(c.id);
+    if (S.trick.length < 4) { S.turn = kvNext(p); return null; }
+    const w = kvBest(S.trick, t).p, tm = kvTeam(w);
+    let g = 0; for (const x of S.trick) g += kvVal(x.c, t);
+    S.tricks[w]++; S.nTr++;
+    if (S.nTr === 8) { g += 10; S.done = true; }
+    const ro = kvRoem(S.trick.map(x => x.c), t);
+    let rp = 0; for (const x of ro) rp += x.pts;
+    S.tp[tm] += g; S.roem[tm] += rp;
+    if (S.done && S.tricks[tm] + S.tricks[tm + 2] === 8) { S.pit = tm; S.roem[tm] += 100; }
+    S.last = S.trick; S.lastW = w; S.trick = []; S.turn = w;
+    return { w, g, ro, rp };
+}
+function kvPlay(p, id) {
+    const S = KV.S;
+    if (!S || S.phase !== 'play' || S.done || S.turn !== p) return { ok: false };
+    const c = kvLegal(S, p).find(x => x.id === id);
+    if (!c) return { ok: false };
+    const res = kvStep(S, p, c), r = Object.assign({ ok: true, p, c, trickDone: !!res }, res || {});
+    if (res && res.ro.length) S.roems.push({ n: S.nTr, w: res.w, ro: res.ro });
+    if (S.done) { r.fin = true; kvEndDeal(); }
+    return r;
+}
+// l'équipe qui a choisi l'atout doit faire plus de la moitié de tous les points (cartes et roem), sinon elle est « nat »
+function kvOutcome(S) {
+    const m = kvTeam(S.maker), tot = [S.tp[0] + S.roem[0], S.tp[1] + S.roem[1]], nat = tot[m] <= tot[1 - m], pts = tot.slice();
+    if (nat) { pts[1 - m] = tot[0] + tot[1]; pts[m] = 0; }
+    return { m, tot, nat, pts };
+}
+function kvEndDeal() {
+    const S = KV.S, o = kvOutcome(S);
+    KV.scores[0] += o.pts[0]; KV.scores[1] += o.pts[1];
+    S.phase = 'end';
+    KV.over = KV.manche >= KV.donnes;
+    KV.winner = KV.over ? (KV.scores[0] > KV.scores[1] ? 0 : KV.scores[1] > KV.scores[0] ? 1 : 2) : -1;
+    KV.result = { o, t: S.t, maker: S.maker, tp: S.tp.slice(), roem: S.roem.slice(), roems: S.roems, pit: S.pit, tricks: S.tricks.slice(), init: S.init };
+    KV.history.push({ manche: KV.manche, t: S.t, maker: S.maker, nat: o.nat, pit: S.pit, tot: o.tot, pts: o.pts });
+    KV.gen++;
+    if (!(TEST && TEST.kvBots)) kvStat(st => {
+        st.donnes++;
+        if (o.pts[0] > o.pts[1]) st.gagnees++;
+        if (o.m === 0) { st.choix++; if (!o.nat) st.choixGagnes++; }
+        if (S.pit === 0) st.pits++;
+        if (KV.over) { st.parties++; if (KV.winner === 0) st.partiesGagnees++; }
+    });
+    kvSave();
+}
+
+// ================= L'ordinateur =================
+const kvCopy = S => ({ ...S, hands: S.hands.map(H => H.slice()), trick: S.trick.slice(), played: S.played.slice(), voids: S.voids.map(v => ({ ...v })), caps: S.caps.map(v => ({ ...v })), tp: S.tp.slice(), roem: S.roem.slice(), tricks: S.tricks.slice() });
+function kvUnseen(S, p) {
+    const known = new Set(S.played);
+    for (const c of S.hands[p]) known.add(c.id);
+    return KV_DECK.filter(c => !known.has(c.id));
+}
+// une donne imaginée : les cartes inconnues redistribuées, selon ce que chacun a montré
+function kvWorld(S, p, rnd = Math.random) {
+    const U = kvUnseen(S, p), t = S.t, slots = [];
+    for (const q of [0, 1, 2, 3]) if (q !== p) slots.push({ q, n: S.hands[q].length, v: S.voids[q], cap: S.caps[q][t], got: [] });
+    const fits = (s, c) => !s.v[c.s] && !(c.s === t && s.cap !== undefined && kvRank(c, t) > s.cap);
+    for (let tries = 0; tries < 40; tries++) {
+        slots.forEach(s => { s.got = []; });
+        const A = U.slice();
+        for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; }
+        if (tries < 35) A.sort((a, b) => slots.filter(s => fits(s, a)).length - slots.filter(s => fits(s, b)).length);
+        let ok = true;
+        for (const c of A) {
+            const can = slots.filter(s => s.got.length < s.n && (tries >= 35 || fits(s, c)));
+            if (!can.length) { ok = false; break; }
+            let x = rnd() * can.reduce((y, s) => y + s.n - s.got.length, 0), k = 0;
+            while (k < can.length - 1 && (x -= can[k].n - can[k].got.length) > 0) k++;
+            can[k].got.push(c);
+        }
+        if (ok) break;
+    }
+    const W = kvCopy(S);
+    for (const s of slots) W.hands[s.q] = s.got;
+    return W;
+}
+// une façon simple de jouer (pour les donnes imaginées)
+function kvHeur(S, p) {
+    const L = kvLegal(S, p);
+    if (L.length <= 1) return L[0];
+    const t = S.t, U = kvUnseen(S, p), top = {}, cnt = {};
+    for (const s of SUITS) { top[s] = -1; cnt[s] = 0; }
+    for (const x of U) { cnt[x.s]++; const r = kvRank(x, t); if (r > top[x.s]) top[x.s] = r; }
+    const cost = c => kvVal(c, t) * 2 + kvRank(c, t) + (c.s === t ? 26 : 0) + (kvRank(c, t) > top[c.s] ? 8 : 0);
+    const low = A => A.reduce((a, b) => (cost(b) < cost(a) ? b : a));
+    const rich = A => A.reduce((a, b) => (kvVal(b, t) > kvVal(a, t) ? b : a));
+    const foe = q => kvTeam(q) !== kvTeam(p);
+    if (!S.trick.length) {
+        const foes = [(p + 1) % 4, (p + 3) % 4], T = L.filter(c => c.s === t), side = L.filter(c => c.s !== t);
+        const foeTr = cnt[t] && foes.some(q => !S.voids[q][t]);
+        if (foeTr && T.length) {
+            const hi = T.reduce((a, b) => (kvRank(b, t) > kvRank(a, t) ? b : a));
+            if (kvRank(hi, t) > top[t] && (T.length >= 2 || kvTeam(S.maker) === kvTeam(p))) return hi;
+            if (T.length >= 4 && kvTeam(S.maker) === kvTeam(p)) return low(T);
+        }
+        const M = side.filter(c => kvRank(c, t) > top[c.s] && !(foeTr && foes.some(q => S.voids[q][c.s] && !S.voids[q][t])));
+        if (M.length) return M.reduce((a, b) => (cnt[b.s] > cnt[a.s] ? b : a));
+        const z = side.filter(c => kvVal(c, t) < 4);
+        return low(z.length ? z : side.length ? side : T);
+    }
+    const w = kvBest(S.trick, t), led = S.trick[0].c.s, after = [];
+    for (let q = kvNext(p); q !== S.trick[0].p; q = kvNext(q)) after.push(q);
+    const holds = c => {
+        const r = kvRank(c, t);
+        for (const q of after) if (foe(q)) {
+            if (top[c.s] > r && !S.voids[q][c.s] && (c.s === led || c.s === t && S.voids[q][led])) return false;
+            if (c.s !== t && cnt[t] && !S.voids[q][t] && (S.voids[q][led] || cnt[led] < 3)) return false;
+        }
+        return true;
+    };
+    if (!foe(w.p) && holds(w.c)) {
+        const A = L.filter(x => x.s !== t && kvRank(x, t) <= top[x.s] && kvVal(x, t));
+        return A.length ? rich(A) : low(L);
+    }
+    const win = L.filter(c => c.s === w.c.s ? kvRank(c, t) > kvRank(w.c, t) : c.s === t);
+    if (win.length) {
+        const sure = after.length ? win.filter(holds) : win, sd = sure.filter(c => c.s !== t);
+        if (sd.length) return after.length ? low(sd) : rich(sd);
+        if (sure.length) return low(sure);
+    }
+    return low(L);
+}
+function kvPlayout(W) { let n = 0; while (!W.done && n++ < 40) { const q = W.turn; kvStep(W, q, kvHeur(W, q)); } return W; }
+const kvEval = (W, me) => { const o = kvOutcome(W); return o.pts[me] - o.pts[1 - me]; };
+function kvAiCard(p) {
+    const S = KV.S, L = kvLegal(S, p);
+    if (TEST && TEST.kvRandom && TEST.kvRandom[p]) return L[Math.floor(Math.random() * L.length)];
+    if (L.length <= 1) return L[0];
+    const K = TEST && TEST.kvMC !== undefined ? TEST.kvMC : 40, h = kvHeur(S, p);
+    if (!K) return h;
+    const tot = L.map(() => 0), me = kvTeam(p);
+    for (let n = 0; n < K; n++) {
+        const W0 = kvWorld(S, p);
+        L.forEach((c, i) => { const W = kvCopy(W0); kvStep(W, p, c); tot[i] += kvEval(kvPlayout(W), me); });
+    }
+    let best = 0;
+    L.forEach((c, i) => { if (tot[i] > tot[best] + 1e-9 || (Math.abs(tot[i] - tot[best]) < 1e-9 && c.id === h.id)) best = i; });
+    return L[best];
+}
+// l'atout : dans K donnes imaginées (les mêmes pour chaque couleur), ce que rapporte chaque choix (nos points moins les leurs), et la chance d'être nat
+const KV_TH = 0;
+function kvSim(p, K, rnd = Math.random) {
+    const S = KV.S, me = kvTeam(p), ev = {}, nat = {}, opts = kvOptions(S).filter(k => k !== 'pass');
+    for (const k of opts) ev[k] = nat[k] = 0;
+    for (let n = 0; n < K; n++) {
+        const U = KV_DECK.filter(c => !S.hands[p].some(x => x.id === c.id));
+        for (let i = U.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [U[i], U[j]] = [U[j], U[i]]; }
+        const H = [0, 1, 2, 3].map(q => (q === p ? S.hands[p].slice() : U.splice(0, 8)));
+        for (const k of opts) {
+            const W = kvCopy(S);
+            Object.assign(W, { hands: H.map(x => x.slice()), t: k, maker: p, phase: 'play', turn: kvFirst() });
+            const o = kvOutcome(kvPlayout(W));
+            ev[k] += (o.pts[me] - o.pts[1 - me]) / K; nat[k] += o.nat / K;
+        }
+    }
+    return { ev, nat, opts };
+}
+function kvAiChoose(p) {
+    const S = KV.S, O = kvOptions(S);
+    if (TEST && TEST.kvRandom && TEST.kvRandom[p]) return O[Math.floor(Math.random() * O.length)];
+    const e = kvSim(p, TEST && TEST.kvBidMC !== undefined ? TEST.kvBidMC : 60);
+    const best = e.opts.reduce((a, b) => (e.ev[b] > e.ev[a] ? b : a));
+    KV.lastEv = { ...e, best };
+    const th = TEST && TEST.kvTH ? TEST.kvTH[kvTeam(p)] : KV_TH;
+    return O.includes('pass') && e.ev[best] < th ? 'pass' : best;
+}
+
+// ================= Enregistrement, statistiques =================
+function kvStats() { return Object.assign({ donnes: 0, gagnees: 0, choix: 0, choixGagnes: 0, pits: 0, parties: 0, partiesGagnees: 0 }, loadJSON('klaverjas_stats', {})); }
+function kvStat(fn) { const s = kvStats(); fn(s); if (!(TEST && !TEST.kvSave)) saveJSON('klaverjas_stats', s); }
+const KV_SAVE = ['S', 'dealer', 'scores', 'ecole', 'choix', 'donnes', 'history', 'over', 'manche', 'winner', 'result'];
+function kvSave() {
+    if (TEST && !TEST.kvSave) return;
+    const o = {}; for (const k of KV_SAVE) o[k] = KV[k];
+    saveJSON('klaverjas_game', o);
+}
+// =====================================================================
+// LE KLAVERJAS : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function kvMsg(text, err = false) { const m = $('kv-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const kvMini = c => `<span class="kvmini${RED[c.s] ? ' red' : ''}">${c.r}${SUI(c.s)}</span>`;
+const kvSuit = s => `<span class="kvmini${RED[s] ? ' red' : ''}">${SUI(s)}</span> ${SUIT_NAME[s]}`;
+const KV_CN = { V: 'le Valet', D: 'la Dame', R: 'le Roi', A: "l'As" };
+const kvCn = c => `${KV_CN[c.r] || 'le ' + c.r} de ${SUIT_NAME[c.s]}`;
+const kvUp = s => s[0].toUpperCase() + s.slice(1);
+const kvPl = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
+const kvActor = () => { const S = KV.S; return !S || S.phase === 'end' ? null : S.phase === 'choix' ? S.asker : S.done ? null : S.turn; };
+const kvCanAct = () => KV.active && !KV.busy && KV.S && kvActor() === 0 && kvIsHuman(0);
+const kvRoemTxt = x => (x.k === 'stuk' ? `« stuk » (Roi et Dame d'atout) ${x.pts}` : x.k === 'carre' ? `quatre ${{ A: 'As', R: 'Rois', D: 'Dames', V: 'Valets', 10: '10' }[x.cards[0].r]} ${x.pts}` : `${x.cards.length} à la suite ${x.pts}`);
+const kvRoemHTML = L => L.map(x => `${x.cards.map(kvMini).join('')} ${kvRoemTxt(x)}`).join('<br>');
+
+function kvCardEl(c, cls = '') {
+    const d = rmCardEl(c, cls), t = KV.S && KV.S.t;
+    if (t && c.s === t) {
+        d.classList.add('kvtr');
+        if (c.r === 'V' || c.r === '9') d.insertAdjacentHTML('beforeend', `<span class="kvtag">${c.r === 'V' ? 'Jas 20' : 'Nel 14'}</span>`);
+    }
+    return d;
+}
+function kvBox(p) {
+    const S = KV.S;
+    const tag = S.maker === p ? '<br><span class="kvtag2">a choisi</span>' : S.phase === 'choix' && S.passes.includes(p) ? '<br><span class="kvbub">« pas »</span>' : '';
+    return `<div class="ropp${kvActor() === p ? ' turn' : ''}"><b>${kvName(p)}</b>${p === 2 ? ' <small>(partenaire)</small>' : ''}${KV.dealer === p ? '<br><small>donneur</small>' : kvFirst() === p ? '<br><small>premier</small>' : ''}${tag}` +
+        `${S.t ? `<br>${kvPl(S.tricks[p], 'pli')}` : ''}</div>`;
+}
+function kvRender() {
+    if (!KV.active || !KV.S) return;
+    const S = KV.S, H0 = S.hands[0], can = kvCanAct();
+    $('kv-stats').innerHTML = `<span class="chip">Vous ${KV.scores[0]} – ${KV.scores[1]} Eux</span><span class="chip">donne ${KV.manche}/${KV.donnes}</span>`;
+    $('kv-top').innerHTML = kvBox(2); $('kv-left').innerHTML = kvBox(1); $('kv-right').innerHTML = kvBox(3);
+    const sum = k => `<b>${S.tp[k] + S.roem[k]}</b>${S.roem[k] ? ` <small>(roem ${S.roem[k]})</small>` : ''}`;
+    $('kv-info').innerHTML = (S.t ? `Atout <b class="big">${kvSuit(S.t)}</b> · ${kvTeam(S.maker) === 0 ? 'vous jouez' : 'ils jouent'}<br>Vous ${sum(0)} – ${sum(1)} eux`
+        : `<b>Le choix de l'atout</b>${S.tourne ? ` : ${kvSuit(S.tourne)} est tiré` : ''}<br><small>${S.asker === 0 ? (KV.choix !== 'utrecht' && S.passes.length < 4 ? 'À toi de parler.' : 'Tu dois choisir l\'atout.') : kvName(S.asker) + ' réfléchit…'}</small>`) + ' ' + infoBtn('kv-ib');
+    const cen = $('kv-center');
+    cen.innerHTML = '';
+    if (S.phase === 'choix') {
+        if (can) {
+            const O = kvOptions(S), n = s => H0.filter(c => c.s === s).length;
+            cen.innerHTML = `<div id="kv-choix">${O.filter(k => k !== 'pass').map((s, i, L) => `<button data-k="${s}" class="${RED[s] ? 'red' : ''}${L.length % 2 && i === L.length - 1 ? ' seul' : ''}">${SUI(s)} ${SUIT_NAME[s]}<small>${kvPl(n(s), 'carte')}</small></button>`).join('')}` +
+                (O.includes('pass') ? '<button class="push" data-k="pass">Pas — je passe</button>' : '') + '</div>';
+        } else cen.innerHTML = `<div class="kvwait">${S.passes.length === 4 ? 'Tout le monde passe.<br>' : ''}<b>${kvName(S.asker)}</b><br>${KV.choix === 'utrecht' || S.passes.length === 4 ? 'doit choisir l\'atout…' : 'parle…'}</div>`;
+    } else {
+        const tr = document.createElement('div'); tr.id = 'kv-trick';
+        const show = S.trick.length ? S.trick : (S.last || []), done = !S.trick.length && S.last;
+        for (const p of [2, 1, 3, 0]) {
+            const x = show.find(y => y.p === p), slot = document.createElement('div');
+            slot.className = `skslot kvs${p}` + (done ? ' done' : '') + (done && S.lastW === p ? ' win' : '');
+            slot.appendChild(x ? kvCardEl(x.c) : Object.assign(document.createElement('div'), { className: 'card skvide' }));
+            tr.appendChild(slot);
+        }
+        cen.appendChild(tr);
+    }
+    const acts = $('kv-acts');
+    acts.innerHTML = '';
+    if (can && S.phase === 'play' && KV.sel.length) { const c = H0.find(x => x.id === KV.sel[0]); if (c) acts.innerHTML = `<button class="act go" data-kv="play">Jouer ${kvCn(c)}</button>`; }
+    $('kv-hint').disabled = !can;
+    const h = $('kv-hand');
+    h.innerHTML = '';
+    const legal = can && S.phase === 'play' ? new Set(kvLegal(S, 0).map(c => c.id)) : null;
+    H0.forEach(c => h.appendChild(kvCardEl(c, [KV.sel.includes(c.id) ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = H0.length;
+    const step = n > 1 ? Math.min(cw + 4, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('kv-me');
+    me.className = 'pname t0' + (kvActor() === 0 ? ' turn' : '');
+    me.innerHTML = `${kvName(0)}${KV.dealer === 0 ? ' · donneur' : kvFirst() === 0 ? ' · premier' : ''}${S.maker === 0 ? ' · tu joues' : ''}${S.t ? ` · ${kvPl(S.tricks[0], 'pli')}` : ''}`;
+}
+
+// --- ℹ️ : toute la donne ---
+function kvShowInfo() {
+    const S = KV.S;
+    if (!S) return;
+    const t = S.t, gone = new Set(S.played), mine = new Set(S.hands[0].map(c => c.id));
+    const row = s => infoRow(SUI(s), infoSuit(KV_DECK.filter(c => c.s === s).sort((a, b) => kvRank(b, t) - kvRank(a, t)), gone, mine, kvMini));
+    const vo = [1, 2, 3].map(p => { const L = SUITS.filter(s => S.voids[p][s]); return L.length ? `${kvName(p)} : plus de ${L.map(s => SUIT_NAME[s]).join(', ')}` : ''; }).filter(Boolean);
+    const m = S.t ? kvTeam(S.maker) : 0;
+    infoPage(`Klaverjas, donne ${KV.manche} sur ${KV.donnes}`, [
+        { h: 'Le contrat', html: t ? `<p>Atout ${kvSuit(t)}, choisi par ${S.maker === 0 ? 'toi' : kvName(S.maker)}. ${m === 0 ? 'Votre' : 'Leur'} équipe doit faire plus de la moitié de tous les points, sinon elle est « nat » et l'autre marque tout.</p>` : '<p>L\'atout n\'est pas encore choisi.</p>' },
+        { h: 'Les points', html: t ? `<p>Vous : ${S.tp[0]} dans les plis, ${S.roem[0]} de roem.<br>Eux : ${S.tp[1]} dans les plis, ${S.roem[1]} de roem.${S.roems.length ? '<br>' + S.roems.map(x => `Pli ${x.n}, ${kvTeam(x.w) === 0 ? 'vous' : 'eux'} : ${kvRoemHTML(x.ro)}`).join('<br>') : ''}</p>` : '' },
+        { h: 'L\'ordre et les points', html: '<p><b>Atout :</b> V 20 › 9 14 › A 11 › 10 10 › R 4 › D 3 › 8 › 7<br><b>Ailleurs :</b> A 11 › 10 10 › R 4 › D 3 › V 2 › 9 › 8 › 7<br><b>Les suites (roem) :</b> A R D V 10 9 8 7, partout</p>' },
+        { h: 'Les cartes', html: t ? [t, ...SUITS.filter(s => s !== t)].map(row).join('') + INFO_LEG : '' },
+        { h: 'Qui n\'a plus de quoi', html: vo.length ? `<p>${vo.join('<br>')}</p>` : '' },
+        { h: 'Le dernier pli', html: S.last ? infoTrick(S.last.map(x => ({ who: x.p === 0 ? 'Toi' : kvName(x.p), h: kvMini(x.c), w: x.p === S.lastW })), '') : '' },
+    ]);
+}
+
+// --- Le déroulement ---
+function kvLog(m) { KV.log.push(m); if (KV.log.length > 3) KV.log.shift(); kvMsg(KV.log.join('<br>')); }
+function kvAfter(r) {
+    KV.busy = KV.aiRunning = false;
+    KV.sel = [];
+    const S = KV.S, t = r.p === 0;
+    let pause = 0;
+    if (r.pass) { kvLog(`${t ? 'Tu passes' : kvName(r.p) + ' passe'} (« pas »).${r.force ? ` Tout le monde a passé : ${S.asker === 0 ? 'tu dois' : kvName(S.asker) + ' doit'} choisir${KV.choix === 'hasard' ? ' une autre couleur' : ''}.` : ''}`); pause = 300; }
+    else if (r.t) { const f = kvFirst(); kvLog(`${t ? 'Tu joues' : kvName(r.p) + ' joue'} (« ik speel ») : <b>atout ${kvSuit(r.t)}</b>. ${f === 0 ? 'Tu entames' : kvName(f) + ' entame'}.`); pause = 700; }
+    else {
+        let m = `${kvSubj(r.p)} joue${t ? 's' : ''} ${kvCn(r.c)}.`;
+        if (r.trickDone) {
+            m += ` ${r.w === 0 ? 'Tu gagnes' : kvName(r.w) + ' gagne'} le pli (${kvPl(r.g, 'point')}).`; pause = 850;
+            if (r.ro.length) { m += ` <b>Roem : +${r.rp}</b> pour ${kvTeam(r.w) === 0 ? 'vous' : 'eux'}.`; flashBox(`<b>« Roem ! » +${r.rp}</b><br>${kvRoemHTML(r.ro)}<br><small>pour ${kvTeam(r.w) === 0 ? 'vous' : 'eux'}</small>`, 2800); pause = 2200; }
+        }
+        kvLog(m);
+    }
+    if (S.phase === 'end') { kvRender(); setTimeout(kvShowResult, TEST && !TEST.realtime ? 0 : Math.max(1000, pause)); return; }
+    kvSave(); kvRender();
+    if (kvActor() === 0) pause = Math.min(pause, 400);
+    setTimeout(kvContinue, TEST && !TEST.realtime ? 0 : pause);
+}
+function kvContinue() {
+    if (!KV.active || !KV.S || KV.S.phase === 'end') return;
+    const a = kvActor();
+    if (a === null) return;
+    if (!kvIsHuman(a)) { setTimeout(kvAiTurn, 0); return; }
+    kvRender(); kvPrompt();
+}
+function kvPrompt() {
+    const S = KV.S;
+    let q;
+    if (S.phase === 'choix') {
+        const nat = 'Ton équipe devra faire plus de la moitié des points.';
+        q = KV.choix === 'utrecht' ? `Tu es le premier : tu dois choisir l'atout. ${nat}` : S.passes.length === 4 ? `Tout le monde a passé : tu dois choisir${KV.choix === 'hasard' ? ' une autre couleur' : ' l\'atout'}. ${nat}`
+            : KV.choix === 'hasard' ? `Joues-tu avec ${SUIT_NAME[S.tourne]} comme atout, ou passes-tu ? ${nat}` : `Choisis l'atout, ou passe. ${nat}`;
+    } else q = S.trick.length ? kvRuleTxt(S, 0) : 'À toi d\'entamer.';
+    kvMsg(KV.log.join('<br>') + (KV.log.length ? '<br>' : '') + '<b>' + q + '</b>');
+}
+// ce que la règle demande dans ce pli
+function kvRuleTxt(S, p) {
+    const { why } = kvLegalWhy(S, p), led = SUIT_NAME[S.trick[0].c.s], w = kvBest(S.trick, S.t), no = `Tu n'as pas de ${led}`;
+    return {
+        entame: 'À toi d\'entamer.', fournir: `Fournis à ${led}.`, atout: 'Atout demandé : joue atout (tu ne peux pas monter).',
+        monter: `Atout demandé : il faut monter, plus fort que ${kvCn(w.c)}${kvTeam(w.p) === kvTeam(p) ? ' (même si c\'est ton partenaire)' : ''}.`,
+        defausse: `${no} : joue ce que tu veux.`, partenaire: `${no}, mais ton partenaire est maître : joue ce que tu veux.`,
+        partenaire2: `${no} ; ton partenaire a coupé : joue ce que tu veux, mais pas un atout plus faible que le sien.`,
+        couper: `${no} : il faut couper.${KV.ecole === 'rot' && kvTeam(w.p) === kvTeam(p) ? ' À Rotterdam, même quand ton partenaire est maître.' : ''}`,
+        surcouper: `${no}, et le pli est coupé : il faut surcouper, plus fort que ${kvCn(w.c)}.`,
+        souscouper: `${no} : à Rotterdam, il faut mettre un atout, même plus faible.`,
+        souscoupe: `${no}, et tes atouts sont trop faibles : défausse-toi (on ne sous-coupe pas).`, seulatout: 'Tu n\'as plus que des petits atouts : joue-en un.',
+    }[why];
+}
+async function kvAiTurn() {
+    if (KV.aiRunning || !KV.active || !KV.S) return;
+    const p = kvActor();
+    if (p === null || kvIsHuman(p)) return;
+    const gen = KV.gen, S = KV.S;
+    KV.aiRunning = KV.busy = true;
+    kvRender();
+    try {
+        await kvWait(S.phase === 'play' ? kvSpeed() : kvSpeed() * 1.4);
+        if (HALTED || !KV.active || gen !== KV.gen || kvActor() !== p) return;
+        const r = S.phase === 'choix' ? kvChoose(p, kvAiChoose(p)) : kvPlay(p, kvAiCard(p).id);
+        if (TEST && TEST.check) TEST.check(KV, r);
+        if (!r.ok) { KV.errs.push(['coup refusé', p, S.phase]); return; }
+        KV.aiRunning = false;
+        kvAfter(r);
+    } finally { KV.aiRunning = false; KV.busy = false; }
+}
+function kvShowResult() {
+    const R = KV.result;
+    if (!R) return;
+    if (TEST && TEST.kvBots) { hook('onKlaverjasDonne', R, KV); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (KV.over) kvNewPartie(); else kvNewManche(); } }, 0); return; }
+    const o = R.o, nous = o.m === 0;
+    const head = o.nat ? (nous ? 'Vous êtes « nat » : tout pour eux' : 'Ils sont « nat » : tout pour vous !') : R.pit !== undefined ? (R.pit === 0 ? '« Pit » ! Tous les plis pour vous' : '« Pit » : tous les plis pour eux') : nous ? 'Contrat réussi' : 'Ils réussissent leur contrat';
+    const line = (n, f) => `<tr><td>${n}</td><td>${f(0) || ''}</td><td>${f(1) || ''}</td></tr>`;
+    const body = `<p>Atout ${kvSuit(R.t)}, choisi par ${R.maker === 0 ? 'toi' : kvName(R.maker)}.</p>` +
+        `<table class="sheet kvres"><tr><th></th><th>Vous</th><th>Eux</th></tr>${line('Les plis', k => R.tp[k])}${line('Roem', k => R.roem[k] - (R.pit === k ? 100 : 0))}${R.pit !== undefined ? line('Pit (tous les plis)', k => (R.pit === k ? 100 : 0)) : ''}` +
+        `${line('En tout', k => String(o.tot[k]))}<tr><td><b>La donne</b></td><td><b>+${o.pts[0]}</b></td><td><b>+${o.pts[1]}</b></td></tr><tr><td><b>Total</b></td><td><b>${KV.scores[0]}</b></td><td><b>${KV.scores[1]}</b></td></tr></table>` +
+        `<p class="kvexp">${nous ? 'Vous avez' : 'Ils ont'} choisi l'atout : il fallait faire plus que l'autre équipe. ${o.tot[o.m]} contre ${o.tot[1 - o.m]} : ${o.nat ? `${o.tot[0] === o.tot[1] ? 'l\'égalité ne suffit pas, ' : ''}« nat », l'autre équipe marque les ${o.tot[0] + o.tot[1]} points.` : 'c\'est bon, chacun marque ses points.'}</p>` +
+        (R.roems.length ? `<p class="kvexp"><b>Le roem :</b><br>${R.roems.map(x => `Pli ${x.n} (${kvTeam(x.w) === 0 ? 'vous' : 'eux'}) : ${kvRoemHTML(x.ro)}`).join('<br>')}</p>` : '');
+    const jeux = mhBtn(() => mhShow('Les jeux de la donne', [0, 1, 2, 3].map(p => mhRow(p === 0 ? 'Toi' : kvName(p), kvSort(R.init[p].slice(), R.t), c => kvCardEl(c)))));
+    modal(`<div class="endgame"><h3>${head}</h3>${body}<div class="next">${KV.over ? 'La partie est finie.' : `Donne ${KV.manche} sur ${KV.donnes}.`}</div></div>`,
+        [{ label: KV.over ? 'Voir le résultat' : 'Donne suivante', value: 'next' }, jeux, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') { if (KV.over) kvShowFinal(); else kvNewManche(); }
+        else { kvSave(); location.reload(); }
+    });
+}
+function kvShowFinal() {
+    const w = KV.winner;
+    kvSave();
+    modal(`<div class="endgame"><div class="trophy">${w === 0 ? '🏆' : w === 2 ? '🤝' : '🃏'}</div><h3>${w === 0 ? 'Vous gagnez' : w === 2 ? 'Égalité' : 'Ils gagnent'} : ${KV.scores[0]} à ${KV.scores[1]}</h3>
+        <div class="next">${kvPl(KV.manche, 'donne')}. ${w === 0 ? 'Bravo à toi et à ton partenaire !' : w === 2 ? 'Une revanche ?' : 'Ce sera pour la prochaine fois.'}</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'new') kvNewPartie();
+        else { saveJSON('klaverjas_game', null); location.reload(); }
+    });
+}
+function kvNewPartie() {
+    tirageAuSort(Object.assign(tirFr(KV_RANKS), {
+        jeu: 'klaverjas', n: 4, nom: kvName, suivant: kvNext, defaut: () => 3,
+        note: 'Ici, le 10 est juste sous l\'As, comme à la belote. Celui qui commence parle le premier pour l\'atout, et il entame.',
+    }), d => {
+        Object.assign(KV, { scores: [0, 0], history: [], manche: 0, over: false, winner: -1, dealer: (d + 3) % 4 });
+        kvNewManche();
+    });
+}
+function kvNewManche(seed) {
+    KV.gen++;
+    KV.manche++;
+    KV.dealer = kvNext(KV.dealer);
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (KV.deals = (KV.deals || 0) + 1);
+    kvNewDeal(seed);
+    kvSave(); kvRender();
+    const f = kvFirst();
+    KV.log = [`Donne ${KV.manche} sur ${KV.donnes} : ${KV.dealer === 0 ? 'tu donnes' : kvName(KV.dealer) + ' donne'}, ${f === 0 ? 'tu es le premier' : kvName(f) + ' est le premier'}.${KV.S.tourne ? ` La couleur tirée : ${kvSuit(KV.S.tourne)}.` : ''}`];
+    kvMsg(KV.log[0]);
+    setTimeout(kvContinue, TEST && !TEST.realtime ? 0 : 700);
+}
+
+// --- Le joueur ---
+function kvSelect(id) {
+    if (!kvCanAct()) return;
+    const S = KV.S, c = S.hands[0].find(x => x.id === id);
+    if (!c || S.phase !== 'play') return;
+    if (KV.sel[0] === id) { KV.sel = []; kvRender(); return; }
+    if (!kvLegal(S, 0).some(x => x.id === id)) { kvMsg(`${kvUp(kvCn(c))} ne va pas. ${kvRuleTxt(S, 0)}`, true); return; }
+    KV.sel = [id];
+    if ($('kv-msg').className === 'err') kvPrompt();
+    kvRender();
+}
+function kvHuman(fn) { if (!kvCanAct()) return; const r = fn(); if (r && r.ok) { if (TEST && TEST.check) TEST.check(KV, r); kvAfter(r); } }
+function kvHint() {
+    if (!kvCanAct()) return;
+    const S = KV.S;
+    if (S.phase === 'choix') {
+        const a = kvAiChoose(0), e = KV.lastEv, sg = x => (x >= 0 ? '+' : '−') + Math.abs(Math.round(x));
+        hintBox(`<p>💡 ${a === 'pass' ? 'Passe' : 'Choisis l\'atout ' + kvSuit(a)}.</p><p>Dans 60 donnes imaginées (les autres mains tirées au hasard), ce que rapporte chaque choix en moyenne (vos points moins les leurs), et le risque d'être « nat » :</p>` +
+            `<table class="sheet"><tr><th></th><th>Rapporte</th><th>Nat</th></tr>${e.opts.map(k => `<tr><td style="text-align:left">${kvSuit(k)}</td><td>${sg(e.ev[k])}</td><td>${Math.round(e.nat[k] * 100)} %</td></tr>`).join('')}</table>`);
+        return;
+    }
+    const c = kvAiCard(0);
+    KV.sel = [c.id]; kvRender();
+    hintBox(`<p>💡 Joue <b>${kvCn(c)}</b>.</p><p>Cette carte a donné le meilleur résultat dans 40 donnes imaginées (les cartes cachées redistribuées au hasard, selon ce que chacun a montré), en comptant le roem et le risque d'être « nat ».</p><p><small>La carte est choisie : touche « Jouer ».</small></p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function kvStart(opts) {
+    KV.active = true;
+    $('klaverjas').hidden = false;
+    KV.errs = [];
+    const sv = opts.resume ? loadJSON('klaverjas_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(KV, sv, { busy: false, aiRunning: false, sel: [], log: ['Partie reprise.'] });
+        kvRender();
+        if (KV.S.phase === 'end') { kvShowResult(); return; }
+        setTimeout(kvContinue, 400);
+        return;
+    }
+    KV.ecole = opts.ecole === 'rot' ? 'rot' : 'ams';
+    KV.choix = ['vrij', 'hasard'].includes(opts.choix) ? opts.choix : 'utrecht';
+    KV.donnes = opts.donnes || 16;
+    kvNewPartie();
+}
+async function kvMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Les donnes jouées</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const rows = KV.history.map(h => `<tr><td>${h.manche}</td><td>${SUI(h.t)} ${h.maker === 0 ? 'toi' : kvName(h.maker)}${h.nat ? ' · nat' : ''}${h.pit !== undefined ? ' · pit' : ''}</td><td>${h.pts[0]}</td><td>${h.pts[1]}</td></tr>`).join('');
+        modal(`<h3>Feuille de marque</h3><table class="sheet kvres"><tr><th>#</th><th>Atout</th><th>Vous</th><th>Eux</th></tr>${rows}<tr><td></td><td><b>Total</b></td><td><b>${KV.scores[0]}</b></td><td><b>${KV.scores[1]}</b></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = kvStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Klaverjas</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Donnes jouées</td><td>${s.donnes}</td><td></td></tr><tr><td>Donnes gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.donnes)}</td></tr>
+            <tr><td>Atout choisi par votre équipe</td><td>${s.choix}</td><td></td></tr><tr><td>… et contrat réussi</td><td>${s.choixGagnes}</td><td>${pc(s.choixGagnes, s.choix)}</td></tr>
+            <tr><td>Pit (tous les plis)</td><td>${s.pits}</td><td></td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td></td></tr><tr><td>Gagnées</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les points repartent à 0 ?')) kvNewPartie(); }
+    else if (v === 'home') { kvSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function kvRulesHTML() {
+    const rot = KV.ecole === 'rot', C = (r, s) => kvMini({ r, s });
+    return `<h3>Règles : Klaverjas</h3>${originHTML('klaverjas')}
+    <h4>En bref</h4><p>Un cousin de la belote. Deux équipes de deux : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. 32 cartes, 8 chacun (par 3, 2, 3). On joue <b>${KV.donnes} donnes</b> ; à la fin, l'équipe qui a le plus de points gagne.</p>
+    <h4>L'ordre et les points</h4><ul>
+        <li><b>À l'atout :</b> Valet 20 (le « Jas ») › 9 : 14 (le « Nel ») › As 11 › 10 › Roi 4 › Dame 3 › 8 › 7.</li>
+        <li><b>Hors atout :</b> As 11 › 10 › Roi 4 › Dame 3 › Valet 2 › 9 › 8 › 7.</li>
+        <li>Le dernier pli : 10 de plus. En tout : 162.</li></ul>
+    <h4>Choisir l'atout</h4><ul>${KV.choix === 'utrecht' ? '<li>Option choisie, « à la mode d\'Utrecht » : le joueur à gauche du donneur (le « premier ») regarde ses cartes et <b>doit</b> choisir l\'atout. Pas moyen de passer !</li>'
+        : KV.choix === 'vrij' ? '<li>Option choisie, le choix libre : à partir de la gauche du donneur, chacun choisit un atout (« ik speel », je joue) ou passe (« pas »). Si tout le monde passe, le premier doit choisir.</li>'
+        : '<li>Option choisie, l\'atout tiré : une couleur est tirée au hasard. À partir de la gauche du donneur, chacun la joue (« ik speel ») ou passe (« pas »). Si tout le monde passe, le premier doit choisir une autre couleur.</li>'}
+        <li>Le premier entame toujours, même si un autre a choisi l'atout.</li></ul>
+    <h4>Jouer</h4><ul>
+        <li>Il faut <b>fournir</b>. Atout demandé : il faut <b>monter</b> si on peut, même sur son partenaire.</li>
+        ${rot ? '<li class="rappel"><b>À Rotterdam</b> (option choisie) : sans la couleur demandée, il faut toujours couper, même quand son partenaire est maître ; et surcouper si on peut. Si tes atouts sont trop faibles, tu en mets un quand même.</li>'
+        : '<li class="rappel"><b>À Amsterdam</b> (option choisie) : sans la couleur demandée, il faut couper (et surcouper) quand un adversaire est maître. Quand c\'est ton partenaire, tu joues ce que tu veux.</li><li>On ne sous-coupe pas (jouer un atout plus faible que celui du pli), sauf si l\'on n\'a rien d\'autre.</li>'}</ul>
+    <h4>Le « roem »</h4><p>À la différence de la belote, les annonces se font avec les <b>4 cartes du pli</b>, et elles vont à l'équipe qui le gagne :</p><ul>
+        <li>3 cartes à la suite de la même couleur : <b>20</b>, par exemple ${C('10', 'S')}${C('V', 'S')}${C('D', 'S')} ; les 4 : <b>50</b>.</li>
+        <li>Le « <b>stuk</b> », Roi et Dame d'atout dans le même pli : <b>20</b>, en plus de la suite s'il y en a une.</li>
+        <li>Quatre As, 10, Rois ou Dames : <b>100</b> ; quatre Valets : <b>200</b>.</li>
+        <li>L'ordre des suites est As, Roi, Dame, Valet, 10, 9, 8, 7, même à l'atout. Le jeu compte le roem tout seul.</li>
+        <li>« <b>Pit</b> » : une équipe fait tous les plis, <b>100</b> de plus.</li></ul>
+    <h4>« Nat »</h4><p>L'équipe qui a choisi l'atout doit faire <b>plus</b> de points que l'autre, roem compris. Sinon elle est « nat » (mouillée) : elle marque 0 et l'autre équipe marque tout, le roem des deux aussi.</p>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte puis « Jouer ». Les cartes interdites sont grisées ; en les touchant, le message dit pourquoi.</li>
+        <li>Les atouts ont un fond doré. ℹ️ montre les points, le roem, les cartes tombées et le dernier pli ; 💡 conseille l'atout et la carte.</li></ul>
+    <h4>Conseils</h4><ul><li>Pour choisir l'atout : le Valet et le 9, ou le Valet et deux autres atouts, avec un As à côté.</li>
+        <li>Regarde les cartes déjà posées avant de fournir : la bonne carte peut faire 20 points de roem… pour toi, ou pour eux !</li>
+        <li>Quand ton partenaire est sûr de gagner le pli, donne-lui tes 10 et cherche la suite.</li></ul>`;
+}
+$('kv-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) kvSelect(el.dataset.id); });
+$('kv-center').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) kvHuman(() => kvChoose(0, b.dataset.k)); });
+$('kv-acts').addEventListener('click', e => { if (e.target.closest('[data-kv]')) kvHuman(() => kvPlay(0, KV.sel[0])); });
+$('kv-info').addEventListener('click', e => { if (e.target.closest('.infob')) kvShowInfo(); });
+$('kv-hint').addEventListener('click', kvHint);
+$('kv-rules').addEventListener('click', () => showHelp(kvRulesHTML()));
+$('kv-menu').addEventListener('click', kvMenu);
+window.addEventListener('resize', () => { if (KV.active) kvRender(); });
+document.addEventListener('visibilitychange', () => { if (KV.active) kvSave(); });
+window.klaverjas = { KV, kvChoose, kvPlay, kvLegal, kvOptions, kvAiCard, kvAiChoose, kvRender, kvRoem, kvOutcome };
+// Le Klaverjas : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'klaverjas',
+    pays: 'Pays-Bas, Hollande',
+    nom: 'Klaverjas',
+    nomOrigine: 'Klaverjassen',
+    famille: 'plis',
+    sous: 'à 4, en équipes',
+    desc: 'La belote des Néerlandais : le Valet et le 9 d\'atout en tête, mais les annonces (le « roem ») se font avec les 4 cartes du pli. Qui choisit l\'atout doit faire plus de la moitié, sinon il est « nat » et l\'autre équipe prend tout.',
+    origine: `Le grand jeu de cartes des Pays-Bas, celui des clubs, des cafés et des anniversaires. Le nom apparaît vers 1890-1895 : « klaver », le trèfle, et « jas », l'ancien nom du plus fort atout, le Valet. Il est de la même famille que le Jass suisse et la belote. D'une ville à l'autre, on ne coupe pas pareil : d'où les règles « d'Amsterdam » et « de Rotterdam ». Règles de Pagat (pagat.com/jass/klaverjassen.html), recoupées avec Wikipédia.`,
+    actif: () => KV.active,
+    enregistrer: () => kvSave(),
+    partie: () => { const s = loadJSON('klaverjas_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le Klaverjas · donne ${s.manche}/${s.donnes} · vous ${s.scores[0]} – ${s.scores[1]} eux`,
+    enregistree: s => `Klaverjas enregistré : donne ${s.manche}/${s.donnes}, vous <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> eux.`,
+    reprendre: () => kvStart({ resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Pour couper', cle: 'kvEcole', choix: [['ams', 'Amsterdam : libre si le partenaire est maître'], ['rot', 'Rotterdam : on coupe toujours']], defaut: 'ams' },
+            { titre: 'L\'atout', cle: 'kvChoix', choix: [['utrecht', 'Le premier doit choisir'], ['vrij', 'Choisir ou passer'], ['hasard', 'Tiré au hasard']], defaut: 'utrecht' },
+            { titre: 'Partie en', cle: 'kvDonnes', choix: [[4, '4 donnes'], [8, '8 donnes'], [16, '16 donnes']], defaut: 16 },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `32 cartes, 8 chacun ; à l'atout, le Valet vaut 20 et le 9 vaut 14. ${o.kvChoix === 'utrecht' ? 'Le joueur à gauche du donneur doit choisir l\'atout' : o.kvChoix === 'vrij' ? 'Chacun choisit l\'atout ou passe ; si tous passent, le premier doit choisir' : 'Une couleur est tirée : on la joue ou on passe ; si tous passent, le premier en choisit une autre'}. ` +
+            `Le « roem » : des suites dans le pli (20 ou 50), Roi et Dame d'atout (20). Partie en ${o.kvDonnes} donnes.` +
+            (() => { const s = kvStats(); return s.donnes ? `<br><b>Tes résultats</b> : ${s.gagnees} donnes gagnées sur ${s.donnes}${s.parties ? ` ; ${s.partiesGagnees} parties sur ${s.parties}` : ''}` : ''; })(),
+    }],
+    lancer: o => kvStart({ ecole: o.kvEcole, choix: o.kvChoix, donnes: o.kvDonnes }),
+    regles: o => avecTemp(KV, { ecole: o.kvEcole, choix: o.kvChoix, donnes: o.kvDonnes }, kvRulesHTML),
+    test: T => kvStart({ ecole: T.ecole, choix: T.choix, donnes: T.donnes }),
 });
 // =====================================================================
 // DAME DE PIQUE (Hearts) : 4 joueurs, chacun pour soi ; 52 cartes, 13 chacun, pas d'atout. Il faut éviter de prendre des points :
