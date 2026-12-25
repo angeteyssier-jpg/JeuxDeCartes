@@ -2866,6 +2866,33 @@
     .grres td, .grres th { text-align: center; padding: 3px 4px; } .grres td:first-child, .grres th:first-child { text-align: left; } .grres tr.tot td { font-weight: 800; border-top: 2px solid #0b5d2b; }
     .grexp { font-size: 13px; } .grcartes { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; } .grcartes div { width: 58px; text-align: center; font-size: 11px; } .grcartes svg { width: 58px; display: block; }
     #overlay2 .tirc.img .grtir { width: 38px; height: 55px; } #overlay2 .tirc.img .grtir svg { width: 100%; height: 100%; }
+    /* ===================== QUI A VOLÉ LA PARTITION ? ===================== */
+    #partition { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --vw: 48px; --vh: 69.600px; }
+    #partition[hidden] { display: none; }
+    @media (min-height: 740px) { #partition { --vw: 58px; --vh: 84px; } } @media (min-width: 700px) and (min-height: 700px) { #partition { --vw: 62px; --vh: 90px; } }
+    #partition .vplarge { width: auto; padding: 0 9px; } @media (max-width: 640px) { #partition .vplarge span { display: none; } } @media (max-width: 480px) { #partition header .title { display: none; } }
+    #vp-joueurs { display: flex; gap: 4px; padding: 4px 6px 3px; justify-content: center; flex-shrink: 0; }
+    .vpj { flex: 1 1 0; max-width: 130px; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; height: 22px; border-radius: 11px; background: rgba(0,0,0,.28); font-size: 11.500px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+    .vpj i { width: 11px; height: 11px; border-radius: 50%; border: 1.500px solid #fff; flex-shrink: 0; } .vpj.turn { background: #ffd54f; color: #222; } .vpj.out { opacity: .5; text-decoration: line-through; }
+    #vp-plan { flex: 1; min-height: 0; position: relative; padding: 0 4px; } #vp-board { width: 100%; height: 100%; } #vp-board > svg { display: block; width: 100%; height: 100%; }
+    .vpz { cursor: pointer; } .vpg { transition: transform .13s linear; }
+    .vpdest { animation: vpdest 1.200s ease-in-out infinite alternate; } @keyframes vpdest { from { opacity: .7; } to { opacity: 1; } }
+    #vp-hyp { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94%, 340px); background: #fffdf5; color: #222; border-radius: 14px; border: 3px solid #ffd54f; box-shadow: 0 8px 26px rgba(0,0,0,.6); padding: 8px 10px; text-align: center; box-sizing: border-box; font-size: 13.500px; }
+    #vp-hyp[hidden] { display: none; } #vp-hyp .vpt { font-weight: 700; margin-bottom: 6px; } #vp-hyp .vpc { display: flex; justify-content: center; gap: 8px; } #vp-hyp .vpc svg { width: 66px; height: 95.700px; display: block; }
+    #vp-hyp .vpr { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 7px; min-height: 25px; } .vpr span { border-radius: 9px; padding: 3px 8px; background: #ececec; font-size: 12.500px; font-weight: 600; } .vpr .oui { background: #2e8b47; color: #fff; } .vpr .att { background: #ffe9a8; } .vpr .rien { background: #8a1f3d; color: #fff; }
+    #vp-info { display: flex; align-items: center; gap: 8px; padding: 3px 8px; height: 58px; flex-shrink: 0; box-sizing: border-box; } #vp-des { display: flex; gap: 4px; width: 68px; flex-shrink: 0; } #vp-des svg { width: 32px; height: 32px; } #vp-des.vide svg { opacity: .25; }
+    #vp-msg { flex: 1; font-size: 13.500px; line-height: 1.280; max-height: 54px; overflow-y: auto; } #vp-msg.err { color: #ffe082; }
+    #vp-acts { display: flex; justify-content: center; gap: 6px; padding: 2px 6px; flex-shrink: 0; height: 44px; align-items: center; } #vp-acts .act { padding: 4px 9px; font-size: 13px; line-height: 1.150; min-height: 38px; white-space: nowrap; } #vp-acts .act small { display: block; font-size: 10.500px; font-weight: 400; opacity: .85; } #vp-acts .act.ac { background: #8a1f3d; color: #fff; }
+    #vp-hand { display: flex; justify-content: center; gap: 4px; padding: 12px 6px calc(6px + env(safe-area-inset-bottom)); flex-shrink: 0; } .vpk { width: var(--vw); height: var(--vh); border-radius: 6px; transition: transform .12s; } .vpk svg { width: 100%; height: 100%; display: block; } .vpk.mont { cursor: pointer; box-shadow: 0 0 0 3px #4fc3f7; } .vpk.sel { transform: translateY(-9px); box-shadow: 0 0 0 3px #ffd54f; } .vpk.no { filter: brightness(.55); }
+    /* le choix d'une hypothèse, l'accusation */
+    .vpgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 4px 0 8px; } .vpgrid.neuf { grid-template-columns: repeat(5, 1fr); } @media (max-width: 480px) { .vpgrid { grid-template-columns: repeat(6, 1fr); gap: 4px; } }
+    .vpgrid button { position: relative; border: 0; padding: 0; background: none; border-radius: 6px; cursor: pointer; } .vpgrid svg { width: 100%; display: block; } .vpgrid button.sel { box-shadow: 0 0 0 4px #ffb300; } .vpgrid button.ex svg { opacity: .38; } .vpgrid button.ex::after { content: '✗'; position: absolute; right: 2px; top: -3px; color: #c62828; font-weight: 900; font-size: 19px; } .vpgrid button.ouic::after { content: '✓'; position: absolute; right: 2px; top: -3px; color: #2e8b47; font-weight: 900; font-size: 19px; }
+    .vpsec { font-weight: 700; color: #0b5d2b; font-size: 14px; }
+    /* le carnet */
+    .vpcar { border-collapse: collapse; width: 100%; font-size: 13.500px; } .vpcar th { font-size: 11px; padding: 2px 1px; text-align: center; position: sticky; top: 0; background: #fff; } .vpcar td { border: 1px solid #d9d2bd; height: 27px; text-align: center; padding: 0; } .vpcar td:first-child { text-align: left; padding: 0 5px; font-weight: 600; white-space: nowrap; width: 38%; } .vpcar tr.vph td { background: #0b5d2b; color: #fff; font-weight: 700; height: 21px; border: 0; }
+    .vpcar td[data-vpn] { cursor: pointer; font-weight: 800; font-size: 16px; } .vpcar .x { color: #b9b1a0; } .vpcar .v { color: #1f7a3a; background: #e3f5e7; } .vpcar .q { color: #c77700; } .vpcar .sur { box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); } .vpcar tr.ex td:first-child { color: #a59d8c; text-decoration: line-through; font-weight: 400; } .vpcar tr.sol td:first-child { background: #ffe082; }
+    .vphist { font-size: 13.500px; border-bottom: 1px solid #e2dcc9; padding: 5px 0; line-height: 1.350; } .vphist .n { color: #888; font-size: 11.500px; } .vpres { display: flex; justify-content: center; gap: 8px; margin: 8px 0; } .vpres svg { width: 82px; display: block; }
+    #overlay2 .tirc.img .vptir { width: 60px; height: 34px; display: flex; gap: 3px; align-items: center; justify-content: center; } #overlay2 .tirc.img .vptir svg { width: 27px; height: 27px; }
     /* ===================== SCOPA ===================== */
     #scopa { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 64px; --ch: 93px; }
     @media (min-width: 700px) and (min-height: 600px) { #scopa { --cw: 84px; --ch: 122px; } }
@@ -3926,6 +3953,22 @@
     <div id="gr-acts"></div>
     <div id="gr-hand"></div>
 </div>
+<div id="partition" hidden>
+    <header>
+        <button class="top-btn" id="vp-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Qui a volé la partition ?</span>
+        <span style="flex:1"></span>
+        <button class="top-btn vplarge" id="vp-carnet" title="Mon carnet d'enquête">📓 <span>Carnet</span></button>
+        <button class="top-btn vplarge" id="vp-hist" title="Toutes les hypothèses">💬 <span>Hypothèses</span></button>
+        <button class="top-btn" id="vp-hint" title="Indice">💡</button>
+        <button class="top-btn" id="vp-rules" title="Règles">?</button>
+    </header>
+    <div id="vp-joueurs"></div>
+    <div id="vp-plan"><div id="vp-board"></div><div id="vp-hyp" hidden></div></div>
+    <div id="vp-info"><div id="vp-des"></div><div id="vp-msg"></div></div>
+    <div id="vp-acts"></div>
+    <div id="vp-hand"></div>
+</div>
 <div id="scopa" hidden>
     <header>
         <button class="top-btn" id="scopa-menu" title="Menu : feuille de marque, statistiques, cartes, écran de départ">☰</button>
@@ -4047,7 +4090,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.32';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.33';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -4118,7 +4161,7 @@ const RNAME = { A: 'As', '10': '10', R: 'Roi', D: 'Dame', V: 'Valet', '9': '9', 
 // Les jeux apparaissent sur l'écran de départ dans l'ordre de src/ordre.txt.
 // =====================================================================
 // les familles : [nom court, titre, nom sur la pastille, mots pour la recherche]
-const FAMILLES = [['plis', 'Jeux de plis', 'Plis', 'levées atout'], ['bluff', 'Mises et bluff', 'Bluff', 'bluff mises enchères relance pari'], ['casino', 'Contre la banque', 'Casino', 'casino banque vingt-et-un 21 jetons'], ['defausse', 'Combinaisons et défausse', 'Défausse', 'combinaisons suites rami'],
+const FAMILLES = [['plis', 'Jeux de plis', 'Plis', 'levées atout'], ['bluff', 'Mises et bluff', 'Bluff', 'bluff mises enchères relance pari'], ['casino', 'Contre la banque', 'Casino', 'casino banque vingt-et-un 21 jetons'], ['defausse', 'Combinaisons et défausse', 'Défausse', 'combinaisons suites rami'], ['societe', 'Jeux de société', 'Société', 'société plateau dés famille enquête course'],
                   ['peche', 'Ramasser sur la table', 'Pêche', 'pêche ramasser'], ['attaque', 'Attaquer et se défendre', 'Attaque', 'attaque défense battre dourak durak idiot'], ['duel', 'À deux', 'À deux', 'deux joueurs'], ['reussite', 'Réussites, seul', 'Réussites', 'patience solitaire seul']];
 const JEUX = {};
 function declareJeu(d) { JEUX[d.id] = d; }
@@ -38965,7 +39008,7 @@ declareJeu({
     id: 'nainjaune',
     pays: 'France, Lorraine',
     nom: 'Nain jaune',
-    famille: 'defausse',
+    famille: 'societe',
     sous: '3 à 8 joueurs, jetons',
     desc: 'Le grand classique des familles, avec son plateau à cinq cases : pose tes cartes à la suite, ramasse les jetons des « belles cartes » (« Dame qui prend ! »), et vide ta main avant les autres.',
     origine: `Né vers 1760 en Lorraine, sous le nom de « jeu du Nain » : il viendrait de Nicolas Ferry, dit « Bébé », le nain de Stanislas, duc de Lorraine et ancien roi de Pologne ; et aussi d'un conte de Madame d'Aulnoy, « Le Nain jaune » (1698). Les règles d'aujourd'hui datent de 1789, quand on l'appelait aussi « Lindor ». Règles croisées de Wikipédia, de regles-du-jeu.net et des notices des éditeurs Jumbo et Djeco.`,
@@ -39635,7 +39678,7 @@ declareJeu({
     id: 'grandroute',
     pays: 'France',
     nom: 'La Grand-Route',
-    famille: 'defausse',
+    famille: 'societe',
     sous: '2 à 4 joueurs, course de 1000 km',
     desc: 'Une course de 1000 km avec ses propres cartes : roule de village en montagne, envoie des pannes et des feux rouges aux autres, et garde tes protections pour le « coup fourré ».',
     origine: `Une course aux étapes, dans l'esprit des jeux de route familiaux : le premier connu, « Touring », est américain et date de 1906 ; le genre est devenu un grand classique des vacances en France dans les années 1950. Cartes, dessins et noms de ce jeu-ci : originaux, faits pour ce programme.`,
@@ -39660,6 +39703,747 @@ declareJeu({
     lancer: o => grStart({ nb: o.grNb, dist: o.grDist, cible: o.grCible, primes: o.grPrimes }),
     regles: o => avecTemp(GR, { n: o.grNb === 'eq' ? 4 : +o.grNb, eq: o.grNb === 'eq', dist: o.grDist, cible: o.grCible, primes: o.grPrimes }, grRulesHTML),
     test: T => grStart({ nb: T.nb, dist: T.dist, cible: T.cible, primes: T.primes }),
+});
+// =====================================================================
+// QUI A VOLÉ LA PARTITION ? : les 21 cartes et leurs dessins (personnages, cachettes, lieux et dessins originaux, en SVG 100 × 145)
+// =====================================================================
+// t : 'qui' un choriste, 'quoi' la cachette, 'ou' le lieu
+const VP_CARTES = [
+    { id: 'q0', t: 'qui', nom: 'Colette Trille', court: 'Colette', role: 'Soprano', col: '#d6457f' }, { id: 'q1', t: 'qui', nom: 'Agathe Bémol', court: 'Agathe', role: 'Alto', col: '#7a4bb5' },
+    { id: 'q2', t: 'qui', nom: 'Florent Contre-Ut', court: 'Florent', role: 'Ténor', col: '#2f7fd1' }, { id: 'q3', t: 'qui', nom: 'Barnabé Bourdon', court: 'Barnabé', role: 'Basse', col: '#2e8b47' },
+    { id: 'q4', t: 'qui', nom: 'Odette Clavier', court: 'Odette', role: 'Pianiste', col: '#35424f' }, { id: 'q5', t: 'qui', nom: 'Prosper Soufflet', court: 'Prosper', role: 'Tourne-pages', col: '#e07b1f' },
+    { id: 'c0', t: 'quoi', nom: 'L\'étui à violon', court: 'Étui' }, { id: 'c1', t: 'quoi', nom: 'Le parapluie', court: 'Parapluie' }, { id: 'c2', t: 'quoi', nom: 'L\'accordéon', court: 'Accordéon' },
+    { id: 'c3', t: 'quoi', nom: 'Le panier', court: 'Panier' }, { id: 'c4', t: 'quoi', nom: 'Le chapeau', court: 'Chapeau' }, { id: 'c5', t: 'quoi', nom: 'La grosse caisse', court: 'Caisse' },
+    { id: 'l0', t: 'ou', nom: 'La scène', court: 'Scène' }, { id: 'l1', t: 'ou', nom: 'Les coulisses', court: 'Coulisses' }, { id: 'l2', t: 'ou', nom: 'La loge', court: 'Loge' },
+    { id: 'l3', t: 'ou', nom: 'La tribune', court: 'Tribune' }, { id: 'l4', t: 'ou', nom: 'La sacristie', court: 'Sacristie' }, { id: 'l5', t: 'ou', nom: 'Le clocher', court: 'Clocher' },
+    { id: 'l6', t: 'ou', nom: 'Les archives', court: 'Archives' }, { id: 'l7', t: 'ou', nom: 'Le vestiaire', court: 'Vestiaire' }, { id: 'l8', t: 'ou', nom: 'La buvette', court: 'Buvette' },
+];
+const VP_C = Object.fromEntries(VP_CARTES.map(c => [c.id, c]));
+const VP_COUL = { qui: '#8a1f3d', quoi: '#9a6300', ou: '#1f5f6b' };
+const VP_SIGNE = { qui: 'Qui ?', quoi: 'Dans quoi ?', ou: 'Où ?' };
+const vpN = (x, y, s, c = '#222') => `<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><ellipse cx="0" cy="0" rx="5" ry="3.800" transform="rotate(-20)"/><path d="M3.500-1V-20l9 4v5l-7-3V0z"/></g>`;
+const vpFeuille = (x, y, r = 0, s = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><rect x="-11" y="-15" width="22" height="30" fill="#fffdf3" stroke="#222" stroke-width="1.600"/><path d="M-8-9H8M-8-5H8M-8 3H8M-8 7H8" stroke="#8d8d8d" stroke-width=".9"/><circle cx="-4" cy="-6" r="1.700"/><circle cx="3" cy="-8" r="1.700"/><circle cx="-2" cy="6" r="1.700"/><circle cx="5" cy="4" r="1.700"/></g>`;
+
+// --- Les choristes : un buste, une tête, et ce qui les distingue ---
+const VP_PEAU = ['#f7d3b0', '#c98f64', '#f3c9a5', '#8f5a3a', '#f9dcc0', '#f1c49c'];
+function vpBuste(i, derriere, devant, bouche = 'o') {
+    const c = VP_CARTES[i].col, p = VP_PEAU[i], n = '#1d1d1d';
+    return `${derriere}<path d="M14 120c0-20 12-29 36-29s36 9 36 29z" fill="${c}" stroke="${n}" stroke-width="2.400"/><path d="M43 82h14v11q-7 6-14 0z" fill="${p}" stroke="${n}" stroke-width="1.800"/><ellipse cx="50" cy="66" rx="18" ry="20" fill="${p}" stroke="${n}" stroke-width="2.400"/>` +
+        `<circle cx="43" cy="63" r="2.300"/><circle cx="57" cy="63" r="2.300"/>${bouche === 'o' ? `<ellipse cx="50" cy="76" rx="4.500" ry="5.500" fill="#7c1f2b" stroke="${n}" stroke-width="1.400"/><path d="M46.500 79q3.500 3 7 0" fill="#e58b8b"/>` : `<path d="M43 75q7 6 14 0" stroke="${n}" stroke-width="2.200" fill="none" stroke-linecap="round"/>`}${devant}`;
+}
+const VP_ART = {
+    q0: vpBuste(0, '<path d="M27 70c-6-30 10-38 23-38s29 8 23 38c6 8 2 18-6 18H33c-8 0-12-10-6-18z" fill="#e8b23a" stroke="#1d1d1d" stroke-width="2.200"/>', '<path d="M32 60c0-14 10-18 20-17 9 1 15 6 16 17-10-2-16-6-19-11-3 6-9 10-17 11z" fill="#e8b23a" stroke="#1d1d1d" stroke-width="1.800"/><path d="M38 97q12 9 24 0" stroke="#fff" stroke-width="3.500" stroke-dasharray=".1 4.500" stroke-linecap="round" fill="none"/>' + vpN(82, 52, .8, '#d6457f')),
+    q1: vpBuste(1, '<circle cx="50" cy="38" r="11" fill="#2b1b14" stroke="#1d1d1d" stroke-width="2"/>', '<path d="M32 62c-1-15 7-21 18-21s19 6 18 21c-4-8-9-12-18-12s-14 4-18 12z" fill="#2b1b14" stroke="#1d1d1d" stroke-width="1.800"/><g fill="none" stroke="#1d1d1d" stroke-width="2"><circle cx="43" cy="63" r="6"/><circle cx="57" cy="63" r="6"/><path d="M49 63h2"/></g><path d="M34 94l16 14 16-14" fill="none" stroke="#e5d6f7" stroke-width="5"/>'),
+    q2: vpBuste(2, '', '<path d="M31 60c-2-17 8-23 22-22 10 1 17 7 15 22-3-6-6-9-9-9-9 1-17-1-21-5-2 5-4 9-7 14z" fill="#8a3b12" stroke="#1d1d1d" stroke-width="1.800"/><path d="M50 71c-4-3-9-2-12 1 4 2 9 2 12 0 3 2 8 2 12 0-3-3-8-4-12-1z" fill="#8a3b12"/><path d="M42 95l-9-5v12zM58 95l9-5v12zM45 92h10v7H45z" fill="#f4b400" stroke="#1d1d1d" stroke-width="1.600"/>' + vpN(82, 50, .8, '#2f7fd1')),
+    q3: vpBuste(3, '', '<path d="M31.500 58c0-9 8-14 18.500-14s18.500 5 18.500 14c-3-4-5-6-8-6H39.500c-3 0-5 2-8 6z" fill="#4a4a4a" stroke="#1d1d1d" stroke-width="1.600"/><path d="M31.500 68c0 18 8 27 18.500 27s18.500-9 18.500-27c-3 3-6 5-9 5-3-2-6-2-9.500-1-3.500-1-6.500-1-9.500 1-3 0-6-2-9-5z" fill="#5a5a5a" stroke="#1d1d1d" stroke-width="1.800"/><ellipse cx="50" cy="78" rx="5" ry="5.500" fill="#7c1f2b" stroke="#1d1d1d" stroke-width="1.400"/>' + vpN(16, 58, .8, '#2e8b47')),
+    q4: vpBuste(4, '<path d="M29 86c-5-34 3-50 21-50s26 16 21 50z" fill="#b9bec4" stroke="#1d1d1d" stroke-width="2.200"/>', '<path d="M32 58c1-11 8-15 18-15s17 4 18 15q-18-9-36 0z" fill="#b9bec4" stroke="#1d1d1d" stroke-width="1.600"/><circle cx="32" cy="74" r="2.500" fill="#ffd54f"/><circle cx="68" cy="74" r="2.500" fill="#ffd54f"/><path d="M24 104h52v14H24z" fill="#fff" stroke="#1d1d1d" stroke-width="1.800"/><path d="M33 104v14M41 104v14M50 104v14M59 104v14M67 104v14" stroke="#1d1d1d" stroke-width="1.300"/><path d="M31 104h4v8h-4zM39 104h4v8h-4zM57 104h4v8h-4zM65 104h4v8h-4z" fill="#1d1d1d"/>', 's'),
+    q5: vpBuste(5, '', '<path d="M31 57c0-15 9-19 19-19s19 4 19 19z" fill="#a8551a" stroke="#1d1d1d" stroke-width="1.800"/><path d="M29 57h43c5 0 8 3 9 5H50z" fill="#8a4212" stroke="#1d1d1d" stroke-width="1.800"/><g fill="#c4703a"><circle cx="39" cy="71" r="1.200"/><circle cx="43" cy="72" r="1.200"/><circle cx="58" cy="71" r="1.200"/><circle cx="62" cy="72" r="1.200"/></g>' + vpFeuille(76, 102, 12, .8), 's'),
+    c0: '<g transform="rotate(-24 50 74)"><path d="M41 32h18c4 0 5 4 5 9v14c10 6 13 14 9 22 6 9 5 26-6 31-9 4-25 4-34 0-11-5-12-22-6-31-4-8-1-16 9-22V41c0-5 1-9 5-9z" fill="#5a3217" stroke="#1d1d1d" stroke-width="2.600"/><path d="M42 38h16v19c8 5 11 11 7 19 6 8 4 22-4 26-6 3-16 3-22 0-8-4-10-18-4-26-4-8-1-14 7-19z" fill="none" stroke="#c99a5b" stroke-width="1.600"/><path d="M75 66q9 6 1 14" stroke="#1d1d1d" stroke-width="3.600" fill="none"/><path d="M33 76h7M61 76h6" stroke="#ffd54f" stroke-width="3.500"/></g>' + vpFeuille(76, 46, 20, .75),
+    c1: '<path d="M50 34v66q0 10-9 10t-9-9" fill="none" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/><path d="M12 74c2-24 18-38 38-38s36 14 38 38q-7-8-13 0-6-8-12.500 0-6-8-12.500 0-6-8-12.500 0-6-8-12.500 0-7-8-13 0z" fill="#c4322f" stroke="#1d1d1d" stroke-width="2.400" stroke-linejoin="round"/><path d="M25 74q3-26 25-38M75 74q-3-26-25-38M50 74V36" stroke="#7d1816" stroke-width="1.600" fill="none"/>' + vpFeuille(68, 92, 14, .75),
+    c2: '<path d="M34 46h32v56H34z" fill="#fff3d6"/><path d="M34 46l5 4 5-4 6 4 5-4 6 4 5-4v56l-5-4-6 4-5-4-6 4-5-4-5 4z" fill="#d94a3a" stroke="#1d1d1d" stroke-width="1.800"/><path d="M39 50v48M44 46v56M50 50v48M55 46v56M61 50v48" stroke="#7d1816" stroke-width="1.400"/><rect x="12" y="42" width="23" height="64" rx="5" fill="#23303c" stroke="#1d1d1d" stroke-width="2.400"/><rect x="66" y="42" width="23" height="64" rx="5" fill="#23303c" stroke="#1d1d1d" stroke-width="2.400"/>' + [0, 1, 2, 3, 4, 5].map(i => [0, 1, 2].map(j => `<circle cx="${70.5 + j * 6.5}" cy="${52 + i * 8.7 + (j % 2) * 2}" r="2.400" fill="${(i + j) % 3 ? '#fff' : '#ffd54f'}"/>`).join('')).join('') + '<path d="M17 52h13M17 60h13M17 68h13" stroke="#ffd54f" stroke-width="2.500"/><circle cx="23.500" cy="88" r="7" fill="none" stroke="#ffd54f" stroke-width="2.500"/>',
+    c3: '<path d="M22 74q2-36 28-36t28 36" fill="none" stroke="#8a5a2b" stroke-width="5"/>' + vpFeuille(62, 62, 14, .9) + '<path d="M18 74h36q6-12 18-4l10 4z" fill="#f4f4f4" stroke="#1d1d1d" stroke-width="1.600"/><path d="M26 74v-3M34 74v-3M42 74v-3" stroke="#d94a3a" stroke-width="3"/><path d="M14 74h72l-7 34H21z" fill="#c58a45" stroke="#1d1d1d" stroke-width="2.400" stroke-linejoin="round"/><path d="M17 83h66M19 91h62M20 99h60M28 74l4 34M40 74l2 34M50 74v34M60 74l-2 34M72 74l-4 34" stroke="#8a5a2b" stroke-width="1.800"/>',
+    c4: vpFeuille(66, 50, 16, .9) + '<ellipse cx="50" cy="98" rx="40" ry="10" fill="#23303c" stroke="#1d1d1d" stroke-width="2.400"/><path d="M27 97c1-14-3-30-3-40q26-9 52 0c0 10-4 26-3 40-12 6-34 6-46 0z" fill="#2f3e4d" stroke="#1d1d1d" stroke-width="2.400"/><path d="M27 86q23 8 46 0v10q-23 8-46 0z" fill="#8a1f3d"/><ellipse cx="50" cy="57" rx="26" ry="6" fill="#18222b" stroke="#1d1d1d" stroke-width="1.600"/>',
+    c5: '<path d="M22 102l-8 12M78 102l8 12" stroke="#7f8c97" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="76" r="34" fill="#c4322f" stroke="#1d1d1d" stroke-width="2.400"/><circle cx="50" cy="76" r="27" fill="#fbf4e0" stroke="#1d1d1d" stroke-width="2"/>' + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<rect x="48" y="41" width="4" height="9" rx="1.500" fill="#ffd54f" stroke="#1d1d1d" transform="rotate(${a} 50 76)"/>`).join('') + vpN(46, 84, 1.300, '#8a1f3d') + '<path d="M66 50L88 32" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><circle cx="66" cy="51" r="6.500" fill="#fff" stroke="#1d1d1d" stroke-width="1.800"/>',
+};
+// --- Les lieux : un petit décor plein cadre ---
+const vpDecor = (fond, d) => `<svg x="0" y="26" width="100" height="94" viewBox="0 26 100 94"><rect x="0" y="26" width="100" height="94" fill="${fond}"/>${d}</svg>`;
+Object.assign(VP_ART, {
+    l0: vpDecor('#3b1d2a', '<path d="M0 98h100v22H0z" fill="#b9793f"/><path d="M0 106h100M0 113h100M22 98l-8 22M50 98v22M78 98l8 22" stroke="#8a5628" stroke-width="1.200"/><path d="M50 26L22 98h56z" fill="#ffe9a8" opacity=".35"/><path d="M0 26h26q-2 44-14 72H0zM100 26H74q2 44 14 72h12z" fill="#b3202c"/><path d="M8 26q0 40-5 72M17 26q0 40-9 72M92 26q0 40 5 72M83 26q0 40 9 72" stroke="#7d1220" stroke-width="2" fill="none"/><path d="M0 26h100v8q-12 8-25 0-12 8-25 0-12 8-25 0-12 8-25 0z" fill="#d43a45"/><path d="M50 78v26M42 106l8-6 8 6" stroke="#222" stroke-width="2.600" fill="none"/><path d="M36 64l28 0 4 14H32z" fill="#23303c" stroke="#111" stroke-width="1.600"/>' + vpFeuille(50, 68, 0, .55)),
+    l1: vpDecor('#2b3440', '<path d="M0 104h100v16H0z" fill="#6b4a2b"/><path d="M12 26v78M24 26v78M36 26v52" stroke="#c9b48a" stroke-width="2"/><path d="M36 78l-4 8h8z" fill="#7f8c97"/><rect x="54" y="42" width="38" height="62" fill="#e3cfa0" stroke="#111" stroke-width="2"/><path d="M54 42l38 62M92 42l-38 62M54 73h38" stroke="#9a7a44" stroke-width="3"/><rect x="8" y="84" width="36" height="22" fill="#9a6a38" stroke="#111" stroke-width="2"/><path d="M8 92h36" stroke="#111" stroke-width="1.500"/><rect x="22" y="89" width="8" height="7" fill="#ffd54f" stroke="#111"/>'),
+    l2: vpDecor('#f3d9d0', '<path d="M0 102h100v18H0z" fill="#a9744f"/><rect x="24" y="34" width="52" height="44" rx="4" fill="#cfeaf5" stroke="#8a5a2b" stroke-width="5"/><path d="M34 70l22-30M44 72l18-26" stroke="#fff" stroke-width="3"/>' + [0, 1, 2, 3, 4].map(i => `<circle cx="${28 + i * 11}" cy="32" r="3.600" fill="#ffe27a" stroke="#c98a00"/>`).join('') + '<path d="M14 82h72v7H14z" fill="#8a5a2b" stroke="#111" stroke-width="1.600"/><path d="M20 89v24M80 89v24" stroke="#8a5a2b" stroke-width="5"/><rect x="28" y="73" width="7" height="9" fill="#d6457f" stroke="#111"/><path d="M60 82q0-10 5-10t5 10z" fill="#7a4bb5" stroke="#111"/><ellipse cx="50" cy="101" rx="13" ry="4" fill="#b3202c" stroke="#111"/><path d="M42 104v12M58 104v12" stroke="#111" stroke-width="2.500"/>'),
+    l3: vpDecor('#e9dcc0', '<path d="M20 98V52l9-10 9 10v46zM62 98V52l9-10 9 10v46zM36 98V44l14-14 14 14v54z" fill="#8a5a2b" stroke="#4e2f12" stroke-width="2"/>' + [[24, 56], [29, 52], [34, 56], [41, 48], [46, 42], [50, 39], [54, 42], [59, 48], [66, 56], [71, 52], [76, 56]].map(([x, y]) => `<path d="M${x - 1.900} ${y}h3.800v36l-1.900 5-1.900-5z" fill="#d9dee3" stroke="#6d7780" stroke-width=".9"/>`).join('') + '<path d="M0 98h100v22H0z" fill="#6b4423"/>' + [6, 18, 30, 42, 54, 66, 78, 90].map(x => `<path d="M${x} 101h5l-1 6 1 8h-5l1-8z" fill="#c9995a"/>`).join('') + '<path d="M0 97h100v4H0zM0 115h100v5H0z" fill="#8a5a2b"/>'),
+    l4: vpDecor('#d8d3c8', '<path d="M0 100h100v20H0z" fill="#8d8578"/><path d="M36 74V52q0-18 14-22 14 4 14 22v22z" fill="#5aa7d6" stroke="#5b5346" stroke-width="3"/><path d="M50 31v43M36 54h28" stroke="#5b5346" stroke-width="2"/><path d="M37 54h12V38q-10 4-12 16z" fill="#e8543f"/><path d="M51 56h12v17H51z" fill="#ffd54f"/><rect x="10" y="80" width="80" height="26" fill="#8a5a2b" stroke="#3f2610" stroke-width="2"/><path d="M50 80v26M10 93h80" stroke="#3f2610" stroke-width="1.600"/><path d="M28 80V66M72 80V66" stroke="#fff7dc" stroke-width="5"/><path d="M28 66q-4-5 0-10 4 5 0 10zM72 66q-4-5 0-10 4 5 0 10z" fill="#ff9d2e"/><circle cx="44" cy="87" r="1.800" fill="#ffd54f"/><circle cx="56" cy="87" r="1.800" fill="#ffd54f"/>'),
+    l5: vpDecor('#1e3a6b', '<circle cx="82" cy="40" r="8" fill="#fff3c4"/><g fill="#fff"><circle cx="12" cy="40" r="1"/><circle cx="22" cy="58" r="1"/><circle cx="88" cy="66" r="1"/><circle cx="10" cy="76" r="1"/></g><path d="M26 58h48v62H26z" fill="#cdbb95" stroke="#4e4430" stroke-width="2.200"/><path d="M20 58l30-32 30 32z" fill="#5b6b7a" stroke="#26323d" stroke-width="2.200"/><path d="M35 106V80q0-14 15-14t15 14v26z" fill="#2a2418"/><path d="M50 72c8 0 9 8 10 16l4 8H36l4-8c1-8 2-16 10-16z" fill="#e0a92e" stroke="#7a5600" stroke-width="2"/><circle cx="50" cy="99" r="3.600" fill="#7a5600"/><path d="M50 102v18" stroke="#e8dcc0" stroke-width="2"/>'),
+    l6: vpDecor('#cbb892', '<path d="M0 108h100v12H0z" fill="#7d5a34"/><rect x="8" y="32" width="84" height="76" fill="#7a4a22" stroke="#3f2610" stroke-width="2.400"/>' + [0, 1, 2].map(r => `<rect x="13" y="${37 + r * 24}" width="74" height="19" fill="#3f2610"/>` + ['#c4322f', '#2f7fd1', '#e0a92e', '#2e8b47', '#7a4bb5', '#f0e6cf', '#d6457f', '#35424f', '#e07b1f'].map((c, i) => `<rect x="${15 + ((i * 7.800 + r * 23) % 70)}" y="${39 + r * 24 + (i % 3)}" width="6.500" height="${17 - (i % 3)}" fill="${c}" stroke="#1d1d1d" stroke-width=".8"/>`).join('')).join('') + '<path d="M66 116L74 30M80 116L82 30M68 98h13M70 80h12M72 62h10M73 46h9" stroke="#e8c98a" stroke-width="3"/>'),
+    l7: vpDecor('#dfe7d6', '<path d="M0 104h100v16H0z" fill="#93795a"/><path d="M10 44h80" stroke="#6b4423" stroke-width="5"/>' + [[20, '#8a1f3d'], [40, '#1f5f6b'], [62, '#e0a92e']].map(([x, c]) => `<path d="M${x} 44v5" stroke="#444" stroke-width="2.500"/><path d="M${x} 48l12 6-3 10-3-2v28H${x - 6}V62l-3 2-3-10z" fill="${c}" stroke="#1d1d1d" stroke-width="1.800" stroke-linejoin="round"/><path d="M${x} 50v40" stroke="#1d1d1d" stroke-width="1"/>`).join('') + '<path d="M82 44q6 24 2 44" stroke="#c4322f" stroke-width="6" fill="none"/><path d="M8 104h64" stroke="#6b4423" stroke-width="4"/><path d="M14 102q0-8 6-8l3 4 7 4zM36 102q0-8 6-8l3 4 7 4z" fill="#1d1d1d"/>'),
+    l8: vpDecor('#ffe3b8', '<path d="M0 110h100v10H0z" fill="#9a6a38"/><path d="M8 34h84l6 18H2z" fill="#fff" stroke="#1d1d1d" stroke-width="1.800"/><path d="M8 34h14l-3 18H2zM36 34h14v18H34zM64 34h14l3 18H66z" fill="#d43a45"/><path d="M10 52v30M90 52v30" stroke="#6b4423" stroke-width="4"/><path d="M4 80h92v30H4z" fill="#b9793f" stroke="#1d1d1d" stroke-width="2.200"/><path d="M27 80v30M50 80v30M73 80v30" stroke="#8a5628" stroke-width="1.600"/><path d="M20 64h12v12a6 4 0 0 1-12 0z" fill="#fff" stroke="#1d1d1d" stroke-width="1.800"/><path d="M32 67q6 0 0 7M23 60q-2-3 1-5M29 60q-2-3 1-5" stroke="#1d1d1d" stroke-width="1.800" fill="none"/><path d="M46 78V66l3-6v-5h5v5l3 6v12z" fill="#2e8b47" stroke="#1d1d1d" stroke-width="1.800"/><path d="M66 78q0-13 10-13t10 13z" fill="#c98a3a" stroke="#1d1d1d" stroke-width="1.800"/><path d="M71 71l2 3M77 69l1 4" stroke="#8a5628" stroke-width="1.600"/>'),
+});
+function vpArt(id) {
+    const c = VP_C[id], col = c.t === 'qui' ? c.col : VP_COUL[c.t], L = c.nom.length;
+    return `<svg viewBox="0 0 100 145"><rect width="100" height="145" rx="9" fill="${{ qui: '#fdf3ee', quoi: '#fff6df', ou: '#fff' }[c.t]}"/>${VP_ART[id]}` +
+        `<path d="M0 26V9a9 9 0 0 1 9-9h82a9 9 0 0 1 9 9v17z" fill="${col}"/><text x="50" y="18.500" text-anchor="middle" font-size="${c.role && c.role.length > 9 ? 12.500 : c.t === 'quoi' ? 13 : 14}" font-weight="700" fill="#fff">${c.t === 'qui' ? c.role : VP_SIGNE[c.t]}</text>` +
+        `<path d="M0 120h100v16a9 9 0 0 1-9 9H9a9 9 0 0 1-9-9z" fill="${col}"/><text x="50" y="137" text-anchor="middle" font-size="${L > 16 ? 10.500 : L > 13 ? 11 : L > 12 ? 11.800 : 13.500}" font-weight="700" fill="#fff">${c.nom}</text><rect x="1" y="1" width="98" height="143" rx="8" fill="none" stroke="${col}" stroke-width="2"/></svg>`;
+}
+// =====================================================================
+// QUI A VOLÉ LA PARTITION ? : le plateau (plan original) : 16 × 17 cases, neuf lieux, des couloirs, des portes, deux passages secrets
+// =====================================================================
+const VP_COLS = 16, VP_LIGS = 17;
+// les lieux : x, y, largeur, hauteur (en cases) ; portes : la case du couloir devant la porte, et le côté du lieu où elle s'ouvre
+const VP_LIEUX = {
+    l5: { x: 0, y: 0, w: 4, h: 4, portes: [[4, 2, 'd'], [1, 4, 'b']], passage: 'l2' },      // le clocher
+    l3: { x: 6, y: 0, w: 4, h: 5, portes: [[5, 3, 'g'], [8, 5, 'b']] },                     // la tribune
+    l4: { x: 12, y: 0, w: 4, h: 5, portes: [[11, 2, 'g'], [13, 5, 'b']], passage: 'l8' },   // la sacristie
+    l6: { x: 0, y: 6, w: 4, h: 4, portes: [[4, 7, 'd'], [2, 10, 'b']] },                    // les archives
+    l0: { x: 6, y: 7, w: 4, h: 5, portes: [[7, 6, 'h'], [5, 9, 'g'], [10, 9, 'd'], [8, 12, 'b']] },   // la scène, au milieu
+    l7: { x: 12, y: 7, w: 4, h: 4, portes: [[11, 8, 'g'], [14, 11, 'b']] },                 // le vestiaire
+    l8: { x: 0, y: 12, w: 4, h: 5, portes: [[2, 11, 'h'], [4, 14, 'd']], passage: 'l4' },   // la buvette
+    l1: { x: 6, y: 14, w: 4, h: 3, portes: [[5, 15, 'g'], [10, 15, 'd']] },                 // les coulisses
+    l2: { x: 12, y: 13, w: 4, h: 4, portes: [[13, 12, 'h'], [11, 15, 'g']], passage: 'l5' },// la loge
+};
+const VP_DEPARTS = [[4, 0], [11, 0], [15, 6], [11, 16], [4, 16], [0, 5]];                   // un départ par choriste
+const vpK = (x, y) => x + ',' + y;
+const vpLieuEn = (x, y) => Object.keys(VP_LIEUX).find(k => { const r = VP_LIEUX[k]; return x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h; });
+const vpCouloir = (x, y) => x >= 0 && y >= 0 && x < VP_COLS && y < VP_LIGS && !vpLieuEn(x, y);
+const VP_PORTES = {};                                                                       // case du couloir → lieux où elle mène
+for (const k in VP_LIEUX) VP_LIEUX[k].portes.forEach(([x, y]) => { (VP_PORTES[vpK(x, y)] = VP_PORTES[vpK(x, y)] || []).push(k); });
+// où peut-on aller en n pas au plus ? de = 'l3' (un lieu) ou 'x,y' ; pris = les cases occupées. Rend { case ou lieu : nombre de pas }.
+function vpAtteint(de, n, pris = new Set()) {
+    const D = {}, F = [], mets = (k, d) => { if (D[k] === undefined && !pris.has(k)) { D[k] = d; F.push(k); } };
+    if (VP_LIEUX[de]) { if (n) VP_LIEUX[de].portes.forEach(([x, y]) => mets(vpK(x, y), 1)); }
+    else { D[de] = 0; F.push(de); }
+    while (F.length) {
+        const k = F.shift(), d = D[k];
+        if (d >= n) continue;
+        (VP_PORTES[k] || []).forEach(l => { if (l !== de && D[l] === undefined) D[l] = d + 1; });   // entrer compte un pas, et on s'y arrête
+        const [x, y] = k.split(',').map(Number);
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => { if (vpCouloir(x + a, y + b)) mets(vpK(x + a, y + b), d + 1); });
+    }
+    if (!VP_LIEUX[de]) delete D[de];
+    return D;
+}
+// --- Le dessin : 20 unités par case ---
+const VP_U = 20;
+const vpPion = (x, y, i, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="8" rx="7.500" ry="2.600" fill="rgba(0,0,0,.35)"/><path d="M-7 8c0-6 4-7 4-11h6c0 4 4 5 4 11z" fill="${VP_CARTES[i].col}" stroke="#fff" stroke-width="1.300"/><circle cx="0" cy="-5.500" r="4.600" fill="${VP_CARTES[i].col}" stroke="#fff" stroke-width="1.300"/></g>`;
+function vpPlateau(dessus = '') {
+    const U = VP_U, W = VP_COLS * U, H = VP_LIGS * U; let c = '', l = '';
+    for (let y = 0; y < VP_LIGS; y++) for (let x = 0; x < VP_COLS; x++) if (vpCouloir(x, y)) c += `<rect x="${x * U + .5}" y="${y * U + .5}" width="${U - 1}" height="${U - 1}" rx="2" fill="${(x + y) % 2 ? '#f0dfb4' : '#e6d09b'}"/>`;
+    VP_DEPARTS.forEach(([x, y], i) => { c += `<circle cx="${(x + .5) * U}" cy="${(y + .5) * U}" r="7" fill="none" stroke="${VP_CARTES[i].col}" stroke-width="2.500"/>`; });
+    for (const k in VP_LIEUX) {
+        const r = VP_LIEUX[k], X = r.x * U, Y = r.y * U, w = r.w * U, h = r.h * U, deco = VP_ART[k].replace(/<svg [^>]*>/, `<svg x="${X}" y="${Y}" width="${w}" height="${h - 16}" viewBox="0 26 100 94" preserveAspectRatio="xMidYMid slice">`);
+        l += `${deco}<rect x="${X}" y="${Y + h - 17}" width="${w}" height="17" fill="#1f3f47"/><text x="${X + w / 2}" y="${Y + h - 6.200}" text-anchor="middle" font-size="10.500" font-weight="700" fill="#fff">${VP_C[k].nom}</text><rect x="${X + 1}" y="${Y + 1}" width="${w - 2}" height="${h - 2}" rx="2" fill="none" stroke="#4a2c12" stroke-width="3"/>`;
+        r.portes.forEach(([x, y, s]) => {                                                   // la porte : un trou clair dans le mur, avec une flèche vers l'intérieur
+            const px = s === 'd' ? X + w - 3 : s === 'g' ? X : x * U + 3, py = s === 'b' ? Y + h - 3 : s === 'h' ? Y : y * U + 3, v = s === 'd' || s === 'g';
+            const ax = (x + .5) * U, ay = (y + .5) * U, a = { h: 90, b: -90, g: 0, d: 180 }[s];
+            l += `<rect x="${px}" y="${py}" width="${v ? 3 : 14}" height="${v ? 14 : 3}" fill="#ffd54f"/><path d="M-4-4L4 0-4 4z" transform="translate(${ax} ${ay}) rotate(${a})" fill="#8a4a12"/>`;
+        });
+        if (r.passage) { const cx = X + (r.x ? w - 13 : 13), cy = Y + (r.y ? h - 30 : 13); l += `<circle cx="${cx}" cy="${cy}" r="9" fill="#2a1a3f" stroke="#ffd54f" stroke-width="1.600"/><path d="M${cx - 5} ${cy + 5}v-3h3.300v-3h3.300v-3H${cx + 5}" stroke="#ffd54f" stroke-width="1.900" fill="none"/>`; }
+    }
+    return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" fill="#7a5a30"/>${c}${l}${dessus}</svg>`;
+}
+// =====================================================================
+// QUI A VOLÉ LA PARTITION ? : enquête et déduction. 21 cartes (cartes.js), un plateau (plateau.js), deux dés. 3 à 6 joueurs.
+// Une carte de chaque sorte est cachée : qui, dans quoi, où. Les autres sont distribuées.
+// À son tour : lancer les dés et avancer (ou prendre un passage secret) ; dans un lieu, proposer une hypothèse avec ce lieu ;
+// les autres, dans l'ordre, disent non ou montrent UNE carte, en secret. Accuser quand on est sûr : une seule fois.
+// =====================================================================
+const VP = {
+    active: false, S: null, n: 4, moi: 0, niv: 2, carnet: 'auto', rester: false, notes: {}, partie: 0, busy: false, aiRunning: false, gen: 0, log: [], errs: [], sel: null, result: null,
+};
+const VP_QUI = VP_CARTES.filter(c => c.t === 'qui').map(c => c.id), VP_QUOI = VP_CARTES.filter(c => c.t === 'quoi').map(c => c.id), VP_OU = VP_CARTES.filter(c => c.t === 'ou').map(c => c.id);
+const vpNext = p => (p + 1) % VP.n;
+const vpName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const vpIsHuman = p => p === 0 && !(TEST && TEST.vpBots);
+const vpSpeed = () => ({ 'très lente': 1700, lente: 1000, normale: 620, rapide: 240 })[OPT.speed] || 620;
+const vpFast = () => TEST && !TEST.realtime;
+const vpWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, vpFast() ? 0 : t));
+const vpDe = () => 1 + Math.floor(Math.random() * 6);
+
+// ================= La mise en place =================
+function vpNewGame(seed, first = 0) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random, mel = L => { L = L.slice(); for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; };
+    const a = mel(VP_QUI), b = mel(VP_QUOI), c = mel(VP_OU), sol = { qui: a.pop(), quoi: b.pop(), ou: c.pop() }, reste = mel([...a, ...b, ...c]), hands = Array.from({ length: VP.n }, () => []);
+    for (let p = first; reste.length; p = vpNext(p)) hands[p].push(reste.pop());
+    hands.forEach(H => H.sort((x, y) => VP_CARTES.indexOf(VP_C[x]) - VP_CARTES.indexOf(VP_C[y])));
+    const autres = mel([0, 1, 2, 3, 4, 5].filter(i => i !== VP.moi)), lieux = mel(VP_OU);
+    VP.S = {
+        phase: 'lance', sol, hands, perso: [VP.moi, ...autres.slice(0, VP.n - 1)], pos: VP_DEPARTS.map(([x, y]) => vpK(x, y)), obj: Object.fromEntries(VP_QUOI.map((q, i) => [q, lieux[i]])),
+        turn: first, first, des: null, tire: {}, elim: {}, h: null, hist: [], acc: [], tours: 1, done: false, winner: -1,
+    };
+    VP.notes = {}; VP.sel = null; VP.result = null;
+}
+const vpPos = (S, p) => S.pos[S.perso[p]];
+const vpPris = (S, p) => new Set(S.pos.filter((k, i) => i !== S.perso[p] && !VP_LIEUX[k]));
+const vpChoix = (S, p) => (S.des ? vpAtteint(vpPos(S, p), S.des[0] + S.des[1], vpPris(S, p)) : {});
+const vpOk = (p, ...ph) => VP.S && !VP.S.done && VP.S.turn === p && ph.includes(VP.S.phase);
+// peut-il rester pour une hypothèse, sans bouger ? si on l'a amené dans ce lieu depuis son dernier tour, ou si le réglage le permet
+const vpPeutRester = (S, p) => !!VP_LIEUX[vpPos(S, p)] && (!!S.tire[p] || VP.rester);
+
+// ================= Les coups (vérifiés) =================
+function vpLance(p, des) {
+    if (!vpOk(p, 'lance')) return { ok: false };
+    const S = VP.S; S.des = des || [vpDe(), vpDe()]; S.phase = 'bouge';
+    const r = { ok: true, p, des: S.des };
+    if (!Object.keys(vpChoix(S, p)).length) { r.bloque = true; S.phase = 'fin'; S.h = null; }
+    return r;
+}
+function vpBouge(p, k) {
+    if (!vpOk(p, 'bouge')) return { ok: false };
+    const S = VP.S, D = vpChoix(S, p), de = vpPos(S, p);
+    if (D[k] === undefined) return { ok: false };
+    return vpArrive(S, p, de, k);
+}
+function vpPassage(p) {
+    if (!vpOk(p, 'lance')) return { ok: false };
+    const S = VP.S, de = vpPos(S, p), l = VP_LIEUX[de];
+    return l && l.passage ? Object.assign(vpArrive(S, p, de, l.passage), { passage: true }) : { ok: false };
+}
+function vpArrive(S, p, de, k) { S.pos[S.perso[p]] = k; delete S.tire[p]; S.h = null; S.phase = VP_LIEUX[k] ? 'hypo' : 'fin'; return { ok: true, p, de, k }; }
+function vpReste(p) {
+    if (!vpOk(p, 'lance') || !vpPeutRester(VP.S, p)) return { ok: false };
+    delete VP.S.tire[p]; VP.S.h = null; VP.S.phase = 'hypo'; return { ok: true, p, reste: true };
+}
+function vpHypo(p, qui, quoi) {
+    if (!vpOk(p, 'hypo') || !VP_QUI.includes(qui) || !VP_QUOI.includes(quoi)) return { ok: false };
+    const S = VP.S, ou = vpPos(S, p), i = VP_QUI.indexOf(qui), r = { ok: true, p, qui, quoi, ou };
+    if (S.pos[i] !== ou) { S.pos[i] = ou; const q = S.perso.indexOf(i); if (q >= 0 && q !== p) { S.tire[q] = true; r.amene = q; } }
+    S.obj[quoi] = ou;
+    S.h = { p, qui, quoi, ou, non: [], m: -1, c: null, q: vpNext(p) };
+    S.phase = 'montre';
+    return r;
+}
+const vpPeutMontrer = (S, q) => (S.h ? [S.h.qui, S.h.quoi, S.h.ou].filter(c => S.hands[q].includes(c)) : []);
+// au joueur S.h.q de répondre : une carte à montrer, ou null s'il n'en a aucune
+function vpRepond(q, c) {
+    const S = VP.S;
+    if (!S || S.done || S.phase !== 'montre' || S.h.q !== q) return { ok: false };
+    const L = vpPeutMontrer(S, q);
+    if (c ? !L.includes(c) : L.length) return { ok: false };
+    const h = S.h;
+    if (c) { h.m = q; h.c = c; } else { h.non.push(q); h.q = vpNext(q); }
+    if (c || h.q === h.p) { h.q = -1; S.phase = 'fin'; S.hist.push({ p: h.p, qui: h.qui, quoi: h.quoi, ou: h.ou, non: h.non.slice(), m: h.m, c: h.c, t: S.tours }); }
+    return { ok: true, q, c, fini: S.phase === 'fin' };
+}
+function vpAccuse(p, qui, quoi, ou) {
+    if (!vpOk(p, 'lance', 'hypo', 'fin') || !VP_QUI.includes(qui) || !VP_QUOI.includes(quoi) || !VP_OU.includes(ou)) return { ok: false };
+    const S = VP.S, juste = S.sol.qui === qui && S.sol.quoi === quoi && S.sol.ou === ou;
+    S.acc.push({ p, qui, quoi, ou, juste });
+    if (juste) { vpFin(p); return { ok: true, p, juste }; }
+    S.elim[p] = true;
+    // son pion ne doit pas boucher une porte : il rentre dans le lieu
+    const k = vpPos(S, p); if (VP_PORTES[k]) S.pos[S.perso[p]] = VP_PORTES[k][0];
+    const L = [...Array(VP.n).keys()].filter(q => !S.elim[q]);
+    if (L.length === 1) vpFin(L[0], true); else vpSuivant(S);
+    return { ok: true, p, juste };
+}
+function vpFinTour(p) { if (!vpOk(p, 'fin', 'hypo')) return { ok: false }; vpSuivant(VP.S); return { ok: true, p, fin: true }; }
+function vpSuivant(S) { do { S.turn = vpNext(S.turn); if (S.turn === S.first) S.tours++; } while (S.elim[S.turn]); S.phase = 'lance'; S.des = null; }
+function vpFin(w, seul = false) {
+    const S = VP.S; S.done = true; S.phase = 'end'; S.winner = w; S.seul = seul;
+    VP.result = { w, seul, sol: S.sol, tours: S.tours, hypos: S.hist.length, elim: Object.keys(S.elim).map(Number) };
+    VP.gen++;
+    if (!(TEST && TEST.vpBots)) vpStat(st => { st.manches++; if (w === 0) { st.gagnees++; if (!seul && (!st.record || S.tours < st.record)) st.record = S.tours; } });
+    vpSave();
+}
+
+// ================= Le raisonnement : ce que le joueur v peut savoir =================
+// M[carte][q] : 1 il l'a, 0 il ne l'a pas, -1 on ne sait pas ; q = n : la carte est dans l'enveloppe.
+// niv 1 : ses cartes et celles qu'on lui a montrées ; niv 2 : aussi ceux qui ont dit non ; niv 3 : aussi « il a montré une des trois » et le compte des mains.
+function vpSait(v, niv) {
+    const S = VP.S, n = VP.n, M = {}, C = [];
+    VP_CARTES.forEach(c => { M[c.id] = Array(n + 1).fill(-1); });
+    const mets = (c, q, x) => { if (M[c][q] === x) return false; M[c][q] = x; return true; };
+    VP_CARTES.forEach(c => mets(c.id, v, S.hands[v].includes(c.id) ? 1 : 0));
+    for (const h of S.hist) {
+        const T = [h.qui, h.quoi, h.ou];
+        if (niv >= 2) h.non.forEach(q => T.forEach(c => mets(c, q, 0)));
+        if (h.m >= 0 && h.m !== v) { if (h.p === v) mets(h.c, h.m, 1); else if (niv >= 3) C.push([h.m, T]); }
+    }
+    for (let ch = true, g = 0; ch && g < 60; g++) {
+        ch = false;
+        for (const c of VP_CARTES) {                                           // une carte n'est qu'à un seul endroit
+            const L = M[c.id], i = L.indexOf(1);
+            if (i >= 0) { for (let q = 0; q <= n; q++) if (q !== i && L[q] < 0) { L[q] = 0; ch = true; } }
+            else if (L.filter(x => x < 0).length === 1) { L[L.indexOf(-1)] = 1; ch = true; }
+        }
+        for (const G of [VP_QUI, VP_QUOI, VP_OU]) {                            // l'enveloppe : une carte de chaque sorte
+            const s = G.find(c => M[c][n] === 1), L = G.filter(c => M[c][n] < 0);
+            if (s) L.forEach(c => { M[c][n] = 0; ch = true; }); else if (L.length === 1) { M[L[0]][n] = 1; ch = true; }
+        }
+        if (niv >= 3) {
+            for (let q = 0; q < n; q++) {                                      // on sait combien chacun a de cartes
+                const a = VP_CARTES.filter(c => M[c.id][q] === 1).length, L = VP_CARTES.filter(c => M[c.id][q] < 0), k = S.hands[q].length;
+                if (L.length && a === k) { L.forEach(c => { M[c.id][q] = 0; }); ch = true; } else if (L.length && a + L.length === k) { L.forEach(c => { M[c.id][q] = 1; }); ch = true; }
+            }
+            for (const [q, T] of C) { const L = T.filter(c => M[c][q] !== 0); if (L.length === 1 && M[L[0]][q] < 0) { M[L[0]][q] = 1; ch = true; } }
+            for (const a of S.acc) if (!a.juste) { const T = [a.qui, a.quoi, a.ou], L = T.filter(c => M[c][n] !== 1); if (L.length === 1 && M[L[0]][n] < 0) { M[L[0]][n] = 0; ch = true; } }
+        }
+    }
+    return M;
+}
+const vpSol = (M, G) => G.find(c => M[c][VP.n] === 1);
+
+// ================= L'ordinateur =================
+const vpHasard = L => L[Math.floor(Math.random() * L.length)];
+// la valeur d'un lieu pour enquêter : 10 on ne sait pas encore ; puis un lieu qui ne brouille pas la réponse
+function vpValeur(M, p, l) { const n = VP.n; return M[l][n] < 0 ? 10 : M[l][n] === 1 ? 6 : M[l][p] === 1 ? 5 : 1; }
+function vpAiDepart(p) {                                                       // avant de lancer : 'accuse', 'reste', 'passage' ou 'lance'
+    const S = VP.S, M = vpSait(p, VP.niv), de = vpPos(S, p), l = VP_LIEUX[de];
+    if (vpSol(M, VP_QUI) && vpSol(M, VP_QUOI) && vpSol(M, VP_OU)) return 'accuse';
+    if (TEST && TEST.vpRandom && TEST.vpRandom[p]) return l && l.passage && Math.random() < 0.5 ? 'passage' : vpPeutRester(S, p) && Math.random() < 0.5 ? 'reste' : 'lance';
+    const qq = !vpSol(M, VP_QUI) || !vpSol(M, VP_QUOI);
+    if (vpPeutRester(S, p) && (vpValeur(M, p, de) === 10 || (qq && vpValeur(M, p, de) >= 5))) return 'reste';
+    if (l && l.passage) { const v = vpValeur(M, p, l.passage); if (v === 10 || (qq && v >= 5 && VP.niv > 1)) return 'passage'; }
+    return 'lance';
+}
+function vpAiBouge(p) {
+    const S = VP.S, D = vpChoix(S, p), K = Object.keys(D), L = K.filter(k => VP_LIEUX[k]);
+    if (TEST && TEST.vpRandom && TEST.vpRandom[p]) return vpHasard(K);
+    const M = vpSait(p, VP.niv), qq = !vpSol(M, VP_QUI) || !vpSol(M, VP_QUOI), de = vpPos(S, p);
+    let b = null, bv = 0;
+    for (const l of L) { const v = vpValeur(M, p, l) + Math.random() * 0.5; if (v > bv) { bv = v; b = l; } }
+    if (b && (bv >= 10 || qq)) return b;
+    // sinon, s'approcher du lieu utile le plus proche
+    const but = VP_OU.filter(l => l !== de && M[l][VP.n] < 0); let bk = b || K[0], bd = 1e9;
+    for (const l of but.length ? but : VP_OU.filter(x => x !== de)) { const E = vpAtteint(l, 99); for (const k of K) if (!VP_LIEUX[k] && E[k] !== undefined) { const d = E[k] + (VP_PORTES[k] ? 0.3 : 0); if (d < bd) { bd = d; bk = k; } } }
+    return bk;
+}
+function vpAiHypo(p) {
+    const S = VP.S, M = vpSait(p, VP.niv), n = VP.n;
+    const choisit = G => {
+        const s = vpSol(M, G), X = G.filter(c => M[c][n] < 0);
+        if (s || !X.length) { const mine = G.filter(c => M[c][p] === 1); return mine.length && VP.niv >= 2 ? vpHasard(mine) : s || vpHasard(G); }
+        if (VP.niv < 3) return vpHasard(X);
+        const m = X.map(c => M[c].slice(0, n).filter(x => x < 0).length), k = Math.min(...m);      // celle qui a le moins d'endroits où se cacher
+        return vpHasard(X.filter((_, i) => m[i] === k));
+    };
+    if (TEST && TEST.vpRandom && TEST.vpRandom[p]) return [vpHasard(VP_QUI), vpHasard(VP_QUOI)];
+    return [choisit(VP_QUI), choisit(VP_QUOI)];
+}
+function vpAiMontre(q) {
+    const S = VP.S, L = vpPeutMontrer(S, q), p = S.h.p;
+    if (!L.length) return null;
+    if (VP.niv >= 2) {
+        const a = L.find(c => S.hist.some(h => h.m === q && h.p === p && h.c === c)); if (a) return a;        // il l'a déjà vue
+        if (VP.niv >= 3) { const b = L.find(c => S.hist.some(h => h.m === q && h.c === c)); if (b) return b; }
+    }
+    return vpHasard(L);
+}
+function vpAiAccuse(p) {
+    const M = vpSait(p, VP.niv), T = [VP_QUI, VP_QUOI, VP_OU].map(G => vpSol(M, G));
+    return T.every(Boolean) ? T : null;
+}
+
+// ================= Enregistrement, statistiques =================
+function vpStats() { return Object.assign({ manches: 0, gagnees: 0, record: 0 }, loadJSON('partition_stats', {})); }
+function vpStat(fn) { const s = vpStats(); fn(s); if (!(TEST && !TEST.vpSave)) saveJSON('partition_stats', s); }
+const VP_SAVE = ['S', 'n', 'moi', 'niv', 'carnet', 'rester', 'notes', 'partie', 'result'];
+function vpSave() {
+    if (TEST && !TEST.vpSave) return;
+    const o = {}; for (const k of VP_SAVE) o[k] = VP[k];
+    saveJSON('partition_game', o);
+}
+// =====================================================================
+// QUI A VOLÉ LA PARTITION ? : l'écran, le pion qui marche, les réponses une par une, le carnet, le déroulement, les règles
+// =====================================================================
+const vpNom = c => VP_C[c].nom, vpBas = c => { const s = VP_C[c].nom; return VP_C[c].t === 'qui' ? s : s[0].toLowerCase() + s.slice(1); };
+const VP_DANS = { c0: 'dans l\'étui à violon', c1: 'dans le parapluie', c2: 'dans l\'accordéon', c3: 'dans le panier', c4: 'dans le chapeau', c5: 'dans la grosse caisse' };
+const VP_A = { l0: 'sur la scène', l1: 'dans les coulisses', l2: 'dans la loge', l3: 'à la tribune', l4: 'dans la sacristie', l5: 'au clocher', l6: 'aux archives', l7: 'au vestiaire', l8: 'à la buvette' };
+const vpPhrase = h => `${vpNom(h.qui)}, ${VP_DANS[h.quoi]}, ${VP_A[h.ou]}`;
+const vpCourt = q => (q === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiSh(q, 'O' + q));
+const vpTour = () => VP.active && VP.S && !VP.S.done && !VP.busy && VP.S.turn === 0 && vpIsHuman(0) && VP.S.phase !== 'montre';
+const vpDoitMontrer = () => VP.active && VP.S && !VP.S.done && !VP.busy && VP.S.phase === 'montre' && VP.S.h.q === 0 && vpIsHuman(0);
+function vpMsg(t, err = false) { const m = $('vp-msg'); m.innerHTML = t; m.className = err ? 'err' : ''; m.scrollTop = 0; }
+const vpDeSvg = v => `<svg viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="7" fill="#fff" stroke="#222" stroke-width="1.500"/>${({ 1: [[16, 16]], 2: [[9, 9], [23, 23]], 3: [[9, 9], [16, 16], [23, 23]], 4: [[9, 9], [23, 9], [9, 23], [23, 23]], 5: [[9, 9], [23, 9], [16, 16], [9, 23], [23, 23]], 6: [[9, 8], [9, 16], [9, 24], [23, 8], [23, 16], [23, 24]] })[v].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.900" fill="#8a1f3d"/>`).join('')}</svg>`;
+
+// --- Le plateau : dessiné une fois ; les pions, les objets et les cases possibles par-dessus ---
+function vpBuild() {
+    const U = VP_U;
+    $('vp-board').innerHTML = vpPlateau(`<g id="vp-poss"></g><g id="vp-objs">${VP_QUOI.map(q => `<g class="vpg" data-o="${q}"><rect x="-8.500" y="-8.500" width="17" height="17" rx="4" fill="#fff6df" stroke="#9a6300" stroke-width="1.300"/><svg x="-7.500" y="-7.500" width="15" height="15" viewBox="5 28 90 90">${VP_ART[q]}</svg></g>`).join('')}</g><g id="vp-pions">${[0, 1, 2, 3, 4, 5].map(i => `<g class="vpg" data-p="${i}">${vpPion(0, 0, i, 1.150)}</g>`).join('')}</g>`);
+    $('vp-board').firstChild.setAttribute('viewBox', `0 0 ${VP_COLS * U} ${VP_LIGS * U}`);
+}
+// où dessiner un pion (ou un objet) : au milieu de sa case, ou rangé dans le lieu avec les autres
+function vpPlace(k, i, n, obj) {
+    const U = VP_U;
+    if (!VP_LIEUX[k]) { const [x, y] = k.split(',').map(Number); return [(x + .5) * U, (y + .5) * U]; }
+    const r = VP_LIEUX[k], w = r.w * U, pas = Math.min(18, (w - 20) / Math.max(1, n));
+    return [r.x * U + w / 2 + (i - (n - 1) / 2) * pas, (r.y + r.h) * U - (obj ? 47 : 28) + (obj && r.h < 4 ? 6 : 0)];
+}
+function vpPlacer() {
+    const S = VP.S;
+    for (let i = 0; i < 6; i++) { const k = S.pos[i], L = [0, 1, 2, 3, 4, 5].filter(j => S.pos[j] === k), [x, y] = vpPlace(k, L.indexOf(i), L.length); vpMets(document.querySelector(`#vp-pions [data-p="${i}"]`), x, y); }
+    VP_QUOI.forEach(q => { const k = S.obj[q], L = VP_QUOI.filter(o => S.obj[o] === k), [x, y] = vpPlace(k, L.indexOf(q), L.length, true); vpMets(document.querySelector(`#vp-objs [data-o="${q}"]`), x, y); });
+}
+const vpMets = (g, x, y) => { if (g) g.style.transform = `translate(${x}px, ${y}px)`; };
+function vpRender() {
+    if (!VP.active || !VP.S) return;
+    const S = VP.S, U = VP_U, moi = vpTour(), dm = vpDoitMontrer();
+    if (!$('vp-board').firstChild) vpBuild();
+    $('vp-joueurs').innerHTML = S.perso.map((i, p) => `<span class="vpj${!S.done && S.turn === p ? ' turn' : ''}${S.elim[p] ? ' out' : ''}" title="${vpName(p)} : ${VP_CARTES[i].nom}"><i style="background:${VP_CARTES[i].col}"></i>${VP.n > 4 ? vpCourt(p) : vpName(p)}</span>`).join('');
+    vpPlacer();
+    // les cases et les lieux possibles
+    const D = moi && S.phase === 'bouge' ? vpChoix(S, 0) : {};
+    $('vp-poss').innerHTML = Object.keys(D).map(k => {
+        const s = VP.sel === k, st = s ? '#ffb300' : '#0288d1', fi = s ? 'rgba(255,179,0,.55)' : 'rgba(41,182,246,.5)';
+        if (VP_LIEUX[k]) { const r = VP_LIEUX[k]; return `<rect class="vpdest" x="${r.x * U + 1.500}" y="${r.y * U + 1.500}" width="${r.w * U - 3}" height="${r.h * U - 3}" rx="3" fill="${s ? 'rgba(255,179,0,.28)' : 'rgba(41,182,246,.14)'}" stroke="${st}" stroke-width="3.500"/>`; }
+        const [x, y] = k.split(',').map(Number); return `<rect x="${x * U + 1.500}" y="${y * U + 1.500}" width="${U - 3}" height="${U - 3}" rx="3" fill="${fi}"/>`;
+    }).join('');
+    const d = $('vp-des'); d.className = S.des ? '' : 'vide'; d.innerHTML = (S.des || [1, 1]).map(vpDeSvg).join('');
+    // les boutons
+    const A = [], B = (k, cls, t, sous = '') => A.push(`<button class="act ${cls}" data-vp="${k}">${t}${sous ? `<small>${sous}</small>` : ''}</button>`);
+    if (moi) {
+        const k = vpPos(S, 0), l = VP_LIEUX[k];
+        if (S.phase === 'lance') {
+            if (vpPeutRester(S, 0)) B('reste', 'go', 'Rester', S.tire[0] ? 'on t\'a amené ici' : 'une hypothèse ici');
+            B('lance', 'go', '🎲 Lancer');
+            if (l && l.passage) B('passage', 'go', 'Passage', '→ ' + VP_C[l.passage].court);
+            B('accuse', 'ac', 'Accuser');
+        } else if (S.phase === 'bouge') { if (VP.sel) B('va', 'go', 'J\'y vais', VP_LIEUX[VP.sel] ? VP_C[VP.sel].nom : 'dans le couloir'); }
+        else if (S.phase === 'hypo') { B('hypo', 'go', '🗣 Hypothèse', VP_A[k]); B('accuse', 'ac', 'Accuser'); B('fin', '', 'Finir mon tour'); }
+        else if (S.phase === 'fin') { B('fin', 'go', 'Finir mon tour'); B('carnet', '', '📓 Carnet'); B('accuse', 'ac', 'Accuser'); }
+    } else if (dm) { const L = vpPeutMontrer(S, 0); if (VP.sel && L.includes(VP.sel)) B('montre', 'go', 'Montrer', vpNom(VP.sel)); }
+    else if (S.elim[0] && !S.done) B('solution', '', 'Voir la solution', 'et arrêter là');
+    $('vp-acts').innerHTML = A.join('');
+    $('vp-hint').disabled = !moi && !dm;
+    const L = dm ? vpPeutMontrer(S, 0) : [];
+    $('vp-hand').innerHTML = S.hands[0].map(c => `<div class="vpk${dm ? (L.includes(c) ? ' mont' : ' no') : ''}${dm && VP.sel === c ? ' sel' : ''}" data-id="${c}">${vpArt(c)}</div>`).join('');
+}
+// l'hypothèse en cours, au milieu du plateau : les trois cartes, et les réponses une par une
+function vpHypPanel(fini = false) {
+    const S = VP.S, h = S.h || S.hist[S.hist.length - 1];
+    if (!h) { $('vp-hyp').hidden = true; return; }
+    const rep = h.non.map(q => `<span>${vpName(q)} : non</span>`);
+    if (h.m >= 0) rep.push(`<span class="oui">${vpName(h.m)} montre une carte</span>`); else if (fini) rep.push('<span class="rien">Personne ne montre de carte !</span>'); else if (h.q >= 0) rep.push(`<span class="att">${vpName(h.q)}…</span>`);
+    $('vp-hyp').innerHTML = `<div class="vpt">${h.p === 0 ? 'Ton hypothèse' : vpName(h.p) + ' propose'} :</div><div class="vpc">${[h.qui, h.quoi, h.ou].map(vpArt).join('')}</div><div class="vpr">${rep.join('')}</div>`;
+    $('vp-hyp').hidden = false;
+}
+
+// --- Le pion marche, case après case ---
+function vpChemin(de, a, n, pris) {                                            // le plus court chemin, en remontant depuis l'arrivée
+    const D = vpAtteint(de, n, pris), P = []; let k = a, d = D[a];
+    if (d === undefined) return [a];
+    P.unshift(a);
+    while (d > 1) {
+        const [x, y] = VP_LIEUX[k] ? [0, 0] : k.split(',').map(Number);
+        const V = VP_LIEUX[k] ? VP_LIEUX[k].portes.map(([u, v]) => vpK(u, v)) : [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([u, v]) => vpK(x + u, y + v));
+        k = V.find(z => D[z] === d - 1 && !VP_LIEUX[z]); if (!k) break;
+        P.unshift(k); d--;
+    }
+    return P;
+}
+async function vpMarche(p, P) {
+    if (vpFast()) return;
+    const g = document.querySelector(`#vp-pions [data-p="${VP.S.perso[p]}"]`), t = Math.max(70, Math.min(330, vpSpeed() / 4));
+    g.parentNode.appendChild(g); g.style.transitionDuration = t + 'ms';
+    for (const k of P) { const [x, y] = vpPlace(k, 0, 1); vpMets(g, x, y); await vpWait(t + 15); }
+    g.style.transitionDuration = '';
+}
+
+// --- Le déroulement ---
+function vpApres(r) { if (TEST && TEST.check) TEST.check(VP, r); if (!r.ok) VP.errs.push(['coup refusé', VP.S.phase, r.p]); return r.ok; }
+const vpVu = gen => gen === VP.gen && VP.active && !HALTED;
+// lancer les dés
+async function vpFaitLance(p) {
+    const gen = VP.gen; VP.busy = true; VP.sel = null; $('vp-acts').innerHTML = '';
+    if (!vpFast()) for (let i = 0; i < 6; i++) { $('vp-des').className = ''; $('vp-des').innerHTML = vpDeSvg(vpDe()) + vpDeSvg(vpDe()); await vpWait(75); if (!vpVu(gen)) return; }
+    const r = vpLance(p); if (!vpApres(r)) return;
+    vpSave(); VP.busy = false;
+    const s = r.des[0] + r.des[1];
+    vpRender();
+    vpMsg(p === 0 ? (r.bloque ? `<b>${s}</b>, mais tu es bloqué : les cases devant toi sont prises.` : `Tu as fait <b>${s}</b> : touche une case bleue ou un lieu entouré.`) : `${vpName(p)} fait <b>${s}</b>${r.bloque ? ', mais il est bloqué' : ''}.`);
+    return r;
+}
+async function vpFaitBouge(p, k, passage = false) {
+    const S = VP.S, gen = VP.gen, de = vpPos(S, p); VP.busy = true; VP.sel = null;
+    $('vp-poss').innerHTML = ''; $('vp-acts').innerHTML = '';
+    if (!passage) { await vpMarche(p, vpChemin(de, k, S.des[0] + S.des[1], vpPris(S, p))); if (!vpVu(gen)) return; }
+    const r = passage ? vpPassage(p) : vpBouge(p, k); if (!vpApres(r)) return;
+    vpSave(); vpPlacer();
+    if (p !== 0) vpMsg(`${vpName(p)} ${passage ? 'prend le passage secret, et arrive' : 'va'} ${VP_LIEUX[r.k] ? '<b>' + VP_A[r.k] + '</b>' : 'dans le couloir'}.`);
+    VP.busy = false; return r;
+}
+async function vpFaitHypo(p, qui, quoi) {
+    const S = VP.S, gen = VP.gen; VP.busy = true;
+    const r = vpHypo(p, qui, quoi); if (!vpApres(r)) return;
+    vpSave(); vpRender(); vpHypPanel();
+    vpMsg(`${p === 0 ? 'Tu proposes' : vpName(p) + ' propose'} : <b>${vpPhrase(S.h)}</b>.${r.amene === 0 ? ' Ton pion y est amené.' : ''}`);
+    await vpWait(vpSpeed() * 1.300); if (!vpVu(gen)) return;
+    vpReponses();
+}
+// les autres répondent, dans l'ordre ; quand c'est à toi, on attend ta carte
+async function vpReponses() {
+    const S = VP.S, gen = VP.gen;
+    VP.busy = true;
+    while (S.phase === 'montre') {
+        const q = S.h.q; vpHypPanel();
+        if (vpIsHuman(q) && vpPeutMontrer(S, q).length) {
+            const L = vpPeutMontrer(S, q); VP.busy = false; VP.sel = L.length === 1 ? L[0] : null;
+            vpRender(); vpHypPanel();
+            vpMsg(L.length === 1 ? `Tu dois montrer <b>${vpNom(L[0])}</b> à ${vpName(S.h.p)}.` : `Choisis la carte à montrer à ${vpName(S.h.p)}, puis touche « Montrer ». Lui seul la verra.`);
+            return;
+        }
+        await vpWait(vpSpeed() * 0.900); if (!vpVu(gen)) return;
+        if (!vpApres(vpRepond(q, vpIsHuman(q) ? null : vpAiMontre(q)))) return;
+    }
+    await vpFinReponses();
+}
+async function vpFinReponses() {
+    const S = VP.S, gen = VP.gen, h = S.h, p = h.p;
+    VP.busy = true; VP.sel = null;
+    vpSave(); vpRender(); vpHypPanel(true);
+    if (vpIsHuman(p)) {
+        if (h.m >= 0) {
+            await vpWait(vpSpeed() * 0.500); if (!vpVu(gen)) return;
+            await modal(`<div class="endgame"><h3>${vpName(h.m)} te montre :</h3><div class="vpres">${vpArt(h.c).replace('<svg ', '<svg style="width:130px" ')}</div><p>${VP.carnet === 'auto' ? 'C\'est noté dans ton carnet.' : 'Pense à le noter dans ton carnet.'}</p></div>`, [{ label: 'D\'accord', value: 1 }], 2);
+            if (!vpVu(gen)) return;
+        } else await vpWait(vpSpeed());
+        VP.busy = false; $('vp-hyp').hidden = true;
+        vpRender(); vpPrompt(); return;
+    }
+    vpMsg(h.m >= 0 ? `${vpName(h.m)} a montré une carte à ${vpName(p)}, en secret.` : `Personne n'a montré de carte à ${vpName(p)}. Tiens, tiens…`);
+    await vpWait(vpSpeed() * 2.600); if (!vpVu(gen)) return;
+    $('vp-hyp').hidden = true;
+    const a = vpAiAccuse(p);
+    if (a) { await vpFaitAccuse(p, a); return; }
+    vpFaitFin(p);
+}
+function vpFaitFin(p) { if (!vpApres(vpFinTour(p))) return; vpDebutTour(); }
+async function vpFaitAccuse(p, [qui, quoi, ou]) {
+    const gen = VP.gen; VP.busy = true; $('vp-hyp').hidden = true; $('vp-acts').innerHTML = '';
+    const r = vpAccuse(p, qui, quoi, ou); if (!vpApres(r)) return;
+    vpSave(); vpRender();
+    const t = `${p === 0 ? 'Tu accuses' : vpName(p) + ' accuse'} : <b>${vpPhrase({ qui, quoi, ou })}</b> !`;
+    vpMsg(t);
+    if (VP.S.done) { const g = VP.gen; if (!vpFast()) flashBox(t, 2000); await vpWait(2000); if (g === VP.gen) vpShowResult(); return; }
+    if (vpIsHuman(p)) await modal(`<div class="endgame"><div class="trophy">🤫</div><h3>Ce n'est pas ça…</h3><p>${vpPhrase({ qui, quoi, ou })} : au moins une des trois cartes est fausse.</p><p>Tu ne joues plus, mais tu réponds encore aux hypothèses des autres.</p></div>`, [{ label: 'Continuer', value: 1 }], 2);
+    else { if (!vpFast()) flashBox(`${t}<br>C'est faux : il ne joue plus.`, 2600); await vpWait(2600); }
+    if (gen === VP.gen) vpDebutTour();
+}
+// le début d'un tour
+function vpDebutTour() {
+    if (!VP.active || !VP.S || VP.S.done) return;
+    const S = VP.S; VP.busy = false; VP.sel = null; $('vp-hyp').hidden = true;
+    vpSave(); vpRender();
+    if (vpIsHuman(S.turn)) { vpPrompt(); return; }
+    vpAiTurn();
+}
+function vpReprend() {                                                         // reprendre là où l'on était
+    const S = VP.S;
+    if (S.phase === 'montre') { vpRender(); vpHypPanel(); vpReponses(); return; }
+    if (vpIsHuman(S.turn)) { VP.busy = false; vpRender(); vpPrompt(); return; }
+    if (S.phase === 'fin') { vpFaitFin(S.turn); return; }
+    vpAiTurn();
+}
+function vpPrompt() {
+    const S = VP.S, k = vpPos(S, 0), h = S.hist[S.hist.length - 1];
+    if (S.phase === 'lance') vpMsg(`<b>À toi</b>, ${VP_CARTES[S.perso[0]].nom} : ${S.tire[0] && VP_LIEUX[k] ? `on t'a amené ${VP_A[k]}, tu peux y rester pour une hypothèse, ou lancer les dés.` : VP_LIEUX[k] && VP_LIEUX[k].passage ? 'lance les dés, ou prends le passage secret.' : 'lance les dés.'}`);
+    else if (S.phase === 'bouge') vpMsg(`Tu as fait <b>${S.des[0] + S.des[1]}</b> : touche une case bleue ou un lieu entouré.`);
+    else if (S.phase === 'hypo') vpMsg(`Tu es <b>${VP_A[k]}</b>. Qui a volé la partition, et dans quoi est-elle cachée ?`);
+    else if (S.h && h && h.p === 0) vpMsg(h.m >= 0 ? `${vpName(h.m)} t'a montré <b>${vpBas(h.c)}</b>. Finis ton tour, ou accuse si tu es sûr.` : 'Personne n\'a montré de carte ! Finis ton tour, ou accuse si tu es sûr.');
+    else vpMsg('Tu n\'es pas dans un lieu : pas d\'hypothèse ce tour-ci.');
+}
+async function vpAiTurn() {
+    if (VP.aiRunning || !VP.active || !VP.S || VP.S.done) return;
+    const S = VP.S, p = S.turn, gen = VP.gen, vu = () => vpVu(gen) && VP.S === S;
+    VP.aiRunning = VP.busy = true; vpRender();
+    try {
+        if (S.phase === 'lance') {
+            vpMsg(`Au tour de ${vpName(p)} (${VP_CARTES[S.perso[p]].nom}).`);
+            await vpWait(vpSpeed() * 0.900); if (!vu()) return;
+            const a = vpAiDepart(p);
+            if (a === 'accuse') { VP.aiRunning = false; await vpFaitAccuse(p, vpAiAccuse(p)); return; }
+            if (a === 'reste') { vpApres(vpReste(p)); vpMsg(`${vpName(p)} reste <b>${VP_A[vpPos(S, p)]}</b>.`); }
+            else if (a === 'passage') { if (!await vpFaitBouge(p, null, true)) return; }
+            else if (!await vpFaitLance(p)) return;
+            VP.busy = true; await vpWait(vpSpeed() * 0.900); if (!vu()) return;
+        }
+        if (S.phase === 'bouge') { if (!await vpFaitBouge(p, vpAiBouge(p))) return; VP.busy = true; await vpWait(vpSpeed() * 0.900); if (!vu()) return; }
+        VP.aiRunning = false;
+        if (S.phase === 'hypo') { const [a, b] = vpAiHypo(p); await vpFaitHypo(p, a, b); return; }
+        vpFaitFin(p);
+    } finally { if (gen === VP.gen) VP.aiRunning = false; }
+}
+function vpShowResult() {
+    const R = VP.result;
+    if (!R) return;
+    if (TEST && TEST.vpBots) { hook('onPartitionFin', R, VP); setTimeout(() => { if (!(TEST.stop && TEST.stop())) vpNewPartie(); }, 0); return; }
+    const moi = R.w === 0, t = R.w < 0 ? 'La solution' : moi ? (R.seul ? 'Il ne reste que toi !' : 'Tu as trouvé !') : R.seul ? `Il ne reste que ${vpName(R.w)}` : `${vpName(R.w)} a trouvé`;
+    modal(`<div class="endgame"><div class="trophy">${moi ? '🏆' : '🎼'}</div><h3>${t}</h3><p>La partition était cachée <b>${VP_DANS[R.sol.quoi]}</b>, <b>${VP_A[R.sol.ou]}</b>, par <b>${vpNom(R.sol.qui)}</b> !</p><div class="vpres">${[R.sol.qui, R.sol.quoi, R.sol.ou].map(vpArt).join('')}</div><div class="next">${R.tours} tour${R.tours > 1 ? 's' : ''}, ${R.hypos} hypothèse${R.hypos > 1 ? 's' : ''}.${R.elim.length ? ' Accusation fausse : ' + R.elim.map(vpName).join(', ') + '.' : ''}</div></div>`,
+        [{ label: 'Nouvelle enquête', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'new') vpNewPartie(); else { saveJSON('partition_game', null); location.reload(); }
+    });
+}
+function vpNewPartie(seed) {
+    const paquet = () => { const P = []; for (let a = 1; a < 7; a++) for (let b = 1; b < 7; b++) P.push({ a, b }); return P; };
+    tirageAuSort({
+        jeu: 'partition', n: VP.n, nom: vpName, suivant: vpNext, defaut: () => VP.n - 1, paquet, force: c => c.a + c.b, departage: null,
+        carte: c => ({ r: c.a + c.b, s: '', nom: `un ${c.a + c.b}` }), carteHTML: c => `<div class="vptir">${vpDeSvg(c.a)}${vpDeSvg(c.b)}</div>`, note: 'Ici, chacun lance les deux dés : le plus fort total commence.',
+    }, d => {
+        VP.gen++; VP.partie++;
+        if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (VP.deals = (VP.deals || 0) + 1);
+        vpNewGame(seed, vpNext(d));
+        Object.assign(VP, { busy: true, aiRunning: false });
+        $('vp-board').innerHTML = ''; $('vp-hyp').hidden = true;
+        vpSave(); vpRender();
+        vpMsg(`Le soir du concert, la partition a disparu ! Tu es <b>${VP_CARTES[VP.S.perso[0]].nom}</b>. ${VP.S.first === 0 ? 'Tu commences' : vpName(VP.S.first) + ' commence'}.`);
+        const g = VP.gen; setTimeout(() => { if (g === VP.gen) vpDebutTour(); }, vpFast() ? 0 : 2600);
+    });
+}
+
+// --- Le choix des cartes : une hypothèse (le lieu est fixé) ou une accusation (les trois) ---
+let vpPick = {};
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-vpk]'); if (!b) return; const c = b.dataset.vpk, t = VP_C[c].t; vpPick[t] = c; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); });
+async function vpDemande(accuse) {
+    const S = VP.S, gen = VP.gen, M = vpNotes(), ou = vpPos(S, 0), gr = (G, neuf) => `<div class="vpgrid${neuf ? ' neuf' : ''}">${G.map(c => `<button data-vpk="${c}" class="${vpPick[VP_C[c].t] === c ? 'sel' : ''}${M[c].slice(0, VP.n).includes('v') ? ' ex' : M[c][VP.n] === 'v' ? ' ouic' : ''}" title="${vpNom(c)}">${vpArt(c)}</button>`).join('')}</div>`;
+    vpPick = {};
+    for (let err = ''; ;) {
+        const v = await modal(`<h3>${accuse ? 'J\'accuse…' : `Hypothèse ${VP_A[ou]}`}</h3>${accuse ? '<p><b>Une seule accusation par partie !</b> Si elle est fausse, tu ne joues plus.</p>' : ''}<div class="vpsec">Qui ?</div>${gr(VP_QUI)}<div class="vpsec">Dans quoi ?</div>${gr(VP_QUOI)}${accuse ? `<div class="vpsec">Où ?</div>${gr(VP_OU, true)}` : ''}${err ? `<p style="color:#c62828"><b>${err}</b></p>` : '<p><small>✗ : une carte que tu as notée chez un joueur. ✓ : celle que tu as notée dans l\'enveloppe.</small></p>'}`,
+            [{ label: accuse ? 'J\'accuse !' : 'Je propose', value: 'ok' }, { label: 'Retour au plateau', value: 'non', sec: true }], 2);
+        if (v !== 'ok' || gen !== VP.gen) return null;
+        if (vpPick.qui && vpPick.quoi && (!accuse || vpPick.ou)) return [vpPick.qui, vpPick.quoi, accuse ? vpPick.ou : ou];
+        err = `Il manque ${!vpPick.qui ? 'le voleur' : !vpPick.quoi ? 'la cachette' : 'le lieu'}.`;
+    }
+}
+
+// --- Le carnet : ce que le jeu a noté pour toi, et tes propres marques par-dessus ---
+// N[carte][q] : '' | 'x' (il ne l'a pas) | 'v' (il l'a) | 'q' (peut-être) ; q = n : l'enveloppe
+function vpAuto() {
+    const S = VP.S, n = VP.n, N = Object.fromEntries(VP_CARTES.map(c => [c.id, Array(n + 1).fill('')]));
+    const v = (c, q) => { for (let i = 0; i <= n; i++) N[c][i] = i === q ? 'v' : 'x'; };
+    VP_CARTES.forEach(c => { if (S.hands[0].includes(c.id)) v(c.id, 0); else N[c.id][0] = 'x'; });
+    if (VP.carnet === 'auto') for (const h of S.hist) { h.non.forEach(q => [h.qui, h.quoi, h.ou].forEach(c => { if (N[c][q] !== 'v') N[c][q] = 'x'; })); if (h.p === 0 && h.m > 0) v(h.c, h.m); }
+    return N;
+}
+function vpNotes() { const N = vpAuto(); for (const c in VP.notes) for (const q in VP.notes[c]) if (!N[c][q]) N[c][q] = VP.notes[c][q]; return N; }
+function vpCarnetHTML() {
+    const A = vpAuto(), N = vpNotes(), n = VP.n, sg = { x: '✗', v: '✓', q: '?' };
+    const row = c => `<tr class="${N[c][n] === 'v' ? 'sol' : N[c].slice(0, n).includes('v') ? 'ex' : ''}"><td>${VP_C[c].t === 'qui' ? `<span style="color:${VP_C[c].col}">●</span> ` : ''}${VP_C[c].t === 'qui' ? VP_C[c].court : vpNom(c)}</td>${N[c].map((x, q) => `<td data-vpn="${c}" data-q="${q}" class="${x}${A[c][q] ? ' sur' : ''}">${sg[x] || ''}</td>`).join('')}</tr>`;
+    const bloc = (t, G) => `<tr class="vph"><td colspan="${n + 2}">${t}</td></tr>${G.map(row).join('')}`;
+    return `<table class="vpcar"><tr><th></th>${[...Array(n).keys()].map(q => `<th>${vpCourt(q)}</th>`).join('')}<th>✉️</th></tr>${bloc('Qui ?', VP_QUI)}${bloc('Dans quoi ?', VP_QUOI)}${bloc('Où ?', VP_OU)}</table><p style="font-size:12.500px">Touche une case pour la marquer : ✗ il ne l'a pas, ✓ il l'a, ? peut-être. ✉️ : l'enveloppe.${VP.carnet === 'auto' ? ' Le jeu note ce que tu as vu, et ceux qui ont dit non ; les déductions sont pour toi.' : ''}</p>`;
+}
+document.addEventListener('click', e => {
+    const td = e.target.closest && e.target.closest('[data-vpn]'); if (!td || !VP.S) return;
+    const c = td.dataset.vpn, q = +td.dataset.q; if (vpAuto()[c][q]) return;                 // ce que tu as vu ne s'efface pas
+    const o = VP.notes[c] = VP.notes[c] || {}, s = { '': 'x', x: 'v', v: 'q', q: '' }[o[q] || '']; if (s) o[q] = s; else delete o[q];
+    vpSave();
+    const box = td.closest('.vpcarn'); if (box) box.innerHTML = vpCarnetHTML();
+});
+const vpCarnet = () => infoPage('Mon carnet d\'enquête', [{ h: '', html: `<div class="vpcarn">${vpCarnetHTML()}</div>` }]);
+function vpHistorique() {
+    const S = VP.S;
+    infoPage('Les hypothèses', [{ h: '', html: S.hist.slice().reverse().map(h => `<div class="vphist"><span class="n">tour ${h.t}</span> <b>${vpName(h.p)}</b> : ${VP_C[h.qui].court} · ${vpBas(h.quoi)} · ${vpBas(h.ou)}<br>${h.non.map(q => `${vpName(q)} : non`).join(', ')}${h.non.length ? (h.m >= 0 ? ', ' : '') : ''}${h.m >= 0 ? `<b style="color:#1f7a3a">${vpName(h.m)} ${h.p === 0 ? `t'a montré ${vpBas(h.c)}` : h.m === 0 ? `: tu as montré ${vpBas(h.c)}` : 'a montré une carte'}</b>` : `<b style="color:#8a1f3d">${h.non.length ? '. ' : ''}Personne n'a montré de carte</b>`}</div>`).join('') || '<p>Aucune hypothèse pour l\'instant.</p>' },
+        S.acc.length ? { h: 'Les accusations fausses', html: S.acc.filter(a => !a.juste).map(a => `<div>${vpName(a.p)} : ${vpPhrase(a)}</div>`).join('') } : null]);
+}
+// l'indice : ce qu'on peut déduire de tout ce que tu as vu et entendu
+function vpHint() {
+    const S = VP.S, M = vpSait(0, 3), N = vpNotes(), n = VP.n, s = [VP_QUI, VP_QUOI, VP_OU].map(G => vpSol(M, G));
+    if (vpDoitMontrer()) { const c = vpAiMontre(0), dj = S.hist.some(h => h.m === 0 && h.p === S.h.p && h.c === c); VP.sel = c; vpRender(); hintBox(`<p>💡 Montre <b>${vpNom(c)}</b>${dj ? ' : il l\'a déjà vue, tu ne lui apprends rien' : ''}.</p>`); return; }
+    let t;
+    if (s.every(Boolean)) t = `<p>💡 Tu as tout ce qu'il faut pour <b>accuser</b> : relis ton carnet et l'historique.</p>`;
+    else {
+        const neuf = []; VP_CARTES.forEach(c => { if (M[c.id][n] === 1 && N[c.id][n] !== 'v') neuf.push(`« ${vpNom(c.id)} » est forcément <b>dans l'enveloppe</b>`); }); VP_CARTES.forEach(c => { for (let q = 1; q < n; q++) if (M[c.id][q] === 1 && N[c.id][q] !== 'v') neuf.push(`« ${vpNom(c.id)} » est forcément <b>chez ${vpName(q)}</b>`); });
+        const reste = G => G.filter(c => M[c][n] < 0).length || 1;
+        t = neuf.length ? `<p>💡 En croisant l'historique : ${neuf[0]}. Tu peux le noter dans ton carnet.</p>` : '<p>💡 Pas de nouvelle déduction possible pour l\'instant.</p>';
+        t += `<p>Il reste ${reste(VP_QUI)} voleur${reste(VP_QUI) > 1 ? 's' : ''}, ${reste(VP_QUOI)} cachette${reste(VP_QUOI) > 1 ? 's' : ''} et ${reste(VP_OU)} lieu${reste(VP_OU) > 1 ? 'x' : ''} possibles.</p>`;
+        const niv = VP.niv; VP.niv = 3;
+        if (S.phase === 'bouge') { const k = vpAiBouge(0); VP.sel = k; vpRender(); t += `<p>Je te conseille d'aller <b>${VP_LIEUX[k] ? VP_A[k] : 'dans le couloir, vers un lieu qui reste possible'}</b> : c'est choisi, touche « J'y vais ».</p>`; }
+        else if (S.phase === 'hypo') { const [a, b] = vpAiHypo(0); t += `<p>Une bonne hypothèse ici : <b>${vpNom(a)}</b>, <b>${VP_DANS[b]}</b>.</p>`; }
+        else if (S.phase === 'lance') { const a = vpAiDepart(0); t += `<p>${a === 'passage' ? 'Prends le <b>passage secret</b>.' : a === 'reste' ? '<b>Reste</b> ici pour une hypothèse.' : '<b>Lance les dés</b>.'}</p>`; }
+        VP.niv = niv;
+    }
+    hintBox(t);
+}
+
+// --- Démarrage, menu, règles ---
+function vpStart(o) {
+    VP.active = true; VP.errs = [];
+    $('partition').hidden = false;
+    const sv = o.resume ? loadJSON('partition_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(VP, sv, { busy: true, aiRunning: false, sel: null }); VP.gen++;
+        $('vp-board').innerHTML = ''; vpRender(); vpMsg('Enquête reprise.');
+        if (VP.S.done) { vpShowResult(); return; }
+        const g = VP.gen; setTimeout(() => { if (g === VP.gen) vpReprend(); }, 500);
+        return;
+    }
+    Object.assign(VP, { n: Math.max(3, Math.min(6, (+o.nai || 3) + 1)), moi: Math.max(0, Math.min(5, +o.moi || 0)), niv: Math.max(1, Math.min(3, +o.niv || 2)), carnet: o.carnet === 'moi' ? 'moi' : 'auto', rester: !!o.rester, partie: 0 });
+    vpNewPartie();
+}
+async function vpMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Enquêtes jouées et résolues</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Une nouvelle enquête</small></button>
+        <button data-v="home">🏠 Écran de départ<small>L'enquête est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>L'enquête est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'stats') { const s = vpStats(); modal(`<h3>Statistiques</h3><table class="sheet"><tr><td>Enquêtes jouées</td><td>${s.manches}</td></tr><tr><td>Résolues par toi</td><td>${s.gagnees}${s.manches ? ` (${Math.round(100 * s.gagnees / s.manches)} %)` : ''}</td></tr><tr><td>Ta plus rapide</td><td>${s.record ? s.record + ' tours' : '–'}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une nouvelle enquête ?')) vpNewPartie(); }
+    else if (v === 'home') { vpSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function vpRulesHTML() {
+    return `<h3>Règles : Qui a volé la partition ?</h3>${originHTML('partition')}
+    <h4>But</h4><p>Trouver, avant les autres, <b>qui</b> a volé la partition, <b>dans quoi</b> elle est cachée et <b>où</b>.</p><div class="vpres">${['q3', 'c2', 'l8'].map(vpArt).join('')}</div>
+    <h4>Le début</h4><p>Il y a 21 cartes : 6 choristes, 6 cachettes, 9 lieux. Une de chaque sorte est glissée dans l'enveloppe : c'est la solution. Les autres sont distribuées aux ${VP.n} joueurs. <b>Une carte que tu as en main n'est donc pas dans l'enveloppe.</b></p>
+    <h4>Ton tour</h4><ul><li><b>Lance les dés</b> et avance d'autant de cases au plus, jamais en diagonale ni à travers un pion. On entre dans un lieu par une porte (en jaune) : on s'y arrête, sans avoir besoin du compte exact.</li>
+        <li>Ou prends un <b>passage secret</b> (les petits escaliers), à la place des dés : clocher ↔ loge, sacristie ↔ buvette.</li>
+        <li>${VP.rester ? 'Option choisie : tu peux aussi <b>rester</b> dans un lieu pour y faire une nouvelle hypothèse.' : 'On ne peut pas rester dans un lieu : pour une autre hypothèse au même endroit, il faut en sortir et y revenir plus tard. Exception : si un autre joueur t\'y a amené.'}</li>
+        <li>Si tous les chemins sont bouchés, tu restes sur place.</li></ul>
+    <h4>L'hypothèse</h4><ul><li>Dans un lieu, tu nommes un choriste et une cachette, <b>toujours avec le lieu où tu es</b>. Le pion et l'objet nommés sont amenés avec toi.</li>
+        <li>Les autres répondent dans l'ordre. Celui qui n'a aucune des trois cartes dit non. Le premier qui en a une <b>te la montre en secret</b>, une seule, et on s'arrête là.</li></ul>
+    <h4>L'accusation</h4><ul><li>Quand tu es sûr, à ton tour, accuse : les trois cartes de ton choix, où que tu sois.</li><li class="rappel"><b>Une seule fois !</b> Si c'est faux, tu ne joues plus, mais tu réponds encore aux autres. S'il ne reste qu'un joueur, il gagne.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>Après les dés, touche une case bleue ou un lieu entouré, puis « J'y vais ».</li><li><b>📓 Le carnet</b> : ${VP.carnet === 'auto' ? 'le jeu y note tes cartes, celles qu\'on t\'a montrées et ceux qui ont dit non. Les déductions sont pour toi' : 'option choisie : tu notes tout toi-même, sauf tes propres cartes'}. Touche une case pour la marquer.</li>
+        <li><b>💬 Les hypothèses</b> : tout ce qui a été dit, par qui, et qui a répondu.</li><li><b>💡</b> : une déduction que tu peux faire avec ce que tu sais.</li></ul>
+    <h4>Les ordinateurs</h4><p>Ils ne trichent pas : ils ne connaissent que leurs cartes, celles qu'on leur montre et ce que tout le monde entend. Facile : ils ne retiennent que les cartes vues. Normal : aussi ceux qui disent non. Difficile : ils déduisent aussi quelle carte a été montrée aux autres.</p>
+    <h4>Conseils</h4><ul><li>Personne ne répond à ton hypothèse ? Les cartes que tu n'as pas toi-même sont dans l'enveloppe !</li><li>Nomme une de tes propres cartes pour savoir laquelle des deux autres est la bonne.</li>
+        <li>Quelqu'un montre une carte à un autre : si tu sais qu'il n'a pas deux des trois, c'est forcément la troisième.</li></ul>`;
+}
+$('vp-board').addEventListener('click', e => {
+    if (!vpTour() || VP.S.phase !== 'bouge') return;
+    const svg = $('vp-board').firstChild, pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()), x = Math.floor(pt.x / VP_U), y = Math.floor(pt.y / VP_U);
+    if (x < 0 || y < 0 || x >= VP_COLS || y >= VP_LIGS) return;
+    const k = vpLieuEn(x, y) || vpK(x, y), D = vpChoix(VP.S, 0);
+    if (VP.sel === k) VP.sel = null;
+    else if (D[k] !== undefined) VP.sel = k;
+    else { vpMsg(k === vpPos(VP.S, 0) ? (VP_LIEUX[k] ? 'Tu en sors : tu ne peux pas y revenir dans le même tour.' : 'C\'est ta case : il faut avancer.') : VP_LIEUX[k] ? `${vpNom(k)} : trop loin avec ${VP.S.des[0] + VP.S.des[1]}, ou la porte est bouchée.` : 'Cette case est trop loin, ou déjà prise.', true); return; }
+    vpPrompt(); vpRender();
+});
+$('vp-hand').addEventListener('click', e => { const el = e.target.closest('.vpk'); if (!el || !vpDoitMontrer()) return; const c = el.dataset.id; if (!vpPeutMontrer(VP.S, 0).includes(c)) { vpMsg(`<b>${vpNom(c)}</b> n'est pas dans l'hypothèse : montre une carte entourée de bleu.`, true); return; } VP.sel = VP.sel === c ? null : c; vpRender(); });
+$('vp-acts').addEventListener('click', async e => {
+    const b = e.target.closest('[data-vp]'); if (!b) return;
+    const k = b.dataset.vp, S = VP.S;
+    if (k === 'solution') { if (S.elim[0] && !S.done && confirm('Voir la solution et arrêter cette enquête ?')) { vpFin(-1); vpRender(); $('vp-hyp').hidden = true; vpShowResult(); } return; }       // même pendant que les autres jouent
+    if (VP.busy) return;
+    if (k === 'montre') { if (!vpDoitMontrer() || !VP.sel) return; VP.busy = true; if (vpApres(vpRepond(0, VP.sel))) vpFinReponses(); return; }
+    if (k === 'carnet') { vpCarnet(); return; }
+    if (!vpTour()) return;
+    if (k === 'lance') vpFaitLance(0);
+    else if (k === 'passage' || k === 'va') { if (await vpFaitBouge(0, VP.sel, k === 'passage')) { vpRender(); vpPrompt(); } }
+    else if (k === 'reste') { if (vpApres(vpReste(0))) { vpSave(); vpRender(); vpPrompt(); } }
+    else if (k === 'fin') vpFaitFin(0);
+    else if (k === 'hypo') { const a = await vpDemande(false); if (a && vpTour()) vpFaitHypo(0, a[0], a[1]); }
+    else if (k === 'accuse') { const a = await vpDemande(true); if (a && vpTour()) vpFaitAccuse(0, a); }
+});
+$('vp-carnet').addEventListener('click', () => { if (VP.S) vpCarnet(); });
+$('vp-hist').addEventListener('click', () => { if (VP.S) vpHistorique(); });
+$('vp-hint').addEventListener('click', vpHint);
+$('vp-rules').addEventListener('click', () => showHelp(vpRulesHTML()));
+$('vp-menu').addEventListener('click', vpMenu);
+document.addEventListener('visibilitychange', () => { if (VP.active) vpSave(); });
+window.partition = { VP };
+// Qui a volé la partition ? : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, la reprendre, la tester
+declareJeu({
+    id: 'partition',
+    pays: 'France',
+    nom: 'Qui a volé la partition ?',
+    famille: 'societe',
+    sous: '3 à 6 joueurs, enquête',
+    desc: 'Le soir du concert, la partition a disparu ! Parcours la maison de la chorale, fais tes hypothèses, note les réponses dans ton carnet, et trouve le voleur, la cachette et le lieu avant les autres.',
+    origine: `Une enquête par déduction, dans l'esprit des grands jeux de détective anglais des années 1940. Personnages, cartes, plateau et dessins de ce jeu-ci : originaux, faits pour ce programme et pour une chorale. Toute ressemblance avec de vrais choristes serait un hasard !`,
+    actif: () => VP.active,
+    enregistrer: () => vpSave(),
+    partie: () => { const s = loadJSON('partition_game', null); return s && s.S && !s.S.done ? s : null; },
+    reprise: s => `Reprendre l'enquête · tour ${s.S.tours}, ${s.S.hist.length} hypothèse${s.S.hist.length > 1 ? 's' : ''}`,
+    enregistree: s => `Qui a volé la partition ? : enquête enregistrée, au tour <b>${s.S.tours}</b>.`,
+    reprendre: () => vpStart({ resume: true }),
+    ordis: o => o.vpN,
+    reglages: [{
+        lignes: [
+            { titre: 'La partition : adversaires', cle: 'vpN', choix: [[2, '2'], [3, '3'], [4, '4'], [5, '5']], defaut: 3 },
+            { titre: 'Les ordinateurs', cle: 'vpNiv', choix: [[1, 'Facile'], [2, 'Normal'], [3, 'Difficile']], defaut: 2 },
+            { titre: 'Ton personnage', cle: 'vpMoi', choix: VP_CARTES.slice(0, 6).map((c, i) => [i, c.court]), defaut: 0 },
+            { titre: 'Le carnet', cle: 'vpCarnet', choix: [['auto', 'Le jeu note ce que je vois'], ['moi', 'Je note tout']], defaut: 'auto' },
+            { titre: 'Dans un lieu', cle: 'vpRester', choix: [[false, 'Il faut en sortir et revenir'], [true, 'On peut y rester']], defaut: false },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `21 cartes : 6 choristes, 6 cachettes et 9 lieux. Une de chaque est cachée dans l'enveloppe. Deux dés pour avancer, et une seule accusation.` + resultatsHTML(vpStats(), 'enquête'),
+    }],
+    lancer: o => vpStart({ nai: o.vpN, niv: o.vpNiv, moi: o.vpMoi, carnet: o.vpCarnet, rester: o.vpRester }),
+    regles: o => avecTemp(VP, { n: o.vpN + 1, carnet: o.vpCarnet, rester: o.vpRester }, vpRulesHTML),
+    test: T => vpStart({ nai: T.n || 3, niv: T.niv, moi: T.moi, carnet: T.carnet, rester: T.rester }),
 });
 // =====================================================================
 // SCOPA : 40 cartes (italiennes ou françaises), toi contre l'ordinateur
