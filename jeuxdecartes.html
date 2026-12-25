@@ -208,6 +208,11 @@
 
     /* une règle importante, mise en valeur dans les règles d'un jeu */
     .box li.rappel { list-style: none; margin: 6px 0 6px -18px; background: #fff8e1; border-left: 4px solid #ffb300; border-radius: 6px; padding: 6px 10px; }
+    /* la vitesse de l'ordinateur, dans le menu ☰ */
+    .vitmenu { margin-top: 10px; font-size: 13px; font-weight: 700; color: #0b5d2b; }
+    .vitseg { display: flex; gap: 5px; margin-top: 5px; }
+    .vitseg button { flex: 1; padding: 8px 2px; border-radius: 9px; border: 2px solid #cfd8d2; background: #fff; color: #0b5d2b; font-size: 12.5px; font-weight: 700; }
+    .vitseg button.sel { background: #0b5d2b; color: #fff; border-color: #ffd54f; }
     /* ===================== Bouton ℹ️ et page d'infos (commun) ===================== */
     .infob { border: none; background: #fff; color: #0b5d2b; border-radius: 50%; width: 26px; height: 26px; padding: 0; font-size: 15px; line-height: 26px; vertical-align: middle;
         margin-left: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.35); cursor: pointer; flex-shrink: 0; }
@@ -2893,6 +2898,22 @@
     #crap-ann .tap { font-size: 11px; opacity: 0.6; margin-top: 6px; }
     /* la table ne bouge plus quand un message s'allonge ou qu'une rangée de boutons apparaît */
     #crap-foot { min-height: 48px; }
+    /* les coups de l'ordinateur : la carte choisie, la flèche vers sa place, puis la carte qui glisse */
+    #crap-board .scard.aisel { box-shadow: 0 0 0 4px #ffd54f, 0 4px 14px rgba(0,0,0,0.6); }
+    #crap-board .aidst { box-shadow: 0 0 0 4px #4fc3f7, 0 2px 8px rgba(0,0,0,0.5); }
+    #crap-board .scard.aifly { z-index: 900 !important; transition: left var(--fly) ease-in-out, top var(--fly) ease-in-out; box-shadow: 0 0 0 4px #ffd54f, 0 10px 20px rgba(0,0,0,0.6); }
+    #crap-arrow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 950; pointer-events: none; }
+    #crap-arrow .bord { stroke: #06281a; stroke-width: 9; } #crap-arrow .trait { stroke: #ffd54f; stroke-width: 5; }
+    #crap-arrow line { stroke-linecap: round; } #crap-arrow path { fill: #ffd54f; stroke: #06281a; stroke-width: 2; stroke-linejoin: round; }
+    #crap-arrow.fait { opacity: 0.4; }
+    #crap-foot #crap-next { background: #4fc3f7; color: #06281a; }
+    #crap-foot { min-height: 72px; }                   /* trois lignes de message : la table ne bouge pas */
+    #crap-msg { flex-basis: 150px; }
+    .crlog { padding-left: 22px; margin: 6px 0; font-size: 14px; line-height: 1.45; }
+    .crqui .tirc { width: 62px; height: 88px; } .crqui .tirr { font-size: 26px; } .crqui .tirs, .crqui .tirs svg { width: 30px; height: 30px; }
+    .crqui .tirp { min-width: 110px; padding: 8px; } .crqui .tirn { max-width: 130px; font-size: 14px; } .crqui .tirrow { gap: 14px; }
+    .crqui .tirres { font-size: 17px; font-weight: 700; text-align: center; }
+    @media (max-width: 410px) { #crap header .title { display: none; } #crap-msg { flex-basis: 110px; font-size: 13px; } #crap-foot { min-height: 80px; } #crap-foot button { padding: 9px 9px; } }
     /* ===================== SOLITAIRE ===================== */
     #sol { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #sol[hidden] { display: none; }
@@ -3685,12 +3706,13 @@
         <button class="top-btn" id="crap-menu" title="Menu">☰</button>
         <span class="title">Crapette</span>
         <div id="crap-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="crap-log" title="Les coups de l'ordinateur à son dernier tour">📜</button>
         <button class="top-btn" id="crap-undo" title="Annuler mes derniers coups">↶</button>
         <button class="top-btn" id="crap-hint" title="Indice">💡</button>
         <button class="top-btn" id="crap-rules" title="Règles">?</button>
     </header>
     <div id="crap-board"></div>
-    <div id="crap-foot"><div id="crap-msg"></div><button id="crap-discard" hidden>Écart ▸ fin du tour</button><button id="crap-pass" hidden>Passer mon tour</button><button id="crap-call" hidden>« Crapette ! »</button></div>
+    <div id="crap-foot"><div id="crap-msg"></div><button id="crap-discard" hidden>Écart ▸ fin du tour</button><button id="crap-pass" hidden>Passer mon tour</button><button id="crap-next" hidden>Suite ▸</button><button id="crap-call" hidden>« Crapette ! »</button></div>
     <div id="crap-ann" hidden></div>
 </div>
 <div id="sol" hidden>
@@ -3733,7 +3755,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.26';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.27';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -3827,7 +3849,7 @@ const DEFAULT_OPTIONS = {
     goals: { classique: 1000, coinche: 1500 },
     rules: Object.assign({}, DEFAULT_RULES),
 };
-const SPEED = { lente: 1100, normale: 650, rapide: 250 };
+const SPEED = { 'très lente': 2000, lente: 1100, normale: 650, rapide: 250 };
 const TEST = window.BELOTE_TEST || null;     // utilisé par les tests automatiques
 const ms = v => (TEST && !TEST.realtime ? 0 : v);
 let HALTED = false;                // après « Quitter » : le jeu s'arrête net
@@ -3874,6 +3896,7 @@ function modal(html, buttons, layer = 1, title = '') {
         const top = buttons.some(b => b.top);          // boutons en haut, dans une barre qui reste visible quand on fait défiler
         box.innerHTML = (top ? `<div class="topbar"><h3>${title}</h3><div class="tb"></div></div>` : '') + html + '<div class="btns"></div>';
         box.scrollTop = 0;
+        if (html.includes('class="menu-list"')) vitesseMenu(box);      // le menu ☰ d'un jeu : la vitesse de l'ordinateur
         const bb = box.querySelector('.btns'), tb = box.querySelector('.topbar .tb');
         for (const b of buttons) {
             const btn = document.createElement('button');
@@ -3888,6 +3911,26 @@ function modal(html, buttons, layer = 1, title = '') {
         ov.hidden = false;
         if (TEST && TEST.auto && layer === 1) { ov.hidden = true; resolve(buttons[0].value); }
     });
+}
+
+// La vitesse de l'ordinateur dans le menu ☰ de chaque jeu où il joue : le choix vaut tout de suite, et pour les parties suivantes
+function vitesseMenu(box) {
+    const d = Object.values(JEUX).find(x => x.actif());               // aucun : la belote ou la coinche
+    if (d && (!(d.reglages || []).some(b => (b.lignes || []).includes(VITESSE)) || (d.id === 'crapette' && !CR.vsAI))) return;
+    const act = () => (VITESSE.choix.some(c => c[0] === OPT.speed) ? OPT.speed : VITESSE.defaut);
+    const div = document.createElement('div');
+    div.className = 'vitmenu';
+    div.innerHTML = `<div>⏱ ${VITESSE.titre}</div><div class="vitseg">${VITESSE.choix.map(([v, t]) => `<button data-vit="${v}">${t}</button>`).join('')}</div>`;
+    const sel = () => div.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.vit === act()));
+    div.addEventListener('click', e => {
+        const b = e.target.closest('[data-vit]');
+        if (!b) return;
+        OPT = Object.assign({}, OPT, { speed: b.dataset.vit });
+        saveJSON('belote_options', OPT);
+        sel();
+    });
+    sel();
+    box.querySelector('.menu-list').after(div);
 }
 
 // Règles d'un jeu : le titre et « Fermer » restent en haut
@@ -4321,7 +4364,7 @@ $('btn-install-help').addEventListener('click', showInstallHelp);
 // ---------------- Écran de départ ----------------
 // Les réglages de chaque jeu sont dans sa déclaration (reglages : des blocs de lignes ; voir commun/jeux.js).
 // Lignes toutes faites, communes à beaucoup de jeux :
-const VITESSE = { titre: 'Vitesse de l\'ordinateur', cle: 'speed', choix: [['lente', 'Lente'], ['normale', 'Normale'], ['rapide', 'Rapide']], defaut: 'normale' };
+const VITESSE = { titre: 'Vitesse de l\'ordinateur', cle: 'speed', choix: [['très lente', 'Très lente'], ['lente', 'Lente'], ['normale', 'Normale'], ['rapide', 'Rapide']], defaut: 'normale' };
 const TON_NOM = { html: () => '<div class="names-grid" style="margin-top:8px;grid-template-columns:auto 1fr"><span>Ton nom</span><input data-name="0" maxlength="12" placeholder="Joueur 1"></div>' };
 // « Tes résultats » d'un jeu : st = ses statistiques, on = « donne » ou « manche »
 const resultatsHTML = (st, on = 'donne') => (st.manches ? `<br><b>Tes résultats</b> : ${st.gagnees || 0} ${on}${st.gagnees > 1 ? 's' : ''} gagnée${st.gagnees > 1 ? 's' : ''} sur ${st.manches}` +
@@ -6560,7 +6603,7 @@ const trPoigneeN = n => ({ 3: [13, 15, 18], 4: [10, 13, 15], 5: [8, 10, 13] })[n
 const trNext = p => (p + 1) % TR.n;
 const trBots = () => !!(TEST && TEST.trBots);
 const trIsHuman = p => p === 0 && !trBots();
-const trSpeed = () => ({ lente: 1000, normale: 620, rapide: 240 })[OPT.speed] || 620;
+const trSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 620, rapide: 240 })[OPT.speed] || 620;
 function trSeatName(p, n = TR.n) {
     if (p === 0) return pname0(0) || 'Toi';
     const N = { 3: ['', 'Droite', 'Gauche'], 4: ['', 'Droite', 'En face', 'Gauche'], 5: ['', 'Droite', 'Face droite', 'Face gauche', 'Gauche'] }[n];
@@ -7713,7 +7756,7 @@ const bdLvl = b => +b[0];
 const bdStrain = b => b[1];
 const bdIsBid = b => /^[1-7]/.test(b);
 const bdIdx = b => (bdLvl(b) - 1) * 5 + BD_STR.indexOf(bdStrain(b));
-const bdSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const bdSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
 const bdBots = () => !!(TEST && TEST.bdBots);
 const bdSideName = sd => (sd === 0 ? 'Nord-Sud' : 'Est-Ouest');
 const bdWho = p => (p === 0 ? 'Tu' : BD_SEAT[p]);
@@ -9371,7 +9414,7 @@ const WH = {
     sel: null, busy: false, aiRunning: false, gen: 0, over: false, partieOver: false, result: null, deals: 0, lastMsg: '',
 };
 const WH_TOURNANT = ['H', 'D', 'S', 'C', null];                            // l'atout tournant : cœur, carreau, pique, trèfle, puis sans atout
-const whSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const whSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
 const whBots = () => !!(TEST && TEST.whBots);
 const whIsHuman = p => p === 0 && !whBots();
 // les noms : toi, et les prénoms donnés aux ordinateurs (sinon leur place à table)
@@ -9807,7 +9850,7 @@ const PK = {
     taken: [0, 0, 0, 0], played: [], broken: false, scores: [0, 0], bags: [0, 0], history: [], dealNo: 0, but: 500, nilOk: true, perte200: false,
     sel: null, busy: false, aiRunning: false, gen: 0, over: false, partieOver: false, result: null, deals: 0, lastMsg: '',
 };
-const pkSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const pkSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
 const pkBots = () => !!(TEST && TEST.pkBots);
 const pkIsHuman = p => p === 0 && !pkBots();
 const pkName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, ['', 'Ouest', 'Nord', 'Est'][p]));
@@ -10372,7 +10415,7 @@ const euTeam = p => p % 2;
 const euName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
 const euSubj = p => (p === 0 ? 'Tu' : euName(p));
 const euIsHuman = p => p === 0 && !(TEST && TEST.euBots);
-const euSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const euSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
 const euWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 function euSort(H, t) {
     const ord = ['S', 'H', 'C', 'D'];
@@ -11077,7 +11120,7 @@ const pnTeam = p => p % 2;
 const pnName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
 const pnSubj = p => (p === 0 ? 'Tu' : pnName(p));
 const pnIsHuman = p => p === 0 && !(TEST && TEST.pnBots);
-const pnSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const pnSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
 const pnWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const pnP = u => u * PN.mult;                                                   // des unités aux points affichés
 function pnSort(H, t) {
@@ -12103,7 +12146,7 @@ const roTeam = p => p % 2;
 const roName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
 const roSubj = p => (p === 0 ? 'Tu' : roName(p));
 const roIsHuman = p => p === 0 && !(TEST && TEST.roBots);
-const roSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const roSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
 const roWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const roPartner = p => (p + 2) % 4;
 function roSort(H, t) {
@@ -12860,7 +12903,7 @@ const mnPartner = p => (p + 2) % 4;
 const mnName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
 const mnSubj = p => (p === 0 ? 'Tu' : mnName(p));
 const mnIsHuman = p => p === 0 && !(TEST && TEST.mnBots);
-const mnSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const mnSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
 const mnWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const mnDeck = () => { const a = []; for (const s of SUITS) for (const r of MN_RANKS) a.push({ s, r, id: r + s }); return a; };
 const mnBase = () => (MN.style === 'be' ? 30 : 34);                            // on marque ce qui dépasse 34 (à la française) ou 30 (à la belge)
@@ -13552,7 +13595,7 @@ const HT = {
 };
 const HT_QS = 'DS', HT_JD = 'VD';                                           // la Dame de pique, le Valet de carreau (Omnibus)
 const HT_DIRS = { 1: 'à gauche', 3: 'à droite', 2: 'en face', 0: 'pas d\'échange' };
-const htSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const htSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
 const htBots = () => !!(TEST && TEST.htBots);
 const htIsHuman = p => p === 0 && !htBots();
 const htName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, ['', 'Ouest', 'Nord', 'Est'][p]));
@@ -14265,7 +14308,7 @@ const skNext = p => (p + 1) % 3;
 const skName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, p === 1 ? 'Ordi 1' : 'Ordi 2'));
 const skSubj = p => (p === 0 ? 'Tu' : skName(p));
 const skIsHuman = p => p === 0 && !(TEST && TEST.skBots);
-const skSpeed = () => ({ lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
+const skSpeed = () => ({ 'très lente': 1700, lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
 const skGameName = g => (!g ? '' : g.type === 'R' ? 'Ramsch' : g.type === 'G' ? 'Grand' : g.type === 'N' ? 'Null' : { C: 'Trèfle', S: 'Pique', H: 'Cœur', D: 'Carreau' }[g.type]) +
     (g && g.hand ? ' Hand' : '') + (g && g.ouvert ? ' Ouvert' : '') + (g && g.type !== 'N' && g.schwarzAnn && !g.ouvert ? ', Schwarz annoncé' : g && g.type !== 'N' && g.schneiderAnn && !g.ouvert ? ', Schneider annoncé' : '');
 const skGameSym = t => (t === 'G' ? 'Grand' : t === 'N' ? 'Null' : SYM[t]);
@@ -15502,7 +15545,7 @@ const SF_ICON = {
 const sfName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, SF_NAME[p]));
 const sfShort = p => (p === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiName0(p) ? aiName0(p).slice(0, 3) : ['', 'G', 'F', 'D'][p]);
 const sfIsHuman = p => p === 0 && !(TEST && TEST.sfBots);
-const sfSpeed = () => ({ lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
+const sfSpeed = () => ({ 'très lente': 1700, lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
 const sfForehand = () => (SF.dealer + 1) % 4;
 const sfSN = s => SF_SN[SF.german ? 'de' : 'fr'][s];
 const sfRN = r => (SF.german ? { O: 'Ober', U: 'Unter', A: 'As', K: 'Roi' } : { O: 'Dame', U: 'Valet', A: 'As', K: 'Roi' })[r] || r;
@@ -16523,7 +16566,7 @@ const DK_TH = { solo: 24, damen: 19, buben: 20, fl: 19, re: 15, ko: 16 };
 const dkName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, DK_NAME[p]));
 const dkShort = p => (p === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiName0(p) ? aiName0(p).slice(0, 3) : ['', 'G', 'F', 'D'][p]);
 const dkIsHuman = p => p === 0 && !(TEST && TEST.dkBots);
-const dkSpeed = () => ({ lente: 950, normale: 600, rapide: 250 })[OPT.speed] || 600;
+const dkSpeed = () => ({ 'très lente': 1700, lente: 950, normale: 600, rapide: 250 })[OPT.speed] || 600;
 const dkForehand = () => (DK.dealer + 1) % 4;
 const dkPtsOf = c => DK_PTS[c.r];
 const dkWon = i => DK.players[i].won.reduce((t, c) => t + dkPtsOf(c), 0);
@@ -17551,7 +17594,7 @@ const zlBeats = (c, w) => { const a = zlCat(c), b = zlCat(w); return a === b ? z
 const zlName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
 const zlSubj = p => (p === 0 ? 'Tu' : zlName(p));
 const zlIsHuman = p => p === 0 && !(TEST && TEST.zlBots);
-const zlSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const zlSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
 const zlWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 function zlSort(H) {
     const k = c => (zlT(c) ? ZL_TR.indexOf(c.id) : 20 + ['C', 'S', 'H'].indexOf(c.s) * 10 + ZL_PL.indexOf(c.r));
@@ -18400,7 +18443,7 @@ const gjName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, p === 1 ? 'Ordi 1'
 const gjSubj = p => (p === 0 ? 'Tu' : gjName(p));
 const gjIsHuman = p => p === 0 && !(TEST && TEST.gjBots);
 const gjNext = p => (p + 1) % 3;
-const gjSpeed = () => ({ lente: 950, normale: 600, rapide: 250 })[OPT.speed] || 600;
+const gjSpeed = () => ({ 'très lente': 1700, lente: 950, normale: 600, rapide: 250 })[OPT.speed] || 600;
 const gjSort = H => H.sort((a, b) => GJ_SUITS.indexOf(a.s) - GJ_SUITS.indexOf(b.s) || gjStr(b) - gjStr(a));
 
 // --- Donne : 32 cartes chacun ; le jour on ouvre avec le Roi des Soleils, la nuit avec le Roi des Lunes ---
@@ -19014,7 +19057,7 @@ const brPts = c => BR_PTS[c.n] || 0;
 const brName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(1, 'Ordinateur'));
 const brLe1 = () => aiNm(1, "l'ordinateur");
 const brIsHuman = p => p === 0 && !(TEST && TEST.brBots);
-const brSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const brSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
 const brSuitName = s => (BR.es ? SC_SUITES[s] : SC_SUITFR[s]);
 const brRankName = n => (BR.es ? { 1: 'As', 10: 'Sota', 11: 'Caballo', 12: 'Rey' } : { 1: 'As', 10: 'Valet', 11: 'Dame', 12: 'Roi' })[n] || String(n);
 const brCn = c => `${brRankName(c.n)} ${/^[aeiouy]/i.test(brSuitName(c.s)) ? "d'" : 'de '}${brSuitName(c.s)}`;
@@ -19476,7 +19519,7 @@ const srName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, SR.n === 2 ? 'Ordi
 const srSubj = p => (p === 0 ? 'Tu' : srName(p));
 const srIsHuman = p => p === 0 && !(TEST && TEST.srBots);
 const srNext = p => (p + 1) % SR.n;
-const srSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const srSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
 const srWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const srArt = c => `${c.r === 'A' ? "l'" : c.r === 'D' ? 'la ' : 'le '}${SR_RN[c.r] || c.r} de ${SUITNAME[c.s]}`;
 const srPts = c => (c.r === '6' ? 3 : c.r === '7' ? 2 : 1);
@@ -19972,7 +20015,7 @@ const alName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, AL_SEATS[p]));
 const alLe = p => (p === 0 ? 'tu' : alName(p));
 const alBots = () => !!(TEST && TEST.alBots);
 const alIsHuman = p => p === 0 && !alBots();
-const alSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const alSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
 const alWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const alSort = H => H.sort((a, b) => alForce(a) - alForce(b) || AL_SUITS.indexOf(a.s) - AL_SUITS.indexOf(b.s));
 
@@ -20625,7 +20668,7 @@ const tuName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, TU_SEATS[p]));
 const tuLe = p => (p === 0 ? 'tu' : tuName(p));
 const tuBots = () => !!(TEST && TEST.tuBots);
 const tuIsHuman = p => p === 0 && !tuBots();
-const tuSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const tuSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
 const tuWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 function tuSort(H) { return H.sort((a, b) => (a.s === TU.trump) - (b.s === TU.trump) || TU_SUITS.indexOf(a.s) - TU_SUITS.indexOf(b.s) || tuPow(b) - tuPow(a)); }
 
@@ -21283,7 +21326,7 @@ const muNextA = p => (p + 3) % 4;                                               
 const muTeam = p => p % 2;                                                      // 0 : toi et Nord ; 1 : Ouest et Est
 const muPart = p => (p + 2) % 4;
 const muOrder = () => { const o = [MU.mano]; for (let i = 0; i < 3; i++) o.push(muNextA(o[i])); return o; };
-const muSpeed = () => ({ lente: 1100, normale: 750, rapide: 300 })[OPT.speed] || 750;
+const muSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 750, rapide: 300 })[OPT.speed] || 750;
 const muBots = () => !!(TEST && TEST.muBots);
 const muIsHuman = p => p === 0 && !muBots();
 const muName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, ['', 'Ouest', 'Nord', 'Est'][p]));
@@ -22281,7 +22324,7 @@ const poBlinds = () => PO_LEVELS[Math.min(PO.level, PO_LEVELS.length - 1)];
 const poName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
 const poSubj = p => (p === 0 ? 'Tu' : poName(p));
 const poIsHuman = p => p === 0 && !(TEST && TEST.poBots);
-const poSpeed = () => ({ lente: 1100, normale: 750, rapide: 300 })[OPT.speed] || 750;
+const poSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 750, rapide: 300 })[OPT.speed] || 750;
 const poWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 
 // ================= Les mains : la valeur d'une main de 5 cartes, puis la meilleure de 7 =================
@@ -23066,7 +23109,7 @@ const BJ_RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'V', 'D', '
 const bjV = c => (c.r === 'A' ? 1 : BJ_TENS.includes(c.r) ? 10 : +c.r);           // 1 (As) … 10
 const bjIsHuman = s => s === 0 && !(TEST && TEST.bjBots);
 const bjName = s => (s === 0 ? (pname0(0) || 'Toi') : aiNm(s, 'Ordi ' + s));
-const bjSpeed = () => ({ lente: 1100, normale: 750, rapide: 300 })[OPT.speed] || 750;
+const bjSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 750, rapide: 300 })[OPT.speed] || 750;
 const bjWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 // les tempéraments des ordinateurs : la stratégie de base ; « prudent » ne risque jamais de sauter ; « compteur » compte les cartes (Hi-Lo)
 const BJ_KINDS = { base: 'stratège', prudent: 'prudent', compteur: 'compteur' };
@@ -23916,7 +23959,7 @@ const tcPart = p => (p + 2) % 4;
 const tcNext = p => (p + 3) % 4;                                                // sens inverse des aiguilles d'une montre
 const tcBots = () => !!(TEST && TEST.tcBots);
 const tcIsHuman = p => p === 0 && !tcBots();
-const tcSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const tcSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
 const tcWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const tcSaveKey = () => (TC.v === 'arg' ? 'truco_game' : 'truc_game');
 const tcStatKey = () => (TC.v === 'arg' ? 'truco_stats' : 'truc_stats');
@@ -25244,7 +25287,7 @@ const rmIsHuman = p => p === 0 && !(TEST && TEST.ramiBots);
 const rmCn = c => (rmIsJ(c) ? 'Joker' : cname(c));
 const rmList = cards => cards.map(rmCn).join(' ');
 const rmWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
-const rmSpeed = () => ({ lente: 1000, normale: 620, rapide: 260 })[OPT.speed] || 620;
+const rmSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 620, rapide: 260 })[OPT.speed] || 620;
 
 // --- Combinaisons : suite (même couleur, cartes qui se suivent) ou brelan/carré (même valeur, couleurs différentes) ---
 // Renvoie { ok, type, cards (rangées), value (points pour la première pose), jAs (ce que vaut le joker) } ou { ok: false, why }
@@ -26240,7 +26283,7 @@ const cnNeedTxt = t => (CN.n === 2 ? `il te faut 2 canastas pour sortir (tu en a
 const cnBots = () => !!(TEST && TEST.cnBots);
 const cnIsHuman = p => p === 0 && !cnBots();
 const cnWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
-const cnSpeed = () => ({ lente: 1000, normale: 620, rapide: 260 })[OPT.speed] || 620;
+const cnSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 620, rapide: 260 })[OPT.speed] || 620;
 const cnTop = () => CN.pile[CN.pile.length - 1] || null;
 // Le minimum de la première pose, selon le score de l'équipe
 const cnMin = t => (CN.scores[t] < 0 ? 15 : CN.scores[t] < 1500 ? 50 : CN.scores[t] < 3000 ? 90 : 120);
@@ -27465,7 +27508,7 @@ function chNextActive(p) { let q = chNext(p); for (let i = 0; i < CH.n && CH.out
 const chActive = () => CH.scores.map((_, p) => p).filter(p => !CH.out[p]);
 const chBots = () => !!(TEST && TEST.chBots);
 const chIsHuman = p => p === 0 && !chBots();
-const chSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const chSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
 const chWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 function chDeck() {
     const d = [];
@@ -28307,7 +28350,7 @@ const giSum = A => A.reduce((t, c) => t + giVal(c), 0);
 const giName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi'));
 const giSubj = p => (p === 0 ? 'Tu' : giName(p));
 const giIsHuman = p => p === 0 && !(TEST && TEST.giBots);
-const giSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const giSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
 const giWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const giBon = () => (GI.bonus === '25' ? { gin: 25, under: 25, box: 25 } : { gin: 20, under: 10, box: 20 });
 
@@ -28989,7 +29032,7 @@ const cbVal = c => Math.min(10, cbN(c));
 const cbName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi'));
 const cbSubj = p => (p === 0 ? 'Tu' : cbName(p));
 const cbIsHuman = p => p === 0 && !(TEST && TEST.cbBots);
-const cbSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const cbSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
 const cbWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const CB_ALL = (() => { const a = []; for (const s of ['S', 'H', 'C', 'D']) for (const r of CB_RK) a.push({ r, s, id: r + s }); return a; })();
 const cbSort = H => H.sort((a, b) => cbN(a) - cbN(b) || 'SHCD'.indexOf(a.s) - 'SHCD'.indexOf(b.s));
@@ -29571,7 +29614,7 @@ const drCn = c => cname(c);
 const drList = cards => cards.map(drCn).join(' ');
 const drBots = () => !!(TEST && TEST.drBots);
 const drIsHuman = p => p === 0 && !drBots();
-const drSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const drSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
 const drWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const drRk = r => ({ V: 'Valet', D: 'Dame', R: 'Roi', A: 'As' })[r] || r;
 const drRks = r => ({ V: 'Valets', D: 'Dames', R: 'Rois', A: 'As' })[r] || r;
@@ -30261,7 +30304,7 @@ const phFig = r => ['V', 'D', 'R'].includes(r);
 const phName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
 const phSubj = p => (p === 0 ? 'Tu' : phName(p));
 const phIsHuman = p => p === 0 && !(TEST && TEST.phBots);
-const phSpeed = () => ({ lente: 950, normale: 600, rapide: 240 })[OPT.speed] || 600;
+const phSpeed = () => ({ 'très lente': 1700, lente: 950, normale: 600, rapide: 240 })[OPT.speed] || 600;
 const phWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const phRk = (r, k = 1) => (k > 1 ? `${k} ${({ A: 'As', R: 'Rois', D: 'Dames', V: 'Valets' })[r] || r}` : `${r === 'A' ? 'un As' : r === 'D' ? 'une Dame' : 'un ' + (PH_RN[r] || r)}`);
 const phTop = () => PH.pile[PH.pile.length - 1] || null;
@@ -30715,7 +30758,7 @@ const sgV = r => SG_R.indexOf(r);
 const sgName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
 const sgSubj = p => (p === 0 ? 'Tu' : sgName(p));
 const sgIsHuman = p => p === 0 && !(TEST && TEST.sgBots);
-const sgSpeed = () => ({ lente: 950, normale: 600, rapide: 240 })[OPT.speed] || 600;
+const sgSpeed = () => ({ 'très lente': 1700, lente: 950, normale: 600, rapide: 240 })[OPT.speed] || 600;
 const sgWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const sgCn = c => `${c.r === 'D' ? 'la Dame' : c.r === 'A' ? "l'As" : 'le ' + (SG_RN[c.r] || c.r)} de ${SUIT_NAME[c.s]}`;   // « le 7 de cœur »
 const sgRk = r => (r === 'D' ? 'une Dame' : r === 'A' ? 'un As' : 'un ' + (SG_RN[r] || r));
@@ -31272,7 +31315,7 @@ const ynName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, YN.n === 2 ? 'Ordi
 const ynLe = p => (p === 0 ? 'tu' : aiNm(p, YN.n === 2 ? "l'ordinateur" : `Ordi ${p}`));
 const ynIsHuman = p => p === 0 && !(TEST && TEST.yanivBots);
 const ynNext = p => { let q = p; do { q = (q + 1) % YN.n; } while (YN.out[q] && q !== p); return q; };
-const ynSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const ynSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
 
 // --- Ce qu'on peut jeter : une carte, une série de même valeur, une suite (≥ 3, même couleur, As en bas, jokers) ---
 function ynAnalyze(cards, low = null) {          // low : combien de jokers en trop vont au début de la suite (null : à la fin si possible)
@@ -31822,7 +31865,7 @@ const mmRk = r => ({ A: 'un As', R: 'un Roi', D: 'une Dame', V: 'un Valet' })[r]
 const mmIsHuman = p => p === 0 && !(TEST && TEST.mmBots);
 const mmNext = (p, k = 1) => (p + k) % MM.n;
 const mmTop = () => MM.discard[MM.discard.length - 1];
-const mmSpeed = () => ({ lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
+const mmSpeed = () => ({ 'très lente': 1700, lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
 const mmArt = c => (c.r === 'A' ? "l'" : c.r === 'D' ? 'la ' : 'le ') + RNAME[c.r] + ' de ' + SUITNAME[c.s];
 const mmHandPts = H => H.reduce((t, c) => t + MM_PTS[c.r], 0);
 
@@ -32368,7 +32411,7 @@ const eiSubj = p => (p === 0 ? 'Tu' : eiName(p));
 const eiIsHuman = p => p === 0 && !(TEST && TEST.eiBots);
 const eiNext = (p, k = 1) => ((p + k * EI.dir) % EI.n + EI.n) % EI.n;
 const eiTop = () => EI.discard[EI.discard.length - 1];
-const eiSpeed = () => ({ lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
+const eiSpeed = () => ({ 'très lente': 1700, lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
 const eiWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const eiArt = c => (c.r === 'A' ? "l'As" : c.r === 'D' ? 'la Dame' : 'le ' + (EI_RN[c.r] || c.r)) + ' de ' + EI_SN[c.s];
 const eiSpecial = c => EI.special && (c.r === '2' || c.r === 'D' || c.r === 'A');
@@ -32934,7 +32977,7 @@ const woName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, WO.n === 2 ? 'Ordi
 const woSubj = p => (p === 0 ? 'Tu' : woName(p));
 const woIsHuman = p => p === 0 && !(TEST && TEST.woBots);
 const woTop = () => WO.discard[WO.discard.length - 1];
-const woSpeed = () => ({ lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
+const woSpeed = () => ({ 'très lente': 1700, lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
 const woWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const woPts = c => (c.s === 'W' ? 20 : c.s === 'E' ? 2 * c.v : c.v);
 const woHandPts = H => H.reduce((t, c) => t + woPts(c), 0);
@@ -33538,7 +33581,7 @@ const kdWinCard = c => kdIsAns(c) || kdIsQ(c);
 const kdName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, KD.n === 2 ? 'Ordi' : 'Ordi ' + p));
 const kdSubj = p => (p === 0 ? 'Tu' : kdName(p));
 const kdIsHuman = p => p === 0 && !(TEST && TEST.kdBots);
-const kdSpeed = () => ({ lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
+const kdSpeed = () => ({ 'très lente': 1700, lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
 const kdWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const kdArt = c => (kdIsJ(c) ? 'un joker' : `${c.r === 'A' ? "l'" : c.r === 'D' ? 'la ' : 'le '}${KD_RN[c.r] || c.r} de ${SUITNAME[c.s]}`);
 const kdNext = (p, k = 1) => ((p + KD.dir * k) % KD.n + KD.n * 4) % KD.n;
@@ -34136,7 +34179,7 @@ const sjSubj = p => (p === 0 ? 'Tu' : sjName(p));
 const sjIsHuman = p => p === 0 && !(TEST && TEST.sjBots);
 const sjNext = p => (p + 1) % SJ.n;
 const sjPrev = p => (p + SJ.n - 1) % SJ.n;
-const sjSpeed = () => ({ lente: 900, normale: 560, rapide: 220 })[OPT.speed] || 560;
+const sjSpeed = () => ({ 'très lente': 1600, lente: 900, normale: 560, rapide: 220 })[OPT.speed] || 560;
 const sjWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const sjArt = c => `${c.r === 'A' ? "l'" : c.r === 'D' ? 'la ' : 'le '}${({ A: 'As', V: 'Valet', D: 'Dame', R: 'Roi' })[c.r] || c.r} de ${SUITNAME[c.s]}`;
 const sjStarted = () => Object.values(SJ.lay).some(Boolean);
@@ -34551,7 +34594,7 @@ const dzLe = p => (p === 0 ? 'tu' : dzName(p));
 const dzNext = p => (p + 1) % 3;
 const dzBots = () => !!(TEST && TEST.dzBots);
 const dzIsHuman = p => p === 0 && !dzBots();
-const dzSpeed = () => ({ lente: 1200, normale: 750, rapide: 300 })[OPT.speed] || 750;
+const dzSpeed = () => ({ 'très lente': 2150, lente: 1200, normale: 750, rapide: 300 })[OPT.speed] || 750;
 const dzWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const dzEnemy = (p, q) => p !== q && (p === DZ.lord || q === DZ.lord);
 
@@ -35325,7 +35368,7 @@ const prRn = v => PR_RN[v] || String(v);
 const prRns = v => ({ 11: 'Valets', 12: 'Dames', 13: 'Rois', 14: 'As', 15: '2' })[v] || String(v);
 const prIsHuman = p => p === 0 && !(TEST && TEST.prBots);
 const prName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
-const prSpeed = () => ({ lente: 1100, normale: 750, rapide: 300 })[OPT.speed] || 750;
+const prSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 750, rapide: 300 })[OPT.speed] || 750;
 const prWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const prNext = p => (p + 1) % PR.n;
 // la force d'une valeur : à l'envers après une révolution
@@ -36047,7 +36090,7 @@ const scSubsets = (table, target) => {                                          
     }
     return out;
 };
-const scSpeed = () => ({ lente: 1100, normale: 700, rapide: 300 })[OPT.speed] || 700;
+const scSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 700, rapide: 300 })[OPT.speed] || 700;
 const scDen = 'deniers';
 const scSettebello = c => c.s === 'D' && c.v === 7;
 
@@ -36727,7 +36770,7 @@ const sqName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, SQ_NAME[p]));
 const sqWho = p => ['Tu', "L'ordi de droite", 'Ton partenaire', "L'ordi de gauche"][p];
 const sqTeam = p => p % 2;
 const sqIsHuman = p => p === 0 && !(TEST && TEST.sqBots);
-const sqSpeed = () => ({ lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const sqSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
 const sqTeamName = t => (t === 0 ? 'Nous' : 'Eux');
 
 // --- Donne : scientifique = 10 cartes chacun, table vide ; classique = 9 chacun et 4 sur la table ---
@@ -37404,7 +37447,7 @@ const kkBots = () => !!(TEST && TEST.kkBots);
 const kkIsHuman = p => p === 0 && !kkBots();
 const kkName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(1, 'Ordi'));
 const kkLe = p => (p === 0 ? 'tu' : kkName(p));
-const kkSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const kkSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
 const kkWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const kkMoisDe = m => KK_MOISNOM[m];
 const kkSort = H => H.sort((a, b) => kkC(a).m - kkC(b).m || 'LARP'.indexOf(kkC(a).t) - 'LARP'.indexOf(kkC(b).t));
@@ -38166,7 +38209,7 @@ const rdRk = n => (n === 1 ? 'l\'As' : ['Sota', 'Dame'].includes(rdRankName(n)) 
 const rdName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(1, 'Ordi'));
 const rdBots = () => !!(TEST && TEST.rdBots);
 const rdIsHuman = p => p === 0 && !rdBots();
-const rdSpeed = () => ({ lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+const rdSpeed = () => ({ 'très lente': 2000, lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
 const rdWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 function rdDeck() { const d = []; for (const s of RD_SUITS) for (const n of RD_ORDER) d.push({ n, s, id: n + s }); return d; }
 function rdSortTable() { RD.table.sort((a, b) => rdPos(a.n) - rdPos(b.n)); }
@@ -38776,11 +38819,11 @@ const CR = {
     active: false, busy: false, aiRunning: false, gen: 0, players: [], found: [], tab: [], turn: 0,
     jetons: [0, 0], goal: 3, manche: 0, over: false, lastWinner: null, overWhy: '',
     vsAI: true, fautes: 'crapette', turns: 0, idle: 0, passes: 0,
-    undo: [], aiMoved: new Set(), els: {}, slots: {}, badges: {}, tags: [],
+    undo: [], aiMoved: new Set(), log: [], pas: false, suite: null, els: {}, slots: {}, badges: {}, tags: [],
 };
 let CL = null;     // dimensions de la table de crapette
 const topc = a => a[a.length - 1];
-const CR_SPEED = { lente: 950, normale: 560, rapide: 230 };
+const CR_SPEED = { 'très lente': 1600, lente: 950, normale: 560, rapide: 230 };
 const crSpeed = () => CR_SPEED[OPT.speed] || 560;
 const crWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
 const crIsHuman = p => !(TEST && TEST.crapBots) && (p === 0 || !CR.vsAI);
@@ -39061,6 +39104,61 @@ function crAiFaultAction(p, a) {
     const bad = opts.filter(x => crFault(p, x));
     return bad.length ? bad[Math.floor(Math.random() * bad.length)] : null;
 }
+// Montrer le coup de l'ordinateur avant de le jouer : sa carte (jaune), sa destination (bleu), une flèche, et une phrase
+const crRapide = () => TEST && !TEST.realtime;          // tests automatiques : rien à montrer
+function crShowOff() {
+    $('crap-board').querySelectorAll('.aisel, .aidst').forEach(e => e.classList.remove('aisel', 'aidst'));
+    const s = $('crap-arrow'); if (s) { s.innerHTML = ''; s.classList.remove('fait'); }
+}
+function crShowMove(p, a) {
+    crShowOff();
+    const P = CR.players[p], le = ucf(crLe(p));
+    let from, to, txt;
+    if (a.kind === 'move') {
+        const c = crSrcCard(p, a.src);
+        from = CR.els[c.id]; to = crDstEl(p, a.dst);
+        txt = `${le} prend le ${cname(c)} ${a.src.from === 'crap' ? 'de sa crapette' : a.src.from === 'hand' ? 'retourné du talon' : "d'une colonne"} ➜ ${crDstTxt(p, a.dst)}.`;
+    } else if (a.kind === 'discard') {
+        from = CR.els[P.hand.id]; to = crDstEl(p, { to: 'ecart' });
+        txt = `${le} met le ${cname(P.hand)} ➜ sur son écart : fin de son tour.`;
+    } else if (a.kind === 'draw') {
+        from = P.talon.length ? CR.els[topc(P.talon).id] : CR.els[topc(P.ecart).id];
+        to = P.talon.length ? CR.slots['hand' + p] : CR.slots['talon' + p];
+        txt = P.talon.length ? `${le} va retourner une carte de son talon.` : `Son talon est vide : ${crLe(p)} retourne son écart.`;
+    } else { crMsg(`${le} ne peut plus jouer : il passe.`); return; }
+    from.classList.add('aisel'); to.classList.add('aidst');
+    crMsg(txt);
+    // la flèche, de la carte à sa place
+    const c = el => [parseFloat(el.style.left) + CL.w / 2, parseFloat(el.style.top) + CL.h / 2];
+    const [xa, ya] = c(from), [xb, yb] = c(to), L = Math.hypot(xb - xa, yb - ya);
+    if (L < 4) return;
+    const ux = (xb - xa) / L, uy = (yb - ya) / L, d1 = Math.min(CL.w * 0.5, L * 0.35), d2 = Math.min(CL.w * 0.3, L * 0.2);   // sans cacher les deux cartes
+    const x1 = xa + ux * d1, y1 = ya + uy * d1, x2 = xb - ux * d2, y2 = yb - uy * d2;
+    const t = Math.max(11, CL.w * 0.26), bx = x2 - ux * t, by = y2 - uy * t;
+    const l = cls => `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}"/>`;
+    $('crap-arrow').innerHTML = l('bord') + l('trait') + `<path d="M${x2} ${y2} L${bx - uy * t * 0.7} ${by + ux * t * 0.7} L${bx + uy * t * 0.7} ${by - ux * t * 0.7} Z"/>`;
+}
+// Le temps de regarder ; en « un par un », on attend « Suite » (ou un toucher sur la table)
+async function crShowWait() {
+    if (!CR.pas) { await crWait(crSpeed() * 1.7); return; }
+    $('crap-next').hidden = false;
+    await new Promise(r => { CR.suite = r; });
+    CR.suite = null;
+    $('crap-next').hidden = true;
+}
+function crSuite() { if (CR.suite) CR.suite(); }
+// La carte qui bouge glisse lentement, par-dessus les autres
+function crFly(card) {
+    const el = CR.els[card.id], t = Math.min(1100, Math.max(260, crSpeed() * 0.95));
+    el.style.setProperty('--fly', t + 'ms');
+    el.classList.add('aifly');
+    setTimeout(() => el.classList.remove('aifly'), t + 40);
+    return t;
+}
+function crShowLog() {
+    const L = CR.log;
+    modal(`<h3>${CR.aiRunning ? 'Son tour, jusqu\'ici' : 'Son dernier tour'}</h3>` + (L.length ? `<ol class="crlog">${L.map(x => `<li>${x}</li>`).join('')}</ol>` : `<p>${ucf(crLe(1))} n'a pas encore joué.</p>`), [{ label: 'Fermer', value: 1 }], 2);
+}
 function crAiDo(p, a) {
     const P = CR.players[p], le = ucf(crLe(p));
     const vsMe = CR.vsAI && crIsHuman(1 - p);
@@ -39075,19 +39173,22 @@ function crAiDo(p, a) {
         else if (a.dst.to === 'ocrap') t = vsMe ? `${le} charge ta crapette avec le ${cname(card)} !` : `${le} charge la crapette ${crDe(1 - p)} avec le ${cname(card)}.`;
         else if (a.dst.to === 'oecart') t = vsMe ? `${le} charge ton écart avec le ${cname(card)} !` : `${le} charge l'écart ${crDe(1 - p)} avec le ${cname(card)}.`;
         else t = `${le} pose le ${cname(card)} ${where}.`;
-        crMsg(t);
+        if (r.revealed) t += ` Sa crapette découvre le ${cname(r.revealed)}.`;
+        crMsg(t); CR.log.push(t);
     } else if (a.kind === 'draw') {
         const r = crDraw(p);
         crSave(); crRender();
-        crMsg(r.flipped ? `${le} retourne son écart : il refait son talon.` : `${le} retourne le ${cname(P.hand)}.`);
-    } else if (a.kind === 'discard') crDiscard(p);
-    else crPass(p);
+        const t = r.flipped ? `${le} retourne son écart : il refait son talon.` : `${le} retourne le ${cname(P.hand)}.`;
+        crMsg(t); CR.log.push(t);
+    } else if (a.kind === 'discard') { CR.log.push(`${le} pose le ${cname(P.hand)} sur son écart : fin de son tour.`); crDiscard(p); }
+    else { CR.log.push(`${le} passe.`); crPass(p); }
 }
 async function crAiTurn() {
-    if (CR.aiRunning || CR.callPending || !CR.active || CR.over || crIsHuman(CR.turn)) return;
+    if (CR.aiRunning || CR.callPending || CR.qui || !CR.active || CR.over || crIsHuman(CR.turn)) return;
     const p = CR.turn, gen = CR.gen;
     CR.aiRunning = CR.busy = true;
     CR.aiFault = null; CR.callWindow = false;
+    CR.log = [];
     crRender();
     try {
         await crWait(crSpeed() * 1.3);
@@ -39104,23 +39205,34 @@ async function crAiTurn() {
                 if (f && !voulue) window.crapette.violations.push({ p, a, f: f.code, text: f.text });
                 if (voulue) window.crapette.voulues++;
             }
+            let fly = 0;
+            if (!crRapide()) {
+                crShowMove(p, a);
+                await crShowWait();
+                if (HALTED || !CR.active || CR.over || CR.turn !== p || gen !== CR.gen) break;          // « Crapette ! », abandon… pendant qu'on regardait
+                const c = a.kind === 'move' ? crSrcCard(p, a.src) : a.kind === 'discard' ? CR.players[p].hand : a.kind === 'draw' ? topc(CR.players[p].talon) : null;
+                if (c) fly = crFly(c);
+                $('crap-arrow').classList.add('fait');
+            }
             crAiDo(p, a);
             if (TEST && TEST.check) TEST.check(CR);
             if (CR.over || CR.turn !== p) break;
-            await crWait(crSpeed());
+            await crWait(fly + crSpeed() * (CR.pas ? 0.4 : 0.9));
         }
     } finally {
+        CR.suite = null; $('crap-next').hidden = true;
         CR.aiRunning = false; CR.busy = false;
     }
     if (CR.active && !CR.over) {
         crRender();
-        if (gen !== CR.gen && !CR.callPending && !crIsHuman(CR.turn)) setTimeout(crAiTurn, 0);
+        if (!CR.callPending && !crIsHuman(CR.turn)) setTimeout(crAiTurn, 0);
     }
 }
 
 // --- Fin de manche, partie ---
 function crFinish(winner, why = '') {
-    CR.over = true; CR.lastWinner = winner; CR.overWhy = why; CR.gen++;
+    crShowOff();
+    CR.over = true; CR.lastWinner = winner; CR.overWhy = why; CR.gen++; crSuite();
     if (winner !== null) CR.jetons[winner]++;
     const partie = CR.jetons.some(j => j >= CR.goal);
     if (CR.vsAI && !(TEST && TEST.crapBots)) crStat(s => {
@@ -39165,7 +39277,7 @@ async function crShowResult() {
 }
 function crNewPartie() { CR.jetons = [0, 0]; CR.manche = 0; crNewManche(); }
 function crNewManche(seed) {
-    CR.gen++;
+    CR.gen++; crSuite(); crShowOff(); CR.log = [];
     CR.manche++;
     if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 100000 + (CR.deals = (CR.deals || 0) + 1);   // tests : une donne différente à chaque fois
     crNewDeal(seed);
@@ -39183,7 +39295,30 @@ function crNewManche(seed) {
     const why = force(a) === force(b) ? 'mêmes cartes : tirage au sort' : `${cname(s === 0 ? a : b)} contre ${cname(s === 0 ? b : a)}`;
     const who = s === 0 && CR.vsAI ? 'tu commences' : `${crName(s)} commence`;
     crMsg(`Manche ${CR.manche} : ${who} (${why}).` + (crIsHuman(s) ? ' Touche une carte pour la jouer, ou fais-la glisser.' : ''));
-    if (!crIsHuman(s)) setTimeout(crAiTurn, TEST && !TEST.realtime ? 0 : 900);
+    const go = () => { if (!crIsHuman(s)) setTimeout(crAiTurn, crRapide() ? 0 : 900); };
+    if (TEST && !TEST.tirage) go(); else crQuiCommence([a, b], s, force(a) === force(b), go);
+}
+// Qui commence : les deux cartes de crapette retournées l'une après l'autre, puis le résultat ; rien ne se joue avant « C'est parti ! »
+function crQuiCommence(cartes, s, egal, fin) {
+    CR.busy = CR.qui = true;                                              // la main n'est à personne pendant ce temps
+    crRender();
+    const nom = p => (p === 0 && CR.vsAI && !pname0(0) ? 'Toi' : ucf(crName(p)));
+    const carte = c => `<div class="tirc${RED[c.s] ? ' red' : ''}"><span class="tirr">${c.r}</span><span class="tirs">${SUI(c.s)}</span></div>`;
+    const res = egal ? 'Les deux mêmes cartes : on tire au sort.<br>' : `Le ${cname(cartes[s])} est plus fort que le ${cname(cartes[1 - s])}.<br>`;
+    modal(`<h3>🎲 Manche ${CR.manche} : qui commence ?</h3><p class="tirint">On compare les cartes du dessus des deux crapettes : la plus forte commence.</p>
+        <div class="crqui"><div class="tirrow">${[0, 1].map(p => `<div class="tirp" data-p="${p}"><div class="tirn">${nom(p)}</div><div class="tirflip hid">${carte(cartes[p])}</div></div>`).join('')}</div>
+        <div class="tirres hid">${res}▶ ${s === 0 && CR.vsAI ? 'Tu commences !' : `${ucf(crLe(s))} commence !`}</div></div>`, [{ label: "C'est parti !", value: 1 }], 2)
+        .then(() => { CR.busy = CR.qui = false; crRender(); fin(); });
+    const box = $('box2'), btn = box.querySelector('.btns button'), pas = TEST ? 15 : 700;
+    btn.disabled = true; btn.style.visibility = 'hidden';
+    const F = [...box.querySelectorAll('.crqui .tirflip')];
+    setTimeout(() => F[0].classList.remove('hid'), pas);
+    setTimeout(() => F[1].classList.remove('hid'), pas * 2);
+    setTimeout(() => {
+        box.querySelector(`.crqui .tirp[data-p="${s}"]`).classList.add('win', 'shown');
+        box.querySelector('.crqui .tirres').classList.remove('hid');
+        btn.disabled = false; btn.style.visibility = '';
+    }, pas * 3);
 }
 
 // --- Sauvegarde et statistiques ---
@@ -39268,6 +39403,7 @@ function crBuild() {
         CR.els[r + s + d] = el;
     }
     for (const p of [0, 1]) for (const k of ['talon', 'ecart', 'crap']) CR.badges[k + p] = mk('cbadge');
+    b.insertAdjacentHTML('beforeend', '<svg id="crap-arrow"></svg>');
 }
 function crRender() {
     if (!CR.active || !CR.players.length) return;
@@ -39317,12 +39453,12 @@ function crRender() {
         const left = P.crap.length + P.talon.length + P.ecart.length + (P.hand ? 1 : 0);
         tag.innerHTML = `${crName(p)}<small>${myTurn ? (crIsHuman(p) ? 'à toi de jouer' : 'joue…') : `${left} carte${left > 1 ? 's' : ''}`}</small>`;
     }
-    $('crap-stats').innerHTML = `<span class="chip">Manche ${CR.manche}</span>` +
-        `<span class="chip"><span class="t0">${crShort(0)} ${CR.jetons[0]}</span> – <span class="t1">${CR.jetons[1]} ${crShort(1)}</span></span>` +
-        `<span class="chip">en ${CR.goal}</span>`;
+    $('crap-stats').innerHTML = `<span class="chip">Manche ${CR.manche} · en ${CR.goal}</span>` +
+        `<span class="chip"><span class="t0">${crShort(0)} ${CR.jetons[0]}</span> – <span class="t1">${CR.jetons[1]} ${crShort(1)}</span></span>`;
     const can = crCanAct(), P = CR.players[CR.turn];
     $('crap-undo').disabled = !(can && CR.undo.length);
     $('crap-hint').disabled = !can;
+    $('crap-log').hidden = !CR.vsAI;
     $('crap-discard').hidden = !(can && P.hand);
     $('crap-pass').hidden = !(can && !P.hand && !P.talon.length && !P.ecart.length);
     $('crap-call').hidden = !crCanCall();
@@ -39380,6 +39516,7 @@ function crTargets(p, src) {
 let cdrag = null;
 function crPointerDown(e) {
     if (!CR.active) return;
+    if (CR.suite) { crSuite(); return; }                                  // « un par un » : toucher la table vaut « Suite »
     const el = e.target.closest('.scard, .sslot');
     if (!el) return;
     e.preventDefault();
@@ -39435,7 +39572,7 @@ function crTap(src) {
     }
     crHumanMove(src, dst);
 }
-function crActed() { if (CR.callWindow) { CR.callWindow = false; CR.aiFault = null; } }   // si personne ne crie, la faute passe
+function crActed() { crShowOff(); if (CR.callWindow) { CR.callWindow = false; CR.aiFault = null; } }   // si personne ne crie, la faute passe
 function crHumanMove(src, dst) {
     if (!crCanAct()) return;
     const p = CR.turn, card = crSrcCard(p, src);
@@ -39511,7 +39648,7 @@ async function crCall() {
         return;
     }
     CR.aiFault = null; CR.callWindow = false;
-    if (during) { CR.gen++; CR.callPending = true; }                     // l'ordinateur s'arrête net et ne repart pas
+    if (during) { CR.gen++; CR.callPending = true; crShowOff(); crSuite(); }                     // l'ordinateur s'arrête net et ne repart pas
     const gen = CR.gen;
     try {
     crRender();
@@ -39556,6 +39693,7 @@ function crStart(opts) {
     CR.active = true;
     $('crap').hidden = false;
     crBuild();
+    CR.pas = !!OPT.crapPas; CR.log = [];
     const sv = opts.resume ? loadJSON('crapette_game', null) : null;
     if (sv && sv.players) {
         Object.assign(CR, { aiFautes: 'parfois', skipAI: false }, sv, { undo: [], aiMoved: new Set(), busy: false, aiRunning: false, aiFault: null, callWindow: false });
@@ -39579,6 +39717,7 @@ async function crMenu() {
     const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
         ${CR.over ? '' : `<button data-v="abandon">🏳 Abandonner la manche<small>${CR.vsAI ? "L'ordinateur la gagne" : "Le joueur dont c'est le tour la perd"}</small></button>`}
         <button data-v="newp">🃏 Nouvelle partie<small>Les manches repartent à 0 – 0</small></button>
+        ${CR.vsAI ? `<button data-v="pas">${CR.pas ? '⏩' : '👣'} Coups de l'ordinateur ${CR.pas ? 'à la suite' : 'un par un'}<small>${CR.pas ? 'Il enchaîne ses coups, à la vitesse choisie' : 'À chaque coup, il attend que tu touches « Suite »'}</small></button>` : ''}
         <button data-v="stats">📊 Statistiques<small>Manches et parties contre l'ordinateur</small></button>
         <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
         <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
@@ -39590,6 +39729,10 @@ async function crMenu() {
         crFinish(1 - loser, CR.vsAI ? 'Tu as abandonné la manche.' : `${crName(loser)} a abandonné la manche.`);
     } else if (v === 'newp') {
         if (confirm('Recommencer une nouvelle partie à 0 – 0 ?')) crNewPartie();
+    } else if (v === 'pas') {
+        CR.pas = !CR.pas;
+        OPT = Object.assign({}, OPT, { crapPas: CR.pas }); saveJSON('belote_options', OPT);
+        if (!CR.pas) crSuite();
     } else if (v === 'stats') modal(`<h3>Statistiques de la Crapette</h3>${crStatsHTML()}`, [{ label: 'Fermer', value: 1 }], 2);
     else if (v === 'home') { crSave(); location.reload(); }
     else if (v === 'quit') quitGame(true);
@@ -39623,6 +39766,7 @@ function crRulesHTML() {
     <h4>Sur cet écran</h4><ul>
         <li><b>Toucher</b> une carte la joue à la meilleure place (fondation, puis l'adversaire, puis une colonne) ; on peut aussi la <b>faire glisser</b>.</li>
         <li>Toucher le <b>talon</b> retourne une carte ; toucher l'<b>écart</b> (ou « Écart ▸ ») y pose la carte retournée et finit le tour.</li>
+        ${CR.vsAI ? `<li>Quand l'ordinateur joue : sa carte est entourée de <b>jaune</b>, sa place de <b>bleu</b>, une flèche les relie, puis la carte glisse. 📜 redonne les coups de son dernier tour. Dans ☰ : la vitesse, ou les coups « un par un ».</li>` : ''}
         <li>↶ annule tes derniers coups du tour (pas une carte déjà retournée du talon). 💡 propose un coup.</li></ul>`;
 }
 
@@ -39637,7 +39781,9 @@ $('crap-menu').addEventListener('click', crMenu);
 $('crap-discard').addEventListener('click', crHumanDiscard);
 $('crap-pass').addEventListener('click', crHumanPass);
 $('crap-call').addEventListener('click', crCall);
-window.addEventListener('resize', () => { if (CR.active) crRender(); });
+$('crap-next').addEventListener('click', crSuite);
+$('crap-log').addEventListener('click', crShowLog);
+window.addEventListener('resize', () => { if (CR.active) { crShowOff(); crRender(); } });
 document.addEventListener('visibilitychange', () => { if (CR.active) crSave(); });
 window.crapette = { crCall, crCrapPrep, crAiFaultAction, voulues: 0, CR, crNewDeal, crCheck, crBestDst, crFault, crAiAction, crAllFoundation, crMove, crDraw, crHumanMove, crHumanDraw, crHumanDiscard,
                     crTap, crHint, crUndo, crRender, crNewManche, crLocate, crStats, violations: [] };
@@ -39667,6 +39813,7 @@ declareJeu({
             { titre: 'L\'ordinateur fait des fautes (à toi de crier « Crapette ! »)', cle: 'crapAIFautes', choix: [['jamais', 'Jamais'], ['parfois', 'Parfois'], ['souvent', 'Souvent']], defaut: 'parfois', visible: o => o.crapVsAI },
             { titre: 'Partie en', cle: 'crapGoal', choix: [[1, '1 manche'], [2, '2 manches'], [3, '3 manches']], defaut: 3 },
             VITESSE,
+            { titre: 'Coups de l\'ordinateur', cle: 'crapPas', choix: [[false, 'À la suite'], [true, 'Un par un (« Suite »)']], defaut: false, visible: o => o.crapVsAI },
         ],
         texte: o => {
             const cs = crStats();
