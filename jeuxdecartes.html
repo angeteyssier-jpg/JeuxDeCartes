@@ -941,6 +941,56 @@
     #mn-hand .card.sel { transform: translateY(-16px); outline: 3px solid #ffd54f; outline-offset: -1px; }
     #mn-hand .card.no { filter: brightness(0.64) saturate(1.45); }
     .mnres td, .mnres th { text-align: center; } .mnres td:first-child, .mnres th:first-child { text-align: left; }
+    /* ===================== JASS ===================== */
+    #jass { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #jass[hidden] { display: none; }
+    #ja-stats { height: 46px; overflow: hidden; align-content: center; }
+    #ja-stats .chip { font-size: 12px; padding: 2px 7px; }
+    #ja-top { display: flex; justify-content: center; padding: 4px 8px 0; flex-shrink: 0; height: 74px; box-sizing: border-box; }
+    #ja-top .ropp { max-width: 220px; flex: 0 1 220px; }
+    #jass .ropp { font-size: 12px; line-height: 1.3; }
+    #ja-info { text-align: center; font-size: 13px; padding: 3px 8px 0; flex-shrink: 0; line-height: 1.35; height: 50px; box-sizing: border-box; overflow: hidden; }
+    #ja-info b.big { font-size: 16px; }
+    .jatag2 { display: inline-block; background: #ffd54f; color: #222; border-radius: 6px; padding: 0 5px; font-size: 11px; font-weight: 700; margin-top: 2px; }
+    .jabub { display: inline-block; background: #fff; color: #222; border-radius: 8px; padding: 1px 6px; font-size: 11.5px; margin-top: 2px; font-weight: 700; }
+    #ja-mid { flex: 1; min-height: 0; display: flex; align-items: center; gap: 6px; padding: 6px; }
+    #ja-mid .sqside { width: 84px; flex-shrink: 0; }
+    #ja-center { flex: 1; min-width: 0; max-height: 100%; display: flex; align-items: center; justify-content: center; }
+    #ja-trick { display: grid; grid-template-columns: auto auto auto; grid-template-areas: ". s2 ." "s1 . s3" ". s0 ."; justify-content: center; align-content: center; gap: 0 8px; }
+    #ja-trick .jas2 { grid-area: s2; } #ja-trick .jas1 { grid-area: s1; } #ja-trick .jas3 { grid-area: s3; } #ja-trick .jas0 { grid-area: s0; }
+    #ja-trick .jas1, #ja-trick .jas3 { margin: calc(var(--th) * -0.3) 0; }
+    /* le choix du contrat, au milieu de la table */
+    #ja-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 100%; max-width: 320px; }
+    #ja-choix button { border: none; border-radius: 10px; background: #fff; color: #222; padding: 4px 2px; min-height: 42px; font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+    #ja-choix button small { display: block; font-size: 10.5px; font-weight: 500; color: #555; }
+    #ja-choix button .jasu, #ja-choix button .su { width: 18px; height: 18px; vertical-align: -4px; }
+    #ja-choix button.push { grid-column: 1 / 3; background: #ffd54f; min-height: 36px; }
+    .jawait { text-align: center; font-size: 14px; line-height: 1.5; }
+    /* les cartes suisses */
+    .jasu { width: 1em; height: 1em; display: inline-block; vertical-align: -0.14em; }
+    .card.jas { background: #fffdf5; }
+    .card.jas .jaart { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .card.jas .rk { top: 2px; left: 3px; font-size: calc(var(--w, var(--cw)) * 0.29); }
+    .card.jas .rk span { font-size: 1em; margin-top: 1px; } .card.jas .rk .jasu { display: block; margin: 0 auto; width: 0.95em; height: 0.95em; }
+    .card.jas.jsE, .jamini.jsE { color: #35611c; } .card.jas.jsR, .jamini.jsR { color: #b71c1c; } .card.jas.jsS, .jamini.jsS { color: #1d4f91; } .card.jas.jsL, .jamini.jsL { color: #9a5c00; }
+    #jass .card.jatr, .mhrow .card.jatr { background-color: #ffefb0; }
+    .card .jatag { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: calc(var(--w, var(--cw)) * 0.19); line-height: 1.25; font-weight: 800; color: #4a3400; background: rgba(255,224,120,0.92); border-radius: 0 0 5px 5px; }
+    .jamini { display: inline-block; background: #fff; border: 1px solid #bbb; border-radius: 4px; padding: 0 3px; margin: 0 1px; font-weight: 800; font-size: 12.5px; line-height: 1.4; white-space: nowrap; }
+    .jamini.red { color: #c62828; } .jamini.noir { color: #222; }
+    .ifk .jasu, .ifk .su { width: .95em; height: .95em; }
+    #ja-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; box-sizing: border-box; }
+    #ja-msg.err { color: #ffe082; }
+    #ja-acts { display: flex; justify-content: center; gap: 6px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; }
+    #ja-acts .act { padding: 5px 10px; font-size: 13px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; white-space: normal; }
+    #ja-acts .act small { display: block; font-size: 10.5px; font-weight: 400; opacity: .85; }
+    #ja-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; }
+    #ja-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 32px); }
+    #ja-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #ja-hand .card.sel { transform: translateY(-16px); outline: 3px solid #ffd54f; outline-offset: -1px; }
+    #ja-hand .card.no { filter: brightness(0.62); }
+    .jares td, .jares th { text-align: center; } .jares td:first-child, .jares th:first-child { text-align: left; }
+    .jacartes { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; } .jacartes .card { --w: 46px; width: 46px; height: 67px; }
+    .jaexp { font-size: 13px; }
     /* ===================== DAME DE PIQUE (HEARTS) ===================== */
     #hearts { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #hearts[hidden] { display: none; }
@@ -3154,6 +3204,22 @@
     <span id="mn-me" class="pname t0"></span>
     <div id="mn-hand"></div>
 </div>
+<div id="jass" hidden>
+    <header>
+        <button class="top-btn" id="ja-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Jass</span>
+        <div id="ja-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="ja-hint" title="Indice">💡</button>
+        <button class="top-btn" id="ja-rules" title="Règles">?</button>
+    </header>
+    <div id="ja-top"></div>
+    <div id="ja-info"></div>
+    <div id="ja-mid"><div id="ja-left" class="sqside"></div><div id="ja-center"></div><div id="ja-right" class="sqside"></div></div>
+    <div id="ja-msg"></div>
+    <div id="ja-acts"></div>
+    <span id="ja-me" class="pname t0"></span>
+    <div id="ja-hand"></div>
+</div>
 <div id="hearts" hidden>
     <header>
         <button class="top-btn" id="ht-menu" title="Menu : feuille de marque, donne précédente, écran de départ">☰</button>
@@ -3755,7 +3821,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.27';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.28';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -13580,6 +13646,828 @@ declareJeu({
     lancer: o => mnStart({ style: o.mnStyle, trumpMode: o.mnTrump, contre: o.mnContre, target: o.mnTarget }),
     regles: o => avecTemp(MN, { style: o.mnStyle, trumpMode: o.mnTrump, contre: o.mnContre, target: o.mnStyle === 'be' ? 101 : o.mnTarget }, mnRulesHTML),
     test: T => mnStart({ style: T.style || 'fr', trumpMode: T.trumpMode || 'choisi', contre: T.contre !== false, target: T.target || 100 }),
+});
+// =====================================================================
+// LE JASS : les cartes suisses, dessinées pour ce jeu (36 cartes)
+// Couleurs : E = glands (Eicheln), R = roses (Rosen), S = écussons (Schilten), L = grelots (Schellen)
+// Valeurs : 6 7 8 9, B = Banner (la bannière, le 10), U = Under (le Valet), O = Ober (la Dame), K = König (le Roi), A = As
+// Avec les cartes françaises (réglage) : glands = trèfle, roses = pique (comptent simple) ; écussons = cœur, grelots = carreau (double),
+// pour que les noires comptent simple et les rouges double, comme le dit Pagat.
+// =====================================================================
+const JA_SUITS = ['E', 'R', 'S', 'L'];
+const JA_RANKS = ['6', '7', '8', '9', 'B', 'U', 'O', 'K', 'A'];                 // l'ordre naturel, aussi celui des suites
+const JA_FR = { E: 'C', R: 'S', S: 'H', L: 'D' };
+const JA_FRR = { B: '10', U: 'V', O: 'D', K: 'R' };
+const JA_SYMB = {
+    // le gland : la cupule et le fruit
+    E: '<path d="M50 40C76 40 80 58 72 76 66 89 57 94 50 99 43 94 34 89 28 76 20 58 24 40 50 40z" fill="#e0b040" stroke="#5d4312" stroke-width="4"/><path d="M36 52c-3 12 0 22 6 30" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round"/><path d="M17 45C15 24 32 15 50 15s35 9 33 30c-10 7-56 7-66 0z" fill="#4d7a2a" stroke="#27430f" stroke-width="4"/><path d="M30 24l10 22M46 17l8 31M63 20l5 27M70 25L52 48M54 17L34 46" stroke="#27430f" stroke-width="2.5" fill="none"/><path d="M50 15V3" stroke="#27430f" stroke-width="7" stroke-linecap="round"/>',
+    // la rose : cinq pétales, cinq feuilles, le cœur jaune
+    R: '<g fill="#3f7d32"><path d="M50 2l9 22H41z"/><path d="M50 2l9 22H41z" transform="rotate(72 50 52)"/><path d="M50 2l9 22H41z" transform="rotate(144 50 52)"/><path d="M50 2l9 22H41z" transform="rotate(216 50 52)"/><path d="M50 2l9 22H41z" transform="rotate(288 50 52)"/></g><g fill="#d8323c" stroke="#7d1219" stroke-width="3.5"><circle cx="50" cy="29" r="18" transform="rotate(36 50 52)"/><circle cx="50" cy="29" r="18" transform="rotate(108 50 52)"/><circle cx="50" cy="29" r="18" transform="rotate(180 50 52)"/><circle cx="50" cy="29" r="18" transform="rotate(252 50 52)"/><circle cx="50" cy="29" r="18" transform="rotate(324 50 52)"/></g><circle cx="50" cy="52" r="15" fill="#ffd23f" stroke="#7d1219" stroke-width="3.5"/>',
+    // l'écusson : un écu à bande
+    S: '<path d="M12 8h76v40c0 26-18 41-38 50C30 89 12 74 12 48z" fill="#f3c63a" stroke="#1b2a4a" stroke-width="6"/><path d="M12 48V30L85 62c-3 8-8 15-14 20z" fill="#2459a6"/><path d="M12 8h76v40c0 26-18 41-38 50C30 89 12 74 12 48z" fill="none" stroke="#1b2a4a" stroke-width="6"/>',
+    // le grelot : la boule, la ceinture, la fente
+    L: '<circle cx="50" cy="12" r="8" fill="none" stroke="#6b4300" stroke-width="6"/><circle cx="50" cy="57" r="39" fill="#f6b21b" stroke="#6b4300" stroke-width="5"/><path d="M12 50c20 9 56 9 76 0v13c-20 9-56 9-76 0z" fill="#d1452b" stroke="#6b4300" stroke-width="3"/><circle cx="50" cy="77" r="5" fill="#6b4300"/><path d="M50 77v17" stroke="#6b4300" stroke-width="5"/><path d="M27 36c5-6 11-9 17-9" stroke="#fff0b8" stroke-width="6" stroke-linecap="round" fill="none"/>',
+};
+// les personnages (100 × 100) : l'habit prend la couleur de la carte
+const JA_PERS = {
+    K: '<path d="M12 100c0-26 16-34 38-34s38 8 38 34z" fill="currentColor" stroke="#222" stroke-width="3"/><path d="M34 68l16 20 16-20z" fill="#fff" stroke="#222" stroke-width="2"/><circle cx="50" cy="46" r="20" fill="#f7d3b0" stroke="#222" stroke-width="3"/><path d="M31 49c0 20 10 30 19 30s19-10 19-30c-5 8-12 6-19 6s-14 2-19-6z" fill="#8a5a2b" stroke="#222" stroke-width="2.5"/><path d="M44 60q6 5 12 0" stroke="#fff" stroke-width="3" fill="none"/><circle cx="43" cy="44" r="2.6"/><circle cx="57" cy="44" r="2.6"/><path d="M27 33L24 8l13 11L50 3l13 16L76 8l-3 25z" fill="#ffc928" stroke="#222" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="24" r="4" fill="#d8323c"/>',
+    O: '<path d="M14 100c0-24 14-32 36-32s36 8 36 32z" fill="currentColor" stroke="#222" stroke-width="3"/><path d="M50 70v30" stroke="#ffc928" stroke-width="5" stroke-dasharray="5 5"/><circle cx="50" cy="48" r="19" fill="#f7d3b0" stroke="#222" stroke-width="3"/><circle cx="43" cy="47" r="2.6"/><circle cx="57" cy="47" r="2.6"/><path d="M35 57q8-6 15-1 7-5 15 1-8 5-15 2-7 3-15-2z" fill="#5b3a1a"/><path d="M18 36q32-14 64 0-5 6-32 5-27 1-32-5z" fill="#333" stroke="#111" stroke-width="2"/><path d="M32 33c0-18 8-24 18-24s18 6 18 24z" fill="currentColor" stroke="#222" stroke-width="3"/><path d="M66 28C70 8 84 2 94 6 90 18 80 28 67 31z" fill="#fff" stroke="#222" stroke-width="2.5"/>',
+    U: '<path d="M16 100c0-22 14-30 34-30s34 8 34 30z" fill="currentColor" stroke="#222" stroke-width="3"/><path d="M34 74l16 10 16-10" fill="none" stroke="#fff" stroke-width="5"/><path d="M30 42c-4 14-2 22 4 26h32c6-4 8-12 4-26z" fill="#c98a2e" stroke="#222" stroke-width="2.5"/><circle cx="50" cy="50" r="18" fill="#f7d3b0" stroke="#222" stroke-width="3"/><circle cx="43" cy="49" r="2.6"/><circle cx="57" cy="49" r="2.6"/><path d="M43 58q7 5 14 0" stroke="#a33" stroke-width="3" fill="none"/><path d="M26 38C26 18 48 12 66 20c10 5 10 14 6 18-14-6-32-6-46 0z" fill="currentColor" stroke="#222" stroke-width="3"/><circle cx="50" cy="15" r="5" fill="#ffc928" stroke="#222" stroke-width="2"/>',
+};
+const jaSuitSVG = s => `<svg class="jasu" viewBox="0 0 100 100" role="img" aria-label="${JA_NOM[s]}">${JA_SYMB[s]}</svg>`;
+const jaAt = (g, x, y, w) => `<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 100 100">${g}</svg>`;
+// la place des symboles sur les cartes à points (carte de 108 × 156 ; le coin en haut à gauche est pris par la valeur)
+const JA_PIPS = {
+    6: [[42, 14], [74, 14], [42, 62], [74, 62], [42, 110], [74, 110]],
+    7: [[42, 14], [74, 14], [42, 62], [74, 62], [42, 110], [74, 110], [8, 86]],
+    8: [[42, 14], [74, 14], [42, 62], [74, 62], [42, 110], [74, 110], [8, 74], [8, 113]],
+    9: [[42, 8], [74, 8], [42, 44], [74, 44], [42, 80], [74, 80], [42, 116], [74, 116], [8, 98]],
+};
+function jaArt(c) {
+    const g = JA_SYMB[c.s];
+    if (JA_PIPS[c.r]) return JA_PIPS[c.r].map(([x, y]) => jaAt(g, x, y, 27)).join('');
+    if (c.r === 'A') return jaAt(g, 26, 56, 72);
+    // la bannière : le drapeau et sa hampe
+    if (c.r === 'B') return `<path d="M36 148V20" stroke="#6b4300" stroke-width="6" stroke-linecap="round"/><path d="M39 26h60v56l-15 12-15-12-15 12-15-12z" fill="#fff" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>${jaAt(g, 47, 32, 44)}<circle cx="36" cy="16" r="6" fill="#ffc928" stroke="#6b4300" stroke-width="2"/>`;
+    // l'Ober a son symbole en haut, l'Under en bas : c'est ce que leurs noms veulent dire (« au-dessus », « au-dessous »)
+    const fig = jaAt(JA_PERS[c.r], c.r === 'O' ? 26 : 20, c.r === 'O' ? 80 : c.r === 'U' ? 46 : 73, c.r === 'K' ? 82 : 76);
+    return fig + (c.r === 'O' ? jaAt(g, 58, 10, 40) : c.r === 'U' ? jaAt(g, 60, 112, 38) + jaAt(g, 60, 8, 0) : jaAt(g, 60, 10, 40));
+}
+function jaCardEl(c, cls = '') {
+    if (JA.fr) {
+        const d = rmCardEl({ r: JA_FRR[c.r] || c.r, s: JA_FR[c.s], id: c.id }, cls);
+        return jaTag(d, c);
+    }
+    const d = document.createElement('div');
+    d.className = `card jas js${c.s} ${cls}`;
+    d.dataset.id = c.id;
+    d.innerHTML = `<svg class="jaart" viewBox="0 0 108 156">${jaArt(c)}</svg><div class="rk">${c.r}<span>${jaSuitSVG(c.s)}</span></div>`;
+    return jaTag(d, c);
+}
+// l'atout : fond doré ; le « Puur » (Under d'atout) et le « Näll » (9 d'atout) portent leur nom
+function jaTag(d, c) {
+    const t = JA.S && jaTr(JA.S.k);
+    if (t && c.s === t) {
+        d.classList.add('jatr');
+        if (c.r === 'U' || c.r === '9') d.insertAdjacentHTML('beforeend', `<span class="jatag">${c.r === 'U' ? 'Puur 20' : 'Näll 14'}</span>`);
+    }
+    return d;
+}
+// =====================================================================
+// LE JASS, le « Schieber » (Suisse) — règles de Pagat (pagat.com/jass/swjass.html et schieber.html), recoupées avec Wikipédia.
+// 4 joueurs en équipes (toi et l'Ordi 2 en face), 36 cartes, 9 chacun (par 3), dans le sens inverse des aiguilles d'une montre.
+// Le premier joueur choisit l'atout, « Obenabe » (sans atout, du haut vers le bas) ou « Undenufe » (sans atout, à l'envers : le 6 est le plus fort),
+// ou il « pousse » (schieben) : son partenaire doit alors choisir. Le premier joueur entame dans tous les cas.
+// Points : à l'atout Under (« Puur ») 20, 9 (« Näll ») 14 ; As 11, Banner 10, König 4, Ober 3, Under 2 ; sans atout les 8 valent 8 ;
+// 5 pour le dernier pli : 157. Tous les plis (« Match ») : +100. Les « Wys » (annonces) au premier pli, le « Stöck » (König et Ober d'atout) 20.
+// =====================================================================
+const JA = {
+    active: false, S: null, fore: 0, scores: [0, 0], wys: 'petits', compte: 'p', target: 2500, fr: false, history: [], over: false, manche: 0,
+    winner: -1, busy: false, aiRunning: false, gen: 0, sel: [], log: [], errs: [], result: null,
+};
+const JA_NOM = { E: 'glands', R: 'roses', S: 'écussons', L: 'grelots' };
+const JA_KS = ['E', 'R', 'S', 'L', 'OB', 'UN'];
+const JA_MULTS = { p: { E: 1, R: 1, S: 2, L: 2, OB: 3, UN: 4 }, t: { E: 1, R: 1, S: 2, L: 2, OB: 3, UN: 3 }, u: { E: 1, R: 1, S: 1, L: 1, OB: 1, UN: 1 } };
+const jaMult = k => JA_MULTS[JA.compte][k];
+const jaTr = k => (k && k.length === 1 ? k : null);                            // la couleur d'atout, ou null
+const jaNext = p => (p + 3) % 4;                                              // vers la droite : 0 toi, 3 à droite, 2 en face, 1 à gauche
+const jaTeam = p => p % 2;
+const jaPartner = p => (p + 2) % 4;
+const jaDealer = () => (JA.fore + 1) % 4;                                      // le premier joueur est à la droite du donneur
+const jaName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const jaSubj = p => (p === 0 ? 'Tu' : jaName(p));
+const jaIsHuman = p => p === 0 && !(TEST && TEST.jaBots);
+const jaSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const jaWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+const JA_DECK = JA_SUITS.flatMap(s => JA_RANKS.map((r, i) => ({ s, r, i, id: r + s })));
+const jaDeck = () => JA_DECK.slice();
+const JA_TORD = { 6: 0, 7: 1, 8: 2, B: 3, O: 4, K: 5, A: 6, 9: 7, U: 8 };
+const JA_TVAL = { U: 20, 9: 14, A: 11, B: 10, K: 4, O: 3 };
+const JA_VAL = { A: 11, B: 10, K: 4, O: 3, U: 2 };
+const JA_OVAL = { A: 11, B: 10, 8: 8, K: 4, O: 3, U: 2 };
+const JA_UVAL = { 6: 11, B: 10, 8: 8, K: 4, O: 3, U: 2 };
+// la force dans sa couleur, et les points, selon le contrat k
+const jaRank = (c, k) => (k === 'UN' ? 8 - c.i : k === c.s ? JA_TORD[c.r] : c.i);
+const jaVal = (c, k) => (k === c.s ? JA_TVAL : k === 'UN' ? JA_UVAL : k === 'OB' ? JA_OVAL : JA_VAL)[c.r] || 0;
+function jaSort(H, k) {
+    const t = jaTr(k), order = t ? [t, ...JA_SUITS.filter(s => s !== t)] : JA_SUITS;
+    return H.sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s) || jaRank(b, k) - jaRank(a, k));
+}
+
+// ================= Les Wys (annonces) =================
+// 3 à la suite 20, 4 à la suite 50, 5 ou plus 100 (les grands Wys : 6 = 150, 7 = 200, 8 = 250, 9 = 300) ; quatre As, König, Ober ou Banner 100,
+// quatre 9 150, quatre Under 200. Petits Wys : une carte ne sert qu'une fois ; grands : elle peut servir dans un carré et dans une suite.
+const jaSeqPts = n => (n === 3 ? 20 : n === 4 ? 50 : JA.wys === 'grands' ? 100 + (n - 5) * 50 : 100);
+function jaMelds(H) {
+    if (JA.wys === 'non') return [];
+    const fours = [], runs = [];
+    for (const r of ['B', 'O', 'K', 'A', '9', 'U']) { const C = H.filter(c => c.r === r); if (C.length === 4) fours.push({ kind: 'four', r, i: C[0].i, cards: C, pts: r === 'U' ? 200 : r === '9' ? 150 : 100 }); }
+    for (const s of JA_SUITS) {
+        const C = H.filter(c => c.s === s).sort((a, b) => a.i - b.i);
+        for (let a = 0; a < C.length;) { let b = a; while (b + 1 < C.length && C[b + 1].i === C[b].i + 1) b++; if (b - a >= 2) runs.push(C.slice(a, b + 1)); a = b + 1; }
+    }
+    const seq = C => ({ kind: 'seq', n: C.length, s: C[0].s, lo: C[0].i, hi: C[C.length - 1].i, cards: C, pts: jaSeqPts(C.length) });
+    if (JA.wys === 'grands') return [...fours, ...runs.map(seq)];
+    // petits Wys : la meilleure façon de ne pas employer deux fois la même carte
+    const cand = fours.slice();
+    for (const C of runs) for (let a = 0; a + 3 <= C.length; a++) for (let b = a + 3; b <= C.length; b++) cand.push(seq(C.slice(a, b)));
+    let best = [], bp = 0;
+    const rec = (i, used, L, p) => {
+        if (p > bp || (p === bp && L.length && L.reduce((x, m) => x + m.cards.length, 0) > best.reduce((x, m) => x + m.cards.length, 0) && L.length <= best.length)) { bp = p; best = L; }
+        for (let j = i; j < cand.length; j++) if (!cand[j].cards.some(c => used.has(c.id))) rec(j + 1, new Set([...used, ...cand[j].cards.map(c => c.id)]), [...L, cand[j]], p + cand[j].pts);
+    };
+    rec(0, new Set(), [], 0);
+    return best;
+}
+// la force d'un Wys, pour comparer : le genre, la longueur, la plus haute carte (la plus basse à l'Undenufe), l'atout
+function jaMeldKey(m, k) {
+    const un = k === 'UN';
+    if (m.kind === 'four') return [m.r === 'U' ? 200 : m.r === '9' ? 150 : 90, 0, un ? 8 - m.i : m.i, 0];
+    const cls = m.n === 3 ? 20 : m.n === 4 ? 50 : JA.wys === 'grands' ? (m.n === 5 ? 100 : m.n === 6 ? 160 : 200 + m.n) : 100;
+    return [cls, m.n, un ? 8 - m.lo : m.hi, m.s === k ? 1 : 0];
+}
+const jaCmp = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
+// qui gagne les Wys : le meilleur Wys de tous ; à égalité complète, celui qui a joué le premier. ann = { p: [wys annoncés] }
+function jaWysWinner(ann, order, k) {
+    let w = -1, bk = null;
+    for (const p of order) for (const m of ann[p] || []) { const x = jaMeldKey(m, k); if (!bk || jaCmp(x, bk) > 0) { bk = x; w = p; } }
+    return w;
+}
+const jaMeldSum = L => (L || []).reduce((x, m) => x + m.pts, 0);
+
+// ================= La donne =================
+function jaNewDeal(seed, first) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random;
+    const deck = jaDeck();
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const hands = [[], [], [], []];
+    let p = first ? 0 : JA.fore;                                               // par 3, à partir de la droite du donneur
+    for (let k = 0; k < 12; k++) { hands[p].push(...deck.splice(0, 3)); p = jaNext(p); }
+    if (first) JA.fore = hands.findIndex(H => H.some(c => c.id === '7L'));      // la première donne : celui qui a le 7 de grelots
+    hands.forEach(H => jaSort(H, null));
+    JA.S = {
+        phase: 'choix', hands, init: hands.map(H => H.slice()), chooser: JA.fore, pushed: false, k: null, mult: 1,
+        ann: {}, wys: null, stock: null, stSeen: 0, trick: [], played: [], voids: [{}, {}, {}, {}], known: [[], [], [], []],
+        tp: [0, 0], tricks: [0, 0, 0, 0], nTr: 0, turn: -1, done: false, last: null, lastW: -1,
+    };
+    JA.sel = []; JA.result = null;
+}
+// le choix : une couleur, 'OB', 'UN', ou 'push' (schieben : le partenaire doit choisir)
+function jaChoose(p, k) {
+    const S = JA.S;
+    if (!S || S.phase !== 'choix' || S.chooser !== p) return { ok: false };
+    if (k === 'push') {
+        if (S.pushed) return { ok: false };
+        S.pushed = true; S.chooser = jaPartner(p);
+        return { ok: true, p, push: true };
+    }
+    if (!JA_KS.includes(k)) return { ok: false };
+    S.k = k; S.mult = jaMult(k); S.phase = 'play'; S.turn = JA.fore;
+    S.hands.forEach(H => jaSort(H, k));
+    return { ok: true, p, k };
+}
+
+// ================= Le jeu de la carte =================
+function jaBest(T, k) {
+    const t = jaTr(k);
+    let w = T[0];
+    for (let i = 1; i < T.length; i++) {
+        const x = T[i];
+        if (x.c.s === w.c.s ? jaRank(x.c, k) > jaRank(w.c, k) : x.c.s === t) w = x;
+    }
+    return w;
+}
+// les cartes permises, et pourquoi (pour l'expliquer)
+function jaLegalWhy(S, p) {
+    const H = S.hands[p], t = jaTr(S.k);
+    if (!S.trick.length) return { L: H.slice(), why: 'entame' };
+    const led = S.trick[0].c.s;
+    if (led === t) {
+        const T = H.filter(c => c.s === t);
+        if (!T.length) return { L: H.slice(), why: 'defausse' };
+        if (T.length === 1 && T[0].r === 'U') return { L: H.slice(), why: 'puur' };        // le Puur seul : on n'est jamais obligé de le jouer
+        return { L: T, why: 'atout' };
+    }
+    const suit = H.some(c => c.s === led);
+    if (!t) return suit ? { L: H.filter(c => c.s === led), why: 'fournir0' } : { L: H.slice(), why: 'defausse' };
+    let L = suit ? H.filter(c => c.s === led || c.s === t) : H.slice();
+    // un atout est déjà sur le pli : on ne coupe pas plus bas, sauf si l'on n'a plus que des atouts
+    const w = jaBest(S.trick, S.k).c;
+    if (w.s === t && !H.every(c => c.s === t)) {
+        const N = L.filter(c => c.s !== t || jaRank(c, S.k) > jaRank(w, S.k));
+        if (N.length < L.length) return { L: N, why: suit ? 'fournirS' : 'sous' };
+        L = N;
+    }
+    return { L, why: suit ? 'fournir' : 'defausse' };
+}
+const jaLegal = (S, p) => jaLegalWhy(S, p).L;
+// jouer une carte (aussi dans les donnes imaginées) ; rend le pli quand il est fini
+function jaStep(S, p, c) {
+    const t = jaTr(S.k);
+    if (S.trick.length && c.s !== S.trick[0].c.s) {
+        const led = S.trick[0].c.s;
+        if (led === t || c.s !== t) S.voids[p][led] = true;                    // couper ne dit rien (on a toujours le droit) ; sans atout joué : il n'a plus que le Puur, peut-être
+    }
+    S.hands[p] = S.hands[p].filter(x => x.id !== c.id);
+    S.trick.push({ p, c }); S.played.push(c.id);
+    if (S.trick.length < 4) { S.turn = jaNext(p); return null; }
+    const w = jaBest(S.trick, S.k).p;
+    let g = 0; for (const x of S.trick) g += jaVal(x.c, S.k);
+    S.tricks[w]++; S.nTr++;
+    if (S.nTr === 9) { g += 5; S.done = true; }
+    S.last = S.trick; S.lastW = w; S.trick = []; S.turn = w;
+    S.tp[jaTeam(w)] += g;
+    return { w, g };
+}
+const jaLive = k => JA.scores[k] + (JA.S ? JA.S.tp[k] * JA.S.mult : 0);       // la marque, avec les plis de la donne en cours
+// une équipe atteint le but : la partie s'arrête tout de suite (elle « remercie » : « Bedanke mich ! »)
+function jaClaim() { for (const k of [0, 1]) if (jaLive(k) >= JA.target) return k; return -1; }
+function jaPlay(p, id, ann = true) {
+    const S = JA.S;
+    if (!S || S.phase !== 'play' || S.done || S.turn !== p) return { ok: false };
+    const c = jaLegal(S, p).find(x => x.id === id);
+    if (!c) return { ok: false };
+    const r = { ok: true, p, c, trickDone: false };
+    // au premier pli : ses Wys, en jouant sa carte
+    if (S.nTr === 0 && ann) { const L = jaMelds(S.init[p]); if (L.length) { S.ann[p] = L; r.ann = L; } }
+    const t = jaTr(S.k), order = S.trick.map(x => x.p).concat(p), tp0 = S.tp.slice();
+    const res = jaStep(S, p, c);
+    let win = -1;
+    // le Stöck : le König et l'Ober d'atout dans la même main, annoncé en jouant le second
+    if (t && c.s === t && (c.r === 'K' || c.r === 'O') && S.init[p].some(x => x.id === (c.r === 'K' ? 'O' : 'K') + t) && !S.hands[p].some(x => x.s === t && (x.r === 'K' || x.r === 'O'))) {
+        S.stock = { p, pts: 20 * S.mult }; r.stock = S.stock;
+        JA.scores[jaTeam(p)] += S.stock.pts;
+        const now = S.tp; S.tp = tp0; win = jaClaim(); S.tp = now;             // l'ordre : « Stöck, Wys, Stich » (le mariage, les Wys, le pli)
+        if (win >= 0) S.tp = tp0;
+    }
+    if (res) {
+        Object.assign(r, res, { trickDone: true });
+        if (S.nTr === 1 && win < 0) {
+            const w = jaWysWinner(S.ann, order, S.k);
+            if (w >= 0) {
+                const tm = jaTeam(w), who = [w, jaPartner(w)].filter(q => S.ann[q]), pts = who.reduce((x, q) => x + jaMeldSum(S.ann[q]), 0) * S.mult;
+                S.wys = { w, team: tm, who, pts }; r.wys = S.wys;
+                JA.scores[tm] += pts;
+                who.forEach(q => { const ids = new Set(S.ann[q].flatMap(m => m.cards.map(x => x.id))); S.known[q] = [...ids]; });     // ces cartes ont été montrées
+                const now = S.tp; S.tp = tp0; win = jaClaim(); S.tp = now;
+                if (win >= 0) S.tp = tp0;
+            }
+        }
+        if (win < 0) win = jaClaim();
+    }
+    if (win >= 0) { r.fin = true; S.claim = win; jaEndDeal(); }
+    else if (S.done) {
+        // tous les plis : le « Match », 100 de plus
+        for (const k of [0, 1]) if (S.tricks[k] + S.tricks[k + 2] === 9) { S.tp[k] += 100; S.match = k; }
+        r.fin = true; jaEndDeal();
+    }
+    return r;
+}
+function jaEndDeal() {
+    const S = JA.S, pts = [S.tp[0] * S.mult, S.tp[1] * S.mult];
+    JA.scores[0] += pts[0]; JA.scores[1] += pts[1];
+    S.phase = 'end'; S.done = true;
+    const tot = pts.slice();
+    if (S.wys) tot[S.wys.team] += S.wys.pts;
+    if (S.stock) tot[jaTeam(S.stock.p)] += S.stock.pts;
+    const w = S.claim !== undefined ? S.claim : JA.scores[0] >= JA.target ? 0 : JA.scores[1] >= JA.target ? 1 : -1;
+    JA.over = w >= 0; JA.winner = w;
+    JA.result = { k: S.k, mult: S.mult, chooser: S.chooser, pushed: S.pushed, tp: S.tp.slice(), pts, tot, wys: S.wys, ann: S.ann, stock: S.stock, match: S.match, claim: S.claim, nTr: S.nTr, tricks: S.tricks.slice(), init: S.init };
+    JA.history.push({ manche: JA.manche, k: S.k, mult: S.mult, chooser: S.chooser, tp: S.tp.slice(), tot });
+    JA.gen++;
+    if (!(TEST && TEST.jaBots)) jaStat(st => {
+        st.donnes++;
+        if (tot[0] > tot[1]) st.gagnees++;
+        if (jaTeam(S.chooser) === 0) { st.choix++; if (tot[0] > tot[1]) st.choixGagnes++; }
+        if (S.match === 0) st.matchs++;
+        if (JA.over) { st.parties++; if (w === 0) st.partiesGagnees++; }
+    });
+    jaSave();
+}
+
+// ================= L'ordinateur =================
+const jaCopy = S => ({ ...S, hands: S.hands.map(H => H.slice()), trick: S.trick.slice(), played: S.played.slice(), voids: S.voids.map(v => ({ ...v })), tp: S.tp.slice(), tricks: S.tricks.slice() });
+function jaUnseen(S, p) {
+    const known = new Set(S.played);
+    for (const c of S.hands[p]) known.add(c.id);
+    return JA_DECK.filter(c => !known.has(c.id));
+}
+// une donne imaginée : les cartes inconnues redistribuées, selon les couleurs qui manquent et les Wys montrés
+function jaWorld(S, p, rnd = Math.random) {
+    const U = jaUnseen(S, p), t = jaTr(S.k), slots = [], fixed = {};
+    for (const q of [0, 1, 2, 3]) if (q !== p) { slots.push({ q, n: S.hands[q].length, v: S.voids[q], got: [] }); for (const id of S.known[q]) fixed[id] = q; }
+    const give = slots.map(s => U.filter(c => fixed[c.id] === s.q)), pool = U.filter(c => fixed[c.id] === undefined);
+    const fits = (s, c) => !s.v[c.s] || (c.s === t && c.r === 'U');              // sans atout joué : il peut encore cacher le Puur
+    for (let tries = 0; tries < 40; tries++) {
+        slots.forEach((s, i) => { s.got = give[i].slice(); });
+        const A = pool.slice();
+        for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; }
+        if (tries < 35) A.sort((a, b) => slots.filter(s => fits(s, a)).length - slots.filter(s => fits(s, b)).length);
+        let ok = true;
+        for (const c of A) {
+            const can = slots.filter(s => s.got.length < s.n && (tries >= 35 || fits(s, c)));
+            if (!can.length) { ok = false; break; }
+            // chacun a d'autant plus de chances d'avoir la carte qu'il lui reste de places
+            let x = rnd() * can.reduce((y, s) => y + s.n - s.got.length, 0), k = 0;
+            while (k < can.length - 1 && (x -= can[k].n - can[k].got.length) > 0) k++;
+            can[k].got.push(c);
+        }
+        if (ok) break;
+    }
+    const W = jaCopy(S);
+    for (const s of slots) W.hands[s.q] = s.got;
+    return W;
+}
+// une façon simple de jouer (pour les donnes imaginées)
+function jaHeur(S, p) {
+    const L = jaLegal(S, p);
+    if (L.length <= 1) return L[0];
+    const k = S.k, t = jaTr(k), U = jaUnseen(S, p), top = {}, cnt = {};
+    for (const s of JA_SUITS) { top[s] = -1; cnt[s] = 0; }
+    for (const x of U) { cnt[x.s]++; const r = jaRank(x, k); if (r > top[x.s]) top[x.s] = r; }
+    const cost = c => jaVal(c, k) * 2 + jaRank(c, k) + (c.s === t ? 26 : 0) + (jaRank(c, k) > top[c.s] ? 8 : 0);
+    const low = A => A.reduce((a, b) => (cost(b) < cost(a) ? b : a));
+    const rich = A => A.reduce((a, b) => (jaVal(b, k) > jaVal(a, k) || (jaVal(b, k) === jaVal(a, k) && jaRank(b, k) < jaRank(a, k)) ? b : a));
+    const foe = q => jaTeam(q) !== jaTeam(p);
+    if (!S.trick.length) {
+        const foes = [(p + 1) % 4, (p + 3) % 4], T = L.filter(c => c.s === t), side = L.filter(c => c.s !== t);
+        const foeTr = t && cnt[t] && foes.some(q => !S.voids[q][t]);
+        // tirer les atouts quand on a le plus fort ; puis les cartes maîtresses ; sinon une petite carte
+        if (foeTr && T.length >= 2) { const hi = T.reduce((a, b) => (jaRank(b, k) > jaRank(a, k) ? b : a)); if (jaRank(hi, k) > top[t]) return hi; }
+        if (foeTr && T.length >= 4 && jaTeam(S.chooser) === jaTeam(p)) return low(T);
+        const M = side.filter(c => jaRank(c, k) > top[c.s] && !(foeTr && foes.some(q => S.voids[q][c.s] && !S.voids[q][t])));
+        if (M.length) return M.reduce((a, b) => (cnt[b.s] > cnt[a.s] ? b : a));
+        const z = side.filter(c => jaVal(c, k) < 4);
+        return low(z.length ? z : side.length ? side : T);
+    }
+    const w = jaBest(S.trick, k), led = S.trick[0].c.s, after = [];
+    for (let q = jaNext(p); q !== S.trick[0].p; q = jaNext(q)) after.push(q);
+    // la carte tient-elle jusqu'au bout du pli ? (on peut toujours couper, mais on le fait surtout sans la couleur)
+    const holds = c => {
+        const r = jaRank(c, k);
+        for (const q of after) if (foe(q)) {
+            if (top[c.s] > r && !S.voids[q][c.s] && (c.s === t || c.s === led)) return false;
+            if (t && c.s !== t && cnt[t] && !S.voids[q][t] && (S.voids[q][led] || cnt[led] < 3)) return false;
+        }
+        return true;
+    };
+    const pot = S.trick.reduce((x, y) => x + jaVal(y.c, k), 0);
+    if (!foe(w.p) && holds(w.c)) {
+        const A = L.filter(x => x.s !== t && jaRank(x, k) <= top[x.s]);            // le partenaire gagne : on le « graisse » (sans donner ses maîtresses)
+        return A.some(x => jaVal(x, k)) ? rich(A) : low(L);
+    }
+    const win = L.filter(c => c.s === w.c.s ? jaRank(c, k) > jaRank(w.c, k) : c.s === t);
+    if (win.length) {
+        const sure = after.length ? win.filter(holds) : win, sd = sure.filter(c => c.s !== t);
+        if (sd.length) return after.length ? low(sd) : rich(sd);
+        if (sure.length && (pot >= 7 || !after.length && pot >= 4 || led === t)) return low(sure);
+    }
+    return low(L);
+}
+function jaPlayout(W) { let n = 0; while (!W.done && n++ < 40) { const q = W.turn; jaStep(W, q, jaHeur(W, q)); } return W; }
+const jaEval = (W, me) => W.tp[me] - W.tp[1 - me] + (W.tricks[me] + W.tricks[me + 2] === 9 ? 100 : W.tricks[1 - me] + W.tricks[3 - me] === 9 ? -100 : 0);
+function jaAiCard(p) {
+    const S = JA.S, L = jaLegal(S, p);
+    if (TEST && TEST.jaRandom && TEST.jaRandom[p]) return L[Math.floor(Math.random() * L.length)];
+    if (L.length <= 1) return L[0];
+    const K = TEST && TEST.jaMC !== undefined ? TEST.jaMC : 40, h = jaHeur(S, p);
+    if (!K) return h;
+    const tot = L.map(() => 0), me = jaTeam(p);
+    for (let n = 0; n < K; n++) {
+        const W0 = jaWorld(S, p);
+        L.forEach((c, i) => { const W = jaCopy(W0); jaStep(W, p, c); tot[i] += jaEval(jaPlayout(W), me); });
+    }
+    let best = 0;
+    L.forEach((c, i) => { if (tot[i] > tot[best] + 1e-9 || (Math.abs(tot[i] - tot[best]) < 1e-9 && c.id === h.id)) best = i; });
+    return L[best];
+}
+// le contrat : dans K donnes imaginées (les mêmes pour chaque choix), ce que chacun rapporte à son équipe : plis, Match, Wys et Stöck, multipliés
+const JA_TH = { push: 110 };          // réglé en jouant chaque donne deux fois, places échangées (1 200 donnes : +12 points par donne contre 0)
+function jaSimContracts(p, K, rnd = Math.random) {
+    const S = JA.S, me = jaTeam(p), ev = {};
+    for (const k of JA_KS) ev[k] = 0;
+    const order = [0, 1, 2, 3].map(i => (JA.fore + 3 * i) % 4);
+    for (let n = 0; n < K; n++) {
+        const U = JA_DECK.filter(c => !S.hands[p].some(x => x.id === c.id));
+        for (let i = U.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [U[i], U[j]] = [U[j], U[i]]; }
+        const H = [0, 1, 2, 3].map(q => (q === p ? S.hands[p].slice() : U.splice(0, 9))), ann = H.map(jaMelds);
+        for (const k of JA_KS) {
+            const W = jaCopy(S), t = jaTr(k);
+            Object.assign(W, { hands: H.map(x => x.slice()), k, phase: 'play', trick: [], played: [], voids: [{}, {}, {}, {}], tp: [0, 0], tricks: [0, 0, 0, 0], nTr: 0, done: false, turn: JA.fore });
+            let e = jaEval(jaPlayout(W), me);
+            const w = jaWysWinner(ann, order, k);
+            if (w >= 0) { const s = jaMeldSum(ann[w]) + jaMeldSum(ann[jaPartner(w)]); e += jaTeam(w) === me ? s : -s; }
+            if (t) for (const q of [0, 1, 2, 3]) if (H[q].some(c => c.id === 'K' + t) && H[q].some(c => c.id === 'O' + t)) e += jaTeam(q) === me ? 20 : -20;
+            ev[k] += e * jaMult(k) / K;
+        }
+    }
+    return ev;
+}
+function jaAiChoose(p) {
+    const S = JA.S;
+    if (TEST && TEST.jaRandom && TEST.jaRandom[p]) { const A = JA_KS.concat(S.pushed ? [] : ['push']); return A[Math.floor(Math.random() * A.length)]; }
+    const K = TEST && TEST.jaBidMC !== undefined ? TEST.jaBidMC : 40, ev = jaSimContracts(p, K);
+    let best = 'E';
+    for (const k of JA_KS) if (ev[k] > ev[best]) best = k;
+    JA.lastEv = { ev, best };
+    const th = (TEST && TEST.jaTH ? TEST.jaTH[jaTeam(p)] : JA_TH.push) * (JA.compte === 'u' ? 0.45 : 1);
+    return !S.pushed && ev[best] < th ? 'push' : best;
+}
+
+// ================= Enregistrement, statistiques =================
+function jaStats() { return Object.assign({ donnes: 0, gagnees: 0, choix: 0, choixGagnes: 0, matchs: 0, parties: 0, partiesGagnees: 0 }, loadJSON('jass_stats', {})); }
+function jaStat(fn) { const s = jaStats(); fn(s); if (!(TEST && !TEST.jaSave)) saveJSON('jass_stats', s); }
+const JA_SAVE = ['S', 'fore', 'scores', 'wys', 'compte', 'target', 'fr', 'history', 'over', 'manche', 'winner', 'result'];
+function jaSave() {
+    if (TEST && !TEST.jaSave) return;
+    const o = {}; for (const k of JA_SAVE) o[k] = JA[k];
+    saveJSON('jass_game', o);
+}
+// =====================================================================
+// LE JASS : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function jaMsg(text, err = false) { const m = $('ja-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const jaIcon = s => (JA.fr ? `<span style="color:${RED[JA_FR[s]] ? '#d32f2f' : '#222'}">${SUI(JA_FR[s])}</span>` : jaSuitSVG(s));
+const jaSn = s => (JA.fr ? SUIT_NAME[JA_FR[s]] : JA_NOM[s]);
+const jaSd = s => (JA.fr ? 'de ' : /^[eé]/.test(jaSn(s)) ? "d'" : 'de ') + jaSn(s);     // « de roses », « d'écussons »
+const jaR = r => (JA.fr ? JA_FRR[r] || r : r);
+const jaMini = c => `<span class="jamini ${JA.fr ? (RED[JA_FR[c.s]] ? 'red' : 'noir') : 'js' + c.s}">${jaR(c.r)}${jaIcon(c.s)}</span>`;
+const JA_RN = { B: 'la bannière', U: "l'Under", O: "l'Ober", K: 'le König', A: "l'As" }, JA_RNF = { B: 'le 10', U: 'le Valet', O: 'la Dame', K: 'le Roi', A: "l'As" };
+const jaCn = c => `${(JA.fr ? JA_RNF : JA_RN)[c.r] || 'le ' + c.r} ${jaSd(c.s)}`;
+const jaUp = s => s[0].toUpperCase() + s.slice(1);
+const JA_KN = { OB: 'Obenabe', UN: 'Undenufe' };
+const jaKHTML = k => (jaTr(k) ? `${JA.fr ? `<span class="jamini ${RED[JA_FR[k]] ? 'red' : 'noir'}">${SUI(JA_FR[k])}</span>` : jaSuitSVG(k)} ${jaSn(k)}` : `${k === 'OB' ? '⬇' : '⬆'} ${JA_KN[k]}`);
+const jaKtxt = k => (jaTr(k) ? "l'atout " + jaKHTML(k) : jaKHTML(k) + (k === 'OB' ? ' (sans atout, les As en tête)' : ' (sans atout, à l\'envers : les 6 en tête)'));
+const jaPl = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
+// un Wys en mots : « quatre König », « suite de 4 jusqu'au König de roses »
+function jaMeldTxt(m) {
+    if (m.kind === 'four') return `quatre ${{ B: JA.fr ? '10' : 'bannières', U: JA.fr ? 'Valets' : 'Under', O: JA.fr ? 'Dames' : 'Ober', K: JA.fr ? 'Rois' : 'König', A: 'As', 9: '9' }[m.r]} (${m.pts})`;
+    return `${m.n} à la suite ${jaSd(m.s)}, ${jaR(m.cards[0].r)} à ${jaR(m.cards[m.n - 1].r)} (${m.pts})`;
+}
+const jaActor = () => { const S = JA.S; return !S || S.phase === 'end' ? null : S.phase === 'choix' ? S.chooser : S.done ? null : S.turn; };
+const jaCanAct = () => JA.active && !JA.busy && JA.S && jaActor() === 0 && jaIsHuman(0);
+
+function jaBox(p) {
+    const S = JA.S;
+    const tag = S.k ? (p === S.chooser ? `<span class="jatag2">a choisi</span>` : S.pushed && p === JA.fore ? '<span class="jatag2">a poussé</span>' : '') : S.pushed && p === JA.fore ? '<span class="jabub">« geschoben »</span>' : '';
+    const wy = S.ann[p] && S.nTr === 0 ? `<br><span class="jabub">Wys ${jaMeldSum(S.ann[p])} !</span>` : '';
+    return `<div class="ropp${jaActor() === p ? ' turn' : ''}"><b>${jaName(p)}</b>${p === 2 ? ' <small>(partenaire)</small>' : ''}${JA.fore === p ? '<br><small>premier</small>' : jaDealer() === p ? '<br><small>donneur</small>' : ''}` +
+        `${tag ? '<br>' + tag : ''}${wy || (S.k ? `<br>${jaPl(S.tricks[p], 'pli')}` : '')}</div>`;
+}
+function jaRender() {
+    if (!JA.active || !JA.S) return;
+    const S = JA.S, H0 = S.hands[0], can = jaCanAct(), end = S.phase === 'end';
+    $('ja-stats').innerHTML = `<span class="chip">Vous ${end ? JA.scores[0] : jaLive(0)} – ${end ? JA.scores[1] : jaLive(1)} Eux</span><span class="chip">en ${JA.target}</span><span class="chip">donne ${JA.manche}</span>`;
+    $('ja-top').innerHTML = jaBox(2); $('ja-left').innerHTML = jaBox(1); $('ja-right').innerHTML = jaBox(3);
+    $('ja-info').innerHTML = (S.k ? `${jaTr(S.k) ? 'Atout ' : ''}<b class="big">${jaKHTML(S.k)}</b>${JA.compte === 'u' ? '' : ` · tout compte <b>×${S.mult}</b>`}<br><small>Les plis : vous <b>${S.tp[0]}</b> – <b>${S.tp[1]}</b> eux (157 en tout)</small>`
+        : `<b>Le choix de l'atout</b><br><small>${S.chooser === 0 ? (S.pushed ? 'Ton partenaire a poussé : tu dois choisir.' : 'Tu es le premier : choisis, ou pousse vers ton partenaire.') : jaName(S.chooser) + ' réfléchit…'}</small>`) + ' ' + infoBtn('ja-ib');
+    // le centre : le choix, ou le pli
+    const cen = $('ja-center');
+    cen.innerHTML = '';
+    if (S.phase === 'choix') {
+        if (can) {
+            const m = k => (JA.compte === 'u' ? '' : ` ×${jaMult(k)}`), n = s => H0.filter(c => c.s === s).length;
+            cen.innerHTML = `<div id="ja-choix">${JA_SUITS.map(s => `<button data-k="${s}">${jaIcon(s)} ${jaSn(s)}<small>${jaPl(n(s), 'carte')}${m(s)}</small></button>`).join('')}` +
+                `<button data-k="OB">⬇ Obenabe<small>As en tête${m('OB')}</small></button><button data-k="UN">⬆ Undenufe<small>6 en tête${m('UN')}</small></button>` +
+                (S.pushed ? '' : '<button class="push" data-k="push">Schieben — je pousse au partenaire</button>') + '</div>';
+        } else cen.innerHTML = `<div class="jawait">${S.pushed ? `${JA.fore === 0 ? 'Tu as' : jaName(JA.fore) + ' a'} poussé<br>` : ''}<b>${jaName(S.chooser)}</b><br>choisit l'atout…</div>`;
+    } else {
+        const tr = document.createElement('div'); tr.id = 'ja-trick';
+        const show = S.trick.length ? S.trick : (S.last || []), done = !S.trick.length && S.last;
+        for (const p of [2, 1, 3, 0]) {
+            const x = show.find(y => y.p === p), slot = document.createElement('div');
+            slot.className = `skslot jas${p}` + (done ? ' done' : '') + (done && S.lastW === p ? ' win' : '');
+            slot.appendChild(x ? jaCardEl(x.c) : Object.assign(document.createElement('div'), { className: 'card skvide' }));
+            tr.appendChild(slot);
+        }
+        cen.appendChild(tr);
+    }
+    // les boutons : au premier pli, avec ou sans ses Wys
+    const acts = $('ja-acts');
+    acts.innerHTML = '';
+    if (can && S.phase === 'play' && JA.sel.length) {
+        const c = H0.find(x => x.id === JA.sel[0]), L = S.nTr === 0 ? jaMelds(S.init[0]) : [];
+        if (c) acts.innerHTML = L.length ? `<button class="act go" data-ja="ann">Jouer et annoncer<small>Wys ${jaMeldSum(L)}${S.mult > 1 ? ' ×' + S.mult : ''}</small></button><button class="act" data-ja="play">Jouer sans rien dire</button>`
+            : `<button class="act go" data-ja="play">Jouer ${jaCn(c)}</button>`;
+    }
+    $('ja-hint').disabled = !can;
+    // la main
+    const h = $('ja-hand');
+    h.innerHTML = '';
+    const legal = can && S.phase === 'play' ? new Set(jaLegal(S, 0).map(c => c.id)) : null;
+    H0.forEach(c => h.appendChild(jaCardEl(c, [JA.sel.includes(c.id) ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = H0.length;
+    const step = n > 1 ? Math.min(cw + 4, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('ja-me');
+    me.className = 'pname t0' + (jaActor() === 0 ? ' turn' : '');
+    me.innerHTML = `${jaName(0)}${JA.fore === 0 ? ' · premier' : jaDealer() === 0 ? ' · donneur' : ''}${S.k ? ` · ${jaPl(S.tricks[0], 'pli')}` : ''}${S.ann[0] && S.nTr === 0 ? ` · Wys ${jaMeldSum(S.ann[0])} !` : ''}`;
+}
+
+// --- ℹ️ : toute la donne ---
+function jaShowInfo() {
+    const S = JA.S;
+    if (!S) return;
+    const k = S.k, t = jaTr(k), gone = new Set(S.played), mine = new Set(S.hands[0].map(c => c.id));
+    const face = c => jaMini(c), suit = s => infoRow(jaIcon(s), infoSuit(jaDeck().filter(c => c.s === s).sort((a, b) => jaRank(b, k) - jaRank(a, k)), gone, mine, face));
+    const vo = [1, 2, 3].map(p => { const L = JA_SUITS.filter(s => S.voids[p][s]); return L.length ? `${jaName(p)} : ${L.map(s => jaIcon(s) + (s === t ? ' (sauf le Puur, peut-être)' : '')).join(' ')}` : ''; }).filter(Boolean);
+    const vals = k ? JA_RANKS.map(r => ({ r, s: t || 'E' })).map(c => JA_DECK.find(x => x.r === c.r && x.s === c.s)).sort((a, b) => jaRank(b, k) - jaRank(a, k)) : [];
+    infoPage('Jass, donne ' + JA.manche, [
+        { h: 'Le contrat', html: k ? `<p>${jaUp(jaKtxt(k))}, choisi par ${S.chooser === 0 ? 'toi' : jaName(S.chooser)}${S.pushed ? ` (${JA.fore === 0 ? 'tu as' : jaName(JA.fore) + ' a'} poussé)` : ''}. Tout compte ×${S.mult}.</p>` : '<p>Pas encore choisi.</p>' },
+        { h: t ? 'À l\'atout : l\'ordre et les points' : 'L\'ordre et les points', html: k ? `<p>${vals.map(c => `<b>${jaR(c.r)}</b>${jaVal(c, k) ? ' ' + jaVal(c, k) : ''}`).join(' › ')}${t ? `<br><small>Les autres couleurs : A 11 › ${jaR('K')} 4 › ${jaR('O')} 3 › ${jaR('U')} 2 › ${jaR('B')} 10 › 9 › 8 › 7 › 6</small>` : ''}</p>` : '' },
+        { h: 'La marque', html: `<p>Les plis : vous ${S.tp[0]} – ${S.tp[1]} eux${S.mult > 1 ? `, donc ${S.tp[0] * S.mult} – ${S.tp[1] * S.mult}` : ''}.${S.wys ? `<br>Wys : ${S.wys.pts} pour ${S.wys.team === 0 ? 'vous' : 'eux'} (${S.wys.who.map(q => `${q === 0 ? 'toi' : jaName(q)} : ${S.ann[q].map(jaMeldTxt).join(', ')}`).join(' ; ')}).` : ''}${S.stock ? `<br>Stöck : ${S.stock.pts} pour ${jaTeam(S.stock.p) === 0 ? 'vous' : 'eux'}.` : ''}</p>` },
+        { h: 'Les cartes', html: k ? (t ? [t, ...JA_SUITS.filter(s => s !== t)] : JA_SUITS).map(suit).join('') + INFO_LEG : '' },
+        { h: 'Qui n\'a plus de quoi', html: vo.length ? `<p>${vo.join('<br>')}</p>` : '' },
+        { h: 'Le dernier pli', html: S.last ? infoTrick(S.last.map(x => ({ who: x.p === 0 ? 'Toi' : jaName(x.p), h: face(x.c), w: x.p === S.lastW })), '') : '' },
+    ]);
+}
+
+// --- Le déroulement ---
+function jaLog(m) { JA.log.push(m); if (JA.log.length > 3) JA.log.shift(); jaMsg(JA.log.join('<br>')); }
+function jaWysHTML(w, S = JA.S) {
+    return `<b>Wys : ${w.pts} points pour ${w.team === 0 ? 'vous' : 'eux'}</b>${w.who.map(q => `<br>${q === 0 ? 'Toi' : jaName(q)} : ${S.ann[q].map(m => `${m.pts} ${m.cards.map(jaMini).join('')}`).join(' ')}`).join('')}${S.mult > 1 ? `<br><small>(multipliés par ${S.mult})</small>` : ''}`;
+}
+function jaAfter(r) {
+    JA.busy = JA.aiRunning = false;
+    JA.sel = [];
+    const S = JA.S, t = r.p === 0;
+    let pause = 0;
+    if (r.push) { jaLog(`${t ? 'Tu pousses' : jaName(r.p) + ' pousse'} (« geschoben ») : ${S.chooser === 0 ? 'à toi' : 'à ' + jaName(S.chooser)} de choisir.`); pause = 500; }
+    else if (r.k) { jaLog(`${t ? 'Tu choisis' : jaName(r.p) + ' choisit'} <b>${jaKtxt(r.k)}</b>${JA.compte === 'u' ? '' : ` : tout compte ×${S.mult}`}. ${JA.fore === 0 ? 'Tu entames' : jaName(JA.fore) + ' entame'}.`); pause = 700; }
+    else {
+        let m = `${jaSubj(r.p)} joue${t ? 's' : ''} ${jaCn(r.c)}.`;
+        if (r.ann) m += ` <b>« Wys ${jaMeldSum(r.ann)} ! »</b>`;
+        if (r.stock) { m += ` <b>« Stöck ! »</b> +${r.stock.pts}.`; flashBox(`<b>« Stöck ! »</b><br>${t ? 'Tu as' : jaName(r.p) + ' a'} le ${JA.fr ? 'Roi et la Dame' : 'König et l\'Ober'} d'atout : +${r.stock.pts}`); }
+        if (r.trickDone) { m += ` ${r.w === 0 ? 'Tu gagnes' : jaName(r.w) + ' gagne'} le pli (${jaPl(r.g, 'point')}).`; pause = 850; }
+        jaLog(m);
+        if (r.wys) {
+            const lost = [0, 1, 2, 3].filter(q => S.ann[q] && !r.wys.who.includes(q));
+            jaLog(`Wys : <b>+${r.wys.pts}</b> pour ${r.wys.team === 0 ? 'vous' : 'eux'}.${lost.length ? ` Celui ${lost.map(q => (q === 0 ? 'que tu as annoncé' : deNm(jaName(q)))).join(' et ')} ne compte pas : plus petit.` : ''}`);
+            flashBox(jaWysHTML(r.wys), 3800); pause = 3000;
+        }
+    }
+    if (S.phase === 'end') { jaRender(); setTimeout(jaShowResult, TEST && !TEST.realtime ? 0 : Math.max(1000, pause)); return; }
+    jaSave(); jaRender();
+    if (pause && jaActor() === 0) pause = Math.min(pause, 400);                 // c'est à toi : tu lis à ton rythme
+    setTimeout(jaContinue, TEST && !TEST.realtime ? 0 : pause);
+}
+function jaContinue() {
+    if (!JA.active || !JA.S || JA.S.phase === 'end') return;
+    const a = jaActor();
+    if (a === null) return;
+    if (!jaIsHuman(a)) { setTimeout(jaAiTurn, 0); return; }
+    jaRender(); jaPrompt();
+}
+function jaPrompt() {
+    const S = JA.S;
+    let q;
+    if (S.phase === 'choix') q = S.pushed ? 'Ton partenaire a poussé : tu dois choisir l\'atout, Obenabe ou Undenufe.' : 'Choisis l\'atout, Obenabe ou Undenufe ; ou « Schieben » : ton partenaire choisira. Dans tous les cas, tu entames.';
+    else {
+        q = S.trick.length ? jaRuleTxt(S, 0) : 'À toi d\'entamer.';
+        if (S.nTr === 0) { const L = jaMelds(S.init[0]); if (L.length) q += ` Tu peux annoncer : ${L.map(jaMeldTxt).join(', ')}.`; }
+    }
+    jaMsg(JA.log.join('<br>') + (JA.log.length ? '<br>' : '') + '<b>' + q + '</b>');
+}
+// ce que la règle demande dans ce pli
+function jaRuleTxt(S, p) {
+    const { why } = jaLegalWhy(S, p), led = S.trick[0].c.s, sn = jaSd(led), w = jaBest(S.trick, S.k);
+    return {
+        entame: 'À toi d\'entamer.', atout: 'Atout demandé : joue atout.', puur: `Ton seul atout est le Puur (${JA.fr ? 'le Valet' : "l'Under"}) : tu n'es pas obligé de le jouer. Joue ce que tu veux.`,
+        fournir0: `Fournis : une carte ${sn}.`, fournir: `Joue une carte ${sn}, ou coupe : au Jass, on a toujours le droit de couper.`,
+        fournirS: `Joue une carte ${sn}, ou un atout plus fort que ${jaCn(w.c)} (on ne coupe pas plus bas qu'un atout déjà joué).`,
+        sous: `Tu n'as pas de carte ${sn} : joue ce que tu veux, mais pas un atout plus faible que ${jaCn(w.c)}.`, defausse: `Tu n'as pas de carte ${sn} : joue ce que tu veux.`,
+    }[why];
+}
+async function jaAiTurn() {
+    if (JA.aiRunning || !JA.active || !JA.S) return;
+    const p = jaActor();
+    if (p === null || jaIsHuman(p)) return;
+    const gen = JA.gen, S = JA.S;
+    JA.aiRunning = JA.busy = true;
+    jaRender();
+    try {
+        await jaWait(S.phase === 'play' ? jaSpeed() : jaSpeed() * 1.5);
+        if (HALTED || !JA.active || gen !== JA.gen || jaActor() !== p) return;
+        const r = S.phase === 'choix' ? jaChoose(p, jaAiChoose(p)) : jaPlay(p, jaAiCard(p).id);
+        if (TEST && TEST.check) TEST.check(JA, r);
+        if (!r.ok) { JA.errs.push(['coup refusé', p, S.phase]); return; }
+        JA.aiRunning = false;
+        jaAfter(r);
+    } finally { JA.aiRunning = false; JA.busy = false; }
+}
+function jaShowResult() {
+    const R = JA.result;
+    if (!R) return;
+    if (TEST && TEST.jaBots) { hook('onJassDonne', R, JA); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (JA.over) jaNewPartie(); else jaNewManche(); } }, 0); return; }
+    const w = R.tot[0] === R.tot[1] ? -1 : R.tot[0] > R.tot[1] ? 0 : 1, M = R.mult > 1 ? ` × ${R.mult}` : '';
+    const head = R.claim !== undefined ? (R.claim === 0 ? `Vous atteignez ${JA.target} !` : `Ils atteignent ${JA.target}`) : w < 0 ? 'Donne à égalité' : `${w === 0 ? 'Vous gagnez' : 'Ils gagnent'} la donne`;
+    const cel = (f, k) => { const x = f(k); return `<td>${x || ''}</td>`; }, line = (n, f) => `<tr><td>${n}</td>${cel(f, 0)}${cel(f, 1)}</tr>`;
+    const body = `<p>${jaUp(jaKtxt(R.k))}, choisi par ${R.chooser === 0 ? 'toi' : jaName(R.chooser)}${R.pushed ? ' (poussé par son partenaire)' : ''}.</p>` +
+        `<table class="sheet jares"><tr><th></th><th>Vous</th><th>Eux</th></tr>${line('Les plis' + (M ? `<br><small>points${M}</small>` : ''), k => { const c = R.tp[k] - (R.match === k ? 100 : 0); return M && c ? `${c}${M} = ${c * R.mult}` : c; })}` +
+        (R.match !== undefined ? line('Match (tous les plis)', k => (R.match === k ? 100 * R.mult : 0)) : '') +
+        (R.wys ? line('Wys', k => (R.wys.team === k ? R.wys.pts : 0)) : '') + (R.stock ? line('Stöck', k => (jaTeam(R.stock.p) === k ? R.stock.pts : 0)) : '') +
+        `<tr><td><b>La donne</b></td><td><b>+${R.tot[0]}</b></td><td><b>+${R.tot[1]}</b></td></tr><tr><td><b>Total</b></td><td><b>${JA.scores[0]}</b></td><td><b>${JA.scores[1]}</b></td></tr></table>` +
+        (R.wys ? `<p class="jaexp">${jaWysHTML(R.wys, { ann: R.ann, mult: 1 })}</p>` : '') +
+        (R.claim !== undefined && R.nTr < 9 ? `<p class="jaexp">On « remercie » (« Bedanke mich ! ») dès que le but est atteint : la donne s'arrête après ${jaPl(R.nTr, 'pli')}.</p>` : '');
+    const jeux = mhBtn(() => mhShow('Les jeux de la donne', [0, 1, 2, 3].map(p => mhRow(p === 0 ? 'Toi' : jaName(p), jaSort(R.init[p].slice(), R.k), c => jaCardEl(c)))));
+    modal(`<div class="endgame"><h3>${head}</h3>${body}<div class="next">${JA.over ? 'La partie est finie.' : `Partie en ${JA.target}.`}</div></div>`,
+        [{ label: JA.over ? 'Voir le résultat' : 'Donne suivante', value: 'next' }, jeux, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'next') { if (JA.over) jaShowFinal(); else jaNewManche(); }
+        else { jaSave(); location.reload(); }
+    });
+}
+function jaShowFinal() {
+    const w = JA.winner === 0, sch = JA.scores[1 - JA.winner] < JA.target / 2;
+    jaSave();
+    modal(`<div class="endgame"><div class="trophy">${w ? '🏆' : '🃏'}</div><h3>${w ? 'Vous gagnez' : 'Ils gagnent'} : ${JA.scores[0]} à ${JA.scores[1]}</h3>
+        <div class="next">${jaPl(JA.manche, 'donne')}.${sch ? ` <b>Schneider !</b> ${w ? 'Ils n\'ont' : 'Vous n\'avez'} pas atteint la moitié (${JA.target / 2}) : la partie compte double.` : ''} ${w ? 'Bravo à toi et à ton partenaire !' : 'Ce sera pour la prochaine fois.'}</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'new') jaNewPartie();
+        else { saveJSON('jass_game', null); location.reload(); }
+    });
+}
+function jaNewPartie() {
+    Object.assign(JA, { scores: [0, 0], history: [], manche: 0, over: false, winner: -1, fore: 0 });
+    jaNewManche();
+}
+function jaNewManche(seed) {
+    JA.gen++;
+    JA.manche++;
+    const first = JA.manche === 1;
+    if (!first) JA.fore = jaNext(JA.fore);
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (JA.deals = (JA.deals || 0) + 1);
+    jaNewDeal(seed, first);
+    jaSave(); jaRender();
+    const f = JA.fore, sept = jaMini(JA_DECK.find(c => c.id === '7L'));
+    JA.log = [first ? `Première donne : ${f === 0 ? 'tu as' : jaName(f) + ' a'} le ${sept}, ${f === 0 ? 'tu commences' : 'il commence'}.` : `Donne ${JA.manche} : ${jaDealer() === 0 ? 'tu donnes' : jaName(jaDealer()) + ' donne'}, ${f === 0 ? 'tu es le premier' : jaName(f) + ' est le premier'}.`];
+    jaMsg(JA.log[0]);
+    const go = () => setTimeout(jaContinue, TEST && !TEST.realtime ? 0 : 700);
+    if (!first || (TEST && !TEST.tirage)) { go(); return; }
+    // qui commence : au Jass, pas de tirage au sort, c'est le 7 de grelots qui le dit
+    modal(`<h3>🎲 Qui commence ?</h3><p class="tirint">Au Jass, on ne tire pas au sort : à la première donne, celui qui a reçu le <b>7 ${jaSd('L')}</b> commence. Il choisit l'atout (ou pousse vers son partenaire) et entame.</p>
+        <div class="tirres"><div class="jacartes" style="justify-content:center">${jaCardEl(JA_DECK.find(c => c.id === '7L')).outerHTML}</div><p style="text-align:center;font-size:17px"><b>${f === 0 ? 'C\'est toi !' : jaName(f) + ' commence' + (f === 2 ? ' (ton partenaire)' : '')}</b></p></div>
+        <p class="tirint"><small>Ensuite, chacun son tour, vers la droite.</small></p>`, [{ label: "C'est parti !", value: 1 }], 2).then(go);
+}
+
+// --- Le joueur ---
+function jaSelect(id) {
+    if (!jaCanAct()) return;
+    const S = JA.S, c = S.hands[0].find(x => x.id === id);
+    if (!c || S.phase !== 'play') return;
+    if (JA.sel[0] === id) { JA.sel = []; jaRender(); return; }
+    if (!jaLegal(S, 0).some(x => x.id === id)) { jaMsg(`${jaUp(jaCn(c))} ne va pas. ${jaRuleTxt(S, 0)}`, true); return; }
+    JA.sel = [id];
+    if ($('ja-msg').className === 'err') jaPrompt();
+    jaRender();
+}
+function jaHuman(fn) { if (!jaCanAct()) return; const r = fn(); if (r && r.ok) { if (TEST && TEST.check) TEST.check(JA, r); jaAfter(r); } }
+function jaHint() {
+    if (!jaCanAct()) return;
+    const S = JA.S;
+    if (S.phase === 'choix') {
+        const a = jaAiChoose(0), ev = JA.lastEv.ev, sg = x => (x >= 0 ? '+' : '−') + Math.abs(Math.round(x));
+        hintBox(`<p>💡 ${a === 'push' ? 'Pousse (« schieben ») : laisse ton partenaire choisir' : 'Choisis ' + jaKtxt(a)}.</p><p>Dans 40 donnes imaginées (les autres mains tirées au hasard), ce que rapporte en moyenne chaque choix (vos points moins les leurs, multipliés) :</p>` +
+            `<table class="sheet">${JA_KS.map(k => `<tr><td style="text-align:left">${jaKHTML(k)}</td><td>${sg(ev[k])}</td></tr>`).join('')}</table>` +
+            (a === 'push' ? '<p>Aucun choix ne rapporte assez : ton partenaire a peut-être mieux.</p>' : ''));
+        return;
+    }
+    const c = jaAiCard(0), L = S.nTr === 0 ? jaMelds(S.init[0]) : [];
+    JA.sel = [c.id]; jaRender();
+    hintBox(`<p>💡 Joue <b>${jaCn(c)}</b>.</p><p>Cette carte a donné le meilleur résultat dans 40 donnes imaginées (les cartes cachées redistribuées au hasard, selon ce que chacun a montré).</p>${L.length ? `<p>Annonce ton Wys (${jaMeldSum(L)}) : il ne compte que si votre équipe a le meilleur, mais tu n'y perds rien, sauf qu'on verra tes cartes.</p>` : ''}<p><small>La carte est choisie : touche « Jouer ».</small></p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function jaStart(opts) {
+    JA.active = true;
+    $('jass').hidden = false;
+    JA.errs = [];
+    const sv = opts.resume ? loadJSON('jass_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(JA, sv, { busy: false, aiRunning: false, sel: [], log: ['Partie reprise.'] });
+        jaRender();
+        if (JA.S.phase === 'end') { jaShowResult(); return; }
+        setTimeout(jaContinue, 400);
+        return;
+    }
+    JA.wys = ['petits', 'grands', 'non'].includes(opts.wys) ? opts.wys : 'petits';
+    JA.compte = JA_MULTS[opts.compte] ? opts.compte : 'p';
+    JA.target = opts.target || 2500;
+    JA.fr = !!opts.fr;
+    jaNewPartie();
+}
+async function jaMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="cartes">🎴 Cartes ${JA.fr ? 'suisses' : 'françaises'}<small>${JA.fr ? 'Glands, roses, écussons, grelots' : 'Trèfle, pique, cœur, carreau'}</small></button>
+        <button data-v="sheet">📋 Feuille de marque<small>Les donnes jouées</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'cartes') {
+        JA.fr = !JA.fr; JA.log = [];
+        OPT = Object.assign({}, OPT, { jaFr: JA.fr }); saveJSON('belote_options', OPT);
+        jaSave(); jaRender(); if (jaCanAct()) jaPrompt(); else jaMsg('');
+    } else if (v === 'sheet') {
+        const rows = JA.history.map(h => `<tr><td>${h.manche}</td><td>${jaTr(h.k) ? jaIcon(h.k) : JA_KN[h.k]} ×${h.mult} ${h.chooser === 0 ? 'toi' : jaName(h.chooser)}</td><td>${h.tp[0]}–${h.tp[1]}</td><td>${h.tot[0]}</td><td>${h.tot[1]}</td></tr>`).join('');
+        modal(`<h3>Feuille de marque</h3><table class="sheet jares"><tr><th>#</th><th>Contrat</th><th>Plis</th><th>Vous</th><th>Eux</th></tr>${rows}<tr><td></td><td><b>Total</b></td><td></td><td><b>${JA.scores[0]}</b></td><td><b>${JA.scores[1]}</b></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = jaStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Jass</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Donnes jouées</td><td>${s.donnes}</td><td></td></tr><tr><td>Donnes gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.donnes)}</td></tr>
+            <tr><td>Atout choisi par votre équipe</td><td>${s.choix}</td><td></td></tr><tr><td>… et donne gagnée</td><td>${s.choixGagnes}</td><td>${pc(s.choixGagnes, s.choix)}</td></tr>
+            <tr><td>Match (tous les plis)</td><td>${s.matchs}</td><td></td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td></td></tr><tr><td>Gagnées</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les points repartent à 0 ?')) jaNewPartie(); }
+    else if (v === 'home') { jaSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function jaRulesHTML() {
+    const m = JA_MULTS[JA.compte], u = JA.compte === 'u', S0 = JA.S;
+    JA.S = null;                                                                // les cartes des règles sans le fond d'atout de la partie
+    const show = L => `<div class="jacartes">${L.map(id => jaCardEl(JA_DECK.find(c => c.id === id)).outerHTML).join('')}</div>`;
+    const html = `<h3>Règles : Jass (Schieber)</h3>${originHTML('jass')}
+    <h4>En bref</h4><p>Deux équipes de deux : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. 36 cartes, 9 chacun. On gagne des points avec les cartes ramassées dans les plis et avec des annonces. La première équipe à <b>${JA.target}</b> gagne, même au milieu d'une donne. C'est un cousin de la belote : à l'atout, le Valet et le 9 sont les plus forts.</p>
+    <h4>Les cartes suisses</h4><p>Quatre couleurs : glands (<i>Eicheln</i>), roses (<i>Rosen</i>), écussons (<i>Schilten</i>), grelots (<i>Schellen</i>).</p>
+        ${show(['AE', 'AR', 'AS', 'AL'])}<p>De l'As au 6 : <b>As</b>, <b>König</b> (le Roi, K), <b>Ober</b> (la Dame, O : son symbole est en haut), <b>Under</b> (le Valet, U : son symbole est en bas), <b>Banner</b> (la bannière, le 10, B), 9, 8, 7, 6.</p>
+        ${show(['KR', 'OL', 'US', 'BE', '9R'])}
+        <p><small>Dans ☰, tu peux passer aux cartes françaises (celles de la Suisse romande) et revenir.</small></p>
+    <h4>L'ordre et les points</h4><ul>
+        <li><b>Hors atout :</b> As 11 › König 4 › Ober 3 › Under 2 › Banner 10 › 9 › 8 › 7 › 6. Attention : la bannière vaut 10 mais elle est sous l'Under.</li>
+        <li class="rappel"><b>À l'atout :</b> Under 20 (le « <b>Puur</b> ») › 9 : 14 (le « <b>Näll</b> ») › As 11 › König 4 › Ober 3 › Banner 10 › 8 › 7 › 6.</li>
+        <li><b>Sans atout</b> (Obenabe, Undenufe) : comme hors atout, et chaque 8 vaut 8. À l'Undenufe, tout est à l'envers : le 6 est le plus fort et vaut 11, l'As ne vaut rien.</li>
+        <li>Le dernier pli : 5 de plus. En tout : 157. Une équipe qui fait les 9 plis (« <b>Match</b> ») : 100 de plus.</li></ul>
+    <h4>Choisir l'atout</h4><ul>
+        <li>À la première donne, le joueur qui a le 7 de grelots commence ; ensuite, chacun son tour, vers la droite (on tourne dans le sens inverse des aiguilles d'une montre).</li>
+        <li>Le premier joueur choisit un contrat, ou il pousse (« <b>schieben</b> », qui donne son nom au jeu) : son partenaire doit alors choisir. Le premier joueur entame dans tous les cas.</li>
+        ${u ? '<li>Tous les contrats comptent simple.</li>' : `<li>Tout ce qui se marque dans la donne est multiplié : ${jaSn('E')} et ${jaSn('R')} <b>×${m.E}</b>, ${jaSn('S')} et ${jaSn('L')} <b>×${m.S}</b>, Obenabe (« du haut vers le bas ») <b>×${m.OB}</b>, Undenufe (« du bas vers le haut ») <b>×${m.UN}</b>.</li>`}</ul>
+    <h4>Jouer</h4><ul>
+        <li>Il faut fournir la couleur demandée… <b>ou couper</b> : au Jass, on a toujours le droit de couper, même quand on a la couleur.</li>
+        <li>Sans la couleur, on joue ce qu'on veut : on n'est pas obligé de couper.</li>
+        <li>Si le pli est déjà coupé, on ne joue pas un atout plus faible (sauf si l'on n'a plus que des atouts).</li>
+        <li>Atout demandé : il faut jouer atout. Exception : si ton seul atout est le Puur, tu peux le garder.</li></ul>
+    ${JA.wys === 'non' ? '<h4>Sans Wys</h4><p>Option choisie : pas d\'annonces au premier pli (le Stöck compte quand même).</p>' : `<h4>Les Wys (annonces)</h4><ul>
+        <li>On les annonce en jouant sa carte au <b>premier pli</b>. L'ordre des suites est toujours As, König, Ober, Under, Banner, 9, 8, 7, 6, même à l'atout.</li>
+        <li>3 cartes à la suite dans une couleur : <b>20</b> ; 4 : <b>50</b> ; ${JA.wys === 'grands' ? '5 : <b>100</b> ; 6 : <b>150</b> ; 7 : <b>200</b> ; 8 : <b>250</b> ; 9 : <b>300</b>' : '5 ou plus : <b>100</b>'}. Quatre As, König, Ober ou bannières : <b>100</b> ; quatre 9 : <b>150</b> ; quatre Under : <b>200</b>.</li>
+        <li>${JA.wys === 'grands' ? 'Une carte peut servir dans un carré et dans une suite.' : 'Une carte ne sert que dans une annonce.'}</li>
+        <li><b>Seule l'équipe qui a le meilleur Wys marque</b>, et elle marque tous les siens (ceux des deux partenaires). Le plus long l'emporte, puis la plus haute carte (la plus basse à l'Undenufe), puis l'atout, puis le premier qui a joué. Les cartes gagnantes sont montrées.</li></ul>`}
+    <h4>Le Stöck</h4><p>Le König et l'Ober d'atout dans la même main : <b>20</b>, annoncés en jouant le second (le jeu le fait pour toi). Personne ne peut l'annuler. Pas de Stöck sans atout.</p>
+    <h4>La fin</h4><p>Dès qu'une équipe atteint ${JA.target}, elle « remercie » (« Bedanke mich ! ») et la partie s'arrête ; le jeu le fait tout seul. Les points se comptent dans l'ordre « <b>Stöck, Wys, Stich</b> » (le mariage, les annonces, puis les plis). Si l'autre équipe n'a pas la moitié du but, elle est « Schneider ».</p>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte puis « Jouer ». Au premier pli, si tu as un Wys, tu choisis : « Jouer et annoncer » ou « Jouer sans rien dire ».</li>
+        <li>Les cartes interdites sont grisées ; en les touchant, le message dit pourquoi. Les atouts ont un fond doré, et le Puur et le Näll portent leur nom.</li>
+        <li>ℹ️ montre l'ordre et les points du contrat, les cartes tombées et le dernier pli ; 💡 conseille le contrat et la carte.</li></ul>
+    <h4>Conseils</h4><ul><li>Si tu as poussé et que ton partenaire choisit un atout, entame atout si tu en as : il en a besoin pour faire tomber ceux des autres.</li>
+        <li>Le Puur et le Näll avec un ou deux autres atouts font une bonne couleur d'atout. Des As : Obenabe. Des 6 et des 7 : Undenufe.</li>
+        <li>Quand ton partenaire tient le pli, donne-lui tes bannières (10 points) : elles se perdent facilement.</li></ul>`;
+    JA.S = S0;
+    return html;
+}
+$('ja-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) jaSelect(el.dataset.id); });
+$('ja-center').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) jaHuman(() => jaChoose(0, b.dataset.k)); });
+$('ja-acts').addEventListener('click', e => { const b = e.target.closest('[data-ja]'); if (b) jaHuman(() => jaPlay(0, JA.sel[0], b.dataset.ja === 'ann')); });
+$('ja-info').addEventListener('click', e => { if (e.target.closest('.infob')) jaShowInfo(); });
+$('ja-hint').addEventListener('click', jaHint);
+$('ja-rules').addEventListener('click', () => showHelp(jaRulesHTML()));
+$('ja-menu').addEventListener('click', jaMenu);
+window.addEventListener('resize', () => { if (JA.active) jaRender(); });
+document.addEventListener('visibilitychange', () => { if (JA.active) jaSave(); });
+window.jass = { JA, jaChoose, jaPlay, jaLegal, jaMelds, jaAiCard, jaAiChoose, jaRender, jaWysWinner };
+// Le Jass : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'jass',
+    pays: 'Suisse',
+    nom: 'Jass',
+    nomOrigine: 'Schieber',
+    famille: 'plis',
+    sous: 'à 4, en équipes',
+    desc: 'Le jeu national suisse, cousin de la belote, avec les cartes suisses : glands, roses, écussons et grelots. Choisis l\'atout ou « pousse » vers ton partenaire ; on a toujours le droit de couper.',
+    origine: `Le jeu national des Suisses : on y joue dans les cafés, en famille et même à la télévision (« Samschtig-Jass », « Donnschtig-Jass »). Le mot « Jass » est attesté en Suisse en 1796 ; c'était d'abord le nom de la plus forte carte, le Valet d'atout, dans une famille de jeux venue des Pays-Bas (la belote et le Klaverjas en sont aussi). Les cartes à glands, roses, écussons et grelots sont celles de la Suisse alémanique ; à l'ouest, on joue avec les cartes françaises. Le « Schieber » (« celui qui pousse ») est la forme la plus jouée. Règles de Pagat (pagat.com/jass) et de Wikipédia.`,
+    actif: () => JA.active,
+    enregistrer: () => jaSave(),
+    partie: () => { const s = loadJSON('jass_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le Jass · vous ${s.scores[0]} – ${s.scores[1]} eux (en ${s.target})`,
+    enregistree: s => `Jass enregistré : vous <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> eux.`,
+    reprendre: () => jaStart({ resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Les cartes', cle: 'jaFr', choix: [[false, 'Suisses (glands, roses…)'], [true, 'Françaises']], defaut: false },
+            { titre: 'Ce que comptent les contrats', cle: 'jaCompte', choix: [['p', '×1, ×2, Obenabe ×3, Undenufe ×4'], ['t', 'Les deux sans-atout ×3'], ['u', 'Tout simple']], defaut: 'p' },
+            { titre: 'Les Wys (annonces)', cle: 'jaWys', choix: [['petits', 'Petits (5 ou plus : 100)'], ['grands', 'Grands (jusqu\'à 300)'], ['non', 'Sans']], defaut: 'petits' },
+            { titre: 'Partie en', cle: 'jaTarget', choix: [[1000, '1000'], [1500, '1500'], [2500, '2500'], [3000, '3000']], defaut: 2500 },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `36 cartes, 9 chacun. À l'atout, l'Under (Valet, « Puur ») vaut 20 et le 9 (« Näll ») 14. Le premier joueur choisit l'atout, Obenabe (les As en tête) ou Undenufe (les 6 en tête), ou il pousse vers son partenaire. ` +
+            `Partie en ${o.jaTarget}${o.jaCompte === 'u' ? '' : o.jaTarget <= 1000 ? ' (courte, avec les contrats multipliés)' : ''}.` +
+            (() => { const s = jaStats(); return s.donnes ? `<br><b>Tes résultats</b> : ${s.gagnees} donnes gagnées sur ${s.donnes}${s.parties ? ` ; ${s.partiesGagnees} parties sur ${s.parties}` : ''}` : ''; })(),
+    }],
+    lancer: o => jaStart({ wys: o.jaWys, compte: o.jaCompte, target: o.jaTarget, fr: o.jaFr }),
+    regles: o => avecTemp(JA, { wys: o.jaWys, compte: o.jaCompte, target: o.jaTarget, fr: o.jaFr }, jaRulesHTML),
+    test: T => jaStart({ wys: T.wys, compte: T.compte, target: T.target, fr: T.fr }),
 });
 // =====================================================================
 // DAME DE PIQUE (Hearts) : 4 joueurs, chacun pour soi ; 52 cartes, 13 chacun, pas d'atout. Il faut éviter de prendre des points :
