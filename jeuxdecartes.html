@@ -2897,7 +2897,7 @@
     #box2 .topbar .tb button + button { margin-left: 8px; }
     .vphist .vpl3 .env { background: #ffd54f; border-color: #c98a00; font-weight: 700; box-shadow: 0 0 0 1px #c98a00; } .vphist .pers { color: #8a1f3d; } .vprien { margin: 2px 0; } .vprien span { display: inline-block; background: #fbe3e1; color: #a3201a; border-radius: 7px; padding: 0 7px; margin: 1px 4px 1px 0; font-weight: 700; } #vp-hyp .vpr .rien0 { background: #fbe3e1; color: #a3201a; }
     .vphist .ded { color: #7a4b00; } .vphist button { border: 0; border-radius: 8px; background: #0b5d2b; color: #fff; font-weight: 700; padding: 4px 9px; margin-left: 5px; font-size: 12.500px; }
-    .vpcar td small { font-size: 9.500px; color: #9a6300; font-weight: 700; } .vpcompact .vpcar td { height: 23px; } .vpcompact .vpsec { margin: 7px 0 3px; }
+    .vpcar td.faux { background: #ffe0b2 !important; box-shadow: inset 0 0 0 2px #e65100; } .vpfaux { background: #ffe0b2; color: #7a2e00; border-radius: 8px; padding: 5px 9px; margin: 0 0 6px; font-weight: 700; } .vpcar td small.seul { color: #fff !important; background: #1f7a3a; border-radius: 6px; padding: 1px 6px; font-size: 11px; } .vpcar td small { display: inline-block; line-height: 1.050; max-width: 44px; font-size: 9.500px; color: #9a6300; font-weight: 700; } .vpcompact .vpcar td { height: 23px; } .vpcompact .vpsec { margin: 7px 0 3px; }
     #vp-hyp .vpc > div { position: relative; } #vp-hyp .vpc .non svg { opacity: .3; } #vp-hyp .vpc .non::after { content: '✗'; position: absolute; inset: 0; display: grid; place-items: center; color: #c62828; font-size: 44px; font-weight: 900; } #vp-hyp .vpd { margin-top: 5px; font-size: 13px; line-height: 1.300; }
     .vphist { font-size: 13.500px; border-bottom: 1px solid #e2dcc9; padding: 5px 0; line-height: 1.350; } .vphist .n { color: #888; font-size: 11.500px; } .vpres { display: flex; justify-content: center; gap: 8px; margin: 8px 0; } .vpres svg { width: 82px; display: block; }
     #overlay2 .tirc.img .vptir { width: 60px; height: 34px; display: flex; gap: 3px; align-items: center; justify-content: center; } #overlay2 .tirc.img .vptir svg { width: 27px; height: 27px; }
@@ -2905,11 +2905,12 @@
     #chevaux { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; } #chevaux[hidden] { display: none; }
     #cv-joueurs { display: flex; gap: 4px; padding: 5px 6px; justify-content: center; flex-shrink: 0; }
     .cvj { flex: 1 1 0; max-width: 170px; min-width: 0; height: 26px; display: flex; align-items: center; justify-content: center; gap: 3px; padding: 0 3px; border-radius: 13px; background: rgba(0,0,0,.28); font-size: 11.500px; font-weight: 600; white-space: nowrap; overflow: hidden; border: 2px solid transparent; box-sizing: border-box; } .cvj i { width: 9px; height: 9px; border-radius: 50%; border: 1.500px solid #fff; flex-shrink: 0; } .cvj span { overflow: hidden; text-overflow: ellipsis; } .cvj b { flex-shrink: 0; background: rgba(255,255,255,.18); border-radius: 7px; padding: 0 3px; font-size: 10.500px; } .cvj.turn b { background: rgba(0,0,0,.14); } .cvj.turn { background: #ffd54f; color: #222; }
-    #cv-board { flex: 1; min-height: 0; padding: 0 4px; } #cv-board > svg { display: block; width: 100%; height: 100%; }
+    #cv-board { width: min(100%, calc(100dvh - 226px)); aspect-ratio: 1; margin: auto auto 0; padding: 0 4px; box-sizing: border-box; flex-shrink: 0; } #cv-board > svg { display: block; width: 100%; height: 100%; }
+    .cvact { animation: cvact 1s ease-in-out infinite alternate; pointer-events: none; } @keyframes cvact { from { stroke-width: 4; opacity: .75; } to { stroke-width: 8; opacity: 1; } }
     .cvh { transition: transform .13s linear; } .cvh.mob { cursor: pointer; } .cvh .halo { opacity: 0; } .cvh.mob .halo { opacity: 1; animation: cvhalo .8s ease-in-out infinite alternate; } .cvh.sel .halo { opacity: 1; animation: none; stroke: #ff6d00; stroke-width: 3; } @keyframes cvhalo { from { opacity: .35; } to { opacity: 1; } }
-    #cv-info { display: flex; align-items: center; gap: 10px; padding: 4px 10px; height: 66px; flex-shrink: 0; box-sizing: border-box; } #cv-de { width: 48px; height: 48px; flex-shrink: 0; } #cv-de svg { width: 100%; height: 100%; display: block; } #cv-de.vide svg { opacity: .25; }
+    #cv-info { display: flex; align-items: center; gap: 12px; padding: 4px 10px; height: 76px; width: 100%; max-width: 560px; margin: 0 auto; flex-shrink: 0; box-sizing: border-box; } #cv-de { width: 62px; height: 62px; border-radius: 14px; box-shadow: 0 0 0 4px var(--cvc, transparent); flex-shrink: 0; } #cv-de svg { width: 100%; height: 100%; display: block; } #cv-de.vide svg { opacity: .25; }
     #cv-msg { flex: 1; font-size: 13.500px; line-height: 1.300; max-height: 56px; overflow-y: auto; } #cv-msg.err { color: #ffe082; }
-    #cv-acts { display: flex; justify-content: center; gap: 8px; height: 54px; padding: 2px 6px calc(8px + env(safe-area-inset-bottom)); align-items: center; flex-shrink: 0; } #cv-acts .act { min-height: 42px; padding: 4px 16px; font-size: 15px; line-height: 1.150; } #cv-acts .act small { display: block; font-size: 11px; font-weight: 400; opacity: .85; }
+    #cv-acts { display: flex; justify-content: center; gap: 8px; height: 54px; padding: 2px 6px calc(8px + env(safe-area-inset-bottom)); align-items: center; flex-shrink: 0; margin-bottom: auto; } #cv-acts .act { min-height: 42px; padding: 4px 16px; font-size: 15px; line-height: 1.150; } #cv-acts .act small { display: block; font-size: 11px; font-weight: 400; opacity: .85; }
     .cvchoix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; } .cvchoix button { border: 0; border-radius: 12px; padding: 6px 2px; background: #f1ecdc; font-weight: 700; font-size: 13.500px; cursor: pointer; } .cvchoix button.sel { box-shadow: 0 0 0 4px #ffb300; } .cvchoix svg { width: 62px; height: 62px; display: block; margin: 0 auto; }
     .cvmini { width: min(100%, 230px); margin: 4px auto 0; } .cvmini svg { width: 100%; display: block; border-radius: 8px; }
     #overlay2 .tirc.img .cvtir { width: 38px; height: 38px; } #overlay2 .tirc.img .cvtir svg { width: 100%; height: 100%; }
@@ -4124,7 +4125,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.38';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.40';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -40371,19 +40372,33 @@ function vpAuto() {
     return N;
 }
 function vpNotes() { const N = vpAuto(); for (const c in VP.notes) for (const q in VP.notes[c]) if (!N[c][q]) N[c][q] = VP.notes[c][q]; return N; }
-// les petits numéros : « il a montré celle-ci, ou une des autres, à l'hypothèse n° 5 »
+// les petits numéros : « à l'hypothèse n° 5, il a montré une de ces cartes ». Il faut les montrer TOUS : s'il ne reste qu'un 5 dans sa colonne, il a cette carte.
+// (une hypothèse qui n'apprend rien de plus qu'une autre, pour le même joueur, n'a pas de numéro)
+// Sous l'enveloppe, « 9? » : à l'hypothèse n° 9, personne n'a montré de carte ; celle-ci est chez celui qui a proposé, ou dans l'enveloppe. Là, un numéro seul ne prouve rien.
 function vpNumeros() {
-    const O = {}, N = vpNotes();
-    if (VP.carnet !== 'moi') VP.S.hist.forEach((h, i) => { const D = vpDeduit(h); if (D && D.L.length > 1 && !D.L.some(c => N[c][h.m] === 'v')) D.L.forEach(c => { (O[c + h.m] = O[c + h.m] || []).push(i + 1); });
-        const P = vpPersonne(h); if (P) P.doute.forEach(c => [h.p, VP.n].forEach(q => { (O[c + q] = O[c + q] || []).push(i + 1); })); });      // personne n'a montré : chez lui, ou dans l'enveloppe
+    const O = {}, N = vpNotes(), K = [], met = (c, q, t) => { (O[c + q] = O[c + q] || []).push(t); };
+    if (VP.carnet === 'moi') return O;
+    VP.S.hist.forEach((h, i) => {
+        const D = vpDeduit(h), P = vpPersonne(h);
+        if (D && D.non.length + D.L.length === 3 && !D.L.some(c => N[c][h.m] === 'v')) K.push({ q: h.m, L: D.L, n: i + 1 });
+        if (P) P.doute.forEach(c => met(c, VP.n, i + 1 + '?'));
+    });
+    K.filter(x => !K.some(y => y !== x && y.q === x.q && y.L.every(c => x.L.includes(c)) && (y.L.length < x.L.length || y.n < x.n))).forEach(x => x.L.forEach(c => met(c, x.q, x.L.length === 1 ? x.n + '!' : x.n)));
     return O;
 }
+// tes marques à la main qui contredisent ce qui est sûr : [carte, joueur, ta marque]
+function vpFausses() {
+    if (VP.carnet === 'moi') return [];
+    const M = vpSait(0, 3), F = [];
+    for (const c in VP.notes) for (const q in VP.notes[c]) { const m = VP.notes[c][q], x = M[c][q]; if ((m === 'v' && x === 0) || (m === 'x' && x === 1)) F.push([c, +q, m]); }
+    return F;
+}
 function vpCarnetHTML() {
-    const A = vpAuto(), N = vpNotes(), n = VP.n, sg = { x: '✗', v: '✓', q: '?' }, O = vpNumeros(), R = new Set();
+    const A = vpAuto(), N = vpNotes(), n = VP.n, sg = { x: '✗', v: '✓', q: '?' }, O = vpNumeros(), R = new Set(), F = vpFausses(), faux = (c, q) => F.some(z => z[0] === c && z[1] === q);
     if (VP.carnet !== 'moi') VP.S.hist.forEach(h => h.non.forEach(q => { if (q) [h.qui, h.quoi, h.ou].forEach(c => R.add(c + q)); }));       // il n'a rien montré : ✗ rouge
-    const row = c => `<tr class="${N[c][n] === 'v' ? 'sol' : N[c].slice(0, n).includes('v') ? 'ex' : ''}"><td>${VP_C[c].t === 'qui' ? `<span style="color:${VP_C[c].col}">●</span> ` : ''}${VP_C[c].t === 'qui' ? VP_C[c].court + ' ' + vpJoue(c) : vpNom(c)}</td>${N[c].map((x, q) => `<td data-vpn="${c}" data-q="${q}" class="${x}${x === 'x' && R.has(c + q) ? ' xr' : ''}${A[c][q] ? ' sur' : ''}">${sg[x] || ''}${x !== 'x' && x !== 'v' && O[c + q] ? `<small>${O[c + q].slice(-2).join(', ')}</small>` : ''}</td>`).join('')}</tr>`;
+    const row = c => `<tr class="${N[c][n] === 'v' ? 'sol' : N[c].slice(0, n).includes('v') ? 'ex' : ''}"><td>${VP_C[c].t === 'qui' ? `<span style="color:${VP_C[c].col}">●</span> ` : ''}${VP_C[c].t === 'qui' ? VP_C[c].court + ' ' + vpJoue(c) : vpNom(c)}</td>${N[c].map((x, q) => `<td data-vpn="${c}" data-q="${q}" class="${x}${x === 'x' && R.has(c + q) ? ' xr' : ''}${A[c][q] ? ' sur' : ''}${faux(c, q) ? ' faux' : ''}">${sg[x] || ''}${x !== 'x' && x !== 'v' && O[c + q] ? `<small${/!/.test(O[c + q].join()) ? ' class="seul"' : ''}>${O[c + q].join(', ').replace(/!/g, '')}</small>` : ''}</td>`).join('')}</tr>`;
     const bloc = (t, G) => `<tr class="vph"><td colspan="${n + 2}">${t}</td></tr>${G.map(row).join('')}`;
-    return `<table class="vpcar"><tr><th></th>${[...Array(n).keys()].map(q => `<th>${vpCourt(q)}</th>`).join('')}<th>✉️</th></tr>${bloc('Qui ?', VP_QUI)}${bloc('Dans quoi ?', VP_QUOI)}${bloc('Où ?', VP_OU)}</table><p style="font-size:12.500px">Touche une case pour la marquer : ✗ il ne l'a pas, ✓ il l'a, ? peut-être. ✉️ : l'enveloppe.${VP.carnet === 'moi' ? '' : ' <b style="color:#c62828">✗ rouge</b> : il n\'a rien montré quand on a demandé cette carte. Un petit numéro renvoie à la liste : ce joueur a montré une carte, peut-être celle-là (ou, sous ✉️, personne n\'en a montré).'}</p>`;
+    return `${F.length ? `<p class="vpfaux">⚠ ${F.length > 1 ? 'Des marques sont impossibles' : 'Une marque est impossible'} : ${F.map(([c, q, m]) => `${VP_C[c].t === 'qui' ? VP_C[c].court : vpBas(c)} ${m} ${q === n ? 'dans l\'enveloppe' : 'chez ' + vpCourt(q)}`.replace(' v ', ' ✓ ').replace(' x ', ' ✗ ')).join(' ; ')}. Touche-la pour la changer.</p>` : ''}<table class="vpcar"><tr><th></th>${[...Array(n).keys()].map(q => `<th>${vpCourt(q)}</th>`).join('')}<th>✉️</th></tr>${bloc('Qui ?', VP_QUI)}${bloc('Dans quoi ?', VP_QUOI)}${bloc('Où ?', VP_OU)}</table><p style="font-size:12.500px">Touche une case pour la marquer : ✗ il ne l'a pas, ✓ il l'a, ? peut-être. ✉️ : l'enveloppe.${VP.carnet === 'moi' ? '' : ' <b style="color:#c62828">✗ rouge</b> : il n\'a rien montré quand on a demandé cette carte. <b>Un petit numéro</b> renvoie à la liste : ce joueur y a montré une des cartes qui portent ce numéro. <b style="color:#1f7a3a">En vert</b>, il ne reste qu\'elle : il l\'a, c\'est sûr. Avec un « ? », sous ✉️ : personne n\'a montré de carte, elle est peut-être dans l\'enveloppe.'}</p>`;
 }
 document.addEventListener('click', e => {
     const td = e.target.closest && e.target.closest('[data-vpn]'); if (!td || !VP.S) return;
@@ -40449,10 +40464,19 @@ function vpStart(o) {
     Object.assign(VP, { n: Math.max(3, Math.min(6, (+o.nai || 3) + 1)), moi: +o.moi || 0, niv: Math.max(1, Math.min(3, +o.niv || 2)), carnet: ['moi', 'tout'].includes(o.carnet) ? o.carnet : 'auto', rester: !!o.rester, partie: 0 });
     vpNewPartie();
 }
+// l'enquête en cours, en un seul texte à coller dans une conversation ; brouillée, pour ne pas voir la solution par hasard
+function vpTexte() { const o = { version: VERSION }; for (const k of VP_SAVE) o[k] = VP[k]; return 'ENQUETE:' + btoa(unescape(encodeURIComponent(JSON.stringify(o)))) + ':FIN'; }
+async function vpCopie() {
+    const t = vpTexte(); let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { ok = false; }
+    modal(`<h3>📤 Mon enquête</h3><p>${ok ? '<b>C\'est copié !</b> Colle ce texte dans la conversation avec Claude, et dis ce qui te semble faux.' : 'Touche le texte : il se sélectionne en entier. Copie-le, puis colle-le dans la conversation avec Claude.'}</p><textarea id="vp-txt" readonly style="width:100%;height:110px;box-sizing:border-box;font-size:11px">${t}</textarea><p><small>Le texte contient toute l'enquête, solution comprise, mais elle n'est pas lisible.</small></p>`, [{ label: 'Fermer', value: 1 }], 2);
+    const x = $('vp-txt'); if (x) x.addEventListener('focus', () => x.select());
+}
 async function vpMenu() {
     menuChoice = null;
     const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
         <button data-v="stats">📊 Statistiques<small>Enquêtes jouées et résolues</small></button>
+        <button data-v="copie">📤 Copier mon enquête<small>Pour l'envoyer à Claude si quelque chose semble faux</small></button>
         <button data-v="newp">🃏 Recommencer<small>Une nouvelle enquête</small></button>
         <button data-v="home">🏠 Écran de départ<small>L'enquête est enregistrée</small></button>
         <button data-v="quit" class="quit">⏻ Quitter<small>L'enquête est enregistrée</small></button></div>`,
@@ -40460,6 +40484,7 @@ async function vpMenu() {
     const v = menuChoice || v0;
     menuChoice = null;
     if (v === 'stats') { const s = vpStats(); modal(`<h3>Statistiques</h3><table class="sheet"><tr><td>Enquêtes jouées</td><td>${s.manches}</td></tr><tr><td>Résolues par toi</td><td>${s.gagnees}${s.manches ? ` (${Math.round(100 * s.gagnees / s.manches)} %)` : ''}</td></tr><tr><td>Ta plus rapide</td><td>${s.record ? s.record + ' tours' : '–'}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'copie') vpCopie();
     else if (v === 'newp') { if (confirm('Recommencer une nouvelle enquête ?')) vpNewPartie(); }
     else if (v === 'home') { vpSave(); location.reload(); }
     else if (v === 'quit') quitGame(true);
@@ -40485,10 +40510,11 @@ function vpRulesHTML() {
         <li><b>Les petits chiffres</b> sont des numéros d'hypothèses de la liste 💬. Un 7 chez Ordi 2 veut dire : à l'hypothèse n° 7, Ordi 2 a montré une carte, et c'est <b>peut-être</b> celle-là.</li></ul>
     <p>Exemple : à l'hypothèse n° 7, Ordi 1 propose Colette, l'accordéon et la buvette, et Ordi 2 lui montre une carte. Tu ne sais pas laquelle : un petit 7 se met aux trois. <b>Ordi 2 a au moins une des cartes marquées 7.</b></p>
     <table class="vpcar" style="width:auto;margin:6px auto"><tr><th></th><th>D'abord</th><th>Plus tard</th></tr>${[['Colette', '✗', 'x xr'], ['L\'accordéon', '✗', 'x'], ['La buvette', '✓', 'v']].map(([n, m, c]) => `<tr><td>${n}</td><td style="width:70px"><small>7</small></td><td style="width:70px" class="${c}"><b>${m}</b></td></tr>`).join('')}</table>
-    <p>Plus tard, Ordi 2 ne montre rien quand on demande Colette, et tu vois l'accordéon chez Ordi 3. Il ne reste que la buvette : <b>c'est Ordi 2 qui l'a</b>. La liste te le dit aussi, avec le bouton « Noter ».</p>
+    <p>Plus tard, Ordi 2 ne montre rien quand on demande Colette, et tu vois l'accordéon chez Ordi 3. Il ne reste que la buvette, et le 7 y passe en vert : <b>c'est Ordi 2 qui l'a</b>. La liste te le dit aussi, avec le bouton « Noter ».</p>
     <ul><li>Deux chiffres (3, 7) : la carte est possible pour ces deux hypothèses.</li>
-        <li>Un chiffre sous ✉️ : à cette hypothèse, personne n'a montré de carte. Elle est chez celui qui a proposé, ou dans l'enveloppe.</li>
-        <li>Pas de chiffre, alors qu'il a montré une carte : tu lui connais déjà une des trois, c'est peut-être elle qu'il a montrée.</li>`}</ul>
+        <li>Un chiffre avec un « ? » sous ✉️ (9?) : à l'hypothèse n° 9, personne n'a montré de carte. Celle-ci est chez celui qui a proposé, ou dans l'enveloppe. Même s'il n'en reste qu'un, on ne peut rien en conclure.</li>
+        <li>⚠ : une de tes marques contredit ce qui est sûr. Touche-la pour la changer.</li>
+        <li>Pas de chiffre, alors qu'il a montré une carte : tu lui connais déjà une des trois, c'est peut-être elle qu'il a montrée. Ou bien un autre chiffre t'en dit déjà plus.</li>`}</ul>
     <h4>Les ordinateurs</h4><p>Ils ne trichent pas : ils ne connaissent que leurs cartes, celles qu'on leur montre et ce que tout le monde entend. Facile : ils ne retiennent que les cartes vues. Normal : aussi ceux qui disent non. Difficile : ils déduisent aussi quelle carte a été montrée aux autres.</p>
     <h4>Conseils</h4><ul><li>Personne ne répond à ton hypothèse ? Les cartes que tu n'as pas toi-même sont dans l'enveloppe !</li><li>Nomme une de tes propres cartes pour savoir laquelle des deux autres est la bonne.</li>
         <li>Quelqu'un montre une carte à un autre : c'est l'une des trois. Si tu sais que celui qui demande a déjà l'une d'elles, c'est l'une des deux autres. Si tu en élimines deux, c'est forcément la troisième.</li></ul>`;
@@ -40731,7 +40757,7 @@ const cvEl = (p, i) => document.querySelector(`#cv-board [data-h="${p},${i}"]`);
 const cvMets = (g, [x, y], z = 1) => { if (g) g.style.transform = `translate(${x}px, ${y}px) scale(${z})`; };
 function cvBuild() {
     const S = CV.S;
-    $('cv-board').innerHTML = cvPlateau(`<g id="cv-but"></g><g id="cv-chevaux">${S.H.map((H, p) => H.map((_, i) => `<g class="cvh" data-h="${p},${i}"><circle class="halo" cx="0" cy="0" r="11.500" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="2.200"/>${cvCheval(S.coul[p], 1.050)}</g>`).join('')).join('')}</g>`, S.coul);
+    $('cv-board').innerHTML = cvPlateau(`<g id="cv-actif"></g><g id="cv-but"></g><g id="cv-chevaux">${S.H.map((H, p) => H.map((_, i) => `<g class="cvh" data-h="${p},${i}"><circle class="halo" cx="0" cy="0" r="11.500" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="2.200"/>${cvCheval(S.coul[p], 1.050)}</g>`).join('')).join('')}</g>`, S.coul);
 }
 function cvPlacer() {
     const S = CV.S;
@@ -40750,12 +40776,16 @@ function cvRender() {
     if (!$('cv-board').firstChild) cvBuild();
     $('cv-ibz').innerHTML = infoBtn('cv-ib');
     $('cv-joueurs').innerHTML = S.H.map((H, p) => `<span class="cvj${!S.done && S.turn === p ? ' turn' : ''}"><i style="background:${CV_COULS[S.coul[p]].col}"></i><span>${cvName(p)}</span><b title="chevaux rentrés">${H.filter(x => x === CV_FIN).length}/${CV.nb}</b></span>`).join('');
+    // l'écurie qui joue : entourée de blanc et d'orange ; et le dé porte sa couleur
+    const ca = S.coul[S.turn], [ax, ay] = cvXY(cvTourne([2.500, 2.500], ca));
+    if (!S.done && $('cv-actif').dataset.c !== String(ca)) { $('cv-actif').dataset.c = ca; $('cv-actif').innerHTML = `<rect x="${ax - 52}" y="${ay - 52}" width="104" height="104" rx="14" fill="none" stroke="#fff" stroke-width="9"/><rect class="cvact" x="${ax - 52}" y="${ay - 52}" width="104" height="104" rx="14" fill="none" stroke="#ff6d00" stroke-width="5"/>`; }
+    $('cv-de').style.setProperty('--cvc', CV_COULS[ca].col);
     cvPlacer();
     document.querySelectorAll('#cv-board .cvh').forEach(g => { const [p, i] = g.dataset.h.split(',').map(Number); g.classList.toggle('mob', p === 0 && C.some(c => c.i === i)); g.classList.toggle('sel', p === 0 && moi && CV.sel === i); });
     const s = C.find(c => c.i === CV.sel), b = $('cv-but');
     b.innerHTML = '';
     if (s) { const [x, y] = cvPlace(S, 0, s.i, s.to); b.innerHTML = `<circle cx="${x}" cy="${y}" r="10.500" fill="rgba(255,109,0,.4)" stroke="#ff6d00" stroke-width="2.800"/>`; }
-    const d = $('cv-de'); d.className = S.de ? '' : 'vide'; d.innerHTML = vpDeSvg(S.de || 1);
+    const d = $('cv-de'); d.className = S.de && S.phase === 'joue' ? '' : 'vide'; d.innerHTML = vpDeSvg(S.de || 1);
     const A = [];
     if (moi && S.phase === 'lance') A.push('<button class="act go" data-cv="lance">🎲 Lancer le dé</button>');
     else if (s) { const x = S.H[0][s.i], t = x < 0 ? 'Sortir ce cheval' : s.recule ? 'Avancer et reculer' : s.to === CV_FIN ? 'Rentrer !' : s.to > CV_PIED ? `Monter sur la marche ${s.to - CV_PIED}` : `Avancer de ${S.de}`; A.push(`<button class="act go" data-cv="joue">${t}${s.prend.length ? `<small>et renvoyer ${s.prend.map(([q]) => cvName(q)).join(' et ')} à l'écurie !</small>` : s.to === CV_PIED ? '<small>au pied de l\'escalier</small>' : ''}</button>`); }
@@ -40767,14 +40797,14 @@ function cvRender() {
 function cvOk(r) { if (TEST && TEST.check) TEST.check(CV, r); if (!r.ok) CV.errs.push(['coup refusé', CV.S.phase]); return r.ok; }
 const cvVu = g => g === CV.gen && CV.active && !HALTED;
 async function cvFaitLance(p) {
-    const S = CV.S, g = CV.gen; CV.busy = true; CV.sel = null; $('cv-acts').innerHTML = '';
+    const S = CV.S, g = CV.gen; CV.busy = true; CV.sel = null; CV.roule = true; $('cv-acts').innerHTML = ''; cvMsg(p === 0 ? 'Le dé roule…' : `${cvName(p)} lance le dé…`);
     if (!cvFast()) for (let i = 0, k = p === 0 ? 7 : 4; i < k; i++) { $('cv-de').className = ''; $('cv-de').innerHTML = vpDeSvg(1 + Math.floor(Math.random() * 6)); await cvWait(65); if (!cvVu(g)) return; }
     const r = cvLance(p); if (!cvOk(r)) return;
+    $('cv-de').className = ''; $('cv-de').innerHTML = vpDeSvg(r.de); CV.roule = false;       // le dé s'arrête sur son vrai résultat, pour tout le monde
     cvSave();
     const qui = p === 0 ? 'Tu as fait' : cvName(p) + ' fait';
     if (r.rien) {
         const H = S.H[p], L = p === 0 ? cvPourquoi(p, r.de) : '';
-        const de = $('cv-de'); de.className = ''; de.innerHTML = vpDeSvg(r.de);
         cvMsg(`${qui} <b>${r.de}</b> : ${H.every(x => x < 0) ? 'il faut un 6 pour sortir' : 'aucun cheval ne peut bouger'}.${L}${r.de === 6 ? (p === 0 ? ' Tu relances.' : ' Il relance.') : ''}`);
         await cvWait(cvSpeed() * (p === 0 ? 1.700 : 0.700)); if (!cvVu(g)) return;
         cvTour(); return;
@@ -40929,6 +40959,7 @@ function cvRulesHTML() {
         libre: '<p>Option choisie : on <b>peut doubler</b>. Deux chevaux de la même écurie peuvent se mettre sur la même case : ils font <b>barrage</b>, et personne ne passe.</p>' }[CV.passe]}
     <h4>L'escalier</h4>${CV.marche === 'exact' ? `<p>Il faut arriver <b>juste au pied</b> de son escalier (la case cerclée de ta couleur)${CV.passe === 'recule' ? '' : ' : avec trop de points, le cheval ne bouge pas'}. Ensuite, on monte marche par marche : un <b>1</b> pour la première, un <b>2</b> pour la deuxième… et un <b>6</b> pour rentrer. La marche doit être libre.</p>` : '<p>Option choisie : on monte l\'escalier comme on avance, avec n\'importe quel dé, sans doubler ses chevaux. Il faut le compte juste pour arriver sur la marche 6.</p>'}
     <h4>Sur cet écran</h4><ul><li>Lance le dé, touche un cheval entouré de blanc, puis le bouton. Le rond orange montre où il arrive.</li>
+        <li>L'écurie qui joue est entourée d'orange, et le dé porte sa couleur.</li>
         <li>S'il n'y a qu'un choix, il est déjà fait. Touche un de tes chevaux qui ne bouge pas : le jeu te dit pourquoi.</li><li>Trop vite ? Change la vitesse dans ☰.</li></ul>
     <h4>Conseils</h4><ul><li>Un cheval est en danger quand un adversaire est à 6 cases ou moins derrière lui (le bouton ℹ️ te le dit).</li><li>Ne reste pas sur la case de départ d'un adversaire qui a encore des chevaux à l'écurie : un 6 suffit pour te renvoyer.</li>
         <li>Plusieurs chevaux en piste, c'est plus de choix à chaque lancer.</li></ul>`;
