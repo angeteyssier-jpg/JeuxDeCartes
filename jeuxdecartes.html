@@ -2885,9 +2885,10 @@
     #vp-acts { display: flex; justify-content: center; gap: 6px; padding: 2px 6px; flex-shrink: 0; height: 44px; align-items: center; } #vp-acts .act { padding: 4px 9px; font-size: 13px; line-height: 1.150; min-height: 38px; white-space: nowrap; } #vp-acts .act small { display: block; font-size: 10.500px; font-weight: 400; opacity: .85; } #vp-acts .act.ac { background: #8a1f3d; color: #fff; }
     #vp-hand { display: flex; justify-content: center; gap: 4px; padding: 12px 6px calc(6px + env(safe-area-inset-bottom)); flex-shrink: 0; } .vpk { width: var(--vw); height: var(--vh); border-radius: 6px; transition: transform .12s; } .vpk svg { width: 100%; height: 100%; display: block; } .vpk.mont { cursor: pointer; box-shadow: 0 0 0 3px #4fc3f7; } .vpk.sel { transform: translateY(-9px); box-shadow: 0 0 0 3px #ffd54f; } .vpk.no { filter: brightness(.55); }
     /* le choix d'une hypothèse, l'accusation */
-    .vpgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 4px 0 8px; } .vpgrid.neuf { grid-template-columns: repeat(5, 1fr); } @media (max-width: 480px) { .vpgrid { grid-template-columns: repeat(6, 1fr); gap: 4px; } }
+    .vpgrid { display: grid; align-items: start; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 4px 0 8px; } .vpgrid.neuf { grid-template-columns: repeat(5, 1fr); } @media (max-width: 480px) { .vpgrid { grid-template-columns: repeat(6, 1fr); gap: 4px; } }
     .vpgrid button { position: relative; border: 0; padding: 0; background: none; border-radius: 6px; cursor: pointer; } .vpgrid svg { width: 100%; display: block; } .vpgrid button.sel { box-shadow: 0 0 0 4px #ffb300; } .vpgrid button.ex svg { opacity: .38; } .vpgrid button.ex::after { content: '✗'; position: absolute; right: 2px; top: -3px; color: #c62828; font-weight: 900; font-size: 19px; } .vpgrid button.ouic::after { content: '✓'; position: absolute; right: 2px; top: -3px; color: #2e8b47; font-weight: 900; font-size: 19px; }
     .vpmini { width: min(100%, 250px); margin: 6px auto 0; } .vpmini svg { display: block; width: 100%; border-radius: 6px; }
+    .vpqui { font-style: normal; font-size: 10.500px; font-weight: 700; background: #e4ddc8; color: #333; border-radius: 6px; padding: 0 5px; } .vpqui.moi { background: #ffd54f; } .vpcar tr.ex .vpqui { display: inline-block; text-decoration: none; } .vpgrid button .vpqui { display: block; width: max-content; margin: 2px auto 0; }
     .vpsec { font-weight: 700; color: #0b5d2b; font-size: 14px; }
     /* le carnet */
     .vpcar { border-collapse: collapse; width: 100%; font-size: 13.500px; } .vpcar th { font-size: 11px; padding: 2px 1px; text-align: center; position: sticky; top: 0; background: #fff; } .vpcar td { border: 1px solid #d9d2bd; height: 27px; text-align: center; padding: 0; } .vpcar td:first-child { text-align: left; padding: 0 5px; font-weight: 600; white-space: nowrap; width: 38%; } .vpcar tr.vph td { background: #0b5d2b; color: #fff; font-weight: 700; height: 21px; border: 0; }
@@ -2900,6 +2901,18 @@
     #vp-hyp .vpc > div { position: relative; } #vp-hyp .vpc .non svg { opacity: .3; } #vp-hyp .vpc .non::after { content: '✗'; position: absolute; inset: 0; display: grid; place-items: center; color: #c62828; font-size: 44px; font-weight: 900; } #vp-hyp .vpd { margin-top: 5px; font-size: 13px; line-height: 1.300; }
     .vphist { font-size: 13.500px; border-bottom: 1px solid #e2dcc9; padding: 5px 0; line-height: 1.350; } .vphist .n { color: #888; font-size: 11.500px; } .vpres { display: flex; justify-content: center; gap: 8px; margin: 8px 0; } .vpres svg { width: 82px; display: block; }
     #overlay2 .tirc.img .vptir { width: 60px; height: 34px; display: flex; gap: 3px; align-items: center; justify-content: center; } #overlay2 .tirc.img .vptir svg { width: 27px; height: 27px; }
+    /* ===================== LES PETITS CHEVAUX ===================== */
+    #chevaux { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; } #chevaux[hidden] { display: none; }
+    #cv-joueurs { display: flex; gap: 4px; padding: 5px 6px; justify-content: center; flex-shrink: 0; }
+    .cvj { flex: 1 1 0; max-width: 170px; min-width: 0; height: 26px; display: flex; align-items: center; justify-content: center; gap: 3px; padding: 0 3px; border-radius: 13px; background: rgba(0,0,0,.28); font-size: 11.500px; font-weight: 600; white-space: nowrap; overflow: hidden; border: 2px solid transparent; box-sizing: border-box; } .cvj i { width: 9px; height: 9px; border-radius: 50%; border: 1.500px solid #fff; flex-shrink: 0; } .cvj span { overflow: hidden; text-overflow: ellipsis; } .cvj b { flex-shrink: 0; background: rgba(255,255,255,.18); border-radius: 7px; padding: 0 3px; font-size: 10.500px; } .cvj.turn b { background: rgba(0,0,0,.14); } .cvj.turn { background: #ffd54f; color: #222; }
+    #cv-board { flex: 1; min-height: 0; padding: 0 4px; } #cv-board > svg { display: block; width: 100%; height: 100%; }
+    .cvh { transition: transform .13s linear; } .cvh.mob { cursor: pointer; } .cvh .halo { opacity: 0; } .cvh.mob .halo { opacity: 1; animation: cvhalo .8s ease-in-out infinite alternate; } .cvh.sel .halo { opacity: 1; animation: none; stroke: #ff6d00; stroke-width: 3; } @keyframes cvhalo { from { opacity: .35; } to { opacity: 1; } }
+    #cv-info { display: flex; align-items: center; gap: 10px; padding: 4px 10px; height: 66px; flex-shrink: 0; box-sizing: border-box; } #cv-de { width: 48px; height: 48px; flex-shrink: 0; } #cv-de svg { width: 100%; height: 100%; display: block; } #cv-de.vide svg { opacity: .25; }
+    #cv-msg { flex: 1; font-size: 13.500px; line-height: 1.300; max-height: 56px; overflow-y: auto; } #cv-msg.err { color: #ffe082; }
+    #cv-acts { display: flex; justify-content: center; gap: 8px; height: 54px; padding: 2px 6px calc(8px + env(safe-area-inset-bottom)); align-items: center; flex-shrink: 0; } #cv-acts .act { min-height: 42px; padding: 4px 16px; font-size: 15px; line-height: 1.150; } #cv-acts .act small { display: block; font-size: 11px; font-weight: 400; opacity: .85; }
+    .cvchoix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; } .cvchoix button { border: 0; border-radius: 12px; padding: 6px 2px; background: #f1ecdc; font-weight: 700; font-size: 13.500px; cursor: pointer; } .cvchoix button.sel { box-shadow: 0 0 0 4px #ffb300; } .cvchoix svg { width: 62px; height: 62px; display: block; margin: 0 auto; }
+    .cvmini { width: min(100%, 230px); margin: 4px auto 0; } .cvmini svg { width: 100%; display: block; border-radius: 8px; }
+    #overlay2 .tirc.img .cvtir { width: 38px; height: 38px; } #overlay2 .tirc.img .cvtir svg { width: 100%; height: 100%; }
     /* ===================== SCOPA ===================== */
     #scopa { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 64px; --ch: 93px; }
     @media (min-width: 700px) and (min-height: 600px) { #scopa { --cw: 84px; --ch: 122px; } }
@@ -3976,6 +3989,20 @@
     <div id="vp-acts"></div>
     <div id="vp-hand"></div>
 </div>
+<div id="chevaux" hidden>
+    <header>
+        <button class="top-btn" id="cv-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Petits chevaux</span>
+        <span style="flex:1"></span>
+        <span id="cv-ibz"></span>
+        <button class="top-btn" id="cv-hint" title="Indice">💡</button>
+        <button class="top-btn" id="cv-rules" title="Règles">?</button>
+    </header>
+    <div id="cv-joueurs"></div>
+    <div id="cv-board"></div>
+    <div id="cv-info"><div id="cv-de"></div><div id="cv-msg"></div></div>
+    <div id="cv-acts"></div>
+</div>
 <div id="scopa" hidden>
     <header>
         <button class="top-btn" id="scopa-menu" title="Menu : feuille de marque, statistiques, cartes, écran de départ">☰</button>
@@ -4097,7 +4124,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.37';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.38';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -40039,6 +40066,8 @@ const VP_DANS = { c0: 'dans l\'étui à violon', c1: 'dans le parapluie', c2: 'd
 const VP_A = { l0: 'sur la scène', l1: 'dans les coulisses', l2: 'dans la loge', l3: 'à la tribune', l4: 'dans la sacristie', l5: 'au clocher', l6: 'aux archives', l7: 'au vestiaire', l8: 'à la buvette' };
 const vpPhrase = h => `${vpNom(h.qui)}, ${VP_DANS[h.quoi]}, ${VP_A[h.ou]}`;
 const vpCourt = q => (q === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiSh(q, 'O' + q));
+// qui joue ce choriste ? « Toi », « O2 »… ou rien (personne ne le joue)
+const vpJoue = c => { const p = VP.S && VP_C[c].t === 'qui' ? VP.S.perso.indexOf(VP_QUI.indexOf(c)) : -1; return p < 0 ? '' : `<i class="vpqui${p === 0 ? ' moi' : ''}">${vpCourt(p)}</i>`; };
 const vpTour = () => VP.active && VP.S && !VP.S.done && !VP.busy && VP.S.turn === 0 && vpIsHuman(0) && VP.S.phase !== 'montre';
 const vpDoitMontrer = () => VP.active && VP.S && !VP.S.done && !VP.busy && VP.S.phase === 'montre' && VP.S.h.q === 0 && vpIsHuman(0);
 function vpMsg(t, err = false) { const m = $('vp-msg'); m.innerHTML = t; m.className = err ? 'err' : ''; m.scrollTop = 0; }
@@ -40320,7 +40349,7 @@ async function vpNewPartie(seed) {
 let vpPick = {};
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-vpk]'); if (!b) return; const c = b.dataset.vpk, t = VP_C[c].t; vpPick[t] = c; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b)); });
 async function vpDemande(accuse) {
-    const S = VP.S, gen = VP.gen, M = vpNotes(), ou = vpPos(S, 0), gr = (G, neuf) => `<div class="vpgrid${neuf ? ' neuf' : ''}">${G.map(c => `<button data-vpk="${c}" class="${vpPick[VP_C[c].t] === c ? 'sel' : ''}${M[c].slice(0, VP.n).includes('v') ? ' ex' : M[c][VP.n] === 'v' ? ' ouic' : ''}" title="${vpNom(c)}">${vpArt(c)}</button>`).join('')}</div>`;
+    const S = VP.S, gen = VP.gen, M = vpNotes(), ou = vpPos(S, 0), gr = (G, neuf) => `<div class="vpgrid${neuf ? ' neuf' : ''}">${G.map(c => `<button data-vpk="${c}" class="${vpPick[VP_C[c].t] === c ? 'sel' : ''}${M[c].slice(0, VP.n).includes('v') ? ' ex' : M[c][VP.n] === 'v' ? ' ouic' : ''}" title="${vpNom(c)}">${vpArt(c)}${vpJoue(c)}</button>`).join('')}</div>`;
     vpPick = {};
     for (let err = ''; ;) {
         const v = await modal(`${accuse ? '<p><b>Une seule accusation par partie !</b> Si elle est fausse, tu ne joues plus.</p>' : ''}${err ? `<p style="color:#c62828"><b>${err}</b></p>` : ''}<div class="vpsec">Qui ?</div>${gr(VP_QUI)}<div class="vpsec">Dans quoi ?</div>${gr(VP_QUOI)}${accuse ? `<div class="vpsec">Où ?</div>${gr(VP_OU, true)}` : ''}<div class="vpcompact"><div class="vpsec">📓 Mon carnet</div><div class="vpcarn">${vpCarnetHTML()}</div><div class="vpsec">💬 Les hypothèses</div><div class="vplist">${vpListeHTML()}</div></div>`,
@@ -40352,7 +40381,7 @@ function vpNumeros() {
 function vpCarnetHTML() {
     const A = vpAuto(), N = vpNotes(), n = VP.n, sg = { x: '✗', v: '✓', q: '?' }, O = vpNumeros(), R = new Set();
     if (VP.carnet !== 'moi') VP.S.hist.forEach(h => h.non.forEach(q => { if (q) [h.qui, h.quoi, h.ou].forEach(c => R.add(c + q)); }));       // il n'a rien montré : ✗ rouge
-    const row = c => `<tr class="${N[c][n] === 'v' ? 'sol' : N[c].slice(0, n).includes('v') ? 'ex' : ''}"><td>${VP_C[c].t === 'qui' ? `<span style="color:${VP_C[c].col}">●</span> ` : ''}${VP_C[c].t === 'qui' ? VP_C[c].court : vpNom(c)}</td>${N[c].map((x, q) => `<td data-vpn="${c}" data-q="${q}" class="${x}${x === 'x' && R.has(c + q) ? ' xr' : ''}${A[c][q] ? ' sur' : ''}">${sg[x] || ''}${x !== 'x' && x !== 'v' && O[c + q] ? `<small>${O[c + q].slice(-2).join(', ')}</small>` : ''}</td>`).join('')}</tr>`;
+    const row = c => `<tr class="${N[c][n] === 'v' ? 'sol' : N[c].slice(0, n).includes('v') ? 'ex' : ''}"><td>${VP_C[c].t === 'qui' ? `<span style="color:${VP_C[c].col}">●</span> ` : ''}${VP_C[c].t === 'qui' ? VP_C[c].court + ' ' + vpJoue(c) : vpNom(c)}</td>${N[c].map((x, q) => `<td data-vpn="${c}" data-q="${q}" class="${x}${x === 'x' && R.has(c + q) ? ' xr' : ''}${A[c][q] ? ' sur' : ''}">${sg[x] || ''}${x !== 'x' && x !== 'v' && O[c + q] ? `<small>${O[c + q].slice(-2).join(', ')}</small>` : ''}</td>`).join('')}</tr>`;
     const bloc = (t, G) => `<tr class="vph"><td colspan="${n + 2}">${t}</td></tr>${G.map(row).join('')}`;
     return `<table class="vpcar"><tr><th></th>${[...Array(n).keys()].map(q => `<th>${vpCourt(q)}</th>`).join('')}<th>✉️</th></tr>${bloc('Qui ?', VP_QUI)}${bloc('Dans quoi ?', VP_QUOI)}${bloc('Où ?', VP_OU)}</table><p style="font-size:12.500px">Touche une case pour la marquer : ✗ il ne l'a pas, ✓ il l'a, ? peut-être. ✉️ : l'enveloppe.${VP.carnet === 'moi' ? '' : ' <b style="color:#c62828">✗ rouge</b> : il n\'a rien montré quand on a demandé cette carte. Un petit numéro renvoie à la liste : ce joueur a montré une carte, peut-être celle-là (ou, sous ✉️, personne n\'en a montré).'}</p>`;
 }
@@ -40451,7 +40480,7 @@ function vpRulesHTML() {
     <h4>L'accusation</h4><ul><li>Quand tu es sûr, à ton tour, accuse : les trois cartes de ton choix, où que tu sois.</li><li class="rappel"><b>Une seule fois !</b> Si c'est faux, tu ne joues plus, mais tu réponds encore aux autres. S'il ne reste qu'un joueur, il gagne.</li></ul>
     <h4>Sur cet écran</h4><ul><li>Après les dés, touche une case bleue ou un lieu entouré, puis « J'y vais ».</li><li><b>📓 Le carnet</b> : ${VP.carnet === 'auto' ? 'le jeu y note tes cartes, celles qu\'on t\'a montrées et ceux qui ont dit non. Les déductions sont pour toi' : VP.carnet === 'tout' ? 'option choisie : le jeu y note aussi toutes les déductions sûres' : 'option choisie : tu notes tout toi-même, sauf tes propres cartes'}. Touche une case pour la marquer. Il est aussi sous tes yeux quand tu fais une hypothèse.</li>
         <li><b>💬 Les hypothèses</b> : tout ce qui a été dit, numéroté. Quand un joueur montre une carte à un autre, celles qu'il ne peut pas avoir sont barrées d'après ton carnet : il a montré l'une des autres. Les ordinateurs attendent pendant que tu lis.</li><li><b>💡</b> : une déduction que tu peux faire avec ce que tu sais.</li></ul>
-    <h4>Lire le carnet</h4><ul><li>✓ : il l'a. ✗ : il ne l'a pas. ? : ta marque « peut-être ». La colonne ✉️ est l'enveloppe.</li>
+    <h4>Lire le carnet</h4><ul><li>✓ : il l'a. ✗ : il ne l'a pas. ? : ta marque « peut-être ». La colonne ✉️ est l'enveloppe. À côté de chaque choriste, le nom du joueur qui le joue, s'il y en a un : pratique pour savoir qui tu déplaces en le nommant.</li>
         ${VP.carnet === 'moi' ? '<li>Option choisie : tu notes tout toi-même. Avec les autres réglages du carnet, le jeu met aussi des ✗ rouges et des petits chiffres, expliqués ici.</li>' : `<li><b style="color:#c62828">✗ rouge</b> : ce joueur n'a rien montré quand on a demandé cette carte. ✗ gris : tu sais que la carte est ailleurs.</li>
         <li><b>Les petits chiffres</b> sont des numéros d'hypothèses de la liste 💬. Un 7 chez Ordi 2 veut dire : à l'hypothèse n° 7, Ordi 2 a montré une carte, et c'est <b>peut-être</b> celle-là.</li></ul>
     <p>Exemple : à l'hypothèse n° 7, Ordi 1 propose Colette, l'accordéon et la buvette, et Ordi 2 lui montre une carte. Tu ne sais pas laquelle : un petit 7 se met aux trois. <b>Ordi 2 a au moins une des cartes marquées 7.</b></p>
@@ -40527,6 +40556,431 @@ declareJeu({
     lancer: o => vpStart({ nai: o.vpN, niv: o.vpNiv, carnet: o.vpCarnet, rester: o.vpRester }),
     regles: o => avecTemp(VP, { n: o.vpN + 1, carnet: o.vpCarnet, rester: o.vpRester }, vpRulesHTML),
     test: T => vpStart({ nai: T.n || 3, niv: T.niv, moi: T.moi, carnet: T.carnet, rester: T.rester }),
+});
+// =====================================================================
+// LES PETITS CHEVAUX : 2 à 4 joueurs, 1 à 4 chevaux chacun, un dé. Règles croisées de plusieurs notices françaises.
+// Un 6 fait sortir un cheval, et fait rejouer. 56 cases à parcourir ; tomber pile sur un cheval d'une autre écurie le renvoie chez lui.
+// Il faut arriver juste au pied de son escalier, puis monter avec un 1, un 2… jusqu'au 6. Le premier qui a rentré tous ses chevaux gagne.
+// =====================================================================
+// La place d'un cheval, vue de son écurie : -1 à l'écurie ; 0 la case de départ … 55 le pied de l'escalier ; 56 à 61 les marches (61 : rentré)
+const CV = {
+    active: false, S: null, n: 4, nb: 2, moi: 0, passe: 'bloque', marche: 'exact', niv: 2, busy: false, aiRunning: false, gen: 0, sel: null, log: [], errs: [], result: null,
+};
+const CV_PIED = 55, CV_FIN = 61;
+const CV_COULS = [{ nom: 'Jaune', col: '#f4b400', f: '#7a5600' }, { nom: 'Bleu', col: '#2f7fd1', f: '#123f70' }, { nom: 'Rouge', col: '#d8362f', f: '#7a1512' }, { nom: 'Vert', col: '#2e8b47', f: '#124a22' }];
+const cvNext = p => (p + 1) % CV.n;
+const cvName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const cvIsHuman = p => p === 0 && !(TEST && TEST.cvBots);
+const cvSpeed = () => ({ 'très lente': 1700, lente: 1000, normale: 620, rapide: 240 })[OPT.speed] || 620;
+const cvFast = () => TEST && !TEST.realtime;
+const cvWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, cvFast() ? 0 : t));
+let cvRnd = Math.random;
+const cvDe = () => 1 + Math.floor(cvRnd() * 6);
+
+function cvNewGame(seed, first = 0) {
+    cvRnd = seed !== undefined ? solRng(seed) : Math.random;
+    // les écuries, dans le sens des aiguilles d'une montre ; à 2, on est face à face
+    CV.S = { phase: 'lance', turn: first, first, de: 0, coul: [...Array(CV.n).keys()].map(p => (CV.moi + (CV.n === 2 ? 2 * p : p)) % 4), H: Array.from({ length: CV.n }, () => Array(CV.nb).fill(-1)), coups: 0, pris: Array(CV.n).fill(0), tours: 1, done: false, winner: -1, six: 0 };
+    CV.sel = null; CV.result = null;
+}
+const cvAbs = (S, p, x) => (S.coul[p] * 14 + x) % 56;                             // la case du tour (0 à 55), la même pour tous
+// qui est sur la case x de la route de p ? Rend les chevaux [q, i]
+function cvSur(S, p, x) {
+    const L = [];
+    if (x > CV_PIED) { S.H[p].forEach((y, i) => { if (y === x) L.push([p, i]); }); return L; }
+    const a = cvAbs(S, p, x);
+    S.H.forEach((H, q) => H.forEach((y, i) => { if (y >= 0 && y <= CV_PIED && cvAbs(S, q, y) === a) L.push([q, i]); }));
+    return L;
+}
+// où va le cheval i de p avec d ? Rend { to } (et prend: [[q, i]…], recule), ou { non: pourquoi }
+function cvVa(S, p, i, d) {
+    const x = S.H[p][i], libre = CV.passe === 'libre', max = libre ? 2 : 1;
+    const mien = L => L.filter(([q]) => q === p).length;
+    const pose = (to, plus = {}) => {
+        const L = cvSur(S, p, to);
+        if (to < CV_FIN && mien(L) >= (to > CV_PIED ? 1 : max)) return { non: to > CV_PIED ? 'la marche est prise par un de tes chevaux' : 'un de tes chevaux est déjà sur cette case' };
+        const E = L.filter(([q]) => q !== p);
+        if (libre && E.length > 1) return { non: 'deux chevaux y font barrage' };
+        return { to, prend: E, ...plus };
+    };
+    if (x === CV_FIN) return { non: 'il est déjà rentré' };
+    if (x < 0) return d === 6 ? pose(0) : { non: 'il faut un 6 pour sortir' };
+    if (x >= CV_PIED && CV.marche === 'exact') { const m = x - CV_PIED + 1; return d === m ? pose(x + 1) : { non: `il lui faut un ${m} pour monter` }; }
+    const mur = CV.marche === 'exact' ? CV_PIED : CV_FIN, t = x + d;
+    // ce qui arrête en chemin : un cheval (ou un barrage, si l'on peut doubler)
+    for (let k = x + 1; k < Math.min(t, mur + 1); k++) {
+        const L = cvSur(S, p, k);
+        if (k === CV_FIN || !L.length || (libre && k <= CV_PIED && L.length < 2)) continue;
+        if (CV.passe === 'recule' && k <= CV_PIED) return cvRecule(S, p, x, k, t, pose);
+        return { non: libre && k <= CV_PIED ? 'deux chevaux font barrage' : 'un cheval lui barre la route' };
+    }
+    if (t > mur) {
+        if (CV.passe === 'recule' && mur === CV_PIED) return cvRecule(S, p, x, mur, t, pose);
+        return { non: mur === CV_PIED ? `il lui faut un ${CV_PIED - x} pour arriver pile au pied de l'escalier` : `il lui faut ${CV_FIN - x} pour rentrer` };
+    }
+    return pose(t);
+}
+// « reculer des cases en trop » : on touche l'obstacle, et on revient en arrière d'autant
+function cvRecule(S, p, x, k, t, pose) {
+    const to = 2 * k - t;
+    if (to < 0) return { non: 'il devrait reculer plus loin que son départ' };
+    if (to === x) return { non: 'il avancerait puis reviendrait à la même place' };
+    for (let j = k - 1; j > to; j--) if (j !== x && cvSur(S, p, j).length) return { non: 'un cheval l\'empêche de reculer' };
+    return pose(to, { recule: k });
+}
+const cvCoups = (S, p, d) => S.H[p].map((_, i) => ({ i, ...cvVa(S, p, i, d) })).filter(c => c.to !== undefined);
+
+// ================= Les coups (vérifiés) =================
+function cvLance(p, de) {
+    const S = CV.S;
+    if (!S || S.done || S.turn !== p || S.phase !== 'lance') return { ok: false };
+    S.de = de || cvDe(); S.coups++;
+    const L = cvCoups(S, p, S.de);
+    const r = { ok: true, p, de: S.de, n: L.length };
+    if (L.length) S.phase = 'joue'; else { r.rien = true; cvSuite(S, p); }
+    return r;
+}
+function cvSuite(S, p) { S.phase = 'lance'; if (S.de === 6) { S.six++; return; } S.six = 0; S.turn = cvNext(p); if (S.turn === S.first) S.tours++; }
+function cvJoue(p, i) {
+    const S = CV.S;
+    if (!S || S.done || S.turn !== p || S.phase !== 'joue' || S.H[p][i] === undefined) return { ok: false };
+    const v = cvVa(S, p, i, S.de);
+    if (v.to === undefined) return { ok: false, non: v.non };
+    const r = { ok: true, p, i, de: S.de, from: S.H[p][i], to: v.to, recule: v.recule, prend: v.prend };
+    v.prend.forEach(([q, j]) => { S.H[q][j] = -1; S.pris[p]++; });
+    S.H[p][i] = v.to;
+    if (S.H[p].every(x => x === CV_FIN)) { r.fin = true; cvFin(p); return r; }
+    cvSuite(S, p); r.rejoue = S.turn === p;
+    return r;
+}
+function cvFin(w) {
+    const S = CV.S; S.done = true; S.phase = 'end'; S.winner = w;
+    CV.result = { w, tours: S.tours, H: S.H.map(H => H.slice()), pris: S.pris.slice() };
+    CV.gen++;
+    if (!(TEST && TEST.cvBots)) cvStat(st => { st.manches++; if (w === 0) st.gagnees++; st.pris += S.pris[0]; });
+    cvSave();
+}
+
+// ================= L'ordinateur =================
+// le danger d'une case du tour : les chevaux des autres, à 1 … 6 cases derrière (et ceux qui peuvent sortir dessus)
+function cvDanger(S, p, x) {
+    if (x < 0 || x > CV_PIED) return 0;
+    const a = cvAbs(S, p, x); let g = 0;
+    S.H.forEach((H, q) => { if (q === p) return; H.forEach(y => { if (y >= 0 && y < CV_PIED) { const e = (a - cvAbs(S, q, y) + 56) % 56; if (e > 0 && e <= 6 && y + e <= CV_PIED) g += 1; } }); if (a === S.coul[q] * 14 && H.includes(-1)) g += 1; });
+    return g;
+}
+function cvNote(S, p, c) {
+    const x = S.H[p][c.i], val = y => 6 + Math.max(0, y);                         // ce que vaut un cheval : le chemin déjà fait
+    let n = 0;
+    if (c.to === CV_FIN) n += 60; else if (c.to > CV_PIED) n += 30 + c.to - CV_PIED; else if (c.to === CV_PIED) n += 26;
+    if (x < 0) n += 22;
+    (c.prend || []).forEach(([q, j]) => { n += 14 + val(S.H[q][j]) * 0.7; });
+    n += (Math.min(c.to, CV_PIED) - Math.max(0, Math.min(x, CV_PIED))) * 0.5;
+    const pris = new Set((c.prend || []).map(z => z.join())), T = { ...S, H: S.H.map((H, q) => H.map((y, j) => (q === p && j === c.i ? c.to : pris.has(q + ',' + j) ? -1 : y))) };
+    const risque = Z => Z.H[p].reduce((s, y) => s + cvDanger(Z, p, y) * val(y) / 6, 0);
+    return n + risque(S) - risque(T);
+}
+function cvAiChoix(p) {
+    const S = CV.S, L = cvCoups(S, p, S.de);
+    if ((TEST && TEST.cvRandom && TEST.cvRandom[p]) || (CV.niv === 1 && p > 0 && !cvIsHuman(p))) return L[Math.floor(Math.random() * L.length)].i;
+    let b = L[0], bn = -1e9; for (const c of L) { const v = cvNote(S, p, c); if (v > bn) { bn = v; b = c; } }
+    return b.i;
+}
+
+// ================= Enregistrement, statistiques =================
+function cvStats() { return Object.assign({ manches: 0, gagnees: 0, pris: 0 }, loadJSON('chevaux_stats', {})); }
+function cvStat(fn) { const s = cvStats(); fn(s); if (!(TEST && !TEST.cvSave)) saveJSON('chevaux_stats', s); }
+const CV_SAVE = ['S', 'n', 'nb', 'moi', 'passe', 'marche', 'niv', 'result'];
+function cvSave() {
+    if (TEST && !TEST.cvSave) return;
+    const o = {}; for (const k of CV_SAVE) o[k] = CV[k];
+    saveJSON('chevaux_game', o);
+}
+// =====================================================================
+// LES PETITS CHEVAUX : le plateau, les chevaux qui trottent case par case, le déroulement, les règles
+// =====================================================================
+const CV_U = 20;                                                              // 15 × 15 cases de 20
+const cvTourne = ([x, y], c) => { for (let k = 0; k < c; k++) [x, y] = [14 - y, x]; return [x, y]; };        // un quart de tour, dans le sens des aiguilles
+const CV_TOUR = [0, 1, 2, 3].flatMap(c => [[0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6], [6, 6], [6, 5], [6, 4], [6, 3], [6, 2], [6, 1], [6, 0], [7, 0]].map(p => cvTourne(p, c)));
+const cvMarche = (c, k) => cvTourne([k, 7], c);                               // les marches 1 à 6 de l'écurie c
+const cvBox = (c, i) => cvTourne([1.500 + (i % 2) * 2, 1.500 + Math.floor(i / 2) * 2], c);   // les box, dans le coin
+// un cheval : une tête et une encolure sur un socle
+const cvCheval = (c, s = 1) => `<g transform="scale(${s})"><ellipse cx="0" cy="8.200" rx="7" ry="2.300" fill="rgba(0,0,0,.35)"/><path d="M-5.500 8C-6.500 1-5.500-4-1.800-6.500L-1.500-9.500 1-7.300C4.500-6 7.500-3 8.300 0 8.400 2.200 6.200 3 4.500 2L1.800 1.200C3 3.500 4.200 5.500 5 8z" fill="${CV_COULS[c].col}" stroke="${CV_COULS[c].f}" stroke-width="1.100" stroke-linejoin="round"/><path d="M-1.800-6.500C-5.300-4-6.300 1-5.500 6" fill="none" stroke="#fff" stroke-width="1.700" stroke-linecap="round" stroke-dasharray="1.600 1.800"/><circle cx="2.300" cy="-3.300" r="1" fill="#111"/><path d="M-5.900 6.200H5.200L5.800 8.800H-6.300z" fill="${CV_COULS[c].f}"/></g>`;
+const cvXY = ([x, y]) => [(x + .5) * CV_U, (y + .5) * CV_U];
+function cvPlateau(dessus = '', joue = [0, 1, 2, 3]) {
+    const U = CV_U; let s = '';
+    CV_TOUR.forEach(([x, y], a) => { const c = Math.floor(a / 14), dep = a % 14 === 0, pied = a % 14 === 13 ? (c + 1) % 4 : -1; s += `<circle cx="${(x + .5) * U}" cy="${(y + .5) * U}" r="9" fill="${dep ? CV_COULS[c].col : '#fff8e6'}" stroke="${pied >= 0 ? CV_COULS[pied].col : '#8a6a3a'}" stroke-width="${pied >= 0 ? 2.600 : 1.100}"/>`; if (dep) s += `<path d="M-4-4L3 0-4 4z" transform="translate(${(x + .5) * U} ${(y + .5) * U}) rotate(${c * 90})" fill="#fff"/>`; });
+    for (let c = 0; c < 4; c++) {
+        const k = CV_COULS[c];
+        for (let m = 1; m <= 6; m++) { const [x, y] = cvXY(cvMarche(c, m)); s += `<rect x="${x - 9}" y="${y - 9}" width="18" height="18" rx="3" fill="${k.col}" stroke="${k.f}" stroke-width="1.200"/><text x="${x}" y="${y + 4.500}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${m}</text>`; }
+        const [ex, ey] = cvXY(cvTourne([2.500, 2.500], c));                    // l'écurie : un carré avec quatre box
+        s += `<g${joue.includes(c) ? '' : ' opacity=".35"'}><rect x="${ex - 52}" y="${ey - 52}" width="104" height="104" rx="14" fill="${k.col}" stroke="${k.f}" stroke-width="2.500"/><rect x="${ex - 42}" y="${ey - 42}" width="84" height="84" rx="9" fill="#f3e3bd"/>${[0, 1, 2, 3].map(i => { const [x, y] = cvXY(cvBox(c, i)); return `<rect x="${x - 17}" y="${y - 17}" width="34" height="34" rx="6" fill="#e2c88f" stroke="${k.f}" stroke-width="1.300"/>`; }).join('')}</g>`;
+    }
+    const m = 150;
+    s += `<circle cx="${m}" cy="${m}" r="11.500" fill="#fff" stroke="#8a6a3a" stroke-width="1.500"/><path d="M${m} ${m - 8.500}l2.500 5.300 5.800.700-4.300 4 1.100 5.700-5.100-2.900-5.100 2.900 1.100-5.700-4.300-4 5.800-.700z" fill="#ffc400" stroke="#a87400" stroke-width=".9"/>`;
+    return `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="300" rx="10" fill="#d9b777"/><rect x="3" y="3" width="294" height="294" rx="8" fill="#ecd6a4"/>${s}${dessus}</svg>`;
+}
+// où dessiner le cheval i du joueur p quand il est en x
+function cvPlace(S, p, i, x) {
+    const c = S.coul[p];
+    if (x < 0) return cvXY(cvBox(c, CV.nb === 1 ? 0 : i));
+    if (x === CV_FIN) { const L = S.H[p].map((y, j) => (y === CV_FIN || j === i ? j : -1)).filter(j => j >= 0), [X, Y] = cvXY(cvMarche(c, 6)), k = L.indexOf(i); return [X + (k - (L.length - 1) / 2) * 5, Y - 1]; }
+    return cvXY(x > CV_PIED ? cvMarche(c, x - CV_PIED) : CV_TOUR[cvAbs(S, p, x)]);
+}
+const cvEl = (p, i) => document.querySelector(`#cv-board [data-h="${p},${i}"]`);
+const cvMets = (g, [x, y], z = 1) => { if (g) g.style.transform = `translate(${x}px, ${y}px) scale(${z})`; };
+function cvBuild() {
+    const S = CV.S;
+    $('cv-board').innerHTML = cvPlateau(`<g id="cv-but"></g><g id="cv-chevaux">${S.H.map((H, p) => H.map((_, i) => `<g class="cvh" data-h="${p},${i}"><circle class="halo" cx="0" cy="0" r="11.500" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="2.200"/>${cvCheval(S.coul[p], 1.050)}</g>`).join('')).join('')}</g>`, S.coul);
+}
+function cvPlacer() {
+    const S = CV.S;
+    S.H.forEach((H, p) => H.forEach((x, i) => {
+        const g = cvEl(p, i); let [X, Y] = cvPlace(S, p, i, x);
+        if (x >= 0 && x <= CV_PIED) { const L = cvSur(S, p, x); if (L.length > 1) { const k = L.findIndex(([q, j]) => q === p && j === i); X += k ? 4.500 : -4.500; } }
+        cvMets(g, [X, Y], x < 0 ? 1.450 : 1);
+    }));
+}
+const cvTourMoi = () => CV.active && CV.S && !CV.S.done && !CV.busy && CV.S.turn === 0 && cvIsHuman(0);
+function cvMsg(t, err = false) { const m = $('cv-msg'); m.innerHTML = t; m.className = err ? 'err' : ''; m.scrollTop = 0; }
+const cvEtat = x => (x < 0 ? 'à l\'écurie' : x === CV_FIN ? 'rentré' : x > CV_PIED ? `sur la marche ${x - CV_PIED}` : x === CV_PIED ? 'au pied de l\'escalier' : `à ${CV_PIED - x} cases de l'escalier`);
+function cvRender() {
+    if (!CV.active || !CV.S) return;
+    const S = CV.S, moi = cvTourMoi(), C = moi && S.phase === 'joue' ? cvCoups(S, 0, S.de) : [];
+    if (!$('cv-board').firstChild) cvBuild();
+    $('cv-ibz').innerHTML = infoBtn('cv-ib');
+    $('cv-joueurs').innerHTML = S.H.map((H, p) => `<span class="cvj${!S.done && S.turn === p ? ' turn' : ''}"><i style="background:${CV_COULS[S.coul[p]].col}"></i><span>${cvName(p)}</span><b title="chevaux rentrés">${H.filter(x => x === CV_FIN).length}/${CV.nb}</b></span>`).join('');
+    cvPlacer();
+    document.querySelectorAll('#cv-board .cvh').forEach(g => { const [p, i] = g.dataset.h.split(',').map(Number); g.classList.toggle('mob', p === 0 && C.some(c => c.i === i)); g.classList.toggle('sel', p === 0 && moi && CV.sel === i); });
+    const s = C.find(c => c.i === CV.sel), b = $('cv-but');
+    b.innerHTML = '';
+    if (s) { const [x, y] = cvPlace(S, 0, s.i, s.to); b.innerHTML = `<circle cx="${x}" cy="${y}" r="10.500" fill="rgba(255,109,0,.4)" stroke="#ff6d00" stroke-width="2.800"/>`; }
+    const d = $('cv-de'); d.className = S.de ? '' : 'vide'; d.innerHTML = vpDeSvg(S.de || 1);
+    const A = [];
+    if (moi && S.phase === 'lance') A.push('<button class="act go" data-cv="lance">🎲 Lancer le dé</button>');
+    else if (s) { const x = S.H[0][s.i], t = x < 0 ? 'Sortir ce cheval' : s.recule ? 'Avancer et reculer' : s.to === CV_FIN ? 'Rentrer !' : s.to > CV_PIED ? `Monter sur la marche ${s.to - CV_PIED}` : `Avancer de ${S.de}`; A.push(`<button class="act go" data-cv="joue">${t}${s.prend.length ? `<small>et renvoyer ${s.prend.map(([q]) => cvName(q)).join(' et ')} à l'écurie !</small>` : s.to === CV_PIED ? '<small>au pied de l\'escalier</small>' : ''}</button>`); }
+    $('cv-acts').innerHTML = A.join('');
+    $('cv-hint').disabled = !(moi && S.phase === 'joue');
+}
+
+// --- Le déroulement ---
+function cvOk(r) { if (TEST && TEST.check) TEST.check(CV, r); if (!r.ok) CV.errs.push(['coup refusé', CV.S.phase]); return r.ok; }
+const cvVu = g => g === CV.gen && CV.active && !HALTED;
+async function cvFaitLance(p) {
+    const S = CV.S, g = CV.gen; CV.busy = true; CV.sel = null; $('cv-acts').innerHTML = '';
+    if (!cvFast()) for (let i = 0, k = p === 0 ? 7 : 4; i < k; i++) { $('cv-de').className = ''; $('cv-de').innerHTML = vpDeSvg(1 + Math.floor(Math.random() * 6)); await cvWait(65); if (!cvVu(g)) return; }
+    const r = cvLance(p); if (!cvOk(r)) return;
+    cvSave();
+    const qui = p === 0 ? 'Tu as fait' : cvName(p) + ' fait';
+    if (r.rien) {
+        const H = S.H[p], L = p === 0 ? cvPourquoi(p, r.de) : '';
+        const de = $('cv-de'); de.className = ''; de.innerHTML = vpDeSvg(r.de);
+        cvMsg(`${qui} <b>${r.de}</b> : ${H.every(x => x < 0) ? 'il faut un 6 pour sortir' : 'aucun cheval ne peut bouger'}.${L}${r.de === 6 ? (p === 0 ? ' Tu relances.' : ' Il relance.') : ''}`);
+        await cvWait(cvSpeed() * (p === 0 ? 1.700 : 0.700)); if (!cvVu(g)) return;
+        cvTour(); return;
+    }
+    if (cvIsHuman(p)) {
+        CV.busy = false; const C = cvCoups(S, 0, S.de);
+        // un seul choix (ou des chevaux à l'écurie, tous pareils) : il est déjà choisi
+        if (C.length === 1 || C.every(c => S.H[0][c.i] < 0)) CV.sel = C[0].i;
+        cvRender(); cvInvite(); return;
+    }
+    cvMsg(`${qui} <b>${r.de}</b>.`);
+    await cvWait(cvSpeed() * 0.450); if (!cvVu(g)) return;
+    cvFaitJoue(p, cvAiChoix(p));
+}
+// pourquoi mes chevaux ne bougent pas (les raisons, sans répéter)
+function cvPourquoi(p, d) { const S = CV.S, R = [...new Set(S.H[p].map((x, i) => (x < 0 || x === CV_FIN ? null : cvVa(S, p, i, d).non)).filter(Boolean))]; return R.length ? ` ${R[0][0].toUpperCase() + R[0].slice(1)}.` : ''; }
+function cvInvite() {
+    const S = CV.S, C = cvCoups(S, 0, S.de), c = C.find(x => x.i === CV.sel);
+    if (S.phase === 'lance') { cvMsg(`${S.six ? '<b>Un 6 : tu relances !</b>' : '<b>À toi</b> : lance le dé.'}`); return; }
+    cvMsg(`Tu as fait <b>${S.de}</b>. ${c ? (c.recule ? `Il bute${c.recule === CV_PIED ? ' au pied de l\'escalier' : ' contre un cheval'} et recule des cases en trop.` : C.length > 1 && S.H[0][c.i] >= 0 ? 'Touche le bouton, ou un autre cheval.' : 'Touche le bouton pour jouer.') : 'Touche le cheval à faire avancer.'}`);
+}
+async function cvFaitJoue(p, i) {
+    const S = CV.S, g = CV.gen, v = cvVa(S, p, i, S.de), x = S.H[p][i]; if (v.to === undefined) { CV.errs.push(['choix', p, i]); return; }
+    CV.busy = true; CV.sel = null; $('cv-acts').innerHTML = ''; $('cv-but').innerHTML = ''; document.querySelectorAll('#cv-board .cvh').forEach(e => e.classList.remove('mob', 'sel'));
+    const e = cvEl(p, i);
+    if (!cvFast()) {                                                          // le cheval trotte, case par case
+        const t = Math.max(75, Math.min(330, cvSpeed() / 4)), P = [];
+        if (x < 0) P.push(0); else { const h = v.recule || v.to; for (let k = x + 1; k <= h; k++) P.push(k); if (v.recule) for (let k = h - 1; k >= v.to; k--) P.push(k); }
+        e.parentNode.appendChild(e); e.style.transitionDuration = t + 'ms';
+        for (const k of P) { const [X, Y] = cvPlace(S, p, i, k); cvMets(e, [X, Y - 3], 1.150); await cvWait(t * 0.550); if (!cvVu(g)) return; cvMets(e, [X, Y], 1); await cvWait(t * 0.550); if (!cvVu(g)) return; }
+        e.style.transitionDuration = '';
+    }
+    const pris = v.prend.slice(), r = cvJoue(p, i); if (!cvOk(r)) return;
+    if (!cvFast()) pris.forEach(([q, j]) => { const h = cvEl(q, j); h.style.transitionDuration = '600ms'; h.parentNode.appendChild(h); setTimeout(() => { h.style.transitionDuration = ''; }, 800); });
+    cvSave(); cvPlacer();
+    const N = p === 0 ? 'Tu' : cvName(p); let t = '', att = 0.400;
+    if (pris.length) { const V = pris.map(([q]) => (q === 0 ? (p === 0 ? 'toi' : 'ton cheval') : 'un cheval ' + (cvName(q).match(/^[aeiouyhàéèêôO]/i) ? 'd\'' : 'de ') + cvName(q))).join(' et '); t = `${N} ${p === 0 ? 'renvoies' : 'renvoie'} <b>${V}</b> à l'écurie !`; flashBox(`🐴 ${t}`, 1900); att = 1.700; }
+    else if (r.to === CV_FIN) { t = `<b>${N} ${p === 0 ? 'rentres' : 'rentre'} un cheval !</b>`; flashBox(`🏁 ${t}`, 1700); att = 1.500; }
+    else if (r.from < 0) t = `${N} ${p === 0 ? 'sors' : 'sort'} un cheval.`;
+    else if (r.recule) t = `${N} ${p === 0 ? 'avances et recules' : 'avance et recule'}.`;
+    else if (r.to > CV_PIED) t = `${N} ${p === 0 ? 'montes' : 'monte'} sur la marche ${r.to - CV_PIED}.`;
+    else t = `${N} ${p === 0 ? 'avances' : 'avance'} de ${r.de}${r.to === CV_PIED ? ', juste au pied de l\'escalier !' : '.'}`;
+    if (r.rejoue) t += p === 0 ? ' Tu relances.' : ' Il relance.';
+    cvMsg(t);
+    if (S.done) { const h = CV.gen; await cvWait(1500); if (cvVu(h)) cvShowResult(); return; }
+    await cvWait(cvSpeed() * att); if (!cvVu(g)) return;
+    cvTour();
+}
+function cvTour() {
+    if (!CV.active || !CV.S || CV.S.done) return;
+    const S = CV.S; CV.busy = false; CV.aiRunning = false; cvSave();
+    if (cvIsHuman(S.turn)) {
+        if (S.phase === 'joue') { const C = cvCoups(S, 0, S.de); CV.sel = C.length === 1 ? C[0].i : null; }
+        const dit = $('cv-msg').innerHTML; cvRender(); cvInvite();
+        if (S.phase === 'lance' && !S.six && dit && !/^<b>À toi/.test(dit) && dit.length < 75) cvMsg(dit + '<br>' + $('cv-msg').innerHTML);
+        return;
+    }
+    CV.busy = true; cvRender(); const g = CV.gen;
+    if (S.phase === 'joue') { cvFaitJoue(S.turn, cvAiChoix(S.turn)); return; }
+    cvWait(cvSpeed() * 0.250).then(() => { if (cvVu(g)) cvFaitLance(S.turn); });
+}
+function cvShowResult() {
+    const R = CV.result, S = CV.S;
+    if (!R) return;
+    if (TEST && TEST.cvBots) { hook('onChevauxFin', R, CV); setTimeout(() => { if (!(TEST.stop && TEST.stop())) cvNewPartie(); }, 0); return; }
+    const O = R.H.map((H, p) => ({ p, r: H.filter(x => x === CV_FIN).length, k: H.reduce((s, x) => s + x + 1, 0) })).sort((a, b) => (b.p === R.w) - (a.p === R.w) || b.r - a.r || b.k - a.k);
+    modal(`<div class="endgame"><div class="trophy">${R.w === 0 ? '🏆' : '🐴'}</div><h3>${R.w === 0 ? 'Tu as gagné !' : cvName(R.w) + ' a gagné'}</h3><table class="sheet"><tr><th></th><th>Rentrés</th><th>Chevaux renvoyés</th></tr>${O.map((o, i) => `<tr><td style="text-align:left">${i + 1}. <span style="color:${CV_COULS[S.coul[o.p]].col}">●</span> ${cvName(o.p)}</td><td>${o.r} / ${CV.nb}</td><td>${R.pris[o.p]}</td></tr>`).join('')}</table><div class="next">${R.tours} tours.</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => { if (v === 'new') cvNewPartie(); else { saveJSON('chevaux_game', null); location.reload(); } });
+}
+// --- Au début : choisir son écurie ---
+let cvMoi = 0;
+const cvChoixHTML = () => `<div class="cvchoix">${CV_COULS.map((k, c) => `<button data-cvc="${c}" class="${c === cvMoi ? 'sel' : ''}"><svg viewBox="-11 -11 22 22">${cvCheval(c)}</svg>${k.nom}</button>`).join('')}</div><div class="cvmini">${cvPlateau([...Array(CV.nb).keys()].map(i => { const [x, y] = cvXY(cvBox(cvMoi, i)); return `<g transform="translate(${x} ${y})">${cvCheval(cvMoi, 1.500)}</g>`; }).join(''), CV.n === 2 ? [cvMoi, (cvMoi + 2) % 4] : CV.n === 3 ? [cvMoi, (cvMoi + 1) % 4, (cvMoi + 2) % 4] : [0, 1, 2, 3])}</div>`;
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-cvc]'); if (!b) return; cvMoi = +b.dataset.cvc; b.closest('.cvperso').innerHTML = cvChoixHTML(); });
+async function cvNewPartie(seed) {
+    const g0 = ++CV.gen; CV.busy = true;
+    if (!TEST || TEST.tirage) {
+        cvMoi = Math.max(0, Math.min(3, loadJSON('chevaux_moi', 0) || 0));
+        const v = await modal(`<div class="cvperso">${cvChoixHTML()}</div>`, [{ label: 'C\'est parti !', value: 'ok', top: true }], 2, 'Ton écurie');
+        if (v !== 'ok' || g0 !== CV.gen) return;
+        saveJSON('chevaux_moi', cvMoi); CV.moi = cvMoi;
+    }
+    tirageAuSort({
+        jeu: 'chevaux', n: CV.n, nom: cvName, suivant: cvNext, defaut: () => CV.n - 1, paquet: () => [0, 1, 2, 3, 4, 5, 6, 7].flatMap(() => [1, 2, 3, 4, 5, 6].map(v => ({ v }))), force: c => c.v, departage: null,
+        carte: c => ({ r: c.v, s: '', nom: `un ${c.v}` }), carteHTML: c => `<div class="cvtir">${vpDeSvg(c.v)}</div>`, note: 'Ici, chacun lance le dé : le plus fort commence.',
+    }, d => {
+        CV.gen++;
+        if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (CV.deals = (CV.deals || 0) + 1);
+        cvNewGame(seed, cvNext(d)); CV.busy = true; CV.aiRunning = false;
+        $('cv-board').innerHTML = ''; cvSave(); cvRender();
+        cvMsg(`${CV.S.first === 0 ? 'Tu commences' : cvName(CV.S.first) + ' commence'}. Il faut un 6 pour sortir de l'écurie.`);
+        const g = CV.gen; setTimeout(() => { if (g === CV.gen) cvTour(); }, cvFast() ? 0 : 1700);
+    });
+}
+// --- L'indice, les infos ---
+function cvHint() {
+    const S = CV.S; if (!cvTourMoi() || S.phase !== 'joue') return;
+    const C = cvCoups(S, 0, S.de), i = cvAiChoix(0), c = C.find(x => x.i === i), x = S.H[0][i], R = [];
+    if (c.prend.length) R.push(`il renvoie ${c.prend.map(([q]) => 'un cheval de ' + cvName(q)).join(' et ')} à l'écurie`);
+    if (c.to === CV_FIN) R.push('il rentre'); else if (c.to > CV_PIED) R.push('sur l\'escalier, plus personne ne peut le prendre'); else if (c.to === CV_PIED) R.push('il arrive au pied de l\'escalier');
+    if (x < 0) R.push('un cheval de plus en piste, c\'est plus de choix à chaque lancer');
+    if (cvDanger(S, 0, x) && c.to > 0) R.push('il était à portée d\'un adversaire'); if (!R.length) R.push(cvDanger(S, 0, c.to) ? 'c\'est le moins risqué' : 'il arrive sur une case tranquille');
+    CV.sel = i; cvRender(); cvInvite();
+    hintBox(`<p>💡 ${x < 0 ? 'Sors un cheval' : `Avance le cheval qui est ${cvEtat(x)}`} : ${R.join(', et ')}.</p><p><small>Il est choisi (en orange) : touche le bouton pour jouer.</small></p>`);
+}
+function cvInfos() {
+    const S = CV.S, r = x => ({ bloque: 'On ne double pas un cheval.', recule: 'On ne double pas : on recule des cases en trop.', libre: 'On peut doubler ; deux chevaux de la même écurie font barrage.' })[x];
+    infoPage('Petits chevaux', [{ h: 'Les chevaux', html: S.H.map((H, p) => `<div style="margin:3px 0"><span style="color:${CV_COULS[S.coul[p]].col}">●</span> <b>${cvName(p)}</b> : ${H.map(cvEtat).join(' ; ')}${S.pris[p] ? `. A renvoyé ${S.pris[p]} cheva${S.pris[p] > 1 ? 'ux' : 'l'}` : ''}</div>`).join('') },
+        { h: 'Tes chevaux en danger', html: S.H[0].map((x, i) => [x, cvDanger(S, 0, x)]).filter(z => z[1]).map(([x, d]) => `<div>Celui qui est ${cvEtat(x)} : ${d} adversaire${d > 1 ? 's' : ''} à portée de dé.</div>`).join('') || '<div>Aucun pour l\'instant.</div>' },
+        { h: 'La partie', html: `<div>${r(CV.passe)} ${CV.marche === 'exact' ? 'Pour monter : un 1, un 2… jusqu\'au 6.' : 'On monte l\'escalier avec n\'importe quel dé.'}</div>` }]);
+}
+
+// --- Démarrage, menu, règles ---
+function cvStart(o) {
+    CV.active = true; CV.errs = [];
+    $('chevaux').hidden = false;
+    const sv = o.resume ? loadJSON('chevaux_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(CV, sv, { busy: true, aiRunning: false, sel: null }); CV.gen++;
+        $('cv-board').innerHTML = ''; cvRender(); cvMsg('Partie reprise.');
+        if (CV.S.done) { cvShowResult(); return; }
+        const g = CV.gen; setTimeout(() => { if (g === CV.gen) cvTour(); }, 500);
+        return;
+    }
+    Object.assign(CV, { n: Math.max(2, Math.min(4, (+o.nai || 3) + 1)), nb: Math.max(1, Math.min(4, +o.nb || 2)), passe: ['recule', 'libre'].includes(o.passe) ? o.passe : 'bloque', marche: o.marche === 'simple' ? 'simple' : 'exact', niv: +o.niv === 1 ? 1 : 2, moi: +o.moi || 0 });
+    cvNewPartie();
+}
+async function cvMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Parties gagnées, chevaux renvoyés</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Une nouvelle partie</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'stats') { const s = cvStats(); modal(`<h3>Statistiques des petits chevaux</h3><table class="sheet"><tr><td>Parties jouées</td><td>${s.manches}</td></tr><tr><td>Gagnées</td><td>${s.gagnees}${s.manches ? ` (${Math.round(100 * s.gagnees / s.manches)} %)` : ''}</td></tr><tr><td>Chevaux renvoyés à l'écurie</td><td>${s.pris}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie ?')) cvNewPartie(); }
+    else if (v === 'home') { cvSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function cvRulesHTML() {
+    return `<h3>Règles : Petits chevaux</h3>${originHTML('chevaux')}
+    <h4>But</h4><p>Être le premier à rentrer ${CV.nb > 1 ? `ses <b>${CV.nb} chevaux</b>` : 'son cheval'} en haut de son escalier, au centre.</p>
+    <h4>Sortir</h4><p>Il faut un <b>6</b> pour sortir un cheval de l'écurie. Il se pose sur la case à la flèche.</p>
+    <h4>Avancer</h4><ul><li>On avance un cheval d'autant de cases que le dé, dans le sens des aiguilles d'une montre. Le tour fait 56 cases.</li>
+        <li><b>Un 6 fait relancer le dé</b>, après avoir joué.</li>
+        <li>Si un cheval peut bouger, il faut jouer. Sinon, on passe son tour.</li></ul>
+    <h4>Renvoyer à l'écurie</h4><p>Tomber <b>pile</b> sur un cheval d'une autre écurie le renvoie chez lui : il lui faudra un nouveau 6. C'est aussi vrai en sortant de l'écurie. Sur l'escalier, on ne risque plus rien.</p>
+    <h4>Un cheval sur le chemin</h4>${{ bloque: '<p>On <b>ne peut pas doubler</b> un cheval, même un des siens : le coup est impossible. Et on ne met pas deux de ses chevaux sur la même case.</p>',
+        recule: '<p>Option choisie : on ne peut pas doubler un cheval, même un des siens. On avance jusqu\'à lui, puis on <b>recule des cases en trop</b>. C\'est pareil au pied de l\'escalier.</p>',
+        libre: '<p>Option choisie : on <b>peut doubler</b>. Deux chevaux de la même écurie peuvent se mettre sur la même case : ils font <b>barrage</b>, et personne ne passe.</p>' }[CV.passe]}
+    <h4>L'escalier</h4>${CV.marche === 'exact' ? `<p>Il faut arriver <b>juste au pied</b> de son escalier (la case cerclée de ta couleur)${CV.passe === 'recule' ? '' : ' : avec trop de points, le cheval ne bouge pas'}. Ensuite, on monte marche par marche : un <b>1</b> pour la première, un <b>2</b> pour la deuxième… et un <b>6</b> pour rentrer. La marche doit être libre.</p>` : '<p>Option choisie : on monte l\'escalier comme on avance, avec n\'importe quel dé, sans doubler ses chevaux. Il faut le compte juste pour arriver sur la marche 6.</p>'}
+    <h4>Sur cet écran</h4><ul><li>Lance le dé, touche un cheval entouré de blanc, puis le bouton. Le rond orange montre où il arrive.</li>
+        <li>S'il n'y a qu'un choix, il est déjà fait. Touche un de tes chevaux qui ne bouge pas : le jeu te dit pourquoi.</li><li>Trop vite ? Change la vitesse dans ☰.</li></ul>
+    <h4>Conseils</h4><ul><li>Un cheval est en danger quand un adversaire est à 6 cases ou moins derrière lui (le bouton ℹ️ te le dit).</li><li>Ne reste pas sur la case de départ d'un adversaire qui a encore des chevaux à l'écurie : un 6 suffit pour te renvoyer.</li>
+        <li>Plusieurs chevaux en piste, c'est plus de choix à chaque lancer.</li></ul>`;
+}
+$('cv-board').addEventListener('click', e => {
+    if (!cvTourMoi() || CV.S.phase !== 'joue') return;
+    const S = CV.S, pt = new DOMPoint(e.clientX, e.clientY).matrixTransform($('cv-board').firstChild.getScreenCTM().inverse());
+    // mon cheval le plus proche du doigt
+    let b = -1, bd = 22; S.H[0].forEach((x, i) => { const [X, Y] = cvPlace(S, 0, i, x), d = Math.hypot(X - pt.x, Y - pt.y); if (d < bd) { bd = d; b = i; } });
+    if (b < 0) return;
+    const v = cvVa(S, 0, b, S.de);
+    if (v.to === undefined) { cvMsg(`Ce cheval ne peut pas jouer un ${S.de} : ${v.non}.`, true); return; }
+    CV.sel = CV.sel === b ? null : b; cvRender(); cvInvite();
+});
+$('cv-acts').addEventListener('click', e => { const b = e.target.closest('[data-cv]'); if (!b || !cvTourMoi()) return; if (b.dataset.cv === 'lance' && CV.S.phase === 'lance') cvFaitLance(0); else if (b.dataset.cv === 'joue' && CV.sel !== null) cvFaitJoue(0, CV.sel); });
+$('cv-ibz').addEventListener('click', () => { if (CV.S) cvInfos(); });
+$('cv-hint').addEventListener('click', cvHint);
+$('cv-rules').addEventListener('click', () => showHelp(cvRulesHTML()));
+$('cv-menu').addEventListener('click', cvMenu);
+document.addEventListener('visibilitychange', () => { if (CV.active) cvSave(); });
+window.chevaux = { CV };
+// Les petits chevaux : leur carte d'identité (nom, famille, origine…) et comment les enregistrer, les reprendre, les tester
+declareJeu({
+    id: 'chevaux',
+    pays: 'France',
+    nom: 'Petits chevaux',
+    famille: 'societe',
+    sous: '2 à 4 joueurs, un dé',
+    desc: 'Le jeu de toutes les familles : un 6 pour sortir de l\'écurie, un tour de piste, et l\'escalier à monter marche par marche. Gare à celui qui tombe pile sur ton cheval !',
+    origine: `La version française d'une grande famille de jeux de parcours en croix, avec le Ludo anglais et le Pachisi indien, leur ancêtre. En France, on le trouve dans les boîtes de jeux depuis les années 1930. Règles croisées de plusieurs notices françaises : elles sont d'accord sur le 6 et l'escalier, et pas du tout sur le droit de doubler, d'où les réglages.`,
+    actif: () => CV.active,
+    enregistrer: () => cvSave(),
+    partie: () => { const s = loadJSON('chevaux_game', null); return s && s.S && !s.S.done ? s : null; },
+    reprise: s => `Reprendre les petits chevaux · ${s.S.H[0].filter(x => x === 61).length} rentré${s.S.H[0].filter(x => x === 61).length > 1 ? 's' : ''} sur ${s.nb}`,
+    enregistree: s => `Petits chevaux enregistrés, au tour <b>${s.S.tours}</b>.`,
+    reprendre: () => cvStart({ resume: true }),
+    ordis: o => o.cvN,
+    reglages: [{
+        lignes: [
+            { titre: 'Petits chevaux : adversaires', cle: 'cvN', choix: [[1, '1'], [2, '2'], [3, '3']], defaut: 3 },
+            { titre: 'Chevaux par joueur', cle: 'cvNb', choix: [[1, '1'], [2, '2'], [3, '3'], [4, '4']], defaut: 2 },
+            { titre: 'Un cheval sur le chemin', cle: 'cvPasse', choix: [['bloque', 'On ne double pas'], ['recule', 'On recule'], ['libre', 'On double, avec barrage']], defaut: 'bloque' },
+            { titre: 'L\'escalier', cle: 'cvMarche', choix: [['exact', 'Un 1, un 2… un 6'], ['simple', 'N\'importe quel dé']], defaut: 'exact' },
+            { titre: 'Les ordinateurs', cle: 'cvNiv', choix: [[1, 'Jouent au hasard'], [2, 'Réfléchissent']], defaut: 2 },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `Un dé, 56 cases et un escalier de 6 marches. ${o.cvNb > 2 && o.cvMarche !== 'simple' ? 'Avec 3 ou 4 chevaux, la partie est longue : l\'escalier « N\'importe quel dé » la raccourcit de moitié.' : 'Avec 2 chevaux, la partie est déjà bien remplie ; avec 1, elle est rapide.'}` + resultatsHTML(cvStats(), 'partie'),
+    }],
+    lancer: o => cvStart({ nai: o.cvN, nb: o.cvNb, passe: o.cvPasse, marche: o.cvMarche, niv: o.cvNiv }),
+    regles: o => avecTemp(CV, { n: o.cvN + 1, nb: o.cvNb, passe: o.cvPasse, marche: o.cvMarche }, cvRulesHTML),
+    test: T => cvStart({ nai: T.n || 3, nb: T.nb, passe: T.passe, marche: T.marche, niv: T.niv, moi: T.moi }),
 });
 // =====================================================================
 // SCOPA : 40 cartes (italiennes ou françaises), toi contre l'ordinateur
