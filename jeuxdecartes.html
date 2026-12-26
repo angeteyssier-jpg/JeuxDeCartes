@@ -1606,6 +1606,59 @@
     /* la table ne bouge plus quand un message s'allonge ou qu'une rangée de boutons apparaît */
     #gj-msg { min-height: 4.5em; }
     #gj-acts { min-height: 40px; align-content: center; }
+    /* ===================== BRUSQUEMBILLE ===================== */
+    #brusquembille { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 68px; --ch: 98px; --tw: 56px; --th: 81px; }
+    #brusquembille[hidden] { display: none; }
+    @media (min-width: 700px) and (min-height: 700px) { #brusquembille { --cw: 88px; --ch: 127px; --tw: 80px; --th: 115px; } }
+    @media (max-width: 359px), (max-height: 600px) { #brusquembille { --cw: 56px; --ch: 81px; --tw: 48px; --th: 69px; } }
+    #brusquembille .chip.tchip { background: #ffd54f; color: #222; }
+    #bq-info { display: flex; align-items: center; justify-content: center; gap: 10px; height: 34px; flex-shrink: 0; font-size: 13px; white-space: nowrap; background: rgba(0,0,0,0.2); padding: 0 8px; }
+    #bq-info b { font-size: 15px; } #bq-info .r { color: #ff8a80; }
+    #bq-opps { display: flex; justify-content: center; gap: 6px; padding: 8px 6px 0; flex-shrink: 0; }
+    .bqo { flex: 1 1 0; max-width: 170px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .bqb { width: 100%; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 4px 3px 5px; text-align: center; font-size: 11.5px; line-height: 1.35; height: 86px; box-sizing: border-box; overflow: hidden; }
+    .bqb b.n { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bqb.turn { background: #ffd54f; color: #222; } .bqb.ami { box-shadow: inset 0 0 0 2px #8fd3ff; }
+    .bqh { display: flex; justify-content: center; gap: 3px; height: 24px; margin-top: 2px; }
+    .bqh i { width: 15px; height: 22px; border-radius: 3px; border: 1px solid #fff; background: repeating-linear-gradient(45deg, #1565c0 0 3px, #1e88e5 3px 6px); }
+    .bqh span { background: #fff; color: #222; border-radius: 4px; padding: 0 3px; font-size: 12.5px; font-weight: 800; line-height: 22px; height: 22px; white-space: nowrap; } .bqh span.r { color: #d32f2f; } .bqh span.at { background: #fff3c4; }
+    .bqslot { position: relative; width: var(--tw); height: var(--th); }
+    .bqslot .card, #bq-talon .card { width: var(--tw); height: var(--th); --w: var(--tw); }
+    .bqslot .bqvide { width: 100%; height: 100%; border: 2px dashed rgba(255,255,255,0.18); border-radius: 7px; box-sizing: border-box; }
+    .bqslot.fini .card { opacity: 0.72; } .bqslot.fini.win .card { opacity: 1; box-shadow: 0 0 0 4px #ffd54f, 0 4px 12px rgba(0,0,0,0.5); }
+    .bqslot.maitre .card { box-shadow: 0 0 0 3px rgba(255,213,79,0.9); }
+    .bqpay { position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); z-index: 3; border-radius: 9px; padding: 1px 7px; font-size: 12px; font-weight: 800; background: #2e7d32; color: #fff; box-shadow: 0 0 0 1.5px #fff; white-space: nowrap; } .bqpay.moins { background: #c62828; }
+    #bq-mid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 34px; padding: 8px; }
+    #bq-moi { display: flex; align-items: center; }
+    #bq-talon { position: relative; width: calc(var(--tw) * 1.55); height: var(--th); }
+    #bq-talon .card { position: absolute; top: 0; left: 0; } #bq-talon .card.back { left: calc(var(--tw) * 0.55); }
+    #bq-talon .cnt { position: absolute; right: -8px; top: -9px; background: rgba(0,0,0,0.65); border-radius: 10px; padding: 1px 7px; font-size: 12px; font-weight: 700; }
+    #bq-talon .fin { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; opacity: 0.8; border: 2px dashed rgba(255,255,255,0.18); border-radius: 7px; box-sizing: border-box; }
+    #brusquembille .card.bqat { background: #fff3c4; border-color: #e0a800; }
+    #brusquembille .card .bqj { position: absolute; right: 2px; top: 2px; background: #e0a800; color: #222; border-radius: 7px; padding: 0 3px; font-size: calc(var(--w, var(--cw)) * 0.17); font-weight: 800; line-height: 1.4; }
+    #bq-bas { flex-shrink: 0; display: flex; flex-direction: column; }
+    #bq-msg { text-align: center; font-size: 14px; line-height: 1.3; padding: 2px 12px; height: 5.4em; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+    @media (max-width: 345px) { #bq-msg { font-size: 13px; height: 5.8em; } }
+    #bq-msg.petit { font-size: 12px; height: calc(14px * 5.4); line-height: 1.2; }
+    @media (max-width: 345px) { #bq-msg.petit { font-size: 11.5px; height: calc(13px * 5.8); } .bqb { font-size: 10.5px; letter-spacing: -0.2px; } }
+    #bq-msg.err { color: #ffe082; }
+    #bq-acts { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 2px 8px; height: 42px; }
+    #bq-acts .act { padding: 8px 12px; font-size: 14px; } #bq-acts .act.go { background: #ffd54f; color: #222; }
+    #bq-me { display: block; width: max-content; max-width: 96%; margin: 6px auto 0; }
+    #bq-hand { display: flex; justify-content: center; gap: 12px; padding: 20px 4px calc(12px + env(safe-area-inset-bottom)); height: var(--ch); box-sizing: content-box; }
+    #bq-hand .card { transition: transform 0.12s; cursor: pointer; }
+    #bq-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
+    #bq-hand .card.dim { filter: brightness(0.64) saturate(1.4); }
+    .bqpli { padding: 5px 0; border-bottom: 1px solid #e3e3e3; font-size: 14px; } .bqpli .r { color: #c62828; } .bqpli small { color: #666; }
+    /* téléphone couché : la table à gauche, ta main à droite */
+    @media (min-width: 560px) and (max-height: 500px) {
+        #brusquembille { display: grid; grid-template-columns: 1fr 42%; grid-template-rows: auto auto auto minmax(0, 1fr); }
+        #brusquembille[hidden] { display: none; }
+        #brusquembille header, #bq-info { grid-column: 1 / 3; }
+        #bq-opps { grid-column: 1; grid-row: 3; } #bq-mid { grid-column: 1; grid-row: 4; padding: 2px; } #bq-bas { grid-column: 2; grid-row: 3 / 5; align-self: end; }
+        #bq-info { height: 28px; } .bqb { height: 84px; } .bqo { gap: 5px; } #bq-opps { padding-top: 5px; } #brusquembille { --tw: 44px; --th: 63px; }
+        #bq-hand { padding: 18px 4px 6px; } #bq-me { margin-top: 2px; }
+    }
     /* ===================== BRISCA ===================== */
     #brisca { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 64px; --ch: 93px; --tw: var(--cw); --th: var(--ch); }
     @media (min-width: 700px) and (min-height: 600px) { #brisca { --cw: 84px; --ch: 122px; } }
@@ -3818,6 +3871,24 @@
     <div id="gj-legend"></div>
     <div id="gj-hand"></div>
 </div>
+<div id="brusquembille" hidden>
+    <header>
+        <button class="top-btn" id="bq-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Brusquembille</span>
+        <div id="bq-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="bq-hint" title="Indice">💡</button>
+        <button class="top-btn" id="bq-rules" title="Règles">?</button>
+    </header>
+    <div id="bq-info"></div>
+    <div id="bq-opps"></div>
+    <div id="bq-mid"><div id="bq-talon"></div><div id="bq-moi"></div></div>
+    <div id="bq-bas">
+        <div id="bq-msg"></div>
+        <div id="bq-acts"></div>
+        <span id="bq-me" class="pname t0"></span>
+        <div id="bq-hand"></div>
+    </div>
+</div>
 <div id="brisca" hidden>
     <header>
         <button class="top-btn" id="br-menu" title="Menu : feuille de marque, statistiques, cartes, écran de départ">☰</button>
@@ -4464,7 +4535,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.54';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.55';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -6631,6 +6702,15 @@ async function coincheBidding(st) {
     for (;;) {
         G.turnPlayer = p;
         G.currentBid = cur;
+        // chacun a parlé : on efface le tour d'enchères précédent (sauf la plus haute, à dépasser), un message et une pause, comme à la belote classique
+        if (sur === null && cur && bids.length && bids.length % 4 === 0) {
+            const n = bids.length / 4 + 1;
+            for (const k in G.bidSlots) if (+k !== G.bidTop) delete G.bidSlots[k];
+            G.turnPlayer = null;
+            setMsg(`${['', '', 'Deuxième', 'Troisième', 'Quatrième'][n] || n + 'e'} tour d'enchères. La plus haute : ${valueTxt(cur)} ${contractTxt(cur)} (${ps(cur.by)}).`);
+            await sleep(speed() * 2.2);
+            G.turnPlayer = p;
+        }
         saveDonne({ bids, cur, passes, p, sur: sur === null ? undefined : sur });
         render();
         let a;
@@ -22649,6 +22729,469 @@ declareJeu({
     lancer: o => gjStart({ n: o.gjN, aid: o.gjAid }),
     regles: o => avecTemp(GJ, { nDonnes: o.gjN, aid: o.gjAid }, gjRulesHTML),
     test: T => gjStart({ n: T.n || 4, aid: T.aid !== false }),
+});
+// =====================================================================
+// LA BRUSQUEMBILLE (France, 1718) : 2 à 5 joueurs, 3 cartes en main, un talon, une couleur d'atout, pas d'obligation de fournir.
+// Les as et les dix sont les « brusquembilles » : qui fait le pli avec les siennes se fait payer, qui les perd paie.
+// Places : 0 toi, puis 1, 2… de gauche à droite ; on joue vers la droite : 0 → n-1 → … → 1 → 0. À 4 : Ouest, Nord, Est.
+// Cartes : 'AH', '10S'… (rang + couleur). À 3 et à 5, on enlève deux 7 (carreau et trèfle) : 30 cartes.
+// =====================================================================
+const BQ = {
+    active: false, S: null, n: 3, eq: false, O: { dix: 'fort', sept: false, fournir: false, montre: true, mode: 'j2' },
+    J: [], dealer: 0, donne: 0, total: 0, history: [], over: false, winners: [], sel: null, occupe: false, gen: 0, errs: [],
+};
+const BQ_PTS = { A: 11, 10: 10, R: 4, D: 3, V: 2, 9: 0, 8: 0, 7: 0 };
+const BQ_FORT = ['7', '8', '9', 'V', 'D', 'R', '10', 'A'];                        // depuis 1730 : le 10 juste sous l'as
+const BQ_1718 = ['7', '8', '9', '10', 'V', 'D', 'R', 'A'];                        // 1718 : le 10 sous le Valet
+const BQ_NOMS = { A: 'As', R: 'Roi', D: 'Dame', V: 'Valet' };
+const BQ_MISE = 20;                                                               // une fiche = 20 jetons
+const bqS = id => id[id.length - 1], bqR = id => id.slice(0, -1);
+const bqPt = id => BQ_PTS[bqR(id)];
+const bqBr = id => (bqR(id) === 'A' ? 2 : bqR(id) === '10' ? 1 : 0);               // ce que se paie une brusquembille, en jetons
+const bqOrdre = () => (BQ.O.dix === '1718' ? BQ_1718 : BQ_FORT);
+const bqF = id => bqOrdre().indexOf(bqR(id));
+const bqDeck = n => SUITS.flatMap(s => RANKS.map(r => r + s)).filter(id => !(n % 2 && (id === '7D' || id === '7C')));
+const bqNext = (p, n = BQ.n) => (p + n - 1) % n;
+const bqCamp = (S, p) => (S.eq ? p % 2 : p);
+const bqPoints = () => BQ.O.mode[0] === 'p';                                      // « p300 » : partie aux points ; « j2 » : aux jetons, 2 tours
+const bqBut = () => +BQ.O.mode.slice(1);
+const bqName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, BQ.n === 2 ? 'Ordi' : BQ.n === 4 ? PLACES[p] : 'Ordi ' + p));
+const bqNom = id => `${BQ_NOMS[bqR(id)] || bqR(id)} de ${SUIT_NAME[bqS(id)]}`;
+const bqArt = id => (bqR(id) === 'A' ? "l'" : bqR(id) === 'D' ? 'la ' : 'le ') + bqNom(id);
+
+// --- La donne --- (paye : les brusquembilles se paient, sauf à deux, en équipes et dans une partie aux points)
+function bqNouvelle(n, eq, dealer, rnd = Math.random) {
+    const d = bqDeck(n);
+    for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    const S = { n, eq, dealer, hands: Array.from({ length: n }, () => []), talon: d, up: null, trump: '', turn: bqNext(dealer, n), lead: bqNext(dealer, n), trick: [], last: null,
+        pts: Array(n).fill(0), jet: Array(n).fill(0), plis: Array(n).fill(0), log: [], vues: [], connu: {}, paye: n > 2 && !eq && !bqPoints(), over: false };
+    for (let k = 0, p = S.lead; k < n; k++, p = bqNext(p, n)) S.hands[p] = [d.pop(), d.pop(), d.pop()];
+    S.up = d.pop(); S.trump = bqS(S.up);
+    return S;
+}
+const bqReste = S => S.talon.length + (S.up ? 1 : 0);
+const bqBat = (S, a, b) => (bqS(a) === bqS(b) ? bqF(a) > bqF(b) : bqS(a) === S.trump);      // a, jouée après b, prend b
+const bqMaitre = S => S.trick.reduce((w, x) => (!w || bqBat(S, x.id, w.id) ? x : w), null);
+function bqLegal(S, p) {
+    const H = S.hands[p];
+    if (!BQ.O.fournir || bqReste(S) || !S.trick.length) return H;
+    const f = H.filter(id => bqS(id) === bqS(S.trick[0].id));
+    return f.length ? f : H;
+}
+// le 7 d'atout contre la carte retournée (réglage) : à son tour, tant qu'elle est sous le talon
+const bqPeutEchanger = (S, p) => !!(BQ.O.sept && S.up && !S.over && S.turn === p && bqR(S.up) !== '7' && S.hands[p].includes('7' + S.trump));
+function bqEchange(S, p) {
+    if (!bqPeutEchanger(S, p)) return null;
+    const pris = S.up, donne = '7' + S.trump;
+    S.hands[p] = S.hands[p].filter(id => id !== donne).concat(pris); S.up = donne; S.connu[pris] = p;
+    return { pris, donne };
+}
+function bqJoue(S, p, id) {
+    if (S.over || S.turn !== p || !bqLegal(S, p).includes(id)) return null;
+    S.hands[p] = S.hands[p].filter(x => x !== id); S.trick.push({ p, id }); S.vues.push(id); delete S.connu[id];
+    const r = { p, id };
+    if (S.trick.length < S.n) { S.turn = bqNext(p, S.n); return r; }
+    const w = bqMaitre(S).p, pts = S.trick.reduce((t, x) => t + bqPt(x.id), 0), pay = Array(S.n).fill(0);
+    if (S.paye) for (const x of S.trick) { const v = bqBr(x.id) * (x.p === w ? 1 : -1); if (v) for (let q = 0; q < S.n; q++) pay[q] += q === x.p ? v * (S.n - 1) : -v; }
+    S.pts[w] += pts; S.plis[w]++; pay.forEach((v, q) => { S.jet[q] += v; });
+    S.last = { trick: S.trick, w, pts, pay }; S.log.push(S.last);
+    S.trick = []; S.turn = S.lead = w;
+    Object.assign(r, { w, pts, pay });
+    if (bqReste(S)) for (let k = 0, q = w; k < S.n; k++, q = bqNext(q, S.n)) {     // le gagnant pioche le premier ; la retournée part en dernier
+        if (S.talon.length) S.hands[q].push(S.talon.pop());
+        else { S.hands[q].push(S.up); S.connu[S.up] = q; r.upTo = q; r.upId = S.up; S.up = null; }
+    }
+    if (S.hands.every(h => !h.length)) { S.over = true; r.fin = true; }
+    return r;
+}
+// l'enjeu : au camp qui a le plus de points ; à égalité, on partage
+function bqFin(S) {
+    const camps = S.eq ? 2 : S.n, C = Array(camps).fill(0);
+    S.pts.forEach((x, p) => { C[bqCamp(S, p)] += x; });
+    const best = Math.max(...C), g = C.map((x, c) => (x === best ? c : -1)).filter(c => c >= 0);
+    const par = S.eq ? S.n / 2 : 1, pot = BQ_MISE * S.n, enjeu = S.pts.map((_, p) => (g.includes(bqCamp(S, p)) ? pot / (g.length * par) : 0) - BQ_MISE);
+    return { camps: C, g, enjeu };
+}
+
+// --- L'ordinateur : il imagine les mains cachées d'après ce qu'il a vu, et finit la donne beaucoup de fois ---
+const bqClone = S => ({ ...S, hands: S.hands.map(h => h.slice()), talon: S.talon.slice(), trick: S.trick.slice(), pts: S.pts.slice(), jet: S.jet.slice(), plis: S.plis.slice(), log: [], vues: S.vues.slice(), connu: { ...S.connu } });
+function bqMonde(S, p, rnd = Math.random) {
+    const W = bqClone(S), su = q => (q === p || (S.eq && BQ.O.montre && q % 2 === p % 2));                 // en équipes, jeu montré : il voit celui de son partenaire
+    const vu = new Set(S.vues.concat(S.up || []));
+    for (let q = 0; q < S.n; q++) if (su(q)) S.hands[q].forEach(id => vu.add(id)); else { W.hands[q] = S.hands[q].filter(id => S.connu[id] === q); W.hands[q].forEach(id => vu.add(id)); }
+    const U = bqDeck(S.n).filter(id => !vu.has(id));
+    for (let i = U.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [U[i], U[j]] = [U[j], U[i]]; }
+    for (let q = 0; q < S.n; q++) while (W.hands[q].length < S.hands[q].length) W.hands[q].push(U.pop());
+    W.talon = U;
+    return W;
+}
+// un coup raisonnable, vite choisi (pour finir une donne imaginée, et pour l'ordinateur « de base »)
+function bqVite(S, p, rnd = Math.random) {
+    const L = bqLegal(S, p);
+    if (L.length === 1) return L[0];
+    const m = S.trick.length ? bqMaitre(S) : null, T = S.trick.reduce((t, x) => t + bqPt(x.id), 0), der = S.trick.length === S.n - 1, ami = m && S.eq && m.p % 2 === p % 2;
+    let best = null, bv = -1e9;
+    for (const id of L) {
+        const v = bqPt(id), b = S.paye ? bqBr(id) * S.n * 2 : 0, at = bqS(id) === S.trump;
+        let x;
+        if (!m) x = -v - (at ? 5 : 0) - b * 0.4;
+        else if (ami) x = (der ? v : v * 0.3) - (at ? 5 : 0);
+        else if (bqBat(S, id, m.id)) x = T + (der ? v + b : -v * 0.3 - b * 0.1) - (at ? 4 + v * 0.5 : 0);
+        else x = -T * 0.2 - v - b;
+        x += rnd() * 3;
+        if (x > bv) { bv = x; best = id; }
+    }
+    return best;
+}
+function bqValeur(S, p) {
+    const F = bqFin(S), c = bqCamp(S, p), autres = F.camps.filter((_, k) => k !== c), marge = F.camps[c] - Math.max(...autres);
+    if (bqPoints()) return F.camps[c] - autres.reduce((a, b) => a + b, 0) / autres.length + marge * 0.2;
+    return S.jet[p] + F.enjeu[p] + marge * 0.1;
+}
+function bqAi(p, S = BQ.S, essais = (TEST && TEST.bqEssais) || 160) {
+    const L = bqLegal(S, p);
+    if (L.length === 1) return L[0];
+    if (TEST && TEST.bqBase && TEST.bqBase[p]) return bqVite(S, p);
+    if (TEST && TEST.bqHasard && TEST.bqHasard[p]) return L[Math.floor(Math.random() * L.length)];
+    const tot = L.map(() => 0);
+    for (let k = 0; k < essais; k++) {
+        const W = bqMonde(S, p);
+        L.forEach((id, i) => {
+            const X = bqClone(W);
+            bqJoue(X, p, id);
+            while (!X.over) bqJoue(X, X.turn, bqVite(X, X.turn));
+            tot[i] += bqValeur(X, p);
+        });
+    }
+    return L[tot.indexOf(Math.max(...tot))];
+}
+// --- Affichage ---
+const bqSym = s => `<span class="${RED[s] ? 'r' : ''}">${SYM[s]}</span>`;
+const bqCourt = id => `<span class="${RED[bqS(id)] ? 'r' : ''}">${bqR(id)}${SYM[bqS(id)]}</span>`;
+function bqCardEl(id, cls = '') {
+    const d = document.createElement('div');
+    if (!id) { d.className = 'card back ' + cls; return d; }
+    const s = bqS(id);
+    d.className = `card ${RED[s] ? 'red' : ''} ${BQ.S && s === BQ.S.trump ? 'bqat' : ''} ${cls}`;
+    d.dataset.id = id;
+    d.innerHTML = `<div class="rk">${bqR(id)}<span>${SUI(s)}</span></div><div class="mid">${SUI(s)}</div>` + (BQ.S && BQ.S.paye && bqBr(id) ? `<span class="bqj" title="Brusquembille : ${bqBr(id)} jeton${bqBr(id) > 1 ? 's' : ''}">◉${bqBr(id)}</span>` : '');
+    return d;
+}
+const bqHumain = p => p === 0 && !(TEST && TEST.bqBots);
+const bqPeut = () => BQ.active && BQ.S && !BQ.S.over && !BQ.occupe && bqHumain(BQ.S.turn);
+const bqTrie = H => H.slice().sort((a, b) => (bqS(a) === BQ.S.trump) - (bqS(b) === BQ.S.trump) || SUITS.indexOf(bqS(a)) - SUITS.indexOf(bqS(b)) || bqF(b) - bqF(a));
+const bqScore = p => (bqPoints() ? BQ.J[p] : BQ.J[p] + (BQ.S && !BQ.S.fini ? BQ.S.jet[p] : 0));
+const bqUnite = () => (bqPoints() ? 'points' : 'jetons');
+const bqSigne = v => (v > 0 ? '+' + v : v < 0 ? '−' + -v : '0');
+const bqEquipe = c => (c === 0 ? `${bqName(0)} et ${bqName(2)}` : `${bqName(1)} et ${bqName(3)}`);
+
+function bqSlot(p) {
+    const S = BQ.S, vivant = S.trick.length, T = vivant ? S.trick : S.last ? S.last.trick : [], x = T.find(y => y.p === p), d = document.createElement('div');
+    d.className = 'bqslot' + (vivant ? (bqMaitre(S).p === p ? ' maitre' : '') : S.last ? ' fini' + (S.last.w === p ? ' win' : '') : '');
+    d.appendChild(x ? bqCardEl(x.id) : Object.assign(document.createElement('div'), { className: 'bqvide' }));
+    const v = !vivant && S.last ? S.last.pay[p] : 0;
+    if (v) d.insertAdjacentHTML('beforeend', `<span class="bqpay${v < 0 ? ' moins' : ''}">${bqSigne(v)}</span>`);
+    return d;
+}
+function bqRender() {
+    const S = BQ.S;
+    if (!BQ.active || !S) return;
+    const pts = bqPoints();
+    $('bq-stats').innerHTML = `<span class="chip${!S.over && S.turn === 0 ? ' tchip' : ''}">${pts ? (BQ.eq ? 'Vous ' : '') : ''}<b>${bqTot(bqScore(0))}</b> ${bqUnite()}</span><span class="chip">donne ${BQ.donne}${pts ? ` · en ${bqBut()}` : '/' + BQ.total}</span>`;
+    const left = RANKS.filter(r => bqDeck(S.n).includes(r + S.trump) && !S.vues.includes(r + S.trump)).length;
+    $('bq-info').innerHTML = `<span>Atout <b>${bqSym(S.trump)}</b> ${SUIT_NAME[S.trump]}</span><span>${left} encore en jeu</span>${infoBtn('bq-i')}`;
+    const O = $('bq-opps');
+    O.innerHTML = '';
+    for (let p = 1; p < S.n; p++) {
+        const ami = S.eq && p === 2, col = document.createElement('div'), vis = ami && BQ.O.montre;
+        col.className = 'bqo';
+        col.innerHTML = `<div class="bqb${!S.over && S.turn === p ? ' turn' : ''}${ami ? ' ami' : ''}"><b class="n">${bqName(p)}</b>${S.dealer === p ? (S.n === 5 ? '<b>D</b> · ' : 'donne · ') : ''}${S.pts[p]} pt${S.pts[p] > 1 ? 's' : ''}<br>` +
+            `${bqTot(bqScore(p))} ${bqUnite()}<div class="bqh">${vis ? bqTrie(S.hands[p]).map(id => `<span class="${RED[bqS(id)] ? 'r' : ''}${bqS(id) === S.trump ? ' at' : ''}">${bqR(id)}${SYM[bqS(id)]}</span>`).join('') : '<i></i>'.repeat(S.hands[p].length)}</div></div>`;
+        col.appendChild(bqSlot(p));
+        O.appendChild(col);
+    }
+    const T = $('bq-talon');
+    T.innerHTML = '';
+    if (S.up) T.appendChild(bqCardEl(S.up)); else T.innerHTML = '<div class="fin">talon<br>fini</div>';
+    if (S.talon.length) { T.appendChild(bqCardEl(null)); T.insertAdjacentHTML('beforeend', `<div class="cnt">${bqReste(S)}</div>`); }
+    $('bq-moi').innerHTML = ''; $('bq-moi').appendChild(bqSlot(0));
+    const A = $('bq-acts'), can = bqPeut();
+    A.innerHTML = '';
+    const b = (t, d, cls = '') => A.insertAdjacentHTML('beforeend', `<button class="act ${cls}" data-bq="${d}">${t}</button>`);
+    if (can && BQ.sel) b(`Jouer ${bqArt(BQ.sel)}`, 'joue', 'go');
+    else if (can && bqPeutEchanger(S, 0)) b(`Échanger mon 7 contre ${bqArt(S.up)}`, 'echange');
+    $('bq-hint').disabled = !can;
+    const me = $('bq-me');
+    me.className = 'pname t0' + (!S.over && S.turn === 0 ? ' turn' : '');
+    me.innerHTML = `${bqName(0)}${S.dealer === 0 ? ' · donneur' : ''} · ${S.plis[0]} pli${S.plis[0] > 1 ? 's' : ''} · <b>${S.pts[0]}</b> points${S.eq ? ` (à deux ${S.pts[0] + S.pts[2]})` : ''}`;
+    const H = $('bq-hand'), L = can ? bqLegal(S, 0) : S.hands[0];
+    H.innerHTML = '';
+    bqTrie(S.hands[0]).forEach(id => H.appendChild(bqCardEl(id, (BQ.sel === id ? 'sel' : '') + (L.includes(id) ? '' : ' dim'))));
+}
+function bqMsg(h, err = false) { const m = $('bq-msg'); m.innerHTML = `<div>${h}</div>`; m.className = err ? 'err' : ''; if (m.firstChild.offsetHeight > m.clientHeight) m.classList.add('petit'); }
+
+// ce qui vient de se passer, en une ou deux phrases
+function bqDire(r) {
+    const S = BQ.S, q = p => (p === 0 ? 'Tu' : bqName(p));
+    if (r.w === undefined) return `${q(r.p)} joue${r.p ? '' : 's'} ${bqArt(r.id)}${bqS(r.id) === S.trump ? ' (atout)' : ''}.`;
+    const c = S.last.trick.find(x => x.p === r.w).id;
+    let m = `<b>${q(r.w)} prend${r.w ? '' : 's'} le pli</b> avec ${bqArt(c)} : ${r.pts} point${r.pts > 1 ? 's' : ''}.`;
+    if (S.paye) {
+        const g = S.last.trick.filter(x => bqBr(x.id) && x.p === r.w), l = S.last.trick.filter(x => bqBr(x.id) && x.p !== r.w), j = v => `${v} jeton${v > 1 ? 's' : ''}`;
+        if (g.length) m += ` Chacun ${r.w ? 'lui' : 'te'} paie ${j(bqBr(g[0].id))}.`;
+        if (l.length > 1) m += ' À payer à chacun : ' + l.map(x => `${x.p ? bqName(x.p) : 'toi'} ${bqBr(x.id)} (${bqR(x.id) === 'A' ? 'as' : 'dix'})`).join(', ') + '.';
+        else l.forEach(x => { m += ` ${q(x.p)} perd${x.p ? '' : 's'} ${bqArt(x.id)} : ${j(bqBr(x.id))} à chacun.`; });
+    }
+    if (r.upTo !== undefined) m += ` <small>Talon fini : ${r.upTo ? bqName(r.upTo) + ' ramasse' : 'tu ramasses'} ${bqArt(r.upId)}.</small>`;
+    return m;
+}
+function bqATon() {
+    const S = BQ.S;
+    if (!S.trick.length) return 'À toi d\'entamer.' + (bqPeutEchanger(S, 0) ? ' Tu peux échanger ton 7 d\'atout.' : '');
+    const m = bqMaitre(S);
+    return `À toi : ${bqArt(m.id)} ${S.eq && m.p === 2 ? '(ton partenaire) ' : ''}est maître.`;
+}
+function bqApres(r, avant = '') {
+    BQ.sel = null;
+    const S = BQ.S, m = avant + bqDire(r);
+    bqSave(); bqRender();
+    if (r.fin) { bqMsg(m); BQ.occupe = true; const g = BQ.gen; setTimeout(() => { if (!HALTED && g === BQ.gen) { BQ.occupe = false; bqTermine(); } }, ms(1700)); return; }
+    if (bqHumain(S.turn)) { bqMsg(m + '<br><b>' + bqATon() + '</b>'); return; }
+    bqMsg(m);
+    bqTourOrdi(r.w !== undefined);
+}
+const bqVit = () => ({ 'très lente': 1800, lente: 1100, normale: 750, rapide: 300 })[OPT.speed] || 750;
+async function bqTourOrdi(pause) {
+    const g = BQ.gen, S = BQ.S, p = S.turn, vit = () => HALTED || !BQ.active || g !== BQ.gen;
+    BQ.occupe = true; bqRender();
+    await sleep(pause ? bqVit() * 2.2 : bqVit());
+    if (vit()) return;
+    let avant = '';
+    if (bqPeutEchanger(S, p)) {
+        const e = bqEchange(S, p); avant = `${bqName(p)} échange son 7 d'atout contre ${bqArt(e.pris)}. `;
+        hook('onBqEchange', p, e, BQ); bqSave(); bqRender(); bqMsg(avant); await sleep(bqVit() * 1.6); if (vit()) return;
+    }
+    const r = bqJoue(S, p, bqAi(p));
+    BQ.occupe = false;
+    if (!r) { BQ.errs.push('coup refusé'); return; }
+    bqApres(r, avant);
+}
+
+// --- Fin de la donne, de la partie ---
+function bqTermine() {
+    const S = BQ.S;
+    if (!S.fini) {
+        const F = bqFin(S), pts = bqPoints();
+        S.fin = F;
+        for (let p = 0; p < S.n; p++) BQ.J[p] += pts ? F.camps[bqCamp(S, p)] : S.jet[p] + F.enjeu[p];
+        S.fini = true;
+        BQ.history.push({ d: BQ.donne, pts: S.pts.slice(), jet: S.jet.slice(), enjeu: F.enjeu.slice(), g: F.g, J: BQ.J.slice() });
+        const mx = Math.max(...BQ.J), tete = BQ.J.map((x, p) => (x === mx ? p : -1)).filter(p => p >= 0), camps = new Set(tete.map(p => bqCamp(S, p)));
+        BQ.over = pts ? mx >= bqBut() && camps.size === 1 : BQ.donne >= BQ.total;           // aux points, égalité au-dessus du but : une donne de plus
+        BQ.winners = BQ.over ? tete : [];
+        if (!(TEST && TEST.bqBots)) bqStat(s => { s.manches++; if (F.g.includes(bqCamp(S, 0)) && F.g.length === 1) s.gagnees++; if (BQ.over) { s.parties++; if (tete.includes(0) && camps.size === 1) s.partiesGagnees++; } });
+        bqSave(); bqRender();
+    }
+    hook('onBqDonne', S, BQ);
+    if (TEST && TEST.bqBots) { setTimeout(() => { if (!(TEST.stop && TEST.stop())) (BQ.over ? bqPartie() : bqDonne()); }, 0); return; }
+    bqResultat();
+}
+function bqResultat() {
+    const S = BQ.S, F = S.fin, pts = bqPoints(), moi = F.g.includes(bqCamp(S, 0)), seul = F.g.length === 1;
+    const nom = c => (S.eq ? (c === 0 ? 'Vous' : bqEquipe(1)) : c === 0 ? 'Toi' : bqName(c));
+    const tete = !seul ? 'Égalité : l\'enjeu est partagé' : moi ? (S.eq ? 'Vous gagnez la donne !' : 'Tu gagnes la donne !') : `${nom(F.g[0])} ${S.eq ? 'gagnent' : 'gagne'} la donne`;
+    const lg = Array.from({ length: S.n }, (_, p) => p), W = p => F.g.includes(bqCamp(S, p));
+    const tab = `<table class="sheet"><tr><th></th><th>Points</th>${S.paye ? '<th>As et 10</th>' : ''}${pts ? '' : '<th>Enjeu</th>'}<th>Total</th></tr>` +
+        lg.map(p => `<tr><td style="text-align:left">${W(p) ? '🏆 ' : ''}${bqName(p)}</td><td><b>${S.pts[p]}</b></td>${S.paye ? `<td>${bqSigne(S.jet[p])}</td>` : ''}${pts ? '' : `<td>${bqSigne(Math.round(F.enjeu[p] * 10) / 10)}</td>`}<td><b>${bqTot(BQ.J[p])}</b></td></tr>`).join('') + '</table>';
+    const eq = S.eq ? `<p>Par équipe : vous <b>${F.camps[0]}</b>, eux <b>${F.camps[1]}</b>.</p>` : '';
+    let suite, btns;
+    if (BQ.over) {
+        const w = BQ.winners, m = w.includes(0), plusieurs = new Set(w.map(p => bqCamp(S, p))).size > 1;
+        suite = `<div class="winner">${plusieurs ? `Partie nulle entre ${w.map(bqName).join(' et ')}.` : m ? (S.eq ? 'Vous gagnez la partie !' : 'Tu gagnes la partie !') : S.eq ? `${bqEquipe(1)} gagnent la partie.` : `${bqName(w[0])} gagne la partie.`}</div>`;
+        btns = [{ label: 'Nouvelle partie', value: 'new' }];
+    } else {
+        suite = `<div class="next">${pts ? `Partie en ${bqBut()} points.` : `Donne ${BQ.donne} sur ${BQ.total}.`}</div>`;
+        btns = [{ label: 'Donne suivante', value: 'next' }];
+    }
+    btns.push({ label: 'Voir les plis', sec: true, action: bqPlis }, { label: '🏠 Écran de départ', value: 'home', sec: true });
+    const g = BQ.gen;
+    modal(`<div class="endgame"><div class="trophy">${moi && seul ? '🏆' : seul ? '🃏' : '🤝'}</div><h3>${tete}</h3>${tab}${eq}
+        <p style="font-size:12px;color:#777;margin:6px 0 0">Il y a 120 points dans le jeu : le plus de points gagne${pts ? ' la donne' : ` l'enjeu (${BQ_MISE} jetons chacun)`}.</p>${suite}</div>`, btns, 2).then(v => {
+        if (g !== BQ.gen) return;
+        if (v === 'next') bqDonne(); else if (v === 'new') bqPartie(); else { bqSave(); location.reload(); }
+    });
+}
+const bqTot = v => String(Math.round(v * 10) / 10).replace('.', ',').replace('-', '−');
+function bqPlis() {
+    const S = BQ.S;
+    modal('<h3>Les plis de la donne</h3>' + (S.log.length ? S.log.map((t, i) => `<div class="bqpli"><b>${i + 1}.</b> ${t.trick.map(x => `${x.p === t.w ? '<b>' : ''}${bqName(x.p)} ${bqCourt(x.id)}${x.p === t.w ? '</b>' : ''}`).join(', ')} <small>→ ${bqName(t.w)}, ${t.pts} pt${t.pts > 1 ? 's' : ''}</small></div>`).join('') : '<p>Aucun pli pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 3);
+}
+function bqInfo() {
+    const S = BQ.S, D = bqDeck(S.n), vues = new Set(S.vues), mine = new Set(S.hands[0]), L = S.last;
+    const rang = s => infoRow(bqSym(s), infoSuit(bqOrdre().slice().reverse().filter(r => D.includes(r + s)).map(r => ({ id: r + s, r })), vues, mine, x => x.r), s === S.trump ? 'atout' : '');
+    infoPage('Brusquembille', [
+        { h: 'Les cartes', html: [S.trump].concat(SUITS.filter(s => s !== S.trump)).map(rang).join('') + INFO_LEG },
+        { h: 'Les points', html: `<p>As 11, 10 = 10, Roi 4, Dame 3, Valet 2 : 120 en tout.${S.paye ? '<br>Pli gagné avec un as : chacun te paie 2 jetons ; avec un 10 : 1 jeton. Un as ou un 10 perdu : c\'est toi qui paies.' : ''}</p>` },
+        L && { h: 'Le dernier pli', html: infoTrick(L.trick.map(x => ({ who: bqName(x.p), h: bqCourt(x.id), w: x.p === L.w })), `${bqName(L.w)} : ${L.pts} points.`) },
+        { h: 'Le talon', html: `<p>${S.up ? `Encore ${bqReste(S)} carte${bqReste(S) > 1 ? 's' : ''} ; ${bqArt(S.up)} partira en dernier.` : 'Il est fini : on joue les dernières cartes en main.'}</p>` },
+    ]);
+}
+
+// --- Le joueur ---
+function bqTouche(id) {
+    const S = BQ.S;
+    if (!bqPeut() || !S.hands[0].includes(id)) return;
+    if (!bqLegal(S, 0).includes(id)) { bqMsg(`❌ Le talon est fini : il faut fournir, et tu as du ${SUIT_NAME[bqS(S.trick[0].id)]}.`, true); return; }
+    if (BQ.sel === id) { BQ.sel = null; bqRender(); bqMsg('<b>' + bqATon() + '</b>'); return; }
+    BQ.sel = id; bqRender();
+    if (!S.trick.length) { bqMsg(`Tu entames avec ${bqArt(id)} ?`); return; }
+    const m = bqMaitre(S), T = S.trick.reduce((t, x) => t + bqPt(x.id), bqPt(id)), der = S.trick.length === S.n - 1, prend = bqBat(S, id, m.id);
+    bqMsg(`${ucf(bqArt(id))} ${prend ? (der ? 'prend le pli' : 'passe devant') : (der ? 'laisse le pli' : 'reste derrière')} ${prend ? '' : `à ${bqName(m.p)} `}: ${T} point${T > 1 ? 's' : ''}${der ? '' : ' pour l\'instant'}.` +
+        (S.paye && bqBr(id) && !prend ? ` <b>Tu paierais ${bqBr(id)} jeton${bqBr(id) > 1 ? 's' : ''} à chacun.</b>` : ''));
+}
+function bqJouer() { if (!bqPeut() || !BQ.sel) return; const r = bqJoue(BQ.S, 0, BQ.sel); if (r) bqApres(r); }
+function bqIndice() {
+    if (!bqPeut()) return;
+    const S = BQ.S;
+    if (bqPeutEchanger(S, 0)) { BQ.sel = null; bqRender(); bqMsg(`💡 Échange d'abord ton 7 d'atout contre ${bqArt(S.up)}.`); return; }
+    const id = bqAi(0), m = S.trick.length ? bqMaitre(S) : null, T = S.trick.reduce((t, x) => t + bqPt(x.id), 0);
+    BQ.sel = id; bqRender();
+    const pq = !m ? (bqPt(id) ? 'tu as de bonnes chances de faire le pli' : 'une petite carte ne donne rien à prendre') : bqBat(S, id, m.id) ? (T + bqPt(id) >= 10 ? 'le pli vaut la peine' : 'tu gardes la main sans dépenser beaucoup')
+        : S.eq && m.p === 2 ? 'ton partenaire est maître' : T < 10 ? 'ce pli ne vaut pas une bonne carte' : 'autant perdre le moins possible';
+    bqMsg(`💡 Joue ${bqArt(id)} : ${pq}.`);
+}
+
+// --- Démarrage, enregistrement ---
+function bqDonne() {
+    BQ.gen++; BQ.donne++; BQ.sel = null; BQ.occupe = false;
+    if (BQ.donne > 1) BQ.dealer = bqNext(BQ.dealer);
+    const seed = TEST && TEST.seed !== undefined ? TEST.seed * 1000 + (BQ.k = (BQ.k || 0) + 1) : undefined;
+    BQ.S = bqNouvelle(BQ.n, BQ.eq, BQ.dealer, seed === undefined ? Math.random : solRng(seed));
+    bqSave(); bqRender();
+    const m = `Donne ${BQ.donne} : ${BQ.dealer ? bqName(BQ.dealer) + ' donne' : 'tu donnes'}. ${ucf(bqArt(BQ.S.up))} est retourné${bqR(BQ.S.up) === 'D' ? 'e' : ''} : atout ${SUIT_NAME[BQ.S.trump]}.`;
+    if (bqHumain(BQ.S.turn)) bqMsg(m + '<br><b>' + bqATon() + '</b>'); else { bqMsg(m); bqTourOrdi(true); }
+}
+function bqPartie() {
+    BQ.gen++; const g = BQ.gen;
+    tirageAuSort(Object.assign(tirFr(['7', '8', '9', '10', 'V', 'D', 'R', 'A']), {
+        jeu: 'brusquembille', n: BQ.n, nom: bqName, suivant: p => bqNext(p), regle: 'donne', defaut: () => 0,
+        intro: 'Chacun tire une carte : la plus forte donne (ici l\'ordre ordinaire : As, Roi, Dame, Valet, 10…). Son voisin de droite entame.',
+    }), d => {
+        if (g !== BQ.gen) return;
+        BQ.total = bqPoints() ? 0 : bqBut() * BQ.n;
+        Object.assign(BQ, { dealer: d, donne: 0, history: [], over: false, winners: [], J: Array(BQ.n).fill(bqPoints() ? 0 : BQ_MISE * (BQ.total + 1)) });
+        bqDonne();
+    });
+}
+function bqStart(o) {
+    BQ.active = true; BQ.gen++; BQ.occupe = false; BQ.sel = null;
+    $('brusquembille').hidden = false;
+    const s = o.resume ? loadJSON('brusquembille_game', null) : null;
+    if (s && s.S) {
+        Object.assign(BQ, s);
+        bqRender();
+        if (BQ.S.over) { bqTermine(); return; }
+        if (bqHumain(BQ.S.turn)) bqMsg('Partie reprise.<br><b>' + bqATon() + '</b>'); else { bqMsg('Partie reprise.'); bqTourOrdi(false); }
+        return;
+    }
+    BQ.eq = o.n === 'eq'; BQ.n = BQ.eq ? 4 : [2, 3, 4, 5].includes(+o.n) ? +o.n : 3; BQ.S = null;
+    BQ.O = bqReg(o);
+    bqPartie();
+}
+const bqReg = o => ({ dix: o.dix === '1718' ? '1718' : 'fort', sept: o.sept === true, fournir: o.fournir === true, montre: o.montre !== false, mode: ['j1', 'j2', 'j3', 'p300', 'p500'].includes(o.mode) ? o.mode : 'j2' });
+function bqSave() {
+    if (TEST && !TEST.bqSave) return;
+    const { S, n, eq, O, J, dealer, donne, total, history, over, winners } = BQ;
+    saveJSON('brusquembille_game', { S, n, eq, O, J, dealer, donne, total, history, over, winners });
+}
+const bqStats = () => Object.assign({ manches: 0, gagnees: 0, parties: 0, partiesGagnees: 0 }, loadJSON('brusquembille_stats', {}));
+function bqStat(f) { const s = bqStats(); f(s); if (!TEST || TEST.bqSave) saveJSON('brusquembille_stats', s); }
+
+async function bqMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>${bqPoints() ? 'Points' : 'Jetons'} de chaque donne</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>On repart à zéro</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const lg = Array.from({ length: BQ.n }, (_, p) => p);
+        modal('<h3>Feuille de marque</h3>' + (BQ.history.length ? `<table class="sheet"><tr><th>#</th>${lg.map(p => `<th>${bqName(p)}</th>`).join('')}</tr>` +
+            BQ.history.map(h => `<tr><td>${h.d}</td>${lg.map(p => `<td>${h.g.includes(BQ.eq ? p % 2 : p) ? '🏆 ' : ''}${h.pts[p]}<br><small>${bqTot(h.J[p])}</small></td>`).join('')}</tr>`).join('') + `</table><p style="font-size:12px;color:#666">En grand les points de la donne, en petit le total (${bqUnite()}).</p>` : '<p>Aucune donne terminée pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = bqStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques de la Brusquembille</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr><tr><td>Donnes</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie ?')) bqPartie(); }
+    else if (v === 'home') { bqSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function bqRulesHTML() {
+    const n = BQ.n, eq = BQ.eq, O = BQ.O, pts = bqPoints(), paye = n > 2 && !eq && !pts, fort = O.dix !== '1718';
+    return `<h3>Règles : Brusquembille</h3>${originHTML('brusquembille')}
+    <h4>En bref</h4><p>${eq ? 'Quatre joueurs en deux équipes : toi et Nord (en face) contre Ouest et Est.' : n === 2 ? 'Toi contre l\'ordinateur.' : `${n} joueurs, chacun pour soi.`} On a toujours 3 cartes en main, et on pioche après chaque pli. Il y a <b>120 points</b> dans le jeu : le plus de points gagne la donne.</p>
+    <h4>Les cartes</h4><ul><li>${n % 2 ? '30 cartes : un jeu de 32, sans le 7 de carreau ni le 7 de trèfle.' : '32 cartes.'} De la plus forte à la plus faible : <b>${bqOrdre().slice().reverse().map(r => BQ_NOMS[r] || r).join(', ')}</b>.${fort ? '' : ' C\'est l\'ordre de 1718 : le 10 est faible, mais il vaut toujours 10 points.'}</li>
+        <li>Points : As 11, 10 = 10, Roi 4, Dame 3, Valet 2, les autres 0.</li></ul>
+    <h4>Le jeu</h4><ul><li>3 cartes chacun ; la suivante est retournée sous le talon : sa couleur est l'<b>atout</b>. On la pioche en dernier.</li>
+        <li>On tourne vers la droite ; le voisin de droite du donneur entame. <b>On joue la carte qu'on veut</b> : pas besoin de fournir ni de couper${O.fournir ? ', <b>sauf quand le talon est fini</b> (option choisie) : il faut alors fournir la couleur demandée si on peut' : ''}.</li>
+        <li>Le plus fort atout prend le pli ; sans atout, la plus forte carte de la couleur entamée. Le gagnant pioche le premier, les autres ensuite, et il entame.</li>
+        ${O.sept ? `<li>Option choisie, l'<b>échange</b> : à ton tour, tant qu'il reste des cartes au talon, le 7 d'atout s'échange contre la carte retournée.${n % 2 ? ' (Si l\'atout est carreau ou trèfle, il n\'y a pas de 7.)' : ''}</li>` : ''}
+        ${eq ? (O.montre ? '<li>Les partenaires <b>se montrent leur jeu</b>, comme en 1718 où ils s\'asseyaient côte à côte : tu vois les cartes de Nord, et il voit les tiennes. Ouest et Est font pareil, sans que tu le voies.</li>' : '<li>Option choisie : les partenaires ne se montrent pas leur jeu.</li>') : ''}</ul>
+    ${paye ? `<h4>Les brusquembilles</h4><p>Ce sont les <b>as</b> et les <b>dix</b> (marqués ◉ sur les cartes). Elles se paient tout de suite :</p>
+    <ul><li>tu fais le pli <b>avec</b> ton as : chacun te donne <b>2 jetons</b> ; avec ton 10 : <b>1 jeton</b> ;</li><li>tu joues un as ou un 10 et <b>un autre prend le pli</b> : c'est toi qui donnes 2 jetons (ou 1) à chacun.</li></ul>` : ''}
+    <h4>La partie</h4><ul>${pts ? `<li>Partie aux points : on ajoute les points de chaque donne${eq ? ' (ceux de l\'équipe)' : ''}, jusqu'à <b>${bqBut()}</b>. Égalité en tête : une donne de plus.${n > 2 && !eq ? ' Les as et les dix ne se paient pas.' : ''}</li>`
+        : `<li>Chacun met une fiche de <b>${BQ_MISE} jetons</b> à chaque donne. Le plus de points ramasse l'enjeu ; à égalité, on partage.</li><li><b>${bqBut()} tour${bqBut() > 1 ? 's' : ''}</b> : chacun donne ${bqBut()} fois, soit ${bqBut() * n} donnes. On part avec ${BQ_MISE * (bqBut() * n + 1)} jetons (et on peut finir avec des dettes, en négatif) ; à la fin, le plus riche gagne.</li>`}</ul>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte : le message dit ce qu'elle ferait. « Jouer » la pose ; touche-la encore pour la remettre. La carte maîtresse est entourée.</li><li>ℹ️ montre les cartes déjà tombées et ce qui reste ; 💡 propose un coup. L'ordinateur ne regarde pas ton jeu.</li></ul>`;
+}
+$('bq-hand').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) bqTouche(c.dataset.id); });
+$('bq-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-bq]');
+    if (!b) return;
+    if (b.dataset.bq === 'joue') bqJouer();
+    else if (bqPeut()) { const x = bqEchange(BQ.S, 0); if (x) { hook('onBqEchange', 0, x, BQ); bqSave(); bqRender(); bqMsg(`Tu prends ${bqArt(x.pris)} contre ton 7.<br><b>${bqATon()}</b>`); } }
+});
+$('bq-info').addEventListener('click', () => { if (BQ.S) bqInfo(); });
+$('bq-hint').addEventListener('click', bqIndice);
+$('bq-rules').addEventListener('click', () => showHelp(bqRulesHTML()));
+$('bq-menu').addEventListener('click', bqMenu);
+document.addEventListener('visibilitychange', () => { if (BQ.active && BQ.S && !TIRAGE_EN_COURS) bqSave(); });
+// La Brusquembille : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, la reprendre, la tester
+declareJeu({
+    id: 'brusquembille',
+    pays: 'France',
+    nom: 'Brusquembille',
+    famille: 'plis',
+    sous: '2 à 5, ou en équipes',
+    desc: 'L\'ancêtre français de la Brisca et de la Briscola : 3 cartes en main, une couleur d\'atout, et on joue ce qu\'on veut. Les as et les dix sont les « brusquembilles » : bien jouées, elles rapportent des jetons ; perdues, elles en coûtent.',
+    origine: `Vieux jeu français. Ses règles paraissent à Paris en 1718, dans l'« Académie universelle des jeux », et l'Encyclopédie de Diderot et d'Alembert lui consacre un article. La Brisca espagnole et la Briscola italienne lui ressemblent beaucoup. On raconte que son nom vient d'un comédien de l'Hôtel de Bourgogne, Deslauriers, surnommé « Bruscambille ». Règles de 1718 d'après le Salon des jeux (salondesjeux.fr), recoupées avec l'Encyclopédie, le Dictionnaire de Trévoux (1771) et Wikipédia.`,
+    actif: () => BQ.active,
+    enregistrer: () => { if (BQ.S) bqSave(); },
+    partie: () => { const s = loadJSON('brusquembille_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre la Brusquembille · donne ${s.donne}${s.total ? ' sur ' + s.total : ''}`,
+    enregistree: s => `Brusquembille enregistrée : donne ${s.donne}${s.total ? ' sur ' + s.total : ''}.`,
+    reprendre: () => bqStart({ resume: true }),
+    ordis: o => (o.bqN === 'eq' ? 3 : o.bqN - 1),
+    places: o => (o.bqN === 4 || o.bqN === 'eq' ? PLACES : null),
+    reglages: [{
+        lignes: [
+            { titre: 'Joueurs', cle: 'bqN', choix: [[2, 'À 2'], [3, 'À 3'], [4, 'À 4'], ['eq', '2 contre 2'], [5, 'À 5']], defaut: 3 },
+            { titre: 'Les partenaires se montrent leur jeu', cle: 'bqMontre', choix: [[true, 'Oui, comme en 1718'], [false, 'Non']], defaut: true, visible: o => o.bqN === 'eq' },
+            { titre: 'La partie', cle: 'bqMode', choix: [['j1', '1 tour'], ['j2', '2 tours'], ['j3', '3 tours'], ['p300', '300 points'], ['p500', '500 points']], defaut: 'j2' },
+            { titre: 'La force du 10', cle: 'bqDix', choix: [['fort', 'Juste sous l\'as'], ['1718', 'Sous le Valet (1718)']], defaut: 'fort' },
+            { titre: 'Échanger le 7 d\'atout contre la retournée', cle: 'bqSept', choix: [[false, 'Non'], [true, 'Oui']], defaut: false },
+            { titre: 'Quand le talon est fini', cle: 'bqFournir', choix: [[false, 'On joue ce qu\'on veut'], [true, 'Il faut fournir']], defaut: false },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => (o.bqMode[0] === 'j' ? `Un tour : chacun donne une fois. À chaque donne, 20 jetons chacun pour le gagnant.${o.bqN === 2 || o.bqN === 'eq' ? '' : ' Un as qui fait le pli rapporte 2 jetons de chacun, un 10 en rapporte 1 ; perdus, ils se paient.'}`
+            : 'On ajoute les points de chaque donne ; les as et les dix ne se paient pas.') + resultatsHTML(bqStats()),
+    }],
+    lancer: o => bqStart({ n: o.bqN, montre: o.bqMontre, mode: o.bqMode, dix: o.bqDix, sept: o.bqSept, fournir: o.bqFournir }),
+    regles: o => avecTemp(BQ, { n: o.bqN === 'eq' ? 4 : o.bqN, eq: o.bqN === 'eq', O: bqReg({ montre: o.bqMontre, mode: o.bqMode, dix: o.bqDix, sept: o.bqSept, fournir: o.bqFournir }) }, bqRulesHTML),
+    test: T => bqStart(T),
 });
 // =====================================================================
 // BRISCA (Espagne) : 40 cartes espagnoles, toi contre l'ordinateur, 3 cartes en main, une couleur d'atout
