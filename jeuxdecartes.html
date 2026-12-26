@@ -1033,6 +1033,56 @@
     .kvmini { display: inline-block; background: #fff; color: #222; border: 1px solid #bbb; border-radius: 4px; padding: 0 3px; margin: 0 1px; font-weight: 800; font-size: 12.5px; line-height: 1.4; white-space: nowrap; }
     .kvmini.red { color: #c62828; } .kvmini .su { width: .85em; height: .85em; }
     #kv-choix button .su { width: 22px; height: 22px; } #kv-choix button.red { color: #d32f2f; } #kv-choix button.seul { grid-column: 1 / 3; }
+    /* ===================== BALOOT ===================== */
+    #baloot { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
+    #baloot[hidden] { display: none; }
+    #bt-stats { height: 46px; overflow: hidden; align-content: center; }
+    #bt-stats .chip { font-size: 12px; padding: 2px 7px; }
+    #bt-top { display: flex; justify-content: center; padding: 4px 8px 0; flex-shrink: 0; height: 74px; box-sizing: border-box; }
+    #bt-top .ropp { max-width: 220px; flex: 0 1 220px; }
+    #baloot .ropp { font-size: 12px; line-height: 1.3; }
+    #bt-info { text-align: center; font-size: 13px; padding: 3px 8px 0; flex-shrink: 0; line-height: 1.35; height: 50px; box-sizing: border-box; overflow: hidden; }
+    #bt-info b.big { font-size: 16px; }
+    .bttag2 { display: inline-block; background: #ffd54f; color: #222; border-radius: 6px; padding: 0 5px; font-size: 11px; font-weight: 700; margin-top: 2px; }
+    .btbub { display: inline-block; background: #fff; color: #222; border-radius: 8px; padding: 1px 6px; font-size: 11.5px; margin-top: 2px; font-weight: 700; }
+    #bt-mid { flex: 1; min-height: 0; display: flex; align-items: center; gap: 6px; padding: 6px; }
+    #bt-mid .sqside { width: 84px; flex-shrink: 0; }
+    #bt-center { flex: 1; min-width: 0; max-height: 100%; display: flex; align-items: center; justify-content: center; }
+    #bt-trick { display: grid; grid-template-columns: auto auto auto; grid-template-areas: ". s2 ." "s1 . s3" ". s0 ."; justify-content: center; align-content: center; gap: 0 8px; }
+    #bt-trick .bts2 { grid-area: s2; } #bt-trick .bts1 { grid-area: s1; } #bt-trick .bts3 { grid-area: s3; } #bt-trick .bts0 { grid-area: s0; }
+    #bt-trick .bts1, #bt-trick .bts3 { margin: calc(var(--th) * -0.3) 0; }
+    /* le choix du contrat, au milieu de la table */
+    #bt-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 100%; max-width: 320px; }
+    #bt-choix button { border: none; border-radius: 10px; background: #fff; color: #222; padding: 4px 2px; min-height: 42px; font-size: 12.5px; font-weight: 700; line-height: 1.2; }
+    #bt-choix button small { display: block; font-size: 10.5px; font-weight: 500; color: #555; }
+    #bt-choix button .btsu, #bt-choix button .su { width: 18px; height: 18px; vertical-align: -4px; }
+    #bt-choix button.push { grid-column: 1 / 3; background: #ffd54f; min-height: 36px; }
+    .btwait { text-align: center; font-size: 14px; line-height: 1.5; }
+    #bt-msg { text-align: center; font-size: 13.5px; line-height: 1.3; padding: 4px 12px; height: 5.4em; overflow-y: auto; flex-shrink: 0; box-sizing: border-box; }
+    #bt-msg.err { color: #ffe082; }
+    #bt-acts { display: flex; justify-content: center; gap: 6px; padding: 2px 6px; flex-shrink: 0; height: 46px; align-items: center; }
+    #bt-acts .act { padding: 5px 10px; font-size: 13px; line-height: 1.15; min-height: 38px; flex: 0 1 auto; white-space: normal; }
+    #bt-acts .act small { display: block; font-size: 10.5px; font-weight: 400; opacity: .85; }
+    #bt-me { display: block; min-height: 19px; width: max-content; max-width: 96%; margin: 4px auto 0; text-align: center; }
+    #bt-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); flex-shrink: 0; min-height: calc(var(--ch) + 32px); }
+    #bt-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; }
+    #bt-hand .card.sel { transform: translateY(-16px); outline: 3px solid #ffd54f; outline-offset: -1px; }
+    #bt-hand .card.no { filter: brightness(0.62); }
+    .btres td, .btres th { text-align: center; } .btres td:first-child, .btres th:first-child { text-align: left; }
+    .btexp { font-size: 13px; }
+    #baloot .card.bttr, .mhrow .card.bttr { background-color: #fff3c0; }
+    .card .bttag { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: calc(var(--w, var(--cw)) * 0.19); line-height: 1.25; font-weight: 800; color: #4a3400; background: rgba(255,224,120,0.92); border-radius: 0 0 5px 5px; }
+    .btmini { display: inline-block; background: #fff; color: #222; border: 1px solid #bbb; border-radius: 4px; padding: 0 3px; margin: 0 1px; font-weight: 800; font-size: 12.5px; line-height: 1.4; white-space: nowrap; }
+    .btmini.red { color: #c62828; } .btmini .su { width: .85em; height: .85em; }
+    #bt-choix button .su { width: 22px; height: 22px; } #bt-choix button.red { color: #d32f2f; } #bt-choix button.seul { grid-column: 1 / 3; }
+    #bt-choix { grid-template-columns: repeat(6, 1fr); max-width: 260px; } #bt-choix button { grid-column: span 3; min-height: 38px; } #bt-choix button.tiers { grid-column: span 2; } #bt-choix button.push { grid-column: 1 / 7; min-height: 34px; } #bt-choix button.demi { grid-column: span 3; }
+    .btvue { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; } .btup { display: flex; align-items: center; gap: 8px; font-size: 12.500px; line-height: 1.250; text-align: left; } .btup .card { --cw: 40px; --ch: 58px; --w: 40px; width: 40px; height: 58px; flex-shrink: 0; }
+    .btniv { background: #b3261e; color: #fff; border-radius: 6px; padding: 0 6px; font-weight: 800; font-size: 12px; } #baloot .btbub { white-space: nowrap; } .btproj { margin: 4px 0; }
+    #bt-choix button.seul { grid-column: 1 / 7; } #bt-choix button .su { width: 17px !important; height: 17px !important; vertical-align: -3px !important; }
+    @media (max-height: 600px) { #baloot #bt-top { height: 62px; } #baloot #bt-info { height: 46px; } #baloot #bt-msg { height: 4.200em; } #baloot #bt-mid { padding: 0 6px; } #baloot #bt-mid .sqside { width: 72px; } .btvue { gap: 3px; } .btlong, #bt-choix button small { display: none !important; } #bt-choix { gap: 4px; } #bt-choix button { min-height: 31px; padding: 2px; } #bt-choix button.push { min-height: 29px; } .btup .card { --cw: 30px; --ch: 44px; --w: 30px; width: 30px; height: 44px; } }
+    @media (orientation: landscape) and (max-height: 520px) {
+        #baloot { display: grid; max-width: none; grid-template-columns: minmax(0, 1fr) 290px; grid-template-rows: auto 44px 46px 1fr 44px auto auto; } #baloot[hidden] { display: none; } #baloot > header { grid-column: 1 / 3; } #baloot #bt-mid { grid-column: 1; grid-row: 2 / 6; } #baloot #bt-top { grid-column: 2; grid-row: 2; height: 44px; padding: 2px 8px 0; } #bt-top .ropp br { display: none; } #baloot #bt-top .ropp { flex: 1; max-width: none; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; align-items: center; gap: 0 8px; } #baloot #bt-info { grid-column: 2; grid-row: 3; } #baloot #bt-msg { grid-column: 2; grid-row: 4; height: auto; min-height: 0; } #baloot #bt-acts { grid-column: 2; grid-row: 5; } #bt-me { grid-column: 1 / 3; grid-row: 6; margin-top: 0 !important; } #baloot #bt-hand { grid-column: 1 / 3; grid-row: 7; padding: 12px 6px 4px; min-height: 85px; box-sizing: border-box; } #baloot { --cw: 48px; --ch: 69px; --tw: 44px; --th: 63px; }
+    }
     /* ===================== TRESSETTE ===================== */
     #tressette { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #tressette[hidden] { display: none; }
@@ -3565,6 +3615,22 @@
     <span id="kv-me" class="pname t0"></span>
     <div id="kv-hand"></div>
 </div>
+<div id="baloot" hidden>
+    <header>
+        <button class="top-btn" id="bt-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Baloot</span>
+        <div id="bt-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="bt-hint" title="Indice">💡</button>
+        <button class="top-btn" id="bt-rules" title="Règles">?</button>
+    </header>
+    <div id="bt-top"></div>
+    <div id="bt-info"></div>
+    <div id="bt-mid"><div id="bt-left" class="sqside"></div><div id="bt-center"></div><div id="bt-right" class="sqside"></div></div>
+    <div id="bt-msg"></div>
+    <div id="bt-acts"></div>
+    <span id="bt-me" class="pname t0"></span>
+    <div id="bt-hand"></div>
+</div>
 <div id="tressette" hidden>
     <header>
         <button class="top-btn" id="ts-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
@@ -4101,7 +4167,6 @@
         <span class="title">Qui a volé la partition ?</span>
         <span style="flex:1"></span>
         <button class="top-btn vplarge" id="vp-carnet" title="Mon carnet d'enquête">📓 <span>Carnet</span></button>
-        <button class="top-btn vplarge" id="vp-hist" title="Toutes les hypothèses">💬 <span class="lg">Hypothèses</span><span class="pt">Liste</span></button>
         <button class="top-btn" id="vp-hint" title="Indice">💡</button>
         <button class="top-btn" id="vp-rules" title="Règles">?</button>
     </header>
@@ -4329,7 +4394,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.51';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.52';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -15635,6 +15700,643 @@ declareJeu({
     lancer: o => kvStart({ ecole: o.kvEcole, choix: o.kvChoix, donnes: o.kvDonnes }),
     regles: o => avecTemp(KV, { ecole: o.kvEcole, choix: o.kvChoix, donnes: o.kvDonnes }, kvRulesHTML),
     test: T => kvStart({ ecole: T.ecole, choix: T.choix, donnes: T.donnes }),
+});
+// =====================================================================
+// LE BALOOT (Arabie saoudite, البلوت) — règles de Pagat (pagat.com/jass/baloot.html), recoupées avec Jawaker, ElBlot et des sites saoudiens.
+// 4 joueurs en équipes (toi et l'Ordi 2 en face), 32 cartes, vers la droite. 5 cartes chacun, une carte retournée, on parle, puis 3 cartes de plus.
+// « Hokum » : la couleur choisie est l'atout (Valet 20, 9 14) ; « Sun » : sans atout. « Ashkal » : un Sun où la carte retournée va au partenaire.
+// Les points des plis deviennent des points de partie : 16 par donne en Hokum, 26 en Sun. Les « projets » s'ajoutent. Partie en 152.
+// On peut doubler, tripler, quadrupler… jusqu'au « gahwa » (le café) : la donne décide de toute la partie.
+// =====================================================================
+const BT = {
+    active: false, S: null, dealer: 0, scores: [0, 0], but: 152, doubles: true, kawesh: false, history: [], over: false, manche: 0,
+    winner: -1, busy: false, aiRunning: false, gen: 0, sel: [], log: [], errs: [], result: null, niv: 2,
+};
+const BT_RANKS = ['7', '8', '9', 'V', 'D', 'R', '10', 'A'];                    // hors atout, du plus faible au plus fort
+const BT_SEQ = ['7', '8', '9', '10', 'V', 'D', 'R', 'A'];                      // l'ordre des suites (projets), à l'atout comme ailleurs
+const BT_TORD = { 7: 0, 8: 1, D: 2, R: 3, 10: 4, A: 5, 9: 6, V: 7 };
+const BT_TVAL = { V: 20, 9: 14, A: 11, 10: 10, R: 4, D: 3 };
+const BT_VAL = { A: 11, 10: 10, R: 4, D: 3, V: 2 };
+const BT_DECK = SUITS.flatMap(s => BT_RANKS.map((r, i) => ({ s, r, i, q: BT_SEQ.indexOf(r), id: r + s })));
+const btRank = (c, t) => (t && c.s === t ? BT_TORD[c.r] : c.i);
+const btVal = (c, t) => (t && c.s === t ? BT_TVAL : BT_VAL)[c.r] || 0;
+const btNext = p => (p + 3) % 4;                                              // vers la droite : 0 toi, 3 à droite, 2 en face, 1 à gauche
+const btTeam = p => p % 2;
+const btPartner = p => (p + 2) % 4;
+const btFirst = () => btNext(BT.dealer);
+const btOrdre = () => { const f = btFirst(); return [f, btNext(f), btNext(btNext(f)), BT.dealer]; };      // l'ordre de la parole, et des priorités
+const btName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const btSubj = p => (p === 0 ? 'Tu' : btName(p));
+const btIsHuman = p => p === 0 && !(TEST && TEST.btBots);
+const btSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
+const btWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
+function btSort(H, t) {
+    const order = t ? [t, ...SUITS.filter(s => s !== t)] : SUITS;
+    return H.sort((a, b) => order.indexOf(a.s) - order.indexOf(b.s) || btRank(b, t) - btRank(a, t));
+}
+
+// ================= Les projets =================
+// les projets d'une main de 8 cartes : au plus deux, sans carte en commun ; val = [Hokum, Sun], les mieux payés
+function btProjetsDe(H) {
+    const C = [], add = (k, cards, v, top, rang) => C.push({ k, cards, v, top, rang });
+    for (const r of ['A', 'R', 'D', 'V', '10']) { const L = H.filter(c => c.r === r); if (L.length === 4) add(r === 'A' ? '400' : '100', L, r === 'A' ? [10, 40] : [10, 20], BT_SEQ.indexOf(r), 1); }
+    for (const s of SUITS) {
+        const L = H.filter(c => c.s === s).sort((a, b) => a.q - b.q);
+        for (let a = 0; a < L.length; a++) for (let b = a + 2; b < L.length && L[b].q - L[a].q === b - a; b++) { const n = b - a + 1; add(n >= 5 ? '100' : n === 4 ? '50' : 'sira', L.slice(a, b + 1), n >= 5 ? [10, 20] : n === 4 ? [5, 10] : [2, 4], L[b].q, 0); }
+    }
+    let best = [], bv = 0; const v = x => x.v[1] * 100 + x.top;
+    C.forEach((x, i) => { if (v(x) > bv) { bv = v(x); best = [x]; } for (let j = 0; j < i; j++) if (!C[j].cards.some(c => x.cards.includes(c)) && v(x) + v(C[j]) > bv) { bv = v(x) + v(C[j]); best = [x, C[j]]; } });
+    return best.sort((a, b) => b.v[1] - a.v[1] || b.top - a.top);
+}
+const btFort = (x, t) => x.v[t ? 0 : 1] * 100 + x.rang * 20 + x.top;            // d'abord la valeur, puis quatre pareilles avant une suite, puis la plus haute carte
+// une seule équipe marque : celle du meilleur projet ; à égalité, celle du joueur qui parle le premier
+function btProjets(H, t) {
+    const P = H.map(btProjetsDe); let w = -1, f = 0;
+    for (const p of btOrdre()) for (const x of P[p]) if (btFort(x, t) > f) { f = btFort(x, t); w = p; }
+    const team = w < 0 ? -1 : btTeam(w), L = []; if (team >= 0) for (const p of btOrdre()) if (btTeam(p) === team) P[p].forEach(x => L.push({ p, ...x }));
+    // le « baloot » : Roi et Dame d'atout dans la même main, sauf s'ils servent dans un projet de 100
+    let b = -1; if (t) H.forEach((h, p) => { if (h.some(c => c.s === t && c.r === 'R') && h.some(c => c.s === t && c.r === 'D') && !P[p].some(x => x.v[1] >= 20 && x.cards.some(c => c.s === t && (c.r === 'R' || c.r === 'D')))) b = p; });
+    return { all: P, team, best: w, L, pts: L.reduce((s, x) => s + x.v[t ? 0 : 1], 0), baloot: b };
+}
+
+// ================= La donne et les enchères =================
+function btNewDeal(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random, deck = BT_DECK.slice(), O = btOrdre();
+    for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const hands = [[], [], [], []]; for (const k of [3, 2]) for (const p of O) hands[p].push(...deck.splice(0, k));
+    const up = deck.shift(); hands.forEach(H => btSort(H, null));
+    BT.S = {
+        phase: 'parle', hands, init: null, up, deck, tour: 1, idx: 0, bid: null, file: [], dits: [], maker: -1, t: null, niveau: 1, ferme: false, contreur: -1,
+        trick: [], played: [], by: {}, known: [[], [], [], []], voids: [{}, {}, {}, {}], caps: [{}, {}, {}, {}], tp: [0, 0], tricks: [0, 0, 0, 0], nTr: 0, turn: -1, done: false, last: null, lastW: -1, proj: null, ekka: false,
+    };
+    BT.sel = []; BT.result = null;
+    if (BT.kawesh && hands.some(H => H.every(c => '789'.includes(c.r)))) { BT.S.phase = 'nul'; BT.S.kawesh = hands.findIndex(H => H.every(c => '789'.includes(c.r))); }
+}
+const btParleur = S => (S.phase === 'parle' ? (S.file.length ? S.file[0] : btOrdre()[S.idx]) : S.phase === 'double' ? S.file[0] : null);
+// ce que peut dire celui qui a la parole. 1er tour : l'atout est la couleur de la carte retournée ; 2e tour : une autre couleur.
+// Après un « Hokum », les autres peuvent encore dire « Sun » ; après un « Sun », ceux qui parlaient avant peuvent le reprendre.
+function btOptions(S) {
+    if (S.phase === 'double') { if (!S.t) return ['non', 'double']; return S.niveau === 1 ? ['non', 'double', 'doubleF'] : S.niveau === 2 ? ['non', 'triple'] : S.niveau === 3 ? ['non', 'quatre', 'quatreF'] : ['non', 'gahwa']; }
+    if (S.file.length) return ['pass', 'sun'];
+    if (S.tour === 1) return ['pass', 'hokum', 'sun', ...(S.idx >= 2 && S.up.r !== 'A' ? ['ashkal'] : [])];
+    return ['pass', ...SUITS.filter(s => s !== S.up.s).map(s => 'h' + s), 'sun'];
+}
+function btDit(p, k) {
+    const S = BT.S; if (!S || S.phase !== 'parle' || btParleur(S) !== p || !btOptions(S).includes(k)) return { ok: false };
+    const O = btOrdre(), r = { ok: true, p, dit: k, tour: S.tour, reprise: S.file.length > 0 }; S.dits.push({ p, k, tour: S.tour });
+    if (S.file.length) { if (k === 'sun') { S.bid = { p, k: 'sun', t: null }; S.file = []; } else S.file.shift(); if (!S.file.length) btConclut(S), r.pris = true; return r; }
+    if (k === 'pass') { S.idx++; if (S.idx === 4) { if (S.tour === 1) { S.tour = 2; S.idx = 0; r.second = true; } else { S.phase = 'nul'; r.nul = true; } } return r; }
+    const h = k === 'hokum' || k[0] === 'h' && k.length === 2; S.bid = { p, k: h ? 'hokum' : k, t: k === 'hokum' ? S.up.s : h ? k[1] : null };
+    S.file = S.tour === 1 ? (h ? O.filter(q => q !== p) : O.slice(0, S.idx)) : h ? O.slice(S.idx + 1) : [];
+    if (!S.file.length) { btConclut(S); r.pris = true; } return r;
+}
+// la carte retournée et la fin de la donne : 2 cartes de plus pour le preneur, 3 pour les autres
+function btConclut(S) {
+    const b = S.bid; S.maker = b.k === 'ashkal' ? btPartner(b.p) : b.p; S.t = b.t; S.hands[S.maker].push(S.up); S.known[S.maker].push(S.up.id);
+    for (const p of btOrdre()) S.hands[p].push(...S.deck.splice(0, p === S.maker ? 2 : 3));
+    S.hands.forEach(H => btSort(H, S.t)); S.init = S.hands.map(H => H.slice());
+    const m = btTeam(S.maker), A = btOrdre().filter(p => btTeam(p) !== m);
+    S.file = !BT.doubles ? [] : S.t || (BT.scores[m] > 100 && BT.scores[1 - m] < 100) ? A : []; S.phase = 'double'; if (!S.file.length) btCommence(S);
+}
+function btCommence(S) { S.phase = 'play'; S.file = []; S.turn = btFirst(); S.proj = btProjets(S.init, S.t); }
+function btDouble(p, k) {
+    const S = BT.S; if (!S || S.phase !== 'double' || S.file[0] !== p || !btOptions(S).includes(k)) return { ok: false };
+    const r = { ok: true, p, dbl: k }; S.dits.push({ p, k, tour: 3 }); S.file.shift();
+    if (k !== 'non') { S.niveau++; S.ferme = k[k.length - 1] === 'F'; if (S.niveau === 2) S.contreur = p; S.file = !S.t || S.niveau === 5 ? [] : [S.niveau % 2 ? S.contreur : S.maker]; }
+    if (!S.file.length) { btCommence(S); r.debut = true; } return r;
+}
+
+// ================= Le jeu de la carte =================
+function btBest(T, t) {
+    let w = T[0];
+    for (let i = 1; i < T.length; i++) { const x = T[i]; if (x.c.s === w.c.s ? btRank(x.c, t) > btRank(w.c, t) : x.c.s === t) w = x; }
+    return w;
+}
+// la carte est-elle la plus forte qui reste dans sa couleur ? (« Ekka » : on le dit en entamant)
+const btMaitre = (S, c) => !BT_DECK.some(x => x.s === c.s && x.i > c.i && !S.played.includes(x.id) && x.id !== c.id);
+// les cartes permises, et pourquoi (pour l'expliquer)
+function btLegalWhy(S, p) {
+    const H = S.hands[p], t = S.t;
+    if (!S.trick.length) { if (S.ferme && t) { const N = H.filter(c => c.s !== t); if (N.length && N.length < H.length) return { L: N, why: 'ferme' }; } return { L: H.slice(), why: 'entame' }; }
+    const led = S.trick[0].c.s, w = btBest(S.trick, t), suit = H.filter(c => c.s === led), ami = btTeam(w.p) === btTeam(p);
+    const over = A => A.filter(c => btRank(c, t) > btRank(w.c, t));
+    if (t && led === t) {
+        if (!suit.length) return { L: H.slice(), why: 'defausse' };
+        if (ami) return { L: suit, why: 'atoutami' };
+        const O = over(suit); return O.length ? { L: O, why: 'monter' } : { L: suit, why: 'atout' };
+    }
+    if (suit.length) return { L: suit, why: 'fournir' };
+    const T = t ? H.filter(c => c.s === t) : [];
+    if (!T.length) return { L: H.slice(), why: t ? 'defausse' : 'sun' };
+    if (ami) return S.trick.length === 2 && !S.ekka ? { L: T, why: 'couperami' } : { L: H.slice(), why: 'partenaire' };      // le partenaire vient d'entamer une carte qui n'est pas maîtresse : il faut couper
+    const cut = w.c.s === t, O = cut ? over(T) : T;
+    return O.length ? { L: O, why: cut ? 'surcouper' : 'couper' } : { L: H.slice(), why: 'tropfaible' };
+}
+const btLegal = (S, p) => btLegalWhy(S, p).L;
+function btStep(S, p, c) {
+    const t = S.t;
+    if (S.trick.length) {
+        // ce que cette carte apprend : une couleur qui manque, ou des atouts plus forts qu'il n'a pas
+        const led = S.trick[0].c.s, w = btBest(S.trick, t), cap = r => { if (!(S.caps[p][t] <= r)) S.caps[p][t] = r; }, ami = btTeam(w.p) === btTeam(p);
+        if (c.s !== led) { S.voids[p][led] = true; if (t && led !== t && c.s !== t && (!ami || (S.trick.length === 2 && !S.ekka))) { if (w.c.s === t) cap(btRank(w.c, t)); else S.voids[p][t] = true; } }
+        if (t && !ami && c.s === t && w.c.s === t && btRank(c, t) < btRank(w.c, t)) cap(btRank(w.c, t));
+    } else S.ekka = !!t && c.s !== t && btMaitre(S, c);
+    S.hands[p] = S.hands[p].filter(x => x.id !== c.id); S.trick.push({ p, c }); S.played.push(c.id); S.by[c.id] = p;
+    if (S.trick.length < 4) { S.turn = btNext(p); return null; }
+    const w = btBest(S.trick, t).p, tm = btTeam(w); let g = 0; for (const x of S.trick) g += btVal(x.c, t);
+    S.tricks[w]++; S.nTr++; if (S.nTr === 8) { g += 10; S.done = true; }
+    S.tp[tm] += g; S.last = S.trick; S.lastW = w; S.trick = []; S.turn = w; return { w, g };
+}
+function btPlay(p, id) {
+    const S = BT.S; if (!S || S.phase !== 'play' || S.done || S.turn !== p) return { ok: false };
+    const c = btLegal(S, p).find(x => x.id === id); if (!c) return { ok: false };
+    const n0 = !S.nTr, res = btStep(S, p, c), r = Object.assign({ ok: true, p, c, trickDone: !!res, ekka: S.trick.length === 1 && S.ekka && c.r !== 'A', annonce: n0 ? S.proj.all[p] : [] }, res || {});
+    const b = S.proj.baloot; if (b === p && c.s === S.t && (c.r === 'R' || c.r === 'D') && S.by['R' + S.t] === p && S.by['D' + S.t] === p) r.baloot = true;
+    if (res && S.nTr === 1) { r.montre = S.proj.L; S.proj.L.forEach(x => S.known[x.p].push(...x.cards.map(y => y.id))); }
+    if (S.done) { r.fin = true; btEndDeal(); } return r;
+}
+
+// ================= Les comptes =================
+const BT_NIV = ['', '', 'double', 'triple', 'quatre', 'gahwa'];
+const btResp = S => (S.niveau % 2 ? btTeam(S.maker) : 1 - btTeam(S.maker));     // l'équipe qui doit gagner : celle qui a parlé la dernière
+// les points des cartes deviennent des points de partie ; c'est l'équipe qui n'est pas responsable qui compte ses cartes, l'autre a le reste
+function btConvertit(x, t) { return t ? Math.floor((x + 4) / 10) : x % 10 === 5 ? x / 5 : 2 * Math.round(x / 10); }
+function btOutcome(S) {
+    const t = S.t, tot = t ? 16 : 26, r = btResp(S), c = 1 - r, m = btTeam(S.maker), n = S.niveau, P = S.proj, kab = S.tricks[0] + S.tricks[2] === 8 ? 0 : S.tricks[1] + S.tricks[3] === 8 ? 1 : -1;
+    const base = [0, 0], pr = [0, 0], ba = [0, 0], pts = [0, 0]; base[c] = btConvertit(S.tp[c], t); base[r] = tot - base[c];
+    if (P.team >= 0) pr[P.team] = P.pts * (n > 1 ? 2 : 1); if (P.baloot >= 0) ba[btTeam(P.baloot)] = 2;
+    const g = [0, 1].map(k => base[k] + pr[k] + ba[k]), u = S.tp[c] % 10; let win, egal = false;
+    if (kab >= 0) win = kab; else if (g[0] !== g[1]) win = g[0] > g[1] ? 0 : 1;
+    else { egal = true; win = t ? (u >= 2 && u <= 5 ? c : r) : u >= 1 && u <= 4 ? c : r; }      // égalité : celle qui a perdu à l'arrondi gagne ; sinon, l'équipe responsable
+    if (n === 5) pts[win] = BT.but; else if (kab >= 0) pts[win] = (t ? 25 : 44) * n + pr[win] + ba[win];
+    else if (n > 1) pts[win] = tot * n + pr[0] + pr[1] + ba[0] + ba[1]; else if (win === m) { pts[0] = g[0]; pts[1] = g[1]; } else pts[win] = tot + pr[0] + pr[1] + ba[0] + ba[1];
+    return { m, r, c, base, pr, ba, g, win, egal, kab, pts, n };
+}
+function btEndDeal() {
+    const S = BT.S, o = btOutcome(S); if (o.n === 5) BT.scores[o.win] = Math.max(BT.but, BT.scores[o.win] + 1); else { BT.scores[0] += o.pts[0]; BT.scores[1] += o.pts[1]; } S.phase = 'end';
+    BT.over = o.n === 5 || (Math.max(...BT.scores) >= BT.but && BT.scores[0] !== BT.scores[1]); BT.winner = !BT.over ? -1 : o.n === 5 ? o.win : BT.scores[0] > BT.scores[1] ? 0 : 1;
+    BT.result = { o, t: S.t, maker: S.maker, bid: S.bid, tp: S.tp.slice(), proj: S.proj, ferme: S.ferme, tricks: S.tricks.slice(), init: S.init };
+    BT.history.push({ manche: BT.manche, t: S.t, maker: S.maker, n: o.n, kab: o.kab, win: o.win, pts: o.pts }); BT.gen++;
+    if (!(TEST && TEST.btBots)) btStat(st => { st.donnes++; if (o.pts[0] > o.pts[1]) st.gagnees++; if (o.m === 0) { st.prises++; if (o.win === 0) st.prisesGagnees++; } if (o.kab === 0) st.kabout++; if (o.n === 5 && o.win === 0) st.gahwa++; if (BT.over) { st.parties++; if (BT.winner === 0) st.partiesGagnees++; } });
+    btSave();
+}
+
+// ================= L'ordinateur =================
+const btCopy = S => ({ ...S, hands: S.hands.map(H => H.slice()), trick: S.trick.slice(), played: S.played.slice(), by: { ...S.by }, voids: S.voids.map(v => ({ ...v })), caps: S.caps.map(v => ({ ...v })), tp: S.tp.slice(), tricks: S.tricks.slice() });
+function btUnseen(S, p) {
+    const known = new Set(S.played);
+    for (const c of S.hands[p]) known.add(c.id);
+    return BT_DECK.filter(c => !known.has(c.id));
+}
+// une donne imaginée : les cartes inconnues redistribuées, selon ce que chacun a montré
+function btWorld(S, p, rnd = Math.random) {
+    const K = S.known.map((L, q) => (q === p ? [] : S.hands[q].filter(c => L.includes(c.id)))), su = new Set(K.flat().map(c => c.id)), U = btUnseen(S, p).filter(c => !su.has(c.id)), t = S.t, slots = [];
+    for (const q of [0, 1, 2, 3]) if (q !== p) slots.push({ q, n: S.hands[q].length - K[q].length, v: S.voids[q], cap: S.caps[q][t], got: [] });
+    const fits = (s, c) => !s.v[c.s] && !(c.s === t && s.cap !== undefined && btRank(c, t) > s.cap);
+    for (let tries = 0; tries < 40; tries++) {
+        slots.forEach(s => { s.got = []; });
+        const A = U.slice();
+        for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; }
+        if (tries < 35 && slots.some(s => s.cap !== undefined || Object.keys(s.v).length)) A.sort((a, b) => slots.filter(s => fits(s, a)).length - slots.filter(s => fits(s, b)).length);
+        let ok = true;
+        for (const c of A) {
+            const can = slots.filter(s => s.got.length < s.n && (tries >= 35 || fits(s, c)));
+            if (!can.length) { ok = false; break; }
+            let x = rnd() * can.reduce((y, s) => y + s.n - s.got.length, 0), k = 0;
+            while (k < can.length - 1 && (x -= can[k].n - can[k].got.length) > 0) k++;
+            can[k].got.push(c);
+        }
+        if (ok) break;
+    }
+    const W = btCopy(S);
+    for (const s of slots) W.hands[s.q] = s.got.concat(K[s.q]);
+    btRevoit(W, p); return W;
+}
+// les projets et le baloot de cette donne imaginée : au premier pli, on ne connaît pas encore ceux des autres
+function btRevoit(W, p) {
+    const H = [0, 1, 2, 3].map(q => W.hands[q].concat(BT_DECK.filter(c => W.by[c.id] === q)));
+    if (!W.nTr) W.proj = btProjets(H, W.t); else if (W.t && W.proj.baloot !== p) { const b = H.findIndex(h => h.some(c => c.id === 'R' + W.t) && h.some(c => c.id === 'D' + W.t)); W.proj = { ...W.proj, baloot: b }; }
+}
+// une façon simple de jouer (pour les donnes imaginées)
+function btHeur(S, p) {
+    const L = btLegal(S, p);
+    if (L.length <= 1) return L[0];
+    const t = S.t, U = btUnseen(S, p), top = {}, cnt = {};
+    for (const s of SUITS) { top[s] = -1; cnt[s] = 0; }
+    for (const x of U) { cnt[x.s]++; const r = btRank(x, t); if (r > top[x.s]) top[x.s] = r; }
+    const cost = c => btVal(c, t) * 2 + btRank(c, t) + (c.s === t ? 26 : 0) + (btRank(c, t) > top[c.s] ? 8 : 0);
+    const low = A => A.reduce((a, b) => (cost(b) < cost(a) ? b : a));
+    const rich = A => A.reduce((a, b) => (btVal(b, t) > btVal(a, t) ? b : a));
+    const foe = q => btTeam(q) !== btTeam(p);
+    if (!S.trick.length) {
+        const foes = [(p + 1) % 4, (p + 3) % 4], T = L.filter(c => c.s === t), side = L.filter(c => c.s !== t);
+        const foeTr = cnt[t] && foes.some(q => !S.voids[q][t]);
+        if (foeTr && T.length) {
+            const hi = T.reduce((a, b) => (btRank(b, t) > btRank(a, t) ? b : a));
+            if (btRank(hi, t) > top[t] && (T.length >= 2 || btTeam(S.maker) === btTeam(p))) return hi;
+            if (T.length >= 4 && btTeam(S.maker) === btTeam(p)) return low(T);
+        }
+        const M = side.filter(c => btRank(c, t) > top[c.s] && !(foeTr && foes.some(q => S.voids[q][c.s] && !S.voids[q][t])));
+        if (M.length) return M.reduce((a, b) => (cnt[b.s] > cnt[a.s] ? b : a));
+        const z = side.filter(c => btVal(c, t) < 4);
+        return low(z.length ? z : side.length ? side : T);
+    }
+    const w = btBest(S.trick, t), led = S.trick[0].c.s, after = [];
+    for (let q = btNext(p); q !== S.trick[0].p; q = btNext(q)) after.push(q);
+    const holds = c => {
+        const r = btRank(c, t);
+        for (const q of after) if (foe(q)) {
+            if (top[c.s] > r && !S.voids[q][c.s] && (c.s === led || c.s === t && S.voids[q][led])) return false;
+            if (c.s !== t && cnt[t] && !S.voids[q][t] && (S.voids[q][led] || cnt[led] < 3)) return false;
+        }
+        return true;
+    };
+    if (!foe(w.p) && holds(w.c)) {
+        const A = L.filter(x => x.s !== t && btRank(x, t) <= top[x.s] && btVal(x, t));
+        return A.length ? rich(A) : low(L);
+    }
+    const win = L.filter(c => c.s === w.c.s ? btRank(c, t) > btRank(w.c, t) : c.s === t);
+    if (win.length) {
+        const sure = after.length ? win.filter(holds) : win, sd = sure.filter(c => c.s !== t);
+        if (sd.length) return after.length ? low(sd) : rich(sd);
+        if (sure.length) return low(sure);
+    }
+    return low(L);
+}
+function btPlayout(W) { let n = 0; while (!W.done && n++ < 40) { const q = W.turn; btStep(W, q, btHeur(W, q)); } return W; }
+const btEval = (W, me) => { const o = btOutcome(W); return o.pts[me] - o.pts[1 - me]; };
+function btAiCard(p) {
+    const S = BT.S, L = btLegal(S, p); if (TEST && TEST.btRandom && TEST.btRandom[p]) return L[Math.floor(Math.random() * L.length)];
+    if (L.length <= 1) return L[0]; const K = TEST && TEST.btMC !== undefined ? TEST.btMC : BT.niv === 1 && p % 2 ? 0 : 40, h = btHeur(S, p); if (!K) return h;
+    const tot = L.map(() => 0), me = btTeam(p);
+    for (let n = 0; n < K; n++) { const W0 = btWorld(S, p); L.forEach((c, i) => { const W = btCopy(W0); btStep(W, p, c); tot[i] += btEval(btPlayout(W), me); }); }
+    let best = 0; L.forEach((c, i) => { if (tot[i] > tot[best] + 1e-9 || (Math.abs(tot[i] - tot[best]) < 1e-9 && c.id === h.id)) best = i; }); return L[best];
+}
+// pendant les enchères : dans K donnes imaginées (les mêmes pour chaque choix), ce que rapporte chaque contrat { k, p, t } (nos points moins les leurs), et la chance de le gagner
+function btSim(p, Cs, K, rnd = Math.random) {
+    const S = BT.S, me = btTeam(p), ev = Cs.map(() => 0), win = Cs.map(() => 0), O = btOrdre();
+    for (let n = 0; n < K; n++) {
+        const U = BT_DECK.filter(c => c.id !== S.up.id && !S.hands[p].some(x => x.id === c.id)); for (let i = U.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [U[i], U[j]] = [U[j], U[i]]; }
+        const H5 = [0, 1, 2, 3].map(q => (q === p ? S.hands[p].slice() : U.splice(0, 5)));
+        Cs.forEach((b, i) => {
+            const m = b.k === 'ashkal' ? btPartner(b.p) : b.p, V = U.slice(), H = H5.map(x => x.slice()); H[m].push(S.up); for (const q of O) H[q].push(...V.splice(0, q === m ? 2 : 3));
+            const W = btCopy(S); Object.assign(W, { hands: H, t: b.t, maker: m, phase: 'play', turn: O[0], niveau: 1, ferme: false, proj: btProjets(H, b.t) });
+            const o = btOutcome(btPlayout(W)); ev[i] += (o.pts[me] - o.pts[1 - me]) / K; win[i] += (o.win === btTeam(m)) / K;
+        });
+    }
+    return { ev, win, Cs };
+}
+const BT_TH = 0.5;
+function btAiDit(p) {
+    const S = BT.S, O = btOptions(S); if (TEST && TEST.btRandom && TEST.btRandom[p]) { const R = O.filter(k => (k !== 'sun' && k !== 'ashkal') || Math.random() < 0.15); return R[Math.floor(Math.random() * R.length)]; }
+    const K = TEST && TEST.btBidMC !== undefined ? TEST.btBidMC : BT.niv === 1 && p % 2 ? 12 : 60, L = O.filter(k => k !== 'pass'), Cs = L.map(k => ({ k: k === 'hokum' || k.length === 2 ? 'hokum' : k, p, t: k === 'hokum' ? S.up.s : k.length === 2 ? k[1] : null }));
+    if (S.file.length) Cs.push(S.bid); const e = btSim(p, Cs, K); BT.lastEv = { ...e, L }; let b = 0; L.forEach((k, i) => { if (e.ev[i] > e.ev[b]) b = i; });
+    const seuil = S.file.length ? e.ev[e.ev.length - 1] + 2 : TEST && TEST.btTH ? TEST.btTH[btTeam(p)] : BT_TH; return e.ev[b] > seuil ? L[b] : 'pass';
+}
+// doubler : la chance de gagner la donne, sur les 8 cartes ; l'adversaire, lui, a choisi ce contrat, ou vient de doubler : on se méfie
+function btChance(p, K) { const S = BT.S; let w = 0; for (let n = 0; n < K; n++) { const W = btWorld({ ...S, proj: null, turn: btFirst() }, p); w += btOutcome(btPlayout(Object.assign(W, { phase: 'play', done: false }))).win === btTeam(p); } return w / K; }
+const BT_SEUIL = { 1: 0.78, 2: 0.86, 3: 0.92, 4: 0.96 };
+function btAiDouble(p) {
+    const S = BT.S, O = btOptions(S); if (TEST && TEST.btRandom && TEST.btRandom[p]) return O[Math.floor(Math.random() * O.length)];
+    const c = btChance(p, TEST && TEST.btBidMC !== undefined ? TEST.btBidMC : 80); BT.lastCh = c; if (c < BT_SEUIL[S.niveau]) return 'non';
+    const k = O[1]; if (O.length < 3) return k; const T = S.hands[p].filter(x => x.s === S.t); return T.length <= 2 ? k + 'F' : k;      // peu d'atouts : fermé, pour qu'on ne les lui arrache pas
+}
+
+// ================= Enregistrement, statistiques =================
+function btStats() { return Object.assign({ donnes: 0, gagnees: 0, prises: 0, prisesGagnees: 0, kabout: 0, gahwa: 0, parties: 0, partiesGagnees: 0 }, loadJSON('baloot_stats', {})); }
+function btStat(fn) { const s = btStats(); fn(s); if (!(TEST && !TEST.btSave)) saveJSON('baloot_stats', s); }
+const BT_SAVE = ['S', 'dealer', 'scores', 'but', 'doubles', 'kawesh', 'niv', 'history', 'over', 'manche', 'winner', 'result'];
+function btSave() { if (TEST && !TEST.btSave) return; const o = {}; for (const k of BT_SAVE) o[k] = BT[k]; saveJSON('baloot_game', o); }
+// =====================================================================
+// LE BALOOT : l'écran, les messages, le déroulement, les règles
+// =====================================================================
+function btMsg(text, err = false) { const m = $('bt-msg'); m.innerHTML = text; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const btMini = c => `<span class="btmini${RED[c.s] ? ' red' : ''}">${c.r}${SUI(c.s)}</span>`;
+const btSuit = s => `<span class="btmini${RED[s] ? ' red' : ''}">${SUI(s)}</span> ${SUIT_NAME[s]}`;
+const BT_CN = { V: 'le Valet', D: 'la Dame', R: 'le Roi', A: "l'As" };
+const btCn = c => `${BT_CN[c.r] || 'le ' + c.r} de ${SUIT_NAME[c.s]}`;
+const btUp = s => s[0].toUpperCase() + s.slice(1);
+const btPl = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
+const btActor = () => { const S = BT.S; return !S || S.phase === 'end' || S.phase === 'nul' ? null : S.phase === 'play' ? (S.done ? null : S.turn) : btParleur(S); };
+const btCanAct = () => BT.active && !BT.busy && BT.S && btActor() === 0 && btIsHuman(0);
+const BT_PNOM = { sira: ['Sira', '3 à la suite'], 50: ['Cinquante', '4 à la suite'], 100: ['Cent', '5 à la suite'], 400: ['Quatre cents', 'les quatre As'] };
+const btProjNom = x => (x.rang ? `${x.k === '400' && BT.S && BT.S.t ? 'Cent' : BT_PNOM[x.k][0]} (quatre ${{ A: 'As', R: 'Rois', D: 'Dames', V: 'Valets', 10: '10' }[x.cards[0].r]})` : BT_PNOM[x.k][0]);
+const btProjHTML = x => `${x.cards.slice().sort((a, b) => b.q - a.q).map(btMini).join('')} ${btProjNom(x)}`;
+const btContrat = S => (S.t ? `Hokum ${btSuit(S.t)}` : 'Sun <small>(sans atout)</small>');
+const BT_NOMNIV = ['', '', 'Double ×2', 'Triple ×3', 'Quatre ×4', 'Gahwa ☕'];
+const btDitTxt = k => ({ pass: 'Pas', hokum: 'Hokum', sun: 'Sun', ashkal: 'Ashkal', non: 'Non', double: 'Double !', doubleF: 'Double, fermé !', triple: 'Triple !', quatre: 'Quatre !', quatreF: 'Quatre, fermé !', gahwa: 'Gahwa !' })[k] || `Hokum ${SUI(k[1])}`;
+
+function btCardEl(c, cls = '') {
+    const d = rmCardEl(c, cls), t = BT.S && BT.S.t;
+    if (t && c.s === t) {
+        d.classList.add('bttr');
+        if (c.r === 'V' || c.r === '9') d.insertAdjacentHTML('beforeend', `<span class="bttag">${c.r === 'V' ? '20' : '14'}</span>`);
+    }
+    return d;
+}
+function btBox(p) {
+    const S = BT.S, d = S.phase === 'parle' || S.phase === 'double' ? S.dits.filter(x => x.p === p).pop() : null;
+    const tag = d ? `<br><span class="btbub">${btDitTxt(d.k)}</span>` : S.maker === p ? '<br><span class="bttag2">preneur</span>' : '';
+    return `<div class="ropp${btActor() === p ? ' turn' : ''}"><b>${btName(p)}</b>${p === 2 ? ' <small>(partenaire)</small>' : ''}${BT.dealer === p ? '<br><small>donneur</small>' : btFirst() === p ? '<br><small>premier</small>' : ''}${tag}` +
+        `${S.phase === 'play' || S.phase === 'end' ? `<br>${btPl(S.tricks[p], 'pli')}` : ''}</div>`;
+}
+function btRender() {
+    if (!BT.active || !BT.S) return;
+    const S = BT.S, H0 = S.hands[0], can = btCanAct();
+    $('bt-stats').innerHTML = `<span class="chip">Vous ${BT.scores[0]} – ${BT.scores[1]} Eux</span><span class="chip">donne ${BT.manche} · en ${BT.but}</span>`;
+    $('bt-top').innerHTML = btBox(2); $('bt-left').innerHTML = btBox(1); $('bt-right').innerHTML = btBox(3);
+    const pj = S.nTr && S.proj && S.proj.team >= 0 ? `projets ${S.proj.team ? 'eux' : 'vous'} +${S.proj.pts * (S.niveau > 1 ? 2 : 1)} · ` : '';
+    $('bt-info').innerHTML = (S.phase === 'play' || S.phase === 'end' || S.phase === 'double' ? `<b class="big">${btContrat(S)}</b> · ${btTeam(S.maker) === 0 ? 'vous jouez' : 'ils jouent'}${S.niveau > 1 ? ` <span class="btniv">${BT_NOMNIV[S.niveau]}${S.ferme ? ' fermé' : ''}</span>` : ''}<br>${S.phase === 'double' ? `<small>${S.file[0] === 0 ? 'À toi de parler.' : btName(S.file[0]) + ' réfléchit…'}</small>` : `${pj}cartes ${S.tp[0]} – ${S.tp[1]}`}`
+        : `<b>Les enchères, ${S.tour === 1 ? '1er' : '2e'} tour</b><br><small>${btParleur(S) === 0 ? 'À toi de parler.' : S.phase === 'nul' ? '' : btName(btParleur(S)) + ' réfléchit…'}</small>`) + ' ' + infoBtn('bt-ib');
+    const cen = $('bt-center');
+    cen.innerHTML = '';
+    if (S.phase !== 'play' && S.phase !== 'end') {
+        const v = document.createElement('div'); v.className = 'btvue';
+        if (S.phase !== 'double') { const u = document.createElement('div'); u.className = 'btup'; u.appendChild(btCardEl(S.up)); u.insertAdjacentHTML('beforeend', `<div>${S.file.length ? `<b>${S.bid.p ? btName(S.bid.p) : 'Toi'}</b> : ${btDitTxt(S.bid.k === 'hokum' ? 'h' + S.bid.t : S.bid.k)}` : `<span class="btlong">La carte à prendre :<br></span><b>${btCn(S.up)}</b>`}</div>`); v.appendChild(u); }
+        if (can) {
+            const O = btOptions(S), n = s => H0.filter(c => c.s === s).length, B = [], b = (k, t, sm, cl = '') => B.push(`<button data-k="${k}" class="${cl}">${t}${sm ? `<small>${sm}</small>` : ''}</button>`);
+            for (const k of O) {
+                if (k === 'hokum') b(k, `Hokum ${SUI(S.up.s)}`, 'c\'est l\'atout', RED[S.up.s] ? 'red' : ''); else if (k.length === 2) b(k, `${SUI(k[1])}`, btPl(n(k[1]), 'carte'), 'tiers' + (RED[k[1]] ? ' red' : ''));
+                else if (k === 'sun') b(k, 'Sun', S.file.length && S.bid.k !== 'hokum' ? 'je le reprends' : 'sans atout', S.tour === 2 || S.file.length || !O.includes('ashkal') ? (O.includes('hokum') ? '' : 'seul') : ''); else if (k === 'ashkal') b(k, 'Ashkal', 'pour mon partenaire', 'seul');
+                else if (k === 'double') b(k, 'Double', S.t ? 'ouvert' : 'tout ×2', S.t ? '' : 'seul'); else if (k === 'doubleF') b(k, 'Double fermé', 'sans entame atout'); else if (k === 'triple') b(k, 'Triple ×3', '', 'seul'); else if (k === 'quatre') b(k, 'Quatre', 'ouvert'); else if (k === 'quatreF') b(k, 'Quatre fermé', 'sans entame atout'); else if (k === 'gahwa') b(k, '☕ Gahwa', 'la donne décide de la partie', 'seul');
+            }
+            const ps = O[0]; B.push(`<button data-k="${ps}" class="push">${ps === 'pass' ? (S.file.length ? 'Pas — je laisse' : 'Pas — je passe') : 'Non, on joue'}</button>`);
+            v.insertAdjacentHTML('beforeend', `<div id="bt-choix">${B.join('')}</div>`);
+        } else v.insertAdjacentHTML('beforeend', `<div class="btwait"><b>${S.phase === 'nul' ? 'Personne ne prend' : btName(btActor())}</b>${S.phase === 'nul' ? '' : '<br>parle…'}</div>`);
+        cen.appendChild(v);
+    } else {
+        const tr = document.createElement('div'); tr.id = 'bt-trick';
+        const show = S.trick.length ? S.trick : (S.last || []), done = !S.trick.length && S.last;
+        for (const p of [2, 1, 3, 0]) {
+            const x = show.find(y => y.p === p), slot = document.createElement('div');
+            slot.className = `skslot bts${p}` + (done ? ' done' : '') + (done && S.lastW === p ? ' win' : '');
+            slot.appendChild(x ? btCardEl(x.c) : Object.assign(document.createElement('div'), { className: 'card sbtide' }));
+            tr.appendChild(slot);
+        }
+        cen.appendChild(tr);
+    }
+    const acts = $('bt-acts');
+    acts.innerHTML = '';
+    if (can && S.phase === 'play' && BT.sel.length) { const c = H0.find(x => x.id === BT.sel[0]); if (c) acts.innerHTML = `<button class="act go" data-bt="play">Jouer ${btCn(c)}</button>`; }
+    $('bt-hint').disabled = !can;
+    const h = $('bt-hand');
+    h.innerHTML = '';
+    const legal = can && S.phase === 'play' ? new Set(btLegal(S, 0).map(c => c.id)) : null;
+    H0.forEach(c => h.appendChild(btCardEl(c, [BT.sel.includes(c.id) ? 'sel' : '', legal && !legal.has(c.id) ? 'no' : ''].join(' '))));
+    const cw = h.firstChild ? h.firstChild.getBoundingClientRect().width : 54, W = h.clientWidth - 12, n = H0.length;
+    const step = n > 1 ? Math.min(cw + 4, (W - cw) / (n - 1)) : cw;
+    [...h.children].forEach((el, i) => { el.style.marginLeft = i ? (step - cw) + 'px' : '0'; });
+    const me = $('bt-me');
+    me.className = 'pname t0' + (btActor() === 0 ? ' turn' : '');
+    me.innerHTML = `${btName(0)}${BT.dealer === 0 ? ' · donneur' : btFirst() === 0 ? ' · premier' : ''}${S.dits.some(x => x.p === 0) && (S.phase === 'parle' || S.phase === 'double') ? ` · « ${btDitTxt(S.dits.filter(x => x.p === 0).pop().k)} »` : ''}${S.maker === 0 ? ' · preneur' : ''}${S.phase === 'play' ? ` · ${btPl(S.tricks[0], 'pli')}` : ''}`;
+}
+
+// --- ℹ️ : toute la donne ---
+function btShowInfo() {
+    const S = BT.S; if (!S) return;
+    const t = S.t, gone = new Set(S.played), mine = new Set(S.hands[0].map(c => c.id)), jeu = S.maker >= 0;
+    const row = s => infoRow(SUI(s), infoSuit(BT_DECK.filter(c => c.s === s).sort((a, b) => btRank(b, t) - btRank(a, t)), gone, mine, btMini));
+    const vo = [1, 2, 3].map(p => { const L = SUITS.filter(s => S.voids[p][s]); return L.length ? `${btName(p)} : plus de ${L.map(s => SUIT_NAME[s]).join(', ')}` : ''; }).filter(Boolean);
+    const moi = !jeu ? [] : btProjetsDe(S.init[0]);
+    infoPage(`Baloot, donne ${BT.manche}`, [
+        { h: 'Le contrat', html: jeu ? `<p>${btContrat(S)}, par ${S.maker === 0 ? 'toi' : btName(S.maker)}${S.bid.k === 'ashkal' ? ` (Ashkal de ${S.bid.p ? btName(S.bid.p) : 'toi'})` : ''}. ${S.niveau > 1 ? `<b>${BT_NOMNIV[S.niveau]}</b> : ${btResp(S) === 0 ? 'c\'est votre équipe qui doit gagner' : 'c\'est leur équipe qui doit gagner'}, et le gagnant prend tout.` : `${btTeam(S.maker) === 0 ? 'Votre' : 'Leur'} équipe doit faire au moins autant de points que l\'autre, sinon elle perd tout.`}</p>` : '<p>On parle encore.</p>' },
+        { h: 'Ce qui a été dit', html: S.dits.length ? `<p>${S.dits.map(d => `${d.p ? btName(d.p) : 'Toi'} : ${btDitTxt(d.k)}`).join('<br>')}</p>` : '' },
+        { h: 'Les points des cartes', html: S.nTr ? `<p>Vous ${S.tp[0]}, eux ${S.tp[1]}, sur ${t ? 162 : 130} (le dernier pli vaut 10). ${t ? 'En Hokum, on divise par 10 : 16 points à partager.' : 'En Sun, on divise par 5 : 26 points à partager.'}</p>` : '' },
+        { h: 'Les projets', html: S.nTr && S.proj.team >= 0 ? `<p>${S.proj.team ? 'Eux' : 'Vous'} : <b>+${S.proj.pts * (S.niveau > 1 ? 2 : 1)}</b><br>${S.proj.L.map(x => `${x.p ? btName(x.p) : 'Toi'} : ${btProjHTML(x)}`).join('<br>')}</p>` : jeu && moi.length ? `<p>Dans ta main : ${moi.map(btProjHTML).join('<br>')}</p>` : '' },
+        { h: 'L\'ordre des cartes', html: `<p>${t ? '<b>Atout :</b> V 20 › 9 14 › A 11 › 10 10 › R 4 › D 3 › 8 › 7<br><b>Ailleurs :</b> ' : ''}A 11 › 10 10 › R 4 › D 3 › V 2 › 9 › 8 › 7<br><b>Les suites (projets) :</b> A R D V 10 9 8 7</p>` },
+        { h: 'Les cartes', html: jeu ? (t ? [t, ...SUITS.filter(s => s !== t)] : SUITS).map(row).join('') + INFO_LEG : '' },
+        { h: 'Qui n\'a plus de quoi', html: vo.length ? `<p>${vo.join('<br>')}</p>` : '' },
+        { h: 'Le dernier pli', html: S.last ? infoTrick(S.last.map(x => ({ who: x.p === 0 ? 'Toi' : btName(x.p), h: btMini(x.c), w: x.p === S.lastW })), '') : '' },
+    ]);
+}
+
+// --- Le déroulement ---
+function btLog(m) { BT.log.push(m); if (BT.log.length > 3) BT.log.shift(); btMsg(BT.log.join('<br>')); }
+function btContratTxt() { const S = BT.S, m = S.maker, f = btFirst(); return `<b>${btContrat(S)}</b> : ${m === 0 ? 'tu ramasses' : btName(m) + ' ramasse'} ${btCn(S.up)}.${S.phase === 'play' ? ` ${f === 0 ? 'Tu entames' : btName(f) + ' entame'}.` : ''}`; }
+function btAfter(r) {
+    BT.busy = BT.aiRunning = false; BT.sel = []; const S = BT.S, t = r.p === 0, N = t ? 'Tu' : btName(r.p); let pause = 0;
+    if (r.dit) {
+        btLog(`${N} ${t ? 'dis' : 'dit'} « ${btDitTxt(r.dit)} ».${r.second ? ' Personne ne prend : 2e tour, avec une autre couleur.' : ''}`); pause = 300;
+        if (r.pris) { btLog(btContratTxt()); pause = 900; }
+        if (r.nul) { btRender(); setTimeout(btNul, TEST && !TEST.realtime ? 0 : 900); return; }
+    } else if (r.dbl) {
+        if (r.dbl !== 'non') { btLog(`${N} ${t ? 'dis' : 'dit'} <b>« ${btDitTxt(r.dbl)} »</b>${r.dbl === 'gahwa' ? ' Qui gagne la donne gagne la partie !' : r.dbl.endsWith('F') ? ' On ne pourra pas entamer atout.' : ''}`); if (!TEST || TEST.realtime) flashBox(`<b>${N === 'Tu' ? 'Toi' : N} : ${btDitTxt(r.dbl)}</b>`, 1500); pause = 1000; } else pause = 150;
+        if (r.debut) { const f = btFirst(); btLog(`${f === 0 ? 'Tu entames' : btName(f) + ' entame'}.`); }
+    } else {
+        let m = `${N} joue${t ? 's' : ''} ${btCn(r.c)}.${r.ekka ? ` <b>« Ekka ! »</b> (la plus forte qui reste à ${SUIT_NAME[r.c.s]})` : ''}`;
+        if (r.annonce && r.annonce.length) m += ` ${t ? 'Tu annonces' : 'Il annonce'} : <b>${r.annonce.map(x => BT_PNOM[x.k === '400' && S.t ? '100' : x.k][0]).join(' et ')}</b>.`;
+        if (r.baloot) { m += ` <b>Baloot !</b> +2 pour ${t || r.p === 2 ? 'vous' : 'eux'}.`; if (!TEST || TEST.realtime) flashBox(`<b>Baloot ! +2</b><br><small>${t ? 'Tu as' : btName(r.p) + ' a'} le Roi et la Dame d'atout</small>`, 1800); pause = 700; }
+        if (r.trickDone) { m += ` ${r.w === 0 ? 'Tu gagnes' : btName(r.w) + ' gagne'} le pli (${btPl(r.g, 'point')}).`; pause = Math.max(pause, 850); }
+        if (r.montre && r.montre.length) { const e = S.proj.team; m += ` Les projets sont pour <b>${e ? 'eux' : 'vous'}</b>.`; if (!TEST || TEST.realtime) flashBox(`<b>Projets : +${S.proj.pts * (S.niveau > 1 ? 2 : 1)} pour ${e ? 'eux' : 'vous'}</b><br>${r.montre.map(x => `<div class="btproj">${x.p ? btName(x.p) : 'Toi'} : ${btProjHTML(x)}</div>`).join('')}`, 3200); pause = 2600; }
+        btLog(m);
+    }
+    if (S.phase === 'end') { btRender(); setTimeout(btShowResult, TEST && !TEST.realtime ? 0 : Math.max(1000, pause)); return; }
+    btSave(); btRender(); if (btActor() === 0) pause = Math.min(pause, 400); setTimeout(btContinue, TEST && !TEST.realtime ? 0 : pause);
+}
+function btContinue() {
+    if (!BT.active || !BT.S || BT.S.phase === 'end') return;
+    const a = btActor();
+    if (a === null) return;
+    if (!btIsHuman(a)) { setTimeout(btAiTurn, 0); return; }
+    btRender(); btPrompt();
+}
+// personne n'a pris (ou « kawesh ») : on redonne, au donneur suivant
+function btNul() {
+    const S = BT.S; if (TEST && TEST.btBots) { hook('onBalootNul', BT); btNewManche(undefined, true); return; }
+    const k = S.kawesh; modal(`<div class="endgame"><h3>${k !== undefined ? 'Kawesh !' : 'Personne ne prend'}</h3><p>${k !== undefined ? `${k ? btName(k) + ' n\'a' : 'Tu n\'as'} que des 7, des 8 et des 9 : la donne est annulée.` : 'Deux tours sans preneur : la donne est annulée, et personne ne marque.'}</p></div>`, [{ label: 'Redonner', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => { if (v === 'next') btNewManche(undefined, true); else { btSave(); location.reload(); } });
+}
+function btPrompt() {
+    const S = BT.S; let q;
+    if (S.phase === 'parle') q = S.file.length ? (S.bid.k === 'hokum' ? `${S.bid.p === 2 ? 'Ton partenaire' : btName(S.bid.p)} veut jouer Hokum. Tu peux le reprendre en « Sun », ou laisser.` : `${S.bid.p === 2 ? 'Ton partenaire' : btName(S.bid.p)} dit « ${btDitTxt(S.bid.k)} », mais tu parlais avant : tu peux le jouer à sa place.`) : S.tour === 1 ? 'Prends-tu cette carte ? Hokum : sa couleur est l\'atout. Sun : sans atout.' : 'Deuxième tour : choisis un autre atout, le Sun, ou passe.';
+    else if (S.phase === 'double') q = S.niveau % 2 ? (S.niveau === 1 ? 'Veux-tu doubler ? Le gagnant prendra tout.' : 'Ils ont triplé. Tu montes à quatre ?') : S.niveau === 2 ? 'Ils doublent ! Tu triples ?' : 'Ils disent quatre ! Le gahwa : la donne déciderait de la partie.';
+    else q = S.trick.length ? btRuleTxt(S, 0) : btRuleTxt(S, 0);
+    const m = $('bt-msg'); for (let k = 3; k >= 0; k--) { btMsg((k ? BT.log.slice(-k).join('<br>') + '<br>' : '') + '<b>' + q + '</b>'); if (m.scrollHeight <= m.clientHeight + 1) break; }
+}
+// ce que la règle demande dans ce pli
+function btRuleTxt(S, p) {
+    const { why } = btLegalWhy(S, p); if (!S.trick.length) return why === 'ferme' ? 'À toi d\'entamer. Le jeu est fermé : pas d\'atout en entame.' : 'À toi d\'entamer.';
+    const led = SUIT_NAME[S.trick[0].c.s], w = btBest(S.trick, S.t), no = `Tu n'as pas de ${led}`;
+    return {
+        fournir: `Fournis à ${led}.`, atout: 'Atout demandé : joue atout (tu ne peux pas monter).', atoutami: 'Atout demandé, et ton partenaire est maître : n\'importe quel atout.', monter: `Atout demandé : il faut monter, plus fort que ${btCn(w.c)}.`,
+        defausse: `${no}, ni d'atout : joue ce que tu veux.`, sun: `${no} : joue ce que tu veux.`, partenaire: `${no}, mais ton partenaire est maître${S.trick.length === 2 ? ' avec la plus forte carte qui reste' : ''} : joue ce que tu veux.`,
+        couperami: `${no} : il faut couper. Ton partenaire est devant, mais sa carte n'est pas la plus forte qui reste.`, couper: `${no} : il faut couper.`, surcouper: `${no}, et le pli est coupé : il faut surcouper, plus fort que ${btCn(w.c)}.`, tropfaible: `${no}, et tes atouts sont trop faibles : joue ce que tu veux.`,
+    }[why];
+}
+async function btAiTurn() {
+    if (BT.aiRunning || !BT.active || !BT.S) return;
+    const p = btActor();
+    if (p === null || btIsHuman(p)) return;
+    const gen = BT.gen, S = BT.S;
+    BT.aiRunning = BT.busy = true;
+    btRender();
+    try {
+        await btWait(S.phase === 'play' ? btSpeed() : btSpeed() * 1.4);
+        if (HALTED || !BT.active || gen !== BT.gen || btActor() !== p) return;
+        const r = S.phase === 'parle' ? btDit(p, btAiDit(p)) : S.phase === 'double' ? btDouble(p, btAiDouble(p)) : btPlay(p, btAiCard(p).id);
+        if (TEST && TEST.check) TEST.check(BT, r);
+        if (!r.ok) { BT.errs.push(['coup refusé', p, S.phase]); return; }
+        BT.aiRunning = false;
+        btAfter(r);
+    } finally { BT.aiRunning = false; BT.busy = false; }
+}
+function btShowResult() {
+    const R = BT.result; if (!R) return;
+    if (TEST && TEST.btBots) { hook('onBalootDonne', R, BT); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (BT.over) btNewPartie(); else btNewManche(); } }, 0); return; }
+    const o = R.o, w = o.win, nous = o.m === 0, x = o.n > 1, D = k => (R.t ? 'Hokum' : 'Sun');
+    const head = o.n === 5 ? `☕ Gahwa ! ${w === 0 ? 'Vous gagnez' : 'Ils gagnent'} la partie` : o.kab >= 0 ? `Kabout ! Tous les plis pour ${w === 0 ? 'vous' : 'eux'}` : x ? `${BT_NOMNIV[o.n]} : tout pour ${w === 0 ? 'vous' : 'eux'}` : w === o.m ? (nous ? 'Contrat réussi' : 'Ils réussissent leur contrat') : nous ? 'Contrat perdu : tout pour eux' : 'Ils perdent leur contrat : tout pour vous !';
+    const line = (n, f) => `<tr><td>${n}</td><td>${f(0) || ''}</td><td>${f(1) || ''}</td></tr>`, div = R.t ? 10 : 5;
+    const body = `<p>${R.t ? 'Hokum ' + btSuit(R.t) : 'Sun (sans atout)'}, par ${R.maker === 0 ? 'toi' : btName(R.maker)}${x ? ` · <span class="btniv">${BT_NOMNIV[o.n]}</span>` : ''}.</p><table class="sheet btres"><tr><th></th><th>Vous</th><th>Eux</th></tr>${line('Points des cartes', k => String(R.tp[k]))}` +
+        (o.kab < 0 ? line(`Divisés par ${div}`, k => String(o.base[k])) : '') + (o.pr[0] || o.pr[1] ? line(`Projets${x ? ' (×2)' : ''}`, k => o.pr[k]) : '') + (o.ba[0] || o.ba[1] ? line('Baloot', k => o.ba[k]) : '') + (o.kab < 0 && (o.pr[0] || o.pr[1] || o.ba[0] || o.ba[1]) ? line('En tout', k => String(o.g[k])) : '') +
+        `<tr><td><b>La donne</b></td><td><b>${o.n === 5 ? (w === 0 ? 'la partie' : '') : '+' + o.pts[0]}</b></td><td><b>${o.n === 5 ? (w ? 'la partie' : '') : '+' + o.pts[1]}</b></td></tr><tr><td><b>Total</b></td><td><b>${BT.scores[0]}</b></td><td><b>${BT.scores[1]}</b></td></tr></table>`;
+    const tot = R.t ? 16 : 26, resp = o.r === 0 ? 'Votre équipe' : 'Leur équipe', bon = [o.pr[0] + o.pr[1] ? 'les projets' : '', o.ba[0] + o.ba[1] ? 'le baloot' : ''].filter(Boolean).join(' et ');
+    const why = o.kab >= 0 ? `Les huit plis valent ${R.t ? 25 : 44} points${x && o.n < 5 ? `, ×${o.n}` : ''}, et l'autre équipe ne marque rien.` : (o.egal ? `Égalité, ${o.g[0]} partout : l'arrondi décide, et la donne est pour ${w === 0 ? 'vous' : 'eux'}. ` : `${resp} devait faire au moins autant que l'autre : ${o.g[o.r]} contre ${o.g[o.c]}. `) + (o.n === 5 ? '' : x ? `Le gagnant prend tout : ${tot} × ${o.n}${bon ? `, plus ${bon}` : ''}.` : w === o.m ? 'Chacun marque ses points.' : `L'autre équipe prend les ${tot} points${bon ? `, et ${bon}` : ''}.`);
+    const pj = R.proj.L.length ? `<p class="btexp"><b>Projets</b> (${R.proj.team ? 'eux' : 'vous'}) :<br>${R.proj.L.map(y => `${y.p ? btName(y.p) : 'Toi'} : ${btProjHTML(y)}`).join('<br>')}</p>` : '';
+    const jeux = mhBtn(() => mhShow('Les jeux de la donne', [0, 1, 2, 3].map(p => mhRow(p === 0 ? 'Toi' : btName(p), btSort(R.init[p].slice(), R.t), c => btCardEl(c)))));
+    modal(`<div class="endgame"><h3>${head}</h3>${body}<p class="btexp">${why}</p>${pj}<div class="next">${BT.over ? 'La partie est finie.' : `Partie en ${BT.but} points.`}</div></div>`,
+        [{ label: BT.over ? 'Voir le résultat' : 'Donne suivante', value: 'next' }, jeux, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => { if (v === 'next') { if (BT.over) btShowFinal(); else btNewManche(); } else { btSave(); location.reload(); } });
+}
+function btShowFinal() {
+    const w = BT.winner;
+    btSave();
+    modal(`<div class="endgame"><div class="trophy">${w === 0 ? '🏆' : w === 2 ? '🤝' : '🃏'}</div><h3>${w === 0 ? 'Vous gagnez' : w === 2 ? 'Égalité' : 'Ils gagnent'} : ${BT.scores[0]} à ${BT.scores[1]}</h3>
+        <div class="next">${btPl(BT.manche, 'donne')}. ${w === 0 ? 'Bravo à toi et à ton partenaire !' : w === 2 ? 'Une revanche ?' : 'Ce sera pour la prochaine fois.'}</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'new') btNewPartie();
+        else { saveJSON('baloot_game', null); location.reload(); }
+    });
+}
+function btNewPartie() {
+    tirageAuSort(Object.assign(tirFr(BT_RANKS), { jeu: 'baloot', n: 4, nom: btName, suivant: btNext, defaut: () => 3, note: 'Ici, le 10 est juste sous l\'As, comme à la belote. Celui qui commence parle le premier, et il entame. On tourne vers la droite.' }), d => {
+        Object.assign(BT, { scores: [0, 0], history: [], manche: 0, over: false, winner: -1, dealer: (d + 2) % 4 }); btNewManche();
+    });
+}
+function btNewManche(seed, nul) {
+    BT.gen++; if (!nul) BT.manche++; BT.dealer = btNext(BT.dealer);
+    if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (BT.deals = (BT.deals || 0) + 1);
+    btNewDeal(seed); btSave(); btRender(); const f = btFirst(), S = BT.S;
+    BT.log = [`Donne ${BT.manche} : ${BT.dealer === 0 ? 'tu donnes' : btName(BT.dealer) + ' donne'}, ${f === 0 ? 'tu parles le premier' : btName(f) + ' parle le premier'}. La carte retournée : ${btMini(S.up)}`]; btMsg(BT.log[0]);
+    setTimeout(S.phase === 'nul' ? btNul : btContinue, TEST && !TEST.realtime ? 0 : 700);
+}
+
+// --- Le joueur ---
+function btSelect(id) {
+    if (!btCanAct()) return;
+    const S = BT.S, c = S.hands[0].find(x => x.id === id);
+    if (!c || S.phase !== 'play') return;
+    if (BT.sel[0] === id) { BT.sel = []; btRender(); return; }
+    if (!btLegal(S, 0).some(x => x.id === id)) { btMsg(`${btUp(btCn(c))} ne va pas. ${btRuleTxt(S, 0)}`, true); return; }
+    BT.sel = [id];
+    if ($('bt-msg').className === 'err') btPrompt();
+    btRender();
+}
+function btHuman(fn) { if (!btCanAct()) return; const r = fn(); if (r && r.ok) { if (TEST && TEST.check) TEST.check(BT, r); btAfter(r); } }
+function btHint() {
+    if (!btCanAct()) return; const S = BT.S, sg = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(1).replace('.', ',');
+    if (S.phase === 'parle') {
+        const a = btAiDit(0), e = BT.lastEv, nm = b => (b.k === 'hokum' ? `Hokum ${SUI(b.t)}` : b.k === 'sun' ? 'Sun' : 'Ashkal') + (b.p ? ` (${btName(b.p)})` : '');
+        hintBox(`<p>💡 ${a === 'pass' ? 'Dis « Pas ».' : `Dis « ${btDitTxt(a)} ».`}</p><p>Dans 60 donnes imaginées (les cartes cachées tirées au hasard), ce que rapporte chaque contrat en moyenne (vos points moins les leurs), et la chance que son preneur le réussisse :</p><table class="sheet"><tr><th></th><th>Rapporte</th><th>Réussi</th></tr>${e.Cs.map((b, i) => `<tr><td style="text-align:left">${nm(b)}</td><td>${sg(e.ev[i])}</td><td>${Math.round(e.win[i] * 100)} %</td></tr>`).join('')}</table>`); return;
+    }
+    if (S.phase === 'double') { const a = btAiDouble(0); hintBox(`<p>💡 ${a === 'non' ? 'Dis « Non ».' : `Dis « ${btDitTxt(a)} ».`}</p><p>Dans 80 donnes imaginées, ton équipe gagne ${Math.round(BT.lastCh * 100)} fois sur 100. Mais l'adversaire n'a pas parlé au hasard : il faut une bonne marge (${Math.round(BT_SEUIL[S.niveau] * 100)} % ici).</p>`); return; }
+    const c = btAiCard(0); BT.sel = [c.id]; btRender(); hintBox(`<p>💡 Joue <b>${btCn(c)}</b>.</p><p>Cette carte a donné le meilleur résultat dans 40 donnes imaginées (les cartes cachées redistribuées au hasard, selon ce que chacun a montré).</p><p><small>La carte est choisie : touche « Jouer ».</small></p>`);
+}
+
+// --- Démarrage, menu, règles ---
+function btStart(opts) {
+    BT.active = true; $('baloot').hidden = false; BT.errs = []; const sv = opts.resume ? loadJSON('baloot_game', null) : null;
+    if (sv && sv.S) { Object.assign(BT, sv, { busy: false, aiRunning: false, sel: [], log: ['Partie reprise.'] }); btRender(); if (BT.S.phase === 'end') { btShowResult(); return; } if (BT.S.phase === 'nul') { btNul(); return; } setTimeout(btContinue, 400); return; }
+    BT.but = +opts.but === 76 ? 76 : 152; BT.doubles = opts.doubles !== 'non'; BT.kawesh = opts.kawesh === 'oui'; BT.niv = +opts.niv === 1 ? 1 : 2; btNewPartie();
+}
+async function btMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Les donnes jouées</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Recommencer<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const rows = BT.history.map(h => `<tr><td>${h.manche}</td><td>${h.t ? 'Hokum ' + SUI(h.t) : 'Sun'} ${h.maker === 0 ? 'toi' : btName(h.maker)}${h.n > 1 ? ' · ×' + h.n : ''}${h.kab >= 0 ? ' · kabout' : ''}</td><td>${h.pts[0]}</td><td>${h.pts[1]}</td></tr>`).join('');
+        modal(`<h3>Feuille de marque</h3><table class="sheet btres"><tr><th>#</th><th>Contrat</th><th>Vous</th><th>Eux</th></tr>${rows}<tr><td></td><td><b>Total</b></td><td><b>${BT.scores[0]}</b></td><td><b>${BT.scores[1]}</b></td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = btStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Baloot</h3><table class="sheet"><tr><th></th><th>Nombre</th><th>%</th></tr>
+            <tr><td>Donnes jouées</td><td>${s.donnes}</td><td></td></tr><tr><td>Donnes gagnées</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.donnes)}</td></tr>
+            <tr><td>Contrats de votre équipe</td><td>${s.prises}</td><td></td></tr><tr><td>… réussis</td><td>${s.prisesGagnees}</td><td>${pc(s.prisesGagnees, s.prises)}</td></tr>
+            <tr><td>Kabouts (tous les plis)</td><td>${s.kabout}</td><td></td></tr><tr><td>Gahwas gagnés</td><td>${s.gahwa}</td><td></td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td></td></tr><tr><td>Gagnées</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer : les points repartent à 0 ?')) btNewPartie(); }
+    else if (v === 'home') { btSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function btRulesHTML() {
+    const C = (r, s) => btMini({ r, s }), D = BT.doubles;
+    return `<h3>Règles : Baloot</h3>${originHTML('baloot')}
+    <h4>En bref</h4><p>Un cousin de la belote. Deux équipes : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. 32 cartes, et on tourne <b>vers la droite</b>. La première équipe à <b>${BT.but} points</b> gagne.</p>
+    <h4>L'ordre et les points</h4><ul><li><b>À l'atout :</b> Valet 20 › 9 : 14 › As 11 › 10 › Roi 4 › Dame 3 › 8 › 7.</li><li><b>Ailleurs, et sans atout :</b> As 11 › 10 › Roi 4 › Dame 3 › Valet 2 › 9 › 8 › 7.</li><li>Le dernier pli : 10 de plus.</li></ul>
+    <h4>Prendre</h4><ul><li>Chacun a 5 cartes, et une carte est retournée. On parle à partir de la droite du donneur.</li>
+        <li><b>Hokum</b> : la couleur de la carte retournée est l'atout. <b>Sun</b> : on joue sans atout. <b>Pas</b> : je passe.</li>
+        <li><b>Ashkal</b> : un Sun, mais la carte va à ton partenaire, qui devient le preneur. Réservé aux deux derniers à parler, et pas si la carte est un As.</li>
+        <li>Après un <b>Hokum</b>, les autres peuvent encore dire <b>Sun</b>, qui est plus fort. Après un <b>Sun</b>, ceux qui parlaient avant peuvent le jouer à leur place.</li>
+        <li>Personne ne prend ? Un 2<sup>e</sup> tour : le Hokum, avec une <b>autre</b> couleur, ou le Sun. Toujours personne : on redonne.</li>
+        <li>Le preneur ramasse la carte et en reçoit 2 ; les autres en reçoivent 3.</li>${BT.kawesh ? '<li><b>Kawesh</b> : cinq cartes qui ne sont que des 7, 8 et 9 annulent la donne.</li>' : ''}</ul>
+    ${D ? `<h4>Doubler</h4><ul><li>En Hokum, un adversaire du preneur peut dire <b>Double</b> ; le preneur répond <b>Triple</b>, l'autre <b>Quatre</b>, et le preneur <b>Gahwa</b> (« le café ») : qui gagne la donne gagne toute la partie !</li><li>Quand on double, <b>le gagnant prend tout</b>.</li><li>Un double ou un quatre peut être <b>fermé</b> : on ne peut plus entamer atout, sauf si on n'a que ça.</li><li>En Sun, on ne peut que doubler, et seulement si le preneur a plus de 100 points et l'autre équipe moins de 100.</li></ul>` : ''}
+    <h4>Jouer</h4><ul><li>Le joueur à droite du donneur entame toujours. Il faut <b>fournir</b>. En Sun, c'est la seule règle.</li>
+        <li><b>Atout demandé</b> : il faut monter si un adversaire est maître.</li><li><b>Pas la couleur demandée</b> : il faut couper, et surcouper, si un adversaire est maître. Tu ne peux pas passer devant : joue ce que tu veux.</li>
+        <li>Ton <b>partenaire est maître</b> : joue ce que tu veux.</li><li class="rappel"><b>Une exception</b> : ton partenaire vient d'entamer, et sa carte n'est pas la plus forte qui reste dans la couleur ? Tu dois couper quand même. Quand elle l'est, on dit « <b>Ekka !</b> » : le jeu le dit pour toi.</li></ul>
+    <h4>Les projets</h4><table class="sheet btres"><tr><th></th><th>Hokum</th><th>Sun</th></tr>
+        <tr><td><b>Sira</b> ${C('A', 'S')}${C('R', 'S')}${C('D', 'S')}</td><td>2</td><td>4</td></tr><tr><td><b>Cinquante</b>, 4 à la suite</td><td>5</td><td>10</td></tr><tr><td><b>Cent</b>, 5 à la suite</td><td>10</td><td>20</td></tr><tr><td><b>Cent</b>, quatre 10, Valets, Dames ou Rois</td><td>10</td><td>20</td></tr><tr><td><b>Quatre cents</b>, quatre As</td><td>10</td><td>40</td></tr></table>
+        <ul><li>Une suite est dans une seule couleur. Deux projets au plus par main, sans carte en commun. Le jeu les annonce pour toi.</li><li><b>Une seule équipe les marque</b> : celle qui a le meilleur. Elle les montre après le premier pli, avec ceux du partenaire. À égalité, c'est celui qui parlait le premier.</li>
+        <li><b>Baloot</b> : Roi et Dame d'atout dans la même main, <b>2 points</b>, pour n'importe quelle équipe. Il ne compte pas si l'une de ces cartes sert dans un « Cent ».</li></ul>
+    <h4>Les comptes</h4><ul><li>Les points des cartes sont divisés par <b>10 en Hokum</b> (16 points à partager), par <b>5 en Sun</b> (26 points). On arrondit, et on ajoute les projets et le baloot.</li>
+        <li>L'équipe du preneur doit faire <b>au moins autant</b> que l'autre : chacun marque alors ses points. Sinon, l'autre équipe prend <b>tout</b>, projets compris.</li>
+        <li>À égalité, c'est l'arrondi qui décide : celui qui y a perdu gagne.</li><li><b>Kabout</b>, tous les plis : <b>25</b> en Hokum, <b>44</b> en Sun, et rien pour les autres.</li>${D ? '<li>Doublé : 16 ou 26 points ×2, ×3 ou ×4, et les projets ×2. Le baloot reste à 2.</li>' : ''}</ul>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte puis « Jouer ». Les cartes interdites sont grisées ; en les touchant, le message dit pourquoi.</li><li>Les atouts ont un fond doré. ℹ️ montre ce qui a été dit, les projets, les cartes tombées et le dernier pli ; 💡 conseille l'enchère et la carte.</li></ul>
+    <h4>Conseils</h4><ul><li>Hokum : le Valet et le 9, ou le Valet, l'As et un As à côté.</li><li>Sun : des As, et des 10 accompagnés. Il rapporte plus que le Hokum.</li><li>L'Ashkal, c'est quand tes As sont ailleurs, et que la carte peut aider ton partenaire.</li></ul>`;
+}
+$('bt-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) btSelect(el.dataset.id); });
+$('bt-center').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) btHuman(() => (BT.S.phase === 'double' ? btDouble(0, b.dataset.k) : btDit(0, b.dataset.k))); });
+$('bt-acts').addEventListener('click', e => { if (e.target.closest('[data-bt]')) btHuman(() => btPlay(0, BT.sel[0])); });
+$('bt-info').addEventListener('click', e => { if (e.target.closest('.infob')) btShowInfo(); });
+$('bt-hint').addEventListener('click', btHint);
+$('bt-rules').addEventListener('click', () => showHelp(btRulesHTML()));
+$('bt-menu').addEventListener('click', btMenu);
+window.addEventListener('resize', () => { if (BT.active) btRender(); });
+document.addEventListener('visibilitychange', () => { if (BT.active) btSave(); });
+window.baloot = { BT };
+// Le Baloot : sa carte d'identité (nom, famille, origine…), ses réglages, et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'baloot',
+    pays: 'Arabie saoudite, Koweït',
+    nom: 'Baloot',
+    nomOrigine: 'بلوت',
+    famille: 'plis',
+    sous: 'à 4, en équipes',
+    desc: 'La belote des Saoudiens : on prend la carte retournée en « Hokum » (avec atout) ou en « Sun » (sans atout), on annonce ses projets, et on peut doubler jusqu\'au « gahwa », où une seule donne décide de la partie.',
+    origine: `Le grand jeu de cartes d'Arabie saoudite, joué en famille, entre amis, et dans de grands championnats. Il ressemble beaucoup à la belote : on raconte qu'il est arrivé il y a plus d'un siècle, de France ou par l'Inde, personne n'en est sûr. Son nom vient sans doute de « belote ». <i>Hokum</i> veut dire « le jugement », et <i>gahwa</i>, « le café ». Règles de Pagat (pagat.com/jass/baloot.html), recoupées avec des sites saoudiens.`,
+    actif: () => BT.active,
+    enregistrer: () => btSave(),
+    partie: () => { const s = loadJSON('baloot_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le Baloot · donne ${s.manche} · vous ${s.scores[0]} – ${s.scores[1]} eux`,
+    enregistree: s => `Baloot enregistré : donne ${s.manche}, vous <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> eux.`,
+    reprendre: () => btStart({ resume: true }),
+    ordis: () => 3,
+    reglages: [{
+        lignes: [
+            { titre: 'Baloot : la partie', cle: 'btBut', choix: [[76, '76 points (courte)'], [152, '152 points']], defaut: 152 },
+            TON_NOM,
+            { titre: 'Doubler, tripler… jusqu\'au gahwa', cle: 'btDoubles', choix: [['oui', 'Oui'], ['non', 'Non']], defaut: 'oui' },
+            { titre: 'Cinq cartes sans figure (« kawesh »)', cle: 'btKawesh', choix: [['non', 'On joue'], ['oui', 'On redonne']], defaut: 'non' },
+            { titre: 'Les adversaires', cle: 'btNiv', choix: [[1, 'Débutants'], [2, 'Réfléchissent']], defaut: 2 },
+            VITESSE,
+        ],
+        texte: () => 'Tu connais la belote ? Mêmes cartes et mêmes valeurs. Ce qui change : une carte à prendre à deux façons, les projets, et la marque, par 16 ou 26 points.' + resultatsHTML(Object.assign({ manches: btStats().donnes }, btStats())),
+    }],
+    lancer: o => btStart({ but: o.btBut, doubles: o.btDoubles, kawesh: o.btKawesh, niv: o.btNiv }),
+    regles: o => avecTemp(BT, { but: +o.btBut, doubles: o.btDoubles !== 'non', kawesh: o.btKawesh === 'oui' }, btRulesHTML),
+    test: T => btStart(T),
 });
 // =====================================================================
 // LE TRESSETTE : les cartes italiennes, dessinées pour ce jeu (40 cartes)
@@ -40551,8 +41253,9 @@ function vpShowResult() {
     if (TEST && TEST.vpBots) { hook('onPartitionFin', R, VP); setTimeout(() => { if (!(TEST.stop && TEST.stop())) vpNewPartie(); }, 0); return; }
     const moi = R.w === 0, t = R.w < 0 ? 'La solution' : moi ? (R.seul ? 'Il ne reste que toi !' : 'Tu as trouvé !') : R.seul ? `Il ne reste que ${vpName(R.w)}` : `${vpName(R.w)} a trouvé`;
     modal(`<div class="endgame"><div class="trophy">${moi ? '🏆' : '🎼'}</div><h3>${t}</h3><p>La partition était cachée <b>${VP_DANS[R.sol.quoi]}</b>, <b>${VP_A[R.sol.ou]}</b>, par <b>${vpNom(R.sol.qui)}</b> !</p><div class="vpres">${[R.sol.qui, R.sol.quoi, R.sol.ou].map(vpArt).join('')}</div><div class="next">${R.tours} tour${R.tours > 1 ? 's' : ''}, ${R.hypos} hypothèse${R.hypos > 1 ? 's' : ''}.${R.elim.length ? ' Accusation fausse : ' + R.elim.map(vpName).join(', ') + '.' : ''}</div></div>`,
-        [{ label: 'Nouvelle enquête', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
-        if (v === 'new') vpNewPartie(); else { saveJSON('partition_game', null); location.reload(); }
+        [{ label: 'Nouvelle enquête', value: 'new' }, { label: '📓 Mon carnet', value: 'carnet', sec: true }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'carnet') vpCarnet().then(vpShowResult);      // on le relit, puis on revient ici
+        else if (v === 'new') vpNewPartie(); else { saveJSON('partition_game', null); location.reload(); }
     });
 }
 // --- Au début de chaque enquête : choisir son choriste, donc sa couleur et son point de départ ---
@@ -40671,7 +41374,8 @@ function vpRefait() {
     document.querySelectorAll('.vpcarn').forEach(x => { x.innerHTML = vpCarnetHTML(); }); document.querySelectorAll('.vplist').forEach(x => { x.innerHTML = vpListeHTML(); });
     const R = vpOuEst(); document.querySelectorAll('[data-vpk]').forEach(b => { const t = R[b.dataset.vpk]; b.dataset.ou = t; b.classList.toggle('ex', !!t && t !== 'enveloppe'); b.classList.toggle('ouic', t === 'enveloppe'); });
 }
-const vpCarnet = () => (VP.why = null, 0) || infoPage('Mon carnet d\'enquête', [{ h: '', html: `<div class="vpcarn vplit">${vpCarnetHTML()}</div>` }, { h: 'Les hypothèses', html: `<div class="vplist">${vpListeHTML()}</div>` }]);
+const vpCarnet = () => (VP.why = null, 0) || infoPage('Mon carnet d\'enquête', [{ h: '', html: `<div class="vpcarn vplit">${vpCarnetHTML()}</div>` }, { h: 'Les hypothèses', html: `<div class="vplist">${vpListeHTML()}</div>` },
+    VP.S.acc.some(a => !a.juste) ? { h: 'Les accusations fausses', html: VP.S.acc.filter(a => !a.juste).map(a => `<div>${vpName(a.p)} : ${vpPhrase(a)}</div>`).join('') } : null]);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-vpnote]'); if (!b) return; b.dataset.vpnote.split(' ').forEach(x => { const [c, q] = x.split('|'); (VP.notes[c] = VP.notes[c] || {})[q] = 'v'; }); vpSave(); vpRefait(); });
 function vpListeHTML() {
     const S = VP.S, li = S.hist.map((h, i) => {
@@ -40682,11 +41386,6 @@ function vpListeHTML() {
         return `<div class="vphist"><span class="n">n° ${i + 1}</span> <b>${vpName(h.p)}</b> ${h.p === 0 && !pname0(0) ? 'as' : 'a'} proposé :<div class="vpl3">${T.map(c => `<span class="${cl(c)}">${VP_C[c].t === 'qui' ? VP_C[c].court : vpNom(c)}</span>`).join('')}</div>${rien}${fin}${P ? '' : '.'}${D || P ? `<div class="ded">→ ${(D || P).txt}${note}${vpExplique((D || P).why || [])}</div>` : ''}</div>`.replace('<b>Toi</b> as proposé', '<b>Tu</b> as proposé');
     });
     return (li.reverse().join('') || '<p>Aucune hypothèse pour l\'instant.</p>') + (li.length ? '<p style="font-size:12.500px"><s>Barrée</s> : ce joueur ne peut pas l\'avoir, d\'après ton carnet. En jaune : il a montré l\'une de celles-là. En vert : c\'est celle-ci. En or : elle est dans l\'enveloppe.</p>' : '');
-}
-function vpHistorique() {
-    const S = VP.S;
-    infoPage('Les hypothèses', [{ h: '', html: `<div class="vplist vplit">${vpListeHTML()}</div>` },
-        S.acc.length ? { h: 'Les accusations fausses', html: S.acc.filter(a => !a.juste).map(a => `<div>${vpName(a.p)} : ${vpPhrase(a)}</div>`).join('') } : null]);
 }
 // l'indice : ce qu'on peut déduire de tout ce que tu as vu et entendu
 function vpHint() {
@@ -40762,11 +41461,11 @@ function vpRulesHTML() {
         <li>Exemple : tu es à la buvette, et Ordi 2 joue Prosper. Tu proposes « Prosper, dans le panier, à la buvette » : le pion d'Ordi 2 arrive à la buvette. Cela ne veut pas dire qu'il est coupable, et cela peut l'éloigner du lieu où il allait.</li>
         <li>Les autres répondent dans l'ordre. Celui qui n'a aucune des trois cartes dit non. Le premier qui en a une <b>te la montre en secret</b>, une seule, et on s'arrête là.</li></ul>
     <h4>L'accusation</h4><ul><li>Quand tu es sûr, à ton tour, accuse : les trois cartes de ton choix, où que tu sois.</li><li class="rappel"><b>Une seule fois !</b> Si c'est faux, tu ne joues plus, mais tu réponds encore aux autres. S'il ne reste qu'un joueur, il gagne.</li></ul>
-    <h4>Sur cet écran</h4><ul><li>Après les dés, touche une case bleue ou un lieu entouré, puis « J'y vais ».</li><li><b>📓 Le carnet</b> : ${VP.carnet === 'auto' ? 'le jeu y note tes cartes, celles qu\'on t\'a montrées et ceux qui ont dit non. Les déductions sont pour toi' : VP.carnet === 'tout' ? 'option choisie : le jeu y note aussi toutes les déductions sûres' : 'option choisie : tu notes tout toi-même, sauf tes propres cartes'}. Touche une case pour la marquer. Il est aussi sous tes yeux quand tu fais une hypothèse, et chaque carte y porte une étiquette quand on sait où elle est : « à toi », « chez O2 », « enveloppe ».</li>
-        <li><b>💬 Les hypothèses</b> : tout ce qui a été dit, numéroté. Quand un joueur montre une carte à un autre, celles qu'il ne peut pas avoir sont barrées d'après ton carnet : il a montré l'une des autres. Les ordinateurs attendent pendant que tu lis.</li><li><b>💡</b> : une déduction que tu peux faire avec ce que tu sais.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>Après les dés, touche une case bleue ou un lieu entouré, puis « J'y vais ».</li><li><b>📓 Le carnet</b> : ${VP.carnet === 'auto' ? 'le jeu y note tes cartes, celles qu\'on t\'a montrées et ceux qui ont dit non. Les déductions sont pour toi' : VP.carnet === 'tout' ? 'option choisie : le jeu y note aussi toutes les déductions sûres' : 'option choisie : tu notes tout toi-même, sauf tes propres cartes'}. Touche une case pour la marquer. Il est aussi sous tes yeux quand tu fais une hypothèse, tu peux le relire à la fin de l'enquête, et chaque carte y porte une étiquette quand on sait où elle est : « à toi », « chez O2 », « enveloppe ».</li>
+        <li><b>Les hypothèses</b>, sous le tableau du carnet : tout ce qui a été dit, numéroté. Quand un joueur montre une carte à un autre, celles qu'il ne peut pas avoir sont barrées d'après ton carnet : il a montré l'une des autres. Les ordinateurs attendent pendant que tu lis.</li><li><b>💡</b> : une déduction que tu peux faire avec ce que tu sais.</li></ul>
     <h4>Lire le carnet</h4><ul><li>✓ : il l'a. ✗ : il ne l'a pas. ? : ta marque « peut-être ». La colonne ✉️ est l'enveloppe. À côté de chaque choriste, le nom du joueur qui le joue, s'il y en a un : pratique pour savoir qui tu déplaces en le nommant.</li>
         ${VP.carnet === 'moi' ? '<li>Option choisie : tu notes tout toi-même. Avec les autres réglages du carnet, le jeu met aussi des ✗ rouges et des petits chiffres, expliqués ici.</li>' : `<li><b style="color:#c62828">✗ rouge</b> : ce joueur n'a rien montré quand on a demandé cette carte. ✗ gris : tu sais que la carte est ailleurs.</li>
-        <li><b>Les petits chiffres</b> sont des numéros d'hypothèses de la liste 💬. Un 7 chez Ordi 2 veut dire : à l'hypothèse n° 7, Ordi 2 a montré une carte, et c'est <b>peut-être</b> celle-là.</li></ul>
+        <li><b>Les petits chiffres</b> sont des numéros d'hypothèses : la liste est sous le tableau. Un 7 chez Ordi 2 veut dire : à l'hypothèse n° 7, Ordi 2 a montré une carte, et c'est <b>peut-être</b> celle-là.</li></ul>
     <p>Exemple : à l'hypothèse n° 7, Ordi 1 propose Colette, l'accordéon et la buvette, et Ordi 2 lui montre une carte. Tu ne sais pas laquelle : un petit 7 se met aux trois. <b>Ordi 2 a au moins une des cartes marquées 7.</b></p>
     <table class="vpcar" style="width:auto;margin:6px auto"><tr><th></th><th>D'abord</th><th>Plus tard</th></tr>${[['Colette', '✗', 'x xr'], ['L\'accordéon', '✗', 'x'], ['La buvette', '✓', 'v']].map(([n, m, c]) => `<tr><td>${n}</td><td style="width:70px"><small>7</small></td><td style="width:70px" class="${c}"><b>${m}</b></td></tr>`).join('')}</table>
     <p>Plus tard, Ordi 2 ne montre rien quand on demande Colette, et tu vois l'accordéon chez Ordi 3. Il ne reste que la buvette, et le 7 y passe en vert : <b>c'est Ordi 2 qui l'a</b>. La liste te le dit aussi, avec le bouton « Noter ».</p>
@@ -40806,7 +41505,6 @@ $('vp-acts').addEventListener('click', async e => {
     else if (k === 'accuse') { const a = await vpDemande(true); if (a && vpTour()) vpFaitAccuse(0, a); }
 });
 $('vp-carnet').addEventListener('click', () => { if (VP.S) vpCarnet(); });
-$('vp-hist').addEventListener('click', () => { if (VP.S) vpHistorique(); });
 $('vp-hint').addEventListener('click', vpHint);
 $('vp-rules').addEventListener('click', () => showHelp(vpRulesHTML()));
 $('vp-menu').addEventListener('click', vpMenu);
