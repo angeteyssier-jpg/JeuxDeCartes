@@ -3130,6 +3130,28 @@
     .sheet.kksheet { margin: 8px auto 0; }
     .kkleft { font-size: 13px; color: #444; }
     @media (min-width: 700px) and (min-height: 760px) { #koikoi { --kw: 56px; --tw: 54px; --sw: 26px; } }
+    /* ===================== GO-STOP ===================== */
+    #gostop { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #7a1f24; max-width: 900px; margin: 0 auto; --kw: min(46px, calc((100vw - 22px) / 7 - 3px)); --sw: 21px; } #gostop.deux { --kw: min(46px, calc((100vw - 12px) / 10 - 2px)); } #gostop[hidden] { display: none; }
+    #gs-stats { flex: 1; display: flex; gap: 5px; min-width: 0; font-size: 12.500px; line-height: 1.250; } #gs-stats .chip { font-size: 12px; padding: 2px 7px; white-space: nowrap; }
+    .gsc { position: relative; flex-shrink: 0; border-radius: 4px; } .gsc svg { width: 100%; height: 100%; display: block; }
+    .gsj { flex-shrink: 0; padding: 2px 6px; border-left: 4px solid transparent; } .gsj.turn { border-left-color: #ffd54f; background: rgba(0,0,0,.22); } #gs-opps { flex-shrink: 0; } #gs-opps .gsj + .gsj { border-top: 1px solid rgba(255,255,255,.18); }
+    .gshead { display: flex; gap: 7px; align-items: baseline; font-size: 13px; line-height: 17px; height: 17px; white-space: nowrap; overflow: hidden; } .gshead .pt { margin-left: auto; overflow: hidden; text-overflow: ellipsis; font-size: 12px; } .gshead .pt b { color: #ffe082; font-size: 13px; } .gstag { background: #ffd54f; color: #222; font-weight: 800; border-radius: 6px; padding: 0 5px; font-size: 11px; }
+    .gscaps { display: flex; gap: 5px; height: calc(var(--sw) * 1.600 + 1px); } .gsg { position: relative; height: 100%; border-radius: 4px; background: rgba(0,0,0,.2); } .gsg .gsc { position: absolute; top: 0; width: var(--sw); height: calc(var(--sw) * 1.600); } .gsg span { position: absolute; right: 1px; bottom: 0; font-size: 10px; font-weight: 800; line-height: 13px; background: rgba(0,0,0,.72); border-radius: 6px; padding: 0 4px; z-index: 40; } .gsg.vide span { opacity: .55; background: none; font-weight: 500; }
+    #gs-me { flex-shrink: 0; --sw: 24px; }
+    .gspres { flex-shrink: 0; font-size: 11.500px; line-height: 15px; height: 15px; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #b9f6ca; } .gspres.op { color: #ffe082; }
+    #gs-mid { flex: 1 1 0; min-height: 0; display: flex; gap: 6px; align-items: center; padding: 3px 6px; background: #0b5d2b; margin: 2px 4px; border-radius: 10px; }
+    #gs-deck { flex-shrink: 0; width: 46px; display: flex; flex-direction: column; align-items: center; gap: 5px; } #gs-deck .gsc { width: 38px; height: 61px; } .gspile { position: relative; width: 38px; height: 61px; } .gspile > span { position: absolute; left: -5px; bottom: -4px; background: rgba(0,0,0,.78); border-radius: 10px; font-size: 11px; font-weight: 800; padding: 0 6px; } .gsy { width: 42px; height: 65px; display: grid; place-items: center; border: 1px dashed rgba(255,255,255,.2); border-radius: 5px; } .gsy.on { border-color: transparent; } .gsy.on .gsc { box-shadow: 0 0 0 3px #ffd54f; }
+    #gs-table { flex: 1; align-self: stretch; display: flex; flex-wrap: wrap; gap: 5px 7px; justify-content: center; align-content: center; min-width: 0; overflow: hidden; } .gsm { display: flex; border-radius: 5px; } .gsm .gsc { width: var(--tw); height: calc(var(--tw) * 1.600); } .gsm .gsc + .gsc { margin-left: calc(var(--tw) * -.420); } .gsm.cible { box-shadow: 0 0 0 3px #fff; } .gsm .pose { box-shadow: 0 0 0 3px #ffd54f; z-index: 2; } .gsm.trois { background: #ffb300; box-shadow: 0 0 0 2px #ffb300; } .gsm.trois.cible { box-shadow: 0 0 0 4px #fff; }
+    #gs-phase { flex-shrink: 0; text-align: center; font-size: 12px; line-height: 18px; height: 18px; white-space: nowrap; overflow: hidden; } #gs-phase span { opacity: .55; padding: 0 5px; border-radius: 8px; } #gs-phase span.fait { opacity: .85; } #gs-phase span.on { opacity: 1; background: #ffd54f; color: #222; font-weight: 800; }
+    #gs-msg { flex-shrink: 0; font-size: 13px; line-height: 17px; height: 70px; padding: 1px 10px; overflow-y: auto; display: flex; box-sizing: border-box; } #gs-msg > div { margin: auto; text-align: center; } #gs-msg.petit { font-size: 11.500px; line-height: 14px; } #gs-msg.err { color: #ffe082; }
+    #gs-acts { flex-shrink: 0; display: flex; justify-content: center; align-items: center; gap: 6px; height: 48px; padding: 0 5px; } #gs-acts .act { padding: 5px 10px; font-size: 14px; line-height: 1.120; min-width: 0; min-height: 40px; } #gs-acts .act small { display: block; font-size: 10.500px; font-weight: 500; opacity: .9; } #gs-acts .act.go { background: #ff8f00; color: #fff; } #gs-acts .act.sp { background: #7b3fa0; color: #fff; }
+    #gs-hand { flex-shrink: 0; display: flex; justify-content: center; gap: 3px; padding: 15px 4px calc(6px + env(safe-area-inset-bottom)); height: calc(var(--kw) * 1.600); box-sizing: content-box; } #gostop.deux #gs-hand { gap: 2px; } #gs-hand .gsc { width: var(--kw); height: calc(var(--kw) * 1.600); cursor: pointer; transition: transform .12s; } #gs-hand .gsc.sel { transform: translateY(-13px); box-shadow: 0 0 0 3px #ffd54f; } #gs-hand .gsc.peut::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 7px; height: 7px; margin-left: -3.500px; border-radius: 50%; background: #69f0ae; }
+    @media (max-height: 600px) { #gostop { --sw: 18px; } #gs-me { --sw: 20px; } #gs-msg { height: 54px; } #gs-msg.petit { font-size: 11px; line-height: 13px; } #gostop { --kw: min(40px, calc((100vw - 22px) / 7 - 3px)); } #gs-deck .gsy { display: none; } #gs-deck .gsy.on { display: grid; position: absolute; margin-top: 0; z-index: 5; } }
+    @media (min-width: 700px) and (min-height: 760px) { #gostop, #gostop.deux { --kw: 58px; --sw: 27px; } #gs-me { --sw: 31px; } }
+    @media (orientation: landscape) and (max-height: 520px) {
+        #gostop, #gostop.deux { display: grid; max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 15px 1fr 18px 48px; --kw: min(38px, calc(50vw / 10 - 5px)); --sw: 18px; } #gostop[hidden] { display: none; } #gostop > header { grid-column: 1 / 3; } #gs-opps { grid-column: 1; grid-row: 2; } #gs-warn { grid-column: 1; grid-row: 3; } #gs-mid { grid-column: 1; grid-row: 4 / 7; } #gs-me { grid-column: 2; grid-row: 2; } #gs-msg { grid-column: 2; grid-row: 3 / 5; height: auto; } #gs-phase { grid-column: 2; grid-row: 5; display: none; } #gs-acts { grid-column: 2; grid-row: 5 / 7; } #gs-hand { grid-column: 1 / 3; grid-row: 7; } #gs-deck { flex-direction: row; width: 92px; }
+    }
+    .gsmini { display: inline-flex; flex-wrap: wrap; gap: 2px; vertical-align: middle; } .gsmini .gsc { width: 22px; height: 35px; } .gsmini .gsc svg { width: 22px !important; height: 35px !important; margin: 0 !important; } .sheet.gsres td { text-align: left !important; font-size: 13px; vertical-align: middle; } .sheet.gsres td:last-child { text-align: right !important; white-space: nowrap; font-weight: 700; }
     /* ===================== RONDA ===================== */
     #ronda { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
              --cw: 72px; --ch: 104px; --tw: 62px; --th: 90px; }
@@ -4145,6 +4167,23 @@
     <div id="kk-me" class="kkside"></div>
     <div id="kk-hand"></div>
 </div>
+<div id="gostop" hidden>
+    <header>
+        <button class="top-btn" id="gs-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Go-Stop</span>
+        <div id="gs-stats"></div>
+        <button class="top-btn" id="gs-hint" title="Indice">💡</button>
+        <button class="top-btn" id="gs-rules" title="Règles">?</button>
+    </header>
+    <div id="gs-opps"></div>
+    <div id="gs-warn" class="gspres op"></div>
+    <div id="gs-mid"><div id="gs-deck"></div><div id="gs-table"></div></div>
+    <div id="gs-phase"></div>
+    <div id="gs-msg"></div>
+    <div id="gs-acts"></div>
+    <div id="gs-me"></div>
+    <div id="gs-hand"></div>
+</div>
 <div id="ronda" hidden>
     <header>
         <button class="top-btn" id="rd-menu" title="Menu : statistiques, écran de départ">☰</button>
@@ -4217,7 +4256,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.47';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.48';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -44549,7 +44588,7 @@ declareJeu({
     famille: 'peche',
     sous: 'à 2, cartes des fleurs',
     desc: 'Avec les 48 cartes Hanafuda (« cartes des fleurs », 4 par mois), on prend la carte du même mois sur la table pour former des combinaisons. Puis on choisit : s\'arrêter et marquer, ou dire « koi-koi ! » et risquer tout pour faire plus.',
-    origine: `Les cartes à jouer arrivent au Japon avec les Portugais au XVI<sup>e</sup> siècle. Pour contourner les interdictions de jeux d'argent, on invente les <i>hanafuda</i> (花札, « cartes des fleurs ») : pas de chiffres, mais les fleurs des 12 mois de l'année. Nintendo est né en 1889 comme fabricant de hanafuda. Le Koi-Koi (« viens, viens ! »), à deux, en est aujourd'hui le jeu le plus joué ; on l'appelle Go-Stop en Corée.`,
+    origine: `Les cartes à jouer arrivent au Japon avec les Portugais au XVI<sup>e</sup> siècle. Pour contourner les interdictions de jeux d'argent, on invente les <i>hanafuda</i> (花札, « cartes des fleurs ») : pas de chiffres, mais les fleurs des 12 mois de l'année. Nintendo est né en 1889 comme fabricant de hanafuda. Le Koi-Koi (« viens, viens ! »), à deux, en est aujourd'hui le jeu le plus joué. En Corée, les mêmes cartes servent à un cousin, le Go-Stop.`,
     actif: () => KK.active,
     enregistrer: () => kkSave(),
     partie: () => { const s = loadJSON('koikoi_game', null); return s && s.hands && !s.fin ? s : null; },
@@ -44575,6 +44614,537 @@ declareJeu({
     lancer: o => kkStart({ mois: o.kkMois, koi: o.kkKoi, fetes: o.kkFetes, nul: o.kkNul }),
     regles: o => avecTemp(KK, { nb: o.kkMois, rules: { koi: o.kkKoi, fetes: o.kkFetes, nul: o.kkNul, coupe: true } }, kkRulesHTML),
     test: T => kkStart({ mois: T.mois || 12, koi: T.koi, fetes: T.fetes !== false, nul: T.nul }),
+});
+// =====================================================================
+// GO-STOP (Corée, 고스톱) — avec les cartes à fleurs du Koi-Koi (là-bas, « hwatu »), à 2 ou 3.
+// Règles : Pagat (fishing/gostop), Wikipédia, et l'usage coréen pour le « pi-bak » et la bombe.
+// Un tour : une carte de sa main, puis la pioche ; on prend les cartes du même mois. Dès 3 points (7 à deux) : « Stop » ou « Go ».
+// Tout l'état d'une manche est dans S (un objet simple, pour que l'ordinateur puisse jouer des fins de manche dans sa tête).
+// =====================================================================
+const GS = {
+    active: false, S: null, n: 3, nb: 10, manche: 0, pts: [0, 0, 0], oya: 0, nag: 1, history: [], fin: false, niv: 2,
+    O: { seuil: 'auto', bonus: false, spec: true, nag: true }, sel: null, busy: false, gen: 0, deals: 0, log: [], errs: [], winner: -1,
+};
+const GS_C = Object.assign({}, KK_BY, { j2: { id: 'j2', m: 0, t: 'P', f: 'bonus' }, j3: { id: 'j3', m: 0, t: 'P', f: 'bonus' } });
+const gsM = id => GS_C[id].m;
+const GS_PI = { '12d': 2, '11d': 2, j2: 2, j3: 3 };                            // les simples qui comptent double (ou triple)
+const gsPi = id => GS_PI[id] || 1;
+const GS_GODORI = ['2a', '4a', '8b'], GS_HONG = ['1b', '2b', '3b'], GS_CHEONG = ['6b', '9b', '10b'], GS_CHO = ['4b', '5b', '7b'];
+const GS_NOMS = {
+    gwang5: ['O-gwang', 'les 5 lumières'], gwang4: ['Sa-gwang', '4 lumières'], gwang3: ['Sam-gwang', '3 lumières, sans la pluie'], bi3: ['Bi-gwang', '3 lumières, avec l\'homme à l\'ombrelle (la pluie)'],
+    godori: ['Godori', 'les 3 cartes d\'oiseaux : rossignol, coucou, oies'], hong: ['Hongdan', 'les 3 rubans rouges écrits (pin, prunier, cerisier)'], cheong: ['Cheongdan', 'les 3 rubans bleus (pivoine, chrysanthème, érable)'],
+    cho: ['Chodan', 'les 3 rubans rouges sans écriture (glycine, iris, lespédèze)'], anim: ['Yeol', '5 animaux, +1 par animal en plus'], rub: ['Tti', '5 rubans, +1 par ruban en plus'], pi: ['Pi', '10 simples, +1 par simple en plus'],
+};
+// les points d'un tas de cartes prises ; la coupe de saké compte comme animal ou comme deux simples, au mieux
+function gsPoints(caps) {
+    const a = new Set(caps), tous = L => a.has(L[0]) && a.has(L[1]) && a.has(L[2]);
+    let L = 0, A = 0, R = 0, P = 0;
+    for (const id of caps) { const t = GS_C[id].t; if (t === 'L') L++; else if (t === 'A') A++; else if (t === 'R') R++; else P += gsPi(id); }
+    const fixe = [], met = (k, p, n) => fixe.push({ k, pts: p, n });
+    if (L === 5) met('gwang5', 15); else if (L === 4) met('gwang4', 4); else if (L === 3) { if (a.has('11a')) met('bi3', 2); else met('gwang3', 3); }
+    if (tous(GS_GODORI)) met('godori', 5); if (tous(GS_HONG)) met('hong', 3); if (tous(GS_CHEONG)) met('cheong', 3); if (tous(GS_CHO)) met('cho', 3);
+    if (R >= 5) met('rub', R - 4, R);
+    const va = (na, np) => (na >= 5 ? na - 4 : 0) + (np >= 10 ? np - 9 : 0), cup = a.has('9a') && va(A - 1, P + 2) > va(A, P);      // la coupe : du côté qui rapporte le plus
+    if (cup) { A--; P += 2; }
+    if (A >= 5) met('anim', A - 4, A); if (P >= 10) met('pi', P - 9, P);
+    let total = 0; for (const f of fixe) total += f.pts;
+    return { list: fixe, total, L, A, R, P, cup };
+}
+const gsSeuil = (n, O) => (O.seuil === 'auto' ? (n === 2 ? 7 : 3) : +O.seuil);
+
+// ================= La donne =================
+function gsMelange(L, rnd) { const d = L.slice(); for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } return d; }
+const gsParMois = L => { const o = {}; L.forEach(id => { const m = gsM(id); if (m) o[m] = (o[m] || 0) + 1; }); return o; };
+const gsTri = H => H.sort((a, b) => (gsM(a) || 99) - (gsM(b) || 99) || 'LARP'.indexOf(GS_C[a].t) - 'LARP'.indexOf(GS_C[b].t));
+function gsDonne(n, O, oya, rnd) {
+    const jeu = KK_CARDS.map(c => c.id).concat(O.bonus ? ['j2', 'j3'] : []), h = n === 2 ? 10 : 7, t = n === 2 ? 8 : 6;
+    let S, k = 0;
+    do {
+        const d = gsMelange(jeu, rnd), z = () => Array(n).fill(0);
+        S = { n, O, oya, turn: oya, phase: 'play', hands: Array.from({ length: n }, () => d.splice(-h)), table: d.splice(-t), caps: Array.from({ length: n }, () => []), deck: d, play: null, y: null, jok: [],
+            best: z(), go: z(), dernierGo: -1, sec: z(), bom: z(), saute: z(), montre: Array.from({ length: n }, () => []), pp: z(), tours: z(), att: {}, pile: {}, div: z(), nag: 1, over: false, res: null };
+        // une carte bonus sur la table : le donneur la ramasse, et on la remplace
+        while (S.table.some(id => !gsM(id))) { const j = S.table.find(id => !gsM(id)); S.table.splice(S.table.indexOf(j), 1); S.caps[oya].push(j); S.table.push(S.deck.pop()); }
+        k++;
+    } while (Object.values(gsParMois(S.table)).includes(4) && k < 60);          // les 4 cartes d'un mois sur la table : on redonne
+    S.redonne = k - 1; S.hands.forEach(gsTri);
+    return S;
+}
+// les 4 cartes d'un mois dans une main : elle gagne tout de suite
+function gsQuatre(S) { for (let k = 0; k < S.n; k++) { const p = (S.oya + k) % S.n, M = gsParMois(S.hands[p]), m = Object.keys(M).find(x => M[x] === 4); if (m) { gsFin(S, { p, quatre: +m }); return true; } } return false; }
+
+// ================= Le tour =================
+const gsDuMois = (S, m) => S.table.filter(id => gsM(id) === m);
+const gsResteTours = (S, p) => S.hands[p].length + S.saute[p];
+// les mois dont on a trois cartes en main : à secouer (rien sur la table), ou bombe (la quatrième est sur la table)
+const gsTrois = (S, p) => { const M = gsParMois(S.hands[p]); return Object.keys(M).filter(m => M[m] === 3).map(Number); };
+const gsSecouables = (S, p) => gsTrois(S, p).filter(m => !S.montre[p].includes(m) && !gsDuMois(S, m).length);
+const gsBombes = (S, p) => gsTrois(S, p).filter(m => gsDuMois(S, m).length === 1);
+function gsNon(S, p, a) {
+    if (S.over || S.turn !== p || S.phase !== 'play') return 'Ce n\'est pas le moment.';
+    if (a.secoue) return gsSecouables(S, p).includes(a.secoue) ? '' : 'Il faut trois cartes du même mois en main, et aucune sur la table.';
+    if (a.bombe) return gsBombes(S, p).includes(a.bombe) ? '' : 'Il faut trois cartes du mois en main, et la quatrième sur la table.';
+    if (a.passe) return S.saute[p] ? '' : 'Tu dois jouer une carte.';
+    if (!S.hands[p].includes(a.id)) return 'Cette carte n\'est pas dans ta main.';
+    if (gsM(a.id) && gsDuMois(S, gsM(a.id)).length === 2 && !gsDuMois(S, gsM(a.id)).includes(a.cible)) return 'Deux cartes de ce mois sont sur la table : choisis celle que tu prends.';
+    return '';
+}
+// a : { id, cible } une carte · { secoue: mois } montrer trois cartes · { bombe: mois } · { passe: true } seulement la pioche (après une bombe)
+function gsJoue(S, p, a) {
+    const w = gsNon(S, p, a); if (w) return { ok: false, why: w };
+    if (a.secoue) { S.montre[p].push(a.secoue); S.sec[p]++; return { ok: true, secoue: a.secoue, rejoue: true }; }
+    if (a.id && !gsM(a.id)) {                                                  // une carte bonus : dans ses prises, et on en pioche une autre
+        S.hands[p].splice(S.hands[p].indexOf(a.id), 1); S.caps[p].push(a.id); const x = S.deck.pop(); if (x) { S.hands[p].push(x); gsTri(S.hands[p]); }
+        return { ok: true, bonus: a.id, pioche: x, rejoue: true };
+    }
+    const r = { ok: true };
+    if (a.passe) { S.saute[p]--; S.play = null; r.passe = true; }
+    else if (a.bombe) { const L = S.hands[p].filter(id => gsM(id) === a.bombe); S.hands[p] = S.hands[p].filter(id => !L.includes(id)); S.play = { ids: L, prend: gsDuMois(S, a.bombe), bombe: true }; S.saute[p] += 2; S.bom[p]++; r.bombe = a.bombe; r.ids = L; r.prend = S.play.prend; }
+    else { const M = gsDuMois(S, gsM(a.id)); S.hands[p].splice(S.hands[p].indexOf(a.id), 1); S.play = { ids: [a.id], prend: M.length === 2 ? [a.cible] : M, bombe: false }; r.id = a.id; r.prend = S.play.prend; }
+    S.phase = 'pioche'; return r;
+}
+const gsPrend = (S, p, ids) => { for (const id of ids) { const i = S.table.indexOf(id); if (i >= 0) S.table.splice(i, 1); S.caps[p].push(id); } };
+// prendre un paquet de trois (« ppeok », ou trois cartes de la donne) : aussi les cartes bonus qui y sont ; rend ce qu'on vole à chacun
+function gsPrendPile(S, p, m) { if (S.att[m]) { S.caps[p].push(...S.att[m]); delete S.att[m]; } const moi = S.pile[m] === p; delete S.pile[m]; return moi ? 2 : 1; }
+// chaque adversaire donne k simples (d'abord les ordinaires) ; rend [[de, id]…]
+function gsVole(S, p, k) {
+    const L = []; for (let q = 0; q < S.n; q++) if (q !== p) for (let i = 0; i < k; i++) { let b = null; for (const id of S.caps[q]) if (GS_C[id].t === 'P' && (b === null || gsPi(id) < gsPi(b))) b = id; if (b) { S.caps[q].splice(S.caps[q].indexOf(b), 1); S.caps[p].push(b); L.push([q, b]); } }
+    return L;
+}
+// retourner la pioche, et prendre
+function gsPioche(S, p) {
+    if (S.over || S.turn !== p || S.phase !== 'pioche') return { ok: false, why: 'Ce n\'est pas le moment.' };
+    const r = { ok: true, ev: [], jok: [] }; let y = S.deck.pop();
+    while (y && !gsM(y)) { r.jok.push(y); y = S.deck.pop(); }
+    r.y = y || null; const P = S.play, m = P ? gsM(P.ids[0]) : 0, fini = !S.deck.length;      // la dernière carte : les prises spéciales ne comptent plus
+    let vol = 0; const sp = (nom, k) => { r.ev.push(nom); if (S.O.spec && !(fini && nom !== 'pile' && nom !== 'mapile' && nom !== 'bombe')) vol += k; };
+    if (P && y && gsM(y) === m && !P.bombe) {
+        const T = gsDuMois(S, m);
+        if (!T.length) { S.caps[p].push(P.ids[0], y); r.prisX = []; r.prisY = [P.ids[0]]; sp('jjok', 1); }
+        else if (T.length === 1) {                                             // ppeok : les trois restent sur la table
+            S.table.push(P.ids[0], y); r.prisX = r.prisY = []; r.ev.push('ppeok'); S.pile[m] = p; S.pp[p]++; if (r.jok.length) { S.att[m] = (S.att[m] || []).concat(r.jok); }
+            S.play = null; S.tours[p]++;
+            if (S.tours[p] === 1) { for (let q = 0; q < S.n; q++) if (q !== p) { S.div[q] -= 3; S.div[p] += 3; } r.premier = true; }
+            if (S.pp[p] === 3) { gsFin(S, { p, trois: true }); r.fin = S.res; return r; }
+            return Object.assign(r, gsApres(S, p));
+        } else { gsPrend(S, p, T); S.caps[p].push(P.ids[0], y); r.prisX = T; r.prisY = []; sp('ttadak', 1); }
+        S.caps[p].push(...r.jok); S.play = null; return gsFinPrises(S, p, r, vol);
+    }
+    S.caps[p].push(...r.jok);
+    if (P) {
+        r.prisX = P.prend.slice();
+        if (!P.prend.length) S.table.push(P.ids[0]);
+        else { gsPrend(S, p, P.prend); S.caps[p].push(...P.ids); if (P.bombe) sp('bombe', 1); else if (P.prend.length === 3) { const k = gsPrendPile(S, p, m); sp(k === 2 ? 'mapile' : 'pile', k); } }
+    }
+    S.play = null;
+    if (y) {
+        const T = gsDuMois(S, gsM(y));
+        if (T.length === 2) { S.y = y; S.phase = 'choix'; S.vol = vol; S.evs = r.ev; r.choix = T; return r; }
+        gsPoseY(S, p, y, T, r, sp);
+    }
+    return gsFinPrises(S, p, r, vol);
+}
+function gsPoseY(S, p, y, T, r, sp) { r.prisY = T.slice(); if (!T.length) S.table.push(y); else { gsPrend(S, p, T); S.caps[p].push(y); if (T.length === 3) { const k = gsPrendPile(S, p, gsM(y)); sp(k === 2 ? 'mapile' : 'pile', k); } } }
+function gsChoisit(S, p, cible) {
+    if (S.over || S.turn !== p || S.phase !== 'choix' || !gsDuMois(S, gsM(S.y)).includes(cible)) return { ok: false, why: 'Choisis une des deux cartes du même mois.' };
+    const r = { ok: true, ev: S.evs, jok: [], y: S.y, suite: true }; gsPoseY(S, p, S.y, [cible], r, () => {}); S.y = null; const v = S.vol; S.vol = 0; S.evs = null; r.ev = r.ev.slice();
+    return gsFinPrises(S, p, r, v);
+}
+function gsFinPrises(S, p, r, vol) {
+    if (!S.table.length && S.deck.length && !r.ev.includes('jjok')) { r.ev.push('sseul'); if (S.O.spec) vol++; }      // il ne reste rien sur la table
+    r.vole = vol ? gsVole(S, p, vol) : []; S.tours[p]++;
+    return Object.assign(r, gsApres(S, p));
+}
+// fin du tour : assez de points ? (et plus qu'au dernier « Go ») : Stop ou Go
+function gsApres(S, p) {
+    const T = gsPoints(S.caps[p]).total, r = { total: T };
+    if (T >= gsSeuil(S.n, S.O) && T > S.best[p]) {
+        if (!gsResteTours(S, p)) { gsFin(S, { p }); return Object.assign(r, { force: true, fin: S.res }); }
+        S.phase = 'go'; r.demande = true; return r;
+    }
+    return Object.assign(r, gsSuivant(S, p));
+}
+function gsSuivant(S, p) {
+    for (let k = 1; k <= S.n; k++) { const q = (p + k) % S.n; if (gsResteTours(S, q) && S.deck.length) { S.turn = q; S.phase = 'play'; return {}; } }
+    gsFin(S, { nul: true }); return { fin: S.res };
+}
+function gsDecide(S, p, v) {
+    if (S.over || S.turn !== p || S.phase !== 'go') return { ok: false, why: 'Ce n\'est pas le moment.' };
+    if (v === 'stop') { gsFin(S, { p }); return { ok: true, v, fin: S.res }; }
+    S.go[p]++; S.best[p] = gsPoints(S.caps[p]).total; S.dernierGo = p;
+    return Object.assign({ ok: true, v }, gsSuivant(S, p));
+}
+// ================= Les comptes =================
+// ce que paie chaque perdant : (points + Go) × les doubles ; rend { p, base, plus, mult: [[raison, ×]], perd: [{ q, x: [raisons], pts }], gain: [par joueur] }
+function gsCompte(S, p) {
+    const Y = gsPoints(S.caps[p]), g = S.go[p], plus = Math.min(g, 2), mult = [], gain = Array(S.n).fill(0);
+    if (g > 2) mult.push([`${g} fois Go`, 2 ** (g - 2)]); if (S.sec[p]) mult.push([S.sec[p] > 1 ? 'secoué deux fois' : 'secoué', 2 ** S.sec[p]]); if (S.bom[p]) mult.push([S.bom[p] > 1 ? 'deux bombes' : 'bombe', 2 ** S.bom[p]]);
+    if (Y.A >= 7) mult.push(['7 animaux ou plus', 2]); if (S.nag > 1) mult.push(['manche nulle avant', S.nag]);
+    const x = mult.reduce((s, m) => s * m[1], 1), perd = [], lum = Y.list.some(l => ['gwang3', 'gwang4', 'gwang5', 'bi3'].includes(l.k)), lim = S.n === 2 ? 7 : 5;
+    for (let q = 0; q < S.n; q++) if (q !== p) {
+        const X = []; let k = x; const pi = S.caps[q].reduce((s, id) => s + (GS_C[id].t === 'P' ? gsPi(id) : id === '9a' ? 2 : 0), 0);
+        if (lum && !S.caps[q].some(id => GS_C[id].t === 'L')) { X.push('gwang'); k *= 2; }
+        if (Y.P >= 10 && pi <= lim) { X.push('pi'); k *= 2; }
+        if (S.n === 2 && S.go[q]) { X.push('go'); k *= 2; }
+        perd.push({ q, x: X, pts: (Y.total + plus) * k });
+    }
+    // à trois, celui qui avait dit Go paie aussi pour l'autre perdant
+    const G = perd.filter(e => S.go[e.q]); if (S.n === 3 && G.length === 1) { const a = G[0], b = perd.find(e => e !== a); a.x.push('go'); a.pts += b.pts; a.pour = b.q; b.pts = 0; }
+    perd.forEach(e => { gain[e.q] -= e.pts; gain[p] += e.pts; });
+    return { p, base: Y.total, plus, yaku: Y.list, mult, perd, gain };
+}
+function gsFin(S, o) {
+    let R;
+    if (o.nul) R = { nul: true, gain: Array(S.n).fill(0) };
+    else if (o.quatre || o.trois) { const k = 5 * S.nag; R = { p: o.p, quatre: o.quatre, trois: o.trois, base: 5, gain: Array.from({ length: S.n }, (_, q) => (q === o.p ? k * (S.n - 1) : -k)), perd: [], mult: S.nag > 1 ? [['manche nulle avant', S.nag]] : [], yaku: [] }; }
+    else R = gsCompte(S, o.p);
+    R.total = R.gain.map((x, q) => x + S.div[q]); R.div = S.div.slice(); S.over = true; S.phase = 'fin'; S.res = R;
+}
+
+// ================= La partie =================
+const gsBots = () => !!(TEST && TEST.gsBots);
+const gsIsHuman = p => p === 0 && !gsBots();
+const gsName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, GS.n === 2 ? 'Ordi' : 'Ordi ' + p));
+function gsNouvelle(seed) {
+    const rnd = seed !== undefined ? solRng(seed) : Math.random; let S = gsDonne(GS.n, GS.O, GS.oya, rnd);
+    if (TEST && TEST.gsDeal) { const D = TEST.gsDeal, pris = new Set([...D.hands.flat(), ...D.table, ...(D.top || []), ...(D.caps || []).flat()]); S = Object.assign(S, { hands: D.hands.map(h => h.slice()), table: D.table.slice(), caps: (D.caps || S.caps.map(() => [])).map(c => c.slice()), deck: KK_CARDS.map(c => c.id).filter(id => !pris.has(id)).concat((D.top || []).slice().reverse()) }); TEST.gsDeal = null; }
+    S.nag = GS.nag; GS.S = S; GS.sel = null; gsQuatre(S); if (S.over) gsManche();
+}
+// la manche est finie : les points de la partie
+function gsManche() {
+    const S = GS.S, R = S.res; if (R.ecrit) return; R.ecrit = true;
+    R.total.forEach((x, p) => { GS.pts[p] += x; }); GS.manche++; GS.history.push({ p: R.nul ? -1 : R.p, g: R.total.slice(), go: R.nul ? 0 : S.go[R.p] });
+    if (R.nul) GS.nag = GS.O.nag ? Math.min(16, GS.nag * 2) : 1; else { GS.nag = 1; GS.oya = R.p; }      // le gagnant donne ; manche nulle : le même
+    GS.fin = GS.manche >= GS.nb;
+    if (GS.fin) { const m = Math.max(...GS.pts), W = GS.pts.map((x, p) => (x === m ? p : -1)).filter(p => p >= 0); GS.winner = W.length > 1 ? -1 : W[0]; }
+    if (!gsBots()) gsStat(s => { if (!R.nul && R.p === 0) { s.meilleure = Math.max(s.meilleure, R.total[0]); s.go = Math.max(s.go, S.go[0]); } if (GS.fin) { s.parties++; if (GS.winner === 0) s.gagnees++; } });
+}
+const GS_SAVE = ['S', 'n', 'nb', 'manche', 'pts', 'oya', 'nag', 'history', 'fin', 'niv', 'O', 'log', 'winner'];
+function gsSave() { if (gsBots() || (TEST && !TEST.gsSave) || !GS.S) return; const o = {}; GS_SAVE.forEach(k => { o[k] = GS[k]; }); saveJSON('gostop_game', o); }
+function gsStats() { return Object.assign({ parties: 0, gagnees: 0, meilleure: 0, go: 0 }, loadJSON('gostop_stats', {})); }
+function gsStat(fn) { const s = gsStats(); fn(s); if (!(TEST && !TEST.gsSave)) saveJSON('gostop_stats', s); }
+// =====================================================================
+// GO-STOP : l'ordinateur. Il ne voit ni les mains des autres ni la pioche : il imagine des donnes possibles, joue la suite dans sa tête
+// avec chaque coup, et garde celui qui rapporte le plus en moyenne. Il décide « Go » ou « Stop » de la même façon.
+// =====================================================================
+const GS_VAL = {}; Object.keys(GS_C).forEach(id => { const c = GS_C[id]; GS_VAL[id] = c.t === 'L' ? (id === '11a' ? 2.2 : 3.6) : GS_GODORI.includes(id) ? 3 : id === '9a' ? 2 : c.t === 'A' ? 1.2 : GS_HONG.includes(id) || GS_CHEONG.includes(id) || GS_CHO.includes(id) ? 1.9 : c.t === 'R' ? 1.1 : 0.9 * gsPi(id); });
+const gsClone = S => ({ ...S, hands: S.hands.map(h => h.slice()), table: S.table.slice(), caps: S.caps.map(c => c.slice()), deck: S.deck.slice(), play: S.play ? { ...S.play } : null, best: S.best.slice(), go: S.go.slice(), sec: S.sec.slice(), bom: S.bom.slice(), saute: S.saute.slice(), montre: S.montre.map(x => x.slice()), pp: S.pp.slice(), tours: S.tours.slice(), att: { ...S.att }, pile: { ...S.pile }, div: S.div.slice(), evs: S.evs ? S.evs.slice() : null, res: null });
+const gsSomme = L => { let s = 0; for (const id of L) s += GS_VAL[id]; return s; };
+// tous les coups possibles
+function gsCoups(S, p) {
+    const O = []; if (S.phase !== 'play') return O;
+    for (const id of S.hands[p]) { if (!gsM(id)) return [{ id }]; }               // une carte bonus : on la pose tout de suite
+    const vu = {};
+    for (const m of gsBombes(S, p)) O.push({ bombe: m });
+    for (const id of S.hands[p]) { const M = gsDuMois(S, gsM(id)); if (M.length === 2) M.forEach(t => O.push({ id, cible: t })); else { const k = gsM(id) + GS_C[id].t + gsPi(id) + GS_C[id].f + GS_C[id].r; if (vu[k]) continue; vu[k] = 1; O.push({ id }); } }
+    if (S.saute[p]) O.push({ passe: true });
+    return O;
+}
+// un coup vite choisi, pour jouer la suite dans sa tête (et pour le débutant)
+function gsVite(S, p, rnd) {
+    const C = gsCoups(S, p); let b = null, bv = -1e9;
+    for (const a of C) {
+        let v; if (a.passe) v = 0.4; else if (a.bombe) v = 9; else if (!gsM(a.id)) return a;
+        else { const M = a.cible ? [a.cible] : gsDuMois(S, gsM(a.id)); v = M.length ? GS_VAL[a.id] + gsSomme(M) + (M.length === 3 ? 2 : 0) : -GS_VAL[a.id] * 0.8; }
+        v += rnd() * 0.8; if (v > bv) { bv = v; b = a; }
+    }
+    return b;
+}
+const gsChoixVite = S => gsDuMois(S, gsM(S.y)).sort((a, b) => GS_VAL[b] - GS_VAL[a])[0];
+const gsGoVite = (S, p, rnd) => { const T = gsPoints(S.caps[p]).total, r = gsResteTours(S, p); if (r < 2 || T >= 7 + gsSeuil(S.n, S.O)) return 'stop'; for (let q = 0; q < S.n; q++) if (q !== p && (gsPoints(S.caps[q]).total >= gsSeuil(S.n, S.O) - 1)) return 'stop'; return rnd() < 0.18 * r ? 'go' : 'stop'; };
+// jouer jusqu'au bout ; rend ce que gagne chacun
+function gsJusquAuBout(S, rnd) {
+    let k = 0;
+    while (!S.over && k++ < 200) {
+        const p = S.turn;
+        if (S.phase === 'play') { const z = gsSecouables(S, p); if (z.length) gsJoue(S, p, { secoue: z[0] }); gsJoue(S, p, gsVite(S, p, rnd)); }
+        else if (S.phase === 'pioche') gsPioche(S, p); else if (S.phase === 'choix') gsChoisit(S, p, gsChoixVite(S)); else gsDecide(S, p, gsGoVite(S, p, rnd));
+    }
+    return S.res ? S.res.total : S.div;
+}
+// une donne possible : ce que p ne voit pas est rebattu (les cartes montrées en secouant restent chez leur joueur)
+function gsImagine(S, p, rnd) {
+    const X = gsClone(S), su = q => X.hands[q].filter(id => X.montre[q].includes(gsM(id))), G = X.hands.map((h, q) => (q === p ? h : su(q)));
+    const pot = gsMelange(X.deck.concat(...X.hands.map((h, q) => (q === p ? [] : h.filter(id => !G[q].includes(id))))), rnd);
+    X.hands = X.hands.map((h, q) => (q === p ? h : G[q].concat(pot.splice(0, h.length - G[q].length)))); X.deck = pot; return X;
+}
+const GS_ESSAIS = 120;
+function gsCherche(S, p, C, fait) {
+    const N = TEST && TEST.gsEssais ? TEST.gsEssais : GS_ESSAIS, T = C.map(() => 0), s0 = Math.floor(Math.random() * 1e9);
+    for (let i = 0; i < N; i++) { const rnd = solRng(s0 + i), X = gsImagine(S, p, rnd); C.forEach((a, k) => { const Y = gsClone(X); fait(Y, a); T[k] += gsJusquAuBout(Y, solRng(s0 + i * 31 + 7))[p]; }); }
+    let b = 0; T.forEach((t, k) => { if (t > T[b]) b = k; }); return { a: C[b], v: T[b] / N, tout: C.map((a, k) => [a, T[k] / N]) };
+}
+// Le coup de l'ordinateur, selon la phase : { secoue } { id, cible } { bombe } { passe } · une carte à prendre · 'go' ou 'stop'
+function gsAi(p, S = GS.S) {
+    const facile = (TEST && TEST.gsRandom && TEST.gsRandom[p]) || (GS.niv === 1 && p > 0);
+    if (S.phase === 'play') {
+        const z = gsSecouables(S, p); if (z.length) return { secoue: z[0] };
+        if (facile) return gsVite(S, p, Math.random);
+        const C = gsCoups(S, p); return C.length === 1 ? C[0] : gsCherche(S, p, C, (Y, a) => gsJoue(Y, p, a)).a;
+    }
+    if (S.phase === 'choix') { const T = gsDuMois(S, gsM(S.y)); return facile ? gsChoixVite(S) : gsCherche(S, p, T, (Y, a) => gsChoisit(Y, p, a)).a; }
+    if (facile) return gsGoVite(S, p, Math.random);
+    return gsCherche(S, p, ['stop', 'go'], (Y, a) => gsDecide(Y, p, a)).a;
+}
+// =====================================================================
+// GO-STOP : l'écran (les prises de chacun, la table, la pioche, ta main), le déroulement, les comptes, les règles
+// =====================================================================
+// les deux cartes bonus, dessinées ici : un tambour coréen, qui vaut 2 ou 3 simples ; les simples doubles portent « ×2 »
+function gsSVG(id) {
+    if (!gsM(id)) { const n = gsPi(id), c = n === 2 ? '#1565c0' : '#c62828'; return `<svg viewBox="0 0 60 96" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="58" height="94" rx="4" fill="#fffaf0" stroke="#1d1d1b" stroke-width="2.400"/><rect x="6" y="6" width="48" height="84" rx="3" fill="${c}"/><circle cx="30" cy="42" r="17" fill="#fffaf0"/><path d="M30 25a17 17 0 0 1 0 34a8.500 8.500 0 0 1 0-17a8.500 8.500 0 0 0 0-17z" fill="#1565c0"/><path d="M30 25a17 17 0 0 0 0 34a8.500 8.500 0 0 0 0-17a8.500 8.500 0 0 1 0-17z" fill="#c62828"/><text x="30" y="82" text-anchor="middle" font-size="19" font-weight="800" font-family="Arial,Helvetica,sans-serif" fill="#fff">+${n}</text></svg>`; }
+    const s = kkSVG(GS_C[id]); return GS_PI[id] ? s.replace('</svg>', '<g><circle cx="49" cy="11" r="9" fill="#ffb300" stroke="#1d1d1b" stroke-width="1"/><text x="49" y="15" text-anchor="middle" font-size="11" font-weight="800" font-family="Arial,Helvetica,sans-serif" fill="#1d1d1b">×2</text></g></svg>') : s;
+}
+const gsNom = (id, court) => (!gsM(id) ? `la carte bonus +${gsPi(id)}` : kkNom(GS_C[id], court) + (GS_PI[id] ? ' (double)' : ''));
+const gsBtn = id => (!gsM(id) ? 'le bonus' : GS_PI[id] ? 'la double' : kkBtnNom(id));
+const gsCarte = (id, cl = '', st = '') => `<div class="gsc ${cl}" data-id="${id || ''}"${st ? ` style="${st}"` : ''}${id ? ` title="${gsNom(id)}"` : ''}>${id ? gsSVG(id) : kkBackSVG()}</div>`;
+const gsMini = L => `<span class="gsmini">${L.map(id => gsCarte(id)).join('')}</span>`;
+const gsSpeed = () => ({ 'très lente': 2000, lente: 1200, normale: 750, rapide: 300 })[OPT.speed] || 750;
+const gsFast = () => TEST && !TEST.realtime;
+const gsWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, gsFast() ? 0 : t));
+const gsPeut = () => GS.active && GS.S && !GS.S.over && !GS.busy && gsIsHuman(GS.S.turn);
+const gsPl = (n, t) => `${n} ${t}${Math.abs(n) > 1 ? 's' : ''}`, gsSg = x => (x > 0 ? '+' + x : x < 0 ? '−' + -x : '0');
+function gsMsg(t, err = false) { const m = $('gs-msg'); m.innerHTML = `<div>${t}</div>`; m.className = err ? 'err' : ''; m.scrollTop = m.scrollHeight; }
+const gsYaku = L => L.map(y => `${GS_NOMS[y.k][0]} ${y.pts}`).join(' · ');
+// à une carte d'une combinaison (que personne n'a déjà cassée)
+function gsPres(p) {
+    const S = GS.S, C = S.caps[p], pris = new Set(S.caps.flat()), out = [];
+    for (const [k, L] of [['godori', GS_GODORI], ['hong', GS_HONG], ['cheong', GS_CHEONG], ['cho', GS_CHO]]) { const m = L.filter(id => !C.includes(id)); if (m.length === 1 && !pris.has(m[0])) out.push(`${GS_NOMS[k][0]} (${kkNom(GS_C[m[0]], true)})`); }
+    const l = C.filter(id => GS_C[id].t === 'L').length, reste = KK_CARDS.filter(c => c.t === 'L' && !pris.has(c.id)).length; if (l === 2 && reste) out.push('3 lumières');
+    return out;
+}
+function gsCote(p) {
+    const S = GS.S, C = S.caps[p], Y = gsPoints(C), moi = p === 0, W = ($('gostop').clientWidth || 360) * (innerWidth > innerHeight && innerHeight <= 520 ? 0.5 : 1) - 16, sw = parseFloat(getComputedStyle($(moi ? 'gs-me' : 'gs-opps')).getPropertyValue('--sw')) || 21;
+    const T = [Y.list.length ? `${gsYaku(Y.list)} = <b>${Y.total}</b>` : `<i>${Y.P} simple${Y.P > 1 ? 's' : ''}</i>`], tag = [S.go[p] ? `Go${S.go[p] > 1 ? ' ×' + S.go[p] : ' !'}` : '', S.sec[p] + S.bom[p] ? `×${2 ** (S.sec[p] + S.bom[p])}` : ''].filter(Boolean).map(x => `<span class="gstag">${x}</span>`).join('');
+    const G = 'LARP'.split('').map(t => C.filter(id => GS_C[id].t === t).sort((a, b) => (gsPi(b) - gsPi(a)) || gsM(a) - gsM(b))), part = [0.17, 0.23, 0.23, 0.37];
+    return `<div class="gsj${S.turn === p && !S.over ? ' turn' : ''}"><div class="gshead"><b>${gsName(p)}</b><span>${gsSg(GS.pts[p])}</span>${moi ? '' : `<span>🂠 ${S.hands[p].length}</span>`}${tag}<span class="pt">${T.join('')}</span></div><div class="gscaps">${G.map((g, i) => { const w = (W - 15) * part[i], st = g.length > 1 ? Math.min(sw * 0.64, (w - sw) / (g.length - 1)) : 0, n = i === 3 ? g.reduce((s, id) => s + gsPi(id), 0) : g.length; return `<div class="gsg${g.length ? '' : ' vide'}" style="width:${w.toFixed(0)}px" title="${KK_TYPES['LARP'[i]].frs}">${g.map((id, j) => gsCarte(id, '', `left:${(j * st).toFixed(1)}px`)).join('')}<span>${['★', '●', '▮', '✿'][i]} ${n || ''}</span></div>`; }).join('')}</div></div>`;
+}
+function gsRender() {
+    if (!GS.active || !GS.S) return;
+    const S = GS.S, n = GS.n, moi = gsPeut(), sel = GS.sel && S.hands[0].includes(GS.sel) ? GS.sel : null;
+    $('gostop').classList.toggle('deux', n === 2);
+    $('gs-stats').innerHTML = `<span class="chip">Manche ${Math.min(GS.nb, GS.manche + (S.over && S.res.ecrit ? 0 : 1))}/${GS.nb}</span>${S.nag > 1 ? `<span class="chip" title="La manche d'avant était nulle">tout ×${S.nag}</span>` : ''}`;
+    $('gs-opps').innerHTML = Array.from({ length: n - 1 }, (_, k) => gsCote(k + 1)).join('');
+    $('gs-warn').textContent = Array.from({ length: n - 1 }, (_, k) => [k + 1, gsPres(k + 1)]).filter(x => x[1].length).map(([p, L]) => `⚠️ ${gsName(p)} attend : ${L.join(', ')}`).join('  ');
+    const pr = gsPres(0); $('gs-me').innerHTML = gsCote(0) + `<div class="gspres">${pr.length ? `👉 Plus qu'une carte pour : ${pr.join(', ')}` : ''}</div>`;
+    const y = S.y || GS.peek; $('gs-deck').innerHTML = `<div class="gspile">${S.deck.length ? gsCarte(null) : ''}<span>${S.deck.length}</span></div><div class="gsy${y ? ' on' : ''}">${y ? gsCarte(y) : ''}</div>`;
+    // la table : par mois ; les cartes que l'on peut prendre sont entourées
+    const vise = S.y || GS.peek ? gsM(S.y || GS.peek) : sel ? gsM(sel) : 0, pose = S.play && !S.play.fait ? S.play.ids : [], M = {};
+    S.table.concat(pose).forEach(id => { (M[gsM(id)] = M[gsM(id)] || []).push(id); });
+    const K = Object.keys(M).map(Number).sort((a, b) => a - b), el = $('gs-table');
+    el.innerHTML = K.map(m => { const t3 = M[m].filter(id => S.table.includes(id)).length === 3; return `<div class="gsm${m === vise && M[m].some(id => S.table.includes(id)) ? ' cible' : ''}${t3 ? ' trois' : ''}">${M[m].concat(S.att[m] || []).map(id => gsCarte(id, pose.includes(id) ? 'pose' : '')).join('')}</div>`; }).join('');
+    const Wt = el.clientWidth || 280, Ht = el.clientHeight || 160; let tw = 20;
+    for (let w = 60; w >= 20; w--) { let x = 0, l = 1; for (const m of K) { const g = w * (1 + 0.58 * (M[m].length + (S.att[m] || []).length - 1)) + 7; if (x + g > Wt + 7 && x) { l++; x = 0; } x += g; } if (l * (w * 1.6 + 6) <= Ht) { tw = w; break; } }
+    el.style.setProperty('--tw', tw + 'px');
+    const et = S.over ? 0 : { play: 1, pioche: 2, choix: 2, go: 3 }[S.phase], tu = S.turn === 0;
+    $('gs-phase').innerHTML = S.over ? '' : `<b>${tu ? 'Ton tour' : gsName(S.turn)}</b> ` + [tu ? 'ta carte' : 'sa carte', 'la pioche', 'Go ou Stop ?'].map((t, i) => `<span class="${i + 1 === et ? 'on' : i + 1 < et ? 'fait' : ''}">${'①②③'[i]} ${t}</span>`).join('›');
+    gsBoutons(sel); $('gs-hint').disabled = !moi || S.phase === 'pioche';
+    $('gs-hand').innerHTML = S.hands[0].map(id => gsCarte(id, (id === sel ? 'sel ' : '') + (gsM(id) && gsDuMois(S, gsM(id)).length ? 'peut' : ''))).join('');
+}
+function gsBoutons(sel) {
+    const S = GS.S, A = [], b = (q, t, cl = '', s = '') => A.push(`<button class="act ${cl}" data-gs="${q}">${t}${s ? `<small>${s}</small>` : ''}</button>`);
+    if (S.over) { if (!GS.busy) b('fin', '🎴 Les comptes', 'go'); }
+    else if (gsPeut()) {
+        const choix = T => { if (gsBtn(T[0]) === gsBtn(T[1])) b('prend:' + T[0], `Prendre ${gsBtn(T[0])}`, 'go'); else T.forEach(t => b('prend:' + t, `Prendre ${gsBtn(t)}`, 'go')); };
+        if (S.phase === 'choix') choix(gsDuMois(S, gsM(S.y)));
+        else if (S.phase === 'go') { const c = gsCompte(S, 0); b('go', 'Go !', 'go', 'je continue'); b('stop', 'Stop', '', `je gagne ${c.gain[0]}`); }
+        else if (S.phase === 'play') {
+            if (!sel) { if (S.saute[0]) b('passe', 'Seulement la pioche', '', `encore ${S.saute[0]} fois`); }
+            else if (!gsM(sel)) b('joue', `Prendre le bonus +${gsPi(sel)}`, 'go', 'et piocher une carte');
+            else {
+                const m = gsM(sel), T = gsDuMois(S, m);
+                if (gsBombes(S, 0).includes(m)) b('bombe:' + m, '💣 Bombe', 'sp', 'mes 3 cartes, points ×2'); if (gsSecouables(S, 0).includes(m)) b('secoue:' + m, '🫨 Secouer', 'sp', 'montrer mes 3, points ×2');
+                if (T.length === 2) choix(T); else if (T.length === 3) b('joue', 'Prendre les 3', 'go'); else b('joue', T.length ? `Prendre ${gsBtn(T[0])}` : 'Poser sur la table', 'go');
+            }
+        }
+    }
+    $('gs-acts').innerHTML = A.join('');
+}
+// --- Les messages ---
+const GS_EV = { jjok: ['Jjok !', 'la pioche prend la carte posée'], ttadak: ['Ttadak !', 'les quatre cartes d\'un coup'], sseul: ['Sseul !', 'la table est vide'], bombe: ['Bombe !', 'trois cartes de la main d\'un coup'], pile: ['Le paquet de trois !', ''], mapile: ['Son propre ppeok !', 'deux simples de chacun'], ppeok: ['Ppeok !', 'les trois cartes restent sur la table'] };
+const gsDit = t => { GS.log.push(t); if (GS.log.length > 4) GS.log.shift(); };
+const gsPris = L => (L.length === 3 ? 'les trois autres' : L.map(id => gsNom(id, true)).join(' et '));
+function gsRaconte(p, q, r) {
+    const tu = p === 0, N = tu ? 'Tu' : gsName(p), v = (a, b) => (tu ? a : b), P = tu ? 'tu' : 'il'; let t = '';
+    if (q === 'joue') {
+        if (r.secoue) t = `${N} ${v('secoues', 'secoue')} : trois cartes ${kkDe(r.secoue)}, points ×2.`;
+        else if (r.bonus) t = `${N} ${v('prends', 'prend')} ${gsNom(r.bonus)} et ${v('pioches', 'pioche')} une carte.`;
+        else if (r.passe) t = `${N} ne ${v('joues', 'joue')} pas de carte.`;
+        else if (r.bombe) t = `${N} : 💣 <b>bombe</b>, les trois cartes ${kkDe(r.bombe)} de ${v('ta', 'sa')} main !`;
+        else t = r.prend.length ? `${N} ${v('joues', 'joue')} ${gsNom(r.id)} sur ${gsPris(r.prend)}.` : `${N} ${v('poses', 'pose')} ${gsNom(r.id)}.`;
+    } else if (q === 'pioche') {
+        if (r.jok.length) t += `La pioche donne ${r.jok.map(j => gsNom(j)).join(' et ')}. `;
+        const E = r.ev, x = r.y ? gsNom(r.y) : '';
+        if (r.suite) t += `${tu ? 'Tu prends' : 'Il prend'} ${gsPris(r.prisY)}.`;
+        else if (E.includes('ppeok')) t += `La pioche : ${x}. <b>Ppeok !</b> Les trois cartes restent sur la table.${r.premier ? ` Au premier tour : ${v('tu reçois', 'il reçoit')} 3 points de chacun.` : ''}`;
+        else if (E.includes('jjok')) t += `La pioche : ${x}. <b>Jjok !</b> ${tu ? 'Tu prends' : 'Il prend'} les deux.`;
+        else if (E.includes('ttadak')) t += `La pioche : ${x}. <b>Ttadak !</b> ${tu ? 'Tu prends' : 'Il prend'} les quatre.`;
+        else if (r.choix) t += `La pioche : ${x}, et deux cartes ${kkDe(gsM(r.y))} sur la table.`;
+        else if (r.y) t += r.prisY.length ? `La pioche : ${x}, qui prend ${gsPris(r.prisY)}.` : `La pioche : ${x}, qui reste sur la table.`;
+        if (E.includes('sseul')) t += ' <b>Sseul !</b> La table est vide.'; if (E.includes('mapile')) t += ` <b>${tu ? 'Ton' : 'Son'} propre ppeok !</b>`;
+        if (r.vole && r.vole.length) { const D = {}; r.vole.forEach(([a]) => { D[a] = (D[a] || 0) + 1; }); t += ` ${tu ? 'Tu voles' : 'Il vole'} ${Object.entries(D).map(([a, k]) => `${gsPl(k, 'simple')} à ${+a ? gsName(+a) : 'toi'}`).join(', ')}.`; }
+    } else t = r.v === 'go' ? `${N} : <b>« Go ! »</b> (${GS.S.go[p]}).` : `${N} : <b>« Stop ! »</b>`;
+    if (q === 'joue' || !GS.log.length || GS.lp !== p) gsDit(t); else GS.log[GS.log.length - 1] += ' ' + t;
+    GS.lp = p;
+    const F = (r.ev || []).filter(e => e !== 'pile' && !r.suite)[0]; if (F && !gsFast()) flashBox(`<b>${F === 'mapile' ? 'Le paquet repris !' : GS_EV[F][0]}</b><br><small>${GS_EV[F][1]}</small>`, 1300);
+}
+function gsInvite() {
+    const S = GS.S; let q = '';
+    if (gsPeut()) {
+        if (S.phase === 'play') q = S.hands[0].length ? '<b>À toi :</b> choisis une carte.' : '<b>À toi :</b> plus de carte, touche le bouton.';
+        else if (S.phase === 'choix') q = '<b>Laquelle prends-tu ?</b>';
+        else if (S.phase === 'go') { const c = gsCompte(S, 0); q = `<b>Go ou Stop ?</b> Tu as ${gsPl(c.base, 'point')}. Go, puis Stop d'un autre : ${GS.n === 3 ? 'tu paies pour deux' : 'tu paies double'}.`; }
+    }
+    // les deux derniers tours, s'il y a la place
+    const D = GS.log.slice(-3), mettre = k => gsMsg(D.slice(-k).concat(q || []).filter(Boolean).join('<br>'));
+    for (let k = 3; k >= 1; k--) { mettre(k); const m = $('gs-msg'); if (m.scrollHeight <= m.clientHeight + 1) return; }
+    // trop long : en plus petit, puis la question seule
+    $('gs-msg').classList.add('petit'); if (q && $('gs-msg').scrollHeight > $('gs-msg').clientHeight + 1) { gsMsg(q); const m = $('gs-msg'); if (m.scrollHeight > m.clientHeight + 1) m.classList.add('petit'); }
+}
+// --- Le déroulement ---
+const gsVu = g => g === GS.gen && GS.active && !HALTED;
+function gsOk(r, q) { if (TEST && TEST.check) TEST.check(GS, r); if (!r.ok) GS.errs.push([q, r.why]); return r.ok; }
+async function gsKick() {
+    if (!GS.active || !GS.S) return;
+    const S = GS.S, g = GS.gen, p = S.turn, H = gsIsHuman(p);
+    if (S.over) { gsManche(); GS.busy = true; gsSave(); gsRender(); gsInvite(); await gsWait(1100); if (!gsVu(g)) return; GS.busy = false; gsRender(); gsShowResult(); return; }
+    GS.busy = !H || S.phase === 'pioche'; GS.peek = null; gsRender(); gsInvite(); gsSave();
+    if (S.phase === 'pioche') {
+        await gsWait(gsSpeed() * 0.8); if (!gsVu(g)) return;
+        if (!gsFast()) { GS.peek = S.deck.slice().reverse().find(gsM) || null; gsRender(); await gsWait(gsSpeed()); if (!gsVu(g)) return; }
+        GS.peek = null; const r = gsPioche(S, p); if (gsOk(r, 'pioche')) gsRaconte(p, 'pioche', r); GS.sel = null;
+        if (!H && r.fin === undefined && !r.demande && !r.choix) { GS.busy = true; gsRender(); gsInvite(); await gsWait(gsSpeed() * 1.2); if (!gsVu(g)) return; }
+        gsKick(); return;
+    }
+    if (H) return;
+    await gsWait(gsSpeed()); if (!gsVu(g)) return;
+    const a = gsAi(p); let r, q;
+    if (S.phase === 'play') { r = gsJoue(S, p, a); q = 'joue'; } else if (S.phase === 'choix') { r = gsChoisit(S, p, a); q = 'pioche'; } else { r = gsDecide(S, p, a); q = 'go'; }
+    if (!gsOk(r, q)) return; gsRaconte(p, q, r);
+    if (q === 'go' && r.v === 'go' && !gsFast()) { flashBox(`<b>${gsName(p)} : Go !</b>`, 1200); gsRender(); gsInvite(); await gsWait(1000); if (!gsVu(g)) return; }
+    if (r.rejoue) { gsRender(); gsInvite(); await gsWait(gsSpeed()); if (!gsVu(g)) return; }
+    gsKick();
+}
+function gsFait(q) {
+    const S = GS.S; if (!gsPeut()) return; const [k, x] = q.split(':'); let r, w = 'joue';
+    if (S.phase === 'play') { if (k === 'secoue') r = gsJoue(S, 0, { secoue: +x }); else if (k === 'bombe') r = gsJoue(S, 0, { bombe: +x }); else if (k === 'passe') r = gsJoue(S, 0, { passe: true }); else if (GS.sel) r = gsJoue(S, 0, { id: GS.sel, cible: k === 'prend' ? x : undefined }); }
+    else if (S.phase === 'choix' && k === 'prend') { r = gsChoisit(S, 0, x); w = 'pioche'; }
+    else if (S.phase === 'go') { r = gsDecide(S, 0, k); w = 'go'; }
+    if (!r) return; if (!r.ok) { gsMsg(r.why, true); return; }
+    if (TEST && TEST.check) TEST.check(GS, r); if (!r.secoue) GS.sel = null; gsRaconte(0, w, r); gsKick();
+}
+function gsHint() {
+    const S = GS.S; if (!gsPeut()) return; const a = gsAi(0); let t;
+    if (S.phase === 'play') {
+        if (a.secoue) { GS.sel = S.hands[0].find(id => gsM(id) === a.secoue); t = `Secoue tes trois cartes ${kkDe(a.secoue)} : tes points doubleront si tu gagnes.`; }
+        else if (a.bombe) { GS.sel = S.hands[0].find(id => gsM(id) === a.bombe); t = `Lance la bombe ${kkDe(a.bombe)} : quatre cartes d'un coup.`; }
+        else if (a.passe) t = 'Ne joue pas de carte : prends seulement la pioche.';
+        else { GS.sel = a.id; const T = gsM(a.id) ? gsDuMois(S, gsM(a.id)) : []; t = `Joue <b>${gsNom(a.id)}</b>${!gsM(a.id) ? '' : a.cible ? ` et prends ${gsNom(a.cible, true)}` : T.length ? ` : elle prend ${gsPris(T)}` : ' : c\'est elle qui aide le moins les autres'}.`; }
+    } else if (S.phase === 'choix') t = `Prends <b>${gsNom(a, true)}</b>.`; else t = a === 'go' ? 'Dis <b>Go</b> : tu as de bonnes chances de faire mieux.' : 'Dis <b>Stop</b> : continuer risque de te coûter plus que ça ne rapporte.';
+    gsRender(); gsMsg('💡 ' + t);
+}
+// --- Les comptes ---
+const gsCartesDe = (k, C, cup) => { const t = x => C.filter(id => GS_C[id].t === x && !(cup && x === 'A' && id === '9a')); return ({ godori: GS_GODORI, hong: GS_HONG, cheong: GS_CHEONG, cho: GS_CHO, anim: t('A'), rub: t('R'), pi: t('P').concat(cup ? ['9a'] : []) })[k] || t('L'); };
+async function gsShowResult() {
+    const S = GS.S, R = S.res; if (!R) return;
+    if (gsBots()) { hook('onGoStopManche', R, GS); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (GS.fin) gsNouvellePartie(); else gsNouvelleManche(); } }, 0); return; }
+    const N = p => (p ? gsName(p) : 'Toi'), moi = R.p === 0; let h, d = '';
+    if (R.nul) h = `Manche nulle : personne n'a dit Stop.${GS.O.nag ? ' La suivante comptera double.' : ''}`;
+    else if (R.quatre) { h = `${moi ? 'Tu as' : gsName(R.p) + ' a'} reçu les quatre cartes ${kkDe(R.quatre)} : manche gagnée !`; d = gsMini(KK_CARDS.filter(c => c.m === R.quatre).map(c => c.id)); }
+    else if (R.trois) h = `${moi ? 'Tu as' : gsName(R.p) + ' a'} fait trois ppeok : manche gagnée !`;
+    else {
+        h = `${moi ? 'Tu gagnes' : gsName(R.p) + ' gagne'} la manche !`; const cup = gsPoints(S.caps[R.p]).cup, X = { gwang: 'aucune lumière : ×2', pi: 'trop peu de simples : ×2', go: GS.n === 3 ? 'avait dit Go : paie pour les deux' : 'avait dit Go : ×2' };
+        const mm = R.mult.reduce((s, m) => s * m[1], 1);
+        d = `<table class="sheet gsres">${R.yaku.map(y => `<tr><td><b>${GS_NOMS[y.k][0]}</b> <small>${GS_NOMS[y.k][1].split(/[,:(]/)[0].trim()}</small><br>${gsMini(gsCartesDe(y.k, S.caps[R.p], cup))}</td><td>${y.pts}</td></tr>`).join('')}${R.plus ? `<tr><td>${S.go[R.p]} fois « Go »</td><td>+${R.plus}</td></tr>` : ''}${R.mult.map(([t, x]) => `<tr><td>${ucf(t)}</td><td>×${x}</td></tr>`).join('')}<tr><td><b>Chacun doit</b></td><td>${(R.base + R.plus) * mm}</td></tr>${R.perd.map(e => `<tr><td>${e.q ? N(e.q) + ' paie' : 'Tu paies'}${!e.pts ? ` <small>(${N(R.perd.find(x => x.pour === e.q).q).replace('Toi', 'tu')} paie${R.perd.find(x => x.pour === e.q).q ? '' : 's'} pour ${e.q ? 'lui' : 'toi'})</small>` : e.x.length ? ` <small>(${e.x.map(x => X[x]).join(' ; ')})</small>` : ''}</td><td>${e.pts}</td></tr>`).join('')}</table>`;
+    }
+    if (R.div.some(x => x)) d += `<p>Ppeok au premier tour : ${R.div.map((x, p) => (x ? `${N(p)} ${gsSg(x)}` : '')).filter(Boolean).join(', ')}.</p>`;
+    const T = `<table class="sheet"><tr><th></th>${GS.pts.map((_, p) => `<th>${N(p)}</th>`).join('')}</tr>${GS.history.slice(-5).map((x, i) => `<tr><td>Manche ${GS.history.length - Math.min(5, GS.history.length) + i + 1}</td>${x.g.map(v => `<td>${v ? gsSg(v) : ''}</td>`).join('')}</tr>`).join('')}<tr><td><b>Total</b></td>${GS.pts.map(x => `<td><b>${gsSg(x)}</b></td>`).join('')}</tr></table>`;
+    const fin = GS.fin ? `<div class="winner">${GS.winner < 0 ? 'Égalité en tête.' : GS.winner === 0 ? 'Tu gagnes la partie !' : `${gsName(GS.winner)} gagne la partie.`}</div>` : '';
+    const v = await modal(`<div class="endgame"><div class="trophy">${R.nul ? '🤝' : moi ? '🌸' : '🎴'}</div><h3>${h}</h3>${d}${fin}${T}${GS.fin ? '' : `<div class="next">${GS.oya ? gsName(GS.oya) + ' donne et commence' : 'Tu donnes et tu commences'}.</div>`}</div>`,
+        [{ label: GS.fin ? 'Nouvelle partie' : 'Manche suivante', value: 'next' }, { label: '👀 Voir la table', value: 'voir', sec: true }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2);
+    if (v === 'next') { if (GS.fin) gsNouvellePartie(); else gsNouvelleManche(); } else if (v === 'home') { if (GS.fin) saveJSON('gostop_game', null); else gsSave(); location.reload(); }
+}
+function gsNouvelleManche(seed) {
+    GS.gen++; if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (++GS.deals);
+    gsNouvelle(seed); GS.log = []; GS.lp = -1; gsDit(`${GS.oya ? gsName(GS.oya) + ' donne et commence' : 'Tu donnes et tu commences'}.${GS.S.redonne ? ' (On a redonné : les quatre cartes d\'un mois étaient sur la table.)' : ''}`); gsKick();
+}
+function gsNouvellePartie() {
+    GS.gen++; const n = GS.n, v = c => c.m * 100 - KK_TYPES[c.t].v;
+    tirageAuSort({ jeu: 'gostop', n, nom: gsName, suivant: p => (p + 1) % n, premier: d => d, regle: 'petite', paquet: () => KK_CARDS.slice(), force: v, carte: c => ({ r: String(c.m), s: '', nom: `${kkNom(c)}, ${KK_MOISNOM[c.m]}` }), carteHTML: c => kkSVG(c),
+        intro: 'Chacun tire une carte : le mois le plus tôt donne et commence.', quoi: 'le mois le plus tôt', defaut: () => (TEST && TEST.gsOya !== undefined ? TEST.gsOya : Math.floor(Math.random() * n)) },
+        d => { Object.assign(GS, { oya: d, pts: Array(n).fill(0), history: [], manche: 0, nag: 1, fin: false, winner: -1 }); gsNouvelleManche(); });
+}
+async function gsMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Parties gagnées, meilleure manche</small></button><button data-v="newp">🎴 Nouvelle partie<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button><button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0; menuChoice = null;
+    if (v === 'stats') { const s = gsStats(); modal(`<h3>Statistiques du Go-Stop</h3><table class="sheet"><tr><td>Parties finies</td><td>${s.parties}</td></tr><tr><td>Gagnées</td><td>${s.gagnees}</td></tr><tr><td>Ta meilleure manche</td><td>${s.meilleure} points</td></tr><tr><td>Le plus de « Go » dans une manche gagnée</td><td>${s.go}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une partie : les points repartent à 0 ?')) gsNouvellePartie(); } else if (v === 'home') { gsSave(); location.reload(); } else if (v === 'quit') quitGame(true);
+}
+function gsStart(o) {
+    GS.active = true; GS.errs = []; GS.busy = true; $('gostop').hidden = false; const sv = o.resume ? loadJSON('gostop_game', null) : null;
+    if (sv && sv.S) { Object.assign(GS, sv, { sel: null, peek: null }); GS.gen++; if (GS.S.over) { GS.busy = false; gsRender(); gsInvite(); gsShowResult(); return; } GS.log = ['Partie reprise.']; GS.lp = -1; gsKick(); return; }
+    Object.assign(GS, { n: +o.n === 2 ? 2 : 3, nb: [5, 10, 20].includes(+o.nb) ? +o.nb : 10, niv: +o.niv === 1 ? 1 : 2, O: { seuil: ['3', '5', '7'].includes(String(o.seuil)) ? String(o.seuil) : 'auto', bonus: o.bonus === 'oui', spec: o.spec !== 'non', nag: o.nag !== 'non' } }); gsNouvellePartie();
+}
+function gsRulesHTML() {
+    const O = GS.O, n = GS.n, s = gsSeuil(n, O), L = KK_CARDS.filter(c => c.t === 'L').map(c => c.id), A = KK_CARDS.filter(c => c.t === 'A').map(c => c.id), li = (k, p, ids) => `<tr><td><b>${GS_NOMS[k][0]}</b> : ${GS_NOMS[k][1]}<br>${gsMini(ids)}</td><td>${p}</td></tr>`;
+    return `<h3>Règles : Go-Stop</h3>${originHTML('gostop')}
+    <h4>But</h4><p>Prendre des cartes pour faire des combinaisons. Dès <b>${s} points</b>, tu choisis : <b>Stop</b>, et les autres te paient ; ou <b>Go</b>, et tu continues pour gagner plus. ${GS.nb} manches ; à la fin, le plus grand total gagne.</p>
+    <h4>Les cartes</h4><ul><li>Les 48 cartes à fleurs du Koi-Koi, quatre par mois (le numéro est en haut à gauche) : 5 ★ lumières, 9 ● animaux, 10 ▮ rubans et 24 ✿ simples.</li><li>Deux simples comptent <b>double</b> : ${gsMini(['11d', '12d'])}</li><li>En Corée, novembre et décembre sont échangés : cela ne change rien au jeu.</li></ul>
+    <h4>Un tour</h4><ol style="padding-left:20px;margin:4px 0"><li>Chacun a ${n === 2 ? 10 : 7} cartes, et ${n === 2 ? 8 : 6} sont sur la table. Tu joues une carte sur une carte <b>du même mois</b>. S'il y en a deux, tu choisis. Sinon, ta carte reste sur la table.</li><li>La carte du dessus de la <b>pioche</b> se retourne, et prend de la même façon.</li><li>Tu ramasses ce que tu as pris.</li></ol>
+    <h4>Les points</h4><table class="sheet gsres">${li('gwang5', 15, L)}${li('gwang4', 4, L.slice(0, 4))}${li('gwang3', 3, ['1a', '3a', '8a'])}${li('bi3', 2, ['1a', '3a', '11a'])}${li('godori', 5, GS_GODORI)}${li('hong', 3, GS_HONG)}${li('cheong', 3, GS_CHEONG)}${li('cho', 3, GS_CHO)}${li('anim', '1 +', A.slice(0, 5))}${li('rub', '1 +', ['1b', '4b', '6b', '10b', '11c'])}${li('pi', '1 +', ['1c', '2c', '3c', '4c', '5c', '6c', '7c', '8c', '9c', '10c'])}</table>
+    <ul><li>Tout s'additionne. La <b>coupe de saké</b> ${gsMini(['9a'])} compte comme animal ou comme deux simples, au mieux.</li></ul>
+    <h4>Go ou Stop</h4><ul><li><b>Go</b> : 1 point de plus la première fois, 2 en tout la deuxième. À partir du 3<sup>e</sup> Go, les points doublent chaque fois.</li><li>Après un Go, il faut <b>marquer encore</b> pour pouvoir dire Stop.</li><li class="rappel">Si un autre dit Stop après ton Go, ${n === 3 ? '<b>tu paies aussi la part du troisième joueur</b>' : '<b>tu paies double</b>'}.</li><li>Personne ne dit Stop ? La manche est nulle${O.nag ? ', et la suivante compte double' : ''}.</li></ul>
+    <h4>Ce qui double les points</h4><ul><li><b>Pas de lumière</b> (gwang-bak) : le gagnant compte des lumières et tu n'en as aucune.</li><li><b>Trop peu de simples</b> (pi-bak) : le gagnant en a 10 ou plus, et toi ${n === 2 ? 7 : 5} ou moins.</li><li>Le gagnant a <b>7 animaux</b> ou plus.</li><li><b>Secouer</b> : tu as trois cartes d'un mois en main et aucune n'est sur la table. Montre-les avant de jouer.</li><li><b>La bombe</b> : tu as trois cartes d'un mois, et la quatrième est sur la table. Joue les trois d'un coup. Ensuite, deux fois, tu pourras prendre la pioche sans jouer de carte.</li></ul>
+    <h4>Les coups spéciaux</h4>${O.spec ? '<p>Chacun te fait <b>voler une simple à chaque adversaire</b> (sauf jjok, ttadak et sseul avec la dernière carte de la pioche) :</p>' : '<p>Ici, ils ne font rien voler.</p>'}<ul><li><b>Jjok</b> : ta carte ne prend rien, mais la pioche tombe sur elle.</li><li><b>Ttadak</b> : deux cartes d'un mois sont sur la table, tu en joues une, et la pioche donne la quatrième.</li><li><b>Sseul</b> : tu vides la table.</li><li><b>Ppeok</b> : ta carte en prend une, mais la pioche donne la troisième. Les trois restent sur la table, en paquet, et tu ne prends rien. Celui qui a la quatrième ramasse le tout${O.spec ? ' et vole une simple (deux si c\'était son propre ppeok)' : ''}.</li><li>Un ppeok à ton premier tour te rapporte 3 points de chacun. Trois ppeok dans la manche : tu la gagnes, 5 points de chacun.</li></ul>
+    <h4>À la donne</h4><ul><li>Les quatre cartes d'un mois dans ta main : tu gagnes tout de suite, 5 points de chacun.</li><li>Les quatre sur la table : on redonne. Trois sur la table : elles forment un paquet.</li>${O.bonus ? `<li><b>Les cartes bonus</b> ${gsMini(['j2', 'j3'])} valent 2 et 3 simples. En main, tu la poses dans tes prises et tu pioches une autre carte. Dans la pioche, elle est à toi, et on retourne la suivante.</li>` : ''}<li>Le gagnant donne la manche suivante, et commence.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte de ta main, puis le bouton : seul le bouton joue. Un point vert : cette carte peut prendre.</li><li>⚠️ te prévient quand un adversaire est à une carte d'une combinaison. 👉 fait de même pour toi.</li><li>Un paquet de trois est entouré d'orange.</li></ul>`;
+}
+// --- Les touches ---
+$('gs-hand').addEventListener('click', e => {
+    const c = e.target.closest('.gsc'); if (!c || !gsPeut() || GS.S.phase !== 'play') return; const id = c.dataset.id, S = GS.S; GS.sel = GS.sel === id ? null : id; gsRender(); if (!GS.sel) { gsInvite(); return; }
+    const T = gsM(id) ? gsDuMois(S, gsM(id)) : []; gsMsg(`<b>${ucf(gsNom(id))}</b>. ` + (!gsM(id) ? `Elle vaut ${gsPi(id)} simples.` : !T.length ? `Rien ${kkDe(gsM(id))} sur la table : elle y restera.` : T.length === 1 ? `Elle prend ${gsNom(T[0], true)}.` : T.length === 2 ? 'Deux cartes de ce mois : choisis.' : 'Elle prend le paquet de trois.') + (gsBombes(S, 0).includes(gsM(id)) ? ' Tu as les trois autres : bombe possible !' : gsSecouables(S, 0).includes(gsM(id)) ? ' Tu en as trois : tu peux les secouer avant de jouer.' : ''));
+});
+$('gs-acts').addEventListener('click', e => { const b = e.target.closest('[data-gs]'); if (!b) return; if (b.dataset.gs === 'fin') gsShowResult(); else gsFait(b.dataset.gs); });
+$('gs-hint').addEventListener('click', gsHint); $('gs-rules').addEventListener('click', () => showHelp(gsRulesHTML())); $('gs-menu').addEventListener('click', gsMenu);
+window.addEventListener('resize', () => { if (GS.active) gsRender(); });
+document.addEventListener('visibilitychange', () => { if (GS.active) gsSave(); });
+window.gostop = { GS };
+// Go-Stop : sa carte d'identité (nom, famille, origine…), ses réglages, et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'gostop',
+    pays: 'Corée',
+    nom: 'Go-Stop',
+    nomOrigine: '고스톱',
+    famille: 'peche',
+    sous: 'à 2 ou 3, cartes des fleurs',
+    desc: 'Le grand jeu de cartes des Coréens, avec les cartes à fleurs. On prend les cartes du même mois, on vole des simples aux autres, et dès qu\'on a assez de points : « Stop », ou « Go » pour gagner plus… ou tout perdre.',
+    origine: `Les cartes à fleurs japonaises sont devenues en Corée les <i>hwatu</i> (화투, « la bataille des fleurs »). Le Go-Stop, inventé dans les années 1960, y est devenu le plus joué des jeux de <i>hwatu</i> : on y joue en famille, surtout pendant les grandes fêtes. On l'appelle aussi <i>Godori</i>, « les cinq oiseaux », du nom d'une de ses combinaisons, et <i>Matgo</i> quand on joue à deux.`,
+    actif: () => GS.active,
+    enregistrer: () => gsSave(),
+    partie: () => { const s = loadJSON('gostop_game', null); return s && s.S && !s.fin ? s : null; },
+    reprise: s => `Reprendre le Go-Stop · manche ${Math.min(s.nb, s.manche + (s.S.over ? 0 : 1))}/${s.nb} · toi ${gsSg(s.pts[0])}`,
+    enregistree: s => `Go-Stop enregistré : manche ${Math.min(s.nb, s.manche + (s.S.over ? 0 : 1))} sur ${s.nb}, toi <b>${gsSg(s.pts[0])}</b>.`,
+    reprendre: () => gsStart({ resume: true }),
+    ordis: o => o.gsN - 1,
+    reglages: [{
+        lignes: [
+            { titre: 'Go-Stop : joueurs', cle: 'gsN', choix: [[2, 'À 2'], [3, 'À 3']], defaut: 3 },
+            { titre: 'La partie', cle: 'gsNb', choix: [[5, '5 manches'], [10, '10 manches'], [20, '20 manches']], defaut: 10 },
+            TON_NOM,
+            { titre: 'Les ordinateurs', cle: 'gsNiv', choix: [[1, 'Débutants'], [2, 'Réfléchissent']], defaut: 2 },
+            { titre: 'Points pour dire Stop', cle: 'gsSeuil', choix: [['auto', 'L\'usage<br><small style="font-weight:500">3 à trois, 7 à deux</small>'], ['3', '3'], ['5', '5'], ['7', '7']], defaut: 'auto' },
+            { titre: 'Les cartes bonus (+2 et +3 simples)', cle: 'gsBonus', choix: [['non', 'Sans'], ['oui', 'Avec']], defaut: 'non' },
+            { titre: 'Les coups spéciaux volent des simples', cle: 'gsSpec', choix: [['oui', 'Oui'], ['non', 'Non']], defaut: 'oui' },
+            { titre: 'Après une manche nulle', cle: 'gsNag', choix: [['oui', 'La suivante compte double'], ['non', 'Rien']], defaut: 'oui' },
+            VITESSE,
+        ],
+        texte: o => `Toi contre ${o.gsN === 2 ? 'l\'ordinateur' : 'deux ordinateurs'}. Tu connais le Koi-Koi ? Ce sont les mêmes cartes, mais chaque « Go » augmente les gains, et on se vole des cartes.` + (() => { const s = gsStats(); return s.parties ? `<br><small>Parties : ${s.gagnees} gagnée${s.gagnees > 1 ? 's' : ''} sur ${s.parties} · meilleure manche : ${s.meilleure} points.</small>` : ''; })(),
+    }],
+    lancer: o => gsStart({ n: o.gsN, nb: o.gsNb, niv: o.gsNiv, seuil: o.gsSeuil, bonus: o.gsBonus, spec: o.gsSpec, nag: o.gsNag }),
+    regles: o => avecTemp(GS, { n: o.gsN, nb: o.gsNb, O: { seuil: o.gsSeuil, bonus: o.gsBonus === 'oui', spec: o.gsSpec !== 'non', nag: o.gsNag !== 'non' } }, gsRulesHTML),
+    test: T => gsStart({ n: T.n, nb: T.nb, niv: T.niv, seuil: T.seuil, bonus: T.bonus, spec: T.spec, nag: T.nag }),
 });
 // =====================================================================
 // RONDA (Maroc) : jeu de pêche à 40 cartes espagnoles, à deux — l'état, la donne, les prises, ronda et tringa, caída, missa, le compte
