@@ -297,8 +297,8 @@
     #scorebar { flex: 1; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; min-width: 0; }
     .sc { white-space: nowrap; }
     .sc b { font-size: 14px; }
-    .t0 { color: #8fd3ff; }  /* équipe 1/3 */
-    .t1 { color: #ffb38a; }  /* équipe 2/4 */
+    .t0 { color: #8fd3ff; }  /* équipe N-S */
+    .t1 { color: #ffb38a; }  /* équipe E-O */
     .chip { background: rgba(255,255,255,0.12); border-radius: 10px; padding: 1px 7px; white-space: nowrap; }
     .top-btn {
         background: rgba(255,255,255,0.12); color: #fff; border: none; border-radius: 8px;
@@ -554,6 +554,7 @@
         #app .act.bid-suit { min-width: 42px; }
         #app #mylabel { margin-bottom: 0; }
     }
+    @media (min-width: 560px) and (max-width: 760px) and (max-height: 500px) { #app #mylabel .eq { display: none; } }
     /* ===================== TAROT ===================== */
     #tarot { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #tarot[hidden] { display: none; }
@@ -4463,7 +4464,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.53';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.54';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -4496,7 +4497,7 @@ const VARIANTS = {
     belote:   { name: 'Valeurs de la belote', desc: 'SA à 130, TA à 258', SA: PLAIN_PTS, TA: TRUMP_PTS },
 };
 const DEFAULT_RULES = { saTa: 'officiel', annonces: false, annoncesContrat: true };
-const TEAM = ['1/3', '2/4'];
+const TEAM = ['N-S', 'E-O'];
 
 const makeDeck = () => SUITS.flatMap(s => RANKS.map(r => ({ s, r, id: r + s })));
 const next = p => (p + 1) % 4;
@@ -4589,10 +4590,13 @@ const aiSh = (k, d) => { const n = aiName0(k); return n ? (n.length > 7 ? n.slic
 const VOY = /^[aeiouyàâäéèêëîïôöûüAEIOUYÀÂÉÈÊÎÔÛ]/;
 const deNm = n => (VOY.test(n) ? "d'" : 'de ') + n;                                // « d'Ordi 1 », « de Bruno »
 const queNm = n => (VOY.test(n) ? "qu'" : 'que ') + n;
-const pn = p => pname0(p) || `Joueur ${p + 1}`;                                    // « Pierre » ou « Joueur 1 »
-const ps = p => { const n = pname0(p); return n ? (n.length > 8 ? n.slice(0, 7) + '.' : n) : `J${p + 1}`; };   // court : « Pierre » ou « J1 »
-const pnl = p => pname0(p) || `le joueur ${p + 1}`;                               // dans une phrase
-const pau = p => (pname0(p) ? `à ${pname0(p)}` : `au joueur ${p + 1}`);
+// Jeux à 4 : les places comme sur une boussole. Toi au sud, ton partenaire au nord ; l'ordinateur 1 est à gauche, le 3 à droite
+const PLACES = ['Toi', 'Ouest', 'Nord', 'Est'];
+const PLACES_D = ['Sud', 'Est', 'Nord', 'Ouest'];                                 // belote, scopone, tarot : le joueur suivant est à droite
+const pn = p => pname0(p) || PLACES_D[p];                                         // belote : « Pierre » ou « Nord »
+const ps = p => { const n = pname0(p); return n ? (n.length > 8 ? n.slice(0, 7) + '.' : n) : PLACES_D[p]; };   // court : « Pierre » ou « Nord »
+const pnl = p => pname0(p) || PLACES_D[p];                               // dans une phrase
+const pau = p => `à ${pn(p)}`;
 const named = () => [0, 1, 2, 3].some(p => pname0(p));
 // --- Fenêtre (résultats, fin de partie...) ; layer 2 = fenêtres d'information ---
 function modal(html, buttons, layer = 1, title = '') {
@@ -5144,7 +5148,8 @@ function showStart() {
         // les prénoms des ordinateurs : autant de cases que d'ordinateurs
         const nAI = d.ordis ? d.ordis(o) : 0;
         $('ainames-block').hidden = !nAI;
-        st.querySelectorAll('[data-ai]').forEach(inp => { inp.hidden = +inp.dataset.ai > nAI; inp.placeholder = nAI === 1 ? 'Ordinateur' : 'Ordi ' + inp.dataset.ai; });
+        const pl = d.places ? d.places(o) : null;                         // jeux à 4 : Ouest, Nord, Est (à la place d'Ordi 1, 2, 3)
+        st.querySelectorAll('[data-ai]').forEach(inp => { inp.hidden = +inp.dataset.ai > nAI; inp.placeholder = pl ? pl[inp.dataset.ai] || '' : nAI === 1 ? 'Ordinateur' : 'Ordi ' + inp.dataset.ai; });
         // bouton « Reprendre » : la partie enregistrée du jeu choisi
         const part = d.partie();
         resume.hidden = !part;
@@ -5563,7 +5568,7 @@ function p52AiCard(S, p, o = {}) {
 const G = {
     players: JSON.parse(JSON.stringify(OPT.players)),
     scores: [0, 0], pat: 0, level: 1, firstWinner: null,
-    dealer: 2,                // le premier donneur sera le joueur 4 (comme l'original)
+    dealer: 2,                // le premier donneur sera Ouest (comme l'original)
     lastWinnerTeam: null, firstHand: true,
     deck: makeDeck(),
     hands: [[], [], [], []], turned: null, trump: null, taker: null,
@@ -6092,7 +6097,7 @@ function detectBelote() {
     }
 }
 
-// Ramassage sans mélange : les plis de l'équipe 1/3 puis ceux de 2/4 (comme l'original)
+// Ramassage sans mélange : les plis de l'équipe N-S puis ceux de E-O (comme l'original)
 function collectAfterPlay() {
     G.deck = [0, 1].flatMap(t => G.tricks.filter(x => team(x.winner) === t).flatMap(x => x.cards.map(e => e.card)));
 }
@@ -6238,7 +6243,7 @@ function seatBadges(p) {
 function render() {
     // Bandeau
     const lvl = ['Partie', 'Revanche', 'Belle'][G.level - 1];
-    let sb = `<span class="sc t0">1/3 <b>${G.scores[0]}</b></span><span class="sc t1">2/4 <b>${G.scores[1]}</b></span>` +
+    let sb = `<span class="sc t0">N-S <b>${G.scores[0]}</b></span><span class="sc t1">E-O <b>${G.scores[1]}</b></span>` +
              `<span class="chip">${lvl} · ${G.goal}</span>`;
     if (G.contract) sb += `<span class="chip ctr">${valueTxt(G.contract)} <b style="color:${G.contract.type === 'suit' && RED[G.contract.suit] ? '#ff8a80' : '#fff'}">${contractShort(G.contract)}</b> · ${ps(G.taker)}${G.contract.coinche > 1 ? ' · ×' + G.contract.coinche : ''}</span>`;
     else if (G.trump) sb += `<span class="chip ctr">Atout <b class="${RED[G.trump] ? 'r' : ''}" style="color:${RED[G.trump] ? '#ff8a80' : '#fff'}">${SYM[G.trump]}</b> · ${ps(G.taker)}</span>`;
@@ -6416,7 +6421,7 @@ function beloteInfo() {
             (c ? (c.capot ? 'Il faut faire tous les plis.' : `Il faut au moins ${c.value} points, et plus que la défense.`) : 'Le preneur doit faire plus de points que la défense.') + '</p>' });
         const P = ptsDonne(), rest = handTotal() - G.cardPts[0] - G.cardPts[1];
         const lig = (t, v) => `<tr><td>${t}</td><td class="t0">${v[0] || '–'}</td><td class="t1">${v[1] || '–'}</td></tr>`;
-        S.push({ h: 'Points de la donne', html: `<table class="sheet"><tr><th></th><th class="t0">1/3</th><th class="t1">2/4</th></tr>${lig('Plis gagnés', G.tricksWon)}${lig('Cartes', G.cardPts)}` +
+        S.push({ h: 'Points de la donne', html: `<table class="sheet"><tr><th></th><th class="t0">N-S</th><th class="t1">E-O</th></tr>${lig('Plis gagnés', G.tricksWon)}${lig('Cartes', G.cardPts)}` +
             `${P.bel[0] + P.bel[1] ? lig('Belote', P.bel) : ''}${P.ann[0] + P.ann[1] ? lig('Annonces', P.ann) : ''}${lig('<b>Total</b>', P.tot)}</table>` +
             `<p>${rest > 0 ? `Encore ${rest} points à prendre (10 de der compris).` : 'Tous les points sont pris.'}</p>` });
         const mine = new Set(isHuman(viewer) ? G.hands[viewer].map(x => x.id) : []);
@@ -6847,7 +6852,7 @@ function resultHTML(r) {
     return `<h3>Fin de la donne</h3>
         <p>${pn(G.taker)} (${tn(t)}) a pris à <span class="${RED[G.trump] ? 'r' : ''}">${SYM[G.trump]}</span> ${SUIT_NAME[G.trump]}.</p>
         <table>
-            <tr><th></th><th class="t0">1/3</th><th class="t1">2/4</th></tr>
+            <tr><th></th><th class="t0">N-S</th><th class="t1">E-O</th></tr>
             <tr><td>Plis</td>${cell(G.tricksWon[0], G.tricksWon[1])}</tr>
             <tr><td>Cartes + 10 de der</td>${cell(r.cardPts[0], r.cardPts[1])}</tr>
             <tr><td>Belote-rebelote</td>${cell(r.bel[0] || '–', r.bel[1] || '–')}</tr>
@@ -6882,7 +6887,7 @@ function resultHTMLCoinche(r) {
         <p>Contrat : <b>${ctr}</b> par ${pnl(G.taker)} (${tn(t)})${coin}.<br>
         <small>${c.capot ? 'Il fallait faire tous les plis.' : `Il fallait au moins ${c.value} points et plus que la défense${G.rules.annonces && !G.rules.annoncesContrat ? ' (annonces non comprises)' : ''}.`}</small></p>
         <table>
-            <tr><th></th><th class="t0">1/3</th><th class="t1">2/4</th></tr>
+            <tr><th></th><th class="t0">N-S</th><th class="t1">E-O</th></tr>
             <tr><td>Plis</td>${cell(G.tricksWon[0], G.tricksWon[1])}</tr>
             <tr><td>Cartes + 10 de der</td>${cell(r.cardPts[0], r.cardPts[1])}</tr>
             <tr><td>Belote-rebelote</td>${cell(r.bel[0] || '–', r.bel[1] || '–')}</tr>
@@ -7050,7 +7055,7 @@ async function endOfGame(w) {
     const again = await modal(`<div class="endgame"><div class="trophy">🏆</div>
         <h3>${LV[G.level - 1]} terminée</h3>
         <div class="winner t${w}">${winTxt}</div>
-        <div class="final"><span class="t0">1/3 ${G.scores[0]}</span> – <span class="t1">2/4 ${G.scores[1]}</span></div>
+        <div class="final"><span class="t0">N-S ${G.scores[0]}</span> – <span class="t1">E-O ${G.scores[1]}</span></div>
         <div class="detail">${jeuNom(G.game)} en ${G.goal} points · ${hands} donne${hands > 1 ? 's' : ''}</div>
         <div class="next">${nextTxt}</div></div>`, buttons);
     G.level = again;
@@ -7101,7 +7106,7 @@ function showScoreSheet() {
         rows += `<tr><td>${n}</td><td><span style="color:${e.red ? '#c62828' : 'inherit'}">${e.what}</span> ${ps(e.taker)}<br><small>${e.verdict}</small></td><td class="t0">${g(0)}</td><td class="t1">${g(1)}</td></tr>`;
     }
     const html = `<h3>Feuille de marque</h3>` + (rows
-        ? `<table class="sheet"><tr><th>#</th><th>Contrat</th><th class="t0">1/3${named() ? `<br><small>${ps(0)}<br>${ps(2)}</small>` : ''}</th><th class="t1">2/4${named() ? `<br><small>${ps(1)}<br>${ps(3)}</small>` : ''}</th></tr>${rows}</table>
+        ? `<table class="sheet"><tr><th>#</th><th>Contrat</th><th class="t0">N-S${named() ? `<br><small>${ps(0)}<br>${ps(2)}</small>` : ''}</th><th class="t1">E-O${named() ? `<br><small>${ps(1)}<br>${ps(3)}</small>` : ''}</th></tr>${rows}</table>
            <p style="font-size:12px;color:#666">Pour chaque donne : points marqués, et en petit le score cumulé.</p>`
         : '<p>Aucune donne terminée pour l\'instant.</p>') +
         (G.pat ? `<p>Litige en réserve : ${G.pat} points.</p>` : '');
@@ -7122,14 +7127,14 @@ function scoresText() {
     L.push(`${jeuNom(G.game)} en ${G.goal} points — ${now.toLocaleDateString('fr-FR')} à ${now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`);
     if (G.game === 'coinche') L.push(`Valeurs SA/TA : ${variant().name}`);
     L.push(`Annonces : ${G.rules.annonces ? 'oui' : 'non'}`, '');
-    L.push(`Équipe 1/3 : ${pn(0)} et ${pn(2)}`, `Équipe 2/4 : ${pn(1)} et ${pn(3)}`);
+    L.push(`Équipe N-S : ${pn(0)} et ${pn(2)}`, `Équipe E-O : ${pn(1)} et ${pn(3)}`);
     const col = (t, w) => String(t).padEnd(w);
     const num = (t, w) => String(t).padStart(w);
     let lastLv = 0, n = 0;
     for (const e of G.history) {
         if (e.level !== lastLv) {
             lastLv = e.level; n = 0;
-            L.push('', `— ${LV[e.level - 1]} —`, col('N°', 4) + col('Contrat', 22) + col('Résultat', 16) + num('1/3', 12) + num('2/4', 12));
+            L.push('', `— ${LV[e.level - 1]} —`, col('N°', 4) + col('Contrat', 22) + col('Résultat', 16) + num('N-S', 12) + num('E-O', 12));
         }
         if (e.end) { L.push(`→ L'équipe ${teamLong(e.winner)} gagne : ${e.scores[0]} à ${e.scores[1]}`); continue; }
         n++;
@@ -7138,7 +7143,7 @@ function scoresText() {
     }
     const last = G.history[G.history.length - 1];
     if (last && !last.end) {
-        L.push('', `Score actuel (${LV[G.level - 1].toLowerCase()} en cours) : 1/3 ${G.scores[0]} – 2/4 ${G.scores[1]}`);
+        L.push('', `Score actuel (${LV[G.level - 1].toLowerCase()} en cours) : N-S ${G.scores[0]} – E-O ${G.scores[1]}`);
         if (G.pat) L.push(`Litige en réserve : ${G.pat} points`);
     }
     L.push('', `(points de la donne, et entre parenthèses le score cumulé)`);
@@ -7265,7 +7270,7 @@ async function showOptions() {
     const sel = (p) => `<select data-p="${p}" class="o-type"><option value="h" ${OPT.players[p].human ? 'selected' : ''}>Humain</option><option value="c" ${!OPT.players[p].human ? 'selected' : ''}>Ordinateur</option></select>`;
     const chk = (p) => `<label><input type="checkbox" data-p="${p}" class="o-vis" ${OPT.players[p].visible ? 'checked' : ''}> cartes visibles</label>`;
     let rows = '';
-    for (let p = 0; p < 4; p++) rows += `<div class="opt-row opt-player"><input class="o-name" data-p="${p}" maxlength="12" placeholder="Joueur ${p + 1}" value="${OPT.players[p].name || ''}"><small>${TEAM[team(p)]}</small>${sel(p)}${chk(p)}</div>`;
+    for (let p = 0; p < 4; p++) rows += `<div class="opt-row opt-player"><input class="o-name" data-p="${p}" maxlength="12" placeholder="${PLACES_D[p]}" value="${OPT.players[p].name || ''}"><small>${TEAM[team(p)]}</small>${sel(p)}${chk(p)}</div>`;
     const v = await modal(`<h3>Options</h3>${rows}
         <p style="font-size:12px;color:#666;margin:4px 0">Humain / ordinateur : appliqué à la prochaine donne. Plusieurs humains = jeu à plusieurs sur le même appareil.</p>
         <div class="opt-row"><label><input type="checkbox" id="o-mast" ${OPT.markMasters ? 'checked' : ''}> Marquer mes cartes maîtresses (★)</label></div>
@@ -7350,8 +7355,8 @@ const BELOTE_JEU = {
     actif: () => false,                                     // la belote est le jeu « de base » : en cours quand aucun autre ne l'est
     enregistrer: () => { if (G.phase === 'result') saveMatch(); },  // donne terminée : elle compte
     partie: () => { const s = loadJSON('belote_match', null); return s && Array.isArray(s.scores) && (s.scores[0] || s.scores[1] || s.level > 1 || s.donne) ? s : null; },
-    reprise: s => `Reprendre : ${jeuNom(s.game) || jeuNom('classique')}${s.rules && s.rules.annonces ? ' avec annonces' : ''} · 1/3 ${s.scores[0]} – 2/4 ${s.scores[1]}${s.donne ? ' · donne en cours' : ''}`,
-    enregistree: s => `Partie enregistrée : ${jeuNom(s.game)}, 1/3 <b>${s.scores[0]}</b> – 2/4 <b>${s.scores[1]}</b>${s.donne ? ', donne en cours' : ''}.`,
+    reprise: s => `Reprendre : ${jeuNom(s.game) || jeuNom('classique')}${s.rules && s.rules.annonces ? ' avec annonces' : ''} · N-S ${s.scores[0]} – E-O ${s.scores[1]}${s.donne ? ' · donne en cours' : ''}`,
+    enregistree: s => `Partie enregistrée : ${jeuNom(s.game)}, N-S <b>${s.scores[0]}</b> – E-O <b>${s.scores[1]}</b>${s.donne ? ', donne en cours' : ''}.`,
     reprendre: () => main(),
     garderJeu: true,                                        // « Reprendre » ne change pas le jeu choisi sur l'écran de départ
     test: T => { resetMatch(T.game || 'classique', T.goal || (T.game === 'coinche' ? 1500 : 1000), T.rules); beloteTirage(d => { G.dealer = (d + 3) % 4; main(); }); },
@@ -7369,10 +7374,10 @@ function beloteReglages(id) {
                   defaut: 'officiel', lire: () => BELOTE_REGLES().saTa },
               ], texte: o => sataHTML(o.saTa) },
             { html: () => `<div class="opt-block">
-        <div class="seg-title">Joueurs <small style="font-weight:400;opacity:.8">(laisser vide = « Joueur 1 », etc.)</small></div>
+        <div class="seg-title">Joueurs <small style="font-weight:400;opacity:.8">(laisser vide = Nord, Est, Sud, Ouest)</small></div>
         <div class="names-grid">
-            <span class="t0">Équipe 1/3</span><input data-name="0" maxlength="12" placeholder="Joueur 1 (en bas)"><input data-name="2" maxlength="12" placeholder="Joueur 3 (en face)">
-            <span class="t1">Équipe 2/4</span><input data-name="1" maxlength="12" placeholder="Joueur 2 (à droite)"><input data-name="3" maxlength="12" placeholder="Joueur 4 (à gauche)">
+            <span class="t0">Nord-Sud</span><input data-name="0" maxlength="12" placeholder="Sud (en bas)"><input data-name="2" maxlength="12" placeholder="Nord (en face)">
+            <span class="t1">Est-Ouest</span><input data-name="1" maxlength="12" placeholder="Est (à droite)"><input data-name="3" maxlength="12" placeholder="Ouest (à gauche)">
         </div>
     </div>` },
             { lignes: [
@@ -7435,9 +7440,10 @@ const trBots = () => !!(TEST && TEST.trBots);
 const trIsHuman = p => p === 0 && !trBots();
 const trSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 620, rapide: 240 })[OPT.speed] || 620;
 function trSeatName(p, n = TR.n) {
-    if (p === 0) return pname0(0) || 'Toi';
-    const N = { 3: ['', 'Droite', 'Gauche'], 4: ['', 'Droite', 'En face', 'Gauche'], 5: ['', 'Droite', 'Face droite', 'Face gauche', 'Gauche'] }[n];
-    return aiNm(p, N[p]);
+    return p === 0 ? pname0(0) || 'Toi' : aiNm(p, trSeatName0(p, n));
+}
+function trSeatName0(p, n) {
+    return { 3: ['', 'Droite', 'Gauche'], 4: PLACES_D, 5: ['', 'Droite', 'Face droite', 'Face gauche', 'Gauche'] }[n][p];
 }
 
 // --- Les cartes ---
@@ -8540,6 +8546,7 @@ declareJeu({
     enregistree: s => `Tarot à ${s.n} enregistré : donne ${Math.min(s.deals + (s.over ? 0 : 1), s.tours * s.n)}/${s.tours * s.n}, toi <b>${s.scores[0]}</b>.`,
     reprendre: () => trStart({ resume: true }),
     ordis: o => o.trN - 1,
+    places: o => ['', 1, 2, 3, 4].map((x, p) => (p && p < o.trN ? trSeatName0(p, o.trN) : '')),
     reglages: [{
         lignes: [
             { titre: 'Tarot : nombre de joueurs', cle: 'trN', choix: [[3, '3 joueurs'], [4, '4 joueurs'], [5, '5 joueurs']], defaut: 4 },
@@ -10649,6 +10656,7 @@ declareJeu({
     enregistree: s => `Whist enregistré : donne ${s.dealNo}, vous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>${s.rubber ? `, manches ${s.games[0]}–${s.games[1]}` : ''}.`,
     reprendre: () => whStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Whist : la manche se gagne à', cle: 'whBut', choix: [[5, '5 points<br><small style="font-weight:500">whist court</small>'], [7, '7 points<br><small style="font-weight:500">américain</small>'], [10, '10 points<br><small style="font-weight:500">whist long</small>']], defaut: 5 },
@@ -11200,6 +11208,7 @@ declareJeu({
     enregistree: s => `Spades enregistré : donne ${s.dealNo}, vous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>.`,
     reprendre: () => pkStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Spades : partie en', cle: 'pkBut', choix: [[200, '200 points'], [300, '300 points'], [500, '500 points']], defaut: 500 },
@@ -11218,7 +11227,7 @@ declareJeu({
 // =====================================================================
 // EUCHRE (États-Unis, Canada) — règles de Pagat (pagat.com/euchre/euchre.html, version nord-américaine),
 // complétées par BoardGameArena (le barème du « going alone », les options).
-// 4 joueurs, en équipes (toi et l'Ordi 2 en face). 24 cartes : As, Roi, Dame, Valet, 10, 9.
+// 4 joueurs, en équipes (toi et Nord en face). 24 cartes : As, Roi, Dame, Valet, 10, 9.
 // Atout : le Valet de l'atout (« Right Bower »), l'autre Valet de même couleur (« Left Bower », qui devient un atout),
 // puis As, Roi, Dame, 10, 9. 5 cartes chacun ; on retourne la carte du dessus des 4 qui restent.
 // 1er tour, à partir de la gauche du donneur : « pass », ou « order up » (sa couleur devient l'atout, le donneur la prend et écarte).
@@ -11242,7 +11251,7 @@ const euPow = (c, t) => {
     return EU_PL.indexOf(c.r);
 };
 const euTeam = p => p % 2;
-const euName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const euName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, PLACES[p]));
 const euSubj = p => (p === 0 ? 'Tu' : euName(p));
 const euIsHuman = p => p === 0 && !(TEST && TEST.euBots);
 const euSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
@@ -11861,7 +11870,7 @@ async function euMenu() {
 }
 function euRulesHTML() {
     return `<h3>Règles : Euchre</h3>${originHTML('euchre')}
-    <h4>But</h4><p>Deux équipes de deux : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. La première équipe à <b>${EU.target} points</b> gagne.</p>
+    <h4>But</h4><p>Deux équipes de deux : toi et Nord (en face) contre Ouest et Est. La première équipe à <b>${EU.target} points</b> gagne.</p>
     <h4>Les cartes</h4><p>24 cartes : As, Roi, Dame, Valet, 10, 9 de chaque couleur. Dans la couleur d'atout, l'ordre change :</p>
         <ol><li>le <b>Right Bower</b> : le Valet de l'atout ;</li><li>le <b>Left Bower</b> : l'autre Valet de la même couleur (rouge ou noire). Il <b>devient un atout</b> : si cœur est atout, le Valet de carreau est un cœur ;</li><li>puis As, Roi, Dame, 10, 9.</li></ol>
         <p>Dans les autres couleurs : As, Roi, Dame, Valet, 10, 9. Sur tes cartes, le numéro doré donne le rang de l'atout (rouge pour les deux Bowers).</p>
@@ -11906,6 +11915,7 @@ declareJeu({
     enregistree: s => `Euchre enregistré : vous <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> eux.`,
     reprendre: () => euStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Euchre : partie en', cle: 'euTarget', choix: [[5, '5 points'], [10, '10 points'], [15, '15 points']], defaut: 10 },
@@ -11927,7 +11937,7 @@ declareJeu({
 // =====================================================================
 // PINOCHLE (États-Unis) — « Single Deck Partnership Pinochle » de Pagat (pagat.com/marriage/pinmain.html, d'après David Dailey),
 // avec les valeurs habituelles de cardgames.io et de World of Card Games.
-// 4 joueurs, en équipes (toi et l'Ordi 2 en face). 48 cartes : deux de chaque As, 10, Roi, Dame, Valet, 9 (dans cet ordre).
+// 4 joueurs, en équipes (toi et Nord en face). 48 cartes : deux de chaque As, 10, Roi, Dame, Valet, 9 (dans cet ordre).
 // 12 cartes chacun. Enchères à partir de 250, de 10 en 10, du voisin de gauche du donneur ; celui qui a passé ne reparle plus ;
 // si les trois autres passent, le donneur est pris à 250. Le preneur nomme l'atout ; son partenaire lui passe 4 cartes, il en rend 4.
 // Les annonces (« meld »), en trois familles : une carte peut servir dans deux familles différentes, pas deux fois dans la même.
@@ -11947,7 +11957,7 @@ const pnMin = () => (PN.pass ? 25 : 19);                                       /
 const pnPow = (c, t) => PN_ORD.indexOf(c.r) + (c.s === t ? 100 : 0);
 const pnCnt = c => (c.r === 'A' || c.r === '10' || c.r === 'R' ? 1 : 0);        // les « counters »
 const pnTeam = p => p % 2;
-const pnName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const pnName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, PLACES[p]));
 const pnSubj = p => (p === 0 ? 'Tu' : pnName(p));
 const pnIsHuman = p => p === 0 && !(TEST && TEST.pnBots);
 const pnSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
@@ -12869,7 +12879,7 @@ async function pnMenu() {
 function pnRulesHTML() {
     const P = pnPts, T = (k, v) => `<tr><td>${k}</td><td>${P(v)}</td></tr>`;
     return `<h3>Règles : Pinochle</h3>${originHTML('pinochle')}
-    <h4>But</h4><p>Deux équipes de deux : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. On marque des points avec ses <b>annonces</b> (« meld ») et avec les cartes gagnées dans les <b>plis</b>. La première équipe à <b>${P(PN.target)}</b> gagne ; si les deux y arrivent dans la même donne, c'est l'équipe du preneur.</p>
+    <h4>But</h4><p>Deux équipes de deux : toi et Nord (en face) contre Ouest et Est. On marque des points avec ses <b>annonces</b> (« meld ») et avec les cartes gagnées dans les <b>plis</b>. La première équipe à <b>${P(PN.target)}</b> gagne ; si les deux y arrivent dans la même donne, c'est l'équipe du preneur.</p>
     <h4>Les cartes</h4><p>48 cartes : <b>deux</b> de chaque As, 10, Roi, Dame, Valet, 9, dans chaque couleur. L'ordre, du plus fort au plus faible : <b>As, 10, Roi, Dame, Valet, 9</b> (le 10 est juste sous l'As). De deux cartes pareilles, <b>la première jouée gagne</b>.</p>
         <p>Dans les plis, seuls l'As, le 10 et le Roi rapportent (les « counters ») : <b>${P(1)}</b> chacun, et ${P(1)} pour le dernier pli : ${P(25)} en tout.</p>
     <h4>Les enchères</h4><ul><li>12 cartes chacun. À partir du voisin de gauche du donneur, chacun passe ou annonce un nombre : les points (annonces + plis) que son équipe pense faire. Au moins <b>${P(pnMin())}</b>, puis de ${P(1)} en ${P(1)} (on peut sauter).</li>
@@ -12923,6 +12933,7 @@ declareJeu({
     enregistree: s => `Pinochle enregistré : vous <b>${s.scores[0] * s.mult}</b> – <b>${s.scores[1] * s.mult}</b> eux.`,
     reprendre: () => pnStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Pinochle : partie en', cle: 'pnTarget', choix: [[100, '1 000 points'], [150, '1 500 points'], [250, '2 500 points']], defaut: 150 },
@@ -12944,7 +12955,7 @@ declareJeu({
 // =====================================================================
 // ROOK (États-Unis) — la partie officielle à 4 de la notice Hasbro (« The Original ROOK Partnership Game »),
 // et en réglage le « Kentucky Rook » de Pagat (pagat.com/kt5/rook.html).
-// 4 joueurs, en équipes (toi et l'Ordi 2 en face). Les cartes Rook : 4 couleurs (rouge, jaune, vert, noir) de 1 à 14, et l'oiseau « Rook ».
+// 4 joueurs, en équipes (toi et Nord en face). Les cartes Rook : 4 couleurs (rouge, jaune, vert, noir) de 1 à 14, et l'oiseau « Rook ».
 // Officiel : sans les 1, 2, 3, 4 (41 cartes) ; 9 cartes chacun, 5 au nid. Enchères à partir de 70, de 5 en 5, du voisin de gauche du donneur ;
 // qui passe ne reparle plus ; si les trois premiers passent, le donneur est pris au minimum. Le preneur ramasse le nid, en écarte 5, nomme l'atout.
 // Le voisin de gauche du donneur entame. Fournir à la couleur demandée ; l'oiseau est le plus fort atout et se joue à tout moment ;
@@ -12973,7 +12984,7 @@ const roRank = c => (c.n === 1 ? 15 : c.n);                                    /
 const roCol = (c, t) => (roIsB(c) ? t : c.c);                                  // l'oiseau est de la couleur d'atout
 const roPow = (c, t) => (roIsB(c) ? (RO.bird === 'bas' ? 0 : 100) : roRank(c) + (c.c === t ? 50 : 0));
 const roTeam = p => p % 2;
-const roName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const roName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, PLACES[p]));
 const roSubj = p => (p === 0 ? 'Tu' : roName(p));
 const roIsHuman = p => p === 0 && !(TEST && TEST.roBots);
 const roSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
@@ -13651,7 +13662,7 @@ async function roMenu() {
 function roRulesHTML() {
     const ky = roKy(), jk = RO.bird === 'joker', bas = RO.bird === 'bas';
     return `<h3>Règles : Rook</h3>${originHTML('rook')}
-    <h4>But</h4><p>Deux équipes de deux : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. On gagne des points en ramassant certaines cartes dans les plis. La première équipe à <b>${roTarget()}</b> gagne (si les deux y arrivent, la plus haute marque).</p>
+    <h4>But</h4><p>Deux équipes de deux : toi et Nord (en face) contre Ouest et Est. On gagne des points en ramassant certaines cartes dans les plis. La première équipe à <b>${roTarget()}</b> gagne (si les deux y arrivent, la plus haute marque).</p>
     <h4>Les cartes</h4><p>Un jeu spécial : quatre couleurs, <b>rouge, jaune, vert, noir</b>, numérotées ${ky ? 'de 5 à 14, et le 1' : 'de 5 à 14'}, et une carte à part : l'<b>oiseau</b> (« Rook », un corbeau freux). ${ky ? 'Le <b>1</b> est la plus forte carte de sa couleur, puis 14, 13… jusqu\'au 5.' : 'Le 14 est la plus forte carte de sa couleur, le 5 la plus faible.'} ${ky ? '45' : '41'} cartes en tout.</p>
         <p>Ce qui rapporte (les « counters ») : chaque <b>5</b> vaut 5, chaque <b>10</b> et chaque <b>14</b> 10${ky ? ', chaque <b>1</b> 15' : ''}, l'<b>oiseau</b> 20 : ${roTotal()} points en tout.</p>
     <h4>Les enchères</h4><ul><li>${roHandN()} cartes chacun ; 5 cartes face cachée au milieu : le <b>nid</b> (« nest »).</li>
@@ -13694,6 +13705,7 @@ declareJeu({
     enregistree: s => `Rook enregistré : vous <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> eux.`,
     reprendre: () => roStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Rook : la version', cle: 'roVersion', choix: [['off', 'Officielle (Hasbro) : 41 cartes, enchère dès 70, partie en 300'], ['ky', 'Kentucky Rook (Pagat) : avec les 1, enchère dès 100, partie en 500']], defaut: 'off' },
@@ -13713,7 +13725,7 @@ declareJeu({
 // =====================================================================
 // LA MANILLE (France, Belgique) — règles de regles-du-jeu.net et de l'Encyclopædia Universalis (la manille à la française : 60 points
 // de cartes et 1 point par pli, il faut 35 sur 68), et de Pagat (pagat.com/manille/manillen.html, les « Manillen » belges : 60 points,
-// on marque ce qui dépasse 30). 4 joueurs en équipes (toi et l'Ordi 2 en face), 32 cartes, 8 chacun (par 3, 2, 3).
+// on marque ce qui dépasse 30). 4 joueurs en équipes (toi et Nord en face), 32 cartes, 8 chacun (par 3, 2, 3).
 // L'ordre : le 10 (la « manille ») est la plus forte, puis l'As (le « manillon »), le Roi, la Dame, le Valet, le 9, le 8, le 7.
 // Les points : manille 5, manillon 4, Roi 3, Dame 2, Valet 1. Le donneur choisit l'atout (ou le sans-atout, qui double), ou laisse
 // son partenaire choisir ; l'autre équipe peut contrer (×2), et l'équipe du donneur surcontrer (×4).
@@ -13730,7 +13742,7 @@ const MN_VAL = { '10': 5, A: 4, R: 3, D: 2, V: 1 };
 const mnVal = c => MN_VAL[c.r] || 0;
 const mnTeam = p => p % 2;
 const mnPartner = p => (p + 2) % 4;
-const mnName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const mnName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, PLACES[p]));
 const mnSubj = p => (p === 0 ? 'Tu' : mnName(p));
 const mnIsHuman = p => p === 0 && !(TEST && TEST.mnBots);
 const mnSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
@@ -14348,7 +14360,7 @@ async function mnMenu() {
 function mnRulesHTML() {
     const be = MN.style === 'be', ret = MN.trumpMode === 'retourne';
     return `<h3>Règles : Manille</h3>${originHTML('manille')}
-    <h4>But</h4><p>Deux équipes de deux : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. On gagne des points avec les cartes ramassées dans les plis. La première équipe à <b>${MN.target}</b> gagne.</p>
+    <h4>But</h4><p>Deux équipes de deux : toi et Nord (en face) contre Ouest et Est. On gagne des points avec les cartes ramassées dans les plis. La première équipe à <b>${MN.target}</b> gagne.</p>
     <h4>Les cartes</h4><p>32 cartes. L'ordre, du plus fort au plus faible : <b>10</b> (la « manille »), <b>As</b> (le « manillon »), Roi, Dame, Valet, 9, 8, 7.</p>
         <p>Ce qui rapporte : manille <b>5</b>, manillon <b>4</b>, Roi <b>3</b>, Dame <b>2</b>, Valet <b>1</b> : 60 points${be ? '' : ', et <b>1 point par pli</b> : 68 en tout'}.</p>
     <h4>L'atout</h4><ul>${ret ? '<li>8 cartes chacun (par 3, 2, 3). La dernière carte du donneur est retournée : sa couleur est l\'atout.</li>' :
@@ -14392,6 +14404,7 @@ declareJeu({
     enregistree: s => `Manille enregistrée : vous <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> eux.`,
     reprendre: () => mnStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Manille : le compte', cle: 'mnStyle', choix: [['fr', 'À la française : 60 + 1 par pli, on marque au-dessus de 34'], ['be', 'À la belge (Manillen) : 60, on marque au-dessus de 30, partie en 101']], defaut: 'fr' },
@@ -14479,7 +14492,7 @@ function jaTag(d, c) {
 }
 // =====================================================================
 // LE JASS, le « Schieber » (Suisse) — règles de Pagat (pagat.com/jass/swjass.html et schieber.html), recoupées avec Wikipédia.
-// 4 joueurs en équipes (toi et l'Ordi 2 en face), 36 cartes, 9 chacun (par 3), dans le sens inverse des aiguilles d'une montre.
+// 4 joueurs en équipes (toi et Nord en face), 36 cartes, 9 chacun (par 3), dans le sens inverse des aiguilles d'une montre.
 // Le premier joueur choisit l'atout, « Obenabe » (sans atout, du haut vers le bas) ou « Undenufe » (sans atout, à l'envers : le 6 est le plus fort),
 // ou il « pousse » (schieben) : son partenaire doit alors choisir. Le premier joueur entame dans tous les cas.
 // Points : à l'atout Under (« Puur ») 20, 9 (« Näll ») 14 ; As 11, Banner 10, König 4, Ober 3, Under 2 ; sans atout les 8 valent 8 ;
@@ -14498,7 +14511,7 @@ const jaNext = p => (p + 3) % 4;                                              //
 const jaTeam = p => p % 2;
 const jaPartner = p => (p + 2) % 4;
 const jaDealer = () => (JA.fore + 1) % 4;                                      // le premier joueur est à la droite du donneur
-const jaName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const jaName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, PLACES[p]));
 const jaSubj = p => (p === 0 ? 'Tu' : jaName(p));
 const jaIsHuman = p => p === 0 && !(TEST && TEST.jaBots);
 const jaSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
@@ -15159,7 +15172,7 @@ function jaRulesHTML() {
     JA.S = null;                                                                // les cartes des règles sans le fond d'atout de la partie
     const show = L => `<div class="jacartes">${L.map(id => jaCardEl(JA_DECK.find(c => c.id === id)).outerHTML).join('')}</div>`;
     const html = `<h3>Règles : Jass (Schieber)</h3>${originHTML('jass')}
-    <h4>En bref</h4><p>Deux équipes de deux : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. 36 cartes, 9 chacun. On gagne des points avec les cartes ramassées dans les plis et avec des annonces. La première équipe à <b>${JA.target}</b> gagne, même au milieu d'une donne. C'est un cousin de la belote : à l'atout, le Valet et le 9 sont les plus forts.</p>
+    <h4>En bref</h4><p>Deux équipes de deux : toi et Nord (en face) contre Ouest et Est. 36 cartes, 9 chacun. On gagne des points avec les cartes ramassées dans les plis et avec des annonces. La première équipe à <b>${JA.target}</b> gagne, même au milieu d'une donne. C'est un cousin de la belote : à l'atout, le Valet et le 9 sont les plus forts.</p>
     <h4>Les cartes suisses</h4><p>Quatre couleurs : glands (<i>Eicheln</i>), roses (<i>Rosen</i>), écussons (<i>Schilten</i>), grelots (<i>Schellen</i>).</p>
         ${show(['AE', 'AR', 'AS', 'AL'])}<p>De l'As au 6 : <b>As</b>, <b>König</b> (le Roi, K), <b>Ober</b> (la Dame, O : son symbole est en haut), <b>Under</b> (le Valet, U : son symbole est en bas), <b>Banner</b> (la bannière, le 10, B), 9, 8, 7, 6.</p>
         ${show(['KR', 'OL', 'US', 'BE', '9R'])}
@@ -15221,6 +15234,7 @@ declareJeu({
     enregistree: s => `Jass enregistré : vous <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> eux.`,
     reprendre: () => jaStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Les cartes', cle: 'jaFr', choix: [[false, 'Suisses (glands, roses…)'], [true, 'Françaises']], defaut: false },
@@ -15241,7 +15255,7 @@ declareJeu({
 });
 // =====================================================================
 // LE KLAVERJAS (Pays-Bas) — règles de Pagat (pagat.com/jass/klaverjassen.html), recoupées avec Wikipédia.
-// 4 joueurs en équipes (toi et l'Ordi 2 en face), 32 cartes, 8 chacun (par 3, 2, 3), dans le sens des aiguilles d'une montre.
+// 4 joueurs en équipes (toi et Nord en face), 32 cartes, 8 chacun (par 3, 2, 3), dans le sens des aiguilles d'une montre.
 // Le joueur à gauche du donneur est le premier : il entame toujours. L'équipe qui choisit l'atout (« spelen ») doit faire plus de la moitié
 // des points, sinon elle est « nat » (mouillée) : l'autre équipe marque tout.
 // Le « roem » : 3 cartes à la suite dans un pli 20, 4 à la suite 50, quatre pareilles 100 (Valets 200), « stuk » (Roi et Dame d'atout) 20 ;
@@ -15264,7 +15278,7 @@ const kvNext = p => (p + 1) % 4;                                              //
 const kvTeam = p => p % 2;
 const kvPartner = p => (p + 2) % 4;
 const kvFirst = () => kvNext(KV.dealer);
-const kvName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const kvName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, PLACES[p]));
 const kvSubj = p => (p === 0 ? 'Tu' : kvName(p));
 const kvIsHuman = p => p === 0 && !(TEST && TEST.kvBots);
 const kvSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
@@ -15823,7 +15837,7 @@ async function kvMenu() {
 function kvRulesHTML() {
     const rot = KV.ecole === 'rot', C = (r, s) => kvMini({ r, s });
     return `<h3>Règles : Klaverjas</h3>${originHTML('klaverjas')}
-    <h4>En bref</h4><p>Un cousin de la belote. Deux équipes de deux : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. 32 cartes, 8 chacun (par 3, 2, 3). On joue <b>${KV.donnes} donnes</b> ; à la fin, l'équipe qui a le plus de points gagne.</p>
+    <h4>En bref</h4><p>Un cousin de la belote. Deux équipes de deux : toi et Nord (en face) contre Ouest et Est. 32 cartes, 8 chacun (par 3, 2, 3). On joue <b>${KV.donnes} donnes</b> ; à la fin, l'équipe qui a le plus de points gagne.</p>
     <h4>L'ordre et les points</h4><ul>
         <li><b>À l'atout :</b> Valet 20 (le « Jas ») › 9 : 14 (le « Nel ») › As 11 › 10 › Roi 4 › Dame 3 › 8 › 7.</li>
         <li><b>Hors atout :</b> As 11 › 10 › Roi 4 › Dame 3 › Valet 2 › 9 › 8 › 7.</li>
@@ -15876,6 +15890,7 @@ declareJeu({
     enregistree: s => `Klaverjas enregistré : donne ${s.manche}/${s.donnes}, vous <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> eux.`,
     reprendre: () => kvStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Pour couper', cle: 'kvEcole', choix: [['ams', 'Amsterdam : libre si le partenaire est maître'], ['rot', 'Rotterdam : on coupe toujours']], defaut: 'ams' },
@@ -15894,7 +15909,7 @@ declareJeu({
 });
 // =====================================================================
 // LE BALOOT (Arabie saoudite, البلوت) — règles de Pagat (pagat.com/jass/baloot.html), recoupées avec Jawaker, ElBlot et des sites saoudiens.
-// 4 joueurs en équipes (toi et l'Ordi 2 en face), 32 cartes, vers la droite. 5 cartes chacun, une carte retournée, on parle, puis 3 cartes de plus.
+// 4 joueurs en équipes (toi et Nord en face), 32 cartes, vers la droite. 5 cartes chacun, une carte retournée, on parle, puis 3 cartes de plus.
 // « Hokum » : la couleur choisie est l'atout (Valet 20, 9 14) ; « Sun » : sans atout. « Ashkal » : un Sun où la carte retournée va au partenaire.
 // Les points des plis deviennent des points de partie : 16 par donne en Hokum, 26 en Sun. Les « projets » s'ajoutent. Partie en 152.
 // On peut doubler, tripler, quadrupler… jusqu'au « gahwa » (le café) : la donne décide de toute la partie.
@@ -15916,7 +15931,7 @@ const btTeam = p => p % 2;
 const btPartner = p => (p + 2) % 4;
 const btFirst = () => btNext(BT.dealer);
 const btOrdre = () => { const f = btFirst(); return [f, btNext(f), btNext(btNext(f)), BT.dealer]; };      // l'ordre de la parole, et des priorités
-const btName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const btName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, PLACES[p]));
 const btSubj = p => (p === 0 ? 'Tu' : btName(p));
 const btIsHuman = p => p === 0 && !(TEST && TEST.btBots);
 const btSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
@@ -16465,7 +16480,7 @@ async function btMenu() {
 function btRulesHTML() {
     const C = (r, s) => btMini({ r, s }), D = BT.doubles;
     return `<h3>Règles : Baloot</h3>${originHTML('baloot')}
-    <h4>En bref</h4><p>Un cousin de la belote. Deux équipes : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. 32 cartes, et on tourne <b>vers la droite</b>. La première équipe à <b>${BT.but} points</b> gagne.</p>
+    <h4>En bref</h4><p>Un cousin de la belote. Deux équipes : toi et Nord (en face) contre Ouest et Est. 32 cartes, et on tourne <b>vers la droite</b>. La première équipe à <b>${BT.but} points</b> gagne.</p>
     <h4>L'ordre et les points</h4><ul><li><b>À l'atout :</b> Valet 20 › 9 : 14 › As 11 › 10 › Roi 4 › Dame 3 › 8 › 7.</li><li><b>Ailleurs, et sans atout :</b> As 11 › 10 › Roi 4 › Dame 3 › Valet 2 › 9 › 8 › 7.</li><li>Le dernier pli : 10 de plus.</li></ul>
     <h4>Prendre</h4><ul><li>Chacun a 5 cartes, et une carte est retournée. On parle à partir de la droite du donneur.</li>
         <li><b>Hokum</b> : la couleur de la carte retournée est l'atout. <b>Sun</b> : on joue sans atout. <b>Pas</b> : je passe.</li>
@@ -16514,6 +16529,7 @@ declareJeu({
     enregistree: s => `Baloot enregistré : donne ${s.manche}, vous <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> eux.`,
     reprendre: () => btStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Baloot : la partie', cle: 'btBut', choix: [[76, '76 points (courte)'], [152, '152 points']], defaut: 152 },
@@ -16568,7 +16584,7 @@ function tsCardEl(c, cls = '') {
 }
 // =====================================================================
 // LE TRESSETTE (Italie) — règles de Pagat (pagat.com/tressette/tressette.html), recoupées avec Wikipédia et la « Bibbia del Tressette ».
-// 4 joueurs en équipes (toi et l'Ordi 2 en face), 40 cartes italiennes, 10 chacun (par 5), dans le sens inverse des aiguilles d'une montre.
+// 4 joueurs en équipes (toi et Nord en face), 40 cartes italiennes, 10 chacun (par 5), dans le sens inverse des aiguilles d'une montre.
 // Pas d'atout. L'ordre : 3, 2, As, Re, Cavallo, Fante, 7, 6, 5, 4. Il faut fournir, c'est tout.
 // Les points, en tiers : l'As 1 point, le 3, le 2 et les figures 1/3 ; le dernier pli 1 point. 11 points et 2/3 en tout, les tiers seuls sont perdus : 11.
 // Les annonces (« accusi ») à la fin du premier pli : trois 3, trois 2 ou trois As 3 points (quatre : 4) ; 3, 2 et As d'une couleur (« napoletana ») 3.
@@ -16586,7 +16602,7 @@ const tsNext = p => (p + 3) % 4;                                              //
 const tsTeam = p => p % 2;
 const tsPartner = p => (p + 2) % 4;
 const tsFirst = () => tsNext(TS.dealer);
-const tsName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const tsName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, PLACES[p]));
 const tsSubj = p => (p === 0 ? 'Tu' : tsName(p));
 const tsIsHuman = p => p === 0 && !(TEST && TEST.tsBots);
 const tsSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
@@ -17106,7 +17122,7 @@ async function tsMenu() {
 function tsRulesHTML() {
     const show = L => `<div class="tscartes">${L.map(id => tsCardEl(TS_DECK.find(c => c.id === id)).outerHTML).join('')}</div>`;
     return `<h3>Règles : Tressette</h3>${originHTML('tressette')}
-    <h4>En bref</h4><p>Deux équipes de deux : toi et l'Ordi 2 (en face) contre les Ordis 1 et 3. 40 cartes, 10 chacun, <b>sans atout</b>. On ramasse surtout les As. La première équipe à <b>${TS.target}</b> gagne.</p>
+    <h4>En bref</h4><p>Deux équipes de deux : toi et Nord (en face) contre Ouest et Est. 40 cartes, 10 chacun, <b>sans atout</b>. On ramasse surtout les As. La première équipe à <b>${TS.target}</b> gagne.</p>
     <h4>Les cartes italiennes</h4><p>Quatre couleurs : deniers (<i>denari</i>), coupes (<i>coppe</i>), épées (<i>spade</i>), bâtons (<i>bastoni</i>). Les figures : <b>Re</b> (le Roi, R), <b>Cavallo</b> (le Cavalier, C), <b>Fante</b> (le Valet, F). Pas de 8, 9 ni 10.</p>
         ${show(['1D', '1C', '1S', '1B', '10C', '9S', '8B'])}<p><small>Dans ☰, tu peux passer aux cartes françaises et revenir.</small></p>
     <h4>L'ordre et les points</h4><ul>
@@ -17123,7 +17139,7 @@ function tsRulesHTML() {
         <li>✊ « <b>Busso</b> » (je frappe) : partenaire, mets ta plus forte carte, et si tu gagnes, rejoue la couleur.</li>
         <li>🕊 « <b>Volo</b> » (je vole) : c'est ma dernière carte de cette couleur.</li>
         <li>↔ « <b>Striscio</b> » (je glisse) : j'ai d'autres petites cartes de cette couleur (le Re ou moins).</li>
-        <li>« Volo » et « striscio » ne sont proposés que quand c'est vrai. L'Ordi 2 répond à tes « busso », et il t'en fait aussi.</li></ul>` : '<h4>Sans signes</h4><p>Option choisie : les partenaires ne se disent rien.</p>'}
+        <li>« Volo » et « striscio » ne sont proposés que quand c'est vrai. Nord répond à tes « busso », et il t'en fait aussi.</li></ul>` : '<h4>Sans signes</h4><p>Option choisie : les partenaires ne se disent rien.</p>'}
     <h4>Les grands coups</h4><p>« <b>Cappotto</b> » : tous les plis. « <b>Stramazzo</b> » : tous les points, même si l'autre équipe a fait un pli. ${TS.cappotto === 'partie' ? 'Option choisie : la partie est gagnée tout de suite (à la bouteille, elle compte pour deux parties, ou pour trois).' : 'L\'équipe marque les 11 points, et l\'autre perd aussi ses annonces de la donne.'}</p>
     <h4>La fin</h4><p>Dès qu'une équipe a le compte, elle se déclare « <b>fuori</b> » (dehors) et la partie s'arrête, même au milieu d'une donne : le jeu le fait tout seul.</p>
     <h4>Sur cet écran</h4><ul><li>Touche une carte puis « Jouer », ou un des signes quand tu entames. Les cartes interdites sont grisées ; en les touchant, le message dit pourquoi.</li>
@@ -17159,6 +17175,7 @@ declareJeu({
     enregistree: s => `Tressette enregistré : vous <b>${s.scores[0]}</b> – <b>${s.scores[1]}</b> eux.`,
     reprendre: () => tsStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Les cartes', cle: 'tsFr', choix: [[false, 'Italiennes'], [true, 'Françaises']], defaut: false },
@@ -17853,6 +17870,7 @@ declareJeu({
     enregistree: s => `Dame de pique enregistrée : donne ${s.dealNo}, tu as <b>${s.scores[0]}</b> point${Math.abs(s.scores[0]) > 1 ? 's' : ''}.`,
     reprendre: () => htStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Dame de pique : partie en', cle: 'htBut', choix: [[50, '50 points'], [100, '100 points']], defaut: 100 },
@@ -19128,8 +19146,6 @@ const SF_FRR = { O: 'D', U: 'V', K: 'R' };
 const SF_SN = { fr: { E: 'trèfle', G: 'pique', H: 'cœur', S: 'carreau' }, de: { E: 'glands', G: 'feuilles', H: 'cœurs', S: 'grelots' } };
 const SF_GR = ['R', 'W', 'S'];                                                    // rang des contrats aux annonces
 const SF_GNAME = { R: 'Sauspiel', W: 'Wenz', S: 'Solo', X: 'Ramsch' };
-const SF_NAME = ['Toi', 'Ordi gauche', 'Ordi en face', 'Ordi droite'];
-const SF_WHO = ['Tu', "L'ordi de gauche", "L'ordi d'en face", "L'ordi de droite"];
 const SF_TH = { R: 8, W: 12.5, S: 15.5 };                                       // seuils des annonces de l'ordinateur
 const SF_ICON = {
     E: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="5.3" ry="6.6" fill="#a0692e" stroke="#6d4520" stroke-width="1"/><path d="M5.6 11.2c0-3.6 2.9-5.6 6.4-5.6s6.4 2 6.4 5.6z" fill="#7a5a2a" stroke="#4e3618" stroke-width=".9"/><path d="M7.4 9.2h9.2M8.6 7.4h6.8" stroke="#4e3618" stroke-width=".6"/><path d="M12 5.6V2.6" stroke="#4e3618" stroke-width="1.6" stroke-linecap="round"/></svg>',
@@ -19137,8 +19153,8 @@ const SF_ICON = {
     H: '<svg viewBox="0 0 24 24"><path d="M12 21.2s-8.4-5.3-8.4-11.3A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.4 3.1c0 6-8.4 11.3-8.4 11.3z" fill="#e53935" stroke="#a31515" stroke-width="1"/></svg>',
     S: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12.6" r="8" fill="#f6c026" stroke="#a66f00" stroke-width="1.2"/><path d="M4.3 10.8h15.4" stroke="#c62828" stroke-width="2.2"/><path d="M6.6 15.6c1.6 1.4 3.4 2 5.4 2s3.8-.6 5.4-2" stroke="#a66f00" stroke-width="1" fill="none"/><circle cx="12" cy="17.6" r="1.5" fill="#5d4037"/></svg>',
 };
-const sfName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, SF_NAME[p]));
-const sfShort = p => (p === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiName0(p) ? aiName0(p).slice(0, 3) : ['', 'G', 'F', 'D'][p]);
+const sfName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, PLACES[p]));
+const sfShort = p => (p === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiName0(p) ? aiName0(p).slice(0, 3) : ['', 'O', 'N', 'E'][p]);
 const sfIsHuman = p => p === 0 && !(TEST && TEST.sfBots);
 const sfSpeed = () => ({ 'très lente': 1700, lente: 950, normale: 620, rapide: 260 })[OPT.speed] || 620;
 const sfForehand = () => (SF.dealer + 1) % 4;
@@ -19666,7 +19682,7 @@ function sfShowResult() {
         setTimeout(() => { if (!(TEST.stop && TEST.stop())) (SF.partieOver ? sfNewPartie() : sfNewManche()); }, 0);
         return;
     }
-    const nm = i => (i === 0 ? 'Toi' : SF_NAME[i]);
+    const nm = i => (i === 0 ? 'Toi' : sfName(i));
     const totals = `<table class="sheet"><tr><th>Joueur</th><th>Donne</th><th>Total</th></tr>${[0, 1, 2, 3].map(i => `<tr><td>${nm(i)}</td><td><span class="${R.delta[i] > 0 ? 'skup' : R.delta[i] < 0 ? 'skdown' : ''}">${R.delta[i] > 0 ? '+' : ''}${R.delta[i]}</span></td><td><b>${SF.scores[i]}</b></td></tr>`).join('')}</table>`;
     let head, body = '', trophy;
     if (R.type === 'P') { head = 'Tout le monde a passé'; trophy = '🤷'; body = '<p>Personne n\'a voulu jouer : on redonne.</p>'; }
@@ -19778,7 +19794,7 @@ function sfProgressHTML(full = false) {                                         
     }
     const side = g.type === 'R' ? [d, SF.partner] : [d], dp = side.reduce((t, i) => t + sfWon(i), 0);
     const op = [0, 1, 2, 3].filter(i => !side.includes(i)).reduce((t, i) => t + sfWon(i), 0);
-    const nm = i => (i === 0 ? 'Toi' : SF_NAME[i]);
+    const nm = i => (i === 0 ? 'Toi' : sfName(i));
     const dn = side.map(nm).join(' + '), on = [0, 1, 2, 3].filter(i => !side.includes(i)).map(nm).join(' + ');
     let note;
     if (g.tout) note = `Tout : ${side.length > 1 ? 'il faut' : (d === 0 ? 'tu dois' : 'il doit')} faire les 8 plis. ${SF.players[d].tricks + 0} pli${SF.players[d].tricks > 1 ? 's' : ''} sur ${8 - SF.players[d].hand.length} pour l'instant.`;
@@ -19802,7 +19818,7 @@ function sfBoxHTML(p) {
         if (SF.kontra === p) tag += '<span class="sktag stoss">Stoß</span>';
     }
     const play = SF.phase === 'play' || SF.over;
-    return `<div class="ropp sfbox${act === p && !SF.over ? ' turn' : ''}"><b>${side ? SF_NAME[p].replace(' ', '<br>') : SF_NAME[p]}</b>${SF.dealer === p ? `${br}<small>donne</small>` : ''}` +
+    return `<div class="ropp sfbox${act === p && !SF.over ? ' turn' : ''}"><b>${side ? sfName(p).replace(' ', '<br>') : sfName(p)}</b>${SF.dealer === p ? `${br}<small>donne</small>` : ''}` +
         `${br}${P.hand.length} carte${P.hand.length > 1 ? 's' : ''}${play ? `${br}${P.tricks} pli${P.tricks > 1 ? 's' : ''} · <b>${sfWon(p)}</b> pts` : ''}${tag ? '<br>' + tag : ''}${said}</div>`;
 }
 function sfRender() {
@@ -19829,7 +19845,7 @@ function sfRender() {
     if (SF.phase === 'bid' || SF.phase === 'declare') {
         const log = SF.bid.log;
         const L = document.createElement('div'); L.className = 'sklog sfcenter';
-        L.innerHTML = '<div class="h">Annonces</div>' + (log.length ? log.map(e => `<div class="${e.p === 0 ? 'me' : ''}"><b>${e.p === 0 ? 'Toi' : SF_NAME[e.p]}</b> : ${e.t}</div>`).join('') : '<div style="opacity:.7">…</div>');
+        L.innerHTML = '<div class="h">Annonces</div>' + (log.length ? log.map(e => `<div class="${e.p === 0 ? 'me' : ''}"><b>${e.p === 0 ? 'Toi' : sfName(e.p)}</b> : ${e.t}</div>`).join('') : '<div style="opacity:.7">…</div>');
         t.appendChild(L);
     } else {
         const showing = SF.trick.length ? SF.trick : SF.lastTrick ? SF.lastTrick.trick : [];
@@ -19911,7 +19927,7 @@ function sfShowInfo() {                                                         
         { h: 'Les points', html: g.type !== 'X' && (SF.phase === 'play' || SF.over) ? sfProgressHTML(true) : '' },
         { h: `Atouts : ${nT}/${T.length} tombés`, html: infoRow('', infoSuit(T, gone, mine, sfMini), outT.length ? `plus d'atout : ${outT.join(', ')}` : '') },
         { h: 'Les autres couleurs', html: rows + INFO_LEG },
-        { h: 'Le dernier pli', html: L ? infoTrick([0, 1, 2, 3].map(i => L.trick.find(x => x.p === i)).filter(Boolean).map(x => ({ who: x.p === 0 ? 'Toi' : SF_NAME[x.p], h: sfMini(x.c), w: x.p === L.winner })),
+        { h: 'Le dernier pli', html: L ? infoTrick([0, 1, 2, 3].map(i => L.trick.find(x => x.p === i)).filter(Boolean).map(x => ({ who: x.p === 0 ? 'Toi' : sfName(x.p), h: sfMini(x.c), w: x.p === L.winner })),
             `${L.winner === 0 ? 'Tu as pris' : sfName(L.winner) + ' a pris'} le pli.`) : '' },
     ]);
 }
@@ -19941,7 +19957,7 @@ function sfChartHTML() {
         svg += `<circle cx="${X(n - 1)}" cy="${Y(pts[n - 1][p])}" r="3.5" fill="${col[p]}"/>`;
     }
     svg += '</svg>';
-    const leg = [0, 1, 2, 3].map(p => `<span style="color:${col[p]};font-weight:800">● ${p === 0 ? 'Toi' : SF_NAME[p]} ${SF.scores[p]}</span>`).join(' &nbsp; ');
+    const leg = [0, 1, 2, 3].map(p => `<span style="color:${col[p]};font-weight:800">● ${p === 0 ? 'Toi' : sfName(p)} ${SF.scores[p]}</span>`).join(' &nbsp; ');
     return `<div class="skchart">${svg}<div style="text-align:center;font-size:12.5px;line-height:1.6">${leg}</div></div>`;
 }
 function sfScoresHTML() {
@@ -20051,7 +20067,7 @@ function sfRulesHTML() {
     const de = SF.german, O = de ? 'Ober' : 'Dames', U = de ? 'Unter' : 'Valets', H = de ? 'cœurs' : 'cœurs';
     const s = k => SF_SN[de ? 'de' : 'fr'][k];
     return `<h3>Règles : Schafkopf</h3>${originHTML('schafkopf')}
-    <h4>Le jeu</h4><p>Le grand jeu de cartes bavarois, à 4 : toi et 3 ordinateurs (à gauche, en face, à droite). On joue dans le sens des aiguilles d'une montre. 32 cartes, 8 chacun.
+    <h4>Le jeu</h4><p>Le grand jeu de cartes bavarois, à 4 : toi, Ouest (à gauche), Nord (en face) et Est (à droite). On joue dans le sens des aiguilles d'une montre. 32 cartes, 8 chacun.
         ${de ? 'Cartes allemandes : glands, feuilles, cœurs, grelots ; Ober (la dame), Unter (le valet), König (le roi).' : 'Avec des cartes françaises : la Dame joue le rôle de l\'Ober et le Valet celui de l\'Unter ; trèfle = glands, pique = feuilles, carreau = grelots.'}</p>
     <h4>Les atouts (au Sauspiel et au Solo)</h4><p>Les 4 <b>${O}</b> sont les plus forts atouts, puis les 4 <b>${U}</b>, toujours dans cet ordre de couleurs : ${s('E')}, ${s('G')}, ${s('H')}, ${s('S')} (numérotés de 1 à 8 sur tes cartes).
         Viennent ensuite les cartes de la couleur d'atout : <b>${H}</b> au Sauspiel, la couleur choisie au Solo (As, 10, Roi, 9, 8, 7). Les autres couleurs : As, 10, Roi, 9, 8, 7.</p>
@@ -20119,6 +20135,7 @@ declareJeu({
     enregistree: s => `Schafkopf enregistré : donne ${s.manche}/${s.nDonnes}, ${s.scores.map((x, i) => (i ? ['', 'gauche', 'face', 'droite'][i] : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
     reprendre: () => sfStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Schafkopf : partie en', cle: 'sfN', choix: [[8, '8 donnes'], [16, '16 donnes'], [24, '24 donnes']], defaut: 16 },
@@ -20156,10 +20173,9 @@ const DK = {
 const DK_SUITS = ['C', 'S', 'H', 'D'];
 const DK_PTS = { A: 11, '10': 10, R: 4, D: 3, V: 2, '9': 0 };
 const DK_GR = ['G', 'H', 'S'];                                                    // annonces avant le jeu : gesund < Hochzeit < Solo
-const DK_NAME = ['Toi', 'Ordi gauche', 'Ordi en face', 'Ordi droite'];
 const DK_TH = { solo: 24, damen: 19, buben: 20, fl: 19, re: 15, ko: 16 };
-const dkName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, DK_NAME[p]));
-const dkShort = p => (p === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiName0(p) ? aiName0(p).slice(0, 3) : ['', 'G', 'F', 'D'][p]);
+const dkName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, PLACES[p]));
+const dkShort = p => (p === 0 ? (pname0(0) ? ps(0) : 'Toi') : aiName0(p) ? aiName0(p).slice(0, 3) : ['', 'O', 'N', 'E'][p]);
 const dkIsHuman = p => p === 0 && !(TEST && TEST.dkBots);
 const dkSpeed = () => ({ 'très lente': 1700, lente: 950, normale: 600, rapide: 250 })[OPT.speed] || 600;
 const dkForehand = () => (DK.dealer + 1) % 4;
@@ -20715,7 +20731,7 @@ function dkShowResult() {
         setTimeout(() => { if (!(TEST.stop && TEST.stop())) (DK.partieOver ? dkNewPartie() : dkNewManche()); }, 0);
         return;
     }
-    const nm = i => (i === 0 ? 'Toi' : DK_NAME[i]);
+    const nm = i => (i === 0 ? 'Toi' : dkName(i));
     const W = R.W, me = W && R.team[0] === W, solo = dkIsSolo(R.game);
     const reN = [0, 1, 2, 3].filter(i => R.team[i] === 'Re').map(nm).join(' + '), koN = [0, 1, 2, 3].filter(i => R.team[i] === 'Ko').map(nm).join(' + ');
     const what = R.game.silent ? 'jeu seul en secret (Hochzeit muette)' : R.game.type === 'H' ? 'jeu seul (Hochzeit sans partenaire)' : 'solo';
@@ -20814,7 +20830,7 @@ function dkProgressHTML(full = false) {                                         
     const re = [0, 1, 2, 3].filter(i => v[i] === 'Re'), ko = [0, 1, 2, 3].filter(i => v[i] === 'Ko');
     const rp = re.reduce((t, i) => t + dkWon(i), 0), kp = ko.reduce((t, i) => t + dkWon(i), 0);
     const rt = re.reduce((t, i) => t + DK.players[i].tricks, 0), kt = ko.reduce((t, i) => t + DK.players[i].tricks, 0);
-    const nm = i => (i === 0 ? 'Toi' : DK_NAME[i]);
+    const nm = i => (i === 0 ? 'Toi' : dkName(i));
     const ok = (x, pts, tr) => (x === 'all' ? false : dkReached(x, pts, tr));
     const lost = (x, otherTr) => x === 'all' && otherTr > 0;
     let note;
@@ -20840,7 +20856,7 @@ function dkBoxHTML(p) {
         if (DK.ann.Re === p || DK.ann.Ko === p) tag += '<span class="sktag stoss">annonce</span>';
     }
     const play = DK.phase === 'play' || DK.over;
-    return `<div class="ropp sfbox${act === p && !DK.over ? ' turn' : ''}"><b>${side ? DK_NAME[p].replace(' ', '<br>') : DK_NAME[p]}</b>${DK.dealer === p ? `${br}<small>donne</small>` : ''}` +
+    return `<div class="ropp sfbox${act === p && !DK.over ? ' turn' : ''}"><b>${side ? dkName(p).replace(' ', '<br>') : dkName(p)}</b>${DK.dealer === p ? `${br}<small>donne</small>` : ''}` +
         `${br}${P.hand.length} carte${P.hand.length > 1 ? 's' : ''}${play ? `${br}${P.tricks} pli${P.tricks > 1 ? 's' : ''} · <b>${dkWon(p)}</b> pts` : ''}${tag ? '<br>' + tag : ''}${said}</div>`;
 }
 function dkRender() {
@@ -20868,7 +20884,7 @@ function dkRender() {
     t.innerHTML = '';
     if (DK.phase === 'bid' || DK.phase === 'declare') {
         const L = document.createElement('div'); L.className = 'sklog sfcenter';
-        L.innerHTML = '<div class="h">Avant le jeu</div>' + (DK.bid.log.length ? DK.bid.log.map(e => `<div class="${e.p === 0 ? 'me' : ''}"><b>${e.p === 0 ? 'Toi' : DK_NAME[e.p]}</b> : ${e.t}</div>`).join('') : '<div style="opacity:.7">…</div>');
+        L.innerHTML = '<div class="h">Avant le jeu</div>' + (DK.bid.log.length ? DK.bid.log.map(e => `<div class="${e.p === 0 ? 'me' : ''}"><b>${e.p === 0 ? 'Toi' : dkName(e.p)}</b> : ${e.t}</div>`).join('') : '<div style="opacity:.7">…</div>');
         t.appendChild(L);
     } else {
         const showing = DK.trick.length ? DK.trick : DK.lastTrick ? DK.lastTrick.trick : [];
@@ -20948,7 +20964,7 @@ function dkShowInfo() {                                                         
         { h: T.length ? `Atouts : ${fallen}/${T.length * 2} tombés` : 'Pas d\'atout', html: T.length ? infoRow('', items(T), outT.length ? `plus d'atout : ${outT.join(', ')}` : '') +
             '<div class="ifleg">petit chiffre = exemplaires encore en jeu (chaque carte existe en double) · deux cartes identiques : la première jouée gagne · entre Dames (et entre Valets) : ♣ › ♠ › ♥ › ♦</div>' : '' },
         { h: 'Les autres couleurs', html: rows + INFO_LEG },
-        { h: 'Le dernier pli', html: Lt ? infoTrick([0, 1, 2, 3].map(i => Lt.trick.find(x => x.p === i)).filter(Boolean).map(x => ({ who: x.p === 0 ? 'Toi' : DK_NAME[x.p], h: dkMini(x.c), w: x.p === Lt.winner })),
+        { h: 'Le dernier pli', html: Lt ? infoTrick([0, 1, 2, 3].map(i => Lt.trick.find(x => x.p === i)).filter(Boolean).map(x => ({ who: x.p === 0 ? 'Toi' : dkName(x.p), h: dkMini(x.c), w: x.p === Lt.winner })),
             `${Lt.winner === 0 ? 'Tu as pris' : dkName(Lt.winner) + ' a pris'} le pli.`) : '' },
     ]);
 }
@@ -20981,7 +20997,7 @@ function dkChartHTML() {
         svg += `<circle cx="${X(n - 1)}" cy="${Y(pts[n - 1][p])}" r="3.5" fill="${col[p]}"/>`;
     }
     svg += '</svg>';
-    const leg = [0, 1, 2, 3].map(p => `<span style="color:${col[p]};font-weight:800">● ${p === 0 ? 'Toi' : DK_NAME[p]} ${DK.scores[p]}</span>`).join(' &nbsp; ');
+    const leg = [0, 1, 2, 3].map(p => `<span style="color:${col[p]};font-weight:800">● ${p === 0 ? 'Toi' : dkName(p)} ${DK.scores[p]}</span>`).join(' &nbsp; ');
     return `<div class="skchart">${svg}<div style="text-align:center;font-size:12.5px;line-height:1.6">${leg}</div></div>`;
 }
 function dkScoresHTML() {
@@ -21071,7 +21087,7 @@ async function dkMenu() {
 function dkRulesHTML() {
     const n9 = DK.nines;
     return `<h3>Règles : Doppelkopf</h3>${originHTML('doppelkopf')}
-    <h4>Le jeu</h4><p>Le grand jeu du nord de l'Allemagne, à 4 : toi et 3 ordinateurs (à gauche, en face, à droite), dans le sens des aiguilles d'une montre.
+    <h4>Le jeu</h4><p>Le grand jeu du nord de l'Allemagne, à 4 : toi, Ouest (à gauche), Nord (en face) et Est (à droite), dans le sens des aiguilles d'une montre.
         Deux jeux de cartes mélangés : ${n9 ? '48 cartes (As, 10, Roi, Dame, Valet, 9), 12 chacun' : '40 cartes (As, 10, Roi, Dame, Valet, sans les 9), 10 chacun'}. Chaque carte existe en double : à égalité, <b>la première jouée l'emporte</b>.</p>
     <h4>Les équipes</h4><p>Les deux joueurs qui ont une <b>Dame de trèfle</b> (les « Alten ») forment l'équipe <b>Re</b>, les deux autres l'équipe <b>Kontra</b>. Au départ, chacun ne connaît que sa propre équipe : on découvre les autres quand une Dame de trèfle est jouée, ou quand quelqu'un annonce « Re » ou « Kontra ».</p>
     <h4>Les atouts (jeu normal)</h4><p>Du plus fort au plus faible : le <b>10 de cœur</b> (la « Dulle »), les <b>Dames</b> (trèfle, pique, cœur, carreau), les <b>Valets</b> (même ordre), puis les <b>carreaux</b> (As, 10, Roi${n9 ? ', 9' : ''}) : 13 sortes d'atouts, chacune en double (numérotées de 1 à 13 sur tes cartes).
@@ -21136,6 +21152,7 @@ declareJeu({
     enregistree: s => `Doppelkopf enregistré : donne ${s.manche}/${s.nDonnes}, ${s.scores.map((x, i) => (i ? ['', 'gauche', 'face', 'droite'][i] : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
     reprendre: () => dkStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Doppelkopf : partie en', cle: 'dkN', choix: [[8, '8 donnes'], [12, '12 donnes'], [24, '24 donnes']], defaut: 12 },
@@ -24215,6 +24232,7 @@ declareJeu({
     enregistree: s => `Aluette enregistrée : vous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>, donne ${s.donne + (s.over ? 0 : 1)}.`,
     reprendre: () => alStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Aluette : la partie', cle: 'alFin', choix: [['donnes', '5 donnes<br><small style="font-weight:500">règle de Pagat</small>'], ['points', 'La 1<sup>re</sup> équipe à 5 points']], defaut: 'donnes' },
@@ -24880,6 +24898,7 @@ declareJeu({
     enregistree: s => `Tute enregistré : vous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>, donne ${s.donne + (s.over ? 0 : 1)}.`,
     reprendre: () => tuStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Tute : la partie', cle: 'tuNb', choix: [[4, '4 donnes'], [6, '6 donnes'], [8, '8 donnes']], defaut: 6 },
@@ -25874,6 +25893,7 @@ declareJeu({
     enregistree: s => `Mus enregistré : vous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>${s.match > 1 ? `, parties ${s.parties[0]}–${s.parties[1]}` : ''}.`,
     reprendre: () => muStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Mus : partie en', cle: 'muBut', choix: [[30, '30 points'], [40, '40 points']], defaut: 40 },
@@ -28514,6 +28534,7 @@ declareJeu({
     enregistree: s => `Truc enregistré : vous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>, donne ${s.donne + (s.over ? 0 : 1)}.`,
     reprendre: () => tcStart({ v: 'cat', resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Truc : la partie', cle: 'tcBut', choix: [[12, '12 points<br><small style="font-weight:500">règle de Pagat</small>'], [24, '24 points']], defaut: 12 },
@@ -28845,6 +28866,7 @@ declareJeu({
     enregistree: s => `Truco enregistré : vous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>, donne ${s.donne + (s.over ? 0 : 1)}.`,
     reprendre: () => tcStart({ v: 'arg', resume: true }),
     ordis: () => 3,
+    places: () => PLACES,
     reglages: [{
         lignes: [
             { titre: 'Truco : la partie', cle: 'toBut', choix: [[30, '30 points<br><small style="font-weight:500">malas et buenas</small>'], [15, '15 points']], defaut: 30 },
@@ -31057,6 +31079,7 @@ declareJeu({
     enregistree: s => `Canasta${(s.n || 4) === 4 ? '' : ` à ${s.n}`} enregistrée : ${cnScoresTxt(s, true)}, donne ${s.donne}.`,
     reprendre: () => cnStart({ resume: true }),
     ordis: o => o.cnN - 1,
+    places: o => CN_SEATS[o.cnN],
     reglages: [{
         lignes: [
             { titre: 'Canasta : joueurs', cle: 'cnN', choix: [[4, 'À 4, en équipes'], [3, 'À 3'], [2, 'À 2']], defaut: 4 },
@@ -31898,6 +31921,7 @@ declareJeu({
     enregistree: s => `Chinchón enregistré : donne ${s.donne + (s.over ? 0 : 1)}, ${s.scores.map((x, i) => (i ? (CH_SEATS[s.n] || [])[i] || 'O' + i : 'toi') + ' <b>' + x + '</b>').join(' – ')}.`,
     reprendre: () => chStart({ resume: true }),
     ordis: o => o.chN - 1,
+    places: o => CH_SEATS[o.chN],
     reglages: [{
         lignes: [
             { titre: 'Chinchón : joueurs', cle: 'chN', choix: [[2, 'Toi + 1 ordi'], [3, 'Toi + 2 ordis'], [4, 'Toi + 3 ordis']], defaut: 3 },
@@ -33864,6 +33888,7 @@ declareJeu({
     enregistree: s => `Dourak${s.teams ? ' en équipes' : ` à ${s.n}`} enregistré, donne ${(s.parties || 0) + 1}.`,
     reprendre: () => drStart({ resume: true }),
     ordis: o => (o.drN === 'eq' ? 3 : o.drN - 1),
+    places: o => DR_SEATS[o.drN === 'eq' ? 4 : o.drN],
     reglages: [{
         lignes: [
             { titre: 'Dourak : joueurs', cle: 'drN', choix: [[2, 'À 2'], [3, 'À 3'], [4, 'À 4'], ['eq', 'À 4, en équipes']], defaut: 3 },
@@ -38927,6 +38952,7 @@ declareJeu({
     enregistree: s => `Dou Dizhu enregistré : donne ${s.donne + (s.over ? 0 : 1)} sur ${s.nb}, tu as <b>${s.scores[0]}</b> points.`,
     reprendre: () => dzStart({ resume: true }),
     ordis: () => 2,
+    places: () => DZ_SEATS,
     reglages: [{
         lignes: [
             { titre: 'Dou Dizhu : la partie', cle: 'dzNb', choix: [[3, '3 donnes'], [6, '6 donnes'], [9, '9 donnes'], [12, '12 donnes']], defaut: 6 },
@@ -40250,7 +40276,7 @@ const grSide = p => (GR.eq ? p % 2 : p);
 const grNb = () => (GR.eq ? 2 : GR.n);                                         // le nombre de routes
 const grOf = s => (GR.eq ? [s, s + 2] : [s]);                                  // les joueurs d'une route
 const grNext = p => (p + 1) % GR.n;
-const grName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const grName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, GR.n === 4 ? PLACES[p] : 'Ordi ' + p));
 const grIsHuman = p => p === 0 && !(TEST && TEST.grBots);
 const grSpeed = () => ({ 'très lente': 1700, lente: 1000, normale: 620, rapide: 240 })[OPT.speed] || 620;
 const grWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, TEST && !TEST.realtime ? 0 : t));
@@ -40829,6 +40855,7 @@ declareJeu({
     enregistree: s => `La Grand-Route enregistrée : manche ${s.manche}, tu es à <b>${s.S.Z[0].km}</b> km.`,
     reprendre: () => grStart({ resume: true }),
     ordis: o => (o.grNb === 'eq' ? 3 : +o.grNb - 1),
+    places: o => (['4', 'eq'].includes(o.grNb) ? PLACES : null),
     reglages: [{
         lignes: [
             { titre: 'La Grand-Route : joueurs', cle: 'grNb', choix: [['2', '2'], ['3', '3'], ['4', '4'], ['eq', '4 en équipes']], defaut: '2' },
@@ -43522,7 +43549,7 @@ function dmFin(S, p, bloque) {
 // ================= La partie =================
 const dmBots = () => !!(TEST && TEST.dmBots);
 const dmIsHuman = p => p === 0 && !dmBots();
-const dmName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, DM.n === 2 ? 'Ordi' : 'Ordi ' + p));
+const dmName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, DM.n === 2 ? 'Ordi' : DM.n === 4 ? PLACES[p] : 'Ordi ' + p));
 const dmCampNom = c => (DM.eq ? (c ? `${dmName(1)} et ${dmName(3)}` : `${pname0(0) || 'Toi'} et ${dmName(2)}`) : dmName(c));
 const dmCochon = () => DM.but === 'cochon';
 function dmNouvelle(seed) { const rnd = seed !== undefined ? solRng(seed) : Math.random; DM.S = dmDonne(DM.n, DM.eq, DM.O, DM.O.debut === 'gagnant' ? DM.prem : -1, rnd); DM.sel = null; }
@@ -43774,6 +43801,7 @@ declareJeu({
     enregistree: s => `Dominos enregistrés : manche ${s.manche + (s.S.over ? 0 : 1)}, toi <b>${s.pts[0]}</b>.`,
     reprendre: () => dmStart({ resume: true }),
     ordis: o => (o.dmN === 'eq' ? 3 : o.dmN - 1),
+    places: o => ([4, 'eq'].includes(o.dmN) || o.dmN === '4' ? PLACES : null),
     reglages: [{
         lignes: [
             { titre: 'Dominos : joueurs', cle: 'dmN', choix: [[2, 'À 2'], [3, 'À 3'], [4, 'À 4'], ['eq', '2 contre 2']], defaut: 3 },
@@ -44513,9 +44541,8 @@ const SQ = {
     goal: 11, it: true, mode: 'sci', reBello: false, assoPT: false, napola: true, over: false, partieOver: false, result: null,
     busy: false, aiRunning: false, gen: 0, sel: null, preview: null, lastMove: null, last: [null, null, null, null],
 };
-const SQ_NAME = ['Toi', 'Ordi droite', 'Partenaire', 'Ordi gauche'];
-const sqName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, SQ_NAME[p]));
-const sqWho = p => ['Tu', "L'ordi de droite", 'Ton partenaire', "L'ordi de gauche"][p];
+const sqName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, PLACES_D[p]));
+const sqWho = p => (p === 0 ? 'Tu' : sqName(p));
 const sqTeam = p => p % 2;
 const sqIsHuman = p => p === 0 && !(TEST && TEST.sqBots);
 const sqSpeed = () => ({ 'très lente': 1800, lente: 1000, normale: 650, rapide: 260 })[OPT.speed] || 650;
@@ -44722,7 +44749,7 @@ function sqShowResult() {
         buttons = [{ label: 'Donne suivante', value: 'next' }, { label: '🏠 Écran de départ', value: 'home', sec: true }];
     }
     modal(`<div class="endgame"><div class="trophy">${R.pts[0] > R.pts[1] ? '🏆' : R.pts[0] < R.pts[1] ? '🃏' : '🤝'}</div><h3>Donne ${SQ.manche} terminée</h3>
-        <table class="sheet"><tr><th></th><th style="text-align:center" class="t0">Nous<br><small>${sqName(0)} + partenaire</small></th><th style="text-align:center" class="t1">Eux<br><small>droite + gauche</small></th></tr>${rows}
+        <table class="sheet"><tr><th></th><th style="text-align:center" class="t0">Nous<br><small>${sqName(0)} et ${sqName(2)}</small></th><th style="text-align:center" class="t1">Eux<br><small>${sqName(1)} et ${sqName(3)}</small></th></tr>${rows}
         <tr><td><b>Points de la donne</b></td><td style="text-align:center" class="t0"><b>+${R.pts[0]}</b></td><td style="text-align:center" class="t1"><b>+${R.pts[1]}</b></td></tr>
         <tr><td><b>Score</b></td><td style="text-align:center" class="t0"><b>${SQ.scores[0]}</b></td><td style="text-align:center" class="t1"><b>${SQ.scores[1]}</b></td></tr></table>
         <p style="font-size:12px;color:#777;margin:6px 0 0">Primiera : la meilleure carte de chaque couleur (7 = 21, 6 = 18, As = 16, 5 = 15, 4 = 14, 3 = 13, 2 = 12, figures = 10).${SQ.napola ? ' Napola : As, 2, 3 de deniers = 3 points, + 1 par denier qui suit (4, 5…).' : ''}</p>
@@ -44747,7 +44774,7 @@ function sqNewManche(seed) {
     sqNewDeal(seed);
     sqSave(); sqRender();
     if (sqIsHuman(SQ.turn)) sqMsg(`Donne ${SQ.manche} : à toi de commencer. Touche une carte de ta main.`);
-    else { sqMsg(`Donne ${SQ.manche} : ${sqWho(SQ.turn).toLowerCase()} commence.`); setTimeout(sqAiTurn, TEST && !TEST.realtime ? 0 : 700); }
+    else { sqMsg(`Donne ${SQ.manche} : ${SQ.turn === 0 ? 'tu commences' : sqWho(SQ.turn) + ' commence'}.`); setTimeout(sqAiTurn, TEST && !TEST.realtime ? 0 : 700); }
 }
 function sqSave() {
     if (TEST && !TEST.sqSave) return;
@@ -44910,10 +44937,10 @@ async function sqMenu() {
 function sqRulesHTML() {
     const it = SQ.it, sci = SQ.mode === 'sci', D = it ? 'deniers' : 'carreau';
     return `<h3>Règles : Scopone</h3>${originHTML('scopone')}
-    <h4>But</h4><p>La Scopa à quatre, deux équipes de deux : <b>toi et ton partenaire</b> (en face) contre les deux ordinateurs de droite et de gauche. Les prises de l'équipe comptent ensemble. La première équipe à <b>${SQ.goal} points</b> gagne (égalité au-delà : une donne de plus).</p>
+    <h4>But</h4><p>La Scopa à quatre, deux équipes de deux : <b>toi et Nord</b>, ton partenaire (en face), contre Est (à droite) et Ouest (à gauche). Les prises de l'équipe comptent ensemble. La première équipe à <b>${SQ.goal} points</b> gagne (égalité au-delà : une donne de plus).</p>
     <h4>Cartes et donne</h4><p>40 cartes ${it ? 'italiennes (deniers, coupes, épées, bâtons)' : 'françaises sans 8, 9 et 10 (les carreaux jouent le rôle des deniers)'} ; As 1, 2 à 7, ${it ? 'Valet 8, Cavalier 9, Roi 10' : 'Valet 8, Dame 9, Roi 10'}.
         ${sci ? '<b>Scopone scientifique</b> : 10 cartes à chacun, rien sur la table au départ. Il n\'y a pas de talon : chacun joue ses 10 cartes.' : '<b>Scopone classique</b> : 9 cartes à chacun et 4 sur la table (on redonne s\'il y a 3 ou 4 Rois sur la table).'}
-        On joue chacun son tour : toi, l'ordi de droite, ton partenaire, l'ordi de gauche.</p>
+        On joue chacun son tour : toi, Est, Nord, Ouest.</p>
     <h4>Jouer une carte</h4><ul>
         <li>Comme à la Scopa : ta carte prend une carte de <b>même valeur</b> sur la table, sinon des cartes dont la <b>somme</b> fait sa valeur. La même valeur passe avant une somme ; si la carte peut prendre, la prise est obligatoire.</li>
         ${SQ.assoPT ? '<li><b>L\'As prend tout</b> : un As ramasse toute la table s\'il n\'y a pas d\'As dessus.</li>' : ''}
@@ -44929,9 +44956,9 @@ function sqRulesHTML() {
         <li>1 point par <b>scopa</b>.</li></ul>
     <h4>Jouer avec son partenaire</h4><ul>
         <li>Le joueur qui suit est toujours un adversaire : évite de lui laisser une table dont le total fait une seule carte (il ferait scopa).</li>
-        <li>Le partenaire joue juste avant l'ordi de gauche : il peut reprendre ce que l'adversaire a laissé.</li></ul>
+        <li>Le partenaire joue juste avant Ouest : il peut reprendre ce que l'adversaire a laissé.</li></ul>
     <h4>Sur cet écran</h4><ul>
-        <li>Comme à la Belote : ton partenaire en face (en haut), l'ordi de gauche à gauche, l'ordi de droite à droite. Chaque case montre la carte qu'il est en train de jouer, puis sa dernière carte jouée. En haut, de part et d'autre du partenaire, les prises des deux équipes.</li>
+        <li>Comme à la Belote : Nord en face (en haut), Ouest à gauche, Est à droite. Chaque case montre la carte qu'il est en train de jouer, puis sa dernière carte jouée. En haut, de part et d'autre du partenaire, les prises des deux équipes.</li>
         <li>Touche une carte : ce qu'elle prendrait s'allume en jaune. Joue-la avec le bouton ; touche-la encore pour la remettre. 💡 propose un coup ; ☰ change de cartes (italiennes ou françaises).</li></ul>`;
 }
 $('sq-hand').addEventListener('click', e => { const el = e.target.closest('.card'); if (el) sqSelect(el.dataset.id); });
@@ -44967,6 +44994,7 @@ declareJeu({
     enregistree: s => `Scopone enregistrée : donne ${s.manche}, nous <b>${s.scores[0]}</b> – eux <b>${s.scores[1]}</b>.`,
     reprendre: () => sqStart({ resume: true }),
     ordis: () => 3,
+    places: () => PLACES_D,
     reglages: [{
         lignes: [
             { titre: 'Scopone : version', cle: 'sqMode', choix: [['sci', 'Scientifique (10 cartes, table vide)'], ['classic', 'Classique (9 cartes, 4 sur la table)']], defaut: 'sci' },
@@ -44980,7 +45008,7 @@ declareJeu({
         ],
         texte: o => {
             const sqst = sqStats();
-            return `Ton partenaire est en face, les deux adversaires à droite et à gauche. ` +
+            return `Ton partenaire (Nord) est en face, Est à droite et Ouest à gauche. ` +
                 (o.sqMode === 'sci' ? '10 cartes chacun, rien sur la table au départ. ' : '9 cartes chacun et 4 sur la table. ') +
                 `Points : cartes, ${o.sqIt ? 'deniers' : 'carreaux'}, settebello${o.sqReBello ? ', re bello' : ''}, primiera${o.sqNapola ? `, napola (As-2-3 de ${o.sqIt ? 'deniers' : 'carreau'} et la suite)` : ''}, et 1 par scopa.` +
                 (o.sqAsso ? ' Un As ramasse toute la table s\'il n\'y a pas d\'As dessus.' : '') +
@@ -47485,7 +47513,7 @@ const crName = p => (p === 1 && CR.vsAI ? aiNm(1, 'Ordinateur') : pname0(p) || (
 const crLe = p => (p === 1 && CR.vsAI ? aiNm(1, "l'ordinateur") : pname0(p) || `le joueur ${p + 1}`);
 const crDe = p => (p === 1 && CR.vsAI ? (aiName0(1) ? deNm(aiName0(1)) : "de l'ordinateur") : pname0(p) ? `de ${pname0(p)}` : `du joueur ${p + 1}`);
 const crA = p => (p === 1 && CR.vsAI ? 'à ' + aiNm(1, "l'ordinateur") : pname0(p) ? `à ${pname0(p)}` : `au joueur ${p + 1}`);
-const crShort = p => (p === 1 && CR.vsAI ? aiSh(1, 'Ordi') : p === 0 && CR.vsAI && !pname0(0) ? 'Toi' : ps(p));
+const crShort = p => (p === 1 && CR.vsAI ? aiSh(1, 'Ordi') : p === 0 && CR.vsAI && !pname0(0) ? 'Toi' : pname0(p) ? ps(p) : `J${p + 1}`);
 const ucf = s => s.charAt(0).toUpperCase() + s.slice(1);
 const crOverlap = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
 
