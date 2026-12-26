@@ -2917,6 +2917,43 @@
     .cvchoix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; } .cvchoix button { border: 0; border-radius: 12px; padding: 6px 2px; background: #f1ecdc; font-weight: 700; font-size: 13.500px; cursor: pointer; } .cvchoix button.sel { box-shadow: 0 0 0 4px #ffb300; } .cvchoix svg { width: 62px; height: 62px; display: block; margin: 0 auto; }
     .cvmini { width: min(100%, 230px); margin: 4px auto 0; } .cvmini svg { width: 100%; display: block; border-radius: 8px; }
     #overlay2 .tirc.img .cvtir { width: 38px; height: 38px; } #overlay2 .tirc.img .cvtir svg { width: 100%; height: 100%; }
+    /* ===================== LE YAMS ===================== */
+    #yams { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; } #yams[hidden] { display: none; }
+    #ym-joueurs { display: flex; gap: 4px; padding: 4px 6px; justify-content: center; flex-shrink: 0; }
+    .ymj { flex: 1 1 0; max-width: 190px; min-width: 0; height: 26px; border-radius: 13px; border: 2px solid transparent; background: rgba(0,0,0,.28); color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; overflow: hidden; padding: 0 5px; box-sizing: border-box; cursor: pointer; } .ymj span { overflow: hidden; text-overflow: ellipsis; } .ymj.turn { background: #ffd54f; color: #222; } .ymj.vue { border-color: #fff; }
+    #ym-board { flex: 1 1 0; min-height: 0; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 0 3px; }
+    #ym-board table { border-collapse: separate; border-spacing: 1.500px; table-layout: fixed; width: 100%; margin: auto; touch-action: manipulation; }
+    #ym-board th { height: 28px; padding: 0; font-size: 13px; font-weight: 800; line-height: 1.050; color: #fff; border-radius: 5px 5px 0 0; overflow: hidden; } #ym-board th small { display: block; font-size: 8.500px; font-weight: 600; white-space: nowrap; }
+    #ym-board th.n, .ymcols .n { background: #3a7d44; } #ym-board th.g, .ymcols .g { background: #2468a8; } #ym-board th.s, .ymcols .s { background: #b9620c; } #ym-board th.p, .ymcols .p { background: #7b3fa0; }
+    #ym-board td { height: var(--ymh, 20px); padding: 0; background: #fffaf0; color: #222; text-align: center; font-size: 13px; font-weight: 700; line-height: 1; border-radius: 3px; overflow: hidden; white-space: nowrap; }
+    #ym-board td.l { background: #e7dcc0; text-align: left; padding-left: 5px; font-size: 12px; font-weight: 600; } #ym-board td.l svg { width: 15px; height: 15px; vertical-align: -3px; margin-right: 3px; }
+    #ym-board td.t { background: #cfc19a; font-size: 10px; letter-spacing: -.3px; } #ym-board td.t.ok { color: #1b5e20; font-size: 12.500px; } #ym-board td.l.t { font-size: 12px; font-weight: 800; letter-spacing: 0; } #ym-board td.f { background: #ffd54f; font-size: 13px; letter-spacing: 0; } #ym-board td.l.f { background: #f0c63c; }
+    #ym-board td.off { background: #b9b9a7; } #ym-board td.po { background: #d3edff; color: #0269a8; font-weight: 600; cursor: pointer; } #ym-board td.po.z { color: #78909c; } #ym-board td.zero { color: #b71c1c; } #ym-board td.sel { background: #ff8f00; color: #fff; box-shadow: 0 0 0 2px #fff; } #ym-board td.pari { background: #e1bee7; color: #6a1b9a; } #ym-board td.pari.sel { background: #ff8f00; color: #fff; }
+    #ym-board td.neuf { animation: ymneuf 1.300s ease-out; } @keyframes ymneuf { 0%, 60% { background: #ff8f00; color: #fff; } } #ym-board td.der { box-shadow: inset 0 0 0 2px #ff8f00; }
+    #ym-msg { flex-shrink: 0; height: 36px; overflow-y: auto; font-size: 13px; line-height: 1.300; padding: 2px 10px 0; text-align: center; box-sizing: border-box; } #ym-msg.err { color: #ffe082; }
+    #ym-des { flex-shrink: 0; height: 62px; display: flex; justify-content: center; align-items: center; gap: 8px; padding-bottom: 6px; box-sizing: border-box; } .ymd { position: relative; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; } .ymd svg { width: 100%; height: 100%; display: block; } .ymd.vide { opacity: .25; } .ymd.gar { box-shadow: 0 0 0 4px #ffb300; } .ymd.gar::after { content: 'gardé'; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); background: #ffd54f; color: #222; font-size: 9.500px; font-weight: 800; border-radius: 5px; padding: 0 5px; line-height: 13px; } .ymd.roule svg { animation: ymroule .3s linear infinite; } @keyframes ymroule { to { transform: rotate(360deg); } }
+    #ym-jok { width: 50px; height: 48px; border: 1.500px solid rgba(255,255,255,.45); border-radius: 10px; background: rgba(255,255,255,.12); color: #fff; font-size: 10.500px; font-weight: 700; line-height: 1.200; padding: 0; margin-left: 4px; } #ym-jok:disabled { opacity: .35; }
+    #ym-acts { flex-shrink: 0; height: 56px; display: flex; justify-content: center; align-items: center; gap: 6px; padding: 2px 6px calc(6px + env(safe-area-inset-bottom)); } #ym-acts .act { min-height: 44px; padding: 4px 11px; font-size: 14.500px; line-height: 1.150; white-space: nowrap; min-width: 0; } #ym-acts .act.go { background: #ff8f00; color: #fff; } #ym-acts .act small { display: block; font-size: 10.500px; font-weight: 500; opacity: .92; } #ym-acts .act.pa { background: #7b3fa0; color: #fff; }
+    @media (max-width: 359px) { .ymd { width: 42px; height: 42px; } #ym-acts .act { padding: 4px 7px; font-size: 13px; } }
+    /* composer sa grille */
+    .ympuces { display: flex; flex-wrap: wrap; gap: 6px; } .ympuces button { border: 2px solid #c9bd97; border-radius: 16px; padding: 5px 12px; font-size: 13.500px; font-weight: 700; background: #fff; color: #333; cursor: pointer; } .ympuces button.moi { border-color: #2e7d32; color: #1b5e20; } .ympuces button.sel { background: #ffd54f; border-color: #ff8f00; color: #222; }
+    .ymed h4 small, .ymr small { font-weight: 500; color: #666; font-size: 11.500px; } .ymr small { display: block; line-height: 1.150; }
+    .ymnom { display: flex; gap: 6px; margin: 10px 0 4px; } .ymnom input { flex: 1; min-width: 0; font-size: 16px; font-weight: 700; padding: 7px 9px; border: 2px solid #c9bd97; border-radius: 9px; } .ymnom button { border: 0; border-radius: 9px; background: #0b5d2b; color: #fff; font-weight: 700; font-size: 14px; padding: 0 11px; } .ymnom button.sec { background: #eceae2; color: #222; }
+    .ymsit { font-size: 12.500px; line-height: 1.300; min-height: 33px; color: #1b5e20; } .ymsit.err { color: #b71c1c; font-weight: 700; }
+    .ymcols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; } .ymcols > div { color: #fff; border-radius: 8px; text-align: center; font-size: 10px; line-height: 1.150; padding: 5px 0; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; } .ymcols b { display: block; font-size: 15px; } .ymcols > div.off { background: #d9d9d2; color: #777; }
+    .ymaide { font-size: 12px; line-height: 1.350; color: #444; margin-top: 6px; } .ymfixe { background: #e7dcc0; border-radius: 7px; padding: 6px 10px; font-size: 13px; margin-bottom: 3px; }
+    .ymr { display: flex; align-items: center; gap: 8px; min-height: 40px; border-bottom: 1px solid #e6e3d8; font-size: 14px; user-select: none; -webkit-user-select: none; } .ymr > span { flex: 1; min-width: 0; line-height: 1.200; } .ymr select { max-width: 52%; font-size: 13.500px; font-weight: 700; color: #0b5d2b; background: #eef5ee; border: 1.500px solid #b9d3bb; border-radius: 8px; padding: 6px 4px; }
+    .ymh { font-style: normal; font-size: 19px; color: #888; padding: 7px 8px; margin: 0 -4px 0 -6px; touch-action: none; cursor: grab; } .ymt { width: 34px; height: 20px; border-radius: 10px; background: #2e8b47; position: relative; flex-shrink: 0; cursor: pointer; } .ymt::after { content: ''; position: absolute; top: 2px; left: 16px; width: 16px; height: 16px; border-radius: 50%; background: #fff; } .ymr.off .ymt { background: #bbb; } .ymr.off .ymt::after { left: 2px; } .ymr.off > span { color: #999; } .bouge { opacity: .75; box-shadow: 0 0 0 3px #ff8f00; background: #fff3d6; } .ymcols > .bouge { background: #ff8f00 !important; }
+    #overlay2 .tirc.img .ymtir { width: 38px; height: 38px; } #overlay2 .tirc.img .ymtir svg { width: 100%; height: 100%; }
+    .ymfin td, .ymfin th { padding: 3px 4px; font-size: 13px; }
+    .ymgens > div { display: flex; align-items: center; gap: 6px; padding: 3px 0; border-radius: 8px; } .ymgens .ymh { color: #fff; opacity: .7; } .ymgens input { flex: 1; min-width: 0; font-size: 16px; padding: 6px 9px; border-radius: 8px; border: 2px solid transparent; background: rgba(255,255,255,.92); color: #222; } .ymgens button { width: 38px; height: 36px; border: 0; border-radius: 8px; background: rgba(255,255,255,.16); color: #fff; font-size: 18px; padding: 0; } .ymgens button:disabled { opacity: .25; } .ymgens .bouge { background: rgba(255,143,0,.6); }
+    #ym-depart .ympuces button { background: rgba(255,255,255,.92); } #ym-depart .ympuces button.sel { background: #ffd54f; }
+    .ymacc button { display: block; width: 100%; margin: 6px 0; padding: 11px 12px; border: 2px solid #c9bd97; border-radius: 10px; background: #fff; color: #222; font-size: 15.500px; font-weight: 700; text-align: left; } .ymacc button.oui { background: #e3f3e4; border-color: #2e7d32; color: #1b5e20; } #yams .top-btn:disabled { opacity: .35; }
+    #ym-board td i { font-style: normal; font-size: 9px; vertical-align: 1px; }
+    @media (orientation: landscape) and (max-height: 520px) {                   /* le téléphone couché : la feuille à gauche, les dés à droite */
+        .ymd { width: 44px; height: 44px; } #ym-jok { width: 48px; height: 44px; }
+        #yams { display: grid; grid-template-columns: minmax(0, 1fr) 336px; grid-template-rows: auto auto 1fr auto auto; } #yams[hidden] { display: none; } #yams > header { grid-column: 1 / 3; } #ym-board { grid-column: 1; grid-row: 2 / 6; } #ym-joueurs { grid-column: 2; grid-row: 2; flex-wrap: wrap; } #ym-joueurs .ymj { flex-basis: 30%; } #ym-msg { grid-column: 2; grid-row: 3; height: auto; align-self: center; min-height: 54px; } #ym-des { grid-column: 2; grid-row: 4; } #ym-acts { grid-column: 2; grid-row: 5; }
+    }
     /* ===================== SCOPA ===================== */
     #scopa { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 64px; --ch: 93px; }
     @media (min-width: 700px) and (min-height: 600px) { #scopa { --cw: 84px; --ch: 122px; } }
@@ -4007,6 +4044,22 @@
     <div id="cv-info"><div id="cv-de"></div><div id="cv-msg"></div></div>
     <div id="cv-acts"></div>
 </div>
+<div id="yams" hidden>
+    <header>
+        <button class="top-btn" id="ym-menu" title="Menu : grille, statistiques, écran de départ">☰</button>
+        <span class="title">Yams</span>
+        <span style="flex:1"></span>
+        <span id="ym-ibz"></span>
+        <button class="top-btn" id="ym-err" title="Je me suis trompé : revenir en arrière">↶</button>
+        <button class="top-btn" id="ym-hint" title="Indice">💡</button>
+        <button class="top-btn" id="ym-rules" title="Règles">?</button>
+    </header>
+    <div id="ym-joueurs"></div>
+    <div id="ym-board"></div>
+    <div id="ym-msg"></div>
+    <div id="ym-des"></div>
+    <div id="ym-acts"></div>
+</div>
 <div id="scopa" hidden>
     <header>
         <button class="top-btn" id="scopa-menu" title="Menu : feuille de marque, statistiques, cartes, écran de départ">☰</button>
@@ -4128,7 +4181,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.43';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.44';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -41063,6 +41116,820 @@ declareJeu({
     lancer: o => cvStart({ nai: o.cvN, nb: o.cvNb, passe: o.cvPasse, marche: o.cvMarche, niv: o.cvNiv }),
     regles: o => avecTemp(CV, { n: o.cvN + 1, nb: o.cvNb, passe: o.cvPasse, marche: o.cvMarche }, cvRulesHTML),
     test: T => cvStart({ nai: T.n || 3, nb: T.nb, passe: T.passe, marche: T.marche, niv: T.niv, moi: T.moi }),
+});
+// =====================================================================
+// LE YAMS : la grille se compose (colonnes, lignes, ordre, valeurs) et s'enregistre sous un nom.
+// Règles du Yams d'Ange Teyssier (Windows, 2010) ; règles avancées de Jean-Luc Chevalier et Frédéric Aurin.
+// =====================================================================
+const YM = {
+    active: false, S: null, P: [{ h: true, nom: '' }, { h: false, nom: '' }], n: 2, niv: 2, F: null, busy: false, gen: 0, sel: null, vue: 0, garde: [], errs: [], result: null,
+};
+// Les colonnes : lib = on choisit sa ligne, sinon la première (1) ou la dernière (-1) case vide
+const YM_COL = {
+    N: { t: 'N', s: 'libre', c: 'n', nom: 'libre', dit: '3 jets, la ligne que tu veux' },
+    ND: { t: 'N↓', s: 'descend', c: 'n', nom: 'descendante', sens: 1, dit: '3 jets, de haut en bas sans sauter' },
+    NM: { t: 'N↑', s: 'monte', c: 'n', nom: 'montante', sens: -1, dit: '3 jets, de bas en haut sans sauter' },
+    G: { t: 'G', s: 'gérable', c: 'g', nom: 'gérable', g: 1, dit: 'les jets de toute la colonne se partagent entre les lignes, comme tu veux' },
+    GD: { t: 'G↓', s: 'gér. desc.', c: 'g', nom: 'gérable descendante', g: 1, sens: 1, dit: 'gérable, de haut en bas' },
+    GM: { t: 'G↑', s: 'gér. mont.', c: 'g', nom: 'gérable montante', g: 1, sens: -1, dit: 'gérable, de bas en haut' },
+    S: { t: 'S', s: 'sèche', c: 's', nom: 'sèche', dit: 'au premier jet seulement' },
+    P: { t: 'P', s: 'pari', c: 'p', nom: 'pari', dit: 'après le 1er jet, tu annonces la ligne : tu devras la remplir' },
+    PX: { t: 'PX', s: 'pari-X', c: 'p', nom: 'pari-X', dit: 'un pari en plus de ton coup, sur une ligne qui se présente dans une colonne montante ou descendante' },
+};
+const YM_COLS = Object.keys(YM_COL);
+// Les lignes qu'on peut mettre, enlever et déplacer (les 1 à 6 et leur bonus sont toujours là, en haut)
+const YM_LIG = {
+    plus: { t: '+ Maxi', nom: 'le +' }, moins: { t: '− Mini', nom: 'le −' },
+    su: { t: 'Suite', nom: 'la suite', v: 20 }, sc: { t: 'S. cassée', long: 'Suite cassée', nom: 'la suite cassée', v: 20 },
+    ps: { t: 'Petite s.', long: 'Petite suite', nom: 'la petite suite', v: 20 }, gs: { t: 'Grande s.', long: 'Grande suite', nom: 'la grande suite', v: 20 },
+    dp: { t: 'Dble paire', long: 'Double paire', nom: 'la double paire', v: 'x5', modes: [['x5', '5e dé × 5'], ['somme', 'somme des dés']] },
+    br: { t: 'Brelan', nom: 'le brelan', v: 'x3', modes: [['x3', '2 autres dés × 3'], ['somme', 'somme des 5 dés'], ['pareils', 'les 3 dés du brelan']] },
+    fu: { t: 'Full', nom: 'le full', v: 30, modes: [['somme', 'somme des dés']] },
+    ca: { t: 'Carré', nom: 'le carré', v: 40, modes: [['somme', 'somme des 5 dés'], ['pareils', 'les 4 dés du carré']] },
+    ya: { t: 'Yam', nom: 'le yam', v: 50 },
+    jo: { t: 'Joker', nom: 'le joker', v: 'somme', modes: [['somme', 'somme des dés']] },
+};
+const YM_LIGS = Object.keys(YM_LIG), YM_CHIF = ['', 'As', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six'];
+// ce qui se règle dans une grille, avec les choix permis (le premier est celui d'office)
+const YM_REG = {
+    bs: [63, 60, 65, 70, 75], bv: [30, 35, 50, 0, 20, 25, 40, 100], pm: ['diff', 'somme'], sq: ['5', '4'], yb: [0, 1], yf: [0, 1],
+    gj: [3, 2, 4], ge: [5, 0, 1, 2, 3, 10], xp: [1, 2], xx: [1, 2], jm: [50, 0, 1, 2, 3, 5, 7, 10], jc: [5, 0, 10, 15, 20], e2: ['non', 'pts', '30'], e6: ['non', 'pts', '30'], ec: ['non', ...YM_COLS],
+};
+// Une grille : cols et ligs = l'ordre de tout ; off = ce qui n'est pas mis ; v = la valeur de chaque ligne
+function ymFeuille(o = {}) {
+    const ordre = (L, tous) => { const a = (Array.isArray(L) ? L : []).filter((x, i, A) => tous.includes(x) && A.indexOf(x) === i); return a.concat(tous.filter(x => !a.includes(x))); };
+    const F = { nom: String(o.nom || 'Ma grille').slice(0, 20), cols: ordre(o.cols, YM_COLS), ligs: ordre(o.ligs, YM_LIGS), off: (Array.isArray(o.off) ? o.off : []).filter(x => x in YM_COL || x in YM_LIG), v: {} };
+    for (const k of YM_LIGS) { const l = YM_LIG[k], x = o.v && o.v[k]; if (l.v !== undefined) F.v[k] = (Number.isInteger(x) && x >= 0 && x <= 100) || (l.modes || []).some(m => m[0] === x) ? x : l.v; }
+    for (const k in YM_REG) F[k] = YM_REG[k].includes(o[k]) ? o[k] : YM_REG[k][0];
+    if (F.off.includes('plus') !== F.off.includes('moins')) F.off = F.off.filter(x => x !== 'plus' && x !== 'moins').concat(['plus', 'moins']);     // le + et le − vont ensemble
+    return F;
+}
+const ymMod = (nom, cols, ligs, o) => ymFeuille({ nom, cols, ligs, off: YM_COLS.filter(c => !cols.includes(c)).concat(YM_LIGS.filter(l => !ligs.includes(l))), ...o });
+const YM_JL = ['plus', 'moins', 'su', 'sc', 'dp', 'br', 'fu', 'ca', 'ya'];
+const YM_MODELES = [
+    ymMod('Simple', ['N'], ['br', 'ca', 'fu', 'ps', 'gs', 'ya', 'jo'], { bv: 35, sq: '4', jm: 0, yf: 0, yb: 1, v: { br: 'somme', ca: 'somme', fu: 25, ps: 30, gs: 40, ya: 50, jo: 'somme' } }),
+    ymMod('Classique', ['N', 'ND', 'NM', 'S'], ['plus', 'moins', 'ps', 'gs', 'br', 'fu', 'ca', 'ya'], { pm: 'somme', jm: 0, v: { br: 'somme' } }),
+    ymMod('Jean-Luc', ['N', 'ND', 'GD', 'PX', 'NM', 'GM', 'G', 'P'], YM_JL, {}),
+    ymMod('Jean-Luc sans P', ['N', 'ND', 'GD', 'PX', 'NM', 'GM', 'G'], YM_JL, {}),
+];
+const ymCols = F => F.cols.filter(c => !F.off.includes(c));
+const ymLigs = F => ['1', '2', '3', '4', '5', '6'].concat(F.ligs.filter(l => !F.off.includes(l)));
+const ymTit = l => (YM_LIG[l] ? YM_LIG[l].long || YM_LIG[l].t : 'Les ' + YM_CHIF[l]);
+// ce qui manque à une grille pour qu'on puisse jouer
+function ymManque(F) {
+    const C = ymCols(F);
+    if (!C.length) return 'Mets au moins une colonne.';
+    if (C.includes('PX') && !C.some(c => YM_COL[c].sens)) return 'Le pari-X a besoin d\'au moins une colonne montante ou descendante.';
+    return '';
+}
+
+// ================= Les points =================
+const ymCompte = D => { const n = [0, 0, 0, 0, 0, 0, 0]; D.forEach(d => n[d]++); return n; };
+// ce que rapporte la figure l avec les dés D (sans regarder le reste de la grille)
+function ymFig(F, l, D) {
+    const n = ymCompte(D), som = D.reduce((a, b) => a + b, 0), k = Math.max(...n), v = F.v[l];
+    if (l >= '1' && l <= '6') return n[l] * l;
+    if (l === 'plus' || l === 'moins') return som;
+    if (l === 'jo') return v === 'somme' ? som : v;
+    if (l === 'ya') return k === 5 ? v : 0;
+    if (l === 'ca') return k < 4 ? 0 : v === 'somme' ? som : v === 'pareils' ? 4 * n.findIndex(x => x >= 4) : v;
+    if (l === 'fu') return (n.includes(3) && n.includes(2)) || (k === 5 && F.yf) ? (v === 'somme' ? som : v) : 0;
+    if (l === 'br') { if (k < 3 || (k === 5 && !F.yb)) return 0; const x = n.findIndex(y => y >= 3); return v === 'x3' ? (som - 3 * x) * 3 : v === 'somme' ? som : v === 'pareils' ? 3 * x : v; }
+    if (l === 'dp') { const P = [1, 2, 3, 4, 5, 6].filter(x => n[x] === 2 || n[x] === 3); if (P.length !== 2) return 0; return v === 'x5' ? 5 * (som - 2 * P[0] - 2 * P[1]) : v === 'somme' ? som : v; }
+    const q = (a, b) => { for (let i = a; i <= b; i++) if (!n[i]) return false; return true; };
+    const pet = q(1, 5), gra = q(2, 6), dif = k === 1;
+    if (l === 'su') return pet || gra ? v : 0;
+    if (l === 'sc') return dif && !pet && !gra ? v : 0;                         // cinq dés différents, avec un trou au milieu
+    if (l === 'ps') return (F.sq === '4' ? q(1, 4) || q(2, 5) || q(3, 6) : pet) ? v : 0;
+    if (l === 'gs') return (F.sq === '4' ? pet || gra : gra) ? v : 0;
+    return 0;
+}
+// ce qui s'écrira dans la case : le − doit rester plus petit que le +, sinon 0
+function ymVal(F, T, c, l, D) {
+    const x = ymFig(F, l, D);
+    if (l === 'plus' && T[c].moins > 0 && x <= T[c].moins) return 0;
+    if (l === 'moins' && T[c].plus > 0 && x >= T[c].plus) return 0;
+    return x;
+}
+const ymPlein = (F, C) => ymLigs(F).every(l => C[l] !== undefined);
+// le détail d'une colonne : haut, bonus, pm (le + et le −), figs, eco (jets économisés), total
+function ymColonne(F, S, p, c) {
+    const T = S.T[p][c], L = ymLigs(F), haut = [1, 2, 3, 4, 5, 6].reduce((a, i) => a + (T[i] || 0), 0), bonus = haut >= F.bs ? F.bv : 0;
+    let pm = 0; const pmo = L.includes('plus');
+    if (pmo) { const a = T.plus || 0, b = T.moins || 0; pm = F.pm === 'somme' ? a + b : a > 0 && b > 0 ? (a - b) * (T[1] || 0) : 0; }
+    const pmDit = pmo && T.plus !== undefined && T.moins !== undefined && (F.pm === 'somme' || T[1] !== undefined);
+    if (pmo && F.pm === 'diff' && !pmDit) pm = 0;
+    const figs = L.reduce((a, l) => a + (l > '6' && l !== 'plus' && l !== 'moins' ? T[l] || 0 : 0), 0);
+    const eco = YM_COL[c].g && ymPlein(F, T) ? S.G[p][c] * F.ge : 0, x = c === 'P' ? F.xp : c === 'PX' ? F.xx : 1;
+    return { haut, bonus, pm, pmDit, figs, eco, x, total: (haut + bonus + pm + figs) * x + eco };
+}
+const ymJokCout = (F, k) => F.jc * k;                                            // le (k+1)e joker : 0, puis 5, 10, 15…
+const ymJokTotal = (F, k) => F.jc * k * (k - 1) / 2;
+// les épreuves : [{ t, pts: [par joueur], n: [ce qui compte] }]
+function ymEpreuves(F, S) {
+    const E = [], N = S.T.length, best = (n, v) => { const m = Math.max(...n); return n.map(x => (m > 0 && x === m ? v : 0)); };
+    if (F.e2 !== 'non') E.push({ t: 'Le plus de 2', n: S.E2.slice(), pts: F.e2 === 'pts' ? S.E2.slice() : best(S.E2, 30) });
+    if (F.e6 !== 'non') E.push({ t: '1, 2, 5 et 6 ensemble', n: S.E6.slice(), pts: F.e6 === 'pts' ? S.E6.map(x => 2 * x) : best(S.E6, 30) });
+    if (F.ec !== 'non' && ymCols(F).includes(F.ec)) E.push({ t: `Colonne ${YM_COL[F.ec].t} finie en premier`, n: null, pts: Array.from({ length: N }, (_, p) => (S.ec1 === p ? 30 : 0)) });
+    return E;
+}
+function ymTotal(S, p) { const F = YM.F; return ymCols(F).reduce((a, c) => a + ymColonne(F, S, p, c).total, 0) - ymJokTotal(F, S.J[p]) + ymEpreuves(F, S).reduce((a, e) => a + e.pts[p], 0); }
+
+// ================= Où peut-on écrire ? =================
+const ymVides = (S, p, c) => ymLigs(YM.F).filter(l => S.T[p][c][l] === undefined);
+const ymSuiv = (S, p, c) => { const V = ymVides(S, p, c), s = YM_COL[c].sens; return s ? V[s > 0 ? 0 : V.length - 1] : undefined; };       // la case qui se présente
+const ymReste = (S, p, c) => S.G[p][c] - (ymVides(S, p, c).length - 1);          // gérable : le plus de jets pour cette ligne
+const ymDire = c => `la colonne ${YM_COL[c].t} (${YM_COL[c].nom})`;
+// peut-on écrire dans cette case, maintenant ? Rend '' ou la raison du refus
+function ymNon(S, p, c, l) {
+    const T = S.T[p][c], C = YM_COL[c];
+    if (!S.jet) return 'lance d\'abord les dés';
+    if (T[l] !== undefined) return 'cette case est déjà remplie';
+    if (c === 'PX') return S.px === l ? '' : S.px ? `ton pari-X est sur ${ymNomL(S.px)}` : S.jet > 1 || S.fait ? 'un pari-X s\'annonce juste après le premier jet' : S.pxf ? 'un seul pari-X par tour' : ymPxOk(S, p, l) ? '' : 'cette ligne ne se présente dans aucune colonne montante ou descendante';
+    if (S.fait) return 'ton coup est déjà inscrit : il ne reste que ton pari-X';
+    if (S.pari && !(c === 'P' && l === S.pari)) return `tu as parié sur ${ymNomL(S.pari)}, dans la colonne P : il faut la remplir`;
+    if (c === 'P') return S.pari || S.jet === 1 ? '' : 'un pari s\'annonce juste après le premier jet';
+    if (C.sens && ymSuiv(S, p, c) !== l) return `${ymDire(c)} se remplit dans l'ordre : c'est ${ymNomL(ymSuiv(S, p, c))} maintenant`;
+    if (c === 'S') return S.jet === 1 ? '' : 'la colonne S se joue au premier jet seulement';
+    if (C.g) return S.jet <= ymReste(S, p, c) ? '' : `${ymDire(c)} n'a plus assez de jets : ${ymReste(S, p, c)} au plus pour cette ligne`;
+    return S.jet <= 3 ? '' : `${ymDire(c)} se joue en 3 jets au plus`;
+}
+const ymNomL = l => (l === undefined ? '' : YM_LIG[l] ? YM_LIG[l].nom : 'les ' + YM_CHIF[l]);
+// le pari-X : une ligne qui se présente dans une colonne montante ou descendante
+const ymPxOk = (S, p, l) => ymCols(YM.F).some(c => YM_COL[c].sens && ymSuiv(S, p, c) === l);
+const ymCases = (S, p) => ymCols(YM.F).flatMap(c => ymLigs(YM.F).filter(l => !ymNon(S, p, c, l)).map(l => [c, l]));
+// jusqu'à combien de jets peut-on aller dans ce tour ?
+function ymMaxi(S, p) {
+    if (S.fait) return S.px ? 3 : 0;
+    if (S.pari) return 3;
+    let m = 0;
+    for (const c of ymCols(YM.F)) { if (c === 'PX' || !ymVides(S, p, c).length) continue; m = Math.max(m, YM_COL[c].g ? ymReste(S, p, c) : c === 'S' || c === 'P' ? 1 : 3); }
+    return m;
+}
+// pourquoi on ne peut pas (re)lancer : '' si on peut
+function ymPasLancer(S, p) {
+    if (S.done || S.turn !== p) return 'ce n\'est pas ton tour';
+    if (S.px && S.jet >= 3) return 'inscris d\'abord ton pari-X';
+    if (S.jet >= ymMaxi(S, p)) return S.jet === 1 ? 'il faut inscrire ou parier maintenant' : 'plus de lancer : il faut inscrire';
+    return '';
+}
+
+// ================= Les coups (vérifiés) =================
+const ymNext = p => (p + 1) % YM.n;
+// Les joueurs, dans l'ordre où ils jouent : { h: une personne (sinon l'ordinateur), nom }. Plusieurs personnes : on se passe le téléphone.
+const YM_MAXJ = 6;
+const ymNomDe = (P, p) => { const j = P[p], k = P.slice(0, p + 1).filter(x => x.h === j.h).length, seul = P.filter(x => x.h === j.h).length === 1; return j.nom || (j.h ? (seul ? 'Toi' : 'Joueur ' + k) : aiNm(k, seul ? 'Ordinateur' : 'Ordi ' + k)); };
+const ymName = p => ymNomDe(YM.P, p);
+const ymIsHuman = p => YM.P[p].h && !(TEST && TEST.ymBots);
+const ymSeul = () => YM.P.filter(j => j.h).length === 1;                        // une seule personne : on lui dit « tu »
+function ymJoueurs() {
+    const L = loadJSON('yams_joueurs', null), P = (Array.isArray(L) ? L : []).slice(0, YM_MAXJ).map(j => ({ h: !!j.h, nom: cleanName(j.nom || '') }));
+    if (P.some(j => j.h)) return P;
+    return [{ h: true, nom: pname0(0) }, { h: false, nom: '' }];
+}
+const ymSpeed = () => ({ 'très lente': 1900, lente: 1200, normale: 700, rapide: 260 })[OPT.speed] || 700;
+const ymFast = () => TEST && !TEST.realtime;
+const ymWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, ymFast() ? 0 : t));
+let ymRnd = Math.random;
+function ymNewGame(seed, first = 0) {
+    ymRnd = seed !== undefined ? solRng(seed) : Math.random;
+    const F = YM.F, C = ymCols(F), n = YM.n, nl = ymLigs(F).length;
+    YM.S = { turn: first, first, tour: 1, T: Array.from({ length: n }, () => Object.fromEntries(C.map(c => [c, {}]))), G: Array.from({ length: n }, () => Object.fromEntries(C.filter(c => YM_COL[c].g).map(c => [c, F.gj * nl]))), J: Array(n).fill(0), R: Array(n).fill(0), E2: Array(n).fill(0), E6: Array(n).fill(0), ec1: -1, done: false, winner: -1, last: null };
+    ymDebutTour(YM.S); YM.sel = null; YM.garde = []; YM.vue = first; YM.result = null; YM.ret = null;
+}
+function ymDebutTour(S) { S.D = [0, 0, 0, 0, 0]; S.jet = 0; S.pari = null; S.px = null; S.pxf = false; S.fait = false; S.av = null; }
+// lancer les dés, sauf ceux qu'on garde (garde : [0…4] les places gardées)
+function ymLance(p, garde = [], force) {
+    const S = YM.S; if (!S || ymPasLancer(S, p)) return { ok: false };
+    if (!S.jet) garde = [];
+    if (garde.length >= 5) return { ok: false, non: 'il faut relancer au moins un dé' };
+    if (!S.jet) S.av = null;
+    S.D = S.D.map((d, i) => (garde.includes(i) ? d : force ? force[i] : 1 + Math.floor(ymRnd() * 6))); S.jet++;
+    return { ok: true, D: S.D.slice(), jet: S.jet };
+}
+function ymParie(p, c, l) {
+    const S = YM.S; if (!S || S.done || S.turn !== p || S.jet !== 1 || S.fait || !['P', 'PX'].includes(c) || !S.T[p][c] || (c === 'P' && S.pari) || ymNon(S, p, c, l)) return { ok: false };
+    if (c === 'P') S.pari = l; else { if (S.px) return { ok: false }; S.px = l; }
+    return { ok: true, c, l };
+}
+function ymInscrit(p, c, l) {
+    const S = YM.S; if (!S || S.done || S.turn !== p || !S.T[p][c] || S.T[p][c][l] === undefined && ymNon(S, p, c, l) || S.T[p][c][l] !== undefined) return { ok: false };
+    const v = ymVal(YM.F, S.T[p], c, l, S.D);
+    S.T[p][c][l] = v;
+    if (S.av) S.av.push([c, l]); else S.av = [[c, l]];
+    const r = { ok: true, p, c, l, v, jet: S.jet };
+    if (c === 'PX') { S.px = null; S.pxf = true; } else {
+        S.fait = true; S.pari = null; S.jetF = S.jet;
+        if (YM_COL[c].g) S.G[p][c] -= S.jet;
+    }
+    if (c === YM.F.ec && S.ec1 < 0 && ymPlein(YM.F, S.T[p][c])) S.ec1 = p;
+    if (S.fait && !S.px) { r.fin = true; ymFinTour(p, r); }
+    return r;
+}
+// prendre un joker : tout le tour est annulé, on le rejoue
+function ymPasJoker(S, p) { const F = YM.F; return S.done || S.turn !== p ? 'ce n\'est pas ton tour' : !S.jet ? 'lance d\'abord les dés' : S.J[p] >= F.jm ? 'tu as pris tous tes jokers' : ''; }
+function ymJoker(p) {
+    const S = YM.S; if (!S || ymPasJoker(S, p)) return { ok: false };
+    const cout = ymJokCout(YM.F, S.J[p]); S.J[p]++;
+    (S.av || []).forEach(([c, l]) => { delete S.T[p][c][l]; if (YM_COL[c].g) S.G[p][c] += S.jetF || 0; if (S.ec1 === p && c === YM.F.ec) S.ec1 = -1; });
+    ymDebutTour(S);
+    return { ok: true, cout };
+}
+function ymFinTour(p, r) {
+    const S = YM.S, n = ymCompte(S.D);
+    S.E2[p] += n[2]; if (n[1] && n[2] && n[5] && n[6]) S.E6[p]++;
+    // le pari-X : une ligne qui ne se présentera plus nulle part est barrée
+    if (S.T[p].PX) ymVides(S, p, 'PX').forEach(l => { if (!ymCols(YM.F).some(c => YM_COL[c].sens && S.T[p][c][l] === undefined)) { S.T[p].PX[l] = 0; (r.barre = r.barre || []).push(l); if (YM.F.ec === 'PX' && S.ec1 < 0 && ymPlein(YM.F, S.T[p].PX)) S.ec1 = p; } });
+    S.last = { p, L: S.av, D: S.D.slice() };
+    const fini = q => ymCols(YM.F).every(c => !ymVides(S, q, c).length);
+    S.turn = ymNext(p); if (S.turn === S.first) S.tour++;
+    ymDebutTour(S);
+    if (fini(S.turn)) ymFin();
+}
+function ymFin() {
+    const S = YM.S; S.done = true;
+    const tot = S.T.map((_, p) => ymTotal(S, p)), m = Math.max(...tot), w = tot.map((t, p) => (t === m ? p : -1)).filter(p => p >= 0);
+    S.winner = w.length > 1 ? -1 : w[0];
+    const R = { tot, w, tours: S.tour - 1, nom: YM.F.nom, record: 0 };
+    YM.gen++;
+    if (!(TEST && TEST.ymBots)) ymStat(st => { st.manches++; const H = YM.P.map((j, p) => (j.h ? p : -1)).filter(p => p >= 0), k = ymCle(YM.F), b = H.reduce((a, p) => (tot[p] > tot[a] ? p : a), H[0]); if (H.length === 1 && YM.n > 1) { st.contre++; if (w.length === 1 && w[0] === b) st.gagnees++; } R.ancien = st.rec[k]; if (!R.ancien || tot[b] > R.ancien[0]) { st.rec[k] = [tot[b], ymName(b)]; R.record = 1; R.de = b; } });
+    YM.result = R; ymSave();
+}
+
+// ================= Je me suis trompé ! =================
+// avant chaque geste d'une personne, on retient la partie telle qu'elle était : { p, quoi, S, garde }
+function ymRetiens(p, quoi) { YM.ret = { p, quoi, S: JSON.parse(JSON.stringify(YM.S)), garde: YM.garde.slice() }; }
+function ymReviens() {
+    const r = YM.ret; if (!r || YM.S.done) return { ok: false };
+    const R = YM.S.R.slice(); R[r.p]++;
+    YM.S = r.S; YM.S.R = R; YM.garde = r.garde; YM.sel = null; YM.ret = null; YM.vue = r.p;
+    return { ok: true };
+}
+
+// ================= Enregistrement =================
+const ymCle = F => { const { nom, ...o } = F; let h = 0; for (const ch of JSON.stringify([ymCols(F), ymLigs(F), F.v, ...Object.keys(YM_REG).map(k => o[k])])) h = (h * 31 + ch.charCodeAt(0)) | 0; return 'g' + (h >>> 0).toString(36); };       // les records : par règle, quel que soit le nom
+const ymMiennes = () => (loadJSON('yams_grilles', []) || []).map(ymFeuille);     // les grilles enregistrées sous un nom
+const ymChoisie = () => ymFeuille(loadJSON('yams_grille', null) || YM_MODELES[0]);
+function ymStats() { const s = Object.assign({ manches: 0, contre: 0, gagnees: 0, rec: {} }, loadJSON('yams_stats', {})); s.rec = s.rec || {}; return s; }
+function ymStat(fn) { const s = ymStats(); fn(s); if (!(TEST && !TEST.ymSave)) saveJSON('yams_stats', s); }
+const YM_SAVE = ['S', 'P', 'n', 'niv', 'F', 'garde', 'result', 'ret'];
+function ymSave() { if ((TEST && !TEST.ymSave) || !YM.S) return; const o = {}; for (const k of YM_SAVE) o[k] = YM[k]; saveJSON('yams_game', o); }
+// =====================================================================
+// LE YAMS : l'ordinateur. Il ne triche pas : il calcule l'espérance de chaque façon de relancer, pour la grille choisie.
+// Une main de dés est rangée par son contenu (peu importe l'ordre) : 252 mains de 5 dés, 462 en comptant ce qu'on garde (0 à 5 dés).
+// =====================================================================
+let YO = null;
+function ymTables() {
+    if (YO) return YO;
+    const K = [], ix = {}, T5 = [];
+    const va = (m, a) => { ix[a.join('')] = K.length; K.push(a); if (a.length < 5) for (let f = m; f <= 6; f++) va(f, a.concat(f)); };
+    va(1, []);
+    const plus = K.map(a => (a.length === 5 ? null : [1, 2, 3, 4, 5, 6].map(f => ix[a.concat(f).sort().join('')])));
+    const ordre = K.map((_, i) => i).filter(i => K[i].length < 5).sort((a, b) => K[b].length - K[a].length);
+    K.forEach((a, i) => { if (a.length === 5) T5.push(i); });
+    const sous = []; T5.forEach(i => { const s = new Set(); for (let m = 0; m < 31; m++) s.add(ix[K[i].filter((_, j) => m >> j & 1).join('')]); sous[i] = [...s]; });
+    return (YO = { K, ix, T5, plus, ordre, sous });
+}
+const ymIdx = D => ymTables().ix[D.slice().sort().join('')];
+// E[ce qu'on garde] : la moyenne de V après avoir lancé les autres dés
+function ymMoy(V) {
+    const { K, T5, plus, ordre } = ymTables(), E = new Float64Array(K.length);
+    for (const i of T5) E[i] = V[i];
+    for (const i of ordre) { const p = plus[i]; E[i] = (E[p[0]] + E[p[1]] + E[p[2]] + E[p[3]] + E[p[4]] + E[p[5]]) / 6; }
+    return E;
+}
+// un jet de plus : la meilleure façon de garder
+function ymMieux(V) {
+    const { K, T5, sous } = ymTables(), E = ymMoy(V), B = new Float64Array(K.length), W = new Int16Array(K.length);
+    for (const i of T5) { let b = -1e9, w = 0; for (const s of sous[i]) if (E[s] > b) { b = E[s]; w = s; } B[i] = b; W[i] = w; }
+    return { B, W, E0: E[0] };
+}
+// ce que vaut vraiment un résultat pour la grille (le bonus des 1 à 6, les As qui multiplient…)
+function ymVaut(S, p, c, l) {
+    const F = YM.F, T = S.T[p][c], { K, T5 } = ymTables(), V = new Float64Array(K.length), diff = F.pm === 'diff' && !F.off.includes('plus'), ch = l >= '1' && l <= '6';
+    let bon = 0;
+    if (ch && F.bv) {                                                          // le bonus : on regarde l'avance ou le retard sur le chemin
+        let fait = 0, rest = 0; for (let i = 1; i <= 6; i++) if (T[i] !== undefined) fait += T[i]; else rest += i;
+        const besoin = F.bs - fait; bon = besoin <= 0 || besoin > rest * 4 ? 0 : F.bv / F.bs * (besoin <= rest * 2 ? 0.6 : 1.15);
+    }
+    const as = T[1] !== undefined ? T[1] : 2.4, pl = T.plus !== undefined ? T.plus : 25, mo = T.moins !== undefined ? T.moins : 9;
+    for (const i of T5) {
+        const D = K[i], x = ymVal(F, S.T[p], c, l, D);
+        let v = x + (ch ? x * bon : 0);
+        if (diff && l === '1') v += x * (T.plus === 0 || T.moins === 0 ? 0 : Math.max(0, pl - mo));
+        if (l === 'plus' && diff) v = T.moins === 0 ? 0 : x > 0 ? Math.max(0, x - mo) * as : 0;
+        if (l === 'moins' && diff) v = T.plus === 0 ? 0 : x > 0 ? Math.max(0, pl - x) * as : 0;
+        if (l === 'moins' && !diff && T.plus === undefined) v = x - Math.max(0, x - 20) * 1.6;      // laisser de la place au + au-dessus
+        if (l === 'plus' && !diff && T.moins === undefined) v = x > 0 ? x : 0;
+        V[i] = v * (c === 'P' ? F.xp : c === 'PX' ? F.xx : 1);
+    }
+    return V;
+}
+const YM_CJ = 5;                                                               // ce que coûte un jet dans une colonne gérable, au moins
+const ymCj = () => Math.max(3, YM.F.ge || YM_CJ);
+// ce qu'on peut espérer de cette case en la visant seule : la mesure de ce qu'on perd en la remplissant
+function ymBase(V, k, cj = 0) {
+    let B = V, r = null;
+    for (let j = 1; j < k; j++) { const M = ymMieux(B), N = new Float64Array(B.length); for (const i of YO.T5) N[i] = Math.max(V[i], M.B[i] - cj); B = N; }
+    r = ymMoy(B); return r[0];
+}
+// tout ce qu'il faut pour réfléchir à ce tour
+function ymPlan(S, p) {
+    const F = YM.F, L = [];
+    for (const c of ymCols(F)) {
+        const C = YM_COL[c], vides = ymVides(S, p, c); if (!vides.length) continue;
+        const qui = C.sens ? [ymSuiv(S, p, c)] : vides, cj = C.g ? ymCj() : 0;
+        for (const l of qui) {
+            if (c === 'PX') continue;
+            const V = ymVaut(S, p, c, l), marge = C.sens || vides.length < 2 ? 0 : Math.min(1, vides.length / 12);
+            // une colonne libre laisse attendre un beau jet : sa case vaut un peu plus que 3 jets à la viser
+            const b3 = ymBase(V, c === 'S' ? 1 : C.g ? 6 : 3, cj) + (C.g ? 2 * cj : 0);
+            const base = c === 'S' || c === 'P' ? ymBase(V, 2) : marge ? b3 * (1 - 0.35 * marge) + 0.35 * marge * ymBase(V, 5) : b3;
+            L.push({ c, l, V, base, cj, max: C.g ? ymReste(S, p, c) : c === 'S' ? 1 : 3 });
+        }
+    }
+    const X = [];
+    if (S.T[p].PX && !S.pxf) for (const l of ymVides(S, p, 'PX')) if (S.px === l || (!S.px && S.jet === 1 && !S.fait && ymPxOk(S, p, l))) { const V = ymVaut(S, p, 'PX', l), n = ymCols(F).filter(c => YM_COL[c].sens && S.T[p][c][l] === undefined).length; X.push({ l, V, base: ymBase(V, 3) * (n > 1 ? 1 : 0.4) }); }
+    return { L, X };
+}
+// la valeur d'écrire maintenant (au jet j) : la meilleure case, pour chaque main
+function ymEcrire(L, j, pari) {
+    const { K, T5 } = ymTables(), M = new Float64Array(K.length).fill(-1e6);
+    for (const x of L) {
+        if (j > x.max || (pari ? !(x.c === 'P' && x.l === pari) : x.c === 'P' && j > 1)) continue;
+        const k = x.cj ? x.base + (j - 1) * x.cj : x.base;
+        for (const i of T5) { const v = x.V[i] - k; if (v > M[i]) M[i] = v; }
+    }
+    return M;
+}
+// les tables V[j] : ce que vaut la main au jet j, coup (L) et pari-X (x) compris
+function ymTablesTour(S, L, x, pari) {
+    const max = pari ? 3 : Math.min(S.jet + 6, Math.max(S.jet, 1, ...L.map(z => z.max))), T5 = ymTables().T5, R = { M: [], X: [], A: [] };
+    const joue = !S.fait;
+    for (let j = max; j >= S.jet; j--) {
+        const suite = (V, n) => (V[n + 1] ? ymMieux(V[n + 1]).B : null);
+        const m = joue ? ymEcrire(L, j, pari) : null, sm = joue ? suite(R.M, j) : null;
+        if (joue) R.M[j] = sm ? m.map((v, i) => Math.max(v, sm[i])) : m;
+        if (x && j <= 3) {
+            const px = x.V.map(v => v - x.base), sx = j < 3 ? suite(R.X, j) : null;
+            R.X[j] = sx ? px.map((v, i) => Math.max(v, sx[i])) : px;
+            if (joue) { const sa = j < 3 ? suite(R.A, j) : null, A = new Float64Array(px.length); for (const i of T5) A[i] = Math.max(px[i] + R.M[j][i], m[i] + R.X[j][i], sa ? sa[i] : -1e9); R.A[j] = A; }
+        }
+    }
+    return R;
+}
+// Le coup de l'ordinateur : { lance: garde } | { parie: [c, l] } | { inscrit: [c, l] } | { joker: true }
+function ymAi(p) {
+    const S = YM.S, j = S.jet, i = j ? ymIdx(S.D) : 0;
+    if (!j) return { lance: [] };
+    if ((TEST && TEST.ymRandom && TEST.ymRandom[p]) || (YM.niv === 1 && !YM.P[p].h && !(TEST && TEST.ymBots && !TEST.ymFacile))) return ymAiFacile(S, p);
+    const { L, X } = ymPlan(S, p), garder = w => ({ lance: ymPlaces(S.D, ymTables().K[w]) });
+    const vx = S.px ? X.find(z => z.l === S.px) : null;
+    // annoncer un pari, juste après le premier jet
+    if (j === 1 && !S.fait) {
+        const sans = ymTablesTour(S, L, vx, S.pari), v0 = (vx ? sans.A : sans.M)[1][i]; let best = null, bv = v0 + 0.5;
+        if (!S.px) for (const x of X) { const v = ymTablesTour(S, L, x, S.pari).A[1][i]; if (v > bv) { bv = v; best = { parie: ['PX', x.l] }; } }
+        if (!S.pari) for (const y of L) if (y.c === 'P') { const v = (vx ? ymTablesTour(S, L, vx, y.l).A : ymTablesTour(S, L, null, y.l).M)[1][i]; if (v > bv) { bv = v; best = { parie: ['P', y.l] }; } }
+        if (best) return best;
+    }
+    const R = ymTablesTour(S, L, vx, S.pari), px = vx ? vx.V[i] - vx.base : -1e9;
+    let best = null, bv = -1e9; const vu = (v, a) => { if (v > bv + 1e-9) { bv = v; best = a; } };
+    if (!S.fait) {
+        const m = ymEcrire(L, j, S.pari)[i], quoi = () => L.filter(x => j <= x.max && (S.pari ? x.c === 'P' && x.l === S.pari : x.c !== 'P' || j === 1)).map(x => [x, x.V[i] - (x.cj ? x.base + (j - 1) * x.cj : x.base)]).sort((a, b) => b[1] - a[1])[0][0];
+        if (vx) { vu(px + R.M[j][i], { inscrit: ['PX', vx.l] }); if (m > -1e5) { const q = quoi(); vu(m + R.X[j][i], { inscrit: [q.c, q.l] }); } }
+        else if (m > -1e5) { const q = quoi(); vu(m, { inscrit: [q.c, q.l] }); }
+    } else if (vx) vu(px, { inscrit: ['PX', vx.l] });
+    if (!ymPasLancer(S, p)) { const N = S.fait ? R.X[j + 1] : vx ? R.A[j + 1] : R.M[j + 1]; if (N) { const Z = ymMieux(N); vu(Z.B[i], garder(Z.W[i])); } }
+    // un joker, si le tour est vraiment raté
+    if (best && best.inscrit && !ymPasJoker(S, p) && bv < -(ymJokCout(YM.F, S.J[p]) + 7)) return { joker: true, v: bv };
+    return best;
+}
+// ce qu'il faut garder, en places de dés
+function ymPlaces(D, K) { const r = K.slice(), G = []; D.forEach((d, i) => { const k = r.indexOf(d); if (k >= 0) { r.splice(k, 1); G.push(i); } }); return G; }
+// le débutant : il garde ce qu'il a en plus grand nombre, et prend ce qui rapporte le plus tout de suite
+function ymAiFacile(S, p) {
+    const C = ymCases(S, p).filter(([c]) => c !== 'PX' || S.px), n = ymCompte(S.D), k = Math.max(...n);
+    const note = ([c, l]) => { const v = ymVal(YM.F, S.T[p], c, l, S.D); return l >= '1' && l <= '6' ? v - 2.5 * l : l === 'moins' ? 15 - v : l === 'plus' ? v - 18 : l === 'jo' ? v - 20 : v - 3; };
+    if (!C.length) return { lance: ymPlaces(S.D, []) };
+    const b = C.map(x => [x, note(x)]).sort((a, z) => z[1] - a[1])[0];
+    if (!ymPasLancer(S, p) && S.jet < 3 && b[1] < 12) { const f = n.lastIndexOf(k); return { lance: S.D.map((d, i) => (d === f ? i : -1)).filter(i => i >= 0).slice(0, 4) }; }
+    return { inscrit: b[0] };
+}
+// =====================================================================
+// LE YAMS : composer sa grille. On part d'un modèle ou d'une des siennes, on change tout, on l'enregistre sous un nom.
+// =====================================================================
+let YE = null;                                                                 // la grille en cours de composition : { F, fin, msg }
+const ymCopie = (F, o = {}) => ymFeuille(JSON.parse(JSON.stringify({ ...F, ...o })));
+const ymPareil = (A, B) => ymCle(A) === ymCle(B);
+const ymEsc = t => String(t).replace(/[<>&"]/g, '');
+// d'où vient cette grille : 'modele', 'mienne', 'changee' (même nom, mais modifiée), 'neuve'
+function ymEtatNom(F) { const m = YM_MODELES.find(x => x.nom === F.nom), a = ymMiennes().find(x => x.nom === F.nom), x = a || m; return !x ? 'neuve' : !ymPareil(x, F) ? 'changee' : a ? 'mienne' : 'modele'; }
+const ymResume = F => `${ymCols(F).map(c => YM_COL[c].t).join(' · ')}<br>${ymLigs(F).length} lignes : 1 à 6${F.ligs.filter(l => !F.off.includes(l)).map(l => ', ' + ymTit(l).toLowerCase()).join('')}`;
+function ymPuces(F) {
+    const e = ymEtatNom(F), b = (G, cl) => `<button data-ymg="${ymEsc(G.nom)}" class="${cl}${G.nom === F.nom && e !== 'neuve' ? ' sel' : ''}">${ymEsc(G.nom)}${G.nom === F.nom && e === 'changee' ? ' *' : ''}</button>`;
+    const M = ymMiennes();
+    return `<div class="ympuces">${YM_MODELES.filter(m => !M.some(x => x.nom === m.nom)).map(m => b(m, 'mod')).join('')}${M.map(m => b(m, 'moi')).join('')}</div>`;
+}
+const ymTrouve = nom => ymMiennes().concat(YM_MODELES).find(x => ymEsc(x.nom) === nom);
+// sur l'écran de départ
+const ymDepartHTML = () => { const F = ymChoisie(), e = ymEtatNom(F), r = ymStats().rec[ymCle(F)]; return `<div class="opt-block" id="ym-depart"><div class="seg-title">La grille</div>${ymPuces(F)}<div class="vals"><b>${ymEsc(F.nom)}</b>${e === 'changee' || e === 'neuve' ? ' (pas enregistrée)' : ''} : ${ymResume(F)}${r !== undefined ? `<br><b>Record avec cette grille : ${r[0]}</b> (${ymEsc(r[1])})` : ''}</div><div class="seg" style="margin-top:8px"><button data-yme="ouvrir">🛠 Composer ou changer ma grille</button></div></div>`; };
+// les joueurs, sur l'écran de départ : prénom, personne ou ordinateur, ordre (en glissant ☰)
+const ymJoueursHTML = () => { const P = ymJoueurs(); return `<div class="opt-block" id="ym-gens"><div class="seg-title">Les joueurs, dans l'ordre où ils jouent</div><div class="ymgens" data-ymz="gens">${P.map((j, p) => `<div data-ymd="${p}"><em class="ymh">☰</em><button data-ymj="type" data-p="${p}" title="${j.h ? 'Une personne' : 'Ordinateur'} : touche pour changer">${j.h ? '🧑' : '🤖'}</button><input data-ymnom="${p}" maxlength="12" value="${ymEsc(j.nom)}" placeholder="${ymEsc(ymNomDe(P.map(x => (x === j ? { ...x, nom: '' } : x)), p))}" aria-label="Prénom"><button data-ymj="moins" data-p="${p}"${P.length < 2 || (j.h && P.filter(x => x.h).length < 2) ? ' disabled' : ''} title="Enlever">✕</button></div>`).join('')}</div><div class="seg" style="margin-top:6px"><button data-ymj="plush"${P.length >= YM_MAXJ ? ' disabled' : ''}>＋ 🧑 un joueur</button><button data-ymj="plusr"${P.length >= YM_MAXJ ? ' disabled' : ''}>＋ 🤖 un ordinateur</button></div><div class="vals">${P.filter(x => x.h).length > 1 ? 'Chacun remplit sa feuille : on se passe le téléphone.' : P.length < 2 ? 'Seul, tu joues pour battre ton record.' : 'À plusieurs sur le même téléphone ? Ajoute des joueurs. 🧑 / 🤖 : touche pour changer.'}</div></div>`; };
+const ymGensMaj = P => { if (P) saveJSON('yams_joueurs', P); const d = $('ym-gens'); if (d) d.outerHTML = ymJoueursHTML(); };
+document.addEventListener('input', e => { const i = e.target; if (!i.dataset || i.dataset.ymnom === undefined) return; const P = ymJoueurs(); P[+i.dataset.ymnom].nom = cleanName(i.value); saveJSON('yams_joueurs', P); });
+document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-ymj]'); if (!b) return;
+    const P = ymJoueurs(), p = +b.dataset.p, q = b.dataset.ymj;
+    if (q === 'plush' || q === 'plusr') P.push({ h: q === 'plush', nom: '' }); else if (q === 'moins') P.splice(p, 1);
+    else { if (P[p].h && P.filter(x => x.h).length < 2) { flashBox('Il faut au moins une personne 🧑.', 1500); return; } P[p] = { h: !P[p].h, nom: '' }; }
+    ymGensMaj(P);
+});
+const ymDepartMaj = () => { const d = $('ym-depart'); if (d) d.outerHTML = ymDepartHTML(); };
+
+const ymSel = (k, C, v) => `<select data-ymk="${k}">${C.map(([x, t]) => `<option value="${x}"${String(x) === String(v) ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+const ymPts = [...Array(21).keys()].map(i => [i * 5, `${i * 5} points`]);
+function ymEditHTML() {
+    const F = YE.F, e = ymEtatNom(F), on = x => !F.off.includes(x), C = ymCols(F), a = (...L) => L.some(c => C.includes(c)), ligne = (t, k, L, note = '') => `<div class="ymr"><span>${t}${note ? `<small>${note}</small>` : ''}</span>${ymSel(k, L, F[k])}</div>`;
+    const man = ymManque(F), nl = ymLigs(F).length;
+    return `<div class="ymed"><h4>Partir de</h4>${ymPuces(F)}
+        <div class="ymnom"><input id="ym-nom" maxlength="20" value="${ymEsc(F.nom)}" placeholder="Le nom de ta grille" aria-label="Le nom de ta grille"><button data-yme="garder">💾 Enregistrer</button>${ymMiennes().some(x => x.nom === F.nom) ? '<button data-yme="jeter" class="sec" title="Supprimer cette grille">🗑</button>' : ''}</div>
+        <div class="ymsit${YE.err ? ' err' : ''}">${YE.msg || (man ? '⚠ ' + man : e === 'mienne' ? 'Ta grille, enregistrée.' : e === 'modele' ? 'Un modèle. Change ce que tu veux, puis donne un nom et enregistre.' : 'Changée, pas encore enregistrée. Donne un nom et touche 💾.')}</div>
+        <h4>Les colonnes <small>touche : mettre ou enlever · glisse : changer l'ordre</small></h4>
+        <div class="ymcols" data-ymz="cols">${F.cols.map(c => `<div data-ymd="${c}" class="${YM_COL[c].c}${on(c) ? '' : ' off'}"><b>${YM_COL[c].t}</b>${YM_COL[c].s}</div>`).join('')}</div>
+        <div class="ymaide">${C.map(c => `<b>${YM_COL[c].t}</b> ${YM_COL[c].dit}`).join('<br>') || 'Aucune colonne.'}</div>
+        <h4>Les lignes <small>touche : mettre ou enlever · glisse ☰ : changer l'ordre</small></h4>
+        <div class="ymfixe"><b>1 à 6</b>, puis leur bonus : toujours en haut</div>
+        <div class="ymligs" data-ymz="ligs">${F.ligs.map(l => { const L = YM_LIG[l]; return `<div class="ymr${on(l) ? '' : ' off'}" data-ymd="${l}"><em class="ymh">☰</em><i class="ymt"></i><span>${ymTit(l)}${l === 'plus' || l === 'moins' ? `<small>${F.pm === 'diff' ? '(+ moins −) × les As' : 'on additionne'}</small>` : l === 'su' ? '<small>1 2 3 4 5 ou 2 3 4 5 6</small>' : l === 'sc' ? '<small>1 à 6 avec un trou</small>' : l === 'ps' ? `<small>${F.sq === '4' ? '4 dés qui se suivent' : '1 2 3 4 5'}</small>` : l === 'gs' ? `<small>${F.sq === '4' ? '5 dés qui se suivent' : '2 3 4 5 6'}</small>` : l === 'jo' ? '<small>n\'importe quels dés</small>' : ''}</span>${L.v !== undefined && on(l) ? ymSel('v.' + l, (L.modes || []).concat(ymPts), F.v[l]) : ''}</div>`; }).join('')}</div>
+        <h4>Le bonus des 1 à 6</h4>${ligne('À partir de', 'bs', YM_REG.bs.slice().sort().map(x => [x, x + ' points']))}${ligne('Il rapporte', 'bv', YM_REG.bv.slice().sort((x, y) => x - y).map(x => [x, x ? '+' + x : 'rien : pas de bonus']))}
+        ${on('plus') ? `<h4>Le + et le −</h4>${ligne('Le calcul', 'pm', [['diff', '(+ moins −) × les As'], ['somme', 'on additionne les deux']], F.pm === 'diff' ? 'un gros +, un petit −, et beaucoup d\'As' : 'le − doit rester plus petit que le +')}` : ''}
+        ${on('ps') || on('gs') ? `<h4>Petite et grande suite</h4>${ligne('Elles se font avec', 'sq', [['5', '5 dés : 12345 et 23456'], ['4', '4 dés, puis 5 dés']])}` : ''}
+        ${on('br') || on('fu') ? `<h4>Un yam peut servir…</h4>${on('br') ? ligne('de brelan', 'yb', [[0, 'non'], [1, 'oui']]) : ''}${on('fu') ? ligne('de full', 'yf', [[0, 'non'], [1, 'oui']]) : ''}` : ''}
+        ${a('G', 'GD', 'GM') ? `<h4>Les colonnes gérables</h4>${ligne('Jets par ligne, en moyenne', 'gj', [2, 3, 4].map(x => [x, `${x} (${x * nl} en tout)`]))}${ligne('Chaque jet économisé', 'ge', [0, 1, 2, 3, 5, 10].map(x => [x, x ? '+' + x : 'rien']))}` : ''}
+        ${a('P', 'PX') ? `<h4>Les paris</h4>${a('P') ? ligne('La colonne P compte', 'xp', [[1, 'normalement'], [2, 'double']]) : ''}${a('PX') ? ligne('La colonne PX compte', 'xx', [[1, 'normalement'], [2, 'double']]) : ''}` : ''}
+        <h4>Les jokers <small>annuler tout son tour et le rejouer</small></h4>${ligne('Combien, au plus', 'jm', YM_REG.jm.slice().sort((x, y) => x - y).map(x => [x, x === 0 ? 'pas de joker' : x === 50 ? '50' : x]))}${F.jm ? ligne('Le prix', 'jc', [0, 5, 10, 15, 20].map(x => [x, x ? `0, ${x}, ${2 * x}, ${3 * x}…` : 'gratuits']), 'le premier est gratuit') : ''}
+        <h4>Les épreuves <small>des points en plus, à la fin</small></h4>${ligne('Le plus de 2', 'e2', [['non', 'non'], ['pts', '1 point par 2'], ['30', '30 au meilleur']], 'tous les 2 du dernier jet de chaque tour')}${ligne('1, 2, 5 et 6 ensemble', 'e6', [['non', 'non'], ['pts', '2 points chaque fois'], ['30', '30 au meilleur']], 'au dernier jet du tour')}${ligne('Finir en premier', 'ec', [['non', 'non']].concat(YM_COLS.filter(c => C.includes(c)).map(c => [c, `la colonne ${YM_COL[c].t} : 30`])))}
+    </div>`;
+}
+function ymEditMaj() { const b = $('box2'), y = b.scrollTop, d = b.querySelector('.ymed'); if (d) d.outerHTML = ymEditHTML(); b.scrollTop = y; }
+function ymEditer(fin) {
+    YE = { F: ymChoisie(), fin, msg: '', err: false };
+    const fermer = ok => { if (ok) { const m = ymManque(YE.F); if (m) { YE.msg = '⚠ ' + m; YE.err = true; ymEditMaj(); $('box2').scrollTop = 0; return; } ymNomme(); saveJSON('yams_grille', YE.F); } $('overlay2').hidden = true; const f = YE.fin; YE = null; if (f) f(ok); };
+    modal(ymEditHTML(), [{ label: '✕', value: 0, top: true, action: () => fermer(false) }, { label: '✓ Prendre', value: 1, top: true, action: () => fermer(true) }], 2, 'Ma grille');
+}
+// le nom tapé, même sans enregistrer
+function ymNomme() { const i = $('ym-nom'), n = i && ymEsc(i.value).trim(); if (n) YE.F.nom = n; }
+function ymEditClic(b) {
+    const q = b.dataset.yme; YE.msg = ''; YE.err = false;
+    if (q === 'garder') {
+        ymNomme(); const man = ymManque(YE.F), n = YE.F.nom;
+        if (man) { YE.msg = '⚠ ' + man; YE.err = true; }
+        else if (YM_MODELES.some(m => m.nom === n) && ymEtatNom(YE.F) !== 'modele') { YE.msg = `« ${n} » est le nom d'un modèle : donne un autre nom à ta grille.`; YE.err = true; }
+        else if (ymEtatNom(YE.F) === 'modele') { YE.msg = 'C\'est déjà un modèle : change quelque chose, ou donne un autre nom.'; YE.err = true; }
+        else { const L = ymMiennes(), k = L.findIndex(x => x.nom === n); if (k >= 0) L[k] = ymCopie(YE.F); else L.push(ymCopie(YE.F)); saveJSON('yams_grilles', L); saveJSON('yams_grille', YE.F); YE.msg = `✔ « ${n} » est enregistrée${k >= 0 ? ' (elle remplace l\'ancienne)' : ''}.`; }
+    } else if (q === 'jeter') { if (!confirm(`Supprimer la grille « ${YE.F.nom} » ?`)) return; saveJSON('yams_grilles', ymMiennes().filter(x => x.nom !== YE.F.nom)); YE.msg = 'Supprimée de tes grilles. Elle reste affichée ici : tu peux encore l\'enregistrer.'; }
+    ymEditMaj();
+}
+const ymBascule = x => { const F = YE.F, L = x === 'plus' || x === 'moins' ? ['plus', 'moins'] : [x]; F.off = F.off.includes(x) ? F.off.filter(y => !L.includes(y)) : F.off.concat(L); if (!ymCols(F).includes(F.ec)) F.ec = 'non'; };
+document.addEventListener('click', e => {
+    const t = e.target; if (!t.closest) return;
+    const g = t.closest('[data-ymg]'), b = t.closest('[data-yme]');
+    if (g) { const G = ymTrouve(g.dataset.ymg); if (!G) return; if (YE) { YE.F = ymCopie(G); YE.msg = ''; YE.err = false; ymEditMaj(); } else { saveJSON('yams_grille', G); ymDepartMaj(); } return; }
+    if (!b) return;
+    if (b.dataset.yme === 'ouvrir') ymEditer(() => ymDepartMaj()); else if (YE) ymEditClic(b);
+});
+document.addEventListener('change', e => {
+    const s = e.target; if (!YE || !s.dataset) return;
+    if (s.id === 'ym-nom') { ymNomme(); YE.msg = ''; return; }
+    const k = s.dataset.ymk; if (!k) return;
+    const v = /^\d+$/.test(s.value) && !['e2', 'e6', 'sq'].includes(k) ? +s.value : s.value;
+    ymNomme(); if (k.startsWith('v.')) YE.F.v[k.slice(2)] = v; else YE.F[k] = v;
+    YE.F = ymFeuille(YE.F); YE.msg = ''; YE.err = false; ymEditMaj();
+});
+// glisser pour changer l'ordre ; toucher sans glisser : mettre ou enlever
+let ymGl = null;
+document.addEventListener('pointerdown', e => {
+    const d = e.target.closest && e.target.closest('[data-ymd]'); if (!d || e.target.closest('select, input, button') || (!YE && d.parentNode.dataset.ymz !== 'gens')) return;
+    const col = d.parentNode.dataset.ymz === 'cols';
+    ymGl = { d, x: e.clientX, y: e.clientY, go: false, peut: col || !!e.target.closest('.ymh') };
+    if (ymGl.peut) e.preventDefault();
+});
+document.addEventListener('pointermove', e => {
+    const G = ymGl; if (!G) return;
+    if (!G.go) { if (Math.hypot(e.clientX - G.x, e.clientY - G.y) < 9) return; if (!G.peut) { ymGl = null; return; } G.go = true; G.d.classList.add('bouge'); }
+    const o = document.elementFromPoint(e.clientX, e.clientY), z = o && o.closest && o.closest('[data-ymd]');
+    if (!z || z === G.d || z.parentNode !== G.d.parentNode) return;
+    const L = [...z.parentNode.children]; z.parentNode.insertBefore(G.d, L.indexOf(z) > L.indexOf(G.d) ? z.nextSibling : z);
+});
+document.addEventListener('pointerup', () => {
+    const G = ymGl; ymGl = null; if (!G) return;
+    const P = G.d.parentNode;
+    if (P.dataset.ymz === 'gens') { if (G.go) { const L = ymJoueurs(); ymGensMaj([...P.children].map(x => L[+x.dataset.ymd])); } return; }
+    if (!YE) return;
+    ymNomme();
+    if (G.go) YE.F[P.dataset.ymz] = [...P.children].map(x => x.dataset.ymd); else ymBascule(G.d.dataset.ymd);
+    YE.F = ymFeuille(YE.F); YE.msg = ''; YE.err = false; ymEditMaj();
+});
+document.addEventListener('pointercancel', () => { if (ymGl && ymGl.go) { if (YE) ymEditMaj(); else ymGensMaj(); } ymGl = null; });
+// =====================================================================
+// LE YAMS : la feuille, les dés, le déroulement, les règles
+// =====================================================================
+const ymTu = p => ymIsHuman(p) && ymSeul();
+const ymMoi = () => YM.active && YM.S && !YM.S.done && !YM.busy && ymIsHuman(YM.S.turn);
+function ymMsg(t, err = false) { const m = $('ym-msg'); m.innerHTML = t; m.className = err ? 'err' : ''; m.scrollTop = 0; }
+const ymJets = k => `${k} jet${k > 1 ? 's' : ''}`;
+// la feuille du joueur p ; jeu : montrer où l'on peut écrire
+function ymGrille(p, jeu) {
+    const F = YM.F, S = YM.S, C = ymCols(F), L = ymLigs(F), H = [], der = S.last && S.last.p === p && !S.done ? (S.last.L || []).map(x => x.join()) : [];
+    H.push(`<colgroup><col style="width:${C.length > 6 ? 82 : 96}px">${C.map(() => '<col>').join('')}</colgroup><tr><th></th>${C.map(c => `<th class="${YM_COL[c].c}">${YM_COL[c].t}<small>${YM_COL[c].g ? (ymPlein(F, S.T[p][c]) ? 'finie' : ymJets(S.G[p][c])) : C.length > 6 && YM_COL[c].s === 'descend' ? 'desc.' : YM_COL[c].s}</small></th>`).join('')}</tr>`);
+    const Z = C.map(c => ymColonne(F, S, p, c));
+    const tot = (nom, f, cl = '') => H.push(`<tr><td class="l t ${cl}">${nom}</td>${C.map((c, k) => { const [t, ok] = f(Z[k], c); return `<td class="t ${cl}${ok ? ' ok' : ''}">${t}</td>`; }).join('')}</tr>`);
+    const fin = F.ligs.filter(l => !F.off.includes(l) && (l === 'plus' || l === 'moins')).pop();
+    for (const l of L) {
+        H.push(`<tr><td class="l">${l <= '6' ? vpDeSvg(+l) + YM_CHIF[l] : YM_LIG[l].t}</td>${C.map(c => {
+            const v = S.T[p][c][l], id = `data-c="${c}" data-l="${l}"`;
+            if (v !== undefined) return `<td ${id} class="${v ? '' : 'zero'}${der.includes(c + ',' + l) ? ' der' : ''}">${v}</td>`;
+            const pari = jeu && ((c === 'P' && S.pari === l) || (c === 'PX' && S.px === l)), sel = jeu && YM.sel && YM.sel[0] === c && YM.sel[1] === l;
+            if (!jeu || !S.jet || ymNon(S, p, c, l)) return `<td ${id} class="${pari ? 'pari' : jeu && S.jet ? 'off' : ''}">${pari ? '🎯' : ''}</td>`;
+            const x = ymVal(F, S.T[p], c, l, S.D);
+            return `<td ${id} class="po${x ? '' : ' z'}${pari ? ' pari' : ''}${sel ? ' sel' : ''}">${pari && !sel ? '<i>🎯</i>' : ''}${YM.aide === 'non' && !sel ? (pari ? '' : '·') : x}</td>`;
+        }).join('')}</tr>`);
+        if (l === '6') tot(F.bv ? `Bonus ${F.bs}` : 'Total', z => (!F.bv ? [z.haut, 0] : z.bonus ? ['+' + z.bonus, 1] : [`${z.haut}/${F.bs}`, 0]));
+        if (l === fin) tot(F.pm === 'diff' ? '(+ − −) × As' : '+ et −', z => (z.pmDit ? [z.pm, 1] : ['', 0]));
+    }
+    tot('TOTAL', z => [z.total, 0], 'f');
+    return `<table style="max-width:${C.length > 6 ? 700 : 110 + C.length * 90}px">${H.join('')}</table>`;
+}
+function ymTaille() { const b = $('ym-board'), t = b.querySelector('table'); if (!t) return; const n = t.rows.length - 1, h = Math.max(15, Math.min(32, Math.floor((b.clientHeight - 31 - n * 1.5) / n))); b.style.setProperty('--ymh', h + 'px'); }
+function ymDes(roule = null) {
+    const S = YM.S, moi = ymMoi(), F = YM.F, vide = !S.jet && !roule, D = vide ? (S.last ? S.last.D : [1, 2, 3, 4, 5]) : S.D;
+    $('ym-des').innerHTML = D.map((d, i) => `<button class="ymd${vide ? ' vide' : ''}${!vide && YM.garde.includes(i) ? ' gar' : ''}${roule && roule.includes(i) ? ' roule' : ''}" data-d="${i}" aria-label="dé ${d}">${vpDeSvg(roule && roule.includes(i) ? 1 + Math.floor(Math.random() * 6) : d || 1)}</button>`).join('') +
+        (F.jm ? `<button id="ym-jok"${moi && !ymPasJoker(S, S.turn) ? '' : ' disabled'} title="Annuler tout ce tour et le rejouer">🃏<br>Joker<br>${S.J[YM.vue] >= F.jm ? 'fini' : ymJokCout(F, S.J[YM.vue]) ? '−' + ymJokCout(F, S.J[YM.vue]) : 'gratuit'}</button>` : '');
+}
+function ymRender() {
+    if (!YM.active || !YM.S) return;
+    const S = YM.S, moi = ymMoi(), p = S.turn, v = YM.vue;
+    $('ym-ibz').innerHTML = infoBtn('ym-ib');
+    $('ym-joueurs').innerHTML = S.T.map((_, q) => `<button class="ymj${!S.done && p === q ? ' turn' : ''}${v === q ? ' vue' : ''}" data-v="${q}"><span>${ymName(q)}</span><b>${ymTotal(S, q)}</b></button>`).join('');
+    $('ym-board').innerHTML = ymGrille(v, !S.done && v === p && (moi || (YM.busy && !ymIsHuman(p)))); ymTaille();
+    ymDes(); ymBoutons();
+    $('ym-hint').disabled = !(moi && S.jet); $('ym-err').disabled = !YM.ret || S.done || (YM.busy && ymIsHuman(p));
+}
+function ymBoutons() {
+    const S = YM.S, A = [], p = S.turn, s = YM.sel;
+    if (S.done) A.push('<button class="act go" data-ym="fin">🏆 Le résultat</button><button class="act" data-ym="new">Nouvelle partie</button>');
+    else if (ymMoi() && YM.vue !== p) A.push('<button class="act go" data-ym="retour">↩ Revenir au jeu</button>');
+    else if (ymMoi()) {
+        if (!S.jet) A.push('<button class="act go" data-ym="lance">🎲 Lancer les 5 dés</button>');
+        else {
+            if (s) {
+                const [c, l] = s, x = ymVal(YM.F, S.T[p], c, l, S.D), ou = `${ymTit(l)}, colonne ${YM_COL[c].t}`, parie = S.jet === 1 && ((c === 'P' && !S.pari) || (c === 'PX' && !S.px));
+                if (parie) A.push(`<button class="act pa" data-ym="parie">🎯 Parier<small>${ymTit(l)}</small></button>`);
+                A.push(`<button class="act go" data-ym="ecrit">${x ? 'Inscrire ' + x : 'Barrer : 0'}<small>${ou}</small></button>`);
+            }
+            const non = ymPasLancer(S, p), k = 5 - YM.garde.length, r = ymMaxi(S, p) - S.jet;
+            if (!non) A.push(`<button class="act" data-ym="lance"${k ? '' : ' disabled'}>🎲 ${k === 5 ? 'Relancer tout' : k ? `Relancer ${k} dé${k > 1 ? 's' : ''}` : 'Tout est gardé'}<small>encore ${ymJets(r)}${r > 2 ? ' au plus' : ''}</small></button>`);
+        }
+    }
+    $('ym-acts').innerHTML = A.join('');
+}
+function ymInvite() {
+    const S = YM.S, p = S.turn, N = ymTu(p) ? '' : `<b>${ymName(p)}</b>, `;
+    if (!S.jet) { ymMsg(`${N ? N + 'à toi' : '<b>À toi</b>'} : lance les dés.`); return; }
+    const r = !ymPasLancer(S, p);
+    if (S.fait) { ymMsg(`Ton coup est inscrit. Reste ton pari-X : <b>${ymTit(S.px)}</b>.${r ? ' Garde des dés et relance, ou touche 🎯.' : ' Touche 🎯 pour l\'inscrire.'}`); return; }
+    const pa = [S.pari && `pari : <b>${ymTit(S.pari)}</b>`, S.px && `pari-X : <b>${ymTit(S.px)}</b>`].filter(Boolean).join(', ');
+    if (S.px && S.jet >= 3) { ymMsg(`C'est le 3e jet : inscris ton pari-X, <b>${ymTit(S.px)}</b> (touche 🎯).`); return; }
+    ymMsg(`Jet ${S.jet}${pa ? ', ' + pa : ''}. ${r ? 'Touche les dés à garder et relance, ou choisis une case.' : 'Choisis une case bleue.'}`);
+}
+
+// --- Le déroulement ---
+function ymOk(r, q) { if (TEST && TEST.check) TEST.check(YM, r); if (!r.ok) YM.errs.push(['coup refusé', q, YM.S.jet]); return r.ok; }
+const ymVu = g => g === YM.gen && YM.active && !HALTED;
+async function ymFaitLance(p, garde) {
+    const S = YM.S, g = YM.gen, R = [0, 1, 2, 3, 4].filter(i => !S.jet || !garde.includes(i)); YM.busy = true; YM.sel = null; $('ym-acts').innerHTML = ''; $('ym-hint').disabled = $('ym-err').disabled = true;
+    if (ymIsHuman(p)) ymRetiens(p, S.jet ? `le jet ${S.jet + 1}, en gardant ${garde.length ? garde.map(i => S.D[i]).sort().join(' ') : 'aucun dé'}` : 'le premier jet');
+    const prem = !S.jet, r = ymLance(p, garde); if (!ymOk(r, 'lance')) { YM.busy = false; return; }
+    if (prem) YM.garde = [];
+    ymSave();
+    if (!ymFast()) { ymDes(R); await ymWait(ymIsHuman(p) ? 420 : Math.min(420, ymSpeed() * 0.6)); if (!ymVu(g)) return; }
+    if (ymIsHuman(p)) {
+        YM.busy = false;
+        if (S.pari && ymPasLancer(S, p) && !S.px) YM.sel = ['P', S.pari]; else if (S.px && S.jet >= 3) YM.sel = ['PX', S.px];
+        ymRender(); ymInvite(); return;
+    }
+    ymRender(); ymMsg(`${ymName(p)}, jet ${S.jet}${S.pari ? `, pari : <b>${ymTit(S.pari)}</b>` : ''}${S.px ? `, pari-X : <b>${ymTit(S.px)}</b>` : ''}`);
+    await ymWait(ymSpeed() * 0.8); if (ymVu(g)) ymPense(p);
+}
+async function ymPense(p) {
+    const S = YM.S, g = YM.gen, a = ymAi(p); if (!a) { YM.errs.push(['rien à jouer', p]); return; }
+    if (a.lance) { if (S.jet) { YM.garde = a.lance; ymDes(); await ymWait(ymSpeed() * 0.8); if (!ymVu(g)) return; } ymFaitLance(p, a.lance); return; }
+    if (a.parie) { if (!ymOk(ymParie(p, ...a.parie), 'pari')) return; ymSave(); ymRender(); ymMsg(`${ymName(p)} parie sur <b>${ymTit(a.parie[1])}</b>, colonne ${YM_COL[a.parie[0]].t} !`); await ymWait(ymSpeed() * 1.6); if (ymVu(g)) ymPense(p); return; }
+    if (a.joker) { ymFaitJoker(p); return; }
+    YM.sel = a.inscrit; ymFaitInscrit(p, ...a.inscrit);
+}
+async function ymFaitInscrit(p, c, l) {
+    const S = YM.S, g = YM.gen; YM.busy = true; YM.sel = null; $('ym-acts').innerHTML = '';
+    if (ymIsHuman(p)) { const v = ymVal(YM.F, S.T[p], c, l, S.D); ymRetiens(p, `${v ? v : 'case barrée'} : ${ymTit(l)}, colonne ${YM_COL[c].t}`); }
+    const r = ymInscrit(p, c, l); if (!ymOk(r, 'inscrit')) { YM.busy = false; return; }
+    ymSave();
+    const tu = ymTu(p), N = tu ? 'Tu' : ymName(p), t = `${N} ${r.v ? `${tu ? 'inscris' : 'inscrit'} <b>${r.v}</b>` : `${tu ? 'barres' : 'barre'} la case`} : ${ymTit(l)}, colonne ${YM_COL[c].t}.${r.barre && r.barre.length ? ` Pari-X barré : ${r.barre.map(ymTit).join(', ')} (la ligne ne se présentera plus).` : ''}`;
+    if (l === 'ya' && r.v) flashBox(`🎉 <b>YAM !</b> ${ymName(p)}`, 1700);
+    if (!r.fin) {                                                              // un pari-X reste à finir (ou le coup, après le pari-X)
+        YM.busy = false; if (ymIsHuman(p)) { if (S.fait && ymPasLancer(S, p)) YM.sel = ['PX', S.px]; ymRender(); ymInvite(); return; }
+        YM.busy = true; ymRender(); ymMsg(t); await ymWait(ymSpeed() * 1.4); if (ymVu(g)) ymPense(p); return;
+    }
+    YM.garde = []; ymRender();
+    const td = $('ym-board').querySelector(`td[data-c="${c}"][data-l="${l}"]`); if (td && !ymFast()) td.classList.add('neuf');
+    ymMsg(t);
+    if (S.done) { ymRender(); ymMsg('La partie est finie.'); const h = YM.gen; await ymWait(1300); if (ymVu(h)) ymShowResult(); return; }
+    await ymWait(ymIsHuman(p) ? 1100 : ymSpeed() * 2); if (ymVu(g)) ymTour();
+}
+async function ymFaitJoker(p) {
+    if (ymIsHuman(p)) ymRetiens(p, 'un joker');
+    const g = YM.gen, r = ymJoker(p); if (!ymOk(r, 'joker')) return;
+    YM.sel = null; YM.garde = []; ymSave(); ymRender(); const t = `${ymTu(p) ? 'Tu prends' : ymName(p) + ' prend'} un joker ${r.cout ? `(−${r.cout})` : '(gratuit)'} et ${ymTu(p) ? 'rejoues ton' : 'rejoue son'} tour.`; ymMsg(t);
+    if (!ymIsHuman(p)) { await ymWait(ymSpeed() * 1.8); if (ymVu(g)) ymPense(p); }
+}
+function ymTour() {
+    if (!YM.active || !YM.S || YM.S.done) return;
+    const S = YM.S, p = S.turn, H = ymIsHuman(p); YM.sel = null; if (!S.jet) YM.garde = []; YM.busy = !H; if (H || !YM.fige) YM.vue = p; if (H) YM.fige = false;
+    ymSave(); ymRender();
+    if (H) { const avant = S.last ? S.last.p : -1; if (!ymSeul() && !S.jet && avant >= 0 && avant !== p) flashBox(`🎲 À <b>${ymName(p)}</b> !`, 1100); ymInvite(); return; }
+    ymMsg(`Au tour de <b>${ymName(p)}</b>.`);
+    const g = YM.gen; ymWait(ymSpeed() * 0.5).then(() => { if (ymVu(g)) ymPense(p); });
+}
+function ymShowResult() {
+    const R = YM.result, S = YM.S, F = YM.F; if (!R) return;
+    if (TEST && TEST.ymBots) { hook('onYamsFin', R, YM); setTimeout(() => { if (!(TEST.stop && TEST.stop())) ymNewPartie(); }, 0); return; }
+    const O = R.tot.map((t, p) => p).sort((a, b) => R.tot[b] - R.tot[a]), E = ymEpreuves(F, S), g = R.w.map(ymName).join(' et '), lig = (t, f) => `<tr><td>${t}</td>${O.map(p => `<td>${f(p)}</td>`).join('')}</tr>`;
+    const seul = YM.n === 1, moi = ymSeul() ? YM.P.findIndex(j => j.h) : -1;
+    modal(`<div class="endgame"><div class="trophy">${R.record ? '🏆' : '🎲'}</div><h3>${seul ? `${R.tot[0]} points` : R.w.length > 1 ? `Égalité entre ${g}` : R.w[0] === moi ? 'Tu as gagné !' : g + ' a gagné'}</h3>
+        ${R.record ? `<p><b>${R.ancien ? `Nouveau record avec cette grille : ${R.tot[R.de]} (avant : ${R.ancien[0]}, ${ymEsc(R.ancien[1])}).` : `Premier record avec cette grille : ${R.tot[R.de]}.`}</b></p>` : R.ancien ? `<p>Record avec cette grille : ${R.ancien[0]} (${ymEsc(R.ancien[1])}).</p>` : ''}
+        <table class="ymfin"><tr><th>${ymEsc(F.nom)}</th>${O.map(p => `<th>${ymName(p)}</th>`).join('')}</tr>${ymCols(F).map(c => lig(`Colonne ${YM_COL[c].t}`, p => ymColonne(F, S, p, c).total)).join('')}${S.J.some(x => ymJokTotal(F, x)) ? lig('Jokers', p => (ymJokTotal(F, S.J[p]) ? '−' + ymJokTotal(F, S.J[p]) : 0)) : ''}${S.R.some(x => x) ? lig('Retours en arrière', p => S.R[p]) : ''}${E.map(e => lig(e.t, p => (e.pts[p] ? '+' + e.pts[p] : 0) + (e.n ? ` <small>(${e.n[p]})</small>` : ''))).join('')}<tr class="tot">${`<td><b>Total</b></td>${O.map(p => `<td><b>${R.tot[p]}</b></td>`).join('')}`}</tr></table></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '👀 Voir les feuilles', value: 'voir', sec: true }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => { if (v === 'new') ymNewPartie(); else if (v === 'home') { saveJSON('yams_game', null); location.reload(); } else { ymRender(); ymMsg('Touche un nom pour voir sa feuille.'); } });
+}
+function ymNewPartie(seed) {
+    YM.gen++; YM.busy = true; YM.result = null; YM.fige = false;
+    const go = first => {
+        YM.gen++; if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (YM.deals = (YM.deals || 0) + 1);
+        ymNewGame(seed, first); ymSave(); ymRender();
+        if (first === 0 && YM.prem !== 'tirage') { ymTour(); return; }
+        ymMsg(`${ymTu(first) ? 'Tu commences' : ymName(first) + ' commence'}.`); const g = YM.gen; setTimeout(() => { if (g === YM.gen) ymTour(); }, ymFast() ? 0 : 1400);
+    };
+    if (YM.n < 2 || YM.prem !== 'tirage') { go(0); return; }
+    tirageAuSort({ jeu: 'yams', n: YM.n, nom: ymName, suivant: ymNext, defaut: () => YM.n - 1, paquet: () => [0, 1, 2, 3, 4, 5, 6, 7].flatMap(() => [1, 2, 3, 4, 5, 6].map(v => ({ v }))), force: c => c.v, departage: null,
+        carte: c => ({ r: c.v, s: '', nom: `un ${c.v}` }), carteHTML: c => `<div class="ymtir">${vpDeSvg(c.v)}</div>`, note: 'Chacun lance un dé : le plus fort commence.' }, d => go(ymNext(d)));
+}
+// --- Je me suis trompé : revenir juste avant le dernier geste, si les autres sont d'accord ---
+async function ymErreur() {
+    const r = YM.ret; if (!r || !YM.S || YM.S.done || (YM.busy && ymIsHuman(YM.S.turn))) return;
+    YM.gen++; YM.busy = true;                                                  // tout s'arrête pendant qu'on demande
+    const A = YM.P.map((j, p) => (j.h && p !== r.p ? p : -1)).filter(p => p >= 0), oui = new Set(), nom = ymName(r.p);
+    const html = () => `<div class="ymacc"><p>${ymTu(r.p) ? 'Tu veux' : `<b>${nom}</b> demande à`} annuler : <b>${r.quoi}</b>.</p><p>On revient juste avant, et ${ymTu(r.p) ? 'tu rejoues' : 'il faut rejouer'}.${YM.S.turn !== r.p && !ymIsHuman(YM.S.turn) ? ' Ce que les ordinateurs ont joué depuis est annulé aussi.' : ''}</p>${A.length ? `<p>Chacun des autres doit accepter, en touchant son nom :</p>${A.map(p => `<button data-ymoui="${p}" class="${oui.has(p) ? 'oui' : ''}">${oui.has(p) ? '👍' : '◻'} ${ymName(p)}${oui.has(p) ? ' est d\'accord' : ' : d\'accord ?'}</button>`).join('')}` : ''}</div>`;
+    const v = await new Promise(fin => {
+        const btn = A.length ? [{ label: '✋ Refusé', value: 0, sec: true }] : [{ label: 'Laisser comme ça', value: 0, sec: true }, { label: '↶ Revenir en arrière', value: 1 }];
+        modal(html(), btn, 2, '').then(fin); $('box2').insertAdjacentHTML('afterbegin', '<h3>↶ Je me suis trompé</h3>');
+        $('box2').onclick = e => { const b = e.target.closest('[data-ymoui]'); if (!b) return; const p = +b.dataset.ymoui; if (oui.has(p)) oui.delete(p); else oui.add(p); $('box2').querySelector('.ymacc').outerHTML = html(); if (oui.size === A.length) setTimeout(() => { if (oui.size === A.length && !$('overlay2').hidden) { $('overlay2').hidden = true; fin(1); } }, ymFast() ? 0 : 500); };
+    });
+    $('box2').onclick = null;
+    if (v) { ymReviens(); ymSave(); flashBox(`↶ ${A.length ? 'Accepté ! ' : ''}${ymTu(r.p) ? 'À toi de rejouer.' : `${nom} rejoue.`}`, 1300); } else if (A.length) flashBox('✋ Refusé : le coup reste.', 1300);
+    ymTour();
+}
+// --- L'indice, les infos ---
+function ymHint() {
+    const S = YM.S, p = S.turn; if (!ymMoi() || !S.jet) return;
+    YM.vue = p; const a = ymAi(p), J = L => L.map(i => S.D[i]).sort().join(' '); let t;
+    if (a.lance) { YM.garde = a.lance; YM.sel = null; t = a.lance.length ? `Garde <b>${J(a.lance)}</b> et relance ${5 - a.lance.length === 1 ? 'l\'autre dé' : 'les autres'}.` : 'Relance tout : rien ne vaut la peine d\'être gardé.'; }
+    else if (a.parie) { YM.sel = a.parie; t = `Parie sur <b>${ymTit(a.parie[1])}</b> dans la colonne ${YM_COL[a.parie[0]].t} : ces dés sont un bon départ.`; }
+    else if (a.joker) t = `Le tour est raté : prends un joker (${ymJokCout(YM.F, S.J[p]) ? '−' + ymJokCout(YM.F, S.J[p]) : 'il est gratuit'}).`;
+    else { YM.sel = a.inscrit; const v = ymVal(YM.F, S.T[p], ...a.inscrit, S.D); t = `${v ? `Inscris <b>${v}</b>` : 'Barre'} : <b>${ymTit(a.inscrit[1])}</b>, colonne ${YM_COL[a.inscrit[0]].t}.${v ? '' : ' C\'est la case qui te coûte le moins.'}`; }
+    ymRender(); ymInvite();
+    hintBox(`<p>${t}</p><p><small>${a.joker ? 'Le bouton 🃏 est à côté des dés.' : 'C\'est déjà choisi : touche le bouton pour jouer.'}</small></p>`);
+}
+function ymInfos() {
+    const S = YM.S, F = YM.F, p = YM.vue, C = ymCols(F), G = C.filter(c => YM_COL[c].g), E = ymEpreuves(F, S), R = ymStats().rec[ymCle(F)];
+    infoPage('Yams', [
+        { h: ymTu(p) ? 'Ta feuille' : `La feuille de ${ymName(p)}`, html: `<table class="ymfin"><tr><th></th>${C.map(c => `<th>${YM_COL[c].t}</th>`).join('')}</tr>${[['1 à 6', 'haut'], ['Bonus', 'bonus'], F.off.includes('plus') ? null : ['+ et −', 'pm'], ['Figures', 'figs'], G.length ? ['Jets économisés', 'eco'] : null, ['Total', 'total']].filter(Boolean).map(([t, k]) => `<tr><td>${t}</td>${C.map(c => `<td>${ymColonne(F, S, p, c)[k]}</td>`).join('')}</tr>`).join('')}</table>` },
+        G.length && !S.done && { h: 'Les colonnes gérables', html: G.map(c => { const V = ymVides(S, p, c).length; return `<div><b>${YM_COL[c].t}</b> : ${V ? `${ymJets(S.G[p][c])} pour ${V} ligne${V > 1 ? 's' : ''}, donc ${ymReste(S, p, c)} au plus sur la prochaine. ${S.G[p][c] - F.gj * V >= 0 ? `Avance : ${S.G[p][c] - F.gj * V}` : `Retard : ${F.gj * V - S.G[p][c]}`}.` : 'finie.'}</div>`; }).join('') },
+        F.jm && { h: 'Les jokers', html: S.J.map((x, q) => `<div>${ymName(q)} : ${x} pris${ymJokTotal(F, x) ? ` (−${ymJokTotal(F, x)})` : ''}</div>`).join('') },
+        E.length && { h: 'Les épreuves', html: E.map(e => `<div><b>${e.t}</b> : ${S.T.map((_, q) => `${ymName(q)} ${e.n ? e.n[q] : e.pts[q] ? '+30' : '−'}`).join(' ; ')}</div>`).join('') },
+        { h: 'La grille', html: `<div><b>${ymEsc(F.nom)}</b> : ${ymResume(F)}</div>${R ? `<div>Record : ${R[0]} (${ymEsc(R[1])})</div>` : ''}` }].filter(Boolean));
+}
+// --- Démarrage, menu, règles ---
+function ymStart(o) {
+    YM.active = true; YM.errs = []; $('yams').hidden = false;
+    const sv = o.resume ? loadJSON('yams_game', null) : null;
+    YM.aide = o.aide || OPT.ymAide || 'oui'; YM.prem = o.prem || OPT.ymPrem || 'ordre'; YM.fige = false;
+    if (sv && sv.S) {
+        Object.assign(YM, sv, { busy: true, sel: null, F: ymFeuille(sv.F) }); YM.garde = YM.garde || []; YM.gen++; YM.vue = YM.S.turn;
+        if (YM.S.done) { ymRender(); ymShowResult(); return; }
+        ymRender(); ymMsg('Partie reprise.'); const g = YM.gen; setTimeout(() => { if (g === YM.gen) { if (ymIsHuman(YM.S.turn)) ymTour(); else { ymMsg(`Au tour de <b>${ymName(YM.S.turn)}</b>.`); ymPense(YM.S.turn); } } }, 500);
+        return;
+    }
+    Object.assign(YM, { P: o.P, n: o.P.length, niv: +o.niv === 1 ? 1 : 2, F: ymChoisie() });
+    if (ymManque(YM.F)) YM.F = ymCopie(YM_MODELES[0]);
+    ymNewPartie();
+}
+async function ymMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Parties, records de chaque grille</small></button>
+        <button data-v="grille">🛠 Changer de grille<small>Composer, reprendre une grille enregistrée</small></button>
+        <button data-v="newp">🎲 Recommencer<small>Une nouvelle partie, mêmes joueurs</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée ; changer de joueurs</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0; menuChoice = null;
+    if (v === 'stats') { const s = ymStats(), T = ymMiennes().concat(YM_MODELES).filter((F, i, A) => A.findIndex(G => ymPareil(F, G)) === i && s.rec[ymCle(F)]); modal(`<h3>Statistiques du Yams</h3><table class="sheet"><tr><td>Parties jouées</td><td>${s.manches}</td></tr><tr><td>Gagnées contre les ordinateurs</td><td>${s.gagnees}${s.contre ? ` sur ${s.contre}` : ''}</td></tr></table><h4>Les records</h4>${T.length ? `<table class="sheet">${T.map(F => `<tr><td>${ymEsc(F.nom)}</td><td><b>${s.rec[ymCle(F)][0]}</b> (${ymEsc(s.rec[ymCle(F)][1])})</td></tr>`).join('')}</table>` : '<p>Pas encore de partie finie.</p>'}`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie ?')) ymNewPartie(); }
+    else if (v === 'grille') ymEditer(ok => { const F = ymChoisie(); if (!ok || ymPareil(F, YM.F)) return; if (confirm(`Commencer une nouvelle partie avec la grille « ${F.nom} » ? La partie en cours sera perdue.`)) { YM.F = F; ymNewPartie(); } });
+    else if (v === 'home') { ymSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function ymRulesHTML() {
+    const F = YM.F, C = ymCols(F), on = l => !F.off.includes(l), pts = x => `<b>${x} points</b>`, m = l => { const v = F.v[l], k = (YM_LIG[l].modes || []).find(z => z[0] === v); return k ? `<b>${k[1]}</b>` : pts(v); }, a = (...L) => L.some(c => C.includes(c));
+    const dit = { plus: `la somme des dés, la plus grande possible.`, moins: `la somme des dés, la plus petite possible. Il doit rester plus petit que le +, sinon ${F.pm === 'diff' ? 'la case vaut 0, et le calcul des deux aussi' : 'la case vaut 0'}.`,
+        su: `1 2 3 4 5 ou 2 3 4 5 6 : ${m('su')}.`, sc: `cinq dés différents avec un trou, comme 1 3 4 5 6 : ${m('sc')}.`, ps: `${F.sq === '4' ? 'quatre dés qui se suivent' : '1 2 3 4 5'} : ${m('ps')}.`, gs: `${F.sq === '4' ? 'cinq dés qui se suivent' : '2 3 4 5 6'} : ${m('gs')}.`,
+        dp: `deux paires différentes : ${m('dp')}. Un full compte (le 5e dé est alors un des trois pareils), pas un carré.`, br: `trois dés pareils : ${m('br')}. ${F.v.br === 'x3' ? 'Avec 4 4 4 et 2 6 : (2 + 6) × 3 = 24. ' : ''}Un carré peut servir de brelan${F.yb ? ', un yam aussi' : ', pas un yam'}.`,
+        fu: `trois dés pareils et deux autres pareils : ${m('fu')}. Un yam ${F.yf ? 'peut servir de full' : 'ne compte pas'}.`, ca: `quatre dés pareils : ${m('ca')}. Un yam peut servir de carré.`, ya: `cinq dés pareils : ${m('ya')}.`, jo: `n'importe quels dés : ${m('jo')}.` };
+    return `<h3>Règles : Yams</h3>${originHTML('yams')}<p>Ces règles sont celles de la grille <b>${ymEsc(F.nom)}</b>.</p>
+    <h4>But</h4><p>Marquer le plus de points en remplissant toutes les cases de sa feuille, une à chaque tour.</p>
+    <h4>Un tour</h4><ul><li>Lance les cinq dés. Garde ceux que tu veux et relance les autres${a('G', 'GD', 'GM') ? '' : ', deux fois au plus'}.</li><li>Inscris le résultat dans une case vide. Si tes dés ne vont nulle part, il faut quand même <b>barrer</b> une case : elle vaut 0.</li></ul>
+    <h4>Les colonnes</h4><ul>${C.map(c => `<li><b>${YM_COL[c].t}</b>, ${YM_COL[c].nom} : ${YM_COL[c].dit}.</li>`).join('')}</ul>
+    ${a('G', 'GD', 'GM') ? `<h4>Les colonnes gérables</h4><p>Une colonne gérable a <b>${F.gj * ymLigs(F).length} jets</b> pour ses ${ymLigs(F).length} lignes. Tu peux en faire 1 ici et 6 là, mais il doit toujours rester au moins un jet pour chaque ligne vide.${F.ge ? ` Quand la colonne est finie, chaque jet qui reste rapporte <b>${F.ge} point${F.ge > 1 ? 's' : ''}</b>.` : ''}</p>` : ''}
+    ${a('P') ? `<h4>Le pari (P)</h4><p>Juste après le 1er jet, tu annonces une ligne de la colonne P. Il te reste deux jets, et tu dois remplir cette case, quel que soit le résultat.${F.xp === 2 ? ' La colonne compte double.' : ''}</p>` : ''}
+    ${a('PX') ? `<h4>Le pari-X (PX)</h4><p>Il se joue <b>en plus</b> de ton coup. Juste après le 1er jet, tu paries sur une ligne qui se présente dans une colonne montante ou descendante. Au 3e jet au plus tard, tu inscris ce pari dans la colonne PX. Ton coup, lui, reste libre : tu peux l'inscrire avant ou après, n'importe où. Si une ligne est passée dans toutes ces colonnes sans avoir été pariée, elle est barrée.${F.xx === 2 ? ' La colonne compte double.' : ''}</p>` : ''}
+    <h4>Les lignes</h4><ul><li><b>1 à 6</b> : la somme des dés de ce chiffre. ${F.bv ? `À partir de <b>${F.bs}</b> dans la colonne : <b>+${F.bv}</b>.` : ''}</li>${F.ligs.filter(on).map(l => `<li><b>${ymTit(l)}</b> : ${dit[l]}</li>`).join('')}</ul>
+    ${on('plus') ? `<h4>Le + et le −</h4><p>${F.pm === 'diff' ? 'On compte <b>(le + moins le −) × le nombre d\'As</b> de la colonne. Avec un + de 27, un − de 8 et trois As : (27 − 8) × 3 = 57. Si l\'un des deux vaut 0, on ne compte rien.' : 'On additionne les deux.'}</p>` : ''}
+    ${F.jm ? `<h4>Les jokers</h4><p>Un joker annule tout ton tour, quel que soit le nombre de jets : tu le rejoues. ${F.jc ? `Le premier est gratuit, puis ils coûtent ${F.jc}, ${2 * F.jc}, ${3 * F.jc}…` : 'Ils sont gratuits.'} ${`Tu en as <b>${F.jm}</b>.`} Prends-le avant d'avoir fini ton tour.</p>` : ''}
+    ${F.e2 !== 'non' || F.e6 !== 'non' || F.ec !== 'non' ? `<h4>Les épreuves</h4><ul>${F.e2 !== 'non' ? `<li>On compte les 2 au dernier jet de chaque tour : ${F.e2 === 'pts' ? '1 point par 2' : '30 points au meilleur'}.</li>` : ''}${F.e6 !== 'non' ? `<li>On compte les tours qui finissent avec un 1, un 2, un 5 et un 6 : ${F.e6 === 'pts' ? '2 points chaque fois' : '30 points au meilleur'}.</li>` : ''}${F.ec !== 'non' ? `<li>Le premier qui finit la colonne ${YM_COL[F.ec].t} : 30 points.</li>` : ''}</ul>` : ''}
+    <h4>Sur cet écran</h4><ul><li>Touche un dé pour le garder, retouche-le pour le relâcher.</li><li>Les cases bleues sont permises${YM.aide === 'non' ? '' : ', avec ce qu\'elles rapporteraient'}. Touche une case, puis le bouton : rien ne s'écrit avant. Touche une case grise : le jeu te dit pourquoi.</li><li>Tu t'es trompé de case ou de dés ? <b>↶</b> revient juste avant ton dernier geste.${ymSeul() ? '' : ' Les autres joueurs doivent accepter, en touchant leur nom.'} Les retours sont comptés dans le résultat.</li><li>Touche un nom, en haut, pour voir sa feuille.</li><li>🛠 dans le menu ☰ ou sur l'écran de départ : composer ta grille et l'enregistrer.</li></ul>`;
+}
+// --- Les touches ---
+$('ym-board').addEventListener('click', e => {
+    if (!ymMoi()) return;
+    const S = YM.S, p = S.turn; if (YM.vue !== p) { ymMsg(`C'est la feuille de ${ymName(YM.vue)}. Touche « Revenir au jeu ».`, true); return; }
+    let td = e.target.closest('td[data-c]'); if (!td) return;
+    if (!S.jet) { ymMsg('Lance d\'abord les dés.', true); return; }
+    if (!td.classList.contains('po')) {                                        // les cases sont petites : la case permise tout près du doigt
+        let b = null, bd = 15; document.querySelectorAll('#ym-board td.po').forEach(q => { const r = q.getBoundingClientRect(), dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right), dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom), d = Math.hypot(dx, dy); if (d < bd) { bd = d; b = q; } });
+        if (b && bd < 6) td = b; else { const n = ymNon(S, p, td.dataset.c, td.dataset.l); ymMsg(`${n[0].toUpperCase() + n.slice(1)}.`, true); return; }
+    }
+    const { c, l } = td.dataset; YM.sel = YM.sel && YM.sel[0] === c && YM.sel[1] === l ? null : [c, l];
+    ymRender(); if (!YM.sel) ymInvite(); else { const x = ymVal(YM.F, S.T[p], c, l, S.D), nul = ymFig(YM.F, l, S.D) > 0 && !x; ymMsg(nul ? `Le − doit rester plus petit que le + (${S.T[p][c][l === 'plus' ? 'moins' : 'plus']}) : cette case vaudrait 0.` : `${ymTit(l)}, colonne ${YM_COL[c].t} : ${x ? `<b>${x}</b> points` : 'la case serait barrée (0)'}${c === 'PX' && !S.px ? '. 🎯 Parier : tu gardes ton coup en plus.' : c === 'P' && !S.pari ? '. 🎯 Parier : tu relances, mais tu devras remplir cette case.' : '.'}`); }
+});
+$('ym-des').addEventListener('click', e => {
+    if (e.target.closest('#ym-jok')) { if (!ymMoi() || ymPasJoker(YM.S, YM.S.turn)) return; const c = ymJokCout(YM.F, YM.S.J[YM.S.turn]); YM.vue = YM.S.turn; if (confirm(`Prendre un joker (${c ? `−${c} points` : 'gratuit'}) ? Tout ce tour est annulé, et tu le rejoues.`)) { ymFaitJoker(YM.S.turn); ymBoutons(); } return; }
+    const b = e.target.closest('.ymd'); if (!b || !ymMoi() || YM.vue !== YM.S.turn) return;
+    if (!YM.S.jet) { ymMsg('Lance d\'abord les dés.', true); return; }
+    const n = ymPasLancer(YM.S, YM.S.turn); if (n) { ymMsg(`Garder un dé ne sert plus : ${n}.`, true); return; }
+    const i = +b.dataset.d; YM.garde = YM.garde.includes(i) ? YM.garde.filter(x => x !== i) : YM.garde.concat(i); ymDes(); ymBoutons();
+});
+$('ym-joueurs').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b || !YM.S) return; YM.vue = +b.dataset.v; YM.fige = !YM.S.done && YM.vue !== YM.S.turn; ymRender(); if (ymMoi() && YM.vue !== YM.S.turn) ymMsg(`La feuille de <b>${ymName(YM.vue)}</b>.`); else if (ymMoi()) ymInvite(); });
+$('ym-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-ym]'); if (!b || b.disabled) return; const S = YM.S, q = b.dataset.ym, p = S.turn;
+    if (S.done) { if (q === 'fin') ymShowResult(); else ymNewPartie(); return; }
+    if (!ymMoi()) return;
+    if (q === 'retour') { YM.vue = p; YM.fige = false; ymRender(); ymInvite(); }
+    else if (q === 'lance') ymFaitLance(p, S.jet ? YM.garde.slice() : []);
+    else if (q === 'ecrit' && YM.sel) ymFaitInscrit(p, ...YM.sel);
+    else if (q === 'parie' && YM.sel) { ymRetiens(p, `un pari : ${ymTit(YM.sel[1])}, colonne ${YM_COL[YM.sel[0]].t}`); if (ymOk(ymParie(p, ...YM.sel), 'pari')) { YM.sel = null; ymSave(); ymRender(); ymInvite(); } }
+});
+$('ym-ibz').addEventListener('click', () => { if (YM.S) ymInfos(); });
+$('ym-err').addEventListener('click', ymErreur);
+$('ym-hint').addEventListener('click', ymHint);
+$('ym-rules').addEventListener('click', () => showHelp(ymRulesHTML()));
+$('ym-menu').addEventListener('click', ymMenu);
+window.addEventListener('resize', () => { if (YM.active) ymTaille(); });
+document.addEventListener('visibilitychange', () => { if (YM.active) ymSave(); });
+window.yams = { YM };
+// Le Yams : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'yams',
+    pays: 'États-Unis',
+    nom: 'Yams',
+    famille: 'societe',
+    sous: '1 à 6 joueurs, cinq dés',
+    desc: 'Cinq dés à lancer, relancer, garder, et une grille à remplir. Ici, tu composes la tienne : colonnes libres, montantes, gérables, pariées, lignes, valeurs… et tu l\'enregistres sous un nom.',
+    origine: `Le jeu de dés Yam ou Yam's est le cousin français du Yahtzee, vendu aux États-Unis depuis 1956 ; d'autres jeux de figures aux dés, comme le Poker d'as, sont plus anciens. Cette version reprend le <b>Yams d'Ange Teyssier</b> (2010), avec ses colonnes gérables, ses paris et ses jokers. Les règles avancées sont de <b>Jean-Luc Chevalier</b> et <b>Frédéric Aurin</b>.`,
+    actif: () => YM.active,
+    enregistrer: () => ymSave(),
+    partie: () => { const s = loadJSON('yams_game', null); return s && s.S && !s.S.done ? s : null; },
+    reprise: s => `Reprendre le Yams · tour ${s.S.tour} · ${ymEsc(s.F.nom)}`,
+    enregistree: s => `Yams enregistré, au tour <b>${s.S.tour}</b>, grille <b>${ymEsc(s.F.nom)}</b>.`,
+    reprendre: () => ymStart({ resume: true }),
+    reglages: [{ html: () => ymJoueursHTML() }, { html: () => ymDepartHTML() }, {
+        lignes: [
+            { titre: 'Qui commence', cle: 'ymPrem', choix: [['ordre', 'Le premier de la liste'], ['tirage', 'On tire aux dés']], defaut: 'ordre' },
+            { titre: 'Les ordinateurs', cle: 'ymNiv', choix: [[1, 'Débutants'], [2, 'Calculent']], defaut: 2 },
+            { titre: 'Ce que rapportent mes dés', cle: 'ymAide', choix: [['oui', 'L\'écrire dans les cases'], ['non', 'À moi de compter']], defaut: 'oui' },
+            VITESSE,
+        ],
+        texte: () => { const s = ymStats(); return s.manches ? `<b>Tes résultats</b> : ${s.manches} partie${s.manches > 1 ? 's' : ''} jouée${s.manches > 1 ? 's' : ''}${s.contre ? `, ${s.gagnees} gagnée${s.gagnees > 1 ? 's' : ''} sur ${s.contre} contre les ordinateurs` : ''}.` : 'Chaque grille a son record.'; },
+    }],
+    lancer: o => ymStart({ P: ymJoueurs(), niv: o.ymNiv, prem: o.ymPrem, aide: o.ymAide }),
+    regles: () => avecTemp(YM, { F: ymChoisie() }, ymRulesHTML),
+    test: T => { if (T.grille !== undefined) saveJSON('yams_grille', typeof T.grille === 'string' ? YM_MODELES.find(m => m.nom === T.grille) : ymFeuille(T.grille)); ymStart({ P: T.P || Array.from({ length: T.n || 2 }, (_, p) => ({ h: !p, nom: '' })), niv: T.niv, prem: T.prem, aide: T.aide }); },
 });
 // =====================================================================
 // SCOPA : 40 cartes (italiennes ou françaises), toi contre l'ordinateur
