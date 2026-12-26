@@ -2955,6 +2955,23 @@
     }
     #ym-aut { font-size: 9.500px; line-height: 1.200; opacity: .85; font-weight: 500; white-space: nowrap; margin-left: 4px; min-width: 0; overflow: hidden; } #ym-aut i { font-style: normal; } @media (min-width: 600px) { #ym-aut { font-size: 12px; } #ym-aut br { display: none; } } @media (max-width: 345px) { #ym-aut { font-size: 8.500px; margin-left: 0; } }
     .ymtq, .ymtm { text-align: center; } .ymtm { min-height: 40px; margin: 8px 0 0; } .ymtl { display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 9px; margin: 5px 0; border-radius: 10px; background: #f3efe2; font-size: 16px; font-weight: 600; } .ymtl span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ymtr { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; } .ymtl.pris { background: #dff0e0; } .ymtl.pris .ymtr { background: #ffb300; color: #222; } .ymtl.non { opacity: .45; } .ymtd { width: 36px; height: 36px; } .ymtd svg { width: 100%; height: 100%; display: block; } .ymtd.roule svg { animation: ymroule .3s linear infinite; }
+    /* ===================== LE POKER D'AS ===================== */
+    #pokerdas { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: radial-gradient(circle at 50% 60%, #0f7a3c, #0a5529); max-width: 720px; margin: 0 auto; } #pokerdas[hidden] { display: none; } #pokerdas .top-btn:disabled { opacity: .35; }
+    #pz-info { font-size: 11.500px; line-height: 1.200; opacity: .9; margin-left: 4px; min-width: 0; overflow: hidden; }
+    #pz-board { flex: 1 1 0; min-height: 0; overflow: auto; padding: 6px 8px; display: flex; flex-direction: column; justify-content: flex-start; gap: 5px; }
+    .pzl { flex: 0 1 58px; min-height: 48px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; background: rgba(0,0,0,.26); border: 2px solid transparent; border-radius: 11px; padding: 1px 9px; color: #fff; }
+    .pzl.turn { border-color: #ffd54f; background: rgba(0,0,0,.42); } .pzl.win { background: #ffd54f; color: #222; } .pzl.perd { background: #8e2b22; } .pzl.out { opacity: .4; }
+    .pzn { display: flex; align-items: baseline; gap: 7px; font-size: 15px; line-height: 18px; font-weight: 700; white-space: nowrap; min-width: 0; } .pzn span { overflow: hidden; text-overflow: ellipsis; } .pzn b { font-size: 13px; font-weight: 700; flex-shrink: 0; } .pzh { font-size: 12.500px; line-height: 1.080; max-height: 28px; overflow: hidden; opacity: .95; }
+    .pzp { display: flex; gap: 3px; } .pzp svg, .pzp i { width: 28px; height: 28px; display: block; } .pzp i { border: 1.500px dashed rgba(255,255,255,.25); border-radius: 7px; box-sizing: border-box; }
+    #pz-main { flex-shrink: 0; height: 26px; line-height: 26px; text-align: center; font-size: 17px; font-weight: 800; color: #ffe082; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
+    #pz-des { flex-shrink: 0; height: 84px; display: flex; justify-content: center; align-items: center; gap: 9px; padding-bottom: 8px; box-sizing: border-box; } .pzd { position: relative; width: 58px; height: 58px; padding: 0; border: 0; border-radius: 13px; background: none; cursor: pointer; } .pzd svg { width: 100%; height: 100%; display: block; } .pzd.vide { opacity: .28; } .pzd.gar { box-shadow: 0 0 0 4px #ffb300; } .pzd.gar::after { content: 'gardé'; position: absolute; left: 50%; bottom: -11px; transform: translateX(-50%); background: #ffd54f; color: #222; font-size: 10.500px; font-weight: 800; border-radius: 5px; padding: 0 6px; line-height: 14px; } .pzd.roule svg { animation: ymroule .3s linear infinite; }
+    #pz-msg { flex-shrink: 0; height: 38px; overflow-y: auto; font-size: 13.500px; line-height: 1.300; padding: 1px 10px 0; text-align: center; box-sizing: border-box; } #pz-msg.err { color: #ffe082; }
+    #pz-acts { flex-shrink: 0; height: 58px; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 2px 6px calc(6px + env(safe-area-inset-bottom)); } #pz-acts .act { min-height: 46px; padding: 4px 14px; font-size: 15.500px; line-height: 1.150; white-space: nowrap; } #pz-acts .act.go { background: #ff8f00; color: #fff; } #pz-acts .act small { display: block; font-size: 11px; font-weight: 500; opacity: .92; }
+    @media (max-width: 345px) { #pz-board { gap: 3px; padding: 4px 6px; } .pzl { min-height: 46px; } .pzh { font-size: 11.500px; } .pzd { width: 50px; height: 50px; } .pzp svg, .pzp i { width: 24px; height: 24px; } #pz-info { font-size: 10px; } #pz-main { font-size: 14px; } }
+    .pzordre { width: 100%; border-collapse: collapse; } .pzordre td { padding: 4px 5px; border-bottom: 1px solid #e6e3d8; font-size: 13.500px; } .pzordre svg { width: 23px; height: 23px; margin-right: 2px; vertical-align: middle; } .pzordre td:last-child { white-space: nowrap; text-align: right; }
+    @media (orientation: landscape) and (max-height: 520px) {
+        #pokerdas { display: grid; max-width: 900px; grid-template-columns: minmax(0, 1fr) 370px; grid-template-rows: auto 1fr auto auto auto 1fr; } #pokerdas[hidden] { display: none; } #pokerdas > header { grid-column: 1 / 3; } #pz-board { grid-column: 1; grid-row: 2 / 7; } #pz-main { grid-column: 2; grid-row: 3; } #pz-des { grid-column: 2; grid-row: 4; } #pz-msg { grid-column: 2; grid-row: 5; } #pz-acts { grid-column: 2; grid-row: 6; align-self: start; }
+    }
     /* ===================== SCOPA ===================== */
     #scopa { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 64px; --ch: 93px; }
     @media (min-width: 700px) and (min-height: 600px) { #scopa { --cw: 84px; --ch: 122px; } }
@@ -4062,6 +4079,23 @@
     <div id="ym-des"></div>
     <div id="ym-acts"></div>
 </div>
+<div id="pokerdas" hidden>
+    <header>
+        <button class="top-btn" id="pz-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Poker d'as</span>
+        <span id="pz-info"></span>
+        <span style="flex:1"></span>
+        <span id="pz-ibz"></span>
+        <button class="top-btn" id="pz-err" title="Je me suis trompé : revenir en arrière">↶</button>
+        <button class="top-btn" id="pz-hint" title="Indice">💡</button>
+        <button class="top-btn" id="pz-rules" title="Règles">?</button>
+    </header>
+    <div id="pz-board"></div>
+    <div id="pz-main"></div>
+    <div id="pz-des"></div>
+    <div id="pz-msg"></div>
+    <div id="pz-acts"></div>
+</div>
 <div id="scopa" hidden>
     <header>
         <button class="top-btn" id="scopa-menu" title="Menu : feuille de marque, statistiques, cartes, écran de départ">☰</button>
@@ -4183,7 +4217,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.46';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.47';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -41550,7 +41584,9 @@ const ymTrouve = nom => ymMiennes().concat(YM_MODELES).find(x => ymEsc(x.nom) ==
 // sur l'écran de départ
 const ymDepartHTML = () => { const F = ymChoisie(), e = ymEtatNom(F), r = ymStats().rec[ymCle(F)]; return `<div class="opt-block" id="ym-depart"><div class="seg-title">La grille</div>${ymPuces(F)}<div class="vals"><b>${ymEsc(F.nom)}</b>${e === 'changee' || e === 'neuve' ? ' (pas enregistrée)' : ''} : ${ymResume(F)}${F.nom === YM_JLF ? `<br>La forme avancée du Yams, créée par <b>${YM_AUTEURS}</b>.` : ''}${F.nom === YM_AM ? '<br>Chaque yam de plus : +100, et il peut servir de full ou de suite.' : ''}${r !== undefined ? `<br><b>Record avec cette grille : ${r[0]}</b> (${ymEsc(r[1])})` : ''}</div><div class="seg" style="margin-top:8px"><button data-yme="ouvrir">🛠 Composer ou changer ma grille</button></div></div>`; };
 // les joueurs, sur l'écran de départ : prénom, personne ou ordinateur, ordre (en glissant ☰)
-const ymJoueursHTML = () => { const P = ymJoueurs(); return `<div class="opt-block" id="ym-gens"><div class="seg-title">Les joueurs</div><div class="ymgens" data-ymz="gens">${P.map((j, p) => `<div data-ymd="${p}"><em class="ymh">☰</em><button data-ymj="type" data-p="${p}" title="${j.h ? 'Une personne' : 'Ordinateur'} : touche pour changer">${j.h ? '🧑' : '🤖'}</button><input data-ymnom="${p}" maxlength="12" value="${ymEsc(j.nom)}" placeholder="${ymEsc(ymNomDe(P.map(x => (x === j ? { ...x, nom: '' } : x)), p))}" aria-label="Prénom"><button data-ymj="moins" data-p="${p}"${P.length < 2 || (j.h && P.filter(x => x.h).length < 2) ? ' disabled' : ''} title="Enlever">✕</button></div>`).join('')}</div><div class="seg" style="margin-top:6px"><button data-ymj="plush"${P.length >= YM_MAXJ ? ' disabled' : ''}>＋ 🧑 un joueur</button><button data-ymj="plusr"${P.length >= YM_MAXJ ? ' disabled' : ''}>＋ 🤖 un ordinateur</button></div><div class="vals">${P.filter(x => x.h).length > 1 ? 'Chacun remplit sa feuille : on se passe le téléphone.' : P.length < 2 ? 'Seul, tu joues pour battre ton record.' : 'À plusieurs sur le même téléphone ? Ajoute des joueurs. 🧑 / 🤖 : touche pour changer.'}</div></div>`; };
+// min : le nombre de joueurs qu'il faut au moins (2 au Poker d'as) ; la même liste sert aux deux jeux
+let ymGensMin = 1;
+const ymJoueursHTML = min => { if (min) ymGensMin = min; const P = ymJoueurs(); return `<div class="opt-block" id="ym-gens"><div class="seg-title">Les joueurs</div><div class="ymgens" data-ymz="gens">${P.map((j, p) => `<div data-ymd="${p}"><em class="ymh">☰</em><button data-ymj="type" data-p="${p}" title="${j.h ? 'Une personne' : 'Ordinateur'} : touche pour changer">${j.h ? '🧑' : '🤖'}</button><input data-ymnom="${p}" maxlength="12" value="${ymEsc(j.nom)}" placeholder="${ymEsc(ymNomDe(P.map(x => (x === j ? { ...x, nom: '' } : x)), p))}" aria-label="Prénom"><button data-ymj="moins" data-p="${p}"${P.length <= ymGensMin || (j.h && P.filter(x => x.h).length < 2) ? ' disabled' : ''} title="Enlever">✕</button></div>`).join('')}</div><div class="seg" style="margin-top:6px"><button data-ymj="plush"${P.length >= YM_MAXJ ? ' disabled' : ''}>＋ 🧑 un joueur</button><button data-ymj="plusr"${P.length >= YM_MAXJ ? ' disabled' : ''}>＋ 🤖 un ordinateur</button></div><div class="vals">${P.filter(x => x.h).length > 1 ? (ymGensMin > 1 ? 'On se passe le téléphone, chacun son tour.' : 'Chacun remplit sa feuille : on se passe le téléphone.') : P.length < 2 ? (ymGensMin > 1 ? 'Il faut être au moins deux : un ordinateur jouera avec toi.' : 'Seul, tu joues pour battre ton record.') : 'À plusieurs sur le même téléphone ? Ajoute des joueurs. 🧑 / 🤖 : touche pour changer.'}</div></div>`; };
 const ymGensMaj = P => { if (P) saveJSON('yams_joueurs', P); const d = $('ym-gens'); if (d) d.outerHTML = ymJoueursHTML(); };
 document.addEventListener('input', e => { const i = e.target; if (!i.dataset || i.dataset.ymnom === undefined) return; const P = ymJoueurs(); P[+i.dataset.ymnom].nom = cleanName(i.value); saveJSON('yams_joueurs', P); });
 document.addEventListener('click', e => {
@@ -41828,16 +41864,21 @@ async function ymNewPartie(seed) {
 async function ymErreur() {
     const r = YM.ret; if (!r || !YM.S || YM.S.done || (YM.busy && ymIsHuman(YM.S.turn))) return;
     YM.gen++; YM.busy = true;                                                  // tout s'arrête pendant qu'on demande
-    const A = YM.P.map((j, p) => (j.h && p !== r.p ? p : -1)).filter(p => p >= 0), oui = new Set(), nom = ymName(r.p);
-    const html = () => `<div class="ymacc"><p>${ymTu(r.p) ? 'Tu veux' : `<b>${nom}</b> demande à`} annuler : <b>${r.quoi}</b>.</p><p>On revient juste avant, et ${ymTu(r.p) ? 'tu rejoues' : 'il faut rejouer'}.${YM.S.turn !== r.p && !ymIsHuman(YM.S.turn) ? ' Ce que les ordinateurs ont joué depuis est annulé aussi.' : ''}</p>${A.length ? `<p>Chacun des autres doit accepter, en touchant son nom :</p>${A.map(p => `<button data-ymoui="${p}" class="${oui.has(p) ? 'oui' : ''}">${oui.has(p) ? '👍' : '◻'} ${ymName(p)}${oui.has(p) ? ' est d\'accord' : ' : d\'accord ?'}</button>`).join('')}` : ''}</div>`;
+    if (await ymAccord(r, YM.P, ymName, YM.S.turn !== r.p && !ymIsHuman(YM.S.turn), ymFast())) { ymReviens(); ymSave(); }
+    ymTour();
+}
+// demander aux autres personnes si l'on peut revenir en arrière (r : { p, quoi }) ; sert aussi au Poker d'as
+async function ymAccord(r, P, nomDe, ordis, vite) {
+    const A = P.map((j, p) => (j.h && p !== r.p ? p : -1)).filter(p => p >= 0), oui = new Set(), nom = nomDe(r.p), tu = !A.length;
+    const html = () => `<div class="ymacc"><p>${tu ? 'Tu veux' : `<b>${nom}</b> demande à`} annuler : <b>${r.quoi}</b>.</p><p>On revient juste avant, et ${tu ? 'tu rejoues' : 'il faut rejouer'}.${ordis ? ' Ce que les ordinateurs ont joué depuis est annulé aussi.' : ''}</p>${A.length ? `<p>Chacun des autres doit accepter, en touchant son nom :</p>${A.map(p => `<button data-ymoui="${p}" class="${oui.has(p) ? 'oui' : ''}">${oui.has(p) ? '👍' : '◻'} ${nomDe(p)}${oui.has(p) ? ' est d\'accord' : ' : d\'accord ?'}</button>`).join('')}` : ''}</div>`;
     const v = await new Promise(fin => {
         const btn = A.length ? [{ label: '✋ Refusé', value: 0, sec: true }] : [{ label: 'Laisser comme ça', value: 0, sec: true }, { label: '↶ Revenir en arrière', value: 1 }];
         modal(html(), btn, 2, '').then(fin); $('box2').insertAdjacentHTML('afterbegin', '<h3>↶ Je me suis trompé</h3>');
-        $('box2').onclick = e => { const b = e.target.closest('[data-ymoui]'); if (!b) return; const p = +b.dataset.ymoui; if (oui.has(p)) oui.delete(p); else oui.add(p); $('box2').querySelector('.ymacc').outerHTML = html(); if (oui.size === A.length) setTimeout(() => { if (oui.size === A.length && !$('overlay2').hidden) { $('overlay2').hidden = true; fin(1); } }, ymFast() ? 0 : 500); };
+        $('box2').onclick = e => { const b = e.target.closest('[data-ymoui]'); if (!b) return; const p = +b.dataset.ymoui; if (oui.has(p)) oui.delete(p); else oui.add(p); $('box2').querySelector('.ymacc').outerHTML = html(); if (oui.size === A.length) setTimeout(() => { if (oui.size === A.length && !$('overlay2').hidden) { $('overlay2').hidden = true; fin(1); } }, vite ? 0 : 500); };
     });
     $('box2').onclick = null;
-    if (v) { ymReviens(); ymSave(); flashBox(`↶ ${A.length ? 'Accepté ! ' : ''}${ymTu(r.p) ? 'À toi de rejouer.' : `${nom} rejoue.`}`, 1300); } else if (A.length) flashBox('✋ Refusé : le coup reste.', 1300);
-    ymTour();
+    if (v) flashBox(`↶ ${A.length ? 'Accepté ! ' : ''}${tu ? 'À toi de rejouer.' : `${nom} rejoue.`}`, 1300); else if (A.length) flashBox('✋ Refusé : le coup reste.', 1300);
+    return v;
 }
 // --- L'indice, les infos ---
 function ymHint() {
@@ -41963,7 +42004,7 @@ declareJeu({
     reprise: s => `Reprendre le Yams · tour ${s.S.tour} · ${ymEsc(s.F.nom)}`,
     enregistree: s => `Yams enregistré, au tour <b>${s.S.tour}</b>, grille <b>${ymEsc(s.F.nom)}</b>.`,
     reprendre: () => ymStart({ resume: true }),
-    reglages: [{ html: () => ymJoueursHTML() }, { html: () => ymDepartHTML() }, {
+    reglages: [{ html: () => ymJoueursHTML(1) }, { html: () => ymDepartHTML() }, {
         lignes: [
             { titre: 'L\'ordre des joueurs', cle: 'ymOrdre', choix: [['tirage', 'On le tire aux dés'], ['liste', 'Celui de la liste']], defaut: 'tirage' },
             { titre: 'Les ordinateurs', cle: 'ymNiv', choix: [[1, 'Débutants'], [2, 'Calculent']], defaut: 2 },
@@ -41975,6 +42016,422 @@ declareJeu({
     lancer: o => ymStart({ P: ymJoueurs(), niv: o.ymNiv, prem: o.ymOrdre, aide: o.ymAide }),
     regles: () => avecTemp(YM, { F: ymChoisie() }, ymRulesHTML),
     test: T => { if (T.grille !== undefined) saveJSON('yams_grille', typeof T.grille === 'string' ? YM_MODELES.find(m => m.nom === T.grille) : ymFeuille(T.grille)); ymStart({ P: T.P || Array.from({ length: T.n || 2 }, (_, p) => ({ h: !p, nom: '' })), niv: T.niv, prem: T.prem, aide: T.aide }); },
+});
+// =====================================================================
+// LE POKER D'AS : cinq dés à figures (9, 10, Valet, Dame, Roi, As), et la plus forte main gagne la manche.
+// Un dé vaut 1 (le 9) à 6 (l'As). Les habitudes qui changent d'une table à l'autre sont des réglages (PZ.O).
+// =====================================================================
+const PZ = { active: false, S: null, P: [{ h: true, nom: '' }, { h: false, nom: '' }], n: 2, niv: 2, O: null, busy: false, gen: 0, garde: [], errs: [], result: null, ret: null };
+const PZ_REG = {
+    mode: ['manches', 'vies', 'jetons'], nb: [5, 3, 10], jets: [3, 2], fixe: ['non', 'oui'], as: ['non', 'oui'],
+    suite: ['full', 'dessus', 'brelan', 'non'], ps: ['non', 'oui'], reste: ['oui', 'non'], prem: ['perdant', 'gagnant', 'suivant'],
+};
+const pzOpts = (o = {}) => Object.fromEntries(Object.keys(PZ_REG).map(k => [k, PZ_REG[k].includes(o[k]) ? o[k] : PZ_REG[k][0]]));
+const PZ_FIG = ['', '9', '10', 'V', 'D', 'R', 'A'], PZ_NOM = ['', '9', '10', 'Valets', 'Dames', 'Rois', 'As'], PZ_UN = ['', '9', '10', 'Valet', 'Dame', 'Roi', 'As'];
+// l'ordre des mains, de la plus faible à la plus forte, selon les réglages
+function pzOrdre(O) {
+    const L = ['rien', 'paire', 'deux', 'brelan', 'full', 'carre', 'poker'], met = (x, avant) => L.splice(L.indexOf(avant), 0, x);
+    if (O.suite === 'full') met('suite', 'full'); else if (O.suite === 'dessus') met('suite', 'carre'); else if (O.suite === 'brelan') met('suite', 'brelan');
+    if (O.ps === 'oui') met('ps', O.suite === 'brelan' ? 'suite' : 'brelan');
+    return L;
+}
+
+// ================= La valeur d'une main =================
+// Rend { t, a, b, pur, cle } : t la combinaison, a et b ses figures, pur = 1 sans as joker ; cle : un nombre, le plus grand gagne
+function pzLit(O, D, bases) {
+    const L = pzOrdre(O), n = [0, 0, 0, 0, 0, 0, 0]; D.forEach(d => n[d]++);
+    const F = [6, 5, 4, 3, 2, 1], de = k => F.filter(x => n[x] === k), C = [], met = (t, a, b, R) => { if (L.includes(t)) C.push([t, a, b, R]); };
+    const p5 = de(5), p4 = de(4), p3 = de(3), p2 = de(2), sauf = (...X) => F.flatMap(x => (X.includes(x) ? [] : Array(n[x]).fill(x)));
+    if (p5.length) met('poker', p5[0], 0, []);
+    if (p4.length) met('carre', p4[0], 0, sauf(p4[0]));
+    if (p3.length && p2.length) met('full', p3[0], p2[0], []);
+    if (p3.length) met('brelan', p3[0], 0, sauf(p3[0]));
+    if (p2.length === 2) met('deux', p2[0], p2[1], sauf(...p2));
+    if (p2.length) met('paire', p2[0], 0, sauf(p2[0]));
+    for (const h of [6, 5]) if ([0, 1, 2, 3, 4].every(i => n[h - i])) met('suite', h, 0, []);
+    for (const h of [6, 5, 4]) if ([0, 1, 2, 3].every(i => n[h - i])) { const r = D.slice(); for (let i = 0; i < 4; i++) r.splice(r.indexOf(h - i), 1); met('ps', h, 0, r); break; }
+    met('rien', 0, 0, sauf());
+    const pur = bases ? 0 : 1, note = ([t, a, b, R]) => [L.indexOf(t), a, b, pur, ...[0, 1, 2, 3, 4].map(i => (O.reste === 'oui' ? R[i] || 0 : 0))].reduce((s, x) => s * 9 + x, 0);
+    let m = null; for (const c of C) { const k = note(c); if (!m || k > m.cle) m = { t: c[0], a: c[1], b: c[2], pur, cle: k }; }
+    return m;
+}
+let pzVu = {};                                                                 // les mains déjà lues, pour ces réglages
+function pzMain(O, D) {
+    const c = O.as + O.suite + O.ps + O.reste + D.slice().sort().join(''); if (pzVu[c]) return pzVu[c];
+    let m = pzLit(O, D, 0);
+    if (O.as === 'oui') {                                                      // l'as remplace la figure qu'on veut
+        const A = D.filter(d => d === 6).length, R = D.filter(d => d !== 6), va = (E, k) => { if (E.length === 5) { if (k) { const x = pzLit(O, E, k); if (x.cle > m.cle) m = x; } return; } va(E.concat(6), k); for (let f = 1; f <= 5; f++) va(E.concat(f), k + 1); };
+        if (A) va(R, 0);
+    }
+    return (pzVu[c] = m);
+}
+const pzDe = a => (a === 6 ? 'd\'As' : 'de ' + PZ_NOM[a]), pzA = a => (a === 6 ? 'à l\'As' : a === 4 ? 'à la Dame' : 'au ' + PZ_UN[a]);
+const pzNomMain = m => ({ poker: `Poker ${pzDe(m.a)}`, carre: `Carré ${pzDe(m.a)}`, full: `Full aux ${PZ_NOM[m.a]} par les ${PZ_NOM[m.b]}`, suite: `Suite ${pzA(m.a)}`, ps: `Petite suite ${pzA(m.a)}`, brelan: `Brelan ${pzDe(m.a)}`, deux: `Deux paires, ${PZ_NOM[m.a]} et ${PZ_NOM[m.b]}`, paire: `Paire ${pzDe(m.a)}`, rien: 'Rien' })[m.t] + (m.pur ? '' : ' (avec as joker)');
+
+// ================= Les coups (vérifiés) =================
+const pzName = p => ymNomDe(PZ.P, p);
+const pzIsHuman = p => PZ.P[p].h && !(TEST && TEST.pzBots);
+const pzSeul = () => PZ.P.filter(j => j.h).length === 1;
+let pzRnd = Math.random;
+const pzVivants = S => S.pts.map((x, p) => p).filter(p => PZ.O.mode === 'manches' || S.pts[p] > 0);
+const pzApres = (S, p) => { const V = pzVivants(S); for (let k = 1; k <= PZ.n; k++) if (V.includes((p + k) % PZ.n)) return (p + k) % PZ.n; return p; };
+function pzNewGame(seed) {
+    pzRnd = seed !== undefined ? solRng(seed) : Math.random; const n = PZ.n, O = PZ.O;
+    PZ.S = { manche: 0, pts: Array(n).fill(O.mode === 'manches' ? 0 : O.nb), pot: 0, R: Array(n).fill(0), pok: Array(n).fill(0), done: false, winner: -1, first: 0 };
+    PZ.garde = []; PZ.ret = null; PZ.result = null; pzManche(PZ.S, 0);
+}
+function pzManche(S, first) {
+    const V = pzVivants(S); S.manche++; S.first = first; S.phase = 'jeu'; S.sec = 0; S.H = Array(PZ.n).fill(null); S.X = Array(PZ.n).fill(null); S.fin = null;
+    S.file = Array.from({ length: PZ.n }, (_, k) => (first + k) % PZ.n).filter(p => V.includes(p));
+    if (PZ.O.mode === 'jetons') { S.file.forEach(p => { S.pts[p]--; }); S.pot = S.file.length; }
+    S.mise = S.file.slice(); S.lim = PZ.O.jets; pzATour(S, S.file[0]);
+}
+function pzATour(S, p) { S.turn = p; S.D = [0, 0, 0, 0, 0]; S.jet = 0; }
+const pzPasLancer = (S, p) => (S.phase !== 'jeu' || S.turn !== p ? 'ce n\'est pas ton tour' : S.jet >= S.lim ? 'plus de lancer' : '');
+function pzLance(p, garde = [], force) {
+    const S = PZ.S; if (!S || pzPasLancer(S, p)) return { ok: false };
+    if (!S.jet) garde = []; if (garde.length >= 5) return { ok: false };
+    S.D = S.D.map((d, i) => (garde.includes(i) ? d : force ? force[i] : 1 + Math.floor(pzRnd() * 6))); S.jet++;
+    return { ok: true, D: S.D.slice(), jet: S.jet };
+}
+// garder sa main : le tour est fini
+function pzGarde(p) {
+    const S = PZ.S; if (!S || S.phase !== 'jeu' || S.turn !== p || !S.jet) return { ok: false };
+    const m = pzMain(PZ.O, S.D), h = { D: S.D.slice(), jet: S.jet, m }; if (S.sec) S.X[p] = h; else { S.H[p] = h; if (m.t === 'poker') S.pok[p]++; }
+    if (PZ.O.fixe === 'oui' && !S.sec && p === S.file[0]) S.lim = S.jet;       // le premier fixe le nombre de lancers
+    const r = { ok: true, p, m, jet: S.jet }, k = S.file.indexOf(p) + 1;
+    if (k < S.file.length) pzATour(S, S.file[k]); else pzFinTour(S, r);
+    return r;
+}
+function pzFinTour(S, r) {
+    const vies = PZ.O.mode === 'vies', M = S.sec ? S.X : S.H, C = S.file.map(p => M[p].m.cle), but = vies ? Math.min(...C) : Math.max(...C), E = S.file.filter(p => M[p].m.cle === but);
+    r.finTour = true;
+    if (E.length > 1) { S.sec++; S.lim = 1; S.file = E; r.sec = E; pzATour(S, E[0]); return; }      // égalité : un coup sec entre ex æquo
+    const q = E[0], faible = Math.min(...S.mise.map(p => S.H[p].m.cle));
+    S.phase = 'fin'; S.turn = -1; S.fin = { q, vies }; S.perdant = vies ? q : S.mise.find(p => S.H[p].m.cle === faible); S.gagnant = vies ? S.mise.reduce((a, p) => (S.H[p].m.cle > S.H[a].m.cle ? p : a), S.mise[0]) : q;
+    if (vies) S.pts[q]--; else if (PZ.O.mode === 'jetons') { S.pts[q] += S.pot; S.pot = 0; } else S.pts[q]++;
+    r.fin = S.fin; const V = pzVivants(S);
+    // aux jetons, on s'arrête dès qu'un joueur n'en a plus : le plus riche gagne (ils peuvent être plusieurs)
+    if (PZ.O.mode === 'manches' ? S.pts[q] >= PZ.O.nb : PZ.O.mode === 'vies' ? V.length < 2 : V.length < PZ.n) {
+        const m = Math.max(...S.pts); S.w = PZ.O.mode === 'manches' ? [q] : S.pts.map((x, p) => (x === m ? p : -1)).filter(p => p >= 0);
+        S.done = true; S.winner = S.w.length === 1 ? S.w[0] : -1; pzFinPartie(S);
+    }
+}
+function pzSuivante() {
+    const S = PZ.S; if (!S || S.phase !== 'fin' || S.done) return { ok: false };
+    const V = pzVivants(S), d = PZ.O.prem === 'perdant' ? S.perdant : PZ.O.prem === 'gagnant' ? S.gagnant : pzApres(S, S.first);
+    PZ.ret = null; PZ.garde = []; pzManche(S, V.includes(d) ? d : pzApres(S, d)); return { ok: true };
+}
+function pzFinPartie(S) {
+    PZ.result = { w: S.w, pts: S.pts.slice(), manches: S.manche };
+    if (!(TEST && TEST.pzBots)) pzStat(st => { st.manches++; const H = PZ.P.map((j, p) => (j.h ? p : -1)).filter(p => p >= 0); H.forEach(p => { st.pokers += S.pok[p]; }); if (H.length === 1) { st.contre++; if (S.winner === H[0]) st.gagnees++; } });
+}
+// --- Je me suis trompé ---
+function pzRetiens(p, quoi) { PZ.ret = { p, quoi, S: JSON.parse(JSON.stringify(PZ.S)), garde: PZ.garde.slice() }; }
+function pzReviens() { const r = PZ.ret; if (!r || PZ.S.done) return { ok: false }; const R = PZ.S.R.slice(); R[r.p]++; PZ.S = r.S; PZ.S.R = R; PZ.garde = r.garde; PZ.ret = null; return { ok: true }; }
+// --- Enregistrement ---
+function pzStats() { return Object.assign({ manches: 0, contre: 0, gagnees: 0, pokers: 0 }, loadJSON('pokerdas_stats', {})); }
+function pzStat(fn) { const s = pzStats(); fn(s); if (!(TEST && !TEST.pzSave)) saveJSON('pokerdas_stats', s); }
+const PZ_SAVE = ['S', 'P', 'liste', 'n', 'niv', 'O', 'garde', 'result', 'ret'];
+function pzSave() { if ((TEST && !TEST.pzSave) || !PZ.S) return; const o = {}; for (const k of PZ_SAVE) o[k] = PZ[k]; saveJSON('pokerdas_game', o); }
+
+// ================= L'ordinateur =================
+// Il ne triche pas : il connaît les mains déjà jouées sur la table, et calcule ses chances avec chaque façon de relancer.
+let pzDist = {};
+// ce que donne une main visée au plus fort, en t lancers : la chance de faire au plus chaque main (table : clé → part)
+function pzChances(O, t) {
+    const c = O.as + O.suite + O.ps + O.reste + t; if (pzDist[c]) return pzDist[c];
+    const { K, T5, plus, ordre } = ymTables(), cle = T5.map(i => pzMain(O, K[i]).cle);
+    let U = new Float64Array(K.length), P = null;
+    for (let tour = 0; tour < 3; tour++) {                                     // on vise la main la mieux placée, puis on recommence avec ce classement
+        const pr = new Float64Array(K.length); let W = null;
+        if (tour) { const J = []; let B = U; for (let j = 1; j < t; j++) { const m = ymMieux(B); J.unshift(m.W); B = m.B; } W = J; }
+        let G = new Float64Array(K.length); G[0] = 1;                          // les dés gardés, avec leurs chances
+        for (let j = 0; j < (tour ? t : 1); j++) {
+            for (let l = 0; l < 5; l++) for (let i = 0; i < K.length; i++) if (K[i].length === l && G[i]) { for (const q of plus[i]) G[q] += G[i] / 6; G[i] = 0; }
+            if (W && j < W.length) { const N = new Float64Array(K.length); for (const i of T5) N[W[j][i]] += G[i]; G = N; }
+        }
+        for (const i of T5) pr[i] = G[i];
+        P = new Map(); T5.forEach((i, x) => P.set(cle[x], (P.get(cle[x]) || 0) + pr[i]));
+        T5.forEach((i, x) => { let s = 0; for (const [k, v] of P) s += k < cle[x] ? v : k === cle[x] ? v / 2 : 0; U[i] = s; });
+    }
+    return (pzDist[c] = P);
+}
+// ce que vaut chaque main si je la garde au jet j
+function pzVautMain(S, p, j) {
+    const O = PZ.O, { K, T5 } = ymTables(), V = new Float64Array(K.length), M = S.sec ? S.X : S.H, faits = S.file.filter(q => M[q]).map(q => M[q].m.cle), reste = S.file.length - faits.length - 1;
+    const lim = S.sec ? 1 : O.fixe === 'oui' && p === S.file[0] ? j : S.lim, P = reste ? pzChances(O, lim) : null, vies = O.mode === 'vies', but = faits.length ? (vies ? Math.min(...faits) : Math.max(...faits)) : null, vu = {};
+    for (const i of T5) {
+        const c = pzMain(O, K[i]).cle; if (vu[c] !== undefined) { V[i] = vu[c]; continue; }
+        let moins = 0, eg = 0; if (P) for (const [k, v] of P) { if (k < c) moins += v; else if (k === c) eg += v; }
+        let x;
+        if (!vies) x = but === null || c > but ? 1 : c === but ? 0.5 : 0;       // rester devant tout le monde
+        else x = but !== null && c > but ? 1 : but !== null && c === but ? 0.5 : 0;      // ne pas être le dernier
+        if (!vies) x *= Math.pow(moins + eg / 2, reste); else if (x < 1) x = 1 - (1 - x) * Math.pow(1 - moins - eg / 2, reste);
+        V[i] = vu[c] = x + c * 1e-12;
+    }
+    return V;
+}
+function pzAi(p) {
+    const S = PZ.S; if (!S.jet) return { lance: [] };
+    if (pzPasLancer(S, p)) return { garde: true };
+    const D = S.D, i = ymIdx(D);
+    if ((TEST && TEST.pzRandom && TEST.pzRandom[p]) || (PZ.niv === 1 && !PZ.P[p].h)) {      // le débutant : il garde ses dés pareils
+        const n = ymCompte(D), k = Math.max(...n), m = pzMain(PZ.O, D); if (k >= 4 || ['full', 'suite'].includes(m.t)) return { garde: true };
+        return { lance: D.map((d, x) => (k > 1 && n[d] === k && d === n.lastIndexOf(k) ? x : -1)).filter(x => x >= 0) };
+    }
+    let B = pzVautMain(S, p, S.lim), m = null;
+    for (let j = S.lim - 1; j >= S.jet; j--) { m = ymMieux(B); const V = pzVautMain(S, p, j); if (j === S.jet) return V[i] >= m.B[i] - 1e-9 ? { garde: true, v: V[i] } : { lance: ymPlaces(D, ymTables().K[m.W[i]]), v: m.B[i] }; const N = new Float64Array(B.length); for (const q of ymTables().T5) N[q] = Math.max(V[q], m.B[q]); B = N; }
+}
+// =====================================================================
+// LE POKER D'AS : les dés à figures, la table, le déroulement, les règles
+// =====================================================================
+// Les faces, dessinées ici : As, Roi, Dame, Valet, 10, 9 (une couleur et un dessin par figure)
+const PZ_FACE = [null,
+    ['#455a64', '9', [[30, 74], [40, 74], [50, 74], [60, 74], [70, 74], [35, 84], [45, 84], [55, 84], [65, 84]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4"/>`).join('')],
+    ['#00796b', '10', [30, 40, 50, 60, 70].flatMap(x => [74, 84].map(y => `<circle cx="${x}" cy="${y}" r="3.4"/>`)).join('')],
+    ['#2e7d32', 'V', '<path d="M50 66v24M41 73h18" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="50" cy="66" r="4"/>'],
+    ['#8e24aa', 'D', '<circle cx="50" cy="78" r="4.500"/>' + [0, 72, 144, 216, 288].map(a => `<circle cx="${(50 + 9 * Math.sin(a * Math.PI / 180)).toFixed(1)}" cy="${(78 - 9 * Math.cos(a * Math.PI / 180)).toFixed(1)}" r="5" fill-opacity=".55"/>`).join('')],
+    ['#c62828', 'R', '<path d="M32 88V69l9 8 9-12 9 12 9-8v19z" stroke-linejoin="round"/>'],
+    ['#1a237e', 'A', '<path d="M50 63c4 7 15 11 15 18 0 6-8 8-12 3l2 8H45l2-8c-4 5-12 3-12-3 0-7 11-11 15-18z"/>']];
+const pzDeSvg = v => { const [c, t, d] = PZ_FACE[v] || PZ_FACE[6]; return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="3" y="3" width="94" height="94" rx="20" fill="#fffdf6" stroke="#2b2b2b" stroke-width="3"/><text x="50" y="55" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${t === '10' ? 50 : 56}" fill="${c}">${t}</text><g fill="${c}" stroke="${c}" stroke-width="0">${d}</g></svg>`; };
+const pzSpeed = () => ({ 'très lente': 1900, lente: 1200, normale: 700, rapide: 260 })[OPT.speed] || 700;
+const pzFast = () => TEST && !TEST.realtime;
+const pzWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, pzFast() ? 0 : t));
+const pzTu = p => pzIsHuman(p) && pzSeul();
+const pzMoi = () => PZ.active && PZ.S && PZ.S.phase === 'jeu' && !PZ.busy && pzIsHuman(PZ.S.turn);
+const pzVoit = g => g === PZ.gen && PZ.active && !HALTED;
+function pzMsg(t, err = false) { const m = $('pz-msg'); m.innerHTML = t; m.className = err ? 'err' : ''; m.scrollTop = 0; }
+const pzCourt = m => pzNomMain(m).replace(' (avec as joker)', ' ★');                // ★ : un as y sert de joker
+const pzFois = k => `${k} lancer${k > 1 ? 's' : ''}`;
+const pzPts = x => (PZ.O.mode === 'manches' ? `🏅 ${x}/${PZ.O.nb}` : PZ.O.mode === 'vies' ? `❤️ ${x}` : `🪙 ${x}`);
+// la main qui commande : la plus forte (ou la plus faible, quand on joue des vies)
+function pzTete(S) { const M = S.sec ? S.X : S.H, F = S.file.filter(p => M[p]); if (!F.length) return null; const vies = PZ.O.mode === 'vies', c = F.map(p => M[p].m.cle), b = vies ? Math.min(...c) : Math.max(...c); return { L: F.filter(p => M[p].m.cle === b), M }; }
+function pzRender() {
+    if (!PZ.active || !PZ.S) return;
+    const S = PZ.S, moi = pzMoi(), t = pzTete(S), vies = PZ.O.mode === 'vies';
+    $('pz-ibz').innerHTML = infoBtn('pz-ib');
+    $('pz-info').innerHTML = `Manche ${S.manche}${PZ.O.mode === 'jetons' ? `<br>Au pot : ${S.pot} 🪙` : PZ.O.fixe === 'oui' && S.lim < PZ.O.jets && !S.sec ? `<br>${pzFois(S.lim)} au plus` : ''}`;
+    $('pz-board').innerHTML = S.pts.map((x, p) => {
+        const h = S.H[p], X = S.X[p], joue = S.mise.includes(p), out = !joue, fin = S.phase === 'fin', tete = t && S.phase === 'jeu' && t.L.includes(p), v = X || h;
+        const d = v ? v.D.slice().sort((a, b) => { const n = ymCompte(v.D); return n[b] - n[a] || b - a; }).map(pzDeSvg).join('') : joue ? '<i></i>'.repeat(5) : '';
+        const txt = out ? 'éliminé' : X ? `Coup sec : ${pzCourt(X.m)}` : h ? pzCourt(h.m) + (S.sec && S.file.includes(p) ? ' : à égalité' : '') : S.phase === 'jeu' && S.turn === p ? (pzTu(p) ? 'à toi' : 'joue…') : 'attend son tour';
+        return `<div class="pzl${S.phase === 'jeu' && S.turn === p ? ' turn' : ''}${fin && S.fin.q === p ? (vies ? ' perd' : ' win') : ''}${out ? ' out' : ''}"><div><div class="pzn"><span>${pzName(p)}</span><b>${pzPts(x)}</b>${tete ? `<b title="${vies ? 'la plus faible' : 'la plus forte'}">${vies ? '⚠️' : '👑'}</b>` : ''}</div><div class="pzh">${txt}</div></div><div class="pzp">${d}</div></div>`;
+    }).join('');
+    pzDes(); pzBoutons();
+    $('pz-hint').disabled = !(moi && S.jet); $('pz-err').disabled = !PZ.ret || S.done || (PZ.busy && S.phase === 'jeu' && pzIsHuman(S.turn));
+}
+function pzDes(roule = null) {
+    const S = PZ.S, vide = !S.jet && !roule, D = vide ? [6, 5, 4, 3, 2] : S.D, fin = S.phase !== 'jeu';
+    $('pz-des').innerHTML = D.map((d, i) => `<button class="pzd${vide || fin ? ' vide' : ''}${!vide && PZ.garde.includes(i) ? ' gar' : ''}${roule && roule.includes(i) ? ' roule' : ''}" data-d="${i}" aria-label="${PZ_UN[d] || 'dé'}">${pzDeSvg(roule && roule.includes(i) ? 1 + Math.floor(Math.random() * 6) : d || 6)}</button>`).join('');
+    $('pz-main').textContent = S.jet && !roule && !fin ? pzNomMain(pzMain(PZ.O, S.D)) : '';
+}
+function pzBoutons() {
+    const S = PZ.S, A = [], p = S.turn;
+    if (S.done) A.push('<button class="act go" data-pz="fin">🏆 Le résultat</button><button class="act" data-pz="new">Nouvelle partie</button>');
+    else if (S.phase === 'fin') { if (!PZ.busy) A.push('<button class="act go" data-pz="suite">Manche suivante ▶</button>'); }
+    else if (pzMoi()) {
+        if (!S.jet) A.push(`<button class="act go" data-pz="lance">🎲 ${S.sec ? 'Le coup sec' : 'Lancer les 5 dés'}</button>`);
+        else {
+            const k = 5 - PZ.garde.length, r = S.lim - S.jet;
+            A.push('<button class="act go" data-pz="garde">✋ Je m\'arrête<small>je garde cette main</small></button>');
+            if (r > 0) A.push(`<button class="act" data-pz="lance"${k ? '' : ' disabled'}>🎲 ${k === 5 ? 'Relancer tout' : k ? `Relancer ${k} dé${k > 1 ? 's' : ''}` : 'Tout est gardé'}<small>encore ${pzFois(r)}</small></button>`);
+        }
+    }
+    $('pz-acts').innerHTML = A.join('');
+}
+function pzInvite() {
+    const S = PZ.S, p = S.turn, t = pzTete(S), vies = PZ.O.mode === 'vies', N = pzTu(p) ? '<b>À toi</b>' : `<b>${pzName(p)}</b>, à toi`;
+    const bat = t ? (t.L.includes(p) ? '' : ` ${vies ? 'La plus faible' : 'À battre'} : <b>${pzCourt(t.M[t.L[0]].m)}</b> (${t.L.map(pzName).join(', ')}).`) : '';
+    if (!S.jet) pzMsg(S.sec ? `Égalité ! ${N} : un seul lancer.${bat}` : `${N} : lance les dés.${bat}`);
+    else pzMsg(`${bat || 'Tu ouvres la manche.'} Garde des dés et relance, ou arrête-toi.`);
+}
+
+// --- Le déroulement ---
+function pzOk(r, q) { if (TEST && TEST.check) TEST.check(PZ, r); if (!r.ok) PZ.errs.push(['coup refusé', q, PZ.S.jet]); return r.ok; }
+async function pzFaitLance(p, garde) {
+    const S = PZ.S, g = PZ.gen, H = pzIsHuman(p), R = [0, 1, 2, 3, 4].filter(i => !S.jet || !garde.includes(i)); PZ.busy = true; $('pz-acts').innerHTML = ''; $('pz-hint').disabled = $('pz-err').disabled = true;
+    if (H) pzRetiens(p, S.jet ? `le lancer ${S.jet + 1}, en gardant ${garde.length ? garde.map(i => S.D[i]).sort((a, b) => b - a).map(d => PZ_FIG[d]).join(' ') : 'aucun dé'}` : S.sec ? 'le coup sec' : 'le premier lancer');
+    const prem = !S.jet; if (!pzOk(pzLance(p, garde), 'lance')) { PZ.busy = false; return; }
+    if (prem) PZ.garde = [];
+    pzSave();
+    if (!pzFast()) { pzDes(R); await pzWait(H ? 450 : Math.min(450, pzSpeed() * 0.6)); if (!pzVoit(g)) return; }
+    if (S.jet >= S.lim) {                                                       // plus de lancer : la main est faite
+        PZ.garde = []; pzRender(); $('pz-acts').innerHTML = ''; pzMsg(`${pzTu(p) ? 'Tu fais' : `<b>${pzName(p)}</b> fait`} : <b>${pzNomMain(pzMain(PZ.O, S.D))}</b>.`);
+        await pzWait(H ? 1100 : pzSpeed() * 1.5); if (pzVoit(g)) pzFaitGarde(p, false); return;
+    }
+    if (H) { PZ.busy = false; pzRender(); pzInvite(); return; }
+    pzRender(); pzMsg(`<b>${pzName(p)}</b>, lancer ${S.jet} : ${pzNomMain(pzMain(PZ.O, S.D))}.`);
+    await pzWait(pzSpeed() * 1.1); if (pzVoit(g)) pzPense(p);
+}
+async function pzPense(p) {
+    const S = PZ.S, g = PZ.gen, a = pzAi(p);
+    if (a.garde) { pzMsg(`<b>${pzName(p)}</b> s'arrête : ${pzNomMain(pzMain(PZ.O, S.D))}.`); await pzWait(pzSpeed()); if (pzVoit(g)) pzFaitGarde(p, false); return; }
+    if (S.jet) { PZ.garde = a.lance; pzDes(); await pzWait(pzSpeed()); if (!pzVoit(g)) return; }
+    pzFaitLance(p, a.lance);
+}
+async function pzFaitGarde(p, bouton) {
+    const S = PZ.S, g = PZ.gen; PZ.busy = true; if (bouton) pzRetiens(p, `« je m'arrête », avec ${pzNomMain(pzMain(PZ.O, S.D))}`);
+    const poker = pzMain(PZ.O, S.D), r = pzGarde(p); if (!pzOk(r, 'garde')) { PZ.busy = false; return; }
+    PZ.garde = []; pzSave();
+    if (poker.t === 'poker') flashBox(`🎉 <b>${pzNomMain(poker)} !</b><br>${pzName(p)}`, 1800);
+    if (r.fin) { pzFinManche(); return; }
+    if (r.sec) { pzRender(); pzMsg(`Égalité entre <b>${r.sec.map(pzName).join('</b> et <b>')}</b> : un coup sec pour départager.`); await pzWait(1700); if (!pzVoit(g)) return; }
+    pzTour();
+}
+async function pzFinManche() {
+    const S = PZ.S, g = PZ.gen, q = S.fin.q, tu = pzTu(q), m = PZ.O.mode; PZ.busy = !(S.done || PZ.P.some((j, p) => pzIsHuman(p))); if (S.done) PZ.busy = false;
+    pzRender();
+    pzMsg(m === 'vies' ? `${tu ? 'Tu as' : `<b>${pzName(q)}</b> a`} la main la plus faible : une vie de moins${S.pts[q] ? '' : ', la dernière'}.` : `${tu ? 'Tu gagnes' : `<b>${pzName(q)}</b> gagne`} la manche${m === 'jetons' ? ` et ${S.mise.length} jetons` : ''} : ${pzCourt(S.H[q].m)}.`);
+    if (S.done) { await pzWait(1800); if (pzVoit(g)) pzShowResult(); return; }
+    if (PZ.busy) { await pzWait(1500); if (pzVoit(g)) { pzSuivante(); pzTour(); } }
+}
+function pzTour() {
+    if (!PZ.active || !PZ.S) return;
+    const S = PZ.S; if (S.phase === 'fin') { pzFinManche(); return; }
+    const p = S.turn, H = pzIsHuman(p); PZ.busy = !H; if (!S.jet) PZ.garde = [];
+    pzSave(); pzRender();
+    if (H) { const k = S.file.indexOf(p), av = k ? S.file[k - 1] : -1; if (!pzSeul() && !S.jet && av !== p) flashBox(`🎲 À <b>${pzName(p)}</b> !`, 1000); pzInvite(); return; }
+    pzMsg(`${S.sec ? 'Coup sec : au' : 'Au'} tour de <b>${pzName(p)}</b>.`);
+    const g = PZ.gen; pzWait(pzSpeed() * 0.6).then(() => { if (pzVoit(g)) pzPense(p); });
+}
+function pzShowResult() {
+    const R = PZ.result, S = PZ.S; if (!R) return;
+    if (TEST && TEST.pzBots) { hook('onPokerdasFin', R, PZ); setTimeout(() => { if (!(TEST.stop && TEST.stop())) pzNewPartie(); }, 0); return; }
+    const O = R.pts.map((_, p) => p).sort((a, b) => R.pts[b] - R.pts[a]), moi = pzSeul() ? PZ.P.findIndex(j => j.h) : -1, g = R.w.map(pzName).join(' et ');
+    modal(`<div class="endgame"><div class="trophy">🏆</div><h3>${R.w.length > 1 ? `Égalité entre ${g}` : R.w[0] === moi ? 'Tu as gagné !' : g + ' a gagné'}</h3><p>En ${R.manches} manche${R.manches > 1 ? 's' : ''}.</p>
+        <table class="ymfin"><tr><th></th><th>${{ manches: 'Manches', vies: 'Vies', jetons: 'Jetons' }[PZ.O.mode]}</th><th>Pokers</th>${S.R.some(x => x) ? '<th>↶</th>' : ''}</tr>${O.map(p => `<tr${R.w.includes(p) ? ' class="tot"' : ''}><td>${pzName(p)}</td><td><b>${R.pts[p]}</b></td><td>${S.pok[p] || ''}</td>${S.R.some(x => x) ? `<td>${S.R[p] || ''}</td>` : ''}</tr>`).join('')}</table></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '👀 Voir la table', value: 'voir', sec: true }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => { if (v === 'new') pzNewPartie(); else if (v === 'home') { saveJSON('pokerdas_game', null); location.reload(); } });
+}
+async function pzNewPartie(seed) {
+    const g0 = ++PZ.gen; PZ.busy = true; PZ.result = null; PZ.ret = null;
+    if (PZ.ordre === 'tirage' && (!TEST || TEST.tirage)) {
+        const L = PZ.liste || PZ.P; $('pz-acts').innerHTML = ''; const O = await ymTirage(L); if (!O || g0 !== PZ.gen) return;
+        PZ.liste = L; PZ.P = O.map(i => ({ h: L[i].h, nom: L[i].nom || (L.filter(x => x.h === L[i].h).length > 1 ? ymNomDe(L, i) : '') }));
+    }
+    PZ.gen++; if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (PZ.deals = (PZ.deals || 0) + 1);
+    pzNewGame(seed); pzTour();
+}
+async function pzErreur() {
+    const r = PZ.ret, S = PZ.S; if (!r || !S || S.done || (PZ.busy && S.phase === 'jeu' && pzIsHuman(S.turn))) return;
+    PZ.gen++; PZ.busy = true;
+    if (await ymAccord(r, PZ.P, pzName, S.phase === 'jeu' ? S.turn !== r.p && !pzIsHuman(S.turn) : S.mise.some(p => !pzIsHuman(p)), pzFast())) { pzReviens(); pzSave(); }
+    pzTour();
+}
+// --- L'indice, les infos ---
+function pzHint() {
+    const S = PZ.S, p = S.turn; if (!pzMoi() || !S.jet) return;
+    const a = pzAi(p), pc = a.v === undefined ? '' : ` Tu as environ <b>${Math.max(1, Math.min(99, Math.round(100 * a.v)))} %</b> de chances ${PZ.O.mode === 'vies' ? 'de sauver ta vie' : 'de gagner la manche'}.`; let t;
+    if (a.garde) { t = `Arrête-toi : <b>${pzNomMain(pzMain(PZ.O, S.D))}</b>${S.jet < S.lim ? ', relancer te ferait plutôt perdre' : ''}.`; PZ.garde = []; }
+    else { PZ.garde = a.lance; t = a.lance.length ? `Garde <b>${a.lance.map(i => S.D[i]).sort((x, y) => y - x).map(d => PZ_FIG[d]).join(' ')}</b> et relance ${a.lance.length === 4 ? 'l\'autre dé' : 'les autres'}.` : 'Relance tout.'; }
+    pzRender(); pzInvite(); hintBox(`<p>${t}${pc}</p>${a.lance && a.lance.length ? '<p><small>C\'est déjà choisi : touche le bouton pour relancer.</small></p>' : ''}`);
+}
+const PZ_EX = { poker: [5, 5, 5, 5, 5], carre: [4, 4, 4, 4, 1], full: [5, 5, 5, 2, 2], suite: [6, 5, 4, 3, 2], brelan: [3, 3, 3, 6, 1], ps: [5, 4, 3, 2, 2], deux: [6, 6, 2, 2, 4], paire: [4, 4, 6, 3, 1] };
+const pzOrdreHTML = O => `<table class="pzordre">${pzOrdre(O).slice(1).reverse().map(t => `<tr><td><b>${{ poker: 'Poker', carre: 'Carré', full: 'Full', suite: 'Suite', brelan: 'Brelan', ps: 'Petite suite', deux: 'Deux paires', paire: 'Paire' }[t]}</b></td><td>${PZ_EX[t].map(pzDeSvg).join('')}</td></tr>`).join('')}</table>`;
+function pzInfos() {
+    const S = PZ.S, O = PZ.O;
+    infoPage('Poker d\'as', [
+        { h: 'Les mains, de la plus forte à la plus faible', html: pzOrdreHTML(O) + (O.as === 'oui' ? '<div>L\'as remplace la figure qu\'on veut. À main égale, celle sans as remplacé gagne. ★ : un as sert de joker.</div>' : '') },
+        { h: 'La partie', html: `<div>${pzButTxt(O)}</div>${S.pts.map((x, p) => `<div>${pzName(p)} : ${pzPts(x)}${S.pok[p] ? `, ${S.pok[p]} poker${S.pok[p] > 1 ? 's' : ''}` : ''}</div>`).join('')}` }]);
+}
+// --- Démarrage, menu, règles ---
+function pzStart(o) {
+    PZ.active = true; PZ.errs = []; $('pokerdas').hidden = false; const sv = o.resume ? loadJSON('pokerdas_game', null) : null;
+    PZ.ordre = o.ordre || OPT.ymOrdre || 'tirage'; PZ.liste = null;
+    if (sv && sv.S) {
+        Object.assign(PZ, sv, { busy: true, O: pzOpts(sv.O) }); PZ.gen++; pzRender(); if (PZ.S.done) { pzShowResult(); return; }
+        pzMsg('Partie reprise.'); const g = PZ.gen; setTimeout(() => { if (g !== PZ.gen) return; const S = PZ.S; if (S.phase === 'jeu' && S.jet >= S.lim) pzFaitGarde(S.turn, false); else pzTour(); }, 500); return;
+    }
+    const P = o.P.length < 2 ? o.P.concat({ h: false, nom: '' }) : o.P;
+    Object.assign(PZ, { P, n: P.length, niv: +o.niv === 1 ? 1 : 2, O: pzOpts(o.O) }); pzNewPartie();
+}
+async function pzMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Parties gagnées, pokers réussis</small></button>
+        <button data-v="newp">🎲 Recommencer<small>Une nouvelle partie, mêmes joueurs</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée ; changer les joueurs ou les règles</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0; menuChoice = null;
+    if (v === 'stats') { const s = pzStats(); modal(`<h3>Statistiques du Poker d'as</h3><table class="sheet"><tr><td>Parties jouées</td><td>${s.manches}</td></tr><tr><td>Gagnées contre les ordinateurs</td><td>${s.gagnees}${s.contre ? ` sur ${s.contre}` : ''}</td></tr><tr><td>Pokers réussis (cinq dés pareils)</td><td>${s.pokers}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie ?')) pzNewPartie(); }
+    else if (v === 'home') { pzSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+const pzButTxt = O => (O.mode === 'manches' ? `La plus forte main gagne la manche. Le premier à <b>${O.nb} manches</b> gagne la partie.` : O.mode === 'vies' ? `Chacun a <b>${O.nb} vies</b>. La main la plus faible en perd une. Le dernier en vie gagne.` : `Chacun a <b>${O.nb} jetons</b> et en met un au pot à chaque manche. La plus forte main prend le pot. Dès qu'un joueur n'a plus de jetons, la partie s'arrête : le plus riche gagne.`);
+function pzRulesHTML() {
+    const O = PZ.O;
+    return `<h3>Règles : Poker d'as</h3>${originHTML('pokerdas')}
+    <h4>But</h4><p>${pzButTxt(O)}</p>
+    <h4>Un tour</h4><ul><li>Lance les cinq dés. Garde ceux que tu veux et relance les autres : <b>${O.jets} lancers</b> en tout, au plus. Tu peux reprendre un dé que tu avais gardé.</li><li>Ta main te plaît ? Arrête-toi quand tu veux.</li>${O.fixe === 'oui' ? '<li><b>Le premier fixe le nombre de lancers</b> : s\'il s\'arrête après un seul, les autres n\'en ont qu\'un aussi.</li>' : ''}</ul>
+    <h4>Les mains, de la plus forte à la plus faible</h4>${pzOrdreHTML(O)}
+    <ul><li>Les figures, de la plus forte à la plus faible : As, Roi, Dame, Valet, 10, 9.</li><li>Même combinaison ? La plus forte figure gagne : un brelan de Rois bat un brelan de Dames.</li>${O.reste === 'oui' ? '<li>Encore pareil ? On compare les autres dés, du plus fort au plus faible.</li>' : ''}<li>Toujours égal ? <b>Un coup sec</b> : les ex æquo lancent leurs cinq dés une seule fois.</li>${O.suite === 'non' ? '<li>Ici, la suite ne compte pas.</li>' : ''}</ul>
+    ${O.as === 'oui' ? '<h4>L\'as joker</h4><p>Un as remplace la figure qu\'on veut : un As et deux Dames font un brelan de Dames. À main égale, celle sans as remplacé gagne.</p>' : ''}
+    <h4>La manche suivante</h4><p>${{ perdant: 'La main la plus faible commence.', gagnant: 'Le gagnant commence.', suivant: 'Chacun commence à son tour.' }[O.prem]}</p>
+    <h4>Les habitudes</h4><p>D'une table à l'autre, on ne joue pas tout à fait pareil : deux ou trois lancers, l'as joker ou non, la place de la suite, des vies ou des jetons… Tout cela se règle sur l'écran de départ.</p>
+    <h4>Sur cet écran</h4><ul><li>Touche un dé pour le garder, retouche-le pour le relâcher. Seuls les boutons jouent.</li><li>${O.mode === 'vies' ? '⚠️ montre la main la plus faible' : '👑 montre la main à battre'}.</li><li>Tu t'es trompé ? <b>↶</b> revient juste avant ton dernier geste. À plusieurs, les autres doivent accepter en touchant leur nom.</li></ul>`;
+}
+// --- Les touches ---
+$('pz-des').addEventListener('click', e => {
+    const b = e.target.closest('.pzd'); if (!b || !pzMoi()) return; const S = PZ.S;
+    if (!S.jet) { pzMsg('Lance d\'abord les dés.', true); return; }
+    const i = +b.dataset.d; PZ.garde = PZ.garde.includes(i) ? PZ.garde.filter(x => x !== i) : PZ.garde.concat(i); pzDes(); pzBoutons();
+});
+$('pz-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-pz]'); if (!b || b.disabled) return; const S = PZ.S, q = b.dataset.pz;
+    if (S.done) { if (q === 'fin') pzShowResult(); else pzNewPartie(); return; }
+    if (q === 'suite') { if (S.phase === 'fin' && !PZ.busy) { pzSuivante(); pzTour(); } return; }
+    if (!pzMoi()) return;
+    if (q === 'lance') pzFaitLance(S.turn, S.jet ? PZ.garde.slice() : []); else if (q === 'garde' && S.jet) pzFaitGarde(S.turn, true);
+});
+$('pz-ibz').addEventListener('click', () => { if (PZ.S) pzInfos(); });
+$('pz-err').addEventListener('click', pzErreur);
+$('pz-hint').addEventListener('click', pzHint);
+$('pz-rules').addEventListener('click', () => showHelp(pzRulesHTML()));
+$('pz-menu').addEventListener('click', pzMenu);
+document.addEventListener('visibilitychange', () => { if (PZ.active) pzSave(); });
+window.pokerdas = { PZ };
+// Le Poker d'as : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+const pzDepuis = o => ({ mode: o.pzMode, nb: o.pzNb, jets: o.pzJets, fixe: o.pzFixe, as: o.pzAs, suite: o.pzSuite, ps: o.pzPs, reste: o.pzReste, prem: o.pzPrem });
+declareJeu({
+    id: 'pokerdas',
+    pays: 'France',
+    nom: 'Poker d\'as',
+    famille: 'societe',
+    sous: '2 à 6 joueurs, cinq dés à figures',
+    desc: 'Cinq dés à figures : 9, 10, Valet, Dame, Roi, As. Trois lancers pour faire la plus belle main, du simple brelan au poker. On joue des manches, des vies ou des jetons.',
+    origine: `Le <b>poker d'as</b> se joue avec des dés qui portent des figures de cartes. Son nom n'a rien à voir avec les as : c'est une déformation de l'anglais <i>poker dice</i>, « dés de poker ». On y joue de longue date dans les cafés, en France comme ailleurs, et chaque table a ses habitudes : les plus courantes sont ici des réglages.`,
+    actif: () => PZ.active,
+    enregistrer: () => pzSave(),
+    partie: () => { const s = loadJSON('pokerdas_game', null); return s && s.S && !s.S.done ? s : null; },
+    reprise: s => `Reprendre le Poker d'as · manche ${s.S.manche}`,
+    enregistree: s => `Poker d'as enregistré, à la manche <b>${s.S.manche}</b>.`,
+    reprendre: () => pzStart({ resume: true }),
+    reglages: [{ html: () => ymJoueursHTML(2) }, {
+        lignes: [
+            { titre: 'On joue', cle: 'pzMode', choix: [['manches', 'Des manches'], ['vies', 'Des vies'], ['jetons', 'Des jetons']], defaut: 'manches' },
+            { titre: 'Combien', cle: 'pzNb', choix: [[3, '3'], [5, '5'], [10, '10']], defaut: 5 },
+            { titre: 'L\'ordre des joueurs', cle: 'ymOrdre', choix: [['tirage', 'On le tire aux dés'], ['liste', 'Celui de la liste']], defaut: 'tirage' },
+            { titre: 'Les ordinateurs', cle: 'pzNiv', choix: [[1, 'Débutants'], [2, 'Calculent']], defaut: 2 },
+            VITESSE,
+        ],
+        texte: o => pzButTxt(pzOpts(pzDepuis(o))),
+    }, {
+        lignes: [
+            { titre: 'Les habitudes : lancers par tour', cle: 'pzJets', choix: [[2, '2'], [3, '3']], defaut: 3 },
+            { titre: 'Le premier fixe le nombre de lancers', cle: 'pzFixe', choix: [['non', 'Non'], ['oui', 'Oui']], defaut: 'non' },
+            { titre: 'L\'as', cle: 'pzAs', choix: [['non', 'Figure la plus forte'], ['oui', 'Joker']], defaut: 'non' },
+            { titre: 'La suite (cinq dés)', cle: 'pzSuite', choix: [['full', 'Sous le full'], ['dessus', 'Sur le full'], ['brelan', 'Sous le brelan'], ['non', 'Ne compte pas']], defaut: 'full' },
+            { titre: 'La petite suite (quatre dés)', cle: 'pzPs', choix: [['non', 'Non'], ['oui', 'Oui']], defaut: 'non' },
+            { titre: 'À égalité', cle: 'pzReste', choix: [['oui', 'Les autres dés comptent'], ['non', 'Coup sec tout de suite']], defaut: 'oui' },
+            { titre: 'La manche suivante, qui commence', cle: 'pzPrem', choix: [['perdant', 'Le perdant'], ['gagnant', 'Le gagnant'], ['suivant', 'Chacun son tour']], defaut: 'perdant' },
+        ],
+        texte: o => `De la plus forte à la plus faible : ${pzOrdre(pzOpts(pzDepuis(o))).slice(1).reverse().map(t => ({ poker: 'poker', carre: 'carré', full: 'full', suite: 'suite', brelan: 'brelan', ps: 'petite suite', deux: 'deux paires', paire: 'paire' })[t]).join(', ')}.` + (() => { const s = pzStats(); return s.manches ? `<br><b>Tes résultats</b> : ${s.manches} partie${s.manches > 1 ? 's' : ''}${s.contre ? `, ${s.gagnees} gagnée${s.gagnees > 1 ? 's' : ''} sur ${s.contre} contre les ordinateurs` : ''}, ${s.pokers} poker${s.pokers > 1 ? 's' : ''}.` : ''; })(),
+    }],
+    lancer: o => pzStart({ P: ymJoueurs(), niv: o.pzNiv, ordre: o.ymOrdre, O: pzDepuis(o) }),
+    regles: o => avecTemp(PZ, { O: pzOpts(pzDepuis(o || OPT)) }, pzRulesHTML),
+    test: T => pzStart({ P: T.P || Array.from({ length: T.n || 2 }, (_, p) => ({ h: !p, nom: '' })), niv: T.niv, ordre: T.ordre, O: T.O }),
 });
 // =====================================================================
 // SCOPA : 40 cartes (italiennes ou françaises), toi contre l'ordinateur
