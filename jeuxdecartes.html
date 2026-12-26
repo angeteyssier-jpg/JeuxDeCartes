@@ -1659,6 +1659,60 @@
         #bq-info { height: 28px; } .bqb { height: 84px; } .bqo { gap: 5px; } #bq-opps { padding-top: 5px; } #brusquembille { --tw: 44px; --th: 63px; }
         #bq-hand { padding: 18px 4px 6px; } #bq-me { margin-top: 2px; }
     }
+    /* ===================== BOURRE ===================== */
+    #bourre { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 64px; --ch: 92px; --tw: 56px; --th: 81px; }
+    #bourre[hidden] { display: none; }
+    @media (min-width: 700px) and (min-height: 700px) { #bourre { --cw: 88px; --ch: 127px; --tw: 80px; --th: 115px; } }
+    @media (max-width: 359px), (max-height: 600px) { #bourre { --cw: 56px; --ch: 81px; --tw: 48px; --th: 69px; } }
+    #bourre .chip.tchip { background: #ffd54f; color: #222; }
+    #bo-info { display: flex; align-items: center; justify-content: center; gap: 10px; height: 34px; flex-shrink: 0; font-size: 13px; white-space: nowrap; background: rgba(0,0,0,0.2); padding: 0 8px; }
+    #bo-info b { font-size: 15px; } #bo-info .r { color: #ff8a80; }
+    #bo-opps { display: flex; justify-content: center; gap: 6px; padding: 8px 6px 0; flex-shrink: 0; }
+    .bocol { flex: 1 1 0; max-width: 170px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .bocase { width: 100%; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 4px 3px 5px; text-align: center; font-size: 11.5px; line-height: 1.35; height: 86px; box-sizing: border-box; overflow: hidden; }
+    .bocase b.n { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bocase.turn { background: #ffd54f; color: #222; } .bocase.ami { box-shadow: inset 0 0 0 2px #8fd3ff; }
+    .bomain { display: flex; justify-content: center; gap: 3px; height: 24px; margin-top: 2px; }
+    .bomain i { width: 15px; height: 22px; border-radius: 3px; border: 1px solid #fff; background: repeating-linear-gradient(45deg, #1565c0 0 3px, #1e88e5 3px 6px); }
+    .bomain span { background: #fff; color: #222; border-radius: 4px; padding: 0 3px; font-size: 12.5px; font-weight: 800; line-height: 22px; height: 22px; white-space: nowrap; } .bomain span.r { color: #d32f2f; } .bomain span.at { background: #fff3c4; }
+    .boslot { position: relative; width: var(--tw); height: var(--th); }
+    .boslot .bovide { width: 100%; height: 100%; border: 2px dashed rgba(255,255,255,0.18); border-radius: 7px; box-sizing: border-box; }
+    .boslot.fini .card { opacity: 0.72; } .boslot.fini.win .card { opacity: 1; box-shadow: 0 0 0 4px #ffd54f, 0 4px 12px rgba(0,0,0,0.5); }
+    .boslot.maitre .card { box-shadow: 0 0 0 3px rgba(255,213,79,0.9); }
+    #bo-mid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 24px; padding: 8px; }
+    #bo-moi { display: flex; align-items: center; }
+    #bourre .card.boat { background: #fff3c4; border-color: #e0a800; }
+    #bo-atout { position: relative; width: var(--tw); height: var(--th); } #bo-atout .card { width: var(--tw); height: var(--th); --w: var(--tw); }
+    #bo-atout .lib, #bo-pot .lib { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); background: rgba(0,0,0,0.72); border-radius: 9px; padding: 1px 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    #bo-atout .grand { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: calc(var(--tw) * 0.7); background: rgba(255,255,255,0.92); color: #222; border-radius: 8px; } #bo-atout .grand .r { color: #d32f2f; }
+    #bo-pot { position: relative; width: 78px; height: var(--th); display: flex; align-items: center; justify-content: center; } #bo-pot svg { width: 74px; height: 62px; } #bo-pot .n { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -58%); font-size: 22px; font-weight: 900; color: #3b2500; text-shadow: 0 0 4px #ffe9a8, 0 0 4px #ffe9a8; }
+    .bocase.passe { opacity: 0.5; } .bocase .st { font-weight: 800; color: #ffe082; } .bocase.turn .st { color: #5d3a00; } .bocase .rouge { color: #ff8a80; font-weight: 800; }
+    #bo-hand .card.jete { transform: translateY(-16px); box-shadow: 0 0 0 3px #ff8a80, 0 3px 8px rgba(0,0,0,0.4); }
+    #bo-acts .act.non { background: rgba(255,255,255,0.85); }
+    #bo-bas { flex-shrink: 0; display: flex; flex-direction: column; }
+    #bo-msg { text-align: center; font-size: 14px; line-height: 1.3; padding: 2px 12px; height: 5.4em; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+    @media (max-width: 345px) { #bo-msg { font-size: 13px; height: 5.8em; } }
+    #bo-msg.petit { font-size: 12px; height: calc(14px * 5.4); line-height: 1.2; }
+    @media (max-width: 345px) { #bo-msg.petit { font-size: 11.5px; height: calc(13px * 5.8); } .bocase { font-size: 10.5px; letter-spacing: -0.2px; } }
+    #bo-msg.err { color: #ffe082; }
+    #bo-acts { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 2px 8px; height: 42px; }
+    #bo-acts .act { padding: 8px 12px; font-size: 14px; } #bo-acts .act.go { background: #ffd54f; color: #222; }
+    #bo-me { display: block; width: max-content; max-width: 96%; margin: 6px auto 0; }
+    #bo-hand { display: flex; justify-content: center; gap: 6px; padding: 20px 4px calc(12px + env(safe-area-inset-bottom)); height: var(--ch); box-sizing: content-box; }
+    #bo-hand .card { transition: transform 0.12s; cursor: pointer; }
+    #bo-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #fff, 0 0 0 6px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); }
+    #bo-hand .card.dim { filter: brightness(0.64) saturate(1.4); }
+    .bopli { padding: 5px 0; border-bottom: 1px solid #e3e3e3; font-size: 14px; } .bopli .r { color: #c62828; } .bopli small { color: #666; }
+    /* téléphone couché : la table à gauche, ta main à droite */
+    @media (min-width: 560px) and (max-height: 500px) {
+        #bourre { display: grid; grid-template-columns: minmax(0, 1fr) 42%; grid-template-rows: auto auto auto minmax(0, 1fr); }
+        #bourre[hidden] { display: none; }
+        #bourre header, #bo-info { grid-column: 1 / 3; min-width: 0; }
+        #bo-opps { grid-column: 1; grid-row: 3; } #bo-mid { grid-column: 1; grid-row: 4; padding: 2px; } #bo-bas { min-width: 0; grid-column: 2; grid-row: 3 / 5; align-self: end; }
+        #bo-info { height: 28px; } .bocase { height: 84px; } .bocol { gap: 5px; } #bo-opps { padding-top: 5px; } #bourre { --tw: 44px; --th: 63px; }
+        #bo-hand { padding: 18px 4px 6px; } #bo-me { margin-top: 2px; }
+    }
+    @media (min-width: 560px) and (max-width: 760px) and (max-height: 500px) { #bourre { --cw: 48px; --ch: 69px; } #bo-hand { gap: 5px; } }
     /* ===================== BRISCA ===================== */
     #brisca { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 64px; --ch: 93px; --tw: var(--cw); --th: var(--ch); }
     @media (min-width: 700px) and (min-height: 600px) { #brisca { --cw: 84px; --ch: 122px; } }
@@ -3889,6 +3943,24 @@
         <div id="bq-hand"></div>
     </div>
 </div>
+<div id="bourre" hidden>
+    <header>
+        <button class="top-btn" id="bo-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Bourre</span>
+        <div id="bo-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="bo-hint" title="Indice">💡</button>
+        <button class="top-btn" id="bo-rules" title="Règles">?</button>
+    </header>
+    <div id="bo-info"></div>
+    <div id="bo-opps"></div>
+    <div id="bo-mid"><div id="bo-atout"></div><div id="bo-pot"></div><div id="bo-moi"></div></div>
+    <div id="bo-bas">
+        <div id="bo-msg"></div>
+        <div id="bo-acts"></div>
+        <span id="bo-me" class="pname t0"></span>
+        <div id="bo-hand"></div>
+    </div>
+</div>
 <div id="brisca" hidden>
     <header>
         <button class="top-btn" id="br-menu" title="Menu : feuille de marque, statistiques, cartes, écran de départ">☰</button>
@@ -4535,7 +4607,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.55';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.56';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -22923,7 +22995,7 @@ function bqRender() {
     $('bq-hint').disabled = !can;
     const me = $('bq-me');
     me.className = 'pname t0' + (!S.over && S.turn === 0 ? ' turn' : '');
-    me.innerHTML = `${bqName(0)}${S.dealer === 0 ? ' · donneur' : ''} · ${S.plis[0]} pli${S.plis[0] > 1 ? 's' : ''} · <b>${S.pts[0]}</b> points${S.eq ? ` (à deux ${S.pts[0] + S.pts[2]})` : ''}`;
+    me.innerHTML = `${bqName(0)}${S.dealer === 0 ? ' · donneur' : ''} · ${S.plis[0]} pli${S.plis[0] > 1 ? 's' : ''} · <b>${S.pts[0]}</b> points${S.eq ? ` (à deux ${S.pts[0] + S.pts[2]})` : ''}${bqPoints() ? '' : ` · <b>${bqTot(bqScore(0))}</b> jetons`}`;
     const H = $('bq-hand'), L = can ? bqLegal(S, 0) : S.hands[0];
     H.innerHTML = '';
     bqTrie(S.hands[0]).forEach(id => H.appendChild(bqCardEl(id, (BQ.sel === id ? 'sel' : '') + (L.includes(id) ? '' : ' dim'))));
@@ -23001,8 +23073,8 @@ function bqResultat() {
     const nom = c => (S.eq ? (c === 0 ? 'Vous' : bqEquipe(1)) : c === 0 ? 'Toi' : bqName(c));
     const tete = !seul ? 'Égalité : l\'enjeu est partagé' : moi ? (S.eq ? 'Vous gagnez la donne !' : 'Tu gagnes la donne !') : `${nom(F.g[0])} ${S.eq ? 'gagnent' : 'gagne'} la donne`;
     const lg = Array.from({ length: S.n }, (_, p) => p), W = p => F.g.includes(bqCamp(S, p));
-    const tab = `<table class="sheet"><tr><th></th><th>Points</th>${S.paye ? '<th>As et 10</th>' : ''}${pts ? '' : '<th>Enjeu</th>'}<th>Total</th></tr>` +
-        lg.map(p => `<tr><td style="text-align:left">${W(p) ? '🏆 ' : ''}${bqName(p)}</td><td><b>${S.pts[p]}</b></td>${S.paye ? `<td>${bqSigne(S.jet[p])}</td>` : ''}${pts ? '' : `<td>${bqSigne(Math.round(F.enjeu[p] * 10) / 10)}</td>`}<td><b>${bqTot(BQ.J[p])}</b></td></tr>`).join('') + '</table>';
+    const tab = `<table class="sheet"><tr><th></th><th>Points</th>${S.paye ? '<th>As et 10</th>' : ''}${pts ? '' : '<th>Enjeu</th>'}<th>${pts ? 'Total' : 'Jetons'}</th></tr>` +
+        lg.map(p => `<tr><td style="text-align:left">${W(p) ? '🏆 ' : ''}${bqName(p)}</td><td><b>${S.pts[p]}</b></td>${S.paye ? `<td>${bqSigne(S.jet[p])}</td>` : ''}${pts ? '' : `<td>${bqSigne(Math.round(F.enjeu[p] * 10) / 10)}</td>`}<td><b>${bqTot(BQ.J[p])}</b>${pts ? '' : `<br><small>${bqDelta(S.jet[p] + F.enjeu[p])}</small>`}</td></tr>`).join('') + '</table>';
     const eq = S.eq ? `<p>Par équipe : vous <b>${F.camps[0]}</b>, eux <b>${F.camps[1]}</b>.</p>` : '';
     let suite, btns;
     if (BQ.over) {
@@ -23021,6 +23093,7 @@ function bqResultat() {
         if (v === 'next') bqDonne(); else if (v === 'new') bqPartie(); else { bqSave(); location.reload(); }
     });
 }
+const bqDelta = v => (v > 0 ? '+' : '') + bqTot(v);
 const bqTot = v => String(Math.round(v * 10) / 10).replace('.', ',').replace('-', '−');
 function bqPlis() {
     const S = BQ.S;
@@ -23120,7 +23193,7 @@ async function bqMenu() {
     if (v === 'sheet') {
         const lg = Array.from({ length: BQ.n }, (_, p) => p);
         modal('<h3>Feuille de marque</h3>' + (BQ.history.length ? `<table class="sheet"><tr><th>#</th>${lg.map(p => `<th>${bqName(p)}</th>`).join('')}</tr>` +
-            BQ.history.map(h => `<tr><td>${h.d}</td>${lg.map(p => `<td>${h.g.includes(BQ.eq ? p % 2 : p) ? '🏆 ' : ''}${h.pts[p]}<br><small>${bqTot(h.J[p])}</small></td>`).join('')}</tr>`).join('') + `</table><p style="font-size:12px;color:#666">En grand les points de la donne, en petit le total (${bqUnite()}).</p>` : '<p>Aucune donne terminée pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 2);
+            BQ.history.map(h => `<tr><td>${h.d}</td>${lg.map(p => `<td>${h.g.includes(BQ.eq ? p % 2 : p) ? '🏆 ' : ''}${h.pts[p]} pts<br><b>${bqTot(h.J[p])}</b>${bqPoints() ? '' : ` <small>(${bqDelta(h.jet[p] + h.enjeu[p])})</small>`}</td>`).join('')}</tr>`).join('') + `</table><p style="font-size:12px;color:#666">En haut les points de la donne ; en gras ${bqPoints() ? 'le total des points' : 'les jetons après la donne, et entre parenthèses ce qu\'elle a rapporté ou coûté'}.</p>` : '<p>Aucune donne terminée pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 2);
     } else if (v === 'stats') {
         const s = bqStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
         modal(`<h3>Statistiques de la Brusquembille</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr><tr><td>Donnes</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
@@ -23192,6 +23265,536 @@ declareJeu({
     lancer: o => bqStart({ n: o.bqN, montre: o.bqMontre, mode: o.bqMode, dix: o.bqDix, sept: o.bqSept, fournir: o.bqFournir }),
     regles: o => avecTemp(BQ, { n: o.bqN === 'eq' ? 4 : o.bqN, eq: o.bqN === 'eq', O: bqReg({ montre: o.bqMontre, mode: o.bqMode, dix: o.bqDix, sept: o.bqSept, fournir: o.bqFournir }) }, bqRulesHTML),
     test: T => bqStart(T),
+});
+// =====================================================================
+// LA BOURRE (la borra, pays d'Oc) : 3 à 5 joueurs, 32 cartes, 5 cartes chacun, une couleur d'atout, 5 plis.
+// On « part » ou on passe ; ceux qui partent se partagent le pot selon leurs plis ; qui part et ne fait aucun pli est « bourru » et paie.
+// Ordre : Roi, Dame, Valet, As, 10, 9, 8, 7. Il faut fournir, monter, couper, surcouper.
+// Places : 0 toi, puis 1, 2… de gauche à droite ; on joue vers la gauche (sens des aiguilles) : 0 → 1 → 2 → … À 4 : Ouest, Nord, Est.
+// =====================================================================
+const BO = {
+    active: false, S: null, n: 4, O: { ech: 2, retourne: 'part', pot: 'plis', paie: 'pot', plafond: 50, donnes: 7 },
+    J: [], pot: 0, dealer: 0, donne: 0, history: [], bourrus: [], exempts: [], over: false, winners: [], sel: [], occupe: false, vite: false, gen: 0, errs: [],
+};
+const BO_MISE = 5, BO_DEPART = 100;
+const BO_ORDRE = ['7', '8', '9', '10', 'A', 'V', 'D', 'R'];
+const BO_NOMS = { A: 'As', R: 'Roi', D: 'Dame', V: 'Valet' };
+const boS = id => id[id.length - 1], boR = id => id.slice(0, -1), boF = id => BO_ORDRE.indexOf(boR(id));
+const boNext = (p, n) => (p + 1) % n;
+const boName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, BO.n === 4 ? PLACES[p] : 'Ordi ' + p));
+const boNom = id => `${BO_NOMS[boR(id)] || boR(id)} de ${SUIT_NAME[boS(id)]}`;
+const boArt = id => (boR(id) === 'A' ? "l'" : boR(id) === 'D' ? 'la ' : 'le ') + boNom(id);
+const BO_DECK = SUITS.flatMap(s => BO_ORDRE.map(r => r + s));
+function boMele(A, rnd) { for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [A[i], A[j]] = [A[j], A[i]]; } return A; }
+
+// --- La donne --- ph : 'parle' (partir ou passer), 'change' (échanger des cartes), 'joue', 'fin'
+function boNouvelle(n, dealer, rnd = Math.random) {
+    const d = boMele(BO_DECK.slice(), rnd), S = { n, dealer, hands: Array.from({ length: n }, () => []), talon: d, tas: [], up: null, trump: '', ph: 'parle', turn: boNext(dealer, n),
+        dit: Array(n).fill(null), change: Array(n).fill(null), ecarts: Array.from({ length: n }, () => []), trick: [], last: null, plis: Array(n).fill(0), log: [], vues: [],
+        vide: Array.from({ length: n }, () => ({})), seul: false };                         // vide[p][couleur] : ce que p a montré ne plus avoir (rien au-dessus de cette force ; -1 : plus rien)
+    for (let k = 0; k < 5; k++) for (let i = 0, p = boNext(dealer, n); i < n; i++, p = boNext(p, n)) S.hands[p].push(d.pop());
+    if (BO.O.retourne === 'donneur') S.up = S.hands[dealer][4]; else { S.up = d.pop(); S.vues.push(S.up); }
+    S.trump = boS(S.up);
+    return S;
+}
+const boPartis = S => S.dit.map((x, p) => (x ? p : -1)).filter(p => p >= 0);
+function boSuivant(S, p, ok) { let q = p; do { q = boNext(q, S.n); } while (!ok(q) && q !== p); return q; }
+function boDit(S, p, part) {
+    if (S.ph !== 'parle' || S.turn !== p) return null;
+    S.dit[p] = !!part;
+    if (!part) { S.tas.push(...S.hands[p]); S.ecarts[p] = S.hands[p]; S.hands[p] = []; }
+    if (S.dit.some(x => x === null)) { S.turn = boNext(p, S.n); return { p, part }; }
+    const P = boPartis(S);
+    if (P.length < 2) { S.ph = 'fin'; S.seul = P.length === 1; if (S.seul) S.plis[P[0]] = 5; return { p, part, fin: true }; }     // un seul part : le pot est à lui ; personne : le pot attend
+    S.turn = boSuivant(S, S.dealer, q => S.dit[q]);
+    S.ph = BO.O.ech ? 'change' : 'joue';
+    return { p, part, suite: true };
+}
+function boChange(S, p, ids, rnd = Math.random) {
+    if (S.ph !== 'change' || S.turn !== p || ids.length > BO.O.ech || new Set(ids).size !== ids.length || !ids.every(id => S.hands[p].includes(id))) return null;
+    S.hands[p] = S.hands[p].filter(id => !ids.includes(id));
+    for (let k = 0; k < ids.length; k++) {
+        if (!S.talon.length) { S.talon = boMele(S.tas, rnd); S.tas = []; }                    // talon fini : on remêle les cartes passées et échangées (pas les siennes)
+        S.hands[p].push(S.talon.pop());
+    }
+    S.tas.push(...ids); S.ecarts[p] = ids.slice(); S.change[p] = ids.length;
+    const q = boSuivant(S, p, x => S.dit[x] && S.change[x] === null);
+    if (S.dit[q] && S.change[q] === null) S.turn = q; else { S.ph = 'joue'; S.turn = boSuivant(S, S.dealer, x => S.dit[x]); }
+    return { p, n: ids.length };
+}
+const boBat = (S, a, b) => (boS(a) === boS(b) ? boF(a) > boF(b) : boS(a) === S.trump);
+const boMaitre = S => S.trick.reduce((w, x) => (!w || boBat(S, x.id, w.id) ? x : w), null);
+// les cartes permises, et pourquoi : fournir (en montant si on peut), sinon couper (en surcoupant si on peut), sinon n'importe quoi
+function boRegle(S, p) {
+    const H = S.hands[p];
+    if (!S.trick.length) return { L: H, r: 'libre' };
+    const s = boS(S.trick[0].id), m = boMaitre(S).id, F = H.filter(id => boS(id) === s);
+    if (F.length) { const M = F.filter(id => boBat(S, id, m)); return M.length ? { L: M, r: 'monter', s, m } : { L: F, r: 'fournir', s }; }
+    const T = H.filter(id => boS(id) === S.trump);
+    if (T.length) { const M = T.filter(id => boBat(S, id, m)); return M.length ? { L: M, r: boS(m) === S.trump ? 'surcouper' : 'couper', s, m } : { L: T, r: 'atout', s }; }
+    return { L: H, r: 'libre' };
+}
+const boLegal = (S, p) => boRegle(S, p).L;
+function boJoue(S, p, id) {
+    if (S.ph !== 'joue' || S.turn !== p) return null;
+    const R = boRegle(S, p);
+    if (!R.L.includes(id)) return null;
+    if (S.trick.length) {                                                                     // ce que tout le monde apprend sur sa main
+        const V = S.vide[p], s = R.s || boS(S.trick[0].id), m = boMaitre(S).id, note = (c, f) => { V[c] = Math.min(V[c] === undefined ? 9 : V[c], f); };
+        if (boS(id) !== s) { note(s, -1); if (boS(id) !== S.trump) note(S.trump, -1); else if (!boBat(S, id, m)) note(S.trump, boF(m)); }
+        else if (!boBat(S, id, m) && boS(m) === s) note(s, boF(m));
+    }
+    S.hands[p] = S.hands[p].filter(x => x !== id); S.trick.push({ p, id }); S.vues.push(id);
+    const r = { p, id }, P = boPartis(S);
+    if (S.trick.length < P.length) { S.turn = boSuivant(S, p, q => S.dit[q]); return r; }
+    const w = boMaitre(S).p;
+    S.plis[w]++; S.last = { trick: S.trick, w }; S.log.push(S.last); S.trick = []; S.turn = w; r.w = w;
+    if (S.log.length === 5) { S.ph = 'fin'; r.fin = true; }
+    return r;
+}
+// ce que paie un bourru, et le compte de la donne
+const boPaie = pot => { const x = BO.O.paie === 'pot' ? pot : 2 * BO_MISE; return BO.O.plafond ? Math.min(x, BO.O.plafond) : x; };
+function boCompte(S, pot) {
+    const P = boPartis(S), gain = Array(S.n).fill(0), bourrus = S.seul ? [] : P.filter(p => !S.plis[p]);
+    let reste = 0, exempts = [];
+    if (!P.length) reste = pot;
+    else if (S.seul) gain[P[0]] = pot;
+    else if (BO.O.pot === 'plis') P.forEach(p => { gain[p] = pot * S.plis[p] / 5; });
+    else { const mx = Math.max(...S.plis), g = P.filter(p => S.plis[p] === mx); if (g.length === 1) gain[g[0]] = pot; else { reste = pot; exempts = g; } }        // Louisiane : le plus de plis prend tout ; à égalité, le pot reste
+    return { gain, bourrus, reste, exempts, paie: boPaie(pot) };
+}
+
+// --- L'ordinateur : il imagine les mains cachées d'après ce qu'il a vu, et finit la donne beaucoup de fois ---
+const boClone = S => ({ ...S, hands: S.hands.map(h => h.slice()), talon: S.talon.slice(), tas: S.tas.slice(), dit: S.dit.slice(), change: S.change.slice(), ecarts: S.ecarts.map(h => h.slice()), trick: S.trick.slice(), plis: S.plis.slice(), log: S.log.slice(), vues: S.vues.slice(), vide: S.vide.map(v => ({ ...v })) });
+// la force d'une main, à peu près en plis
+function boForce(H, T) {
+    let x = 0;
+    for (const id of H) x += boS(id) === T ? [0.3, 0.32, 0.36, 0.42, 0.52, 0.68, 0.85, 1][boF(id)] : [0, 0, 0, 0.03, 0.07, 0.15, 0.32, 0.62][boF(id)];
+    return x;
+}
+const BO_SEUIL = { 3: 1.0, 4: 1.15, 5: 1.25 };                                               // en dessous, un joueur prudent passe
+function boMonde(S, p, rnd = Math.random) {
+    const W = boClone(S), vu = new Set(S.vues.concat(S.hands[p], S.ecarts[p])), part = q => S.dit[q] !== false && q !== p;
+    if (BO.O.retourne === 'donneur') vu.add(S.up);
+    const U0 = BO_DECK.filter(id => !vu.has(id)), upEn = BO.O.retourne === 'donneur' && part(S.dealer) && !S.vues.includes(S.up) && !S.change[S.dealer];     // la 5e carte du donneur : tout le monde sait qu'il l'a (s'il n'a rien changé)
+    for (let essai = 0; ; essai++) {
+        const U = boMele(U0.slice(), rnd); let ok = true;
+        const Q = [...Array(S.n).keys()].filter(part).sort((a, b) => Object.keys(S.vide[b]).length - Object.keys(S.vide[a]).length);
+        for (const q of Q) {
+            const V = S.vide[q], H = upEn && q === S.dealer ? [S.up] : [];
+            while (H.length < S.hands[q].length) {
+                let i = U.findIndex(id => V[boS(id)] === undefined || boF(id) < V[boS(id)]);
+                if (i < 0) { ok = false; i = 0; }
+                H.push(U.splice(i, 1)[0]);
+            }
+            if (S.dit[q] && S.ph !== 'joue' && boForce(H, S.trump) < BO_SEUIL[S.n] - 0.15) ok = false;      // il a dit « je pars » : il a de quoi
+            W.hands[q] = H;
+        }
+        if (ok || essai > 12) { W.talon = U; W.tas = []; return W; }
+    }
+}
+function boVite(S, p) {
+    const { L, r } = boRegle(S, p);
+    if (L.length === 1) return L[0];
+    const T = S.trump, par = (A, f) => A.reduce((a, b) => (f(b) < f(a) ? b : a));
+    if (r === 'libre' && !S.trick.length) {
+        const at = L.filter(id => boS(id) === T), top = at.find(id => BO_ORDRE.slice(boF(id) + 1).every(x => S.vues.includes(x + T) || S.hands[p].includes(x + T)));
+        if (top) return top;
+        const roi = L.find(id => boS(id) !== T && boR(id) === 'R');
+        if (roi) return roi;
+        return par(L, id => -boF(id) + (boS(id) === T ? 3 : 0));
+    }
+    return par(L, id => boF(id) + (boS(id) === T ? 10 : 0));                                   // au plus juste
+}
+function boValeur(S, p, pot) {
+    const C = boCompte(S, pot);
+    return C.gain[p] - (C.bourrus.includes(p) ? C.paie : 0) + 0.8 * C.paie * C.bourrus.filter(q => q !== p).length / S.n + C.reste / S.n;
+}
+function boChangeVite(S, p) {                                                                  // les cartes à changer, à vue de nez
+    return S.hands[p].filter(id => boS(id) !== S.trump && boF(id) < 6).sort((a, b) => boF(a) - boF(b)).slice(0, BO.O.ech);
+}
+function boFinir(W, p, pot) {
+    while (W.ph !== 'fin') {
+        const q = W.turn;
+        if (W.ph === 'parle') boDit(W, q, boForce(W.hands[q], W.trump) >= BO_SEUIL[W.n] || (!boPartis(W).length && boNext(q, W.n) === boNext(W.dealer, W.n)));
+        else if (W.ph === 'change') boChange(W, q, boChangeVite(W, q));
+        else boJoue(W, q, boVite(W, q));
+    }
+    return boValeur(W, p, pot);
+}
+const boEssais = d => (TEST && TEST.boEssais) || d;
+const boBase = p => TEST && TEST.boBase && TEST.boBase[p];
+// partir ou passer ? on compte ce que rapporte la donne en moyenne (passer : rien, sauf une part du prochain pot)
+function boAiPart(p, S = BO.S, pot = BO.pot) {
+    const reste = S.dit.filter(x => x === null).length;
+    if (reste === 1 && !boPartis(S).length) return true;                                       // tout le monde a passé : le pot est à lui
+    if (boBase(p)) return boForce(S.hands[p], S.trump) >= BO_SEUIL[S.n];
+    let a = 0, b = 0;
+    const N = boEssais(150);
+    for (let k = 0; k < N; k++) { const W = boMonde(S, p), X = boClone(W); boDit(W, p, true); a += boFinir(W, p, pot); boDit(X, p, false); b += boFinir(X, p, pot); }
+    return a > b;
+}
+function boAiChange(p, S = BO.S, pot = BO.pot) {
+    if (boBase(p)) return boChangeVite(S, p);
+    const H = S.hands[p].slice().sort((a, b) => boF(a) + (boS(a) === S.trump ? 10 : 0) - boF(b) - (boS(b) === S.trump ? 10 : 0)), C = [[]];
+    for (let m = 1; m < 32; m++) { const c = H.filter((_, i) => m >> i & 1); if (c.length <= BO.O.ech && (BO.O.ech < 3 || m === (1 << c.length) - 1 || c.length < 3)) C.push(c); }
+    const tot = C.map(() => 0), N = boEssais(90);
+    for (let k = 0; k < N; k++) { const W = boMonde(S, p); C.forEach((c, i) => { const X = boClone(W); boChange(X, p, c); tot[i] += boFinir(X, p, pot); }); }
+    return C[tot.indexOf(Math.max(...tot))];
+}
+function boAi(p, S = BO.S, pot = BO.pot) {
+    const L = boLegal(S, p);
+    if (L.length === 1) return L[0];
+    if (boBase(p)) return boVite(S, p);
+    const tot = L.map(() => 0), N = boEssais(160);
+    for (let k = 0; k < N; k++) { const W = boMonde(S, p); L.forEach((id, i) => { const X = boClone(W); boJoue(X, p, id); tot[i] += boFinir(X, p, pot); }); }
+    return L[tot.indexOf(Math.max(...tot))];
+}
+// --- Affichage ---
+const boSym = s => `<span class="${RED[s] ? 'r' : ''}">${SYM[s]}</span>`;
+const boCourt = id => `<span class="${RED[boS(id)] ? 'r' : ''}">${boR(id)}${SYM[boS(id)]}</span>`;
+function boCardEl(id, cls = '') {
+    const d = document.createElement('div'), s = boS(id);
+    d.className = `card ${RED[s] ? 'red' : ''} ${BO.S && s === BO.S.trump ? 'boat' : ''} ${cls}`;
+    d.dataset.id = id;
+    d.innerHTML = `<div class="rk">${boR(id)}<span>${SUI(s)}</span></div><div class="mid">${SUI(s)}</div>`;
+    return d;
+}
+const boTot = v => String(Math.round(v * 10) / 10).replace('.', ',').replace('-', '−');
+const boSigne = v => (v > 0 ? '+' : '') + boTot(v);
+const boJ = v => `${boTot(v)} jeton${Math.abs(v) >= 2 ? 's' : ''}`;
+const boHumain = p => p === 0 && !(TEST && TEST.boBots);
+const boPeut = () => BO.active && BO.S && BO.S.ph !== 'fin' && !BO.occupe && boHumain(BO.S.turn);
+const boTrie = H => H.slice().sort((a, b) => (boS(a) === BO.S.trump) - (boS(b) === BO.S.trump) || SUITS.indexOf(boS(a)) - SUITS.indexOf(boS(b)) || boF(b) - boF(a));
+const BO_TAS = '<svg viewBox="0 0 74 62" aria-hidden="true">' + [[14, 46], [37, 50], [59, 45], [23, 35], [49, 36], [36, 24]].map(([x, y]) => `<ellipse cx="${x}" cy="${y + 4}" rx="14" ry="7.5" fill="#9a6b00"/><ellipse cx="${x}" cy="${y}" rx="14" ry="7.5" fill="#f2c14e" stroke="#b98200" stroke-width="1.2"/><ellipse cx="${x}" cy="${y}" rx="9" ry="4.4" fill="none" stroke="#b98200" stroke-width="1"/>`).join('') + '</svg>';
+
+function boSlot(p) {
+    const S = BO.S, vivant = S.trick.length, T = vivant ? S.trick : S.last ? S.last.trick : [], x = T.find(y => y.p === p), d = document.createElement('div');
+    d.className = 'boslot' + (vivant ? (boMaitre(S).p === p ? ' maitre' : '') : S.last ? ' fini' + (S.last.w === p ? ' win' : '') : '');
+    d.appendChild(x ? boCardEl(x.id) : Object.assign(document.createElement('div'), { className: 'bovide' }));
+    return d;
+}
+function boEtat(p) {                                                                          // ce que fait un joueur, en deux mots
+    const S = BO.S;
+    if (S.dit[p] === false) return 'passe';
+    if (S.dit[p] === null) return S.turn === p && S.ph === 'parle' ? '…' : '&nbsp;';
+    if (S.ph === 'joue' || S.ph === 'fin') return S.seul ? 'part seul' : S.plis[p] ? `${S.plis[p]} pli${S.plis[p] > 1 ? 's' : ''}` : S.ph === 'fin' ? '<span class="rouge">bourru !</span>' : '0 pli';
+    return S.change[p] === null ? 'part ✊' : S.change[p] ? `change ${S.change[p]}` : 'garde tout';
+}
+function boRender() {
+    const S = BO.S;
+    if (!BO.active || !S) return;
+    $('bo-stats').innerHTML = `<span class="chip${S.ph !== 'fin' && S.turn === 0 ? ' tchip' : ''}"><b>${boTot(BO.J[0])}</b> jetons</span><span class="chip">donne ${BO.donne}/${BO.O.donnes}</span>`;
+    $('bo-info').innerHTML = `<span>Atout <b>${boSym(S.trump)}</b> ${SUIT_NAME[S.trump]}</span><span>${BO.O.pot === 'plis' ? `<b>${boTot(BO.pot / 5)}</b> par pli` : 'le plus de plis prend tout'}</span>${infoBtn('bo-i')}`;
+    const O = $('bo-opps');
+    O.innerHTML = '';
+    for (let p = 1; p < S.n; p++) {
+        const col = document.createElement('div');
+        col.className = 'bocol';
+        col.innerHTML = `<div class="bocase${S.ph !== 'fin' && S.turn === p ? ' turn' : ''}${S.dit[p] === false ? ' passe' : ''}"><b class="n">${boName(p)}</b>${S.dealer === p ? (S.n === 5 ? '<b>D</b> · ' : 'donne · ') : ''}${boTot(BO.J[p])}${S.n === 5 ? ' j.' : ' jetons'}<br>` +
+            `<span class="st">${boEtat(p)}</span><div class="bomain">${'<i></i>'.repeat(S.hands[p].length)}</div></div>`;
+        col.appendChild(boSlot(p));
+        O.appendChild(col);
+    }
+    const A = $('bo-atout'), cachee = BO.O.retourne === 'donneur' && (S.ph !== 'parle' && S.ph !== 'change');   // la 5e carte du donneur a rejoint sa main : on ne montre plus que la couleur
+    A.innerHTML = cachee ? `<div class="grand">${boSym(S.trump)}</div>` : '';
+    if (!cachee) A.appendChild(boCardEl(S.up));
+    A.insertAdjacentHTML('beforeend', '<span class="lib">atout</span>');
+    $('bo-pot').innerHTML = `${BO_TAS}<span class="n">${boTot(BO.pot)}</span><span class="lib">pot</span>`;
+    $('bo-moi').innerHTML = ''; $('bo-moi').appendChild(boSlot(0));
+    const B = $('bo-acts'), can = boPeut(), b = (t, d, cls = '') => B.insertAdjacentHTML('beforeend', `<button class="act ${cls}" data-bo="${d}">${t}</button>`);
+    B.innerHTML = '';
+    if (can && S.ph === 'parle') { b('✊ Je pars', 'part', 'go'); b('Je passe', 'passe', 'non'); }
+    else if (can && S.ph === 'change') b(BO.sel.length ? `Changer ${BO.sel.length} carte${BO.sel.length > 1 ? 's' : ''}` : 'Tout garder', 'change', 'go');
+    else if (can && BO.sel.length) b(`Jouer ${boArt(BO.sel[0])}`, 'joue', 'go');
+    else if (S.dit[0] === false && S.ph !== 'fin' && !BO.vite && !boHumain(S.turn)) b('⏩ Voir la fin', 'vite', 'non');
+    $('bo-hint').disabled = !can;
+    const me = $('bo-me');
+    me.className = 'pname t0' + (S.ph !== 'fin' && S.turn === 0 ? ' turn' : '');
+    me.innerHTML = `${boName(0)}${S.dealer === 0 ? ' · tu donnes' : ''}${S.dit[0] === null ? '' : ' · ' + (S.dit[0] === false ? 'tu passes' : boEtat(0))} · <b>${boTot(BO.J[0])}</b> jetons`;
+    const H = $('bo-hand'), L = can && S.ph === 'joue' ? boLegal(S, 0) : S.hands[0], mortes = S.dit[0] === false;
+    H.innerHTML = '';
+    boTrie(mortes ? S.ecarts[0] : S.hands[0]).forEach(id => H.appendChild(boCardEl(id, (BO.sel.includes(id) ? (S.ph === 'change' ? 'jete' : 'sel') : '') + (mortes || !L.includes(id) ? ' dim' : ''))));
+}
+function boMsg(h, err = false) { const m = $('bo-msg'); m.innerHTML = `<div>${h}</div>`; m.className = err ? 'err' : ''; if (m.firstChild.offsetHeight > m.clientHeight) m.classList.add('petit'); }
+
+function boATon() {
+    const S = BO.S;
+    if (S.ph === 'parle') return `À toi : tu pars ou tu passes ? <small>Partir sans faire de pli coûte ${boJ(boPaie(BO.pot))}.</small>`;
+    if (S.ph === 'change') return `Touche ${BO.O.ech >= 5 ? 'les cartes' : BO.O.ech > 1 ? `1 ou ${BO.O.ech} cartes` : 'une carte'} à changer, ou garde tout.`;
+    if (!S.trick.length) return 'À toi d\'entamer.';
+    const R = boRegle(S, 0), m = boMaitre(S);
+    return `À toi : ${boArt(m.id)} (${boName(m.p)}) est maître. ` + ({ monter: 'Il faut monter.', fournir: `Fournis du ${SUIT_NAME[R.s]}.`, couper: 'Il faut couper.', surcouper: 'Il faut surcouper.', atout: 'Il faut mettre un atout, même plus petit.', libre: 'Joue ce que tu veux.' })[R.r];
+}
+// on continue : à toi, à l'ordinateur, ou fin de la donne
+function boSuite(m, pause = false) {
+    BO.sel = [];
+    boSave(); boRender();
+    if (BO.S.ph === 'fin') { boMsg(m); BO.occupe = true; const g = BO.gen; setTimeout(() => { if (!HALTED && g === BO.gen) { BO.occupe = false; boTermine(); } }, ms(BO.vite ? 300 : 1700)); return; }
+    if (boHumain(BO.S.turn)) { boMsg((m ? m + '<br>' : '') + '<b>' + boATon() + '</b>'); return; }
+    boMsg(m); boOrdi(pause);
+}
+const boVit = () => (BO.vite ? 60 : ({ 'très lente': 1800, lente: 1150, normale: 800, rapide: 320 })[OPT.speed] || 800);
+async function boOrdi(pause) {
+    const g = BO.gen, S = BO.S, p = S.turn;
+    BO.occupe = true; boRender();
+    await sleep(pause ? boVit() * 2.1 : boVit());
+    if (HALTED || !BO.active || g !== BO.gen) return;
+    BO.occupe = false;
+    if (S.ph === 'parle') boFaitDit(p, boAiPart(p));
+    else if (S.ph === 'change') boFaitChange(p, boAiChange(p));
+    else boFaitJoue(p, boAi(p));
+}
+function boFaitDit(p, part) {
+    const r = boDit(BO.S, p, part);
+    if (!r) { BO.errs.push('dit'); return; }
+    let m = p === 0 ? (part ? 'Tu tapes du poing : tu pars !' : 'Tu passes : tu ne risques rien.') : `${boName(p)} ${part ? 'tape du poing : il part !' : 'passe.'}`;
+    if (r.suite) { const P = boPartis(BO.S); m += ` ${P.length} joueurs partent.`; }
+    boSuite(m, r.suite);
+}
+function boFaitChange(p, ids) {
+    const r = boChange(BO.S, p, ids);
+    if (!r) { BO.errs.push('change'); return; }
+    const k = r.n;
+    boSuite(p === 0 ? (k ? `Tu changes ${k} carte${k > 1 ? 's' : ''}.` : 'Tu gardes tes cartes.') : `${boName(p)} ${k ? `change ${k} carte${k > 1 ? 's' : ''}` : 'garde tout'}.`, BO.S.ph === 'joue');
+}
+function boFaitJoue(p, id) {
+    const r = boJoue(BO.S, p, id);
+    if (!r) { BO.errs.push('joue ' + id); return; }
+    const S = BO.S;
+    boSuite(r.w === undefined ? `${p === 0 ? 'Tu joues' : boName(p) + ' joue'} ${boArt(id)}${boS(id) === S.trump ? ' (atout)' : ''}.`
+        : `<b>${r.w === 0 ? 'Tu prends' : boName(r.w) + ' prend'} le pli</b> avec ${boArt(S.last.trick.find(x => x.p === r.w).id)}.`, r.w !== undefined);
+}
+
+// --- Fin de la donne, de la partie ---
+function boTermine() {
+    const S = BO.S;
+    if (!S.fini) {
+        const C = boCompte(S, BO.pot), avant = BO.pot;
+        S.fin = { ...C, pot: avant };
+        for (let p = 0; p < S.n; p++) BO.J[p] += C.gain[p] - (C.bourrus.includes(p) ? C.paie : 0);
+        BO.pot = C.reste + C.bourrus.length * C.paie; BO.bourrus = C.bourrus; BO.exempts = C.exempts;
+        S.fini = true;
+        // la partie s'arrête après le nombre de donnes prévu, quand le pot est vide ; s'il traîne encore 7 donnes plus tard, on le partage
+        BO.over = BO.donne >= BO.O.donnes && (!BO.pot || BO.donne >= BO.O.donnes + 7);
+        if (BO.over && BO.pot) { S.fin.partage = BO.pot / S.n; BO.J = BO.J.map(x => x + BO.pot / S.n); BO.pot = 0; }
+        BO.history.push({ d: BO.donne, dit: S.dit.slice(), plis: S.plis.slice(), pot: avant, b: C.bourrus, J: BO.J.slice() });
+        const mx = Math.max(...BO.J);
+        BO.winners = BO.over ? BO.J.map((x, p) => (x > mx - 1e-6 ? p : -1)).filter(p => p >= 0) : [];
+        if (!(TEST && TEST.boBots)) boStat(s => { s.manches++; if (C.gain[0] > 0) s.gagnees++; if (C.bourrus.includes(0)) s.bourrus++; if (BO.over) { s.parties++; if (BO.winners.length === 1 && BO.winners[0] === 0) s.partiesGagnees++; } });
+        boSave(); boRender();
+    }
+    hook('onBoDonne', S, BO);
+    if (TEST && TEST.boBots) { setTimeout(() => { if (!(TEST.stop && TEST.stop())) (BO.over ? boPartie() : boDonne()); }, 0); return; }
+    boResultat();
+}
+function boResultat() {
+    const S = BO.S, F = S.fin, P = boPartis(S), B = F.bourrus, lg = [...Array(S.n).keys()];
+    const tete = !P.length ? 'Personne ne part : le pot attend' : S.seul ? (P[0] === 0 ? 'Tu pars seul : le pot est à toi !' : `${boName(P[0])} part seul et prend le pot`)
+        : B.includes(0) ? 'Tu es bourru !' : F.reste ? 'Égalité : le pot reste' : F.gain[0] > 0 ? (F.gain[0] === F.pot ? 'Tu ramasses tout le pot !' : `Tu gagnes ${boJ(F.gain[0])}`) : S.dit[0] ? 'Rien pour toi' : 'Tu avais passé';
+    const tab = `<table class="sheet"><tr><th></th><th>Plis</th><th>Pot de ${boTot(F.pot)}</th><th>Jetons</th></tr>` + lg.map(p => `<tr><td style="text-align:left">${boName(p)}</td><td>${S.dit[p] ? (S.seul ? 'seul' : S.plis[p]) : 'passe'}</td>` +
+        `<td>${B.includes(p) ? `<b style="color:#c62828">bourru ${boSigne(-F.paie)}</b>` : F.gain[p] ? '<b>' + boSigne(F.gain[p]) + '</b>' : '–'}</td><td><b>${boTot(BO.J[p])}</b></td></tr>`).join('') + '</table>';
+    const qui = B.map(p => (p === 0 ? 'toi' : boName(p))).join(' et ');
+    let suite, btns;
+    if (BO.over) {
+        const w = BO.winners;
+        suite = (F.partage ? `<p>Le pot traînait depuis trop longtemps : on le partage (${boSigne(F.partage)} chacun).</p>` : '') + `<div class="winner">${w.length > 1 ? `Partie nulle entre ${w.map(boName).join(' et ')}.` : w[0] === 0 ? 'Tu gagnes la partie !' : `${boName(w[0])} gagne la partie.`}</div>`;
+        btns = [{ label: 'Nouvelle partie', value: 'new' }];
+    } else {
+        const neuf = !BO.pot;
+        suite = `<div class="next">${neuf ? `Pas de bourru : <b>pot neuf</b>, chacun remet ${BO_MISE} jetons.` : `Prochain pot : <b>${boTot(BO.pot)}</b>${B.length ? `, payé par ${qui}` : ''}${BO.O.pot === 'tout' ? ', plus les mises' : ''}.`}${BO.donne >= BO.O.donnes ? '<br>C\'était la dernière donne, mais il reste un pot : on continue !' : ''}</div>`;
+        btns = [{ label: 'Donne suivante', value: 'next' }];
+    }
+    if (S.log.length) btns.push({ label: 'Voir les plis', sec: true, action: boPlis });
+    btns.push({ label: '🏠 Écran de départ', value: 'home', sec: true });
+    const g = BO.gen;
+    modal(`<div class="endgame"><div class="trophy">${B.includes(0) ? '😬' : F.gain[0] > 0 ? '💰' : '🃏'}</div><h3>${tete}</h3>${tab}${suite}</div>`, btns, 2).then(v => {
+        if (g !== BO.gen) return;
+        if (v === 'next') boDonne(); else if (v === 'new') boPartie(); else { boSave(); location.reload(); }
+    });
+}
+function boPlis() {
+    const S = BO.S;
+    modal('<h3>Les plis de la donne</h3>' + (S.log.length ? S.log.map((t, i) => `<div class="bopli"><b>${i + 1}.</b> ${t.trick.map(x => `${x.p === t.w ? '<b>' : ''}${boName(x.p)} ${boCourt(x.id)}${x.p === t.w ? '</b>' : ''}`).join(', ')} <small>→ ${boName(t.w)}</small></div>`).join('') : '<p>Aucun pli pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 3);
+}
+function boInfo() {
+    const S = BO.S, vues = new Set(S.vues.concat(S.ecarts[0])), mine = new Set(S.hands[0]), L = S.last;
+    const rang = s => infoRow(boSym(s), infoSuit(BO_ORDRE.slice().reverse().map(r => ({ id: r + s, r })), vues, mine, x => x.r), s === S.trump ? 'atout' : '');
+    infoPage('La Bourre', [
+        { h: 'Le pot', html: `<p><b>${boJ(BO.pot)}</b>${BO.O.pot === 'plis' ? ` : ${boTot(BO.pot / 5)} par pli.` : ' pour celui qui fait le plus de plis.'}<br>Un bourru paiera ${boJ(boPaie(BO.pot))}.</p>` },
+        { h: 'Les cartes', html: [S.trump].concat(SUITS.filter(s => s !== S.trump)).map(rang).join('') + INFO_LEG + `<p><small>Barrées aussi : ${BO.O.retourne === 'part' ? 'la carte d\'atout retournée et ' : ''}les cartes que tu as rendues. D'autres dorment au talon ou chez ceux qui ont passé.</small></p>` },
+        L && { h: 'Le dernier pli', html: infoTrick(L.trick.map(x => ({ who: boName(x.p), h: boCourt(x.id), w: x.p === L.w })), `${boName(L.w)} l'a pris.`) },
+    ]);
+}
+
+// --- Le joueur ---
+function boRefus(id) {
+    const S = BO.S, R = boRegle(S, 0), c = SUIT_NAME[R.s], T = SUIT_NAME[S.trump];
+    if (R.r === 'fournir' || R.r === 'atout') return R.r === 'fournir' ? `Il faut fournir : tu as du ${c}.` : `Tu n'as pas de ${c} : il faut mettre un atout, même s'il ne prend pas.`;
+    return ({ monter: boS(id) === R.s ? `Il faut monter : tu as plus fort que ${boArt(R.m)}.` : `Il faut fournir : tu as du ${c}, et plus fort que ${boArt(R.m)}.`,
+        couper: `Tu n'as pas de ${c} : il faut couper avec un atout (${T}).`, surcouper: boS(id) === S.trump ? `Il faut surcouper : tu as un atout plus fort que ${boArt(R.m)}.` : `Tu n'as pas de ${c} : il faut surcouper ${boArt(R.m)}.` })[R.r] || 'Carte impossible.';
+}
+function boTouche(id) {
+    const S = BO.S;
+    if (!boPeut() || !S.hands[0].includes(id)) return;
+    if (S.ph === 'parle') { boMsg('<b>' + boATon() + '</b>'); return; }
+    if (S.ph === 'change') {
+        if (BO.sel.includes(id)) BO.sel = BO.sel.filter(x => x !== id);
+        else if (BO.sel.length >= BO.O.ech) { boMsg(`❌ On ne change que ${BO.O.ech} carte${BO.O.ech > 1 ? 's' : ''} au plus. Touche une carte choisie pour la garder.`, true); return; }
+        else BO.sel.push(id);
+        boRender(); boMsg(BO.sel.length ? `Tu rends ${BO.sel.map(boArt).join(' et ')}.` : '<b>' + boATon() + '</b>');
+        return;
+    }
+    if (!boLegal(S, 0).includes(id)) { boMsg('❌ ' + boRefus(id), true); return; }
+    if (BO.sel[0] === id) { BO.sel = []; boRender(); boMsg('<b>' + boATon() + '</b>'); return; }
+    BO.sel = [id]; boRender();
+    if (!S.trick.length) { boMsg(`Tu entames avec ${boArt(id)} ?`); return; }
+    const m = boMaitre(S), der = S.trick.length === boPartis(S).length - 1, prend = boBat(S, id, m.id);
+    boMsg(`${ucf(boArt(id))} ${prend ? (der ? 'prend le pli.' : 'passe devant.') : `laisse le pli à ${boName(m.p)}${der ? '' : ' pour l\'instant'}.`}`);
+}
+function boIndice() {
+    const S = BO.S;
+    if (!boPeut()) return;
+    if (S.ph === 'parle') {
+        const part = boAiPart(0), T = S.hands[0].filter(id => boS(id) === S.trump).length, R = S.hands[0].filter(id => boR(id) === 'R').length;
+        boMsg(`💡 ${part ? 'Pars' : 'Passe'} : ${T ? `${T} atout${T > 1 ? 's' : ''}` : 'pas d\'atout'}${R ? ` et ${R} roi${R > 1 ? 's' : ''}` : ''}, ${part ? 'tu as de bonnes chances de faire au moins un pli' : 'le risque d\'être bourru est trop grand'}.`); return;
+    }
+    if (S.ph === 'change') { BO.sel = boAiChange(0).slice(); boRender(); boMsg(BO.sel.length ? `💡 Change ${BO.sel.map(boArt).join(' et ')}.` : '💡 Garde tout.'); return; }
+    const id = boAi(0), L = boLegal(S, 0), m = S.trick.length ? boMaitre(S) : null;
+    BO.sel = [id]; boRender();
+    boMsg(`💡 Joue ${boArt(id)} : ${L.length === 1 ? 'c\'est la seule carte permise' : !m ? (boF(id) === 7 ? 'personne n\'a plus fort dans cette couleur' : 'c\'est la meilleure entame') : boBat(S, id, m.id) ? 'elle passe devant sans gaspiller' : 'tu gardes tes meilleures cartes'}.`);
+}
+
+// --- Démarrage, enregistrement ---
+function boDonne() {
+    BO.gen++; BO.donne++; BO.sel = []; BO.occupe = false; BO.vite = false;
+    if (BO.donne > 1) BO.dealer = boNext(BO.dealer, BO.n);
+    const neuf = !BO.pot;                                                                     // pot neuf : tout le monde mise ; sinon (en Louisiane) seuls misent ceux qui ne sont ni bourrus ni à égalité
+    for (let p = 0; p < BO.n; p++) if (neuf || (BO.O.pot === 'tout' && !BO.bourrus.includes(p) && !BO.exempts.includes(p))) { BO.J[p] -= BO_MISE; BO.pot += BO_MISE; }
+    const seed = TEST && TEST.seed !== undefined ? TEST.seed * 1000 + (BO.k = (BO.k || 0) + 1) : undefined;
+    BO.S = boNouvelle(BO.n, BO.dealer, seed === undefined ? Math.random : solRng(seed));
+    boSuite(`Donne ${BO.donne} : ${neuf ? `chacun met ${BO_MISE} jetons, ` : ''}pot de ${boTot(BO.pot)}. ${ucf(boArt(BO.S.up))} : atout ${SUIT_NAME[BO.S.trump]}.`, true);
+}
+function boPartie() {
+    BO.gen++; const g = BO.gen;
+    tirageAuSort(Object.assign(tirFr(['7', '8', '9', '10', 'A', 'V', 'D', 'R']), {
+        jeu: 'bourre', n: BO.n, nom: boName, suivant: p => boNext(p, BO.n), regle: 'donne', defaut: () => 0,
+        intro: 'Chacun tire une carte : la plus forte donne (à la Bourre : Roi, Dame, Valet, As, 10…). Son voisin de gauche parle le premier.',
+    }), d => {
+        if (g !== BO.gen) return;
+        Object.assign(BO, { dealer: d, donne: 0, history: [], over: false, winners: [], pot: 0, bourrus: [], exempts: [], J: Array(BO.n).fill(BO_DEPART) });
+        boDonne();
+    });
+}
+const boReg = o => ({ ech: [0, 2, 5].includes(+o.ech) && o.ech !== undefined ? +o.ech : 2, retourne: o.retourne === 'donneur' ? 'donneur' : 'part', pot: o.pot === 'tout' ? 'tout' : 'plis', paie: o.paie === 'mises' ? 'mises' : 'pot', plafond: [0, 50, 100].includes(+o.plafond) && o.plafond !== undefined ? +o.plafond : 50, donnes: [7, 14, 21].includes(+o.donnes) ? +o.donnes : 7 });
+function boStart(o) {
+    BO.active = true; BO.gen++; BO.occupe = false; BO.vite = false; BO.sel = [];
+    $('bourre').hidden = false;
+    const s = o.resume ? loadJSON('bourre_game', null) : null;
+    if (s && s.S) {
+        Object.assign(BO, s);
+        if (BO.S.ph === 'fin') { boRender(); boTermine(); return; }
+        boSuite('Partie reprise.');
+        return;
+    }
+    BO.n = [3, 4, 5].includes(+o.n) ? +o.n : 4; BO.S = null; BO.O = boReg(o);
+    boPartie();
+}
+function boSave() {
+    if (TEST && !TEST.boSave) return;
+    const { S, n, O, J, pot, dealer, donne, history, bourrus, exempts, over, winners } = BO;
+    saveJSON('bourre_game', { S, n, O, J, pot, dealer, donne, history, bourrus, exempts, over, winners });
+}
+const boStats = () => Object.assign({ manches: 0, gagnees: 0, bourrus: 0, parties: 0, partiesGagnees: 0 }, loadJSON('bourre_stats', {}));
+function boStat(f) { const s = boStats(); f(s); if (!TEST || TEST.boSave) saveJSON('bourre_stats', s); }
+
+async function boMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Plis et jetons de chaque donne</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes, parties, et combien de fois bourru</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>On repart à ${BO_DEPART} jetons</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') {
+        const lg = [...Array(BO.n).keys()];
+        modal('<h3>Feuille de marque</h3>' + (BO.history.length ? `<table class="sheet"><tr><th>#</th><th>Pot</th>${lg.map(p => `<th>${boName(p)}</th>`).join('')}</tr>` +
+            BO.history.map(h => `<tr><td>${h.d}</td><td style="text-align:right">${boTot(h.pot)}</td>${lg.map(p => `<td>${h.b.includes(p) ? '<b style="color:#c62828">bourru</b>' : h.dit[p] ? h.plis[p] + (h.plis[p] > 1 ? ' plis' : ' pli') : '–'}<br><small>${boTot(h.J[p])}</small></td>`).join('')}</tr>`).join('') + '</table><p style="font-size:12px;color:#666">« – » : il a passé. En petit : les jetons après la donne.</p>' : '<p>Aucune donne terminée pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'stats') {
+        const s = boStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques de la Bourre</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Avec un gain</th><th>%</th></tr><tr><td>Donnes</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr>
+            <tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table><p>Bourru <b>${s.bourrus}</b> fois.</p>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie ?')) boPartie(); }
+    else if (v === 'home') { boSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function boRulesHTML() {
+    const O = BO.O, n = BO.n, plis = O.pot === 'plis';
+    return `<h3>Règles : la Bourre</h3>${originHTML('bourre')}
+    <h4>En bref</h4><p>${n} joueurs, chacun pour soi. On regarde ses 5 cartes et on décide : <b>partir</b> ou <b>passer</b>. Ceux qui partent se disputent le pot en 5 plis. Mais celui qui part et ne fait <b>aucun pli</b> est « <b>bourru</b> », et il paie !</p>
+    <h4>Les cartes</h4><p>32 cartes. De la plus forte à la plus faible : <b>Roi, Dame, Valet, As, 10, 9, 8, 7</b>. Attention, l'As est sous le Valet !</p>
+    <h4>La donne</h4><ul><li>Pot neuf : chacun met ${BO_MISE} jetons. On reçoit 5 cartes.</li>
+        <li>${O.retourne === 'part' ? 'Une carte de plus est retournée : sa couleur est l\'<b>atout</b>. Elle n\'est à personne.' : 'Option choisie : la 5<sup>e</sup> carte du donneur est montrée à tous. Sa couleur est l\'<b>atout</b>, et il la garde.'}</li>
+        <li>On parle à partir de la gauche du donneur : « <b>je pars</b> » (en tapant du poing sur la table) ou « je passe ». Passer ne coûte rien. Si un seul part, le pot est à lui ; si personne ne part, le pot attend la donne suivante.</li>
+        ${O.ech ? `<li><b>L'échange</b> : chacun de ceux qui partent peut rendre ${O.ech >= 5 ? 'autant de cartes qu\'il veut' : `1 ou ${O.ech} cartes`} et en reprendre autant au talon. (Talon fini : on remêle les cartes rendues.)</li>` : '<li>Option choisie : pas d\'échange, on joue avec ses 5 cartes.</li>'}</ul>
+    <h4>Les plis</h4><ul><li>Il faut <b>fournir</b> la couleur demandée, en <b>montant</b> si on peut (jouer plus fort que la carte maîtresse).</li><li>Pas de cette couleur : il faut <b>couper</b>, et surcouper si on peut. Si on ne peut pas passer devant, on met quand même un atout.</li><li>Ni couleur ni atout : on joue ce qu'on veut.</li><li>Le gagnant du pli entame le suivant.</li></ul>
+    <h4>Le pot</h4><ul><li>${plis ? '<b>Chaque pli rapporte un cinquième du pot.</b> Exemple : pot de 20, 2 plis = 8 jetons.' : 'Option choisie (Louisiane) : celui qui fait <b>le plus de plis</b> prend tout. À égalité, le pot reste pour la donne suivante.'}</li>
+        <li>Chaque <b>bourru</b> met dans le prochain pot ${O.paie === 'pot' ? 'autant que le pot qu\'on vient de jouer' : `le double de la mise (${2 * BO_MISE} jetons)`}${O.paie === 'pot' ? (O.plafond ? `, sans dépasser ${O.plafond} jetons (le plafond choisi)` : ', sans limite (option choisie)') : ''}.</li>
+        <li>${plis ? 'Quand il y a un bourru, les autres ne misent pas : c\'est lui qui régale. Sans bourru : <b>pot neuf</b>, chacun remet sa mise.' : 'Les autres remettent leur mise, sauf ceux qui étaient à égalité.'}</li></ul>
+    <h4>La partie</h4><p>Chacun part avec ${BO_DEPART} jetons (on peut finir avec des dettes, en négatif). On joue <b>${O.donnes} donnes</b> ; s'il reste un pot à la fin, on continue jusqu'à ce qu'il soit vidé (7 donnes de plus au maximum, puis on le partage). Le plus riche gagne.</p>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte, puis « Jouer » ; touche-la encore pour la remettre. Pour l'échange, touche les cartes à rendre.</li><li>Les cartes interdites sont assombries : touche-les, le jeu dit pourquoi. ℹ️ montre les cartes tombées, 💡 donne un conseil (même pour partir ou passer).</li><li>Tu as passé ? « ⏩ Voir la fin » termine vite la donne.</li></ul>`;
+}
+$('bo-hand').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) boTouche(c.dataset.id); });
+$('bo-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-bo]'), S = BO.S;
+    if (!b) return;
+    if (b.dataset.bo === 'vite') { BO.vite = true; boRender(); return; }
+    if (!boPeut()) return;
+    if (S.ph === 'parle') boFaitDit(0, b.dataset.bo === 'part');
+    else if (S.ph === 'change') boFaitChange(0, BO.sel.slice());
+    else if (BO.sel.length) boFaitJoue(0, BO.sel[0]);
+});
+$('bo-info').addEventListener('click', () => { if (BO.S) boInfo(); });
+$('bo-hint').addEventListener('click', boIndice);
+$('bo-rules').addEventListener('click', () => showHelp(boRulesHTML()));
+$('bo-menu').addEventListener('click', boMenu);
+document.addEventListener('visibilitychange', () => { if (BO.active && BO.S && !TIRAGE_EN_COURS) boSave(); });
+// La Bourre : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, la reprendre, la tester
+declareJeu({
+    id: 'bourre',
+    pays: 'France, pays d\'Oc',
+    nom: 'La Bourre',
+    famille: 'plis',
+    sous: '3 à 5, plis et mises',
+    desc: 'Le jeu de cartes des pays d\'Oc : 5 cartes, un pot au milieu, et on décide de partir ou de passer. Chaque pli rapporte sa part du pot, mais celui qui part et ne fait aucun pli est « bourru » : c\'est lui qui remplit le pot suivant !',
+    origine: `La « borra » se joue dans le Sud-Ouest et les pays d'Oc ; les poilus y jouaient dans les tranchées de 14-18. On en rapproche l'expression « être à la bourre » : le bourru est celui qui n'a pas fait de pli. Elle descendrait d'un jeu espagnol, le « burro » (l'âne), et elle a traversé l'Atlantique : en Louisiane, les Cajuns jouent au « bourré ». Les règles changent d'un village à l'autre : celles-ci réunissent plusieurs textes français, et Pagat pour la Louisiane ; les différences sont dans les réglages.`,
+    actif: () => BO.active,
+    enregistrer: () => { if (BO.S) boSave(); },
+    partie: () => { const s = loadJSON('bourre_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre la Bourre · donne ${s.donne} · ${boTot(s.J[0])} jetons`,
+    enregistree: s => `Bourre enregistrée : donne ${s.donne}, tu as <b>${boTot(s.J[0])}</b> jetons.`,
+    reprendre: () => boStart({ resume: true }),
+    ordis: o => o.boN - 1,
+    places: o => (o.boN === 4 ? PLACES : null),
+    reglages: [{
+        lignes: [
+            { titre: 'Joueurs', cle: 'boN', choix: [[3, 'À 3'], [4, 'À 4'], [5, 'À 5']], defaut: 4 },
+            { titre: 'L\'échange, quand on part', cle: 'boEch', choix: [[2, '1 ou 2 cartes'], [0, 'Pas d\'échange'], [5, 'Autant qu\'on veut']], defaut: 2 },
+            { titre: 'La carte d\'atout', cle: 'boRet', choix: [['part', 'Une carte à part'], ['donneur', 'La 5e du donneur']], defaut: 'part' },
+            { titre: 'Le pot', cle: 'boPot', choix: [['plis', 'Partagé selon les plis'], ['tout', 'Au plus de plis (Louisiane)']], defaut: 'plis' },
+            { titre: 'Le bourru paie', cle: 'boPaie', choix: [['pot', 'Autant que le pot'], ['mises', 'Le double de la mise']], defaut: 'pot' },
+            { titre: 'Sans dépasser', cle: 'boPlaf', choix: [[50, '50 jetons'], [100, '100 jetons'], [0, 'Pas de limite']], defaut: 50, visible: o => o.boPaie === 'pot' },
+            { titre: 'La partie', cle: 'boNb', choix: [[7, '7 donnes'], [14, '14 donnes'], [21, '21 donnes']], defaut: 7 },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `32 cartes : Roi, Dame, Valet, As, 10, 9, 8, 7. Mise de 5 jetons, 100 au départ. ${o.boPot === 'plis' ? 'Chaque pli vaut un cinquième du pot.' : 'Le plus de plis prend tout le pot.'}` + resultatsHTML(boStats()),
+    }],
+    lancer: o => boStart({ n: o.boN, ech: o.boEch, retourne: o.boRet, pot: o.boPot, paie: o.boPaie, plafond: o.boPlaf, donnes: o.boNb }),
+    regles: o => avecTemp(BO, { n: o.boN, O: boReg({ ech: o.boEch, retourne: o.boRet, pot: o.boPot, paie: o.boPaie, plafond: o.boPlaf, donnes: o.boNb }) }, boRulesHTML),
+    test: T => boStart(T),
 });
 // =====================================================================
 // BRISCA (Espagne) : 40 cartes espagnoles, toi contre l'ordinateur, 3 cartes en main, une couleur d'atout
