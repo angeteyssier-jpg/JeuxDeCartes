@@ -4298,7 +4298,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.49';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.50';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -45204,7 +45204,7 @@ declareJeu({
 // =====================================================================
 const HA = {
     active: false, S: null, n: 3, nb: 12, manche: 0, pts: [0, 0, 0], oya: 0, history: [], fin: false, niv: 2, winner: -1,
-    O: { yaku: true, saule: '20', fuke: false, main: false, ba: false }, sel: null, busy: false, gen: 0, deals: 0, log: [], lp: -1, errs: [],
+    O: { yaku: true, saule: '20', fuke: false, main: false, ba: false, demon: false }, sel: null, busy: false, gen: 0, deals: 0, log: [], lp: -1, errs: [],
 };
 const HA_V = { L: 20, A: 10, R: 5, P: 1 };
 const haM = id => KK_BY[id].m, haV = id => HA_V[KK_BY[id].t];
@@ -45236,7 +45236,7 @@ const HA_Y = Object.fromEntries(HA_YAKU.map(y => [y.k, y]));
 function haYaku(C, O) {
     if (!O.yaku) return [];
     const a = new Set(C), f = HA_YAKU.filter(y => { let n = 0; for (const id of y.c) if (a.has(id)) n++; return n >= (y.nb || y.c.length); }), K = new Set(f.map(y => y.k));
-    return f.filter(y => !(y.sans && y.sans.some(k => K.has(k))) && !(y.k === 'ame' && O.saule === 'non'));
+    return f.filter(y => !(y.sans && y.sans.some(k => K.has(k))) && !(y.k === 'ame' && (O.saule === 'non' || O.demon)));
 }
 
 // ================= La donne et le tour =================
@@ -45245,23 +45245,28 @@ const haTri = H => H.sort((a, b) => haM(a) - haM(b) || 'LARP'.indexOf(KK_BY[a].t
 function haMelange(L, rnd) { const d = L.slice(); for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } return d; }
 function haDonne(n, O, oya, rnd) {
     const [h, t] = HA_DONNE[n]; let d, table, hands, k = 0;
-    do { d = haMelange(KK_CARDS.map(c => c.id), rnd); hands = Array.from({ length: n }, () => haTri(d.splice(-h))); table = d.splice(-t); k++; } while (table.some(x => table.filter(y => haM(y) === haM(x)).length === 4) && k < 60);      // les 4 cartes d'un mois sur la table : on redonne
+    do { d = haMelange(KK_CARDS.map(c => c.id), rnd); hands = Array.from({ length: n }, () => haTri(d.splice(-h))); table = d.splice(-t); k++; } while ((table.some(x => table.filter(y => haM(y) === haM(x)).length === 4) || (O.demon && ['11a', '11b', '11c'].every(x => table.includes(x)))) && k < 60);      // les 4 cartes d'un mois sur la table : on redonne
     // les cartes de la donne, si on joue ces règles-là : une main sans valeur ; une lumière sur la table qui double ou triple
     const main = hands.map(H => { if (!O.main || h !== 7) return 0; const s = H.filter(id => KK_BY[id].t === 'P').length; return s === 7 ? 30 : s === 6 ? 20 : 0; });
     const x = !O.ba ? 1 : table.includes('11a') || table.includes('12a') ? 3 : ['1a', '3a', '8a'].some(id => table.includes(id)) ? 2 : 1;
-    return { n, O, oya, turn: oya, phase: 'play', hands, table, caps: Array.from({ length: n }, () => []), deck: d, y: null, main, montre: hands.map((H, p) => (main[p] ? H.slice() : [])), x, over: false, res: null, redonne: k - 1 };
+    return { n, O, oya, turn: oya, phase: 'play', hands, table, caps: Array.from({ length: n }, () => []), deck: d, y: null, demon: -1, demonM: 0, saule: -1, reste: [], main, montre: hands.map((H, p) => (main[p] ? H.slice() : [])), x, over: false, res: null, redonne: k - 1 };
 }
-const haDuMois = (S, m) => S.table.filter(id => haM(id) === m);
+// --- Le saule-démon (réglage) : l'éclair, '11d', prend n'importe quelle carte sauf un saule ---
+const HA_DEMON = '11d', haEstDemon = (S, id) => S.O.demon && id === HA_DEMON;
+const haDuMois = (S, m) => S.table.filter(id => haM(id) === m && !haEstDemon(S, id));
+const haCibles = (S, id) => (haEstDemon(S, id) ? S.table.filter(x => haM(x) !== 11) : haDuMois(S, haM(id)));      // ce que cette carte peut prendre
+const haDoit = (S, id, T = haCibles(S, id)) => (haEstDemon(S, id) ? T.length > 1 : T.length === 2);               // … et faut-il choisir ?
+const haAuDemon = (S, y) => S.O.demon && haM(y) !== 11 && S.table.includes(HA_DEMON);                             // le démon attend sur la table : la carte de la pioche est pour lui
 // poser une carte : rien de ce mois sur la table, elle y reste ; une ou trois, elle les prend ; deux, on choisit
 function haPose(S, p, id, cible) {
-    const T = haDuMois(S, haM(id)), L = T.length === 2 ? [cible] : T;
-    if (!L.length) S.table.push(id); else { L.forEach(x => S.table.splice(S.table.indexOf(x), 1)); S.caps[p].push(...L, id); }
+    const T = haCibles(S, id), L = haDoit(S, id, T) ? [cible] : T;
+    if (!L.length) S.table.push(id); else { L.forEach(x => S.table.splice(S.table.indexOf(x), 1)); S.caps[p].push(...L, id); if (haEstDemon(S, id)) { S.demon = p; S.demonM = haM(L[0]); } else if (haM(id) === 11) S.saule = p; }
     return L;
 }
 function haNon(S, p, id, cible) {
     if (S.over || S.turn !== p || S.phase !== 'play') return 'Ce n\'est pas le moment.';
     if (!S.hands[p].includes(id)) return 'Cette carte n\'est pas dans ta main.';
-    const T = haDuMois(S, haM(id)); return T.length === 2 && !T.includes(cible) ? 'Deux cartes de ce mois sont sur la table : choisis celle que tu prends.' : '';
+    const T = haCibles(S, id); return !haDoit(S, id, T) || T.includes(cible) ? '' : haEstDemon(S, id) ? 'Touche sur la table la carte que le démon doit prendre.' : 'Deux cartes de ce mois sont sur la table : choisis celle que tu prends.';
 }
 function haJoue(S, p, id, cible) {
     const w = haNon(S, p, id, cible); if (w) return { ok: false, why: w };
@@ -45269,15 +45274,19 @@ function haJoue(S, p, id, cible) {
 }
 function haPioche(S, p) {
     if (S.over || S.turn !== p || S.phase !== 'pioche') return { ok: false, why: 'Ce n\'est pas le moment.' };
-    const y = S.deck.pop(), T = haDuMois(S, haM(y));
-    if (T.length === 2) { S.y = y; S.phase = 'choix'; return { ok: true, y, choix: T }; }
+    const y = S.deck.pop(), T = haCibles(S, y);
+    if (haAuDemon(S, y)) { S.table.splice(S.table.indexOf(HA_DEMON), 1); S.caps[p].push(HA_DEMON, y); S.demon = p; S.demonM = haM(y); haSuivant(S); return { ok: true, y, prend: [HA_DEMON], demon: true }; }
+    if (haDoit(S, y, T)) { S.y = y; S.phase = 'choix'; return { ok: true, y, choix: T }; }
     const r = { ok: true, y, prend: haPose(S, p, y) }; haSuivant(S); return r;
 }
 function haChoisit(S, p, cible) {
-    if (S.over || S.turn !== p || S.phase !== 'choix' || !haDuMois(S, haM(S.y)).includes(cible)) return { ok: false, why: 'Choisis une des deux cartes du même mois.' };
+    if (S.over || S.turn !== p || S.phase !== 'choix' || !haCibles(S, S.y).includes(cible)) return { ok: false, why: 'Choisis la carte à prendre.' };
     const y = S.y, r = { ok: true, y, suite: true, prend: haPose(S, p, y, cible) }; S.y = null; haSuivant(S); return r;
 }
-function haSuivant(S) { S.turn = (S.turn + 1) % S.n; S.phase = 'play'; if (!S.hands[S.turn].length) { S.over = true; S.phase = 'fin'; S.res = haCompte(S); } }
+function haSuivant(S) { S.turn = (S.turn + 1) % S.n; S.phase = 'play'; if (!S.hands[S.turn].length) { if (S.O.demon) haRestes(S); S.over = true; S.phase = 'fin'; S.res = haCompte(S); } }
+
+// avec le démon, des cartes restent seules à la fin : le saule va à qui a pris les deux autres, la carte du mois « croqué » à qui a pris le démon ; le démon resté seul, au dernier joueur
+function haRestes(S) { const der = (S.turn + S.n - 1) % S.n; S.reste = S.table.map(id => { const p = id === HA_DEMON ? der : haM(id) === 11 ? S.saule : S.demon; return [p < 0 ? der : p, id]; }); S.reste.forEach(([p, id]) => S.caps[p].push(id)); S.table = []; }
 
 // ================= Les comptes =================
 // chacun : (ses cartes − sa part) + ses combinaisons, payées par chaque adversaire − les combinaisons des autres ; la somme est toujours nulle
@@ -45313,18 +45322,18 @@ function haStat(fn) { const s = haStats(); fn(s); if (!(TEST && !TEST.haSave)) s
 // et garde le coup qui lui laisse le plus de points en moyenne.
 // =====================================================================
 const HA_ESSAIS = 150;
-const haClone = S => ({ n: S.n, O: S.O, oya: S.oya, turn: S.turn, phase: S.phase, hands: S.hands.map(h => h.slice()), table: S.table.slice(), caps: S.caps.map(c => c.slice()), deck: S.deck.slice(), y: S.y, main: S.main, x: S.x, over: S.over, res: null });
+const haClone = S => ({ n: S.n, O: S.O, oya: S.oya, turn: S.turn, phase: S.phase, hands: S.hands.map(h => h.slice()), table: S.table.slice(), caps: S.caps.map(c => c.slice()), deck: S.deck.slice(), y: S.y, demon: S.demon, demonM: S.demonM, saule: S.saule, reste: [], main: S.main, x: S.x, over: S.over, res: null });
 // ce que vaut une carte, à vue : ses points, et sa place dans les combinaisons
 const HA_ENVIE = Object.fromEntries(KK_CARDS.map(c => [c.id, HA_V[c.t] + HA_YAKU.filter(y => y.c.includes(c.id)).reduce((s, y) => s + (y.nb ? 5 : y.pts / y.c.length / 2.500), 0)]));
-function haCoups(S, p) { const L = []; for (const id of S.hands[p]) { const T = haDuMois(S, haM(id)); if (T.length === 2) T.forEach(c => L.push([id, c])); else L.push([id]); } return L; }
+function haCoups(S, p) { const L = []; for (const id of S.hands[p]) { const T = haCibles(S, id); if (haDoit(S, id, T)) T.forEach(c => L.push([id, c])); else L.push([id]); } return L; }
 // un coup vite choisi : ce qu'on prend ; sinon, poser ce qui vaut le moins
 function haVite(S, p, rnd) {
     const e = S.O.yaku ? HA_ENVIE : null, val = id => (e ? e[id] : haV(id)); let b = null, bv = -1e9;
-    for (const [id, c] of haCoups(S, p)) { const T = haDuMois(S, haM(id)), v = (T.length ? val(id) + (T.length === 2 ? val(c) : T.reduce((s, x) => s + val(x), 0)) : -val(id)) + rnd() * 6; if (v > bv) { bv = v; b = [id, c]; } }
+    for (const [id, c] of haCoups(S, p)) { const T = haCibles(S, id), v = (T.length ? val(id) + (c ? val(c) : T.reduce((s, x) => s + val(x), 0)) : -val(id)) + rnd() * 6; if (v > bv) { bv = v; b = [id, c]; } }
     return b;
 }
 const haMieux = (S, L) => L.reduce((a, b) => ((S.O.yaku ? HA_ENVIE[b] > HA_ENVIE[a] : haV(b) > haV(a)) ? b : a));
-function haJusquAuBout(S, rnd) { while (!S.over) { const p = S.turn; if (S.phase === 'play') { const [id, c] = haVite(S, p, rnd); haJoue(S, p, id, c); } else if (S.phase === 'pioche') haPioche(S, p); else haChoisit(S, p, haMieux(S, haDuMois(S, haM(S.y)))); } return S.res.total; }
+function haJusquAuBout(S, rnd) { while (!S.over) { const p = S.turn; if (S.phase === 'play') { const [id, c] = haVite(S, p, rnd); haJoue(S, p, id, c); } else if (S.phase === 'pioche') haPioche(S, p); else haChoisit(S, p, haMieux(S, haCibles(S, S.y))); } return S.res.total; }
 // une donne possible, d'après ce que p voit (les mains montrées restent connues)
 function haImagine(S, p, rnd) {
     const T = haClone(S), su = S.montre.map((M, q) => (q === p ? [] : M.filter(id => S.hands[q].includes(id)))), connu = new Set(su.flat()), r = [];
@@ -45333,7 +45342,7 @@ function haImagine(S, p, rnd) {
     T.deck = d; return T;
 }
 function haAi(p, S = HA.S) {
-    const rnd = Math.random, facile = HA.niv === 1 && p > 0, choix = S.phase === 'choix', L = choix ? haDuMois(S, haM(S.y)) : haCoups(S, p);
+    const rnd = Math.random, facile = HA.niv === 1 && p > 0, choix = S.phase === 'choix', L = choix ? haCibles(S, S.y) : haCoups(S, p);
     if (TEST && TEST.haRandom) return L[Math.floor(rnd() * L.length)];
     if (L.length === 1) return L[0]; if (facile) return choix ? L.reduce((a, b) => (haV(b) > haV(a) ? b : a)) : haVite(S, p, () => rnd() * 3);
     const N = (TEST && TEST.haEssais) || HA_ESSAIS, tot = L.map(() => 0);
@@ -45343,8 +45352,12 @@ function haAi(p, S = HA.S) {
 // =====================================================================
 // HANA-AWASE : l'écran (les prises de chacun, la table, la pioche, ta main), le déroulement, les comptes, les règles
 // =====================================================================
-const haNom = (id, court) => kkNom(KK_BY[id], court);
-const haCarte = (id, cl = '', st = '') => `<div class="hac ${cl}" data-id="${id || ''}"${st ? ` style="${st}"` : ''}${id ? ` title="${haNom(id)}"` : ''}>${id ? kkSVG(KK_BY[id]) : kkBackSVG()}</div>`;
+const haAvecDemon = id => HA.O.demon && id === HA_DEMON;
+const haNom = (id, court) => (haAvecDemon(id) ? 'le démon' + (court ? '' : ' (saule)') : kkNom(KK_BY[id], court));
+const haBtnNom = id => (haAvecDemon(id) ? 'le démon' : kkBtnNom(id));
+// le démon porte un petit masque rouge à cornes
+const haSVG = id => (haAvecDemon(id) ? kkSVG(KK_BY[id]).replace('</svg>', '<g transform="translate(45 14)" stroke="#1d1d1b" stroke-width="1.200" stroke-linejoin="round"><path d="M-8-5L-10-13L-3-9zM8-5L10-13L3-9z" fill="#ffd54f"/><circle r="10" fill="#e53935"/><path d="M-6-4L-1-1.500M6-4L1-1.500" stroke-width="2" stroke-linecap="round"/><circle cx="-3.500" cy="1" r="1.800" fill="#fff"/><circle cx="3.500" cy="1" r="1.800" fill="#fff"/><path d="M-5 5h10l-2 3-1.500-2.500L0 8l-1.500-2.500L-3 8z" fill="#fff"/></g></svg>') : kkSVG(KK_BY[id]));
+const haCarte = (id, cl = '', st = '') => `<div class="hac ${cl}" data-id="${id || ''}"${st ? ` style="${st}"` : ''}${id ? ` title="${haNom(id)}"` : ''}>${id ? haSVG(id) : kkBackSVG()}</div>`;
 const haMini = L => `<span class="hamini">${L.map(id => haCarte(id)).join('')}</span>`;
 const haSpeed = () => ({ 'très lente': 2000, lente: 1200, normale: 750, rapide: 300 })[OPT.speed] || 750;
 const haFast = () => TEST && !TEST.realtime;
@@ -45356,7 +45369,7 @@ const haCartesDe = (k, C) => HA_Y[k].c.filter(id => C.includes(id));
 // à une carte d'une combinaison que personne n'a cassée : [combinaison, cartes qui manquent]
 function haPres(p) {
     const S = HA.S; if (!S.O.yaku) return []; const C = S.caps[p], pris = new Set(S.caps.flat()), F = new Set(haYaku(C, S.O).map(y => y.k)), out = [];
-    for (const y of HA_YAKU) { if (F.has(y.k) || (y.k === 'ame' && S.O.saule === 'non') || (y.sans || []).some(k => F.has(k))) continue; const a = y.c.filter(id => C.includes(id)).length, m = y.c.filter(id => !pris.has(id)); if (a === (y.nb || y.c.length) - 1 && m.length) out.push([y, m]); }
+    for (const y of HA_YAKU) { if (F.has(y.k) || (y.k === 'ame' && (S.O.saule === 'non' || S.O.demon)) || (y.sans || []).some(k => F.has(k))) continue; const a = y.c.filter(id => C.includes(id)).length, m = y.c.filter(id => !pris.has(id)); if (a === (y.nb || y.c.length) - 1 && m.length) out.push([y, m]); }
     return out.sort((a, b) => b[0].pts - a[0].pts);
 }
 const haPresTxt = L => L.slice(0, 3).map(([y, m]) => `${y.nom} (${y.nb ? 'un ruban' : haNom(m[0], true)})`).join(', ');
@@ -45374,25 +45387,25 @@ function haRender() {
     const A = Array.from({ length: n - 1 }, (_, k) => [k + 1, haPres(k + 1)]).filter(x => x[1].length); $('ha-warn').textContent = A.map(([p, L]) => `${A.length > 1 ? '' : '⚠️ '}${haName(p)}${A.length > 1 ? ' : ' + (L[0][0].nb ? 'un ruban' : haNom(L[0][1][0], true)) : ' attend : ' + haPresTxt(L.slice(0, 1))}`).join(' · ').replace(/^/, A.length > 1 ? '⚠️ ' : '');
     const pr = haPres(0); $('ha-me').innerHTML = haCote(0) + `<div class="hapres">${pr.length ? `👉 Plus qu'une carte pour : ${haPresTxt(pr)}` : ''}</div>`;
     const y = S.y || HA.peek; $('ha-deck').innerHTML = `<div class="hapile">${S.deck.length ? haCarte(null) : ''}<span>${S.deck.length}</span></div><div class="hay${y ? ' on' : ''}">${y ? haCarte(y) : ''}</div>`;
-    // la table, par mois ; les cartes que l'on peut prendre sont entourées de blanc, la carte qui vient d'être posée, de jaune
-    const vise = y ? haM(y) : sel ? haM(sel) : 0, M = {}; S.table.forEach(id => { (M[haM(id)] = M[haM(id)] || []).push(id); });
+    // la table, par mois (le démon à part) ; les cartes que l'on peut prendre sont entourées de blanc, la carte qui vient d'être posée, de jaune
+    const act = y || sel, dem = act && haAvecDemon(act), vise = !act ? 0 : y && haAuDemon(S, y) ? 13 : haM(act), M = {}; S.table.forEach(id => { const m = haAvecDemon(id) ? 13 : haM(id); (M[m] = M[m] || []).push(id); });
     const K = Object.keys(M).map(Number).sort((a, b) => a - b), el = $('ha-table');
-    el.innerHTML = K.map(m => `<div class="ham${m === vise ? ' cible' : ''}${M[m].length === 3 ? ' trois' : ''}">${M[m].map(id => haCarte(id, id === HA.pose ? 'pose' : '')).join('')}</div>`).join('');
+    el.innerHTML = K.map(m => `<div class="ham${(dem ? m !== 11 : m === vise) ? ' cible' : ''}${M[m].length === 3 ? ' trois' : ''}">${M[m].map(id => haCarte(id, id === (dem ? HA.cible : HA.pose) ? 'pose' : '')).join('')}</div>`).join('');
     const Wt = el.clientWidth || 280, Ht = el.clientHeight || 160; let tw = 20;
     for (let w = 60; w >= 20; w--) { let x = 0, l = 1; for (const m of K) { const g = w * (1 + 0.58 * (M[m].length - 1)) + 7; if (x + g > Wt + 7 && x) { l++; x = 0; } x += g; } if (l * (w * 1.6 + 6) <= Ht) { tw = w; break; } }
     el.style.setProperty('--tw', tw + 'px');
     const et = S.phase === 'play' ? 1 : 2, tu = S.turn === 0;
     $('ha-phase').innerHTML = S.over ? '' : `<b>${tu ? 'Ton tour' : haName(S.turn)}</b> ` + [tu ? 'ta carte' : 'sa carte', 'la pioche'].map((t, i) => `<span class="${i + 1 === et ? 'on' : i + 1 < et ? 'fait' : ''}">${'①②'[i]} ${t}</span>`).join('›');
     haBoutons(sel); $('ha-hint').disabled = !moi || S.phase === 'pioche';
-    $('ha-hand').innerHTML = S.hands[0].map(id => haCarte(id, (id === sel ? 'sel ' : '') + (haDuMois(S, haM(id)).length ? 'peut' : ''))).join('');
+    $('ha-hand').innerHTML = S.hands[0].map(id => haCarte(id, (id === sel ? 'sel ' : '') + (haCibles(S, id).length ? 'peut' : ''))).join('');
 }
 function haBoutons(sel) {
     const S = HA.S, A = [], b = (q, t, cl = 'go') => A.push(`<button class="act ${cl}" data-ha="${q}">${t}</button>`);
-    const choix = T => { if (kkBtnNom(T[0]) === kkBtnNom(T[1])) b('prend:' + T[0], `Prendre ${kkBtnNom(T[0])}`); else T.forEach(t => b('prend:' + t, `Prendre ${kkBtnNom(t)}`)); };
+    const choix = (T, id) => { if (haAvecDemon(id)) { if (T.includes(HA.cible)) b('prend:' + HA.cible, `👹 Prendre ${haBtnNom(HA.cible)}`); } else if (haBtnNom(T[0]) === haBtnNom(T[1])) b('prend:' + T[0], `Prendre ${haBtnNom(T[0])}`); else T.forEach(t => b('prend:' + t, `Prendre ${haBtnNom(t)}`)); };
     if (S.over) { if (!HA.busy) b('fin', '🎴 Les comptes'); }
     else if (haPeut()) {
-        if (S.phase === 'choix') choix(haDuMois(S, haM(S.y)));
-        else if (sel) { const T = haDuMois(S, haM(sel)); if (T.length === 2) choix(T); else b('joue', T.length === 3 ? 'Prendre les 3' : T.length ? `Prendre ${kkBtnNom(T[0])}` : 'Poser sur la table'); }
+        if (S.phase === 'choix') choix(haCibles(S, S.y), S.y);
+        else if (sel) { const T = haCibles(S, sel); if (haDoit(S, sel, T)) choix(T, sel); else b('joue', T.length === 3 ? 'Prendre les 3' : T.length ? `Prendre ${haBtnNom(T[0])}` : 'Poser sur la table'); }
     }
     $('ha-acts').innerHTML = A.join('');
 }
@@ -45402,28 +45415,31 @@ function haRaconte(p, q, r, neuf) {
     const tu = p === 0, N = tu ? 'Tu' : haName(p); let t;
     if (q === 'joue') t = r.prend.length ? `${N} ${tu ? 'joues' : 'joue'} ${haNom(r.id)} sur ${haPris(r.prend)}.` : `${N} ${tu ? 'poses' : 'pose'} ${haNom(r.id)}.`;
     else if (r.suite) t = `${tu ? 'Tu prends' : 'Il prend'} ${haPris(r.prend)}.`;
-    else t = `La pioche : ${haNom(r.y)}, ${r.choix ? `et deux cartes ${kkDe(haM(r.y))} sur la table.` : r.prend.length ? `qui prend ${haPris(r.prend)}.` : 'qui reste sur la table.'}`;
+    else t = `La pioche : ${haNom(r.y)}, ${r.choix ? haAvecDemon(r.y) ? 'qui prend une carte au choix.' : `et deux cartes ${kkDe(haM(r.y))} sur la table.` : r.prend.length ? `qui prend ${haPris(r.prend)}.` : 'qui reste sur la table.'}`;
+    if (!haFast() && !neuf.length && (r.demon || (haAvecDemon(r.y) && !r.suite))) flashBox('<b>👹 Le démon !</b>', 1200);
     if (neuf.length) { const s = neuf.map(y => `${y.nom} (${y.pts})`).join(' et '); t += ` <b>${s} !</b>`; if (!haFast()) flashBox(neuf.map(y => `<b>${y.nom} : ${y.pts} points !</b><br><small>${tu ? 'Tu as' : haName(p) + ' a'} ${y.fr}</small>`).join('<br>'), 2000); }
     if (q === 'joue' || HA.lp !== p || !HA.log.length) HA.log.push(t); else HA.log[HA.log.length - 1] += ' ' + t;
     if (HA.log.length > 4) HA.log.shift(); HA.lp = p;
 }
 function haInvite() {
-    const S = HA.S, q = !haPeut() ? '' : S.phase === 'choix' ? '<b>Laquelle prends-tu ?</b>' : '<b>À toi :</b> choisis une carte.', D = HA.log.slice(-3), m = $('ha-msg'), tient = () => m.scrollHeight <= m.clientHeight + 1;
+    const S = HA.S, q = !haPeut() ? '' : S.phase === 'choix' ? (haAvecDemon(S.y) ? '<b>👹 Le démon !</b> Touche la carte à prendre.' : '<b>Laquelle prends-tu ?</b>') : '<b>À toi :</b> choisis une carte.', D = HA.log.slice(-3), m = $('ha-msg'), tient = () => m.scrollHeight <= m.clientHeight + 1;
     for (let k = 3; k >= 1; k--) { haMsg(D.slice(-k).concat(q || []).join('<br>')); if (tient()) return; }
     m.classList.add('petit'); if (q && !tient()) haMsg(q);
 }
 // --- Le déroulement ---
 const haVu = g => g === HA.gen && HA.active && !HALTED;
+const haResteTxt = S => 'Cartes restantes : ' + S.reste.map(([q, id]) => `${haNom(id, haM(id) !== 11)} à ${q ? haName(q) : 'toi'}`).join(', ') + '.';
 // un coup, avec les combinaisons nouvelles
 function haCoup(p, q, fn) {
     const S = HA.S, av = new Set(haYaku(S.caps[p], S.O).map(y => y.k)), r = fn(); if (TEST && TEST.check) TEST.check(HA, r); if (!r.ok) { HA.errs.push([q, r.why]); return r; }
-    haRaconte(p, q, r, haYaku(S.caps[p], S.O).filter(y => !av.has(y.k))); HA.pose = r.choix || (r.prend && r.prend.length) ? null : r.id || r.y; return r;
+    haRaconte(p, q, r, haYaku(S.caps[p], S.O).filter(y => !av.has(y.k))); HA.pose = r.choix || (r.prend && r.prend.length) ? null : r.id || r.y;
+    if (S.over && S.reste && S.reste.length) HA.log.push(haResteTxt(S)); return r;
 }
 async function haKick() {
     if (!HA.active || !HA.S) return;
     const S = HA.S, g = HA.gen, p = S.turn, H = haIsHuman(p);
     if (S.over) { haManche(); HA.busy = true; haSave(); haRender(); haInvite(); await haWait(1300); if (!haVu(g)) return; HA.busy = false; haRender(); haShowResult(); return; }
-    HA.busy = !H || S.phase === 'pioche'; HA.peek = null; haRender(); haInvite(); haSave();
+    HA.busy = !H || S.phase === 'pioche'; HA.peek = null; HA.cible = null; haRender(); haInvite(); haSave();
     if (S.phase === 'pioche') {
         await haWait(haSpeed()); if (!haVu(g)) return;
         if (!haFast()) { HA.peek = S.deck[S.deck.length - 1]; haRender(); await haWait(haSpeed()); if (!haVu(g)) return; }
@@ -45443,8 +45459,8 @@ function haFait(q) {
 }
 function haHint() {
     const S = HA.S; if (!haPeut()) return; const a = haAi(0); let t;
-    if (S.phase === 'choix') t = `Prends <b>${haNom(a, true)}</b>.`;
-    else { HA.sel = a[0]; const T = haDuMois(S, haM(a[0])); t = `Joue <b>${haNom(a[0])}</b>${a[1] ? ` et prends ${haNom(a[1], true)}` : T.length ? ` : elle prend ${haPris(T)}` : ' : la poser aide le moins les autres'}.`; }
+    if (S.phase === 'choix') { HA.cible = a; t = `Prends <b>${haNom(a, true)}</b>.`; }
+    else { HA.sel = a[0]; HA.cible = a[1] || null; const T = haCibles(S, a[0]); t = `Joue <b>${haNom(a[0])}</b>${a[1] ? ` et prends ${haNom(a[1], true)}` : T.length ? ` : elle prend ${haPris(T)}` : ' : la poser aide le moins les autres'}.`; }
     haRender(); haMsg('💡 ' + t);
 }
 // --- Les comptes ---
@@ -45455,17 +45471,17 @@ async function haShowResult() {
     const h = R.nul ? 'Manche nulle : personne ne marque' : W.length > 1 ? 'Égalité en tête de la manche' : moi ? 'Tu gagnes la manche !' : `${haName(W[0])} gagne la manche`;
     const Y = P.flatMap(p => R.yaku[p].map(k => [p, HA_Y[k]])), li = Y.map(([p, y]) => `<tr><td><b>${N(p)}</b> : ${y.nom} <small>${y.fr}</small><br>${haMini(haCartesDe(y.k, S.caps[p]))}</td><td>${y.pts}</td></tr>`).join('') + P.filter(p => R.main[p]).map(p => `<tr><td><b>${N(p)}</b> : main sans valeur, à la donne</td><td>${R.main[p]}</td></tr>`).join('');
     const row = (t, f, cl = '') => `<tr class="${cl}"><td>${t}</td>${P.map(p => `<td>${f(p)}</td>`).join('')}</tr>`, tout = R.v.reduce((s, x) => s + x, 0);
-    const note = R.nul ? `<p>${P.filter(p => R.cartes[p] <= 20).map(N).join(' et ')} : 20 points de cartes ou moins, la manche ne compte pas (« fuke »).</p>` : R.coule >= 0 ? `<p>🌧️ ${N(R.coule)} : les 4 cartes de saule. La pluie emporte toutes les combinaisons.</p>` : '';
+    const note = R.nul ? `<p>${P.filter(p => R.cartes[p] <= 20).map(N).join(' et ')} : 20 points de cartes ou moins, la manche ne compte pas (« fuke »).</p>` : R.coule >= 0 ? `<p>🌧️ ${N(R.coule)} : les 4 cartes de saule. La pluie emporte toutes les combinaisons.</p>` : '', rest = S.reste && S.reste.length ? `<p><small>👹 ${haResteTxt(S)}</small></p>` : '';
     const T = `<table class="sheet"><tr><th></th>${P.map(p => `<th>${N(p)}</th>`).join('')}</tr>${row('Cartes prises', p => R.cartes[p])}${row(`Moins ${R.part}`, p => haSg(R.cartes[p] - R.part))}${tout ? row('Combinaisons', p => haSg(n * R.v[p] - tout)) : ''}${R.x > 1 ? row('Lumière à la donne', () => '×' + R.x) : ''}${row('<b>La manche</b>', p => `<b>${haSg(R.total[p])}</b>`)}${row('<b>Total</b>', p => `<b>${haSg(HA.pts[p])}</b>`, 'tot')}</table>`;
     const fin = HA.fin ? `<div class="winner">${HA.winner < 0 ? 'Égalité en tête.' : HA.winner === 0 ? 'Tu gagnes la partie !' : `${haName(HA.winner)} gagne la partie.`}</div>` : '';
-    const v = await modal(`<div class="endgame"><div class="trophy">${R.nul ? '🤝' : moi ? '🌸' : '🎴'}</div><h3>${h}</h3>${note}${li ? `<table class="sheet hares">${li}</table>` : S.O.yaku && !note ? '<p>Aucune combinaison.</p>' : ''}${tout ? `<p><small>Chaque combinaison est payée par ${n === 2 ? 'l\'autre joueur' : 'chacun des autres'}.</small></p>` : ''}${fin}${T}${HA.fin ? '' : `<div class="next">${HA.oya ? haName(HA.oya) + ' donne et commence' : 'Tu donnes et tu commences'}.</div>`}</div>`,
+    const v = await modal(`<div class="endgame"><div class="trophy">${R.nul ? '🤝' : moi ? '🌸' : '🎴'}</div><h3>${h}</h3>${note}${rest}${li ? `<table class="sheet hares">${li}</table>` : S.O.yaku && !note ? '<p>Aucune combinaison.</p>' : ''}${tout ? `<p><small>Chaque combinaison est payée par ${n === 2 ? 'l\'autre joueur' : 'chacun des autres'}.</small></p>` : ''}${fin}${T}${HA.fin ? '' : `<div class="next">${HA.oya ? haName(HA.oya) + ' donne et commence' : 'Tu donnes et tu commences'}.</div>`}</div>`,
         [{ label: HA.fin ? 'Nouvelle partie' : 'Manche suivante', value: 'next' }, { label: '👀 Voir la table', value: 'voir', sec: true }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2);
     if (v === 'next') { if (HA.fin) haNouvellePartie(); else haNouvelleManche(); } else if (v === 'home') { if (HA.fin) saveJSON('hanaawase_game', null); else haSave(); location.reload(); }
 }
 function haNouvelleManche(seed) {
     HA.gen++; if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (++HA.deals);
     haNouvelle(seed); const S = HA.S; HA.pose = null; HA.lp = -1; const L = S.main.map((x, p) => (x ? `${p ? haName(p) + ' montre' : 'Tu montres'} une main sans valeur : +${x} de chacun.` : '')).filter(Boolean);
-    HA.log = [`${HA.oya ? haName(HA.oya) + ' donne et commence' : 'Tu donnes et tu commences'}.${S.redonne ? ' (On a redonné : les quatre cartes d\'un mois étaient sur la table.)' : ''}${S.x > 1 ? ` Une lumière sur la table : tout compte ×${S.x}.` : ''}${L.length ? ' ' + L.join(' ') : ''}`]; haKick();
+    HA.log = [`${HA.oya ? haName(HA.oya) + ' donne et commence' : 'Tu donnes et tu commences'}.${S.redonne ? ` (On a redonné : ${S.O.demon ? 'tout un mois était' : 'les quatre cartes d\'un mois étaient'} sur la table.)` : ''}${S.O.demon && S.table.includes(HA_DEMON) ? ' 👹 Le démon est sur la table : il attend une carte de la pioche.' : ''}${S.x > 1 ? ` Une lumière sur la table : tout compte ×${S.x}.` : ''}${L.length ? ' ' + L.join(' ') : ''}`]; haKick();
 }
 function haNouvellePartie() {
     HA.gen++; const n = HA.n;
@@ -45482,29 +45498,36 @@ async function haMenu() {
     if (v === 'stats') { const s = haStats(), L = HA_YAKU.filter(y => s.yaku[y.k]).map(y => `<tr><td>${y.nom} <small>${y.fr}</small></td><td>${s.yaku[y.k]}</td></tr>`).join(''); modal(`<h3>Statistiques du Hana-Awase</h3><table class="sheet"><tr><td>Parties finies</td><td>${s.parties}</td></tr><tr><td>Gagnées</td><td>${s.gagnees}</td></tr><tr><td>Ta meilleure manche</td><td>${haSg(s.meilleure)}</td></tr></table>${L ? `<h4>Tes combinaisons</h4><table class="sheet hares">${L}</table>` : ''}`, [{ label: 'Fermer', value: 1 }], 2); }
     else if (v === 'newp') { if (confirm('Recommencer une partie : les points repartent à 0 ?')) haNouvellePartie(); } else if (v === 'home') { haSave(); location.reload(); } else if (v === 'quit') quitGame(true);
 }
-const haRegles = o => ({ yaku: o.yaku !== 'non', saule: ['annule', 'non'].includes(o.saule) ? o.saule : '20', fuke: o.fuke === 'oui', main: o.main === 'oui', ba: o.ba === 'oui' });
+const haRegles = o => ({ yaku: o.yaku !== 'non', saule: ['annule', 'non'].includes(o.saule) ? o.saule : '20', fuke: o.fuke === 'oui', main: o.main === 'oui', ba: o.ba === 'oui', demon: o.demon === 'oui' });
 function haStart(o) {
     HA.active = true; HA.errs = []; HA.busy = true; $('hanaawase').hidden = false; const sv = o.resume ? loadJSON('hanaawase_game', null) : null;
-    if (sv && sv.S) { Object.assign(HA, sv, { sel: null, peek: null, pose: null }); HA.gen++; if (HA.S.over) { HA.busy = false; haRender(); haInvite(); haShowResult(); return; } HA.log = ['Partie reprise.']; HA.lp = -1; haKick(); return; }
+    if (sv && sv.S) { Object.assign(HA, sv, { sel: null, cible: null, peek: null, pose: null }); HA.gen++; if (HA.S.over) { HA.busy = false; haRender(); haInvite(); haShowResult(); return; } HA.log = ['Partie reprise.']; HA.lp = -1; haKick(); return; }
     Object.assign(HA, { n: [2, 4].includes(+o.n) ? +o.n : 3, nb: [3, 6].includes(+o.nb) ? +o.nb : 12, niv: +o.niv === 1 ? 1 : 2, O: haRegles(o) }); haNouvellePartie();
 }
 function haRulesHTML() {
     const O = HA.O, n = HA.n, [h, t] = HA_DONNE[n], ch = n === 2 ? 'l\'autre joueur' : 'chacun des autres';
-    const Y = HA_YAKU.filter(y => y.k !== 'ame' || O.saule !== 'non').map(y => `<tr><td><b>${y.nom}</b> : ${y.fr}<br>${haMini(y.c)}</td><td>${y.k === 'ame' && O.saule === 'annule' ? 'annule' : y.pts}</td></tr>`).join('');
+    const Y = HA_YAKU.filter(y => y.k !== 'ame' || (O.saule !== 'non' && !O.demon)).map(y => `<tr><td><b>${y.nom}</b> : ${y.fr}<br>${haMini(y.c)}</td><td>${y.k === 'ame' && O.saule === 'annule' ? 'annule' : y.pts}</td></tr>`).join('');
     return `<h3>Règles : Hana-Awase</h3>${originHTML('hanaawase')}
     <h4>But</h4><p>Prendre les cartes qui valent le plus${O.yaku ? ', et former des combinaisons que les autres te paient' : ''}. ${HA.nb} manches ; à la fin, le plus grand total gagne.</p>
     <h4>Les cartes</h4><table class="sheet hares"><tr><td>★ Lumière (5) ${haMini(['1a', '3a', '8a', '11a', '12a'])}</td><td>20</td></tr><tr><td>● Animal ou objet (9) ${haMini(['2a', '4a', '5a', '6a', '7a', '8b', '9a', '10a', '11b'])}</td><td>10</td></tr><tr><td>▮ Ruban (10) ${haMini(HA_RUBANS.concat('11c'))}</td><td>5</td></tr><tr><td>✿ Simple (24)</td><td>1</td></tr></table>
     <h4>Un tour</h4><ol style="padding-left:20px;margin:4px 0"><li>Chacun a ${h} cartes, et ${t} sont sur la table. Tu joues une carte : elle prend une carte <b>du même mois</b>. S'il y en a deux, tu choisis. S'il y en a trois, tu prends tout. Sinon, ta carte reste sur la table.</li><li>La carte du dessus de la <b>pioche</b> se retourne, et prend de la même façon.</li></ol>
     <ul><li class="rappel">On joue <b>toujours jusqu'au bout</b> : ici, pas de « koi-koi » ni de « stop ». Toutes les cartes finissent prises.</li><li>À la donne, les quatre cartes d'un mois sur la table : on redonne.</li></ul>
+    ${O.demon ? `<h4>👹 Le saule-démon</h4><ul><li>L'éclair ${haMini([HA_DEMON])} n'est plus un saule comme les autres : il prend <b>n'importe quelle carte</b>, sauf un saule.</li><li><b>Dans ta main</b> : touche-le, touche la carte voulue sur la table, puis le bouton. Il ne prend qu'une carte.</li><li><b>Dans la pioche</b> : pareil, il prend la carte de ton choix.</li><li><b>Sur la table</b> (à la donne, ou s'il n'a rien pu prendre) : il attend. La prochaine carte de la pioche est pour lui, même si elle pouvait prendre autre chose, et le joueur ramasse les deux. Un saule ne peut pas le prendre, ni une carte de la main.</li><li><b>À la fin</b>, des cartes restent seules : le dernier saule va à qui a pris les deux autres, et la dernière carte du mois « croqué » à qui a pris le démon.</li>${O.yaku ? '<li>La combinaison des 4 saules (Ame-shima) n\'existe plus.</li>' : ''}<li>Les trois autres saules sur la table à la donne : on redonne.</li></ul>` : ''}
     <h4>Les comptes</h4><ul><li>Toutes les cartes font 264 points. Ta part est de <b>${haPart(n)}</b> : tu marques ce que tu as en plus, ou tu perds ce qui te manque.</li><li>Exemple : ${haPart(n) + 12} points de cartes = <b>+12</b>.</li>${O.yaku ? `<li>Chaque combinaison te rapporte ses points, <b>payés par ${ch}</b>.${n > 2 ? ` Une combinaison à 40 te donne donc +${40 * (n - 1)}, et coûte 40 à chaque autre.` : ''}</li>` : ''}${O.ba ? '<li><b>La table qui double</b> : si la grue, le rideau ou la lune est sur la table à la donne, tout compte double. L\'homme à l\'ombrelle ou le phénix : tout compte triple.</li>' : ''}${O.fuke ? '<li><b>Fuke</b> : si un joueur finit avec 20 points de cartes ou moins, la manche est nulle.</li>' : ''}${O.main && n === 3 ? '<li><b>La main sans valeur</b> : 6 cartes simples sur 7 à la donne rapportent 20 points de chacun, et 7 sur 7, 30 points. La main est montrée.</li>' : ''}<li>Le meilleur de la manche donne la suivante, et commence.</li></ul>
-    ${O.yaku ? `<h4>Les combinaisons</h4><table class="sheet hares">${Y}</table><ul><li>Elles s'ajoutent, sauf celles qui en contiennent une plus petite. Gokō remplace Shikō ; tous les deux remplacent Omote-sugawara et Matsu-kiri-bōzu ; Nanatan remplace Rokutan ; Nomi remplace Hanami-zake et Tsukimi-zake.</li>${O.saule === 'annule' ? '<li><b>La pluie</b> : si un joueur a les quatre cartes de saule, plus aucune combinaison ne compte, pour personne.</li>' : ''}<li>Selon les régions du Japon, la liste et les points changent un peu : ce sont les plus courants.</li></ul>` : '<p>Ici, on joue sans combinaison : c\'est le « bakappana », la forme la plus ancienne et la plus simple.</p>'}
+    ${O.yaku ? `<h4>Les combinaisons</h4><table class="sheet hares">${Y}</table><ul><li>Elles s'ajoutent, sauf celles qui en contiennent une plus petite. Gokō remplace Shikō ; tous les deux remplacent Omote-sugawara et Matsu-kiri-bōzu ; Nanatan remplace Rokutan ; Nomi remplace Hanami-zake et Tsukimi-zake.</li>${O.saule === 'annule' && !O.demon ? '<li><b>La pluie</b> : si un joueur a les quatre cartes de saule, plus aucune combinaison ne compte, pour personne.</li>' : ''}<li>Selon les régions du Japon, la liste et les points changent un peu : ce sont les plus courants.</li></ul>` : '<p>Ici, on joue sans combinaison : c\'est le « bakappana », la forme la plus ancienne et la plus simple.</p>'}
     <h4>Sur cet écran</h4><ul><li>Touche une carte de ta main, puis le bouton : seul le bouton joue. Un point vert : cette carte peut prendre.</li>${O.yaku ? '<li>⚠️ te prévient quand un adversaire est à une carte d\'une combinaison. 👉 fait de même pour toi.</li>' : ''}<li>« cartes » : les points des cartes déjà prises.</li></ul>
     <h4>Conseils</h4><ul><li>Prends d'abord les lumières : 20 points chacune, et elles servent partout.</li><li>La coupe de saké ${haMini(['9a'])} fait une combinaison avec le rideau, et une autre avec la lune.</li><li>Une seule carte prise suffit à casser la combinaison d'un autre.</li></ul>`;
 }
 // --- Les touches ---
 $('ha-hand').addEventListener('click', e => {
-    const c = e.target.closest('.hac'); if (!c || !haPeut() || HA.S.phase !== 'play') return; const id = c.dataset.id; HA.sel = HA.sel === id ? null : id; haRender(); if (!HA.sel) { haInvite(); return; }
-    const T = haDuMois(HA.S, haM(id)), v = haV(id); haMsg(`<b>${ucf(haNom(id))}</b> (${v} point${v > 1 ? 's' : ''}). ` + (!T.length ? `Rien ${kkDe(haM(id))} sur la table : la carte y restera.` : T.length === 1 ? `La carte prend ${haNom(T[0], true)}.` : T.length === 2 ? 'Deux cartes de ce mois : choisis.' : 'La carte prend les trois autres.'));
+    const c = e.target.closest('.hac'); if (!c || !haPeut() || HA.S.phase !== 'play') return; const id = c.dataset.id; HA.sel = HA.sel === id ? null : id; HA.cible = null; haRender(); if (!HA.sel) { haInvite(); return; }
+    const T = haCibles(HA.S, id), v = haV(id); if (haAvecDemon(id)) { haMsg(!T.length ? '<b>👹 Le démon</b>. Rien à prendre : il attendra sur la table.' : T.length > 1 ? '<b>👹 Le démon</b> : touche sur la table la carte qu\'il doit prendre.' : `<b>👹 Le démon</b> prend ${haNom(T[0], true)}.`); return; } haMsg(`<b>${ucf(haNom(id))}</b> (${v} point${v > 1 ? 's' : ''}). ` + (!T.length ? `Rien ${kkDe(haM(id))} sur la table : la carte y restera.` : T.length === 1 ? `La carte prend ${haNom(T[0], true)}.` : T.length === 2 ? 'Deux cartes de ce mois : choisis.' : 'La carte prend les trois autres.'));
+});
+// le démon : la carte à prendre se touche sur la table (retoucher l'enlève), et le bouton joue
+$('ha-table').addEventListener('click', e => {
+    const c = e.target.closest('.hac'), S = HA.S, qui = haPeut() && (S.phase === 'choix' ? S.y : HA.sel); if (!c || !qui || !haAvecDemon(qui)) return; const id = c.dataset.id, T = haCibles(S, qui);
+    if (!T.includes(id)) { haMsg('Le démon ne prend pas les saules : choisis une autre carte.', true); return; } if (T.length < 2) return;
+    HA.cible = HA.cible === id ? null : id; haRender(); haMsg(HA.cible ? `<b>👹 Le démon</b> prend ${haNom(id)} (${haV(id)} point${haV(id) > 1 ? 's' : ''}).` : '<b>👹 Le démon</b> : touche la carte à prendre.');
 });
 $('ha-acts').addEventListener('click', e => { const b = e.target.closest('[data-ha]'); if (!b) return; if (b.dataset.ha === 'fin') haShowResult(); else haFait(b.dataset.ha); });
 $('ha-hint').addEventListener('click', haHint); $('ha-rules').addEventListener('click', () => showHelp(haRulesHTML())); $('ha-menu').addEventListener('click', haMenu);
@@ -45539,12 +45562,13 @@ declareJeu({
             { titre: 'Un joueur à 20 points ou moins', cle: 'haFuke', choix: [['non', 'La manche compte'], ['oui', 'Manche nulle']], defaut: 'non' },
             { titre: 'Une lumière sur la table à la donne', cle: 'haBa', choix: [['non', 'Rien'], ['oui', 'Tout ×2 ou ×3']], defaut: 'non' },
             { titre: 'Main sans valeur à la donne (à 3)', cle: 'haMain', choix: [['non', 'Rien'], ['oui', '+20 ou +30']], defaut: 'non' },
+            { titre: '👹 Le saule-démon (il prend n\'importe quelle carte)', cle: 'haDemon', choix: [['non', 'Non'], ['oui', 'Oui']], defaut: 'non' },
             VITESSE,
         ],
         texte: o => `Toi contre ${o.haN === 2 ? 'l\'ordinateur' : o.haN === 4 ? 'trois ordinateurs' : 'deux ordinateurs'}. La forme habituelle se joue à trois.` + (() => { const s = haStats(); return s.parties ? `<br><small>Parties : ${s.gagnees} gagnée${s.gagnees > 1 ? 's' : ''} sur ${s.parties} · meilleure manche : ${haSg(s.meilleure)}.</small>` : ''; })(),
     }],
-    lancer: o => haStart({ n: o.haN, nb: o.haNb, niv: o.haNiv, yaku: o.haYaku, saule: o.haSaule, fuke: o.haFuke, ba: o.haBa, main: o.haMain }),
-    regles: o => avecTemp(HA, { n: o.haN, nb: o.haNb, O: haRegles({ yaku: o.haYaku, saule: o.haSaule, fuke: o.haFuke, ba: o.haBa, main: o.haMain }) }, haRulesHTML),
+    lancer: o => haStart({ n: o.haN, nb: o.haNb, niv: o.haNiv, yaku: o.haYaku, saule: o.haSaule, fuke: o.haFuke, ba: o.haBa, main: o.haMain, demon: o.haDemon }),
+    regles: o => avecTemp(HA, { n: o.haN, nb: o.haNb, O: haRegles({ yaku: o.haYaku, saule: o.haSaule, fuke: o.haFuke, ba: o.haBa, main: o.haMain, demon: o.haDemon }) }, haRulesHTML),
     test: T => haStart(T),
 });
 // =====================================================================
