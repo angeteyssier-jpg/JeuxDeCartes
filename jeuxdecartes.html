@@ -2944,7 +2944,6 @@
     .ymaide { font-size: 12px; line-height: 1.350; color: #444; margin-top: 6px; } .ymfixe { background: #e7dcc0; border-radius: 7px; padding: 6px 10px; font-size: 13px; margin-bottom: 3px; }
     .ymr { display: flex; align-items: center; gap: 8px; min-height: 40px; border-bottom: 1px solid #e6e3d8; font-size: 14px; user-select: none; -webkit-user-select: none; } .ymr > span { flex: 1; min-width: 0; line-height: 1.200; } .ymr select { max-width: 52%; font-size: 13.500px; font-weight: 700; color: #0b5d2b; background: #eef5ee; border: 1.500px solid #b9d3bb; border-radius: 8px; padding: 6px 4px; }
     .ymh { font-style: normal; font-size: 19px; color: #888; padding: 7px 8px; margin: 0 -4px 0 -6px; touch-action: none; cursor: grab; } .ymt { width: 34px; height: 20px; border-radius: 10px; background: #2e8b47; position: relative; flex-shrink: 0; cursor: pointer; } .ymt::after { content: ''; position: absolute; top: 2px; left: 16px; width: 16px; height: 16px; border-radius: 50%; background: #fff; } .ymr.off .ymt { background: #bbb; } .ymr.off .ymt::after { left: 2px; } .ymr.off > span { color: #999; } .bouge { opacity: .75; box-shadow: 0 0 0 3px #ff8f00; background: #fff3d6; } .ymcols > .bouge { background: #ff8f00 !important; }
-    #overlay2 .tirc.img .ymtir { width: 38px; height: 38px; } #overlay2 .tirc.img .ymtir svg { width: 100%; height: 100%; }
     .ymfin td, .ymfin th { padding: 3px 4px; font-size: 13px; }
     .ymgens > div { display: flex; align-items: center; gap: 6px; padding: 3px 0; border-radius: 8px; } .ymgens .ymh { color: #fff; opacity: .7; } .ymgens input { flex: 1; min-width: 0; font-size: 16px; padding: 6px 9px; border-radius: 8px; border: 2px solid transparent; background: rgba(255,255,255,.92); color: #222; } .ymgens button { width: 38px; height: 36px; border: 0; border-radius: 8px; background: rgba(255,255,255,.16); color: #fff; font-size: 18px; padding: 0; } .ymgens button:disabled { opacity: .25; } .ymgens .bouge { background: rgba(255,143,0,.6); }
     #ym-depart .ympuces button { background: rgba(255,255,255,.92); } #ym-depart .ympuces button.sel { background: #ffd54f; }
@@ -2954,6 +2953,8 @@
         .ymd { width: 44px; height: 44px; } #ym-jok { width: 48px; height: 44px; }
         #yams { display: grid; grid-template-columns: minmax(0, 1fr) 336px; grid-template-rows: auto auto 1fr auto auto; } #yams[hidden] { display: none; } #yams > header { grid-column: 1 / 3; } #ym-board { grid-column: 1; grid-row: 2 / 6; } #ym-joueurs { grid-column: 2; grid-row: 2; flex-wrap: wrap; } #ym-joueurs .ymj { flex-basis: 30%; } #ym-msg { grid-column: 2; grid-row: 3; height: auto; align-self: center; min-height: 54px; } #ym-des { grid-column: 2; grid-row: 4; } #ym-acts { grid-column: 2; grid-row: 5; }
     }
+    #ym-aut { font-size: 9.500px; line-height: 1.200; opacity: .85; font-weight: 500; white-space: nowrap; margin-left: 4px; min-width: 0; overflow: hidden; } #ym-aut i { font-style: normal; } @media (min-width: 600px) { #ym-aut { font-size: 12px; } #ym-aut br { display: none; } } @media (max-width: 345px) { #ym-aut { font-size: 8.500px; margin-left: 0; } }
+    .ymtq, .ymtm { text-align: center; } .ymtm { min-height: 40px; margin: 8px 0 0; } .ymtl { display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 9px; margin: 5px 0; border-radius: 10px; background: #f3efe2; font-size: 16px; font-weight: 600; } .ymtl span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ymtr { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; } .ymtl.pris { background: #dff0e0; } .ymtl.pris .ymtr { background: #ffb300; color: #222; } .ymtl.non { opacity: .45; } .ymtd { width: 36px; height: 36px; } .ymtd svg { width: 100%; height: 100%; display: block; } .ymtd.roule svg { animation: ymroule .3s linear infinite; }
     /* ===================== SCOPA ===================== */
     #scopa { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 64px; --ch: 93px; }
     @media (min-width: 700px) and (min-height: 600px) { #scopa { --cw: 84px; --ch: 122px; } }
@@ -4048,6 +4049,7 @@
     <header>
         <button class="top-btn" id="ym-menu" title="Menu : grille, statistiques, écran de départ">☰</button>
         <span class="title">Yams</span>
+        <span id="ym-aut"><i>Forme avancée : <br></i>Jean-Luc Chevalier <br>et Frédéric Aurin</span>
         <span style="flex:1"></span>
         <span id="ym-ibz"></span>
         <button class="top-btn" id="ym-err" title="Je me suis trompé : revenir en arrière">↶</button>
@@ -4181,7 +4183,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.44';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.45';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -41140,8 +41142,8 @@ const YM_COLS = Object.keys(YM_COL);
 // Les lignes qu'on peut mettre, enlever et déplacer (les 1 à 6 et leur bonus sont toujours là, en haut)
 const YM_LIG = {
     plus: { t: '+ Maxi', nom: 'le +' }, moins: { t: '− Mini', nom: 'le −' },
-    su: { t: 'Suite', nom: 'la suite', v: 20 }, sc: { t: 'S. cassée', long: 'Suite cassée', nom: 'la suite cassée', v: 20 },
-    ps: { t: 'Petite s.', long: 'Petite suite', nom: 'la petite suite', v: 20 }, gs: { t: 'Grande s.', long: 'Grande suite', nom: 'la grande suite', v: 20 },
+    su: { t: 'Suite', nom: 'la suite', v: 20 }, ps: { t: 'Petite s.', long: 'Petite suite', nom: 'la petite suite', v: 20 },
+    gs: { t: 'Grande s.', long: 'Grande suite', nom: 'la grande suite', v: 20 }, sc: { t: 'S. cassée', long: 'Suite cassée', nom: 'la suite cassée', v: 20 },
     dp: { t: 'Dble paire', long: 'Double paire', nom: 'la double paire', v: 'x5', modes: [['x5', '5e dé × 5'], ['somme', 'somme des dés']] },
     br: { t: 'Brelan', nom: 'le brelan', v: 'x3', modes: [['x3', '2 autres dés × 3'], ['somme', 'somme des 5 dés'], ['pareils', 'les 3 dés du brelan']] },
     fu: { t: 'Full', nom: 'le full', v: 30, modes: [['somme', 'somme des dés']] },
@@ -41153,7 +41155,7 @@ const YM_LIGS = Object.keys(YM_LIG), YM_CHIF = ['', 'As', 'Deux', 'Trois', 'Quat
 // ce qui se règle dans une grille, avec les choix permis (le premier est celui d'office)
 const YM_REG = {
     bs: [63, 60, 65, 70, 75], bv: [30, 35, 50, 0, 20, 25, 40, 100], pm: ['diff', 'somme'], sq: ['5', '4'], yb: [0, 1], yf: [0, 1],
-    gj: [3, 2, 4], ge: [5, 0, 1, 2, 3, 10], xp: [1, 2], xx: [1, 2], jm: [50, 0, 1, 2, 3, 5, 7, 10], jc: [5, 0, 10, 15, 20], e2: ['non', 'pts', '30'], e6: ['non', 'pts', '30'], ec: ['non', ...YM_COLS],
+    gj: [3, 2, 4], ge: [5, 0, 1, 2, 3, 10], xp: [1, 2], xx: [1, 2], jm: [0, 50, 1, 2, 3, 5, 7, 10], jc: [5, 0, 10, 15, 20], e2: ['non', 'pts', '30'], e6: ['non', 'pts', '30'], ec: ['non', ...YM_COLS],
 };
 // Une grille : cols et ligs = l'ordre de tout ; off = ce qui n'est pas mis ; v = la valeur de chaque ligne
 function ymFeuille(o = {}) {
@@ -41164,13 +41166,13 @@ function ymFeuille(o = {}) {
     if (F.off.includes('plus') !== F.off.includes('moins')) F.off = F.off.filter(x => x !== 'plus' && x !== 'moins').concat(['plus', 'moins']);     // le + et le − vont ensemble
     return F;
 }
-const ymMod = (nom, cols, ligs, o) => ymFeuille({ nom, cols, ligs, off: YM_COLS.filter(c => !cols.includes(c)).concat(YM_LIGS.filter(l => !ligs.includes(l))), ...o });
-const YM_JL = ['plus', 'moins', 'su', 'sc', 'dp', 'br', 'fu', 'ca', 'ya'];
+// un modèle : ses colonnes, dans son ordre ; ses lignes, dans l'ordre habituel (les suites se suivent)
+const ymMod = (nom, cols, ligs, o) => ymFeuille({ nom, cols, ligs: YM_LIGS, off: YM_COLS.filter(c => !cols.includes(c)).concat(YM_LIGS.filter(l => !ligs.includes(l))), ...o });
+const YM_JLF = 'Jean-Luc-Fred', YM_AUTEURS = 'Jean-Luc Chevalier et Frédéric Aurin';
 const YM_MODELES = [
-    ymMod('Simple', ['N'], ['br', 'ca', 'fu', 'ps', 'gs', 'ya', 'jo'], { bv: 35, sq: '4', jm: 0, yf: 0, yb: 1, v: { br: 'somme', ca: 'somme', fu: 25, ps: 30, gs: 40, ya: 50, jo: 'somme' } }),
-    ymMod('Classique', ['N', 'ND', 'NM', 'S'], ['plus', 'moins', 'ps', 'gs', 'br', 'fu', 'ca', 'ya'], { pm: 'somme', jm: 0, v: { br: 'somme' } }),
-    ymMod('Jean-Luc', ['N', 'ND', 'GD', 'PX', 'NM', 'GM', 'G', 'P'], YM_JL, {}),
-    ymMod('Jean-Luc sans P', ['N', 'ND', 'GD', 'PX', 'NM', 'GM', 'G'], YM_JL, {}),
+    ymMod('Simple', ['N'], ['ps', 'gs', 'br', 'fu', 'ca', 'ya', 'jo'], { bv: 35, sq: '4', yb: 1, v: { br: 'somme', ca: 'somme', fu: 25, ps: 30, gs: 40, ya: 50, jo: 'somme' } }),
+    ymMod('Classique', ['N', 'ND', 'NM', 'S'], ['plus', 'moins', 'ps', 'gs', 'br', 'fu', 'ca', 'ya'], { pm: 'somme', v: { br: 'somme' } }),
+    ymMod(YM_JLF, ['N', 'ND', 'NM', 'G', 'GD', 'GM', 'S', 'P'], ['plus', 'moins', 'su', 'sc', 'dp', 'br', 'fu', 'ca', 'ya'], {}),
 ];
 const ymCols = F => F.cols.filter(c => !F.off.includes(c));
 const ymLigs = F => ['1', '2', '3', '4', '5', '6'].concat(F.ligs.filter(l => !F.off.includes(l)));
@@ -41282,7 +41284,7 @@ const ymNomDe = (P, p) => { const j = P[p], k = P.slice(0, p + 1).filter(x => x.
 const ymName = p => ymNomDe(YM.P, p);
 const ymIsHuman = p => YM.P[p].h && !(TEST && TEST.ymBots);
 const ymSeul = () => YM.P.filter(j => j.h).length === 1;                        // une seule personne : on lui dit « tu »
-function ymJoueurs() {
+function ymJoueurs() {                                                        // la liste de l'écran de départ
     const L = loadJSON('yams_joueurs', null), P = (Array.isArray(L) ? L : []).slice(0, YM_MAXJ).map(j => ({ h: !!j.h, nom: cleanName(j.nom || '') }));
     if (P.some(j => j.h)) return P;
     return [{ h: true, nom: pname0(0) }, { h: false, nom: '' }];
@@ -41369,10 +41371,10 @@ function ymReviens() {
 // ================= Enregistrement =================
 const ymCle = F => { const { nom, ...o } = F; let h = 0; for (const ch of JSON.stringify([ymCols(F), ymLigs(F), F.v, ...Object.keys(YM_REG).map(k => o[k])])) h = (h * 31 + ch.charCodeAt(0)) | 0; return 'g' + (h >>> 0).toString(36); };       // les records : par règle, quel que soit le nom
 const ymMiennes = () => (loadJSON('yams_grilles', []) || []).map(ymFeuille);     // les grilles enregistrées sous un nom
-const ymChoisie = () => ymFeuille(loadJSON('yams_grille', null) || YM_MODELES[0]);
+const ymChoisie = () => { const F = loadJSON('yams_grille', null); return ymFeuille(!F ? YM_MODELES[0] : /^Jean-Luc( sans P)?$/.test(F.nom) && !ymMiennes().some(x => x.nom === F.nom) ? YM_MODELES[2] : F); };      // les anciens modèles « Jean-Luc » de la 6.44
 function ymStats() { const s = Object.assign({ manches: 0, contre: 0, gagnees: 0, rec: {} }, loadJSON('yams_stats', {})); s.rec = s.rec || {}; return s; }
 function ymStat(fn) { const s = ymStats(); fn(s); if (!(TEST && !TEST.ymSave)) saveJSON('yams_stats', s); }
-const YM_SAVE = ['S', 'P', 'n', 'niv', 'F', 'garde', 'result', 'ret'];
+const YM_SAVE = ['S', 'P', 'liste', 'n', 'niv', 'F', 'garde', 'result', 'ret'];
 function ymSave() { if ((TEST && !TEST.ymSave) || !YM.S) return; const o = {}; for (const k of YM_SAVE) o[k] = YM[k]; saveJSON('yams_game', o); }
 // =====================================================================
 // LE YAMS : l'ordinateur. Il ne triche pas : il calcule l'espérance de chaque façon de relancer, pour la grille choisie.
@@ -41532,9 +41534,9 @@ function ymPuces(F) {
 }
 const ymTrouve = nom => ymMiennes().concat(YM_MODELES).find(x => ymEsc(x.nom) === nom);
 // sur l'écran de départ
-const ymDepartHTML = () => { const F = ymChoisie(), e = ymEtatNom(F), r = ymStats().rec[ymCle(F)]; return `<div class="opt-block" id="ym-depart"><div class="seg-title">La grille</div>${ymPuces(F)}<div class="vals"><b>${ymEsc(F.nom)}</b>${e === 'changee' || e === 'neuve' ? ' (pas enregistrée)' : ''} : ${ymResume(F)}${r !== undefined ? `<br><b>Record avec cette grille : ${r[0]}</b> (${ymEsc(r[1])})` : ''}</div><div class="seg" style="margin-top:8px"><button data-yme="ouvrir">🛠 Composer ou changer ma grille</button></div></div>`; };
+const ymDepartHTML = () => { const F = ymChoisie(), e = ymEtatNom(F), r = ymStats().rec[ymCle(F)]; return `<div class="opt-block" id="ym-depart"><div class="seg-title">La grille</div>${ymPuces(F)}<div class="vals"><b>${ymEsc(F.nom)}</b>${e === 'changee' || e === 'neuve' ? ' (pas enregistrée)' : ''} : ${ymResume(F)}${F.nom === YM_JLF ? `<br>La forme avancée du Yams, créée par <b>${YM_AUTEURS}</b>.` : ''}${r !== undefined ? `<br><b>Record avec cette grille : ${r[0]}</b> (${ymEsc(r[1])})` : ''}</div><div class="seg" style="margin-top:8px"><button data-yme="ouvrir">🛠 Composer ou changer ma grille</button></div></div>`; };
 // les joueurs, sur l'écran de départ : prénom, personne ou ordinateur, ordre (en glissant ☰)
-const ymJoueursHTML = () => { const P = ymJoueurs(); return `<div class="opt-block" id="ym-gens"><div class="seg-title">Les joueurs, dans l'ordre où ils jouent</div><div class="ymgens" data-ymz="gens">${P.map((j, p) => `<div data-ymd="${p}"><em class="ymh">☰</em><button data-ymj="type" data-p="${p}" title="${j.h ? 'Une personne' : 'Ordinateur'} : touche pour changer">${j.h ? '🧑' : '🤖'}</button><input data-ymnom="${p}" maxlength="12" value="${ymEsc(j.nom)}" placeholder="${ymEsc(ymNomDe(P.map(x => (x === j ? { ...x, nom: '' } : x)), p))}" aria-label="Prénom"><button data-ymj="moins" data-p="${p}"${P.length < 2 || (j.h && P.filter(x => x.h).length < 2) ? ' disabled' : ''} title="Enlever">✕</button></div>`).join('')}</div><div class="seg" style="margin-top:6px"><button data-ymj="plush"${P.length >= YM_MAXJ ? ' disabled' : ''}>＋ 🧑 un joueur</button><button data-ymj="plusr"${P.length >= YM_MAXJ ? ' disabled' : ''}>＋ 🤖 un ordinateur</button></div><div class="vals">${P.filter(x => x.h).length > 1 ? 'Chacun remplit sa feuille : on se passe le téléphone.' : P.length < 2 ? 'Seul, tu joues pour battre ton record.' : 'À plusieurs sur le même téléphone ? Ajoute des joueurs. 🧑 / 🤖 : touche pour changer.'}</div></div>`; };
+const ymJoueursHTML = () => { const P = ymJoueurs(); return `<div class="opt-block" id="ym-gens"><div class="seg-title">Les joueurs</div><div class="ymgens" data-ymz="gens">${P.map((j, p) => `<div data-ymd="${p}"><em class="ymh">☰</em><button data-ymj="type" data-p="${p}" title="${j.h ? 'Une personne' : 'Ordinateur'} : touche pour changer">${j.h ? '🧑' : '🤖'}</button><input data-ymnom="${p}" maxlength="12" value="${ymEsc(j.nom)}" placeholder="${ymEsc(ymNomDe(P.map(x => (x === j ? { ...x, nom: '' } : x)), p))}" aria-label="Prénom"><button data-ymj="moins" data-p="${p}"${P.length < 2 || (j.h && P.filter(x => x.h).length < 2) ? ' disabled' : ''} title="Enlever">✕</button></div>`).join('')}</div><div class="seg" style="margin-top:6px"><button data-ymj="plush"${P.length >= YM_MAXJ ? ' disabled' : ''}>＋ 🧑 un joueur</button><button data-ymj="plusr"${P.length >= YM_MAXJ ? ' disabled' : ''}>＋ 🤖 un ordinateur</button></div><div class="vals">${P.filter(x => x.h).length > 1 ? 'Chacun remplit sa feuille : on se passe le téléphone.' : P.length < 2 ? 'Seul, tu joues pour battre ton record.' : 'À plusieurs sur le même téléphone ? Ajoute des joueurs. 🧑 / 🤖 : touche pour changer.'}</div></div>`; };
 const ymGensMaj = P => { if (P) saveJSON('yams_joueurs', P); const d = $('ym-gens'); if (d) d.outerHTML = ymJoueursHTML(); };
 document.addEventListener('input', e => { const i = e.target; if (!i.dataset || i.dataset.ymnom === undefined) return; const P = ymJoueurs(); P[+i.dataset.ymnom].nom = cleanName(i.value); saveJSON('yams_joueurs', P); });
 document.addEventListener('click', e => {
@@ -41548,25 +41550,26 @@ const ymDepartMaj = () => { const d = $('ym-depart'); if (d) d.outerHTML = ymDep
 
 const ymSel = (k, C, v) => `<select data-ymk="${k}">${C.map(([x, t]) => `<option value="${x}"${String(x) === String(v) ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
 const ymPts = [...Array(21).keys()].map(i => [i * 5, `${i * 5} points`]);
+// la valeur d'une ligne : calculée avec les dés, ou fixe
+const ymSelV = (l, v) => { const M = YM_LIG[l].modes, o = C => C.map(([x, t]) => `<option value="${x}"${String(x) === String(v) ? ' selected' : ''}>${t}</option>`).join(''); return `<select data-ymk="v.${l}">${M ? `<optgroup label="Calculé avec les dés">${o(M)}</optgroup><optgroup label="Valeur fixe">${o(ymPts.map(([x, t]) => [x, 'fixe : ' + t]))}</optgroup>` : o(ymPts)}</select>`; };
 function ymEditHTML() {
     const F = YE.F, e = ymEtatNom(F), on = x => !F.off.includes(x), C = ymCols(F), a = (...L) => L.some(c => C.includes(c)), ligne = (t, k, L, note = '') => `<div class="ymr"><span>${t}${note ? `<small>${note}</small>` : ''}</span>${ymSel(k, L, F[k])}</div>`;
     const man = ymManque(F), nl = ymLigs(F).length;
     return `<div class="ymed"><h4>Partir de</h4>${ymPuces(F)}
         <div class="ymnom"><input id="ym-nom" maxlength="20" value="${ymEsc(F.nom)}" placeholder="Le nom de ta grille" aria-label="Le nom de ta grille"><button data-yme="garder">💾 Enregistrer</button>${ymMiennes().some(x => x.nom === F.nom) ? '<button data-yme="jeter" class="sec" title="Supprimer cette grille">🗑</button>' : ''}</div>
-        <div class="ymsit${YE.err ? ' err' : ''}">${YE.msg || (man ? '⚠ ' + man : e === 'mienne' ? 'Ta grille, enregistrée.' : e === 'modele' ? 'Un modèle. Change ce que tu veux, puis donne un nom et enregistre.' : 'Changée, pas encore enregistrée. Donne un nom et touche 💾.')}</div>
+        <div class="ymsit${YE.err ? ' err' : ''}">${YE.msg || (man ? '⚠ ' + man : e === 'mienne' ? 'Ta grille, enregistrée.' : e === 'modele' ? (F.nom === YM_JLF ? `La forme avancée du Yams, créée par ${YM_AUTEURS}.` : 'Un modèle. Change ce que tu veux, puis donne un nom et enregistre.') : 'Changée, pas encore enregistrée. Donne un nom et touche 💾.')}</div>
         <h4>Les colonnes <small>touche : mettre ou enlever · glisse : changer l'ordre</small></h4>
         <div class="ymcols" data-ymz="cols">${F.cols.map(c => `<div data-ymd="${c}" class="${YM_COL[c].c}${on(c) ? '' : ' off'}"><b>${YM_COL[c].t}</b>${YM_COL[c].s}</div>`).join('')}</div>
         <div class="ymaide">${C.map(c => `<b>${YM_COL[c].t}</b> ${YM_COL[c].dit}`).join('<br>') || 'Aucune colonne.'}</div>
         <h4>Les lignes <small>touche : mettre ou enlever · glisse ☰ : changer l'ordre</small></h4>
         <div class="ymfixe"><b>1 à 6</b>, puis leur bonus : toujours en haut</div>
-        <div class="ymligs" data-ymz="ligs">${F.ligs.map(l => { const L = YM_LIG[l]; return `<div class="ymr${on(l) ? '' : ' off'}" data-ymd="${l}"><em class="ymh">☰</em><i class="ymt"></i><span>${ymTit(l)}${l === 'plus' || l === 'moins' ? `<small>${F.pm === 'diff' ? '(+ moins −) × les As' : 'on additionne'}</small>` : l === 'su' ? '<small>1 2 3 4 5 ou 2 3 4 5 6</small>' : l === 'sc' ? '<small>1 à 6 avec un trou</small>' : l === 'ps' ? `<small>${F.sq === '4' ? '4 dés qui se suivent' : '1 2 3 4 5'}</small>` : l === 'gs' ? `<small>${F.sq === '4' ? '5 dés qui se suivent' : '2 3 4 5 6'}</small>` : l === 'jo' ? '<small>n\'importe quels dés</small>' : ''}</span>${L.v !== undefined && on(l) ? ymSel('v.' + l, (L.modes || []).concat(ymPts), F.v[l]) : ''}</div>`; }).join('')}</div>
+        <div class="ymligs" data-ymz="ligs">${F.ligs.map(l => { const L = YM_LIG[l]; return `<div class="ymr${on(l) ? '' : ' off'}" data-ymd="${l}"><em class="ymh">☰</em><i class="ymt"></i><span>${ymTit(l)}${l === 'plus' || l === 'moins' ? `<small>${l === 'plus' ? 'le plus grand' : 'le plus petit'}</small>` : l === 'su' ? '<small>1 2 3 4 5 ou 2 3 4 5 6</small>' : l === 'sc' ? '<small>1 à 6 avec un trou</small>' : l === 'ps' ? `<small>${F.sq === '4' ? '4 dés qui se suivent' : '1 2 3 4 5'}</small>` : l === 'gs' ? `<small>${F.sq === '4' ? '5 dés qui se suivent' : '2 3 4 5 6'}</small>` : l === 'jo' ? '<small>n\'importe quels dés</small>' : ''}</span>${l === F.ligs.find(x => x === 'plus' || x === 'moins') && on(l) ? ymSel('pm', [['diff', '(+ moins −) × les As'], ['somme', 'somme des deux']], F.pm) : ''}${L.v !== undefined && on(l) ? ymSelV(l, F.v[l]) : ''}</div>`; }).join('')}</div>
         <h4>Le bonus des 1 à 6</h4>${ligne('À partir de', 'bs', YM_REG.bs.slice().sort().map(x => [x, x + ' points']))}${ligne('Il rapporte', 'bv', YM_REG.bv.slice().sort((x, y) => x - y).map(x => [x, x ? '+' + x : 'rien : pas de bonus']))}
-        ${on('plus') ? `<h4>Le + et le −</h4>${ligne('Le calcul', 'pm', [['diff', '(+ moins −) × les As'], ['somme', 'on additionne les deux']], F.pm === 'diff' ? 'un gros +, un petit −, et beaucoup d\'As' : 'le − doit rester plus petit que le +')}` : ''}
         ${on('ps') || on('gs') ? `<h4>Petite et grande suite</h4>${ligne('Elles se font avec', 'sq', [['5', '5 dés : 12345 et 23456'], ['4', '4 dés, puis 5 dés']])}` : ''}
         ${on('br') || on('fu') ? `<h4>Un yam peut servir…</h4>${on('br') ? ligne('de brelan', 'yb', [[0, 'non'], [1, 'oui']]) : ''}${on('fu') ? ligne('de full', 'yf', [[0, 'non'], [1, 'oui']]) : ''}` : ''}
         ${a('G', 'GD', 'GM') ? `<h4>Les colonnes gérables</h4>${ligne('Jets par ligne, en moyenne', 'gj', [2, 3, 4].map(x => [x, `${x} (${x * nl} en tout)`]))}${ligne('Chaque jet économisé', 'ge', [0, 1, 2, 3, 5, 10].map(x => [x, x ? '+' + x : 'rien']))}` : ''}
         ${a('P', 'PX') ? `<h4>Les paris</h4>${a('P') ? ligne('La colonne P compte', 'xp', [[1, 'normalement'], [2, 'double']]) : ''}${a('PX') ? ligne('La colonne PX compte', 'xx', [[1, 'normalement'], [2, 'double']]) : ''}` : ''}
-        <h4>Les jokers <small>annuler tout son tour et le rejouer</small></h4>${ligne('Combien, au plus', 'jm', YM_REG.jm.slice().sort((x, y) => x - y).map(x => [x, x === 0 ? 'pas de joker' : x === 50 ? '50' : x]))}${F.jm ? ligne('Le prix', 'jc', [0, 5, 10, 15, 20].map(x => [x, x ? `0, ${x}, ${2 * x}, ${3 * x}…` : 'gratuits']), 'le premier est gratuit') : ''}
+        <h4>Les jokers <small>annuler tout son tour et le rejouer</small></h4><div class="ymr${F.jm ? '' : ' off'}" data-yme="joker"><i class="ymt"></i><span>${F.jm ? 'On joue avec des jokers' : 'Pas de joker'}</span></div>${F.jm ? ligne('Combien, au plus', 'jm', YM_REG.jm.filter(x => x).sort((x, y) => x - y).map(x => [x, x])) : ''}${F.jm ? ligne('Le prix', 'jc', [0, 5, 10, 15, 20].map(x => [x, x ? `0, ${x}, ${2 * x}, ${3 * x}…` : 'gratuits']), 'le premier est gratuit') : ''}
         <h4>Les épreuves <small>des points en plus, à la fin</small></h4>${ligne('Le plus de 2', 'e2', [['non', 'non'], ['pts', '1 point par 2'], ['30', '30 au meilleur']], 'tous les 2 du dernier jet de chaque tour')}${ligne('1, 2, 5 et 6 ensemble', 'e6', [['non', 'non'], ['pts', '2 points chaque fois'], ['30', '30 au meilleur']], 'au dernier jet du tour')}${ligne('Finir en premier', 'ec', [['non', 'non']].concat(YM_COLS.filter(c => C.includes(c)).map(c => [c, `la colonne ${YM_COL[c].t} : 30`])))}
     </div>`;
 }
@@ -41580,7 +41583,8 @@ function ymEditer(fin) {
 function ymNomme() { const i = $('ym-nom'), n = i && ymEsc(i.value).trim(); if (n) YE.F.nom = n; }
 function ymEditClic(b) {
     const q = b.dataset.yme; YE.msg = ''; YE.err = false;
-    if (q === 'garder') {
+    if (q === 'joker') { ymNomme(); YE.F.jm = YE.F.jm ? 0 : 50; }
+    else if (q === 'garder') {
         ymNomme(); const man = ymManque(YE.F), n = YE.F.nom;
         if (man) { YE.msg = '⚠ ' + man; YE.err = true; }
         else if (YM_MODELES.some(m => m.nom === n) && ymEtatNom(YE.F) !== 'modele') { YE.msg = `« ${n} » est le nom d'un modèle : donne un autre nom à ta grille.`; YE.err = true; }
@@ -41768,17 +41772,40 @@ function ymShowResult() {
         <table class="ymfin"><tr><th>${ymEsc(F.nom)}</th>${O.map(p => `<th>${ymName(p)}</th>`).join('')}</tr>${ymCols(F).map(c => lig(`Colonne ${YM_COL[c].t}`, p => ymColonne(F, S, p, c).total)).join('')}${S.J.some(x => ymJokTotal(F, x)) ? lig('Jokers', p => (ymJokTotal(F, S.J[p]) ? '−' + ymJokTotal(F, S.J[p]) : 0)) : ''}${S.R.some(x => x) ? lig('Retours en arrière', p => S.R[p]) : ''}${E.map(e => lig(e.t, p => (e.pts[p] ? '+' + e.pts[p] : 0) + (e.n ? ` <small>(${e.n[p]})</small>` : ''))).join('')}<tr class="tot">${`<td><b>Total</b></td>${O.map(p => `<td><b>${R.tot[p]}</b></td>`).join('')}`}</tr></table></div>`,
         [{ label: 'Nouvelle partie', value: 'new' }, { label: '👀 Voir les feuilles', value: 'voir', sec: true }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => { if (v === 'new') ymNewPartie(); else if (v === 'home') { saveJSON('yams_game', null); location.reload(); } else { ymRender(); ymMsg('Touche un nom pour voir sa feuille.'); } });
 }
-function ymNewPartie(seed) {
-    YM.gen++; YM.busy = true; YM.result = null; YM.fige = false;
-    const go = first => {
-        YM.gen++; if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (YM.deals = (YM.deals || 0) + 1);
-        ymNewGame(seed, first); ymSave(); ymRender();
-        if (first === 0 && YM.prem !== 'tirage') { ymTour(); return; }
-        ymMsg(`${ymTu(first) ? 'Tu commences' : ymName(first) + ' commence'}.`); const g = YM.gen; setTimeout(() => { if (g === YM.gen) ymTour(); }, ymFast() ? 0 : 1400);
-    };
-    if (YM.n < 2 || YM.prem !== 'tirage') { go(0); return; }
-    tirageAuSort({ jeu: 'yams', n: YM.n, nom: ymName, suivant: ymNext, defaut: () => YM.n - 1, paquet: () => [0, 1, 2, 3, 4, 5, 6, 7].flatMap(() => [1, 2, 3, 4, 5, 6].map(v => ({ v }))), force: c => c.v, departage: null,
-        carte: c => ({ r: c.v, s: '', nom: `un ${c.v}` }), carteHTML: c => `<div class="ymtir">${vpDeSvg(c.v)}</div>`, note: 'Chacun lance un dé : le plus fort commence.' }, d => go(ymNext(d)));
+// --- L'ordre des joueurs, tiré aux dés : une place après l'autre ; à égalité, on relance entre ex æquo ---
+// La liste L des joueurs ; rend l'ordre (des numéros dans L), ou null si l'on a quitté
+async function ymTirage(L) {
+    const nom = i => ymNomDe(L, i), de = () => 1 + Math.floor(Math.random() * 6), n = L.length, rang = [], g = YM.gen, seul = L.filter(j => j.h).length === 1;
+    let R = L.map((_, i) => i), D = {}, dit = '', reste = R.slice(), roule = false;               // reste : ceux qui lancent encore pour cette place
+    const place = k => (k ? `${k + 1}<sup>e</sup>` : '1<sup>re</sup>'), attend = ms => new Promise(r => setTimeout(r, TEST && !TEST.realtime ? 0 : ms));
+    const html = () => `<div class="ymtirage"><p class="ymtq">${rang.length === n ? '<b>Voilà l\'ordre du jeu.</b>' : `On lance pour la <b>${place(rang.length)} place</b> : le plus fort la prend.`}</p>${rang.concat(R).map(i => { const k = rang.indexOf(i); return `<div class="ymtl${k >= 0 ? ' pris' : ''}${k < 0 && !reste.includes(i) ? ' non' : ''}"><b class="ymtr">${k >= 0 ? k + 1 : ''}</b><span>${L[i].h ? '🧑' : '🤖'} ${nom(i)}</span><div class="ymtd${roule && k < 0 && reste.includes(i) ? ' roule' : ''}">${D[i] ? vpDeSvg(D[i]) : ''}</div></div>`; }).join('')}<p class="ymtm">${dit || '&nbsp;'}</p></div>`;
+    return new Promise(fin => {
+        const box = $('box2'), maj = () => { box.querySelector('.ymtirage').outerHTML = html(); const b = box.querySelector('.btns button'); b.disabled = roule; b.textContent = rang.length === n ? 'C\'est parti !' : reste.length < R.length ? '🎲 Départager' : '🎲 Lancer les dés'; };
+        const lance = async () => {
+            if (roule) return;
+            if (rang.length === n) { $('overlay2').hidden = true; fin(rang); return; }
+            roule = true; dit = ''; const J = reste.slice();
+            if (reste.length === R.length) R.forEach(i => { D[i] = 0; });
+            for (let k = 0; k < 6; k++) { J.forEach(i => { D[i] = de(); }); maj(); await attend(80); if (g !== YM.gen) { fin(null); return; } }
+            roule = false; const m = Math.max(...J.map(i => D[i])), W = J.filter(i => D[i] === m);
+            if (W.length > 1) { reste = W; dit = `Égalité entre ${W.map(nom).join(' et ')} : ${W.length > 2 ? 'ils' : 'les deux'} relancent.`; maj(); return; }
+            const w = W[0]; rang.push(w); R = R.filter(i => i !== w); reste = R.slice(); dit = `${seul && L[w].h && !L[w].nom ? 'Tu prends' : `<b>${nom(w)}</b> prend`} la ${place(rang.length - 1)} place.`;
+            if (R.length === 1) { rang.push(R[0]); R = []; reste = []; }                          // il ne reste qu'une place : pas besoin de lancer
+            maj();
+        };
+        modal(html(), [{ label: '🎲 Lancer les dés', value: 1, action: lance }], 2, '');
+        box.insertAdjacentHTML('afterbegin', '<h3>🎲 Qui joue en premier ?</h3>');
+    });
+}
+async function ymNewPartie(seed) {
+    const g0 = ++YM.gen; YM.busy = true; YM.result = null; YM.ret = null; YM.fige = false;
+    if (YM.n > 1 && YM.prem === 'tirage' && (!TEST || TEST.tirage)) {
+        const L = YM.liste || YM.P; $('ym-acts').innerHTML = '';
+        const O = await ymTirage(L); if (!O || g0 !== YM.gen) return;
+        YM.liste = L; YM.P = O.map(i => ({ h: L[i].h, nom: L[i].nom || (L.filter(x => x.h === L[i].h).length > 1 ? ymNomDe(L, i) : '') }));      // « Ordi 2 » reste « Ordi 2 », où qu'il joue
+    }
+    YM.gen++; if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (YM.deals = (YM.deals || 0) + 1);
+    ymNewGame(seed, 0); ymTour();
 }
 // --- Je me suis trompé : revenir juste avant le dernier geste, si les autres sont d'accord ---
 async function ymErreur() {
@@ -41819,7 +41846,7 @@ function ymInfos() {
 function ymStart(o) {
     YM.active = true; YM.errs = []; $('yams').hidden = false;
     const sv = o.resume ? loadJSON('yams_game', null) : null;
-    YM.aide = o.aide || OPT.ymAide || 'oui'; YM.prem = o.prem || OPT.ymPrem || 'ordre'; YM.fige = false;
+    YM.aide = o.aide || OPT.ymAide || 'oui'; YM.prem = o.prem || OPT.ymOrdre || 'tirage'; YM.liste = null; YM.fige = false;
     if (sv && sv.S) {
         Object.assign(YM, sv, { busy: true, sel: null, F: ymFeuille(sv.F) }); YM.garde = YM.garde || []; YM.gen++; YM.vue = YM.S.turn;
         if (YM.S.done) { ymRender(); ymShowResult(); return; }
@@ -41852,7 +41879,7 @@ function ymRulesHTML() {
         su: `1 2 3 4 5 ou 2 3 4 5 6 : ${m('su')}.`, sc: `cinq dés différents avec un trou, comme 1 3 4 5 6 : ${m('sc')}.`, ps: `${F.sq === '4' ? 'quatre dés qui se suivent' : '1 2 3 4 5'} : ${m('ps')}.`, gs: `${F.sq === '4' ? 'cinq dés qui se suivent' : '2 3 4 5 6'} : ${m('gs')}.`,
         dp: `deux paires différentes : ${m('dp')}. Un full compte (le 5e dé est alors un des trois pareils), pas un carré.`, br: `trois dés pareils : ${m('br')}. ${F.v.br === 'x3' ? 'Avec 4 4 4 et 2 6 : (2 + 6) × 3 = 24. ' : ''}Un carré peut servir de brelan${F.yb ? ', un yam aussi' : ', pas un yam'}.`,
         fu: `trois dés pareils et deux autres pareils : ${m('fu')}. Un yam ${F.yf ? 'peut servir de full' : 'ne compte pas'}.`, ca: `quatre dés pareils : ${m('ca')}. Un yam peut servir de carré.`, ya: `cinq dés pareils : ${m('ya')}.`, jo: `n'importe quels dés : ${m('jo')}.` };
-    return `<h3>Règles : Yams</h3>${originHTML('yams')}<p>Ces règles sont celles de la grille <b>${ymEsc(F.nom)}</b>.</p>
+    return `<h3>Règles : Yams</h3>${originHTML('yams')}<p>Ces règles sont celles de la grille <b>${ymEsc(F.nom)}</b>.</p>${YM.n > 1 || ymJoueurs().length > 1 ? '<h4>L\'ordre des joueurs</h4><p>On le tire aux dés : le plus fort joue en premier, puis les autres relancent pour la 2<sup>e</sup> place, et ainsi de suite. À égalité, on relance entre ex æquo. Sur l\'écran de départ, on peut aussi garder l\'ordre de la liste.</p>' : ''}
     <h4>But</h4><p>Marquer le plus de points en remplissant toutes les cases de sa feuille, une à chaque tour.</p>
     <h4>Un tour</h4><ul><li>Lance les cinq dés. Garde ceux que tu veux et relance les autres${a('G', 'GD', 'GM') ? '' : ', deux fois au plus'}.</li><li>Inscris le résultat dans une case vide. Si tes dés ne vont nulle part, il faut quand même <b>barrer</b> une case : elle vaut 0.</li></ul>
     <h4>Les colonnes</h4><ul>${C.map(c => `<li><b>${YM_COL[c].t}</b>, ${YM_COL[c].nom} : ${YM_COL[c].dit}.</li>`).join('')}</ul>
@@ -41911,7 +41938,7 @@ declareJeu({
     famille: 'societe',
     sous: '1 à 6 joueurs, cinq dés',
     desc: 'Cinq dés à lancer, relancer, garder, et une grille à remplir. Ici, tu composes la tienne : colonnes libres, montantes, gérables, pariées, lignes, valeurs… et tu l\'enregistres sous un nom.',
-    origine: `Le jeu de dés Yam ou Yam's est le cousin français du Yahtzee, vendu aux États-Unis depuis 1956 ; d'autres jeux de figures aux dés, comme le Poker d'as, sont plus anciens. Cette version reprend le <b>Yams d'Ange Teyssier</b> (2010), avec ses colonnes gérables, ses paris et ses jokers. Les règles avancées sont de <b>Jean-Luc Chevalier</b> et <b>Frédéric Aurin</b>.`,
+    origine: `Le jeu de dés Yam ou Yam's est le cousin français du Yahtzee, vendu aux États-Unis depuis 1956 ; d'autres jeux de figures aux dés, comme le Poker d'as, sont plus anciens. Cette version reprend le <b>Yams d'Ange Teyssier</b> (2010), avec ses colonnes gérables, ses paris et ses jokers. La forme avancée du jeu a été créée par <b>Jean-Luc Chevalier</b> et <b>Frédéric Aurin</b> : c'est la grille « Jean-Luc-Fred ».`,
     actif: () => YM.active,
     enregistrer: () => ymSave(),
     partie: () => { const s = loadJSON('yams_game', null); return s && s.S && !s.S.done ? s : null; },
@@ -41920,14 +41947,14 @@ declareJeu({
     reprendre: () => ymStart({ resume: true }),
     reglages: [{ html: () => ymJoueursHTML() }, { html: () => ymDepartHTML() }, {
         lignes: [
-            { titre: 'Qui commence', cle: 'ymPrem', choix: [['ordre', 'Le premier de la liste'], ['tirage', 'On tire aux dés']], defaut: 'ordre' },
+            { titre: 'L\'ordre des joueurs', cle: 'ymOrdre', choix: [['tirage', 'On le tire aux dés'], ['liste', 'Celui de la liste']], defaut: 'tirage' },
             { titre: 'Les ordinateurs', cle: 'ymNiv', choix: [[1, 'Débutants'], [2, 'Calculent']], defaut: 2 },
             { titre: 'Ce que rapportent mes dés', cle: 'ymAide', choix: [['oui', 'L\'écrire dans les cases'], ['non', 'À moi de compter']], defaut: 'oui' },
             VITESSE,
         ],
         texte: () => { const s = ymStats(); return s.manches ? `<b>Tes résultats</b> : ${s.manches} partie${s.manches > 1 ? 's' : ''} jouée${s.manches > 1 ? 's' : ''}${s.contre ? `, ${s.gagnees} gagnée${s.gagnees > 1 ? 's' : ''} sur ${s.contre} contre les ordinateurs` : ''}.` : 'Chaque grille a son record.'; },
     }],
-    lancer: o => ymStart({ P: ymJoueurs(), niv: o.ymNiv, prem: o.ymPrem, aide: o.ymAide }),
+    lancer: o => ymStart({ P: ymJoueurs(), niv: o.ymNiv, prem: o.ymOrdre, aide: o.ymAide }),
     regles: () => avecTemp(YM, { F: ymChoisie() }, ymRulesHTML),
     test: T => { if (T.grille !== undefined) saveJSON('yams_grille', typeof T.grille === 'string' ? YM_MODELES.find(m => m.nom === T.grille) : ymFeuille(T.grille)); ymStart({ P: T.P || Array.from({ length: T.n || 2 }, (_, p) => ({ h: !p, nom: '' })), niv: T.niv, prem: T.prem, aide: T.aide }); },
 });
