@@ -2972,6 +2972,22 @@
     @media (orientation: landscape) and (max-height: 520px) {
         #pokerdas { display: grid; max-width: 900px; grid-template-columns: minmax(0, 1fr) 370px; grid-template-rows: auto 1fr auto auto auto 1fr; } #pokerdas[hidden] { display: none; } #pokerdas > header { grid-column: 1 / 3; } #pz-board { grid-column: 1; grid-row: 2 / 7; } #pz-main { grid-column: 2; grid-row: 3; } #pz-des { grid-column: 2; grid-row: 4; } #pz-msg { grid-column: 2; grid-row: 5; } #pz-acts { grid-column: 2; grid-row: 6; align-self: start; }
     }
+    /* ===================== DOMINOS ===================== */
+    #dominos { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; } #dominos[hidden] { display: none; }
+    #dm-stats { flex: 1; min-width: 0; font-size: 12.500px; } #dm-stats .chip { font-size: 12px; padding: 2px 7px; white-space: nowrap; }
+    #dm-gens { flex-shrink: 0; display: flex; gap: 5px; padding: 5px 6px; } .dmg { flex: 1 1 0; min-width: 0; height: 46px; box-sizing: border-box; border: 2px solid transparent; border-radius: 10px; background: rgba(0,0,0,.28); padding: 2px 6px; line-height: 18px; font-size: 13px; } .dmg.turn { border-color: #ffd54f; background: rgba(0,0,0,.45); } .dmg.ami { background: rgba(38,93,150,.6); }
+    .dmg div { display: flex; gap: 5px; white-space: nowrap; overflow: hidden; } .dmg b { overflow: hidden; text-overflow: ellipsis; } .dmg .pt { margin-left: auto; color: #ffe082; font-weight: 800; } .dmg small { font-size: 12px; opacity: .92; overflow: hidden; text-overflow: ellipsis; } .dmg .boude { flex-shrink: 0; margin-left: auto; background: #b3261e; border-radius: 6px; padding: 0 5px; font-size: 11px; font-weight: 700; }
+    #dm-table { flex: 1 1 0; min-height: 0; position: relative; margin: 0 5px; border-radius: 12px; background: radial-gradient(circle at 50% 50%, #7b4a2b, #57321b); border: 3px solid #3c2110; overflow: hidden; }
+    .dmd { position: absolute; box-sizing: border-box; } .dmd svg, #dm-hand svg, .dmmini svg { width: 100%; height: 100%; display: block; } .dmd.der { filter: drop-shadow(0 0 3px #ffd54f) drop-shadow(0 0 2px #ffd54f); }
+    .dmbout { position: absolute; border-radius: 6px; border: 2.500px dashed #fff; box-sizing: border-box; background: rgba(255,255,255,.18); } #dm-talon { position: absolute; left: 6px; bottom: 5px; font-size: 12px; background: rgba(0,0,0,.55); border-radius: 8px; padding: 1px 8px; } #dm-talon.vide { opacity: .6; } #dm-tot { position: absolute; right: 6px; bottom: 5px; font-size: 12px; background: rgba(0,0,0,.55); border-radius: 8px; padding: 1px 8px; }
+    #dm-msg { flex-shrink: 0; height: 54px; font-size: 13.500px; line-height: 17px; padding: 1px 10px; display: flex; box-sizing: border-box; overflow-y: auto; } #dm-msg > div { margin: auto; text-align: center; } #dm-msg.err { color: #ffe082; }
+    #dm-acts { flex-shrink: 0; height: 50px; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 0 6px; } #dm-acts .act { min-height: 42px; padding: 4px 14px; font-size: 15px; line-height: 1.150; min-width: 0; } #dm-acts .act.go { background: #ff8f00; color: #fff; }
+    #dm-hand { flex-shrink: 0; height: 104px; box-sizing: content-box; padding: 9px 4px calc(5px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 4px; } .dmh { width: var(--dw); height: calc(var(--dw) * 2); cursor: pointer; transition: transform .12s; filter: brightness(.62); } .dmh.va, .dmh.att { filter: none; } .dmh.sel { transform: translateY(-8px); filter: drop-shadow(0 0 3px #ffd54f) drop-shadow(0 0 2px #ffd54f); } .dmh.neuf { filter: drop-shadow(0 0 4px #80d8ff) drop-shadow(0 0 2px #80d8ff); }
+    .dmmini { display: inline-flex; flex-wrap: wrap; gap: 3px; vertical-align: middle; } .dmmini span { width: 16px; height: 32px; } .dmmini.g span { opacity: .28; }
+    .dmres td { text-align: left !important; font-size: 13px; } .dmres td:last-child { text-align: right !important; white-space: nowrap; font-weight: 700; }
+    @media (max-height: 600px) { #dm-hand { height: 88px; } #dm-msg { height: 38px; } }
+    @media (min-width: 700px) and (min-height: 700px) { #dm-hand { height: 124px; } }
+    @media (orientation: landscape) and (max-height: 520px) { #dominos { display: grid; max-width: none; grid-template-columns: minmax(0, 1fr) 250px; grid-template-rows: auto 1fr 76px 50px auto; } #dominos[hidden] { display: none; } #dominos > header { grid-column: 1 / 3; } #dm-gens { grid-column: 2; grid-row: 2; flex-direction: column; justify-content: center; } .dmg { flex: 0 0 auto; height: 40px; line-height: 16px; } #dm-table { grid-column: 1; grid-row: 2 / 5; margin-top: 4px; } #dm-msg { grid-column: 2; grid-row: 3; height: auto; } #dm-acts { grid-column: 2; grid-row: 4; } #dm-hand { grid-column: 1 / 3; grid-row: 5; height: 70px; padding-top: 9px; } }
     /* ===================== SCOPA ===================== */
     #scopa { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 64px; --ch: 93px; }
     @media (min-width: 700px) and (min-height: 600px) { #scopa { --cw: 84px; --ch: 122px; } }
@@ -4143,6 +4159,21 @@
     <div id="pz-msg"></div>
     <div id="pz-acts"></div>
 </div>
+<div id="dominos" hidden>
+    <header>
+        <button class="top-btn" id="dm-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Dominos</span>
+        <div id="dm-stats"></div>
+        <span id="dm-ibz"></span>
+        <button class="top-btn" id="dm-hint" title="Indice">💡</button>
+        <button class="top-btn" id="dm-rules" title="Règles">?</button>
+    </header>
+    <div id="dm-gens"></div>
+    <div id="dm-table"></div>
+    <div id="dm-msg"></div>
+    <div id="dm-acts"></div>
+    <div id="dm-hand"></div>
+</div>
 <div id="scopa" hidden>
     <header>
         <button class="top-btn" id="scopa-menu" title="Menu : feuille de marque, statistiques, cartes, écran de départ">☰</button>
@@ -4298,7 +4329,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.50';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.51';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -42521,6 +42552,356 @@ declareJeu({
     lancer: o => pzStart({ P: ymJoueurs(), niv: o.pzNiv, ordre: o.ymOrdre, O: pzDepuis(o) }),
     regles: o => avecTemp(PZ, { O: pzOpts(pzDepuis(o || OPT)) }, pzRulesHTML),
     test: T => pzStart({ P: T.P || Array.from({ length: T.n || 2 }, (_, p) => ({ h: !p, nom: '' })), niv: T.niv, ordre: T.ordre, O: T.O }),
+});
+// =====================================================================
+// DOMINOS (France) — le double-six, 28 dominos, à 2, 3 ou 4, chacun pour soi ou à 4 en équipes.
+// Règles : regles2jeux.fr, Pagat (Draw, Block, Partnership, Muggins), et la règle martiniquaise (« les cochons »).
+// Tout l'état d'une manche est dans S, pour que l'ordinateur puisse jouer des fins de manche dans sa tête.
+// La chaîne : S.first (le premier domino), S.G et S.D (les bras de gauche et de droite : [id, dedans, dehors]) ; les deux bouts sont dans S.bout.
+// =====================================================================
+const DM = {
+    active: false, S: null, n: 3, eq: false, but: '100', manche: 0, pts: [0, 0, 0], prem: -1, history: [], fin: false, niv: 2, winner: -1,
+    O: { pioche: 'tout', debut: 'double', cinq: false, cinqd: false }, sel: null, busy: false, gen: 0, deals: 0, log: [], lp: -1, errs: [], chire: 0,
+};
+const DM_JEU = []; for (let a = 0; a < 7; a++) for (let b = a; b < 7; b++) DM_JEU.push('' + a + b);
+const dmA = id => +id[0], dmB = id => +id[1], dmPips = id => +id[0] + +id[1], dmDbl = id => id[0] === id[1];
+const dmSomme = H => H.reduce((s, id) => s + dmPips(id), 0);
+const dmCinq = x => 5 * Math.round(x / 5);
+const dmCamps = S => (S.eq ? 2 : S.n), dmCamp = (S, p) => (S.eq ? p % 2 : p);
+const dmTri = H => H.sort((x, y) => dmPips(y) - dmPips(x) || (x < y ? 1 : -1));
+
+// ================= La donne =================
+const dmParJoueur = (n, eq) => (eq || n === 2 ? 7 : 6);
+function dmMelange(L, rnd) { const d = L.slice(); for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } return d; }
+// prem : qui commence avec le domino de son choix ; -1 : le plus gros double commence
+function dmDonne(n, eq, O, prem, rnd) {
+    const h = dmParJoueur(n, eq); let d, hands, k = 0;
+    do { d = dmMelange(DM_JEU, rnd); hands = Array.from({ length: n }, () => dmTri(d.splice(-h))); k++; } while (O.cinqd && k < 60 && hands.some(H => H.filter(dmDbl).length >= 5));
+    const S = { n, eq, O, hands, talon: d, first: null, G: [], D: [], bout: [-1, -1], turn: 0, must: null, pris: 0, passe: 0, sans: hands.map(() => []), five: Array(eq ? 2 : n).fill(0), over: false, res: null, redonne: k - 1, der: null };
+    if (prem >= 0) S.turn = prem;
+    else { const t = hands.flat(), v = id => (dmDbl(id) ? 100 : 0) + dmPips(id) * 2 + Math.max(dmA(id), dmB(id)) / 10; S.must = t.reduce((x, y) => (v(y) > v(x) ? y : x)); S.turn = hands.findIndex(H => H.includes(S.must)); }
+    return S;
+}
+
+// ================= Le tour =================
+// les côtés où ce domino va : 'G', 'D'
+function dmCotes(S, id) { if (!S.first) return !S.must || S.must === id ? ['D'] : []; const r = []; for (const [c, v] of [['G', S.bout[0]], ['D', S.bout[1]]]) if (dmA(id) === v || dmB(id) === v) r.push(c); return r; }
+const dmPeutJouer = (S, p) => S.hands[p].some(id => dmCotes(S, id).length);
+const dmPiochable = S => (S.eq || S.O.pioche === 'non' ? 0 : S.O.pioche === 'une' ? (S.pris ? 0 : Math.min(1, S.talon.length)) : S.O.pioche === 'deux' ? Math.max(0, S.talon.length - 2) : S.talon.length);
+// le total des deux bouts (un double compte entier)
+function dmBouts(S) { const f = S.first; if (!f) return 0; if (!S.G.length && !S.D.length) return dmPips(f); const b = (L, v) => (L.length ? (dmDbl(L[L.length - 1][0]) ? 2 * v : v) : dmDbl(f) ? 2 * v : v); return b(S.G, S.bout[0]) + b(S.D, S.bout[1]); }
+function dmJoue(S, p, id, cote) {
+    if (S.over || S.turn !== p) return { ok: false, why: 'Ce n\'est pas le moment.' };
+    if (!S.hands[p].includes(id)) return { ok: false, why: 'Ce domino n\'est pas dans ta main.' };
+    const C = dmCotes(S, id); if (!C.length) return { ok: false, why: S.must && !S.first ? 'Il faut commencer par le plus gros double.' : `Il faut un ${S.bout[0]}${S.bout[1] !== S.bout[0] ? ' ou un ' + S.bout[1] : ''}.` };
+    if (!C.includes(cote)) return { ok: false, why: 'Ce domino ne va pas de ce côté.' };
+    S.hands[p].splice(S.hands[p].indexOf(id), 1); const r = { ok: true, id, cote };
+    if (!S.first) { S.first = id; S.bout = [dmA(id), dmB(id)]; r.debut = true; }
+    else { const i = cote === 'G' ? 0 : 1, v = S.bout[i], w = dmA(id) === v ? dmB(id) : dmA(id); S[cote].push([id, v, w]); S.bout[i] = w; }
+    S.passe = 0; S.der = id;
+    if (S.O.cinq) { const t = dmBouts(S); if (t && t % 5 === 0) { S.five[dmCamp(S, p)] += t; r.cinq = t; } }
+    if (!S.hands[p].length) { dmFin(S, p, false); r.fin = true; return r; }
+    dmSuivant(S); if (S.over) r.fin = true; return r;
+}
+function dmPioche(S, p) {
+    if (S.over || S.turn !== p) return { ok: false, why: 'Ce n\'est pas le moment.' };
+    if (dmPeutJouer(S, p)) return { ok: false, why: 'Tu peux jouer : on ne pioche que si on est coincé.' };
+    if (!dmPiochable(S)) return { ok: false, why: 'Il n\'y a plus rien à piocher.' };
+    const x = S.talon.pop(); S.hands[p].push(x); dmTri(S.hands[p]); S.pris++; S.passe = 0; S.sans[p] = [...new Set(S.bout)]; return { ok: true, pris: x, va: dmCotes(S, x).length > 0 };
+}
+function dmPasse(S, p) {
+    if (S.over || S.turn !== p) return { ok: false, why: 'Ce n\'est pas le moment.' };
+    if (dmPeutJouer(S, p)) return { ok: false, why: 'Tu peux jouer : tu ne peux pas passer.' };
+    if (dmPiochable(S)) return { ok: false, why: 'Il faut d\'abord piocher.' };
+    S.sans[p] = [...new Set(S.sans[p].concat(S.bout))]; S.passe++; dmSuivant(S); return { ok: true, passe: true, fin: S.over };
+}
+function dmSuivant(S) {
+    S.pris = 0; S.turn = (S.turn + 1) % S.n;
+    // bloqué : plus aucun domino, dans les mains ou à piocher, ne va aux bouts ; ou tout le monde a passé
+    const reste = S.hands.flat().concat(dmPiochable(S) ? S.talon : []);
+    if (S.passe >= S.n || !reste.some(id => dmCotes(S, id).length)) dmFin(S, -1, true);
+}
+// la fin : le gagnant marque les points restés chez les autres (à quatre en équipes : chez les deux adversaires)
+function dmFin(S, p, bloque) {
+    const k = dmCamps(S), main = S.hands.map(dmSomme), tot = Array(k).fill(0); main.forEach((x, q) => { tot[dmCamp(S, q)] += x; });
+    let c = p >= 0 ? dmCamp(S, p) : -1, qui = p;
+    if (bloque) { const m = Math.min(...tot), W = tot.filter(x => x === m); if (W.length === 1) { c = tot.indexOf(m); const J = main.map((x, q) => q).filter(q => dmCamp(S, q) === c); qui = J.reduce((a, b) => (main[b] < main[a] ? b : a)); } }
+    let g = c < 0 ? 0 : tot.reduce((s, x, i) => s + (i === c ? 0 : x), 0); if (S.O.cinq) g = dmCinq(g);
+    S.over = true; S.res = { p: qui, camp: c, bloque, main, tot, gain: g, five: S.five.slice(), dsix: !bloque && S.der === '66' };
+}
+
+// ================= La partie =================
+const dmBots = () => !!(TEST && TEST.dmBots);
+const dmIsHuman = p => p === 0 && !dmBots();
+const dmName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, DM.n === 2 ? 'Ordi' : 'Ordi ' + p));
+const dmCampNom = c => (DM.eq ? (c ? `${dmName(1)} et ${dmName(3)}` : `${pname0(0) || 'Toi'} et ${dmName(2)}`) : dmName(c));
+const dmCochon = () => DM.but === 'cochon';
+function dmNouvelle(seed) { const rnd = seed !== undefined ? solRng(seed) : Math.random; DM.S = dmDonne(DM.n, DM.eq, DM.O, DM.O.debut === 'gagnant' ? DM.prem : -1, rnd); DM.sel = null; }
+function dmManche() {
+    const S = DM.S, R = S.res; if (R.ecrit) return; R.ecrit = true; const k = dmCamps(S), g = Array(k).fill(0);
+    if (dmCochon()) { if (R.camp >= 0) g[R.camp] = R.dsix ? 2 : 1; } else { if (R.camp >= 0) g[R.camp] = R.gain; R.five.forEach((x, c) => { g[c] += x; }); }
+    R.total = g; g.forEach((x, c) => { DM.pts[c] += x; }); DM.manche++; DM.history.push(g.slice()); if (R.p >= 0) DM.prem = R.p;
+    if (dmCochon()) {
+        if (DM.pts.every(x => x > 0)) { R.chire = true; DM.chire++; DM.pts = DM.pts.map(() => 0); DM.prem = -1; }      // tout le monde a gagné une manche : match nul, on repart à zéro
+        else if (Math.max(...DM.pts) >= 3) { DM.fin = true; DM.winner = DM.pts.findIndex(x => x >= 3); }
+    } else { const m = Math.max(...DM.pts), W = DM.pts.filter(x => x === m).length; if (m >= +DM.but && W === 1) { DM.fin = true; DM.winner = DM.pts.indexOf(m); } }
+    if (!dmBots()) dmStat(s => { s.manches++; if (R.camp === 0) { s.gagnees++; s.meilleure = Math.max(s.meilleure, dmCochon() ? 0 : g[0]); } if (DM.fin) { s.parties++; if (DM.winner === 0) s.partiesGagnees++; if (dmCochon() && DM.winner !== 0 && !DM.pts[0]) s.cochon++; } });
+}
+const DM_SAVE = ['S', 'n', 'eq', 'but', 'manche', 'pts', 'prem', 'history', 'fin', 'niv', 'O', 'log', 'winner', 'chire'];
+function dmSave() { if (dmBots() || (TEST && !TEST.dmSave) || !DM.S) return; const o = {}; DM_SAVE.forEach(k => { o[k] = DM[k]; }); saveJSON('dominos_game', o); }
+function dmStats() { return Object.assign({ manches: 0, gagnees: 0, parties: 0, partiesGagnees: 0, meilleure: 0, cochon: 0 }, loadJSON('dominos_stats', {})); }
+function dmStat(fn) { const s = dmStats(); fn(s); if (!(TEST && !TEST.dmSave)) saveJSON('dominos_stats', s); }
+// =====================================================================
+// DOMINOS : l'ordinateur. Il retient ce qui est sorti et les numéros que chacun n'avait pas (quand il a pioché ou passé) ;
+// il imagine des mains possibles, joue des fins de manche dans sa tête, et garde le coup qui rapporte le plus en moyenne.
+// =====================================================================
+const DM_ESSAIS = 160;
+const dmClone = S => ({ n: S.n, eq: S.eq, O: S.O, hands: S.hands.map(h => h.slice()), talon: S.talon.slice(), first: S.first, G: S.G.slice(), D: S.D.slice(), bout: S.bout.slice(), turn: S.turn, must: S.must, pris: S.pris, passe: S.passe, sans: S.sans.map(x => x.slice()), five: S.five.slice(), over: S.over, res: null, der: S.der });
+function dmCoups(S, p) { const L = []; for (const id of S.hands[p]) { const C = dmCotes(S, id); if (C.length === 2 && S.bout[0] === S.bout[1] && !S.O.cinq) L.push([id, 'D']); else C.forEach(c => L.push([id, c])); } return L; }
+// un coup vite choisi : se débarrasser des gros et des doubles, garder de quoi rejouer
+function dmVite(S, p, rnd) {
+    const H = S.hands[p]; let b = null, bv = -1e9;
+    for (const [id, c] of dmCoups(S, p)) {
+        const w = !S.first ? -1 : dmA(id) === S.bout[c === 'G' ? 0 : 1] ? dmB(id) : dmA(id), o = S.bout[c === 'G' ? 1 : 0]; let k = 0; for (const x of H) if (x !== id && (dmA(x) === w || dmB(x) === w || dmA(x) === o || dmB(x) === o)) k++;
+        let v = dmPips(id) + (dmDbl(id) ? 4 : 0) + 2 * k + rnd() * 5; if (S.O.cinq) { const T = dmClone(S); const r = dmJoue(T, p, id, c); if (r.cinq) v += r.cinq * 2; } if (v > bv) { bv = v; b = [id, c]; }
+    }
+    return b;
+}
+function dmJusquAuBout(S, rnd) { while (!S.over) { const p = S.turn; if (dmPeutJouer(S, p)) { const a = dmVite(S, p, rnd); dmJoue(S, p, a[0], a[1]); } else if (dmPiochable(S)) dmPioche(S, p); else dmPasse(S, p); } return S; }
+// ce que vaut la fin de la manche pour le camp de p
+function dmVaut(S, p) {
+    const R = S.res, c = dmCamp(S, p), k = dmCamps(S); if (dmCochon()) return R.camp === c ? (R.dsix ? 2 : 1) : R.camp < 0 ? 0 : -1 / (k - 1);
+    const g = R.five.slice(); if (R.camp >= 0) g[R.camp] += R.gain; let a = 0; g.forEach((x, i) => { if (i !== c) a += x; }); return g[c] - a / (k - 1) - 0.01 * R.main[p];
+}
+// des mains possibles : chacun garde son nombre de dominos, sans les numéros qu'il a montré ne pas avoir
+function dmImagine(S, p, rnd) {
+    const T = dmClone(S), r = S.talon.slice(); for (let q = 0; q < S.n; q++) if (q !== p) r.push(...S.hands[q]);
+    const J = []; for (let q = 0; q < S.n; q++) if (q !== p) J.push(q); J.sort((a, b) => S.sans[b].length - S.sans[a].length);
+    for (let e = 0; e < 12; e++) {
+        const d = dmMelange(r, rnd); let ok = true;
+        for (const q of J) { const L = []; for (let i = d.length - 1; i >= 0 && L.length < S.hands[q].length; i--) if (!S.sans[q].includes(dmA(d[i])) && !S.sans[q].includes(dmB(d[i]))) L.push(...d.splice(i, 1)); if (L.length < S.hands[q].length) { ok = false; break; } T.hands[q] = L; }
+        if (ok) { T.talon = d; return T; }
+    }
+    const d = dmMelange(r, rnd); for (const q of J) T.hands[q] = d.splice(0, S.hands[q].length); T.talon = d; return T;
+}
+function dmAi(p, S = DM.S) {
+    const rnd = Math.random, L = dmCoups(S, p); if (!L.length) return dmPiochable(S) ? 'pioche' : 'passe';
+    if (TEST && TEST.dmRandom) return L[Math.floor(rnd() * L.length)];
+    if (L.length === 1) return L[0]; if (DM.niv === 1 && p > 0) return dmVite(S, p, () => rnd() * 2);
+    const N = (TEST && TEST.dmEssais) || DM_ESSAIS, tot = L.map(() => 0);
+    for (let k = 0; k < N; k++) { const M = dmImagine(S, p, rnd); L.forEach((a, i) => { const T = dmClone(M); dmJoue(T, p, a[0], a[1]); tot[i] += dmVaut(dmJusquAuBout(T, rnd), p); }); }
+    return L[tot.indexOf(Math.max(...tot))];
+}
+// =====================================================================
+// DOMINOS : l'écran (la chaîne qui serpente sur la table, les joueurs, ta main), le déroulement, les comptes, les règles
+// =====================================================================
+const DM_PTS = { 0: [], 1: [[1, 1]], 2: [[0, 0], [2, 2]], 3: [[0, 0], [1, 1], [2, 2]], 4: [[0, 0], [2, 0], [0, 2], [2, 2]], 5: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], 6: [[0, 0], [2, 0], [0, 1], [2, 1], [0, 2], [2, 2]] };
+// un domino à l'ancienne : face en os, dos d'ébène, un clou de laiton au milieu ; a en haut (ou à gauche), b en bas (ou à droite) ; dos : a === null
+function dmSVG(a, b, couche = false) {
+    const f = (v, dy) => DM_PTS[v].map(([x, y]) => `<circle cx="${20 + (x - 1) * 10.5}" cy="${dy + 20 + (y - 1) * 10.5}" r="4.300"/>`).join('');
+    const c = `<rect x="1.500" y="2.500" width="37" height="76" rx="6" fill="#2b1a10"/><rect x="1.500" y="1.500" width="37" height="74.500" rx="6" fill="${a === null ? '#3a2417' : '#fbf3dc'}" stroke="#2b1a10" stroke-width="1.500"/>` + (a === null ? '<rect x="7" y="7" width="26" height="63" rx="4" fill="none" stroke="#7b5636" stroke-width="1.500"/>' : `<path d="M6 40h28" stroke="#6d5a44" stroke-width="1.800"/><g fill="#1b130d">${f(a, 0)}${f(b, 38.5)}</g><circle cx="20" cy="40" r="2.600" fill="#c9962e" stroke="#7a5a18" stroke-width=".8"/>`);
+    return couche ? `<svg viewBox="0 0 80 40"><g transform="translate(0 40) rotate(-90)">${c}</g></svg>` : `<svg viewBox="0 0 40 80">${c}</svg>`;
+}
+const dmNom = id => (dmDbl(id) ? (id === '00' ? 'le double blanc' : `le double ${id[0]}`) : `le ${dmA(id) ? dmB(id) + '-' + dmA(id) : dmB(id) + '-blanc'}`);
+const dmNum = v => (v ? '' + v : 'blanc');
+const dmMini = (L, g) => `<span class="dmmini${g ? ' g' : ''}">${L.map(id => `<span title="${dmNom(id)}">${dmSVG(dmA(id), dmB(id))}</span>`).join('')}</span>`;
+const dmPl = (n, t) => `${n} ${t}${Math.abs(n) > 1 ? 's' : ''}`;
+const dmSpeed = () => ({ 'très lente': 2100, lente: 1300, normale: 800, rapide: 320 })[OPT.speed] || 800;
+const dmFast = () => TEST && !TEST.realtime;
+const dmWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, dmFast() ? 0 : t));
+const dmPeut = () => DM.active && DM.S && !DM.S.over && !DM.busy && dmIsHuman(DM.S.turn);
+function dmMsg(t, err = false) { const m = $('dm-msg'); m.innerHTML = `<div>${t}</div>`; m.className = err ? 'err' : ''; m.scrollTop = 0; }
+
+// --- La chaîne : un bras part à droite et descend en serpentant, l'autre part à gauche et monte. Unité : la largeur d'un domino. ---
+// rend les places [{x, y, w, h, haut, bas}] (x, y : le coin ; haut/bas : les numéros, dans le sens de la lecture) ; et la place du prochain
+function dmBras(L, x0, maxX, dbl0) {
+    const P = []; let x = x0, y = 0, dir = 1, der = dbl0, vert = 0, yv = 0, cx = 0;      // y : le milieu de la rangée ; vert : on descend dans la colonne cx
+    const pose = (d, a, b) => {
+        if (!vert) {
+            const lim = dir > 0 ? maxX - 1 - x : x + maxX - 1, l = d ? 1 : 2;
+            if (l <= lim || (d && lim > -1)) { P.push(d ? { x: dir > 0 ? x : x - 1, y: y - 1, w: 1, h: 2, a, b } : { x: dir > 0 ? x : x - 2, y: y - 0.5, w: 2, h: 1, a: dir > 0 ? a : b, b: dir > 0 ? b : a }); x += dir * l; der = d; return; }
+            vert = 1; if (der) { cx = dir > 0 ? x - 1 : x; yv = y + 1; } else { cx = dir > 0 ? x : x - 1; yv = y - 0.5; }
+        }
+        if (d) { P.push({ x: cx - 0.5, y: yv, w: 2, h: 1, a, b }); yv += 1; } else { P.push({ x: cx, y: yv, w: 1, h: 2, a, b }); yv += 2; }
+        if (yv - 0.5 >= y + 2.5) { y = yv - 0.5; dir = -dir; x = dir > 0 ? cx + (d ? 1.5 : 1) : cx - (d ? 0.5 : 0); vert = 0; der = false; }
+    };
+    L.forEach(([id, a, b]) => pose(dmDbl(id), a, b)); const n = P.length; pose(false, 0, 0); return { P, suite: P.splice(n)[0] };
+}
+function dmPlan(S, W, H) {
+    const d = dmDbl(S.first), x0 = d ? 0.5 : 1; let u = Math.min(DM.u || 99, 30, W / 15);
+    for (; u > 9; u -= 0.5) {
+        const m = W / u / 2 - 0.3, D = dmBras(S.D, x0, m, d), G = dmBras(S.G, x0, m, d), h = H / u / 2 - 0.2;
+        if ([...D.P, D.suite, ...G.P, G.suite].every(p => p.y + p.h <= h && p.x + p.w <= m + 0.6 && p.x >= -m - 0.6)) {
+            DM.u = u; const f = (p, sens) => ({ ...p, x: W / 2 + (sens > 0 ? p.x : -p.x - p.w) * u, y: H / 2 + (sens > 0 ? p.y : -p.y - p.h) * u, w: p.w * u, h: p.h * u, a: sens > 0 ? p.a : p.b, b: sens > 0 ? p.b : p.a });
+            return { u, un: { x: W / 2 - x0 * u, y: H / 2 - (d ? 1 : 0.5) * u, w: 2 * x0 * u, h: (d ? 2 : 1) * u, a: dmA(S.first), b: dmB(S.first) }, D: D.P.map(p => f(p, 1)), G: G.P.map(p => f(p, -1)), sD: f(D.suite, 1), sG: f(G.suite, -1) };
+        }
+    }
+    DM.u = 9; return null;
+}
+function dmTable() {
+    const S = DM.S, el = $('dm-table'), W = el.clientWidth || 340, H = (el.clientHeight || 280) - 22, st = p => `left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;width:${p.w.toFixed(1)}px;height:${p.h.toFixed(1)}px`; let h = '';
+    if (DM.wh !== W + 'x' + H) { DM.wh = W + 'x' + H; DM.u = 0; }
+    const sel = dmPeut() && DM.sel && S.hands[0].includes(DM.sel) ? dmCotes(S, DM.sel) : [];
+    if (S.first) {
+        const P = dmPlan(S, W, H); if (P) {
+            const t = (p, id) => `<div class="dmd${id === S.der ? ' der' : ''}" data-id="${id}" title="${dmNom(id)}" style="${st(p)}">${dmSVG(p.a, p.b, p.w > p.h)}</div>`;
+            h = t(P.un, S.first) + P.G.map((p, i) => t(p, S.G[i][0])).join('') + P.D.map((p, i) => t(p, S.D[i][0])).join('');
+            if (sel.includes('G')) h += `<div class="dmbout" style="${st(P.sG)}"></div>`; if (sel.includes('D')) h += `<div class="dmbout" style="${st(P.sD)}"></div>`;
+        }
+    } else if (sel.length) h = `<div class="dmbout" style="${st({ x: W / 2 - 30, y: H / 2 - 15, w: 60, h: 30 })}"></div>`;
+    if (S.eq) { /* pas de talon : tout est distribué */ } else h += `<span id="dm-talon" class="${S.talon.length ? '' : 'vide'}">${S.O.pioche === 'non' ? 'Écartés' : 'Pioche'} : ${S.talon.length}</span>`;
+    if (S.O.cinq && S.first) h += `<span id="dm-tot">Bouts : <b>${dmBouts(S)}</b></span>`;
+    el.innerHTML = h;
+}
+function dmRender() {
+    if (!DM.active || !DM.S) return; const S = DM.S, n = DM.n, moi = dmPeut(), sel = DM.sel && S.hands[0].includes(DM.sel) ? DM.sel : null;
+    $('dm-stats').innerHTML = `<span class="chip">Manche ${DM.manche + (S.over && S.res.ecrit ? 0 : 1)} · ${dmCochon() ? 'cochon' : 'en ' + DM.but}</span>`;
+    const B = DM.boude || []; $('dm-gens').innerHTML = Array.from({ length: n }, (_, p) => { const c = dmCamp(S, p), w = S.O.cinq && S.five[c] ? ` <small>+${S.five[c]}</small>` : ''; return `<div class="dmg${S.turn === p && !S.over ? ' turn' : ''}${S.eq && c === 0 ? ' ami' : ''}"><div><b>${dmName(p)}</b><span class="pt">${DM.pts[c]}${w}</span></div><div><small>${n === 4 ? S.hands[p].length + ' dom.' : dmPl(S.hands[p].length, 'domino')}</small>${B[p] ? '<span class="boude">boudé</span>' : ''}</div></div>`; }).join('');
+    dmTable(); dmBoutons(sel); $('dm-hint').disabled = !moi || !dmPeutJouer(S, 0); $('dm-ibz').innerHTML = infoBtn('dm-ib');
+    const el = $('dm-hand'), H = S.hands[0], W = (el.clientWidth || 350) - 8, Ht = el.clientHeight - parseFloat(getComputedStyle(el).paddingTop) - parseFloat(getComputedStyle(el).paddingBottom); let dw = 12;
+    for (let w = 46; w >= 12; w--) { const c = Math.floor((W + 4) / (w + 4)), l = Math.ceil(H.length / c); if (l * (2 * w + 4) - 4 <= Ht) { dw = w; break; } }
+    el.style.setProperty('--dw', dw + 'px'); el.innerHTML = H.map(id => `<div class="dmh${!moi ? ' att' : dmCotes(S, id).length ? ' va' : ''}${id === sel ? ' sel' : ''}${id === DM.neuf ? ' neuf' : ''}" data-id="${id}" title="${dmNom(id)}">${dmSVG(dmB(id), dmA(id))}</div>`).join('');
+}
+function dmBoutons(sel) {
+    const S = DM.S, A = [], b = (q, t, cl = 'go') => A.push(`<button class="act ${cl}" data-dm="${q}">${t}</button>`);
+    if (S.over) { if (!DM.busy) b('fin', '🁫 Les comptes'); }
+    else if (dmPeut()) {
+        if (!dmPeutJouer(S, 0)) { if (dmPiochable(S)) b('pioche', 'Piocher un domino'); else b('passe', 'Boudé ! Je passe'); }
+        else if (sel) { const C = dmCotes(S, sel); if (!S.first) b('D', 'Commencer'); else if (C.length === 1) b(C[0], 'Poser'); else if (C.length === 2) { b('G', `◀ Sur le ${dmNum(S.bout[0])}, à gauche`); b('D', `Sur le ${dmNum(S.bout[1])}, à droite ▶`); } }
+    }
+    $('dm-acts').innerHTML = A.join('');
+}
+// --- Les messages ---
+function dmRaconte(p, a, r) {
+    const tu = p === 0, N = tu ? 'Tu' : dmName(p), v = (x, y) => (tu ? x : y); let t; DM.boude = DM.boude || [];
+    if (r.pris) { DM.tire = (DM.lp === p ? DM.tire || 0 : 0) + 1; t = tu ? `Tu pioches ${dmNom(r.pris)}${r.va ? ' : il va !' : '.'}` : `${N} pioche ${DM.tire > 1 ? DM.tire + ' fois' : 'un domino'}.`; if (DM.tire > 1 && DM.lp === p) DM.log.pop(); DM.boude[p] = false; }
+    else if (r.passe) { t = `${N} ${v('es', 'est')} <b>boudé</b>${tu ? '' : ' : ' + (DM.vb[0] === DM.vb[1] ? 'pas de ' + dmNum(DM.vb[0]) : `ni ${dmNum(DM.vb[0])}, ni ${dmNum(DM.vb[1])}`)}.`; DM.boude[p] = true; }
+    else { t = `${N} ${r.debut ? v('commences avec', 'commence avec') : v('poses', 'pose')} ${dmNom(r.id)}.${r.cinq ? ` <b>${r.cinq} points !</b>` : ''}`; DM.boude[p] = false; if (r.cinq && !dmFast()) flashBox(`<b>${r.cinq} aux deux bouts !</b><br><small>${tu ? 'Tu marques' : dmName(p) + ' marque'} ${r.cinq} points</small>`, 1200); }
+    DM.log.push(t); if (DM.log.length > 6) DM.log.shift(); DM.lp = r.pris ? p : -1; if (!r.pris) DM.tire = 0;
+}
+function dmInvite() {
+    const S = DM.S, m = $('dm-msg'); let q = '';
+    if (dmPeut()) q = !dmPeutJouer(S, 0) ? `<b>À toi :</b> tu n'as ${S.bout[0] === S.bout[1] ? 'pas de ' + dmNum(S.bout[0]) : `ni ${dmNum(S.bout[0])}, ni ${dmNum(S.bout[1])}`}.` : !S.first ? (S.must ? `<b>À toi :</b> commence avec ${dmNom(S.must)}${dmDbl(S.must) ? ', le plus gros double' : ', le plus fort'}.` : '<b>À toi :</b> commence avec le domino de ton choix.') : '<b>À toi :</b> choisis un domino.';
+    const D = DM.log.slice(-n3()); function n3() { return Math.min(4, DM.n); }
+    for (let k = D.length; k >= 0; k--) { dmMsg((k ? D.slice(-k).join(' ') : '') + (q ? '<br>' + q : '')); if (m.scrollHeight <= m.clientHeight + 1) return; }
+}
+// --- Le déroulement ---
+const dmVu = g => g === DM.gen && DM.active && !HALTED;
+function dmCoup(p, a) {
+    const S = DM.S; DM.vb = S.bout.slice(); const r = a === 'pioche' ? dmPioche(S, p) : a === 'passe' ? dmPasse(S, p) : dmJoue(S, p, a[0], a[1]); if (TEST && TEST.check) TEST.check(DM, r); if (!r.ok) { DM.errs.push([a, r.why]); return r; }
+    DM.neuf = r.pris && p === 0 && dmIsHuman(0) ? r.pris : null; dmRaconte(p, a, r); return r;
+}
+async function dmKick() {
+    if (!DM.active || !DM.S) return; const S = DM.S, g = DM.gen, p = S.turn, H = dmIsHuman(p);
+    if (S.over) { dmManche(); DM.busy = true; dmSave(); dmRender(); dmInvite(); if (!dmFast()) flashBox(S.res.bloque ? '<b>🔒 Bloqué !</b><br><small>Plus personne ne peut poser</small>' : `<b>${S.res.p ? dmName(S.res.p) : 'Toi'} : Domino !</b>`, 1700); await dmWait(2000); if (!dmVu(g)) return; DM.busy = false; dmRender(); dmShowResult(); return; }
+    DM.busy = !H; dmRender(); dmInvite(); dmSave(); if (H) return;
+    const a = dmAi(p); await dmWait(dmSpeed() * (a === 'pioche' ? 0.6 : 1)); if (!dmVu(g)) return; if (!dmCoup(p, a).ok) return; dmKick();
+}
+function dmFait(q) { const S = DM.S; if (!dmPeut()) return; if (q !== 'pioche' && q !== 'passe' && !DM.sel) return; const r = dmCoup(0, q === 'pioche' || q === 'passe' ? q : [DM.sel, q]); if (!r.ok) { dmMsg(r.why, true); return; } DM.sel = r.pris && r.va ? r.pris : null; dmKick(); }
+function dmHint() { const S = DM.S; if (!dmPeut() || !dmPeutJouer(S, 0)) return; const a = dmAi(0), C = dmCotes(S, a[0]); DM.sel = a[0]; dmRender(); dmMsg(`💡 Pose <b>${dmNom(a[0])}</b>${S.first && C.length === 2 ? (a[1] === 'G' ? ', à gauche' : ', à droite') : ''}.`); }
+function dmInfos() {
+    const S = DM.S, sorti = [S.first].concat(S.G.map(x => x[0]), S.D.map(x => x[0])).filter(Boolean), M = S.hands[0], vu = new Set(sorti.concat(M)), reste = DM_JEU.filter(id => !vu.has(id));
+    const lig = [0, 1, 2, 3, 4, 5, 6].map(v => { const L = DM_JEU.filter(id => dmA(id) === v || dmB(id) === v), s = L.filter(id => sorti.includes(id)).length, m = L.filter(id => M.includes(id)).length; return `<tr><td>${v ? 'Les ' + v : 'Les blancs'}</td><td>${s}</td><td>${m}</td><td><b>${7 - s - m}</b></td></tr>`; }).join('');
+    const sans = S.sans.map((L, p) => (p && L.length ? `<div><b>${dmName(p)}</b> n'avait pas de ${L.map(dmNum).join(' ni de ')} la dernière fois qu'il a été coincé.</div>` : '')).join('');
+    infoPage('Dominos', [{ h: 'Chaque numéro est sur 7 dominos', html: `<table class="sheet"><tr><th></th><th>sur la table</th><th>dans ta main</th><th>ailleurs</th></tr>${lig}</table>` }, { h: 'Ceux que tu n\'as pas vus', html: dmMini(reste) }, { h: 'Ce qu\'on a appris', html: sans }, { h: 'Les points', html: Array.from({ length: dmCamps(S) }, (_, c) => `<div>${dmCampNom(c)} : <b>${DM.pts[c]}</b>${S.five[c] ? ` (+${S.five[c]} dans cette manche)` : ''}</div>`).join('') }]);
+}
+// --- Les comptes ---
+async function dmShowResult() {
+    const S = DM.S, R = S.res; if (!R) return;
+    if (dmBots()) { hook('onDominosManche', R, DM); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (DM.fin) dmNouvellePartie(); else dmNouvelleManche(); } }, 0); return; }
+    const k = dmCamps(S), moi = R.camp === 0, co = dmCochon(), Nc = c => (S.eq || c ? dmCampNom(c) : 'Toi'), eux = S.eq || R.camp;
+    const h = R.camp < 0 ? 'Bloqué, et égalité : personne ne marque' : R.bloque ? `Bloqué ! ${moi ? (S.eq ? 'Vous avez' : 'Tu as') : Nc(R.camp) + (S.eq ? ' ont' : ' a')} le moins de points` : `Domino ! ${R.p ? dmName(R.p) + ' a tout posé' : 'Tu as tout posé'}`;
+    const L = S.hands.map((H, p) => `<tr><td><b>${p ? dmName(p) : 'Toi'}</b> ${H.length ? dmMini(H) : '— plus rien'}</td><td>${R.main[p]}</td></tr>`).join('');
+    const g = co ? (R.camp >= 0 ? `<p>${Nc(R.camp)} : <b>${R.dsix ? '2 manches, car le dernier domino est le double 6 !' : '1 manche'}</b></p>` : '') : `<p>${R.camp >= 0 ? `${Nc(R.camp)} : <b>+${R.gain}</b> (les points restés chez ${S.eq || k > 2 ? 'les autres' : 'l\'autre'}${S.O.cinq ? ', au plus près d\'un multiple de 5' : ''}).` : ''}${R.five.some(x => x) ? ` En jouant : ${R.five.map((x, c) => (x ? `${Nc(c)} +${x}` : '')).filter(Boolean).join(', ')}.` : ''}</p>`;
+    const ch = R.chire ? '<p>🐷 Tout le monde a gagné une manche : la partie est nulle, on repart à zéro, et le plus gros double recommence.</p>' : '';
+    const T = `<table class="sheet"><tr><th></th>${Array.from({ length: k }, (_, c) => `<th>${Nc(c)}</th>`).join('')}</tr>${DM.history.slice(-5).map((x, i) => `<tr><td>Manche ${DM.history.length - Math.min(5, DM.history.length) + i + 1}</td>${x.map(v => `<td>${v || ''}</td>`).join('')}</tr>`).join('')}<tr><td><b>${co ? 'Manches' : 'Total'}</b></td>${DM.pts.map(x => `<td><b>${x}</b></td>`).join('')}</tr></table>`;
+    const P = co && DM.fin ? DM.pts.map((x, c) => (x ? -1 : c)).filter(c => c >= 0) : [], fin = DM.fin ? `<div class="winner">${DM.winner === 0 ? (S.eq ? 'Vous gagnez la partie !' : 'Tu gagnes la partie !') : `${dmCampNom(DM.winner)} ${S.eq ? 'gagnent' : 'gagne'} la partie.`}${P.length ? `<br>🐷 ${P.map(Nc).join(' et ')} : cochon${P.length > 1 || S.eq ? 's' : ''} !` : ''}</div>` : '';
+    const v = await modal(`<div class="endgame"><div class="trophy">${R.camp < 0 ? '🤝' : moi ? '🎉' : '🁫'}</div><h3>${h}</h3><table class="sheet dmres">${L}</table>${g}${ch}${fin}${T}</div>`,
+        [{ label: DM.fin ? 'Nouvelle partie' : 'Manche suivante', value: 'next' }, { label: '👀 Voir la table', value: 'voir', sec: true }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2);
+    if (v === 'next') { if (DM.fin) dmNouvellePartie(); else dmNouvelleManche(); } else if (v === 'home') { if (DM.fin) saveJSON('dominos_game', null); else dmSave(); location.reload(); }
+}
+function dmNouvelleManche(seed) {
+    DM.gen++; if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (++DM.deals);
+    dmNouvelle(seed); const S = DM.S; Object.assign(DM, { u: 0, boude: [], tire: 0, neuf: null, lp: -1 });
+    DM.log = [(S.redonne ? 'On a redonné : cinq doubles dans une main. ' : '') + (S.must ? (S.turn ? `${dmName(S.turn)} a ${dmNom(S.must)}, ${dmDbl(S.must) ? 'le plus gros double' : 'le domino le plus fort'}.` : '') : S.turn ? `${dmName(S.turn)} a gagné la manche d'avant et commence.` : 'Tu as gagné la manche d\'avant.')]; dmKick();
+}
+function dmNouvellePartie() { DM.gen++; Object.assign(DM, { pts: Array(DM.eq ? 2 : DM.n).fill(0), history: [], manche: 0, fin: false, winner: -1, prem: -1, chire: 0 }); dmNouvelleManche(); }
+async function dmMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Manches et parties gagnées</small></button><button data-v="newp">🁫 Nouvelle partie<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button><button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0; menuChoice = null;
+    if (v === 'stats') { const s = dmStats(); modal(`<h3>Statistiques des dominos</h3><table class="sheet"><tr><td>Manches gagnées</td><td>${s.gagnees} sur ${s.manches}</td></tr><tr><td>Parties gagnées</td><td>${s.partiesGagnees} sur ${s.parties}</td></tr><tr><td>Ta meilleure manche</td><td>${s.meilleure} points</td></tr>${s.cochon ? `<tr><td>🐷 Fois où tu as fini cochon</td><td>${s.cochon}</td></tr>` : ''}</table>`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une partie : les points repartent à 0 ?')) dmNouvellePartie(); } else if (v === 'home') { dmSave(); location.reload(); } else if (v === 'quit') quitGame(true);
+}
+function dmOpts(o) {
+    const eq = o.n === 'eq', n = eq ? 4 : [2, 4].includes(+o.n) ? +o.n : 3, but = ['50', '200', 'cochon'].includes(String(o.but)) ? String(o.but) : '100';
+    return { n, eq, but, niv: +o.niv === 1 ? 1 : 2, O: { pioche: ['deux', 'une', 'non'].includes(o.pioche) ? o.pioche : 'tout', debut: o.debut === 'gagnant' ? 'gagnant' : 'double', cinq: o.cinq === 'oui' && but !== 'cochon', cinqd: o.cinqd === 'oui' } };
+}
+function dmStart(o) {
+    DM.active = true; DM.errs = []; DM.busy = true; $('dominos').hidden = false; const sv = o.resume ? loadJSON('dominos_game', null) : null;
+    if (sv && sv.S) { Object.assign(DM, sv, { sel: null, neuf: null, boude: [], u: 0 }); DM.gen++; if (DM.S.over) { DM.busy = false; dmRender(); dmInvite(); dmShowResult(); return; } DM.log = ['Partie reprise.']; DM.lp = -1; dmKick(); return; }
+    Object.assign(DM, dmOpts(o)); dmNouvellePartie();
+}
+function dmRulesHTML() {
+    const O = DM.O, n = DM.n, eq = DM.eq, h = dmParJoueur(n, eq), co = dmCochon(), t = 28 - n * h;
+    const pi = { tout: 'Tu ne peux pas poser ? Tu <b>pioches</b>, un par un, jusqu\'à trouver un domino qui va, et tu le poses. Pioche vide : tu passes.', deux: 'Tu ne peux pas poser ? Tu <b>pioches</b>, un par un, jusqu\'à trouver un domino qui va, et tu le poses. Les deux derniers ne se prennent jamais : arrivé là, tu passes.', une: 'Tu ne peux pas poser ? Tu <b>pioches un seul domino</b>. S\'il va, tu le poses ; sinon, tu passes.', non: `Tu ne peux pas poser ? Tu es <b>boudé</b> : tu passes.${t ? ` Les ${t} dominos qui restent ne servent pas.` : ''}` }[eq ? 'non' : O.pioche];
+    return `<h3>Règles : les dominos</h3>${originHTML('dominos')}
+    <h4>But</h4><p>Poser tous ses dominos avant les autres. ${co ? 'La partie se joue en manches, à la martiniquaise : gare au cochon !' : `Le premier à <b>${DM.but} points</b> gagne la partie.`}</p>
+    <h4>Les dominos</h4><ul><li>28 dominos, du double blanc au double 6 : ${dmMini(['00', '01', '36', '66'])}. Chaque numéro est sur <b>7</b> dominos.</li><li>${eq ? 'Quatre joueurs en deux équipes ; ton partenaire est en face. ' : ''}Chacun en reçoit <b>${h}</b>.${!eq && t ? ` Il en reste ${t}.` : ''}</li></ul>
+    <h4>Le jeu</h4><ul><li>${O.debut === 'double' ? 'À chaque manche, celui qui a le <b>plus gros double</b> le pose et commence. Personne n\'a de double : c\'est le domino le plus fort.' : 'À la première manche, celui qui a le <b>plus gros double</b> le pose et commence. Ensuite, le gagnant commence avec le domino de son choix.'}</li><li>À ton tour, pose un domino à un bout de la chaîne, <b>même numéro contre même numéro</b>. Les doubles se mettent en travers.</li><li>${pi}</li><li>Si tu peux poser, tu dois poser.</li>${O.cinqd ? '<li>Cinq doubles dans une main à la donne : on redonne.</li>' : ''}</ul>
+    <h4>La fin d'une manche</h4><ul><li><b>« Domino ! »</b> : quelqu'un a tout posé, il gagne la manche.</li><li><b>Bloqué</b> : plus personne ne peut poser. ${eq ? 'L\'équipe' : 'Celui'} qui a le moins de points en main gagne. Égalité : personne ne marque.</li>${co ? '' : `<li>Le gagnant marque <b>les points restés chez ${eq ? 'les adversaires' : n === 2 ? 'l\'autre' : 'tous les autres'}</b> (chaque point noir vaut 1).${O.cinq ? ' On arrondit au plus près d\'un multiple de 5.' : ''}</li>`}</ul>
+    ${O.cinq ? `<h4>Les Cinq</h4><p>Option choisie, venue d'Amérique (« Muggins ») : après avoir posé, additionne les deux bouts de la chaîne. Le total est <b>5, 10, 15 ou 20</b> ? Tu le marques tout de suite. Un double au bout compte en entier : le double 5 vaut 10. Le total est écrit en bas de la table.</p>` : ''}
+    ${co ? '<h4>🐷 Le cochon</h4><ul><li>Chaque manche gagnée compte 1. Finir avec le <b>double 6</b> compte 2.</li><li>À <b>3</b>, on gagne la partie, et ceux qui n\'ont rien gagné sont <b>cochons</b>.</li><li>Tout le monde a gagné au moins une manche ? Il n\'y aura pas de cochon : la partie est nulle, on repart à zéro.</li></ul>' : ''}
+    <h4>Sur cet écran</h4><ul><li>Touche un domino clair, puis le bouton : seul le bouton joue. Les dominos grisés ne vont nulle part.</li><li>S'il va des deux côtés, deux boutons te laissent choisir. Les places possibles sont en pointillé.</li><li>ℹ️ compte pour toi : ce qui est sorti, ce qui reste, et les numéros que les autres n'avaient pas.</li></ul>
+    <h4>Conseils</h4><ul><li>Débarrasse-toi tôt des gros et des doubles : un double ne va qu'à un seul numéro.</li><li>Garde des numéros variés.</li><li>Un adversaire a pioché ou passé ? Il n'a pas ces numéros-là : remets-les au bout.</li></ul>`;
+}
+// --- Les touches ---
+$('dm-hand').addEventListener('click', e => {
+    const c = e.target.closest('.dmh'), S = DM.S; if (!c || !dmPeut()) return; const id = c.dataset.id, C = dmCotes(S, id);
+    if (!C.length) { DM.sel = null; dmRender(); dmMsg(`${ucf(dmNom(id))} ne va pas : ` + (S.first ? `il faut un ${dmNum(S.bout[0])}${S.bout[0] === S.bout[1] ? '' : ' ou un ' + dmNum(S.bout[1])}.` : `il faut commencer avec ${dmNom(S.must)}.`), true); return; }
+    DM.sel = DM.sel === id ? null : id; dmRender(); if (DM.sel) dmMsg(`<b>${ucf(dmNom(id))}</b> (${dmPl(dmPips(id), 'point')})${C.length === 2 ? ' va des deux côtés : choisis.' : '.'}`); else dmInvite();
+});
+$('dm-acts').addEventListener('click', e => { const b = e.target.closest('[data-dm]'); if (!b) return; if (b.dataset.dm === 'fin') dmShowResult(); else dmFait(b.dataset.dm); });
+$('dm-hint').addEventListener('click', dmHint); $('dm-rules').addEventListener('click', () => showHelp(dmRulesHTML())); $('dm-menu').addEventListener('click', dmMenu); $('dm-ibz').addEventListener('click', () => { if (DM.S) dmInfos(); });
+window.addEventListener('resize', () => { if (DM.active) dmRender(); });
+document.addEventListener('visibilitychange', () => { if (DM.active) dmSave(); });
+window.dominos = { DM };
+// Les dominos : leur carte d'identité (nom, famille, origine…), leurs réglages, et comment les enregistrer, les reprendre, les tester
+const dmDepuis = o => ({ n: o.dmN, but: o.dmBut, niv: o.dmNiv, pioche: o.dmPioche, debut: o.dmDebut, cinq: o.dmCinq, cinqd: o.dmCinqd });
+declareJeu({
+    id: 'dominos',
+    pays: 'France',
+    nom: 'Dominos',
+    famille: 'societe',
+    sous: '2 à 4, ou en équipes',
+    desc: 'Les 28 dominos de toujours : même numéro contre même numéro, on pioche quand on est coincé, et le premier qui a tout posé crie « Domino ! ». L\'ordinateur retient ce qui est sorti.',
+    origine: `Les dominos viennent de Chine, où l'on jouait déjà avec des pièces à points il y a plusieurs siècles. En Europe, ils apparaissent en Italie, puis en France au XVIII<sup>e</sup> siècle ; ce sont des Français qui les auraient fait connaître aux Anglais. Le nom viendrait du « domino », le manteau à capuchon noir porté au carnaval. Aux Antilles, c'est un jeu de passion, où l'on tape fort sur la table.`,
+    actif: () => DM.active,
+    enregistrer: () => dmSave(),
+    partie: () => { const s = loadJSON('dominos_game', null); return s && s.S && !s.fin ? s : null; },
+    reprise: s => `Reprendre les dominos · manche ${s.manche + (s.S.over ? 0 : 1)} · toi ${s.pts[0]}`,
+    enregistree: s => `Dominos enregistrés : manche ${s.manche + (s.S.over ? 0 : 1)}, toi <b>${s.pts[0]}</b>.`,
+    reprendre: () => dmStart({ resume: true }),
+    ordis: o => (o.dmN === 'eq' ? 3 : o.dmN - 1),
+    reglages: [{
+        lignes: [
+            { titre: 'Dominos : joueurs', cle: 'dmN', choix: [[2, 'À 2'], [3, 'À 3'], [4, 'À 4'], ['eq', '2 contre 2']], defaut: 3 },
+            { titre: 'La partie', cle: 'dmBut', choix: [['50', '50 points'], ['100', '100 points'], ['200', '200 points'], ['cochon', '🐷 Cochon<br><small style="font-weight:500">Martinique</small>']], defaut: '100' },
+            TON_NOM,
+            { titre: 'Les ordinateurs', cle: 'dmNiv', choix: [[1, 'Débutants'], [2, 'Réfléchissent']], defaut: 2 },
+            { titre: 'Quand on ne peut pas poser', cle: 'dmPioche', choix: [['tout', 'Piocher jusqu\'à pouvoir'], ['deux', 'Pareil, en laissant les 2 derniers'], ['une', 'Piocher une fois'], ['non', 'Passer (boudé)']], defaut: 'tout' },
+            { titre: 'Après la première manche', cle: 'dmDebut', choix: [['double', 'Le plus gros double commence'], ['gagnant', 'Le gagnant commence']], defaut: 'double' },
+            { titre: 'Les Cinq (bouts multiples de 5)', cle: 'dmCinq', choix: [['non', 'Non'], ['oui', 'Oui']], defaut: 'non' },
+            { titre: 'Cinq doubles dans une main', cle: 'dmCinqd', choix: [['non', 'On joue'], ['oui', 'On redonne']], defaut: 'non' },
+            VITESSE,
+        ],
+        texte: o => (o.dmN === 'eq' ? 'Toi et un ordinateur contre deux autres : les 28 dominos sont distribués, sans pioche.' : `Toi contre ${o.dmN === 2 ? 'l\'ordinateur' : o.dmN === 4 ? 'trois ordinateurs' : 'deux ordinateurs'}.`) + (o.dmBut === 'cochon' && o.dmCinq === 'oui' ? ' Au cochon, on compte des manches : les Cinq ne servent pas.' : '') + resultatsHTML(dmStats(), 'manche'),
+    }],
+    lancer: o => dmStart(dmDepuis(o)),
+    regles: o => { const t = dmOpts(dmDepuis(o)); return avecTemp(DM, { n: t.n, eq: t.eq, but: t.but, O: t.O }, dmRulesHTML); },
+    test: T => dmStart(T),
 });
 // =====================================================================
 // SCOPA : 40 cartes (italiennes ou françaises), toi contre l'ordinateur
