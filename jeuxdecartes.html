@@ -486,6 +486,74 @@
     /* écrans plus grands / petits téléphones : le bandeau */
     @media (min-width: 700px) and (min-height: 600px) { header { font-size: 14px; } }
     @media (max-width: 360px) { header .title { display: none; } }
+
+    /* la place des 8 cartes de chacun est réservée, et les bulles se posent par-dessus : les joueurs ne bougent plus pendant la donne */
+    .seat-left .minis, .seat-right .minis { min-height: calc(var(--mh) * 3.66); }
+    .seat-top .minis { min-height: var(--mh); }
+    .seat .bubble { position: absolute; z-index: 6; }
+    .seat-left .bubble { left: 0; bottom: calc(100% + 2px); }
+    .seat-right .bubble { right: 0; bottom: calc(100% + 2px); }
+    .seat-top:has(.bubble) { z-index: 5; }
+    .seat-top .bubble { top: 24px; left: 50%; transform: translateX(-50%); }
+    /* grand écran : les panneaux Atout et Points dans les coins, les joueurs de côté un peu plus au centre */
+    #trump-badge { cursor: pointer; }
+    #binfo { display: none; }
+    @media (min-width: 700px) and (min-height: 601px) { #table .seat-left { left: 134px; } #table .seat-right { right: 124px; } }
+    /* téléphone : une seule ligne d'infos à la place des deux panneaux */
+    @media (max-width: 699px), (max-height: 600px) {
+        #table #trump-badge, #table #hand-pts, #scorebar .chip.ctr { display: none; }
+        #binfo { display: flex; align-items: center; gap: 8px; flex-shrink: 0; height: 36px; padding: 0 6px 0 8px; background: rgba(0,0,0,0.24); font-size: 13px; white-space: nowrap; cursor: pointer; }
+        #binfo .bi-s { width: 28px; height: 28px; border-radius: 50%; background: #fff; color: #222; box-shadow: 0 0 0 2px #ffd54f; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+        #binfo .bi-s.red { color: #d32f2f; }
+        #binfo .bi-s.txt { font-size: 13px; font-weight: 800; }
+        #binfo .bi-t { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+        #binfo .bi-t b { font-size: 15px; }
+        #binfo .bi-t .bi-c { color: #ff8a80; }
+        #binfo .bi-p { display: flex; gap: 10px; margin-left: auto; }
+        #binfo .bi-p b { font-size: 16px; }
+        #binfo .bi-p i { color: #ffd54f; font-size: 9px; font-style: normal; vertical-align: 2px; margin-left: 2px; }
+        #binfo .bi-n { opacity: 0.85; font-size: 12px; margin-left: 2px; }
+        #binfo .infob { margin-left: auto; flex-shrink: 0; }
+        #binfo .bi-p ~ .infob { margin-left: 0; }
+    }
+    @media (max-width: 345px) { #binfo .bi-n { display: none; } }
+    /* petit écran : le pli descend juste ce qu'il faut pour ne pas passer sous les cartes du joueur d'en face */
+    #center { top: max(50%, calc(72px + var(--th) + 17px)); }
+    #binfo .infob { width: 28px; height: 28px; min-height: 0; line-height: 28px; }
+    @media (max-width: 420px) { .badge .mix, #turned .bidlbl { display: none; } }
+    @media (max-width: 345px) { #mylabel .eq { display: none; } }
+    @media (max-height: 620px) {
+        #table { --tw: 42px; --th: 60px; --mh: 38px; --mw: 27px; }
+        .slot-0 .card.win { transform-origin: 50% 100%; }
+        #center { height: calc(var(--th) * 2 + 22px); top: max(50%, calc(68px + var(--th) + 11px)); }
+    }
+    /* téléphone : les cartes des joueurs de côté restent au bord, et sur un petit écran leur place ne dépend plus de la hauteur du message */
+    @media (max-width: 699px) {
+        #table .seat-left { align-items: flex-start; } #table .seat-right { align-items: flex-end; }
+        .badge .btx { display: none; }
+        #table .pname { max-width: 132px; overflow: hidden; text-overflow: ellipsis; }
+        #table .seat-top .pname { max-width: 180px; }
+    }
+    @media (max-width: 559px) and (max-height: 700px) {
+        #table .seat-left, #table .seat-right { top: 74px; transform: none; }
+    }
+    @media (max-width: 559px) and (max-height: 620px) {
+        #table .seat-left, #table .seat-right { top: 69px; }
+        .seat-left .minis .card + .card, .seat-right .minis .card + .card { margin-top: calc(var(--mh) * -0.72); }
+        .seat-left .minis, .seat-right .minis { min-height: calc(var(--mh) * 2.96); }
+    }
+    /* téléphone couché : la table à gauche, le message, les boutons et la main à droite */
+    @media (min-width: 560px) and (max-height: 500px) {
+        #app { display: grid; grid-template-columns: 1fr 45%; grid-template-rows: auto auto minmax(0, 1fr); }
+        #app header, #app #binfo { grid-column: 1 / 3; }
+        #app #bottom { align-self: end; }
+        #app #msg { min-height: 3.9em; font-size: 13px; }
+        #app #hand { padding: 0 4px 6px; }
+        #app #actions { padding: 0 4px 4px; }
+        #app .bid-row { gap: 4px; }
+        #app .act.bid-suit { min-width: 42px; }
+        #app #mylabel { margin-bottom: 0; }
+    }
     /* ===================== TAROT ===================== */
     #tarot { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #tarot[hidden] { display: none; }
@@ -3433,6 +3501,7 @@
         <button class="top-btn" id="btn-rules" title="Règles">?</button>
         <button class="top-btn" id="btn-options" title="Options">⚙</button>
     </header>
+    <div id="binfo"></div>
     <main id="table">
         <div id="announce" hidden></div>
         <div id="trump-badge" hidden><span class="lbl">Atout</span><span class="sym" id="trump-sym"></span><span class="who" id="trump-who"></span><span class="cnt" id="trump-cnt" hidden></span></div>
@@ -4394,7 +4463,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.52';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.53';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -5512,11 +5581,27 @@ const G = {
 const saved = loadJSON('belote_match', null);
 if (saved && Array.isArray(saved.scores)) Object.assign(G, saved, { firstHand: true });
 
-function saveMatch() {
+// La donne en cours, enregistrée avant et après chaque coup : si on quitte (ou si le téléphone ferme la page), on la reprend au même point.
+// st : où on en est des enchères (null pendant les plis, que G suffit à décrire)
+const DONNE_CLES = ['phase', 'handNo', 'deck', 'deckPos', 'hands', 'turned', 'trump', 'taker', 'mode', 'contract', 'trick', 'tricks', 'cardPts', 'tricksWon', 'der',
+                    'belote', 'annonces', 'ai', 'shuffled', 'mixTxt', 'bidSlots', 'bidTop', 'leader', 'dealt'];
+function saveDonne(st = null) {
+    const d = { st, played: [...G.played] };
+    for (const k of DONNE_CLES) d[k] = G[k];
+    saveMatch(d);
+}
+function reprendreDonne(d) {
+    for (const k of DONNE_CLES) G[k] = d[k];
+    G.played = new Set(d.played);
+    G.donne = null; G.firstHand = false;
+}
+
+// sans donne : le score seul (entre deux donnes)
+function saveMatch(donne = null) {
     saveJSON('belote_match', {
         scores: G.scores, pat: G.pat, level: G.level, firstWinner: G.firstWinner,
         dealer: G.dealer, lastWinnerTeam: G.lastWinnerTeam, game: G.game, goal: G.goal, rules: G.rules,
-        history: G.history,
+        history: G.history, donne,
     });
 }
 
@@ -5829,6 +5914,17 @@ function aiBid(p, round) {
         if (nbAt >= 3 && best <= 3) return nbAt === 3 ? nbAs >= 2 : (nbAs >= 1 || nbAt >= 5);   // As d'atout 3e : deux As à côté ; 4e : un As
         return nbAt >= 4 && best <= 5 && nbAs >= 1;
     };
+    // partie avec annonces : celles qu'il tient déjà (avec la retournée) comptent. Elles lui font prendre un jeu un peu plus léger :
+    // seuils mesurés sur 40 000 donnes (une tierce avec un jeu de 30, un cinquante avec 20, un cent ou un carré avec presque rien)
+    if (G.rules.annonces) {
+        const note = s => {
+            const V = findAnnonces(cards, 'suit', s).reduce((t, a) => t + a.value, 0), est = handEstimate(cards, 'suit', s);
+            return ok(s) || (V >= 100) || (V >= 50 && est >= 20) || (V >= 20 && est >= 30) ? est + V : -1;
+        };
+        const choix = (round === 1 ? [G.turned.s] : ['H', 'D', 'C', 'S'].filter(s => s !== G.turned.s)).map(s => ({ s, n: note(s) }));
+        const best = choix.reduce((a, b) => (b.n > a.n ? b : a));
+        return best.n >= 0 ? best.s : null;
+    }
     if (round === 1) return ok(G.turned.s) ? G.turned.s : null;
     for (const s of ['H', 'D', 'C', 'S']) if (s !== G.turned.s && ok(s)) return s;
     return null;
@@ -6131,10 +6227,10 @@ function bidSay(p, html, cls = '') { G.bidSlots[p] = { html, cls }; render(); }
 function seatBadges(p) {
     let h = '';
     const dealPh = G.phase === 'deal' || G.phase === 'bid' || G.phase === 'taken';
-    if (p === G.dealer) h += `<span class="badge" title="Donneur">D${dealPh && G.shuffled !== null ? (G.shuffled ? ' · a mélangé' : ' · sans mélanger') : ''}</span>`;
+    if (p === G.dealer) h += `<span class="badge" title="Donneur">D${dealPh && G.shuffled !== null ? `<span class="mix">${G.shuffled ? ' · a mélangé' : ' · sans mélanger'}</span>` : ''}</span>`;
     if (G.annonces && !G.annonces.done && G.annonces.list[p].length) h += `<span class="badge ann">📣 ${G.annonces.list[p].map(annNature).join(' + ')}</span>`;
     if (p === G.taker) h += '<span class="badge taker">Preneur</span>';
-    if (G.belote && G.belote.holder === p && G.belote.count > 0) h += `<span class="badge belb">👑 ${G.belote.count > 1 ? 'Belote-Rebelote' : 'Belote'}</span>`;   // reste près du joueur jusqu'à la fin de la donne
+    if (G.belote && G.belote.holder === p && G.belote.count > 0) h += `<span class="badge belb">👑<span class="btx"> ${G.belote.count > 1 ? 'Belote-Rebelote' : 'Belote'}</span></span>`;   // reste près du joueur jusqu'à la fin de la donne
     if (G.phase === 'play' && G.trick.length === 0 && p === G.leader) h += '<span class="badge lead">▶ Entame</span>';
     return h;
 }
@@ -6144,12 +6240,12 @@ function render() {
     const lvl = ['Partie', 'Revanche', 'Belle'][G.level - 1];
     let sb = `<span class="sc t0">1/3 <b>${G.scores[0]}</b></span><span class="sc t1">2/4 <b>${G.scores[1]}</b></span>` +
              `<span class="chip">${lvl} · ${G.goal}</span>`;
-    if (G.contract) sb += `<span class="chip">${valueTxt(G.contract)} <b style="color:${G.contract.type === 'suit' && RED[G.contract.suit] ? '#ff8a80' : '#fff'}">${contractShort(G.contract)}</b> · ${ps(G.taker)}${G.contract.coinche > 1 ? ' · ×' + G.contract.coinche : ''}</span>`;
-    else if (G.trump) sb += `<span class="chip">Atout <b class="${RED[G.trump] ? 'r' : ''}" style="color:${RED[G.trump] ? '#ff8a80' : '#fff'}">${SYM[G.trump]}</b> · ${ps(G.taker)}</span>`;
+    if (G.contract) sb += `<span class="chip ctr">${valueTxt(G.contract)} <b style="color:${G.contract.type === 'suit' && RED[G.contract.suit] ? '#ff8a80' : '#fff'}">${contractShort(G.contract)}</b> · ${ps(G.taker)}${G.contract.coinche > 1 ? ' · ×' + G.contract.coinche : ''}</span>`;
+    else if (G.trump) sb += `<span class="chip ctr">Atout <b class="${RED[G.trump] ? 'r' : ''}" style="color:${RED[G.trump] ? '#ff8a80' : '#fff'}">${SYM[G.trump]}</b> · ${ps(G.taker)}</span>`;
     if (G.pat) sb += `<span class="chip">Litige : ${G.pat}</span>`;
     if (!G.contract && !G.trump) {
         const nm = [0, 1, 2, 3].map(ps).sort((a, b) => b.length - a.length)[0];
-        sb += `<span class="chip ghost" aria-hidden="true">${G.game === 'coinche' ? `160 <b>♠</b> · ${nm} · ×2` : `Atout <b>♠</b> · ${nm}`}</span>`;
+        sb += `<span class="chip ctr ghost" aria-hidden="true">${G.game === 'coinche' ? `160 <b>♠</b> · ${nm} · ×2` : `Atout <b>♠</b> · ${nm}`}</span>`;
     }
     $('scorebar').innerHTML = sb;
     const hd = $('scorebar').parentNode;
@@ -6204,6 +6300,8 @@ function render() {
             (OPT.markMasters && left.length ? `<br><span class="tleft">${left.map(x => x.r).join(' ')}</span>` : '');
         tc.hidden = false;
     } else tc.hidden = true;
+
+    renderInfo();
 
     // Joueurs autour de la table
     for (let seat = 1; seat <= 3; seat++) {
@@ -6263,7 +6361,7 @@ function render() {
     const me = viewer;
     const myB = G.bubbles[me];
     $('mylabel').innerHTML = `<span class="pname t${team(me)} ${G.turnPlayer === me ? 'turn' : ''} ${G.trickWinnerP === me ? 'winner' : ''} ${G.takerPulse && G.taker === me ? 'taker-pulse' : ''}">${pn(me)}` +
-        `${isHuman(me) ? (humans().length === 1 ? ' (vous)' : '') : ' (ordinateur)'} — équipe ${TEAM[team(me)]}` +
+        `${isHuman(me) ? (humans().length === 1 ? ' (vous)' : '') : ' (ordinateur)'}<span class="eq"> — équipe ${TEAM[team(me)]}</span>` +
         seatBadges(me) + `</span>` + (myB ? ` <span class="bubble ${myB.cls}">${myB.text}</span>` : '');
     const hand = $('hand');
     hand.innerHTML = '';
@@ -6284,6 +6382,55 @@ function render() {
         }
         hand.appendChild(el);
     }
+}
+
+// Points de la donne jusqu'ici : les plis, la belote quand elle est dite, les annonces quand elles sont comparées
+function ptsDonne() {
+    const bel = [0, 0], ann = annPts();
+    if (G.belote.holder !== null && G.belote.count >= 2) bel[team(G.belote.holder)] = 20;
+    return { bel, ann, tot: [0, 1].map(t => G.cardPts[t] + bel[t] + ann[t]) };
+}
+
+// Téléphone : une seule ligne d'infos au-dessus de la table (à la place des panneaux Atout et Points) ; le reste derrière ℹ️
+function renderInfo() {
+    const c = G.contract, T = G.taker === null ? null : team(G.taker), pris = c || G.trump;
+    let h;
+    if (!pris) h = `<span class="bi-t">${G.phase === 'deal' ? 'Distribution' : 'Enchères'} · donneur ${ps(G.dealer)}</span>`;
+    else {
+        const s = c ? (c.type === 'suit' ? c.suit : null) : G.trump, P = ptsDonne();
+        const left = s ? TRUMP_ORDER.filter(r => !G.played.has(r + s)).length : 0;
+        const jeu = G.phase === 'play' || G.phase === 'result';
+        h = `<span class="bi-s${s && RED[s] ? ' red' : ''}${s ? '' : ' txt'}">${s ? SUI(s) : c.type}</span>` +
+            `<span class="bi-t">${c ? `<b>${valueTxt(c)}</b> · ` : ''}${ps(G.taker)}${c && c.coinche > 1 ? ` <b class="bi-c">×${c.coinche}</b>` : ''}</span>` +
+            (jeu ? `<span class="bi-p" title="Points de la donne">${[0, 1].map(t => `<span class="t${t}">${TEAM[t]}${t === T ? '<i>●</i>' : ''} <b>${P.tot[t]}</b></span>`).join('')}</span>` +
+                   (s ? `<span class="bi-n" title="Atouts pas encore joués">${left} atout${left > 1 ? 's' : ''}</span>` : '') : '');
+    }
+    $('binfo').innerHTML = h + infoBtn('bt-info');
+}
+function beloteInfo() {
+    const c = G.contract, tsuit = c ? (c.type === 'suit' ? c.suit : null) : G.trump, S = [];
+    const red = s => `<span class="${RED[s] ? 'r' : ''}">${SYM[s]}</span>`;
+    if (c || G.trump) {
+        S.push({ h: c ? 'Le contrat' : 'L\'atout', html: `<p>${c ? `<b>${valueTxt(c)}</b> ` : ''}${tsuit ? `${red(tsuit)} ${SUIT_NAME[tsuit]}` : contractTxt(c)}, pris par <b>${pnl(G.taker)}</b> (équipe ${TEAM[team(G.taker)]})` +
+            `${c && c.coinche > 1 ? ` · <b>${c.coinche === 4 ? 'surcoinché ×4' : 'coinché ×2'}</b>` : ''}.<br>` +
+            (c ? (c.capot ? 'Il faut faire tous les plis.' : `Il faut au moins ${c.value} points, et plus que la défense.`) : 'Le preneur doit faire plus de points que la défense.') + '</p>' });
+        const P = ptsDonne(), rest = handTotal() - G.cardPts[0] - G.cardPts[1];
+        const lig = (t, v) => `<tr><td>${t}</td><td class="t0">${v[0] || '–'}</td><td class="t1">${v[1] || '–'}</td></tr>`;
+        S.push({ h: 'Points de la donne', html: `<table class="sheet"><tr><th></th><th class="t0">1/3</th><th class="t1">2/4</th></tr>${lig('Plis gagnés', G.tricksWon)}${lig('Cartes', G.cardPts)}` +
+            `${P.bel[0] + P.bel[1] ? lig('Belote', P.bel) : ''}${P.ann[0] + P.ann[1] ? lig('Annonces', P.ann) : ''}${lig('<b>Total</b>', P.tot)}</table>` +
+            `<p>${rest > 0 ? `Encore ${rest} points à prendre (10 de der compris).` : 'Tous les points sont pris.'}</p>` });
+        const mine = new Set(isHuman(viewer) ? G.hands[viewer].map(x => x.id) : []);
+        const rang = s => infoRow(red(s), infoSuit((G.mode === 'TA' || s === tsuit ? TRUMP_ORDER : RANKS).map(r => ({ id: r + s, r, s })), G.played, mine, x => x.r), s === tsuit ? 'atout' : '');
+        S.push({ h: 'Les cartes', html: (tsuit ? [tsuit].concat(SUITS.filter(s => s !== tsuit)) : SUITS).map(rang).join('') + INFO_LEG });
+    }
+    if (G.tricks.length) {
+        const L = G.tricks[G.tricks.length - 1];
+        S.push({ h: 'Le dernier pli', html: infoTrick(L.cards.map(e => ({ who: ps(e.p), h: `<span class="${RED[e.card.s] ? 'r' : ''}">${cname(e.card)}</span>`, w: e.p === L.winner })), `${pn(L.winner)} l'a gagné : ${L.points} points.`) });
+    }
+    if (G.annonces && G.annonces.list.some(l => l.length)) S.push({ h: 'Annonces', html: `<p>${G.annonces.done ? annonceSummary()
+        : [0, 1, 2, 3].filter(p => G.annonces.list[p].length).map(p => `${pn(p)} : ${G.annonces.list[p].map(annNature).join(' + ')}`).join('<br>') + '<br>On compare à la première carte du 2e pli.'}</p>` });
+    if (G.mixTxt) S.push({ h: 'La donne', html: `<p>${G.mixTxt}.</p>` });
+    infoPage(jeuNom(G.game), S);
 }
 
 // --- Boutons d'action (annonces, mélange, coupe...) ---
@@ -6363,12 +6510,15 @@ async function cutStep() {
     G.deck = G.deck.slice(n).concat(G.deck.slice(0, n));
 }
 
-async function bidding() {
+async function bidding(st) {
     const t = G.turned.s;
-    let p = next(G.dealer);
+    st = st || { tour: 1, k: 0 };          // reprise : le tour d'enchères et le nombre de joueurs qui ont déjà parlé
+    if (st.pris) return true;
+    let p = (next(G.dealer) + st.k) % 4;
     // Premier tour : prendre à la couleur retournée
-    for (let k = 0; k < 4; k++, p = next(p)) {
+    for (let k = st.k; st.tour === 1 && k < 4; k++, p = next(p)) {
         G.turnPlayer = p;
+        saveDonne({ tour: 1, k });
         let take;
         if (isHuman(p)) {
             await ensureViewer(p);
@@ -6381,16 +6531,19 @@ async function bidding() {
             take = !(TEST && TEST.noTake) && aiBid(p, 1) !== null;
         }
         bidSay(p, take ? `Prend ${symH(t)}` : 'Passe', take ? 'top' : '');
-        if (take) { G.taker = p; G.trump = t; return true; }
+        if (take) { G.taker = p; G.trump = t; saveDonne({ pris: true }); return true; }
         await sleep(speed() * 0.6);
     }
     // Personne n'a pris : on efface les « Passe » du premier tour, un message et une pause, puis le deuxième tour
-    G.bidSlots = {}; G.turnPlayer = null;
-    setMsg(`Personne ne prend à ${suitTxt(t)}. Deuxième tour : chacun peut choisir une autre couleur.`);
-    await sleep(speed() * 2.2);
+    if (st.tour === 1) {
+        G.bidSlots = {}; G.turnPlayer = null;
+        setMsg(`Personne ne prend à ${suitTxt(t)}. Deuxième tour : chacun peut choisir une autre couleur.`);
+        await sleep(speed() * 2.2);
+    }
     // Deuxième tour : choisir une autre couleur
-    for (let k = 0; k < 4; k++, p = next(p)) {
+    for (let k = st.tour === 2 ? st.k : 0; k < 4; k++, p = next(p)) {
         G.turnPlayer = p;
+        saveDonne({ tour: 2, k });
         let suit;
         if (isHuman(p)) {
             await ensureViewer(p);
@@ -6403,7 +6556,7 @@ async function bidding() {
             suit = (TEST && TEST.noTake) ? null : aiBid(p, 2);
         }
         bidSay(p, suit ? `Prend ${symH(suit)}` : 'Passe', suit ? 'top' : '');
-        if (suit) { G.taker = p; G.trump = suit; return true; }
+        if (suit) { G.taker = p; G.trump = suit; saveDonne({ pris: true }); return true; }
         await sleep(speed() * 0.6);
     }
     return false;
@@ -6465,15 +6618,19 @@ function askCoincheAction(p, cur) {
     });
 }
 
-async function coincheBidding() {
-    const bids = [];
-    let cur = null, passes = 0, p = next(G.dealer);
+async function coincheBidding(st) {
+    if (st && st.pris) return true;
+    const bids = st ? st.bids : [];
+    let cur = st ? st.cur : null, passes = st ? st.passes : 0, p = st ? st.p : next(G.dealer);
+    let sur = st && st.sur !== undefined ? st.sur : null;                // reprise pendant la surcoinche : le rang de celui qui doit répondre
     for (;;) {
         G.turnPlayer = p;
         G.currentBid = cur;
+        saveDonne({ bids, cur, passes, p, sur: sur === null ? undefined : sur });
         render();
         let a;
-        if (isHuman(p)) {
+        if (sur !== null) a = bids.pop();
+        else if (isHuman(p)) {
             await ensureViewer(p);
             a = await askCoincheAction(p, cur);
         } else {
@@ -6498,8 +6655,10 @@ async function coincheBidding() {
             G.currentBid = cur;
             bidSay(p, 'Coinche !', 'coin');
             await sleep(speed());
-            for (const q of [next(p), prev(p)]) {                         // l'équipe du preneur peut surcoincher
+            for (let i = sur || 0; i < 2; i++) {                          // l'équipe du preneur peut surcoincher
+                const q = i ? prev(p) : next(p);
                 G.turnPlayer = q;
+                saveDonne({ bids, cur, passes, p, sur: i });
                 let yes;
                 if (isHuman(q)) {
                     await ensureViewer(q);
@@ -6524,6 +6683,7 @@ async function coincheBidding() {
     G.taker = cur.by;
     G.mode = cur.type;
     G.trump = cur.type === 'suit' ? cur.suit : null;
+    saveDonne({ pris: true });
     return true;
 }
 
@@ -6616,13 +6776,16 @@ async function trickPause() {
 }
 
 async function playTricks() {
-    let leader = next(G.dealer);
-    for (let t = 0; t < 8; t++) {
-        G.trick = [];
+    // une donne reprise repart du pli et de la carte où on l'a laissée
+    const annACompter = () => G.tricks.length === 1 && G.trick.length === 1 && G.annonces && !G.annonces.done;
+    let leader = G.tricks.length || G.trick.length ? G.leader : next(G.dealer);
+    if (annACompter()) await showAnnonces();
+    for (let t = G.tricks.length; t < 8; t++) {
         G.leader = leader;          // repère « ▶ Entame » à côté de son nom
-        let p = leader;
-        for (let k = 0; k < 4; k++, p = next(p)) {
+        let p = (leader + G.trick.length) % 4;
+        for (let k = G.trick.length; k < 4; k++, p = next(p)) {
             G.turnPlayer = p;
+            saveDonne();
             let card;
             if (t === 0 && G.annonces && G.annonces.cand[p].length) {       // 1er pli : on dit ses annonces en jouant
                 if (isHuman(p) && !OPT.autoAnn) { await ensureViewer(p); G.annonces.list[p] = await askAnnonces(p); }
@@ -6643,8 +6806,9 @@ async function playTricks() {
                 card = aiCard(p);
             }
             playCard(p, card);
+            saveDonne();
             render();
-            if (t === 1 && k === 0 && G.annonces && !G.annonces.done) await showAnnonces();
+            if (annACompter()) await showAnnonces();
         }
         const w = trickWinner(G.trick);
         let pts = G.trick.reduce((s, e) => s + points(e.card), 0);
@@ -6765,30 +6929,50 @@ async function announceTaker() {
 async function playHand() {
     G.players = JSON.parse(JSON.stringify(OPT.players));     // les changements de joueurs s'appliquent ici
     defaultViewer();
-    G.dealer = next(G.dealer);
-    G.handNo++;
-    initHand();
-    G.phase = 'deal';
-    render();
-    await shuffleStep();
-    await cutStep();
+    const rep = G.donne;              // une donne quittée en route : on la reprend où on l'a laissée
+    if (rep) {
+        initHand();
+        reprendreDonne(rep);
+        sortHands();
+        render();
+        if (G.phase === 'bid') await jouerEncheres(rep.st); else await playTricks();
+    } else {
+        G.dealer = next(G.dealer);
+        G.handNo++;
+        initHand();
+        G.phase = 'deal';
+        render();
+        await shuffleStep();
+        await cutStep();
+        await jouerEncheres(null);
+    }
+    if (G.taker === null) return;     // personne n'a pris
+    await finDonne();
+}
+
+// Les cartes données (sauf reprise), les enchères, puis les plis si quelqu'un a pris
+async function jouerEncheres(st) {
     let taken;
     if (G.game === 'coinche') {
-        dealAll();                    // 8 cartes chacun, pas de carte retournée
-        hook('onDeal', G);
-        sortHands();
-        G.dealt = { first: G.hands.map(h => h.slice()), turned: null, rest: null };     // pour « Voir les jeux »
-        G.phase = 'bid';
-        render();
-        taken = await coincheBidding();
+        if (!st) {
+            dealAll();                    // 8 cartes chacun, pas de carte retournée
+            hook('onDeal', G);
+            sortHands();
+            G.dealt = { first: G.hands.map(h => h.slice()), turned: null, rest: null };     // pour « Voir les jeux »
+            G.phase = 'bid';
+            render();
+        }
+        taken = await coincheBidding(st);
     } else {
-        dealFirst();                  // 5 cartes chacun + la retournée
-        hook('onDeal', G);
-        sortHands();
-        G.dealt = { first: G.hands.map(h => h.slice()), turned: G.turned, rest: null };
-        G.phase = 'bid';
-        render();
-        taken = await bidding();
+        if (!st) {
+            dealFirst();                  // 5 cartes chacun + la retournée
+            hook('onDeal', G);
+            sortHands();
+            G.dealt = { first: G.hands.map(h => h.slice()), turned: G.turned, rest: null };
+            G.phase = 'bid';
+            render();
+        }
+        taken = await bidding(st);
     }
     if (!taken) {
         G.turnPlayer = null;
@@ -6815,10 +6999,15 @@ async function playHand() {
     defaultViewer();
     render();
     await playTricks();
+}
+
+// Le décompte et le résultat
+async function finDonne() {
     const res = G.game === 'coinche' ? scoreCoinche() : scoreHand();
     addHistory(res);
     hook('onHand', res, G);
     G.phase = 'result';
+    saveMatch();                      // la donne est comptée, même si on ferme la page sur le résultat
     render();
     const over = matchWinner();       // la partie est-elle finie avec cette donne ?
     const banner = over === null ? '' : `<div class="endbanner">🏆 Fin de la ${['partie', 'revanche', 'belle'][G.level - 1]} : l'équipe ${teamLong(over)} gagne\u00a0!<br><b><span class="t0">${G.scores[0]}</span> – <span class="t1">${G.scores[1]}</span></b></div>`;
@@ -6976,8 +7165,8 @@ async function saveScores(share) {
 }
 
 async function showMenu() {
-    const inHand = G.phase === 'deal' || G.phase === 'bid' || G.phase === 'play';
-    const warn = inHand ? '<small>La donne en cours ne sera pas comptée.</small>' : '<small>Le score est conservé.</small>';
+    const inHand = G.phase === 'bid' || G.phase === 'taken' || G.phase === 'play';
+    const warn = inHand ? '<small>La donne en cours est gardée : tu la reprendras où tu l\'as laissée.</small>' : '<small>Le score est conservé.</small>';
     menuChoice = null;
     const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
         <button data-v="sheet">📋 Feuille de marque<small>Points de chaque donne et score cumulé</small></button>
@@ -7114,6 +7303,8 @@ $('btn-tricks').addEventListener('click', showTricks);
 $('btn-rules').addEventListener('click', showRules);
 $('btn-options').addEventListener('click', showOptions);
 $('btn-menu').addEventListener('click', showMenu);
+$('binfo').addEventListener('click', beloteInfo);
+$('trump-badge').addEventListener('click', beloteInfo);
 $('hand-pts').addEventListener('click', showScoreSheet);
 $('scorebar').addEventListener('click', e => { if (e.target.closest('.sc')) showScoreSheet(); });
 
@@ -7124,7 +7315,7 @@ window.belote = { scoresText, scoresFileName, G, askCoincheAction, legalCards, e
 // Belote et coinche : la nouvelle partie, et les textes des valeurs et des annonces (écran de départ et règles)
 function resetMatch(game, goal, rules) {
     Object.assign(G, { scores: [0, 0], pat: 0, level: 1, firstWinner: null, dealer: 2, lastWinnerTeam: null,
-                       firstHand: true, deck: makeDeck(), game, goal, rules: Object.assign({}, DEFAULT_RULES, rules || {}), history: [] });
+                       firstHand: true, deck: makeDeck(), game, goal, rules: Object.assign({}, DEFAULT_RULES, rules || {}), history: [], donne: null });
 }
 
 const fmtVals = (table, order) => order.filter(r => table[r]).map(r => `${RNAME[r]} ${table[r]}`).join(' · ');
@@ -7158,9 +7349,9 @@ function annHTML(rules, game, withCheckbox) {
 const BELOTE_JEU = {
     actif: () => false,                                     // la belote est le jeu « de base » : en cours quand aucun autre ne l'est
     enregistrer: () => { if (G.phase === 'result') saveMatch(); },  // donne terminée : elle compte
-    partie: () => { const s = loadJSON('belote_match', null); return s && Array.isArray(s.scores) && (s.scores[0] || s.scores[1] || s.level > 1) ? s : null; },
-    reprise: s => `Reprendre : ${jeuNom(s.game) || jeuNom('classique')}${s.rules && s.rules.annonces ? ' avec annonces' : ''} · 1/3 ${s.scores[0]} – 2/4 ${s.scores[1]}`,
-    enregistree: s => `Partie enregistrée : ${jeuNom(s.game)}, 1/3 <b>${s.scores[0]}</b> – 2/4 <b>${s.scores[1]}</b>.`,
+    partie: () => { const s = loadJSON('belote_match', null); return s && Array.isArray(s.scores) && (s.scores[0] || s.scores[1] || s.level > 1 || s.donne) ? s : null; },
+    reprise: s => `Reprendre : ${jeuNom(s.game) || jeuNom('classique')}${s.rules && s.rules.annonces ? ' avec annonces' : ''} · 1/3 ${s.scores[0]} – 2/4 ${s.scores[1]}${s.donne ? ' · donne en cours' : ''}`,
+    enregistree: s => `Partie enregistrée : ${jeuNom(s.game)}, 1/3 <b>${s.scores[0]}</b> – 2/4 <b>${s.scores[1]}</b>${s.donne ? ', donne en cours' : ''}.`,
     reprendre: () => main(),
     garderJeu: true,                                        // « Reprendre » ne change pas le jeu choisi sur l'écran de départ
     test: T => { resetMatch(T.game || 'classique', T.goal || (T.game === 'coinche' ? 1500 : 1000), T.rules); beloteTirage(d => { G.dealer = (d + 3) % 4; main(); }); },
