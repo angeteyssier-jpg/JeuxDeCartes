@@ -2849,7 +2849,7 @@
     .grv { position: relative; height: 24px; margin-top: 4px; border-radius: 5px; background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(255,255,255,.55) 9px 17px) 0 50% / 100% 1.500px no-repeat, #4a525b; border-top: 1.500px solid #cfd8dc; border-bottom: 1.500px solid #cfd8dc; box-sizing: border-box; }
     .grv i { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.4); } .grv .fin { left: auto; right: 0; width: 7px; background: repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0 / 7px 7px; border-radius: 0 4px 4px 0; }
     .grauto { position: absolute; left: 0; top: -5px; width: 40px; height: 27px; transition: left .7s ease-in-out; } .grauto svg { width: 100%; height: 100%; }
-    .grps { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; flex-shrink: 0; } .grp { width: 19px; height: 21px; opacity: .22; filter: grayscale(1); } .grp svg { width: 100%; height: 100%; display: block; } .grp.la { opacity: 1; filter: none; } .grp.cf { filter: drop-shadow(0 0 3px #ffd54f) drop-shadow(0 0 2px #ffd54f); }
+    .grps { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; flex-shrink: 0; } .grp { width: 23px; height: 21px; box-sizing: border-box; padding: 1px 2px; border-radius: 5px; background: #fff8e1; opacity: .3; filter: grayscale(1); } .grp svg { width: 100%; height: 100%; display: block; } .grp.la { opacity: 1; filter: none; } .grp.cf { filter: drop-shadow(0 0 3px #ffd54f) drop-shadow(0 0 2px #ffd54f); }
     .grm { width: var(--lw); height: var(--lh); border-radius: 5px; flex-shrink: 0; box-sizing: border-box; } .grm.vide { border: 1.500px dashed rgba(255,255,255,.3); } .grm svg { width: 100%; height: 100%; display: block; border-radius: 5px; }
     /* le milieu : la pioche, le dernier coup, la défausse */
     #gr-table { flex: 1; min-height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 2px 12px; gap: 8px; overflow: hidden; }
@@ -2956,7 +2956,7 @@
     #ym-aut { font-size: 9.500px; line-height: 1.200; opacity: .85; font-weight: 500; white-space: nowrap; margin-left: 4px; min-width: 0; overflow: hidden; } #ym-aut i { font-style: normal; } @media (min-width: 600px) { #ym-aut { font-size: 12px; } #ym-aut br { display: none; } } @media (max-width: 345px) { #ym-aut { font-size: 8.500px; margin-left: 0; } }
     .ymtq, .ymtm { text-align: center; } .ymtm { min-height: 40px; margin: 8px 0 0; } .ymtl { display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 9px; margin: 5px 0; border-radius: 10px; background: #f3efe2; font-size: 16px; font-weight: 600; } .ymtl span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ymtr { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; } .ymtl.pris { background: #dff0e0; } .ymtl.pris .ymtr { background: #ffb300; color: #222; } .ymtl.non { opacity: .45; } .ymtd { width: 36px; height: 36px; } .ymtd svg { width: 100%; height: 100%; display: block; } .ymtd.roule svg { animation: ymroule .3s linear infinite; }
     /* ===================== LE POKER D'AS ===================== */
-    #pokerdas { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: radial-gradient(circle at 50% 60%, #0f7a3c, #0a5529); max-width: 720px; margin: 0 auto; } #pokerdas[hidden] { display: none; } #pokerdas .top-btn:disabled { opacity: .35; }
+    #pokerdas { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: radial-gradient(circle at 50% 60%, #0f7a3c, #0a5529); max-width: 900px; margin: 0 auto; } #pokerdas[hidden] { display: none; } #pokerdas .top-btn:disabled { opacity: .35; }
     #pz-info { font-size: 11.500px; line-height: 1.200; opacity: .9; margin-left: 4px; min-width: 0; overflow: hidden; }
     #pz-board { flex: 1 1 0; min-height: 0; overflow: auto; padding: 6px 8px; display: flex; flex-direction: column; justify-content: flex-start; gap: 5px; }
     .pzl { flex: 0 1 58px; min-height: 48px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; background: rgba(0,0,0,.26); border: 2px solid transparent; border-radius: 11px; padding: 1px 9px; color: #fff; }
@@ -3152,6 +3152,31 @@
         #gostop, #gostop.deux { display: grid; max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 15px 1fr 18px 48px; --kw: min(38px, calc(50vw / 10 - 5px)); --sw: 18px; } #gostop[hidden] { display: none; } #gostop > header { grid-column: 1 / 3; } #gs-opps { grid-column: 1; grid-row: 2; } #gs-warn { grid-column: 1; grid-row: 3; } #gs-mid { grid-column: 1; grid-row: 4 / 7; } #gs-me { grid-column: 2; grid-row: 2; } #gs-msg { grid-column: 2; grid-row: 3 / 5; height: auto; } #gs-phase { grid-column: 2; grid-row: 5; display: none; } #gs-acts { grid-column: 2; grid-row: 5 / 7; } #gs-hand { grid-column: 1 / 3; grid-row: 7; } #gs-deck { flex-direction: row; width: 92px; }
     }
     .gsmini { display: inline-flex; flex-wrap: wrap; gap: 2px; vertical-align: middle; } .gsmini .gsc { width: 22px; height: 35px; } .gsmini .gsc svg { width: 22px !important; height: 35px !important; margin: 0 !important; } .sheet.gsres td { text-align: left !important; font-size: 13px; vertical-align: middle; } .sheet.gsres td:last-child { text-align: right !important; white-space: nowrap; font-weight: 700; }
+    /* ===================== HANA-AWASE ===================== */
+    #hanaawase { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #1f3f63; max-width: 900px; margin: 0 auto; --kw: min(46px, calc((100vw - 22px) / 7 - 3px)); --sw: 21px; } #hanaawase.deux { --kw: min(46px, calc((100vw - 12px) / 10 - 2px)); } #hanaawase.quatre { --sw: 19px; } #hanaawase[hidden] { display: none; }
+    #ha-stats { flex: 1; display: flex; gap: 5px; min-width: 0; font-size: 12.500px; line-height: 1.250; } #ha-stats .chip { font-size: 12px; padding: 2px 7px; white-space: nowrap; }
+    .hac { position: relative; flex-shrink: 0; border-radius: 4px; } .hac svg { width: 100%; height: 100%; display: block; }
+    .haj { flex-shrink: 0; padding: 2px 6px; border-left: 4px solid transparent; } .haj.turn { border-left-color: #ffd54f; background: rgba(0,0,0,.22); } #ha-opps { flex-shrink: 0; } #ha-opps .haj + .haj { border-top: 1px solid rgba(255,255,255,.18); }
+    .hahead { display: flex; gap: 7px; align-items: baseline; font-size: 13px; line-height: 17px; height: 17px; white-space: nowrap; overflow: hidden; } .hahead .pt { margin-left: auto; overflow: hidden; text-overflow: ellipsis; font-size: 12px; } .hahead .pt b { color: #ffe082; font-size: 13px; } .hatag { background: #ffd54f; color: #222; font-weight: 800; border-radius: 6px; padding: 0 5px; font-size: 11px; }
+    .hacaps { display: flex; gap: 5px; height: calc(var(--sw) * 1.600 + 1px); } .hag { position: relative; height: 100%; border-radius: 4px; background: rgba(0,0,0,.2); } .hag .hac { position: absolute; top: 0; width: var(--sw); height: calc(var(--sw) * 1.600); } .hag span { position: absolute; right: 1px; bottom: 0; font-size: 10px; font-weight: 800; line-height: 13px; background: rgba(0,0,0,.72); border-radius: 6px; padding: 0 4px; z-index: 40; } .hag.vide span { opacity: .55; background: none; font-weight: 500; }
+    #ha-me { flex-shrink: 0; --sw: 24px; }
+    .hapres { flex-shrink: 0; font-size: 11.500px; line-height: 15px; height: 15px; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #b9f6ca; } .hapres.op { color: #ffe082; }
+    #ha-mid { flex: 1 1 0; min-height: 0; display: flex; gap: 6px; align-items: center; padding: 3px 6px; background: #0b5d2b; margin: 2px 4px; border-radius: 10px; }
+    #ha-deck { flex-shrink: 0; width: 46px; display: flex; flex-direction: column; align-items: center; gap: 5px; } #ha-deck .hac { width: 38px; height: 61px; } .hapile { position: relative; width: 38px; height: 61px; } .hapile > span { position: absolute; left: -5px; bottom: -4px; background: rgba(0,0,0,.78); border-radius: 10px; font-size: 11px; font-weight: 800; padding: 0 6px; } .hay { width: 42px; height: 65px; display: grid; place-items: center; border: 1px dashed rgba(255,255,255,.2); border-radius: 5px; } .hay.on { border-color: transparent; } .hay.on .hac { box-shadow: 0 0 0 3px #ffd54f; }
+    #ha-table { flex: 1; align-self: stretch; display: flex; flex-wrap: wrap; gap: 5px 7px; justify-content: center; align-content: center; min-width: 0; overflow: hidden; } .ham { display: flex; border-radius: 5px; } .ham .hac { width: var(--tw); height: calc(var(--tw) * 1.600); } .ham .hac + .hac { margin-left: calc(var(--tw) * -.420); } .ham.cible { box-shadow: 0 0 0 3px #fff; } .ham .pose { box-shadow: 0 0 0 3px #ffd54f; z-index: 2; } .ham.trois { background: #ffb300; box-shadow: 0 0 0 2px #ffb300; } .ham.trois.cible { box-shadow: 0 0 0 4px #fff; }
+    #ha-phase { flex-shrink: 0; text-align: center; font-size: 12px; line-height: 18px; height: 18px; white-space: nowrap; overflow: hidden; } #ha-phase span { opacity: .55; padding: 0 5px; border-radius: 8px; } #ha-phase span.fait { opacity: .85; } #ha-phase span.on { opacity: 1; background: #ffd54f; color: #222; font-weight: 800; }
+    #ha-msg { flex-shrink: 0; font-size: 13px; line-height: 17px; height: 70px; padding: 1px 10px; overflow-y: auto; display: flex; box-sizing: border-box; } #ha-msg > div { margin: auto; text-align: center; } #ha-msg.petit { font-size: 11.500px; line-height: 14px; } #ha-msg.err { color: #ffe082; }
+    #ha-acts { flex-shrink: 0; display: flex; justify-content: center; align-items: center; gap: 6px; height: 48px; padding: 0 5px; } #ha-acts .act { padding: 5px 10px; font-size: 14px; line-height: 1.120; min-width: 0; min-height: 40px; } #ha-acts .act small { display: block; font-size: 10.500px; font-weight: 500; opacity: .9; } #ha-acts .act.go { background: #ff8f00; color: #fff; } #ha-acts .act.sp { background: #7b3fa0; color: #fff; }
+    #ha-hand { flex-shrink: 0; display: flex; justify-content: center; gap: 3px; padding: 15px 4px calc(6px + env(safe-area-inset-bottom)); height: calc(var(--kw) * 1.600); box-sizing: content-box; } #hanaawase.deux #ha-hand { gap: 2px; } #ha-hand .hac { width: var(--kw); height: calc(var(--kw) * 1.600); cursor: pointer; transition: transform .12s; } #ha-hand .hac.sel { transform: translateY(-13px); box-shadow: 0 0 0 3px #ffd54f; } #ha-hand .hac.peut::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 7px; height: 7px; margin-left: -3.500px; border-radius: 50%; background: #69f0ae; }
+    @media (max-height: 600px) { #hanaawase { --sw: 18px; } #ha-me { --sw: 20px; } #ha-msg { height: 54px; } #ha-msg.petit { font-size: 11px; line-height: 13px; } #hanaawase { --kw: min(40px, calc((100vw - 22px) / 7 - 3px)); } #ha-deck .hay { display: none; } #ha-deck .hay.on { display: grid; position: absolute; margin-top: 0; z-index: 5; } }
+    @media (min-width: 700px) and (min-height: 760px) { #hanaawase, #hanaawase.deux { --kw: 58px; --sw: 27px; } #ha-me { --sw: 31px; } }
+    @media (orientation: landscape) and (max-height: 520px) {
+        #hanaawase, #hanaawase.deux { display: grid; max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 15px 1fr 18px 48px; --kw: min(38px, calc(50vw / 10 - 5px)); --sw: 18px; } #hanaawase[hidden] { display: none; } #hanaawase > header { grid-column: 1 / 3; } #ha-opps { grid-column: 1; grid-row: 2; } #ha-warn { grid-column: 1; grid-row: 3; } #ha-mid { grid-column: 1; grid-row: 4 / 7; } #ha-me { grid-column: 2; grid-row: 2; } #ha-msg { grid-column: 2; grid-row: 3 / 5; height: auto; } #ha-phase { grid-column: 2; grid-row: 5; display: none; } #ha-acts { grid-column: 2; grid-row: 5 / 7; } #ha-hand { grid-column: 1 / 3; grid-row: 7; } #ha-deck { flex-direction: row; width: 92px; }
+    }
+    .hamini { display: inline-flex; flex-wrap: wrap; gap: 2px; vertical-align: middle; } .hamini .hac { width: 22px; height: 35px; } .hamini .hac svg { width: 22px !important; height: 35px !important; margin: 0 !important; } .sheet.hares td { text-align: left !important; font-size: 13px; vertical-align: middle; } .sheet.hares td:last-child { text-align: right !important; white-space: nowrap; font-weight: 700; }
+    .sheet.hares .n { color: #777; font-weight: 400; } .sheet.hares tr.tot td { border-top: 2px solid #1f3f63; }
+    @media (max-height: 600px) { #hanaawase.quatre { --sw: 14px; } }
+    @media (max-height: 700px) { #hanaawase.quatre #ha-deck .hay { display: none; } #hanaawase.quatre #ha-deck .hay.on { display: grid; position: absolute; z-index: 5; } }
     /* ===================== RONDA ===================== */
     #ronda { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto;
              --cw: 72px; --ch: 104px; --tw: 62px; --th: 90px; }
@@ -4184,6 +4209,23 @@
     <div id="gs-me"></div>
     <div id="gs-hand"></div>
 </div>
+<div id="hanaawase" hidden>
+    <header>
+        <button class="top-btn" id="ha-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Hana-Awase</span>
+        <div id="ha-stats"></div>
+        <button class="top-btn" id="ha-hint" title="Indice">💡</button>
+        <button class="top-btn" id="ha-rules" title="Règles">?</button>
+    </header>
+    <div id="ha-opps"></div>
+    <div id="ha-warn" class="hapres op"></div>
+    <div id="ha-mid"><div id="ha-deck"></div><div id="ha-table"></div></div>
+    <div id="ha-phase"></div>
+    <div id="ha-msg"></div>
+    <div id="ha-acts"></div>
+    <div id="ha-me"></div>
+    <div id="ha-hand"></div>
+</div>
 <div id="ronda" hidden>
     <header>
         <button class="top-btn" id="rd-menu" title="Menu : statistiques, écran de départ">☰</button>
@@ -4256,7 +4298,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.48';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.49';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -39251,11 +39293,19 @@ const GR_ART = {
     ppneu: grEcu + grRoue(50, 64, 23, '#1d2733', '#ffd54f'),
     pchoc: grEcu + '<path d="M29 72c-2-20 8-31 22-31 13 0 22 10 21 25l-1 8H52l-3 12H36c-5-3-7-8-7-14z" fill="#e8543f" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/><path d="M48 58h23l1 14H50c-5-3-6-10-2-14z" fill="#bfe6fb" stroke="#111" stroke-width="2"/><path d="M34 50q8-7 18-6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>',
 };
+// les petits signes des protections (sur la route, et en haut de leur carte) : un feu vert, une pompe à essence, un pneu, une voiture — dessinés gros, dans 40 × 40
+const GR_SIGNE = {
+    feu: '<rect x="11" y="1" width="18" height="38" rx="6" fill="#26323d" stroke="#111" stroke-width="1.500"/><circle cx="20" cy="8.500" r="4" fill="#6b2a26"/><circle cx="20" cy="18" r="4" fill="#6b5620"/><circle cx="20" cy="30" r="7.500" fill="#2fe06a" stroke="#d8ffe4" stroke-width="1.500"/>',
+    sec: '<path d="M5 3h18a3 3 0 0 1 3 3v29H2V6a3 3 0 0 1 3-3z" fill="#e8543f" stroke="#111" stroke-width="2"/><rect x="6.500" y="8" width="15" height="10" rx="1.500" fill="#eaf6ff" stroke="#111" stroke-width="1.500"/><path d="M0 35h28v4H0z" fill="#26323d"/><path d="M26 20h3c3 0 3 2 3 4v6c0 5 6 5 6 0V14l-6-7" fill="none" stroke="#26323d" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>',
+    pneu: '<circle cx="20" cy="20" r="18.500" fill="#1d2733"/><circle cx="20" cy="20" r="16" fill="none" stroke="#8d9aa5" stroke-width="2.500" stroke-dasharray="4 3.200"/><circle cx="20" cy="20" r="9.500" fill="#dfe5e8" stroke="#111" stroke-width="1.500"/><circle cx="20" cy="20" r="3" fill="#1d2733"/>',
+    choc: '<path d="M1 27v-6c0-3 2-4 6-4.500l5-8C13 7 14 6 16 6h9c2 0 3 1 4 2.500l4.500 8c4 .5 5.500 1.500 5.500 5V27z" fill="#2f7fd1" stroke="#10202f" stroke-width="2" stroke-linejoin="round"/><path d="M12 16l3-5.500c.5-1 1-1 2-1h2V16zM22 9.500h3c1 0 1.500.5 2 1.200L29.500 16H22z" fill="#e4f5ff"/><circle cx="10" cy="28" r="6" fill="#10202f"/><circle cx="10" cy="28" r="2.500" fill="#fff"/><circle cx="30" cy="28" r="6" fill="#10202f"/><circle cx="30" cy="28" r="2.500" fill="#fff"/>',
+};
+const grSigne = f => `<svg viewBox="0 0 40 40">${GR_SIGNE[f]}</svg>`;
 const GR_COIN = { mal: '!', bon: '✓', pro: '★' };
 function grArt(c) {
     const col = GR_COUL[c.t], km = c.t === 'km', L = c.nom.length;
     return `<svg viewBox="0 0 100 145"><rect width="100" height="145" rx="9" fill="${{ km: '#fff', mal: '#fdeceb', bon: '#ecf8ef', pro: '#fff8e1' }[c.t]}"/>${GR_ART[c.k]}` +
-        `<path d="M0 26V9a9 9 0 0 1 9-9h82a9 9 0 0 1 9 9v17z" fill="${col}"/><text x="${km ? 7 : 8}" y="21" font-size="22" font-weight="800" fill="#fff">${km ? c.v : GR_COIN[c.t]}</text>${km ? '<text x="93" y="20" text-anchor="end" font-size="13" font-weight="700" fill="#cfe3f7">km</text>' : ''}` +
+        `<path d="M0 26V9a9 9 0 0 1 9-9h82a9 9 0 0 1 9 9v17z" fill="${col}"/><text x="${km ? 7 : 8}" y="21" font-size="22" font-weight="800" fill="#fff">${km ? c.v : GR_COIN[c.t]}</text>${km ? '<text x="93" y="20" text-anchor="end" font-size="13" font-weight="700" fill="#cfe3f7">km</text>' : ''}${c.t === 'pro' ? `<rect x="68" y="2" width="26" height="22" rx="5" fill="#fff8e1"/><svg x="71" y="3" width="20" height="20" viewBox="0 0 40 40">${GR_SIGNE[c.f]}</svg>` : ''}` +
         `<path d="M0 120h100v16a9 9 0 0 1-9 9H9a9 9 0 0 1-9-9z" fill="${col}"/><text x="50" y="137" text-anchor="middle" font-size="${L > 13 ? 11.5 : L > 11 ? 13 : 14.5}" font-weight="700" fill="#fff">${km ? c.sous : c.nom}</text><rect x="1" y="1" width="98" height="143" rx="8" fill="none" stroke="${col}" stroke-width="2"/></svg>`;
 }
 // =====================================================================
@@ -39549,7 +39599,7 @@ function grBuild() {
     const m = grNb(), O = [...Array(m - 1).keys()].map(i => i + 1).concat(0);
     $('gr-routes').innerHTML = O.map(s => `<div class="grl" data-s="${s}"><div class="grg"><div class="grh"><b></b><span class="grkm"></span><span class="gre"></span></div>
         <div class="grv"><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i class="fin"></i><div class="grauto"><svg viewBox="0 -4 78 46">${grCar(0, 0, 1, GR_AUTO[s])}</svg></div></div></div>
-        <div class="grps">${GR_F.map(f => `<span class="grp" data-f="${f}" title="${GR_T['p' + f].nom}"><svg viewBox="14 24 72 86">${GR_ART['p' + f]}</svg></span>`).join('')}</div>
+        <div class="grps">${GR_F.map(f => `<span class="grp" data-f="${f}" title="${GR_T['p' + f].nom}">${grSigne(f)}</span>`).join('')}</div>
         <div class="grm" data-m="top"></div><div class="grm" data-m="vit"></div></div>`).join('');
 }
 const grEtat = z => (z.mal ? [{ feu: 'feu rouge', sec: 'panne sèche', pneu: 'crevaison', choc: 'accident' }[z.mal], 'stop'] : !grRoule(z) ? ['attend un feu vert', 'stop'] : grLimite(z) ? ['roule, 50 au plus', 'va'] : ['roule', 'va']);
@@ -39818,7 +39868,7 @@ function grRulesHTML() {
     ${d === 700 ? '<h4>La prolongation</h4><p>Option choisie : la course fait 700 km. Celui qui y arrive peut s\'arrêter là, ou prolonger jusqu\'à 1000 km : <b>200 points</b> de plus pour qui y arrive, mais tout le monde peut encore gagner.</p>' : ''}
     ${GR.cible ? `<h4>Les points</h4><table class="sheet"><tr><td>Chaque kilomètre</td><td>1</td></tr><tr><td>Chaque protection posée</td><td>100</td></tr><tr><td>Chaque coup fourré, en plus</td><td>300</td></tr>${f ? '' : '<tr><td>Les quatre protections</td><td>300</td></tr>'}<tr><td>${f ? 'Arrivé premier (ou seul le plus loin)' : 'Arrivé premier'}</td><td>400</td></tr><tr><td>… sans étape de 200</td><td>${f ? 200 : 300}</td></tr>${f ? '' : '<tr><td>… après la fin de la pioche</td><td>300</td></tr>'}<tr><td>${f ? 'Pour chaque adversaire resté à 0 km' : '… pour chaque adversaire à 0 km'}</td><td>500</td></tr></table>
     <p class="grexp">${f ? 'Primes françaises.' : 'Option choisie : les primes américaines. Les lignes « … » sont pour celui qui arrive.'}</p>` : ''}
-    <h4>Sur cet écran</h4><ul><li>Une route par ${GR.eq ? 'équipe' : 'joueur'} : la voiture avance vers le drapeau. À droite, les quatre protections (en couleur quand elles sont posées, entourées d'or pour un coup fourré), puis l'ennui ou le remède en cours, puis la limite.</li>
+    <h4>Sur cet écran</h4><ul><li>Une route par ${GR.eq ? 'équipe' : 'joueur'} : la voiture avance vers le drapeau. À droite, les quatre protections (en couleur quand elles sont posées, entourées d'or pour un coup fourré) : le <b>feu vert</b> pour l'Escorte, la <b>pompe</b> pour le Grand réservoir, le <b>pneu</b> pour les Pneus blindés, la <b>voiture</b> pour le Fin pilote ; puis l'ennui ou le remède en cours, puis la limite.</li>
         <li>Touche une carte, puis le bouton. Une carte sombre ne peut pas être posée maintenant : le jeu te dit pourquoi, et tu peux la jeter.</li>
         <li>Trop vite ? Change la vitesse dans ☰.</li></ul>
     <h4>Conseils</h4><ul><li>Garde une protection en main tant que tu peux : le coup fourré rapporte quatre fois plus. Mais une protection jamais posée ne vaut rien.</li>
@@ -45104,7 +45154,7 @@ function gsRulesHTML() {
 // --- Les touches ---
 $('gs-hand').addEventListener('click', e => {
     const c = e.target.closest('.gsc'); if (!c || !gsPeut() || GS.S.phase !== 'play') return; const id = c.dataset.id, S = GS.S; GS.sel = GS.sel === id ? null : id; gsRender(); if (!GS.sel) { gsInvite(); return; }
-    const T = gsM(id) ? gsDuMois(S, gsM(id)) : []; gsMsg(`<b>${ucf(gsNom(id))}</b>. ` + (!gsM(id) ? `Elle vaut ${gsPi(id)} simples.` : !T.length ? `Rien ${kkDe(gsM(id))} sur la table : elle y restera.` : T.length === 1 ? `Elle prend ${gsNom(T[0], true)}.` : T.length === 2 ? 'Deux cartes de ce mois : choisis.' : 'Elle prend le paquet de trois.') + (gsBombes(S, 0).includes(gsM(id)) ? ' Tu as les trois autres : bombe possible !' : gsSecouables(S, 0).includes(gsM(id)) ? ' Tu en as trois : tu peux les secouer avant de jouer.' : ''));
+    const T = gsM(id) ? gsDuMois(S, gsM(id)) : []; gsMsg(`<b>${ucf(gsNom(id))}</b>. ` + (!gsM(id) ? `Elle vaut ${gsPi(id)} simples.` : !T.length ? `Rien ${kkDe(gsM(id))} sur la table : la carte y restera.` : T.length === 1 ? `La carte prend ${gsNom(T[0], true)}.` : T.length === 2 ? 'Deux cartes de ce mois : choisis.' : 'La carte prend le paquet de trois.') + (gsBombes(S, 0).includes(gsM(id)) ? ' Tu as les trois autres : bombe possible !' : gsSecouables(S, 0).includes(gsM(id)) ? ' Tu en as trois : tu peux les secouer avant de jouer.' : ''));
 });
 $('gs-acts').addEventListener('click', e => { const b = e.target.closest('[data-gs]'); if (!b) return; if (b.dataset.gs === 'fin') gsShowResult(); else gsFait(b.dataset.gs); });
 $('gs-hint').addEventListener('click', gsHint); $('gs-rules').addEventListener('click', () => showHelp(gsRulesHTML())); $('gs-menu').addEventListener('click', gsMenu);
@@ -45145,6 +45195,357 @@ declareJeu({
     lancer: o => gsStart({ n: o.gsN, nb: o.gsNb, niv: o.gsNiv, seuil: o.gsSeuil, bonus: o.gsBonus, spec: o.gsSpec, nag: o.gsNag }),
     regles: o => avecTemp(GS, { n: o.gsN, nb: o.gsNb, O: { seuil: o.gsSeuil, bonus: o.gsBonus === 'oui', spec: o.gsSpec !== 'non', nag: o.gsNag !== 'non' } }, gsRulesHTML),
     test: T => gsStart({ n: T.n, nb: T.nb, niv: T.niv, seuil: T.seuil, bonus: T.bonus, spec: T.spec, nag: T.nag }),
+});
+// =====================================================================
+// HANA-AWASE (Japon, 花合わせ, « assortir les fleurs ») — avec les cartes du Koi-Koi, à 3 (ou 2, ou 4).
+// Règles : Nintendo (fabricant des cartes) et Wikipédia japonais ; la liste des combinaisons, recoupée sur plusieurs sites japonais.
+// Toute la manche se joue : pas de « stop ». À la fin, chacun compte ses cartes (20, 10, 5, 1) moins sa part (88 à trois), et les combinaisons se paient.
+// Tout l'état d'une manche est dans S, pour que l'ordinateur puisse jouer des fins de manche dans sa tête.
+// =====================================================================
+const HA = {
+    active: false, S: null, n: 3, nb: 12, manche: 0, pts: [0, 0, 0], oya: 0, history: [], fin: false, niv: 2, winner: -1,
+    O: { yaku: true, saule: '20', fuke: false, main: false, ba: false }, sel: null, busy: false, gen: 0, deals: 0, log: [], lp: -1, errs: [],
+};
+const HA_V = { L: 20, A: 10, R: 5, P: 1 };
+const haM = id => KK_BY[id].m, haV = id => HA_V[KK_BY[id].t];
+const haSomme = C => C.reduce((s, id) => s + haV(id), 0);
+const haPart = n => 264 / n;                                                   // 88 à trois, 132 à deux, 66 à quatre
+const HA_RUBANS = KK_CARDS.filter(c => c.t === 'R' && c.m !== 11).map(c => c.id);      // les 9 rubans, sans celui du saule
+const haDuMoisDe = m => KK_CARDS.filter(c => c.m === m).map(c => c.id);
+// k, nom japonais, en français, points, cartes ; sans : ne se compte pas si l'une de celles-là est faite
+const HA_YAKU = [
+    { k: 'goko', nom: 'Gokō', fr: 'les 5 lumières', pts: 200, c: ['1a', '3a', '8a', '11a', '12a'] },
+    { k: 'shiko', nom: 'Shikō', fr: 'les 4 lumières, sans l\'homme à l\'ombrelle', pts: 60, c: ['1a', '3a', '8a', '12a'], sans: ['goko'] },
+    { k: 'aka', nom: 'Akatan', fr: 'les 3 rubans rouges écrits', pts: 40, c: ['1b', '2b', '3b'] },
+    { k: 'ao', nom: 'Aotan', fr: 'les 3 rubans bleus', pts: 40, c: ['6b', '9b', '10b'] },
+    { k: 'nana', nom: 'Nanatan', fr: '7 rubans, sans compter celui du saule', pts: 40, c: HA_RUBANS, nb: 7 },
+    { k: 'roku', nom: 'Rokutan', fr: '6 rubans, sans compter celui du saule', pts: 30, c: HA_RUBANS, nb: 6, sans: ['nana'] },
+    { k: 'suga', nom: 'Omote-sugawara', fr: 'la grue, le rossignol et le rideau', pts: 30, c: ['1a', '2a', '3a'], sans: ['goko', 'shiko'] },
+    { k: 'nomi', nom: 'Nomi', fr: 'le rideau, la lune et la coupe de saké', pts: 30, c: ['3a', '8a', '9a'] },
+    { k: 'hanami', nom: 'Hanami-zake', fr: 'le rideau et la coupe de saké', pts: 20, c: ['3a', '9a'], sans: ['nomi'] },
+    { k: 'tsukimi', nom: 'Tsukimi-zake', fr: 'la lune et la coupe de saké', pts: 20, c: ['8a', '9a'], sans: ['nomi'] },
+    { k: 'matsu', nom: 'Matsu-kiri-bōzu', fr: 'la grue, la lune et le phénix', pts: 20, c: ['1a', '8a', '12a'], sans: ['goko', 'shiko'] },
+    { k: 'ino', nom: 'Ino-shika-chō', fr: 'le sanglier, le cerf et les papillons', pts: 20, c: ['7a', '10a', '6a'] },
+    { k: 'kusa', nom: 'Kusa', fr: 'les 3 rubans rouges sans écriture', pts: 20, c: ['4b', '5b', '7b'] },
+    { k: 'fuji', nom: 'Fuji-shima', fr: 'les 4 cartes de glycine', pts: 20, c: haDuMoisDe(4) },
+    { k: 'kiri', nom: 'Kiri-shima', fr: 'les 4 cartes de paulownia', pts: 20, c: haDuMoisDe(12) },
+    { k: 'ame', nom: 'Ame-shima', fr: 'les 4 cartes de saule', pts: 20, c: haDuMoisDe(11) },
+];
+const HA_Y = Object.fromEntries(HA_YAKU.map(y => [y.k, y]));
+// les combinaisons d'un tas de cartes prises
+function haYaku(C, O) {
+    if (!O.yaku) return [];
+    const a = new Set(C), f = HA_YAKU.filter(y => { let n = 0; for (const id of y.c) if (a.has(id)) n++; return n >= (y.nb || y.c.length); }), K = new Set(f.map(y => y.k));
+    return f.filter(y => !(y.sans && y.sans.some(k => K.has(k))) && !(y.k === 'ame' && O.saule === 'non'));
+}
+
+// ================= La donne et le tour =================
+const HA_DONNE = { 2: [10, 8], 3: [7, 6], 4: [5, 8] };
+const haTri = H => H.sort((a, b) => haM(a) - haM(b) || 'LARP'.indexOf(KK_BY[a].t) - 'LARP'.indexOf(KK_BY[b].t));
+function haMelange(L, rnd) { const d = L.slice(); for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } return d; }
+function haDonne(n, O, oya, rnd) {
+    const [h, t] = HA_DONNE[n]; let d, table, hands, k = 0;
+    do { d = haMelange(KK_CARDS.map(c => c.id), rnd); hands = Array.from({ length: n }, () => haTri(d.splice(-h))); table = d.splice(-t); k++; } while (table.some(x => table.filter(y => haM(y) === haM(x)).length === 4) && k < 60);      // les 4 cartes d'un mois sur la table : on redonne
+    // les cartes de la donne, si on joue ces règles-là : une main sans valeur ; une lumière sur la table qui double ou triple
+    const main = hands.map(H => { if (!O.main || h !== 7) return 0; const s = H.filter(id => KK_BY[id].t === 'P').length; return s === 7 ? 30 : s === 6 ? 20 : 0; });
+    const x = !O.ba ? 1 : table.includes('11a') || table.includes('12a') ? 3 : ['1a', '3a', '8a'].some(id => table.includes(id)) ? 2 : 1;
+    return { n, O, oya, turn: oya, phase: 'play', hands, table, caps: Array.from({ length: n }, () => []), deck: d, y: null, main, montre: hands.map((H, p) => (main[p] ? H.slice() : [])), x, over: false, res: null, redonne: k - 1 };
+}
+const haDuMois = (S, m) => S.table.filter(id => haM(id) === m);
+// poser une carte : rien de ce mois sur la table, elle y reste ; une ou trois, elle les prend ; deux, on choisit
+function haPose(S, p, id, cible) {
+    const T = haDuMois(S, haM(id)), L = T.length === 2 ? [cible] : T;
+    if (!L.length) S.table.push(id); else { L.forEach(x => S.table.splice(S.table.indexOf(x), 1)); S.caps[p].push(...L, id); }
+    return L;
+}
+function haNon(S, p, id, cible) {
+    if (S.over || S.turn !== p || S.phase !== 'play') return 'Ce n\'est pas le moment.';
+    if (!S.hands[p].includes(id)) return 'Cette carte n\'est pas dans ta main.';
+    const T = haDuMois(S, haM(id)); return T.length === 2 && !T.includes(cible) ? 'Deux cartes de ce mois sont sur la table : choisis celle que tu prends.' : '';
+}
+function haJoue(S, p, id, cible) {
+    const w = haNon(S, p, id, cible); if (w) return { ok: false, why: w };
+    S.hands[p].splice(S.hands[p].indexOf(id), 1); const prend = haPose(S, p, id, cible); S.phase = 'pioche'; return { ok: true, id, prend };
+}
+function haPioche(S, p) {
+    if (S.over || S.turn !== p || S.phase !== 'pioche') return { ok: false, why: 'Ce n\'est pas le moment.' };
+    const y = S.deck.pop(), T = haDuMois(S, haM(y));
+    if (T.length === 2) { S.y = y; S.phase = 'choix'; return { ok: true, y, choix: T }; }
+    const r = { ok: true, y, prend: haPose(S, p, y) }; haSuivant(S); return r;
+}
+function haChoisit(S, p, cible) {
+    if (S.over || S.turn !== p || S.phase !== 'choix' || !haDuMois(S, haM(S.y)).includes(cible)) return { ok: false, why: 'Choisis une des deux cartes du même mois.' };
+    const y = S.y, r = { ok: true, y, suite: true, prend: haPose(S, p, y, cible) }; S.y = null; haSuivant(S); return r;
+}
+function haSuivant(S) { S.turn = (S.turn + 1) % S.n; S.phase = 'play'; if (!S.hands[S.turn].length) { S.over = true; S.phase = 'fin'; S.res = haCompte(S); } }
+
+// ================= Les comptes =================
+// chacun : (ses cartes − sa part) + ses combinaisons, payées par chaque adversaire − les combinaisons des autres ; la somme est toujours nulle
+function haCompte(S) {
+    const n = S.n, O = S.O, c = S.caps.map(haSomme), part = haPart(n);
+    let Y = S.caps.map(C => haYaku(C, O)), coule = -1, nul = false;
+    if (O.yaku && O.saule === 'annule') { coule = Y.findIndex(L => L.some(y => y.k === 'ame')); if (coule >= 0) Y = Y.map(() => []); }      // les 4 saules : la pluie emporte toutes les combinaisons
+    if (O.fuke && c.some(x => x <= 20)) nul = true;
+    const v = Y.map((L, p) => L.reduce((s, y) => s + y.pts, 0) + S.main[p]), tout = v.reduce((s, x) => s + x, 0);
+    return { cartes: c, part, yaku: Y.map(L => L.map(y => y.k)), main: S.main.slice(), v, coule, nul, x: S.x, total: c.map((k, p) => (nul ? 0 : (k - part + n * v[p] - tout) * S.x)) };
+}
+
+// ================= La partie =================
+const haBots = () => !!(TEST && TEST.haBots);
+const haIsHuman = p => p === 0 && !haBots();
+const haName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, HA.n === 2 ? 'Ordi' : 'Ordi ' + p));
+function haNouvelle(seed) { const rnd = seed !== undefined ? solRng(seed) : Math.random; HA.S = haDonne(HA.n, HA.O, HA.oya, rnd); HA.sel = null; }
+function haManche() {
+    const S = HA.S, R = S.res; if (R.ecrit) return; R.ecrit = true; const n = S.n;
+    R.total.forEach((x, p) => { HA.pts[p] += x; }); HA.manche++; HA.history.push(R.total.slice());
+    // le meilleur donne ensuite ; à égalité (ou manche nulle), le plus proche du donneur, lui d'abord
+    let b = HA.oya; if (!R.nul) for (let k = 0; k < n; k++) { const p = (HA.oya + k) % n; if (R.total[p] > R.total[b]) b = p; } HA.oya = b;
+    HA.fin = HA.manche >= HA.nb;
+    if (HA.fin) { const m = Math.max(...HA.pts), W = HA.pts.map((x, p) => (x === m ? p : -1)).filter(p => p >= 0); HA.winner = W.length > 1 ? -1 : W[0]; }
+    if (!haBots()) haStat(s => { s.meilleure = Math.max(s.meilleure, R.total[0]); R.yaku[0].forEach(k => { s.yaku[k] = (s.yaku[k] || 0) + 1; }); if (HA.fin) { s.parties++; if (HA.winner === 0) s.gagnees++; } });
+}
+const HA_SAVE = ['S', 'n', 'nb', 'manche', 'pts', 'oya', 'history', 'fin', 'niv', 'O', 'log', 'winner'];
+function haSave() { if (haBots() || (TEST && !TEST.haSave) || !HA.S) return; const o = {}; HA_SAVE.forEach(k => { o[k] = HA[k]; }); saveJSON('hanaawase_game', o); }
+function haStats() { return Object.assign({ parties: 0, gagnees: 0, meilleure: 0, yaku: {} }, loadJSON('hanaawase_stats', {})); }
+function haStat(fn) { const s = haStats(); fn(s); if (!(TEST && !TEST.haSave)) saveJSON('hanaawase_stats', s); }
+// =====================================================================
+// HANA-AWASE : l'ordinateur. Il ne voit que sa main, la table et les prises : il rebat le reste, joue des fins de manche dans sa tête,
+// et garde le coup qui lui laisse le plus de points en moyenne.
+// =====================================================================
+const HA_ESSAIS = 150;
+const haClone = S => ({ n: S.n, O: S.O, oya: S.oya, turn: S.turn, phase: S.phase, hands: S.hands.map(h => h.slice()), table: S.table.slice(), caps: S.caps.map(c => c.slice()), deck: S.deck.slice(), y: S.y, main: S.main, x: S.x, over: S.over, res: null });
+// ce que vaut une carte, à vue : ses points, et sa place dans les combinaisons
+const HA_ENVIE = Object.fromEntries(KK_CARDS.map(c => [c.id, HA_V[c.t] + HA_YAKU.filter(y => y.c.includes(c.id)).reduce((s, y) => s + (y.nb ? 5 : y.pts / y.c.length / 2.500), 0)]));
+function haCoups(S, p) { const L = []; for (const id of S.hands[p]) { const T = haDuMois(S, haM(id)); if (T.length === 2) T.forEach(c => L.push([id, c])); else L.push([id]); } return L; }
+// un coup vite choisi : ce qu'on prend ; sinon, poser ce qui vaut le moins
+function haVite(S, p, rnd) {
+    const e = S.O.yaku ? HA_ENVIE : null, val = id => (e ? e[id] : haV(id)); let b = null, bv = -1e9;
+    for (const [id, c] of haCoups(S, p)) { const T = haDuMois(S, haM(id)), v = (T.length ? val(id) + (T.length === 2 ? val(c) : T.reduce((s, x) => s + val(x), 0)) : -val(id)) + rnd() * 6; if (v > bv) { bv = v; b = [id, c]; } }
+    return b;
+}
+const haMieux = (S, L) => L.reduce((a, b) => ((S.O.yaku ? HA_ENVIE[b] > HA_ENVIE[a] : haV(b) > haV(a)) ? b : a));
+function haJusquAuBout(S, rnd) { while (!S.over) { const p = S.turn; if (S.phase === 'play') { const [id, c] = haVite(S, p, rnd); haJoue(S, p, id, c); } else if (S.phase === 'pioche') haPioche(S, p); else haChoisit(S, p, haMieux(S, haDuMois(S, haM(S.y)))); } return S.res.total; }
+// une donne possible, d'après ce que p voit (les mains montrées restent connues)
+function haImagine(S, p, rnd) {
+    const T = haClone(S), su = S.montre.map((M, q) => (q === p ? [] : M.filter(id => S.hands[q].includes(id)))), connu = new Set(su.flat()), r = [];
+    for (let q = 0; q < S.n; q++) if (q !== p) r.push(...S.hands[q]); r.push(...S.deck); const d = haMelange(r.filter(id => !connu.has(id)), rnd);
+    for (let q = 0; q < S.n; q++) if (q !== p) T.hands[q] = su[q].concat(d.splice(0, S.hands[q].length - su[q].length));
+    T.deck = d; return T;
+}
+function haAi(p, S = HA.S) {
+    const rnd = Math.random, facile = HA.niv === 1 && p > 0, choix = S.phase === 'choix', L = choix ? haDuMois(S, haM(S.y)) : haCoups(S, p);
+    if (TEST && TEST.haRandom) return L[Math.floor(rnd() * L.length)];
+    if (L.length === 1) return L[0]; if (facile) return choix ? L.reduce((a, b) => (haV(b) > haV(a) ? b : a)) : haVite(S, p, () => rnd() * 3);
+    const N = (TEST && TEST.haEssais) || HA_ESSAIS, tot = L.map(() => 0);
+    for (let k = 0; k < N; k++) { const M = haImagine(S, p, rnd); L.forEach((a, i) => { const T = haClone(M); if (choix) haChoisit(T, p, a); else haJoue(T, p, a[0], a[1]); tot[i] += haJusquAuBout(T, rnd)[p]; }); }
+    return L[tot.indexOf(Math.max(...tot))];
+}
+// =====================================================================
+// HANA-AWASE : l'écran (les prises de chacun, la table, la pioche, ta main), le déroulement, les comptes, les règles
+// =====================================================================
+const haNom = (id, court) => kkNom(KK_BY[id], court);
+const haCarte = (id, cl = '', st = '') => `<div class="hac ${cl}" data-id="${id || ''}"${st ? ` style="${st}"` : ''}${id ? ` title="${haNom(id)}"` : ''}>${id ? kkSVG(KK_BY[id]) : kkBackSVG()}</div>`;
+const haMini = L => `<span class="hamini">${L.map(id => haCarte(id)).join('')}</span>`;
+const haSpeed = () => ({ 'très lente': 2000, lente: 1200, normale: 750, rapide: 300 })[OPT.speed] || 750;
+const haFast = () => TEST && !TEST.realtime;
+const haWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, haFast() ? 0 : t));
+const haPeut = () => HA.active && HA.S && !HA.S.over && !HA.busy && haIsHuman(HA.S.turn);
+const haSg = x => (x > 0 ? '+' + x : x < 0 ? '−' + -x : '0');
+function haMsg(t, err = false) { const m = $('ha-msg'); m.innerHTML = `<div>${t}</div>`; m.className = err ? 'err' : ''; m.scrollTop = 0; }
+const haCartesDe = (k, C) => HA_Y[k].c.filter(id => C.includes(id));
+// à une carte d'une combinaison que personne n'a cassée : [combinaison, cartes qui manquent]
+function haPres(p) {
+    const S = HA.S; if (!S.O.yaku) return []; const C = S.caps[p], pris = new Set(S.caps.flat()), F = new Set(haYaku(C, S.O).map(y => y.k)), out = [];
+    for (const y of HA_YAKU) { if (F.has(y.k) || (y.k === 'ame' && S.O.saule === 'non') || (y.sans || []).some(k => F.has(k))) continue; const a = y.c.filter(id => C.includes(id)).length, m = y.c.filter(id => !pris.has(id)); if (a === (y.nb || y.c.length) - 1 && m.length) out.push([y, m]); }
+    return out.sort((a, b) => b[0].pts - a[0].pts);
+}
+const haPresTxt = L => L.slice(0, 3).map(([y, m]) => `${y.nom} (${y.nb ? 'un ruban' : haNom(m[0], true)})`).join(', ');
+function haCote(p) {
+    const S = HA.S, C = S.caps[p], Y = haYaku(C, S.O), moi = p === 0, W = ($('hanaawase').clientWidth || 360) * (innerWidth > innerHeight && innerHeight <= 520 ? 0.5 : 1) - 16, sw = parseFloat(getComputedStyle($(moi ? 'ha-me' : 'ha-opps')).getPropertyValue('--sw')) || 21;
+    const G = 'LARP'.split('').map(t => C.filter(id => KK_BY[id].t === t).sort((a, b) => haM(a) - haM(b))), part = [0.18, 0.23, 0.24, 0.35];
+    return `<div class="haj${S.turn === p && !S.over ? ' turn' : ''}"><div class="hahead"><b>${haName(p)}</b><span>${haSg(HA.pts[p])}</span>${moi ? '' : `<span>🂠 ${S.hands[p].length}</span>`}${S.main[p] ? `<span class="hatag" title="Main sans valeur, montrée à la donne">main +${S.main[p]}</span>` : ''}<span class="pt">${Y.map(y => `${y.nom} ${y.pts}`).join(' · ')}${Y.length ? ' · ' : ''}cartes <b>${haSomme(C)}</b></span></div><div class="hacaps">${G.map((g, i) => { const w = (W - 15) * part[i], st = g.length > 1 ? Math.min(sw * 0.64, (w - sw) / (g.length - 1)) : 0; return `<div class="hag${g.length ? '' : ' vide'}" style="width:${w.toFixed(0)}px" title="${KK_TYPES['LARP'[i]].frs}">${g.map((id, j) => haCarte(id, '', `left:${(j * st).toFixed(1)}px`)).join('')}<span>${['★', '●', '▮', '✿'][i]} ${g.length || ''}</span></div>`; }).join('')}</div></div>`;
+}
+function haRender() {
+    if (!HA.active || !HA.S) return;
+    const S = HA.S, n = HA.n, moi = haPeut(), sel = HA.sel && S.hands[0].includes(HA.sel) ? HA.sel : null;
+    $('hanaawase').classList.toggle('deux', n === 2); $('hanaawase').classList.toggle('quatre', n === 4);
+    $('ha-stats').innerHTML = `<span class="chip">Manche ${Math.min(HA.nb, HA.manche + (S.over && S.res.ecrit ? 0 : 1))}/${HA.nb}</span>${S.x > 1 ? `<span class="chip" title="Une lumière était sur la table à la donne">tout ×${S.x}</span>` : ''}`;
+    $('ha-opps').innerHTML = Array.from({ length: n - 1 }, (_, k) => haCote(k + 1)).join('');
+    const A = Array.from({ length: n - 1 }, (_, k) => [k + 1, haPres(k + 1)]).filter(x => x[1].length); $('ha-warn').textContent = A.map(([p, L]) => `${A.length > 1 ? '' : '⚠️ '}${haName(p)}${A.length > 1 ? ' : ' + (L[0][0].nb ? 'un ruban' : haNom(L[0][1][0], true)) : ' attend : ' + haPresTxt(L.slice(0, 1))}`).join(' · ').replace(/^/, A.length > 1 ? '⚠️ ' : '');
+    const pr = haPres(0); $('ha-me').innerHTML = haCote(0) + `<div class="hapres">${pr.length ? `👉 Plus qu'une carte pour : ${haPresTxt(pr)}` : ''}</div>`;
+    const y = S.y || HA.peek; $('ha-deck').innerHTML = `<div class="hapile">${S.deck.length ? haCarte(null) : ''}<span>${S.deck.length}</span></div><div class="hay${y ? ' on' : ''}">${y ? haCarte(y) : ''}</div>`;
+    // la table, par mois ; les cartes que l'on peut prendre sont entourées de blanc, la carte qui vient d'être posée, de jaune
+    const vise = y ? haM(y) : sel ? haM(sel) : 0, M = {}; S.table.forEach(id => { (M[haM(id)] = M[haM(id)] || []).push(id); });
+    const K = Object.keys(M).map(Number).sort((a, b) => a - b), el = $('ha-table');
+    el.innerHTML = K.map(m => `<div class="ham${m === vise ? ' cible' : ''}${M[m].length === 3 ? ' trois' : ''}">${M[m].map(id => haCarte(id, id === HA.pose ? 'pose' : '')).join('')}</div>`).join('');
+    const Wt = el.clientWidth || 280, Ht = el.clientHeight || 160; let tw = 20;
+    for (let w = 60; w >= 20; w--) { let x = 0, l = 1; for (const m of K) { const g = w * (1 + 0.58 * (M[m].length - 1)) + 7; if (x + g > Wt + 7 && x) { l++; x = 0; } x += g; } if (l * (w * 1.6 + 6) <= Ht) { tw = w; break; } }
+    el.style.setProperty('--tw', tw + 'px');
+    const et = S.phase === 'play' ? 1 : 2, tu = S.turn === 0;
+    $('ha-phase').innerHTML = S.over ? '' : `<b>${tu ? 'Ton tour' : haName(S.turn)}</b> ` + [tu ? 'ta carte' : 'sa carte', 'la pioche'].map((t, i) => `<span class="${i + 1 === et ? 'on' : i + 1 < et ? 'fait' : ''}">${'①②'[i]} ${t}</span>`).join('›');
+    haBoutons(sel); $('ha-hint').disabled = !moi || S.phase === 'pioche';
+    $('ha-hand').innerHTML = S.hands[0].map(id => haCarte(id, (id === sel ? 'sel ' : '') + (haDuMois(S, haM(id)).length ? 'peut' : ''))).join('');
+}
+function haBoutons(sel) {
+    const S = HA.S, A = [], b = (q, t, cl = 'go') => A.push(`<button class="act ${cl}" data-ha="${q}">${t}</button>`);
+    const choix = T => { if (kkBtnNom(T[0]) === kkBtnNom(T[1])) b('prend:' + T[0], `Prendre ${kkBtnNom(T[0])}`); else T.forEach(t => b('prend:' + t, `Prendre ${kkBtnNom(t)}`)); };
+    if (S.over) { if (!HA.busy) b('fin', '🎴 Les comptes'); }
+    else if (haPeut()) {
+        if (S.phase === 'choix') choix(haDuMois(S, haM(S.y)));
+        else if (sel) { const T = haDuMois(S, haM(sel)); if (T.length === 2) choix(T); else b('joue', T.length === 3 ? 'Prendre les 3' : T.length ? `Prendre ${kkBtnNom(T[0])}` : 'Poser sur la table'); }
+    }
+    $('ha-acts').innerHTML = A.join('');
+}
+// --- Les messages : une ligne par tour ---
+const haPris = L => (L.length === 3 ? 'les trois autres' : haNom(L[0], true));
+function haRaconte(p, q, r, neuf) {
+    const tu = p === 0, N = tu ? 'Tu' : haName(p); let t;
+    if (q === 'joue') t = r.prend.length ? `${N} ${tu ? 'joues' : 'joue'} ${haNom(r.id)} sur ${haPris(r.prend)}.` : `${N} ${tu ? 'poses' : 'pose'} ${haNom(r.id)}.`;
+    else if (r.suite) t = `${tu ? 'Tu prends' : 'Il prend'} ${haPris(r.prend)}.`;
+    else t = `La pioche : ${haNom(r.y)}, ${r.choix ? `et deux cartes ${kkDe(haM(r.y))} sur la table.` : r.prend.length ? `qui prend ${haPris(r.prend)}.` : 'qui reste sur la table.'}`;
+    if (neuf.length) { const s = neuf.map(y => `${y.nom} (${y.pts})`).join(' et '); t += ` <b>${s} !</b>`; if (!haFast()) flashBox(neuf.map(y => `<b>${y.nom} : ${y.pts} points !</b><br><small>${tu ? 'Tu as' : haName(p) + ' a'} ${y.fr}</small>`).join('<br>'), 2000); }
+    if (q === 'joue' || HA.lp !== p || !HA.log.length) HA.log.push(t); else HA.log[HA.log.length - 1] += ' ' + t;
+    if (HA.log.length > 4) HA.log.shift(); HA.lp = p;
+}
+function haInvite() {
+    const S = HA.S, q = !haPeut() ? '' : S.phase === 'choix' ? '<b>Laquelle prends-tu ?</b>' : '<b>À toi :</b> choisis une carte.', D = HA.log.slice(-3), m = $('ha-msg'), tient = () => m.scrollHeight <= m.clientHeight + 1;
+    for (let k = 3; k >= 1; k--) { haMsg(D.slice(-k).concat(q || []).join('<br>')); if (tient()) return; }
+    m.classList.add('petit'); if (q && !tient()) haMsg(q);
+}
+// --- Le déroulement ---
+const haVu = g => g === HA.gen && HA.active && !HALTED;
+// un coup, avec les combinaisons nouvelles
+function haCoup(p, q, fn) {
+    const S = HA.S, av = new Set(haYaku(S.caps[p], S.O).map(y => y.k)), r = fn(); if (TEST && TEST.check) TEST.check(HA, r); if (!r.ok) { HA.errs.push([q, r.why]); return r; }
+    haRaconte(p, q, r, haYaku(S.caps[p], S.O).filter(y => !av.has(y.k))); HA.pose = r.choix || (r.prend && r.prend.length) ? null : r.id || r.y; return r;
+}
+async function haKick() {
+    if (!HA.active || !HA.S) return;
+    const S = HA.S, g = HA.gen, p = S.turn, H = haIsHuman(p);
+    if (S.over) { haManche(); HA.busy = true; haSave(); haRender(); haInvite(); await haWait(1300); if (!haVu(g)) return; HA.busy = false; haRender(); haShowResult(); return; }
+    HA.busy = !H || S.phase === 'pioche'; HA.peek = null; haRender(); haInvite(); haSave();
+    if (S.phase === 'pioche') {
+        await haWait(haSpeed()); if (!haVu(g)) return;
+        if (!haFast()) { HA.peek = S.deck[S.deck.length - 1]; haRender(); await haWait(haSpeed()); if (!haVu(g)) return; }
+        HA.peek = null; const r = haCoup(p, 'pioche', () => haPioche(S, p)); HA.sel = null;
+        if (r.ok && !r.choix) { HA.busy = true; const t = S.turn; if (!H) S.turn = p; haRender(); haInvite(); S.turn = t; await haWait(haSpeed() * (H ? 0.6 : 1.2)); if (!haVu(g)) return; }
+        haKick(); return;
+    }
+    if (H) return;
+    await haWait(haSpeed()); if (!haVu(g)) return; const a = haAi(p);
+    if (S.phase === 'play') { if (!haCoup(p, 'joue', () => haJoue(S, p, a[0], a[1])).ok) return; } else if (!haCoup(p, 'choix', () => haChoisit(S, p, a)).ok) return;
+    haKick();
+}
+function haFait(q) {
+    const S = HA.S; if (!haPeut()) return; const [k, x] = q.split(':'); let r;
+    if (S.phase === 'choix') { if (k !== 'prend') return; r = haCoup(0, 'choix', () => haChoisit(S, 0, x)); } else { if (!HA.sel) return; const id = HA.sel; r = haCoup(0, 'joue', () => haJoue(S, 0, id, k === 'prend' ? x : undefined)); }
+    if (!r.ok) { haMsg(r.why, true); return; } HA.sel = null; haKick();
+}
+function haHint() {
+    const S = HA.S; if (!haPeut()) return; const a = haAi(0); let t;
+    if (S.phase === 'choix') t = `Prends <b>${haNom(a, true)}</b>.`;
+    else { HA.sel = a[0]; const T = haDuMois(S, haM(a[0])); t = `Joue <b>${haNom(a[0])}</b>${a[1] ? ` et prends ${haNom(a[1], true)}` : T.length ? ` : elle prend ${haPris(T)}` : ' : la poser aide le moins les autres'}.`; }
+    haRender(); haMsg('💡 ' + t);
+}
+// --- Les comptes ---
+async function haShowResult() {
+    const S = HA.S, R = S.res; if (!R) return;
+    if (haBots()) { hook('onHanaManche', R, HA); setTimeout(() => { if (!(TEST.stop && TEST.stop())) { if (HA.fin) haNouvellePartie(); else haNouvelleManche(); } }, 0); return; }
+    const n = S.n, N = p => (p ? haName(p) : 'Toi'), m = Math.max(...R.total), W = R.total.map((x, p) => (x === m ? p : -1)).filter(p => p >= 0), moi = !R.nul && W.includes(0), P = [...Array(n).keys()];
+    const h = R.nul ? 'Manche nulle : personne ne marque' : W.length > 1 ? 'Égalité en tête de la manche' : moi ? 'Tu gagnes la manche !' : `${haName(W[0])} gagne la manche`;
+    const Y = P.flatMap(p => R.yaku[p].map(k => [p, HA_Y[k]])), li = Y.map(([p, y]) => `<tr><td><b>${N(p)}</b> : ${y.nom} <small>${y.fr}</small><br>${haMini(haCartesDe(y.k, S.caps[p]))}</td><td>${y.pts}</td></tr>`).join('') + P.filter(p => R.main[p]).map(p => `<tr><td><b>${N(p)}</b> : main sans valeur, à la donne</td><td>${R.main[p]}</td></tr>`).join('');
+    const row = (t, f, cl = '') => `<tr class="${cl}"><td>${t}</td>${P.map(p => `<td>${f(p)}</td>`).join('')}</tr>`, tout = R.v.reduce((s, x) => s + x, 0);
+    const note = R.nul ? `<p>${P.filter(p => R.cartes[p] <= 20).map(N).join(' et ')} : 20 points de cartes ou moins, la manche ne compte pas (« fuke »).</p>` : R.coule >= 0 ? `<p>🌧️ ${N(R.coule)} : les 4 cartes de saule. La pluie emporte toutes les combinaisons.</p>` : '';
+    const T = `<table class="sheet"><tr><th></th>${P.map(p => `<th>${N(p)}</th>`).join('')}</tr>${row('Cartes prises', p => R.cartes[p])}${row(`Moins ${R.part}`, p => haSg(R.cartes[p] - R.part))}${tout ? row('Combinaisons', p => haSg(n * R.v[p] - tout)) : ''}${R.x > 1 ? row('Lumière à la donne', () => '×' + R.x) : ''}${row('<b>La manche</b>', p => `<b>${haSg(R.total[p])}</b>`)}${row('<b>Total</b>', p => `<b>${haSg(HA.pts[p])}</b>`, 'tot')}</table>`;
+    const fin = HA.fin ? `<div class="winner">${HA.winner < 0 ? 'Égalité en tête.' : HA.winner === 0 ? 'Tu gagnes la partie !' : `${haName(HA.winner)} gagne la partie.`}</div>` : '';
+    const v = await modal(`<div class="endgame"><div class="trophy">${R.nul ? '🤝' : moi ? '🌸' : '🎴'}</div><h3>${h}</h3>${note}${li ? `<table class="sheet hares">${li}</table>` : S.O.yaku && !note ? '<p>Aucune combinaison.</p>' : ''}${tout ? `<p><small>Chaque combinaison est payée par ${n === 2 ? 'l\'autre joueur' : 'chacun des autres'}.</small></p>` : ''}${fin}${T}${HA.fin ? '' : `<div class="next">${HA.oya ? haName(HA.oya) + ' donne et commence' : 'Tu donnes et tu commences'}.</div>`}</div>`,
+        [{ label: HA.fin ? 'Nouvelle partie' : 'Manche suivante', value: 'next' }, { label: '👀 Voir la table', value: 'voir', sec: true }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2);
+    if (v === 'next') { if (HA.fin) haNouvellePartie(); else haNouvelleManche(); } else if (v === 'home') { if (HA.fin) saveJSON('hanaawase_game', null); else haSave(); location.reload(); }
+}
+function haNouvelleManche(seed) {
+    HA.gen++; if (seed === undefined && TEST && TEST.seed !== undefined) seed = TEST.seed * 1000 + (++HA.deals);
+    haNouvelle(seed); const S = HA.S; HA.pose = null; HA.lp = -1; const L = S.main.map((x, p) => (x ? `${p ? haName(p) + ' montre' : 'Tu montres'} une main sans valeur : +${x} de chacun.` : '')).filter(Boolean);
+    HA.log = [`${HA.oya ? haName(HA.oya) + ' donne et commence' : 'Tu donnes et tu commences'}.${S.redonne ? ' (On a redonné : les quatre cartes d\'un mois étaient sur la table.)' : ''}${S.x > 1 ? ` Une lumière sur la table : tout compte ×${S.x}.` : ''}${L.length ? ' ' + L.join(' ') : ''}`]; haKick();
+}
+function haNouvellePartie() {
+    HA.gen++; const n = HA.n;
+    tirageAuSort({ jeu: 'hanaawase', n, nom: haName, suivant: p => (p + 1) % n, premier: d => d, regle: 'petite', paquet: () => KK_CARDS.slice(), force: c => c.m * 100 - HA_V[c.t], carte: c => ({ r: String(c.m), s: '', nom: `${kkNom(c)}, ${KK_MOISNOM[c.m]}` }), carteHTML: c => kkSVG(c),
+        intro: 'Chacun tire une carte : le mois le plus tôt donne et commence.', quoi: 'le mois le plus tôt', defaut: () => (TEST && TEST.haOya !== undefined ? TEST.haOya : Math.floor(Math.random() * n)) },
+        d => { Object.assign(HA, { oya: d, pts: Array(n).fill(0), history: [], manche: 0, fin: false, winner: -1 }); haNouvelleManche(); });
+}
+async function haMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Parties gagnées, tes combinaisons</small></button><button data-v="newp">🎴 Nouvelle partie<small>Les points repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button><button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0; menuChoice = null;
+    if (v === 'stats') { const s = haStats(), L = HA_YAKU.filter(y => s.yaku[y.k]).map(y => `<tr><td>${y.nom} <small>${y.fr}</small></td><td>${s.yaku[y.k]}</td></tr>`).join(''); modal(`<h3>Statistiques du Hana-Awase</h3><table class="sheet"><tr><td>Parties finies</td><td>${s.parties}</td></tr><tr><td>Gagnées</td><td>${s.gagnees}</td></tr><tr><td>Ta meilleure manche</td><td>${haSg(s.meilleure)}</td></tr></table>${L ? `<h4>Tes combinaisons</h4><table class="sheet hares">${L}</table>` : ''}`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une partie : les points repartent à 0 ?')) haNouvellePartie(); } else if (v === 'home') { haSave(); location.reload(); } else if (v === 'quit') quitGame(true);
+}
+const haRegles = o => ({ yaku: o.yaku !== 'non', saule: ['annule', 'non'].includes(o.saule) ? o.saule : '20', fuke: o.fuke === 'oui', main: o.main === 'oui', ba: o.ba === 'oui' });
+function haStart(o) {
+    HA.active = true; HA.errs = []; HA.busy = true; $('hanaawase').hidden = false; const sv = o.resume ? loadJSON('hanaawase_game', null) : null;
+    if (sv && sv.S) { Object.assign(HA, sv, { sel: null, peek: null, pose: null }); HA.gen++; if (HA.S.over) { HA.busy = false; haRender(); haInvite(); haShowResult(); return; } HA.log = ['Partie reprise.']; HA.lp = -1; haKick(); return; }
+    Object.assign(HA, { n: [2, 4].includes(+o.n) ? +o.n : 3, nb: [3, 6].includes(+o.nb) ? +o.nb : 12, niv: +o.niv === 1 ? 1 : 2, O: haRegles(o) }); haNouvellePartie();
+}
+function haRulesHTML() {
+    const O = HA.O, n = HA.n, [h, t] = HA_DONNE[n], ch = n === 2 ? 'l\'autre joueur' : 'chacun des autres';
+    const Y = HA_YAKU.filter(y => y.k !== 'ame' || O.saule !== 'non').map(y => `<tr><td><b>${y.nom}</b> : ${y.fr}<br>${haMini(y.c)}</td><td>${y.k === 'ame' && O.saule === 'annule' ? 'annule' : y.pts}</td></tr>`).join('');
+    return `<h3>Règles : Hana-Awase</h3>${originHTML('hanaawase')}
+    <h4>But</h4><p>Prendre les cartes qui valent le plus${O.yaku ? ', et former des combinaisons que les autres te paient' : ''}. ${HA.nb} manches ; à la fin, le plus grand total gagne.</p>
+    <h4>Les cartes</h4><table class="sheet hares"><tr><td>★ Lumière (5) ${haMini(['1a', '3a', '8a', '11a', '12a'])}</td><td>20</td></tr><tr><td>● Animal ou objet (9) ${haMini(['2a', '4a', '5a', '6a', '7a', '8b', '9a', '10a', '11b'])}</td><td>10</td></tr><tr><td>▮ Ruban (10) ${haMini(HA_RUBANS.concat('11c'))}</td><td>5</td></tr><tr><td>✿ Simple (24)</td><td>1</td></tr></table>
+    <h4>Un tour</h4><ol style="padding-left:20px;margin:4px 0"><li>Chacun a ${h} cartes, et ${t} sont sur la table. Tu joues une carte : elle prend une carte <b>du même mois</b>. S'il y en a deux, tu choisis. S'il y en a trois, tu prends tout. Sinon, ta carte reste sur la table.</li><li>La carte du dessus de la <b>pioche</b> se retourne, et prend de la même façon.</li></ol>
+    <ul><li class="rappel">On joue <b>toujours jusqu'au bout</b> : ici, pas de « koi-koi » ni de « stop ». Toutes les cartes finissent prises.</li><li>À la donne, les quatre cartes d'un mois sur la table : on redonne.</li></ul>
+    <h4>Les comptes</h4><ul><li>Toutes les cartes font 264 points. Ta part est de <b>${haPart(n)}</b> : tu marques ce que tu as en plus, ou tu perds ce qui te manque.</li><li>Exemple : ${haPart(n) + 12} points de cartes = <b>+12</b>.</li>${O.yaku ? `<li>Chaque combinaison te rapporte ses points, <b>payés par ${ch}</b>.${n > 2 ? ` Une combinaison à 40 te donne donc +${40 * (n - 1)}, et coûte 40 à chaque autre.` : ''}</li>` : ''}${O.ba ? '<li><b>La table qui double</b> : si la grue, le rideau ou la lune est sur la table à la donne, tout compte double. L\'homme à l\'ombrelle ou le phénix : tout compte triple.</li>' : ''}${O.fuke ? '<li><b>Fuke</b> : si un joueur finit avec 20 points de cartes ou moins, la manche est nulle.</li>' : ''}${O.main && n === 3 ? '<li><b>La main sans valeur</b> : 6 cartes simples sur 7 à la donne rapportent 20 points de chacun, et 7 sur 7, 30 points. La main est montrée.</li>' : ''}<li>Le meilleur de la manche donne la suivante, et commence.</li></ul>
+    ${O.yaku ? `<h4>Les combinaisons</h4><table class="sheet hares">${Y}</table><ul><li>Elles s'ajoutent, sauf celles qui en contiennent une plus petite. Gokō remplace Shikō ; tous les deux remplacent Omote-sugawara et Matsu-kiri-bōzu ; Nanatan remplace Rokutan ; Nomi remplace Hanami-zake et Tsukimi-zake.</li>${O.saule === 'annule' ? '<li><b>La pluie</b> : si un joueur a les quatre cartes de saule, plus aucune combinaison ne compte, pour personne.</li>' : ''}<li>Selon les régions du Japon, la liste et les points changent un peu : ce sont les plus courants.</li></ul>` : '<p>Ici, on joue sans combinaison : c\'est le « bakappana », la forme la plus ancienne et la plus simple.</p>'}
+    <h4>Sur cet écran</h4><ul><li>Touche une carte de ta main, puis le bouton : seul le bouton joue. Un point vert : cette carte peut prendre.</li>${O.yaku ? '<li>⚠️ te prévient quand un adversaire est à une carte d\'une combinaison. 👉 fait de même pour toi.</li>' : ''}<li>« cartes » : les points des cartes déjà prises.</li></ul>
+    <h4>Conseils</h4><ul><li>Prends d'abord les lumières : 20 points chacune, et elles servent partout.</li><li>La coupe de saké ${haMini(['9a'])} fait une combinaison avec le rideau, et une autre avec la lune.</li><li>Une seule carte prise suffit à casser la combinaison d'un autre.</li></ul>`;
+}
+// --- Les touches ---
+$('ha-hand').addEventListener('click', e => {
+    const c = e.target.closest('.hac'); if (!c || !haPeut() || HA.S.phase !== 'play') return; const id = c.dataset.id; HA.sel = HA.sel === id ? null : id; haRender(); if (!HA.sel) { haInvite(); return; }
+    const T = haDuMois(HA.S, haM(id)), v = haV(id); haMsg(`<b>${ucf(haNom(id))}</b> (${v} point${v > 1 ? 's' : ''}). ` + (!T.length ? `Rien ${kkDe(haM(id))} sur la table : la carte y restera.` : T.length === 1 ? `La carte prend ${haNom(T[0], true)}.` : T.length === 2 ? 'Deux cartes de ce mois : choisis.' : 'La carte prend les trois autres.'));
+});
+$('ha-acts').addEventListener('click', e => { const b = e.target.closest('[data-ha]'); if (!b) return; if (b.dataset.ha === 'fin') haShowResult(); else haFait(b.dataset.ha); });
+$('ha-hint').addEventListener('click', haHint); $('ha-rules').addEventListener('click', () => showHelp(haRulesHTML())); $('ha-menu').addEventListener('click', haMenu);
+window.addEventListener('resize', () => { if (HA.active) haRender(); });
+document.addEventListener('visibilitychange', () => { if (HA.active) haSave(); });
+window.hanaawase = { HA };
+// Hana-Awase : sa carte d'identité (nom, famille, origine…), ses réglages, et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'hanaawase',
+    pays: 'Japon',
+    nom: 'Hana-Awase',
+    nomOrigine: '花合わせ',
+    famille: 'peche',
+    sous: 'à 2, 3 ou 4, cartes des fleurs',
+    desc: 'Le jeu à trois des cartes à fleurs, plus calme que le Koi-Koi : on joue toujours jusqu\'à la dernière carte, chacun compte ce qu\'il a pris, et les belles combinaisons se font payer par les autres.',
+    origine: `<i>Hana-awase</i> veut dire « assortir les fleurs ». Au début du XIX<sup>e</sup> siècle, c'était déjà le nom des cartes à fleurs elles-mêmes, plusieurs fois interdites parce qu'on y jouait de l'argent. Sa forme la plus simple, sans combinaison, s'appelle <i>bakappana</i>, « les fleurs bêtes ». Le Koi-Koi est son cousin à deux, et le Go-Stop son cousin coréen.`,
+    actif: () => HA.active,
+    enregistrer: () => haSave(),
+    partie: () => { const s = loadJSON('hanaawase_game', null); return s && s.S && !s.fin ? s : null; },
+    reprise: s => `Reprendre le Hana-Awase · manche ${Math.min(s.nb, s.manche + (s.S.over ? 0 : 1))}/${s.nb} · toi ${haSg(s.pts[0])}`,
+    enregistree: s => `Hana-Awase enregistré : manche ${Math.min(s.nb, s.manche + (s.S.over ? 0 : 1))} sur ${s.nb}, toi <b>${haSg(s.pts[0])}</b>.`,
+    reprendre: () => haStart({ resume: true }),
+    ordis: o => o.haN - 1,
+    reglages: [{
+        lignes: [
+            { titre: 'Hana-Awase : joueurs', cle: 'haN', choix: [[2, 'À 2'], [3, 'À 3'], [4, 'À 4']], defaut: 3 },
+            { titre: 'La partie', cle: 'haNb', choix: [[3, '3 manches'], [6, '6 manches'], [12, '12 manches']], defaut: 12 },
+            TON_NOM,
+            { titre: 'Les ordinateurs', cle: 'haNiv', choix: [[1, 'Débutants'], [2, 'Réfléchissent']], defaut: 2 },
+            { titre: 'Les combinaisons', cle: 'haYaku', choix: [['oui', 'Avec'], ['non', 'Sans<br><small style="font-weight:500">« bakappana »</small>']], defaut: 'oui' },
+            { titre: 'Les 4 cartes de saule (la pluie)', cle: 'haSaule', choix: [['20', '20 points'], ['annule', 'Annulent les combinaisons'], ['non', 'Rien']], defaut: '20' },
+            { titre: 'Un joueur à 20 points ou moins', cle: 'haFuke', choix: [['non', 'La manche compte'], ['oui', 'Manche nulle']], defaut: 'non' },
+            { titre: 'Une lumière sur la table à la donne', cle: 'haBa', choix: [['non', 'Rien'], ['oui', 'Tout ×2 ou ×3']], defaut: 'non' },
+            { titre: 'Main sans valeur à la donne (à 3)', cle: 'haMain', choix: [['non', 'Rien'], ['oui', '+20 ou +30']], defaut: 'non' },
+            VITESSE,
+        ],
+        texte: o => `Toi contre ${o.haN === 2 ? 'l\'ordinateur' : o.haN === 4 ? 'trois ordinateurs' : 'deux ordinateurs'}. La forme habituelle se joue à trois.` + (() => { const s = haStats(); return s.parties ? `<br><small>Parties : ${s.gagnees} gagnée${s.gagnees > 1 ? 's' : ''} sur ${s.parties} · meilleure manche : ${haSg(s.meilleure)}.</small>` : ''; })(),
+    }],
+    lancer: o => haStart({ n: o.haN, nb: o.haNb, niv: o.haNiv, yaku: o.haYaku, saule: o.haSaule, fuke: o.haFuke, ba: o.haBa, main: o.haMain }),
+    regles: o => avecTemp(HA, { n: o.haN, nb: o.haNb, O: haRegles({ yaku: o.haYaku, saule: o.haSaule, fuke: o.haFuke, ba: o.haBa, main: o.haMain }) }, haRulesHTML),
+    test: T => haStart(T),
 });
 // =====================================================================
 // RONDA (Maroc) : jeu de pêche à 40 cartes espagnoles, à deux — l'état, la donne, les prises, ronda et tringa, caída, missa, le compte
