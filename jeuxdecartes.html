@@ -3548,6 +3548,40 @@
     .cvchoix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; } .cvchoix button { border: 0; border-radius: 12px; padding: 6px 2px; background: #f1ecdc; font-weight: 700; font-size: 13.500px; cursor: pointer; } .cvchoix button.sel { box-shadow: 0 0 0 4px #ffb300; } .cvchoix svg { width: 62px; height: 62px; display: block; margin: 0 auto; }
     .cvmini { width: min(100%, 230px); margin: 4px auto 0; } .cvmini svg { width: 100%; display: block; border-radius: 8px; }
     #overlay2 .tirc.img .cvtir { width: 38px; height: 38px; } #overlay2 .tirc.img .cvtir svg { width: 100%; height: 100%; }
+    /* ===================== LE GUÉPARD ET LE PARESSEUX ===================== */
+    #guepard { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 1000px; margin: 0 auto; } #guepard[hidden] { display: none; }
+    #cu-joueurs { display: flex; gap: 3px; padding: 4px 4px 3px; justify-content: center; flex-shrink: 0; }
+    .cuj { flex: 1 1 0; max-width: 150px; min-width: 0; height: 52px; box-sizing: border-box; padding: 2px; border-radius: 9px; background: rgba(0,0,0,.3); border: 2px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: space-between; line-height: 1.1; font-size: 11px; white-space: nowrap; overflow: hidden; } .cuj.turn { background: #ffd54f; color: #222; } .cuj.un { border-color: #ff9800; }
+    .cuj > span { display: flex; align-items: center; justify-content: center; gap: 3px; max-width: 100%; } .cuj .cuv { width: 19px; height: 19px; flex-shrink: 0; } .cuj .nom { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-weight: 600; } .cuj b { font-size: 12.5px; }
+    .cuv { display: inline-block; } .cuv svg, .cumg svg { width: 100%; height: 100%; display: block; } .cumg { display: inline-block; width: 1em; height: 1em; vertical-align: -.12em; }
+    #cu-board { position: relative; flex: 1 1 0; min-height: 0; margin: 0 4px; border-radius: 10px; background: #e6c67c; box-shadow: inset 0 0 0 2px #1b6b2c; overflow: hidden; }
+    .cuc { position: absolute; box-sizing: border-box; border-radius: 7px; border: 1.5px solid rgba(70,40,0,.45); color: #2c1c00; cursor: pointer; } .cuc .no { position: absolute; left: 3px; top: 1px; font-size: 9.5px; font-weight: 700; opacity: .75; line-height: 1; }
+    .cuc .ic { position: absolute; left: 2px; bottom: 1px; } .cuc .ic svg { width: 100%; height: 100%; display: block; }
+    .cuc.rang .ic { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; font-weight: 800; border: 2px solid currentColor; box-sizing: border-box; white-space: nowrap; }
+    .cuc.r1 { background: #ffe27a; } .cuc.r1 .ic { color: #a86a00; } .cuc.r2 { background: #cfe0ee; } .cuc.r2 .ic { color: #35617f; } .cuc.r3 { background: #f3c3a0; } .cuc.r3 .ic { color: #9a4516; } .cuc.r4 { background: #dcc8ee; } .cuc.r4 .ic { color: #6a3b96; }
+    .cuc.guepard { background: #ffd08a; } .cuc.paresseux { background: #a9d48f; } .cuc.hamac { background: #9fdde0; } .cuc.manguier { background: #ffb59b; } .cuc.depart, .cuc.arrivee { background: #fff8e6; }
+    .cuc .px { position: absolute; right: 2px; top: 1px; font-size: 10px; font-weight: 800; line-height: 1.15; color: #fff; background: #d35400; border-radius: 6px; padding: 0 3px; } .cuc .px.g { background: #1b7a34; }
+    #cu-board.haut .px { top: 13px; } #cu-board.large .px { top: auto; bottom: 1px; right: auto; left: 1px; z-index: 1; padding: 0 2px; }
+    .cuc.ok { border-color: #fff; box-shadow: 0 0 0 1.5px #fff; } .cuc.non { filter: brightness(.8) saturate(.7); } .cuc.sel { border-color: #ff3d00; box-shadow: 0 0 0 3px #ff3d00; z-index: 2; }
+    .cufl { position: absolute; width: 0; height: 0; z-index: 1; pointer-events: none; border: 4px solid transparent; }
+    .cuhaie { position: absolute; height: 5px; border-radius: 3px; background: #1b6b2c; box-shadow: 0 0 0 1px #0d3d17; z-index: 1; pointer-events: none; }
+    .cup { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; border-radius: 50%; transition: transform .14s linear; box-shadow: 0 1px 4px rgba(0,0,0,.6); } .cup svg { width: 100%; height: 100%; display: block; } .cup.moi { box-shadow: 0 0 0 2.5px #ff3d00, 0 1px 5px rgba(0,0,0,.7); } .cup.act { z-index: 5; }
+    #cu-bas { flex-shrink: 0; width: 100%; max-width: 640px; margin: 0 auto; padding: 0 6px calc(6px + env(safe-area-inset-bottom)); box-sizing: border-box; }
+    #cu-moi { height: 24px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13.5px; font-weight: 700; white-space: nowrap; } #cu-moi .cuv { width: 20px; height: 20px; }
+    #cu-msg { height: 50px; font-size: 13px; line-height: 1.25; text-align: center; overflow-y: auto; display: flex; align-items: center; justify-content: center; } #cu-msg > div { max-height: 100%; } #cu-msg.err { color: #ffe082; }
+    #cu-acts { height: 48px; display: flex; justify-content: center; align-items: center; gap: 5px; } #cu-acts .act { min-height: 44px; padding: 3px 9px; font-size: 14px; line-height: 1.15; min-width: 0; } #cu-acts .act small { display: block; font-size: 11px; font-weight: 400; opacity: .9; }
+    .cuchoix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; } .cuchoix button { border: 0; border-radius: 12px; padding: 7px 2px; background: #f1ecdc; font-weight: 700; font-size: 13px; cursor: pointer; } .cuchoix button.sel { box-shadow: 0 0 0 4px #ffb300; } .cuchoix .cuv { width: 58px; height: 58px; display: block; margin: 0 auto 3px; }
+    .culeg { display: flex; align-items: center; gap: 9px; margin: 6px 0; } .culeg > i { width: 34px; height: 34px; flex-shrink: 0; border-radius: 7px; position: relative; font-style: normal; } .culeg > i .ic { left: 3px !important; bottom: 3px !important; }
+    .cutar { display: flex; flex-wrap: wrap; gap: 4px; } .cutar span { background: #f1ecdc; color: #222; border-radius: 7px; padding: 2px 6px; font-size: 13px; }
+    @media (min-width: 560px) and (max-height: 500px) {
+        #guepard { display: grid; grid-template-columns: 1fr 218px; grid-template-rows: auto auto 1fr; max-width: none; } #guepard[hidden] { display: none; } #guepard header { grid-column: 1 / 3; }
+        #cu-board { grid-column: 1; grid-row: 2 / 4; margin: 3px; } #cu-joueurs { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px 4px 0 0; } .cuj { height: 56px; font-size: 10.5px; } #cu-bas { grid-column: 2; grid-row: 3; padding: 0 4px 4px 0; display: flex; flex-direction: column; min-height: 0; }
+        #cu-moi { flex-shrink: 0; gap: 7px; } #cu-msg { flex: 1; height: auto; min-height: 0; font-size: 12.5px; } #cu-acts { height: auto; flex-wrap: wrap; flex-shrink: 0; } #cu-acts .act { min-height: 38px; padding: 2px 8px; font-size: 13px; }
+    }
+    @media (max-width: 699px), (max-height: 599px) { .cuc.depart .no, .cuc.arrivee .no { display: none; } }
+    @media (max-width: 420px) { #cu-joueurs.serre .cumg { display: none; } }
+    @media (max-width: 345px) { #cu-acts .act { font-size: 12.5px; padding: 3px 6px; } #cu-msg { font-size: 12px; } .cuj { font-size: 10px; } #cu-joueurs.serre b { font-size: 11px; } #cu-joueurs.serre .cuj > span { gap: 1px; } #cu-joueurs.serre .cuv { width: 16px; height: 16px; } }
+    @media (min-width: 700px) and (min-height: 600px) { .cuc .no { font-size: 13px; } .cuc .px { font-size: 13px; } #cu-msg { font-size: 15px; height: 62px; } .cuj { font-size: 13px; height: 62px; } #cu-board.haut .px { top: 17px; } }
     /* ===================== LE YAMS ===================== */
     #yams { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; } #yams[hidden] { display: none; }
     #ym-joueurs { display: flex; gap: 4px; padding: 4px 6px; justify-content: center; flex-shrink: 0; }
@@ -4966,6 +5000,19 @@
     <div id="cv-info"><div id="cv-de"></div><div id="cv-msg"></div></div>
     <div id="cv-acts"></div>
 </div>
+<div id="guepard" hidden>
+    <header>
+        <button class="top-btn" id="cu-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Guépard et Paresseux</span>
+        <span style="flex:1"></span>
+        <span id="cu-ibz"></span>
+        <button class="top-btn" id="cu-hint" title="Indice">💡</button>
+        <button class="top-btn" id="cu-rules" title="Règles">?</button>
+    </header>
+    <div id="cu-joueurs"></div>
+    <div id="cu-board"></div>
+    <div id="cu-bas"><div id="cu-moi"></div><div id="cu-msg"></div><div id="cu-acts"></div></div>
+</div>
 <div id="yams" hidden>
     <header>
         <button class="top-btn" id="ym-menu" title="Menu : grille, statistiques, écran de départ">☰</button>
@@ -5170,7 +5217,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.72';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.73';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -48048,6 +48095,467 @@ declareJeu({
     lancer: o => cvStart({ nai: o.cvN, nb: o.cvNb, passe: o.cvPasse, marche: o.cvMarche, niv: o.cvNiv }),
     regles: o => avecTemp(CV, { n: o.cvN + 1, nb: o.cvNb, passe: o.cvPasse, marche: o.cvMarche }, cvRulesHTML),
     test: T => cvStart({ nai: T.n || 3, nb: T.nb, passe: T.passe, marche: T.marche, niv: T.niv, moi: T.moi }),
+});
+// =====================================================================
+// LE GUÉPARD ET LE PARESSEUX : une course sans dé. On paie en mangues pour avancer (1, 3, 6, 10… selon le nombre de cases), et on en regagne en reculant, en dormant, ou selon sa place.
+// D'après les règles de « Hare & Tortoise » de David Parlett (son site, parlettgames.uk) ; le nom, le parcours, les cartes et les dessins sont à nous.
+// Cases : 0 le départ, 1 à 64 le parcours, 65 l'arrivée.
+// =====================================================================
+const CU = { active: false, S: null, n: 4, O: { cartes: 'cartes', arrivee: 'place', vu: true, fin: 'tous', niv: 2 }, anim: [0, 1, 2, 3], result: null, sel: null, busy: false, gen: 0, errs: [], log: [] };
+const CU_FIN = 65, CU_CASES = (() => {
+    const T = Array(66).fill(null); T[0] = { t: 'depart' }; T[65] = { t: 'arrivee' };
+    const met = (t, L) => L.forEach(i => { T[i] = { t }; });
+    met('paresseux', [9, 14, 20, 26, 32, 39, 45, 52, 58]); met('hamac', [11, 24, 36, 49, 61]); met('guepard', [4, 8, 17, 22, 29, 35, 41, 47, 54, 59, 63]); met('manguier', [5, 12, 21, 27, 33, 40, 48, 55, 60, 64]);
+    const N = [3, 4, 2, 1, 3, 2, 4, 1, 2, 3, 4, 2, 3, 1, 2, 4, 3, 2, 1, 4, 3, 2, 3, 1, 2, 4, 3, 2, 1]; let k = 0;
+    for (let i = 1; i < 65; i++) if (!T[i]) T[i] = { t: 'rang', r: N[k++] };
+    return T;
+})();
+const cuCout = k => k * (k + 1) / 2;
+const cuName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const cuIsHuman = p => p === 0 && !(TEST && TEST.cuBots);
+const cuSpeed = () => ({ 'très lente': 1900, lente: 1200, normale: 750, rapide: 300 })[OPT.speed] || 750;
+const cuFast = () => TEST && !TEST.realtime;
+const cuWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, cuFast() ? 0 : t));
+// Les cartes des guépards : 15 cartes, 2 de chaque, et une seule du mélange
+const CU_CARTES = ['donne', 'place', 'plein', 'siestes', 'gratuit', 'moitie', 'montre', 'melange'];
+
+function cuNouvelle(rnd = Math.random) {
+    const n = CU.n, T = v => Array(n).fill(v), S = { n, pos: T(0), m: T(65), l: T(3), dort: T(0), saute: T(false), avant: T(null), home: [], turn: 0, first: 0, pile: [], tours: 1, coups: 0, frais: true, done: false, hist: [], graine: Math.floor(rnd() * 1e9) };
+    S.first = S.turn = Math.floor(rnd() * n);
+    S.pile = cuMelange([0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7], rnd);
+    return S;
+}
+function cuMelange(L, rnd) { L = L.slice(); for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; }
+function cuRang(S, p) { const h = S.home.indexOf(p); if (h >= 0) return h + 1; let r = 1; for (let q = 0; q < S.n; q++) if (q !== p && S.pos[q] > S.pos[p]) r++; return r; }      // sa place dans la course
+const cuPris = (S, c) => c > 0 && c < CU_FIN && S.pos.includes(c);
+const cuLimite = S => (CU.O.arrivee === 'vingt' ? 20 : 10 * (S.home.length + 1));         // les mangues qu'on peut encore avoir en arrivant
+const cuBonRang = (S, c, r) => CU_CASES[c].t === 'rang' && (CU_CASES[c].r === r || (CU_CASES[c].r === 1 && r > 4));      // les cases 1 servent aussi au 5e et au 6e
+function cuDerriere(S, p) { for (let c = S.pos[p] - 1; c > 0; c--) if (CU_CASES[c].t === 'paresseux' && !cuPris(S, c)) return c; return 0; }
+function cuPeut(S, p, c) {                                                                // avancer jusqu'à la case c : '' si c'est permis, sinon la raison
+    const k = c - S.pos[p], t = CU_CASES[c].t, reste = S.m[p] - cuCout(k);
+    if (k < 1) return 'derriere';
+    if (t === 'paresseux') return 'paresseux';
+    if (cuPris(S, c)) return 'prise';
+    if (t === 'hamac' && !S.l[p]) return 'hamac';
+    if (reste < 0) return 'cher';
+    if (c === CU_FIN) { if (S.l[p]) return 'siestes'; if (reste > cuLimite(S)) return 'trop'; }
+    return '';
+}
+function cuCoups(S, p) {
+    const L = [], a = S.pos[p];
+    for (let c = a + 1; c <= CU_FIN && cuCout(c - a) <= S.m[p]; c++) if (!cuPeut(S, p, c)) L.push({ t: 'av', to: c });
+    const d = cuDerriere(S, p); if (d) L.push({ t: 're', to: d });
+    if (CU_CASES[a].t === 'manguier') { L.push({ t: 'plus', to: a }); if (S.m[p] >= 10) L.push({ t: 'moins', to: a }); }
+    return L;
+}
+// --- Le début d'un tour : ce qui arrive tout seul. Rend la liste des événements ; passe : le tour est déjà fini ---
+function cuDebut(S, rnd) {
+    const p = S.turn, E = [], a = S.pos[p], t = CU_CASES[a].t;
+    if (!S.frais) return { E, passe: false };
+    S.frais = false;
+    if (S.saute[p]) { S.saute[p] = false; E.push({ e: 'saute', p }); cuSuivant(S); return { E, passe: true }; }
+    if (t === 'hamac' && S.dort[p] === 1) { const r = cuRang(S, p); S.dort[p] = 2; S.l[p]--; S.m[p] += 10 * r; E.push({ e: 'sieste', p, r, v: 10 * r }); cuSuivant(S); return { E, passe: true }; }
+    if (t === 'rang') { const r = cuRang(S, p), ok = cuBonRang(S, a, r); if (ok) S.m[p] += 10 * r; E.push({ e: 'rang', p, r, ok, v: ok ? 10 * r : 0 }); }
+    if (t === 'guepard' && CU.O.cartes === 'tournoi' && S.avant[p]) {
+        const D = []; for (let q = 0; q < S.n; q++) if (q !== p && S.pos[q] > a && !S.avant[p].includes(q)) D.push(q); S.avant[p] = null;
+        if (!D.length) { S.m[p] += 10; E.push({ e: 'tranquille', p, v: 10 }); }
+        else if (S.m[p] >= 10 * D.length) { S.m[p] -= 10 * D.length; E.push({ e: 'double', p, D, v: 10 * D.length }); }
+        else { const v = S.m[p], d = cuDerriere(S, p); S.m[p] = 0; if (d) { S.pos[p] = d; S.m[p] = 10 * (a - d); E.push({ e: 'ruine', p, D, v, to: d, g: 10 * (a - d) }); cuSuivant(S); return { E, passe: true }; } E.push({ e: 'ruine', p, D, v, to: 0 }); S.pos[p] = 0; S.m[p] = 65; }
+    }
+    cuBloque(S, E);
+    return { E, passe: false };
+}
+function cuBloque(S, E) { const p = S.turn; if (cuCoups(S, p).length) return; S.pos[p] = 0; S.m[p] = 65; S.dort[p] = 0; S.avant[p] = null; E.push({ e: 'bloque', p }); }      // aucun coup possible : retour au départ avec 65 mangues, et on repart aussitôt
+function cuSuivant(S) { let q = S.turn; do { q = (q + 1) % S.n; if (q === S.first) S.tours++; } while (S.home.includes(q)); S.turn = q; S.frais = true; }
+function cuJoue(S, p, c, rnd = Math.random) {
+    if (S.done || S.turn !== p || S.frais) return { ok: false };
+    const x = cuCoups(S, p).find(y => y.t === c.t && y.to === c.to); if (!x) return { ok: false };
+    const a = S.pos[p], k = Math.abs(x.to - a), r = { ok: true, p, t: x.t, from: a, to: x.to, k, E: [] }; let rejoue = false;
+    S.coups++;
+    if (x.t === 'av') { r.v = cuCout(k); S.m[p] -= r.v; S.pos[p] = x.to; S.dort[p] = 0; }
+    else if (x.t === 're') { r.v = 10 * k; S.m[p] += r.v; S.pos[p] = x.to; S.dort[p] = 0; }
+    else { r.v = 10; S.m[p] += x.t === 'plus' ? 10 : -10; }
+    const t = CU_CASES[x.to].t;
+    if (x.to === CU_FIN) { S.home.push(p); r.place = S.home.length; }
+    else if (x.t === 'av' && t === 'hamac') S.dort[p] = 1;
+    else if (x.t === 'av' && t === 'guepard') { if (CU.O.cartes === 'tournoi') S.avant[p] = S.pos.map((y, q) => (q !== p && y > x.to ? q : -1)).filter(q => q >= 0); else rejoue = cuCarte(S, p, r, rnd); }
+    if (S.home.length >= S.n - 1 || (S.home.length && CU.O.fin === 'un')) { S.done = true; S.ordre = S.home.concat(S.pos.map((_, q) => q).filter(q => !S.home.includes(q)).sort((q, z) => S.pos[z] - S.pos[q])); r.fin = true; return r; }
+    if (rejoue) { r.rejoue = true; cuBloque(S, r.E); } else cuSuivant(S);
+    return r;
+}
+function cuCarte(S, p, r, rnd) {                                                          // une surprise du guépard ; rend vrai si on rejoue
+    const c = S.pile.shift(), e = { e: 'carte', p, c: CU_CARTES[c] }, der = [], dev = []; S.pile.push(c); r.E.push(e);
+    for (let q = 0; q < S.n; q++) if (q !== p) (S.pos[q] < S.pos[p] ? der : dev).push(q);
+    if (e.c === 'donne') { const v = [10, 5, 1].find(x => x * der.length <= S.m[p]) || 0; e.D = der; e.v = der.length ? v : 0; der.forEach(q => { S.m[q] += v; S.m[p] -= v; }); }
+    else if (e.c === 'place') { e.d = der.length - dev.length; if (e.d > 0) S.saute[p] = true; else if (e.d < 0) return true; }
+    else if (e.c === 'plein') { e.v = 65 - S.m[p]; S.m[p] = 65; }
+    else if (e.c === 'siestes') { e.v = 10 * S.l[p]; if (S.l[p]) S.m[p] += e.v; else S.saute[p] = true; }
+    else if (e.c === 'gratuit') { e.v = r.v; S.m[p] += r.v; }
+    else if (e.c === 'moitie') { e.v = Math.floor(S.m[p] / 2); S.m[p] -= e.v; }
+    else if (e.c === 'montre') e.v = S.m[p];
+    else { S.pile = cuMelange(S.pile, rnd); e.v = 0; for (let q = 0; q < S.n; q++) if (q !== p && !S.home.includes(q) && S.m[q] > 0) { S.m[q]--; S.m[p]++; e.v++; } }
+    return false;
+}
+
+// --- L'ordinateur : il estime le nombre de tours qu'il lui reste, puis finit des courses imaginées pour choisir. Il ne connaît pas l'ordre des cartes. ---
+const CU_HAM = [11, 24, 36, 49, 61], CU_W = { k0: 1.2, max: 9, sieste: 3.4, man: 0.45, rang: 0.5, gu: 0.25 };
+function cuTours(pos, m, l, lim) {                                                        // à peu près combien de tours jusqu'à l'arrivée
+    const R = CU_FIN - pos; if (R <= 0) return 0;
+    const M = m + 22 * l, k = 2 * M / R - 1, v = Math.max(CU_W.k0, Math.min(CU_W.max, k)); let T = R / v + l * CU_W.sieste;
+    if (k < CU_W.k0) T += (CU_W.k0 - k) * R / 22;
+    const trop = M - R * (CU_W.max + 1) / 2 - lim; if (trop > 0) T += trop / 10;
+    let h = 0; for (const c of CU_HAM) if (c > pos) h++; if (l > h) T += (l - h) * 7;
+    return T;
+}
+function cuNote(S, p, x) {                                                                // petit = bon
+    const a = S.pos[p], k = Math.abs(x.to - a), l = S.l[p], lim = cuLimite(S); let m = S.m[p];
+    if (x.t === 'av') m -= cuCout(k); else if (x.t === 're') m += 10 * k; else m += x.t === 'plus' ? 10 : -10;
+    if (x.to === CU_FIN) return -50;
+    const c = CU_CASES[x.to]; let r = 1; for (let q = 0; q < S.n; q++) if (q !== p && S.pos[q] > x.to) r++;
+    if (c.t === 'hamac') return 1.3 + cuTours(x.to, m + 10 * r, l - 1, lim);
+    let z = cuTours(x.to, m, l, lim);
+    if (c.t === 'rang') { const w = c.r === 1 && r > 4 ? r : c.r, d = Math.abs(w - r), P = d === 0 ? CU_W.rang : d === 1 ? 0.18 : 0.04; if (w <= S.n) z += P * (cuTours(x.to, m + 10 * w, l, lim) - z); }
+    else if (c.t === 'manguier' && x.t === 'av') z -= CU_W.man; else if (c.t === 'guepard') z += CU_W.gu * (S.n + 1 - 2 * r) / S.n;
+    return z;
+}
+function cuVite(S, p, rnd, h = 0.6) { const L = cuCoups(S, p); let b = L[0], bz = 1e9; for (const x of L) { const z = cuNote(S, p, x) + (h ? rnd() * h : 0); if (z < bz) { bz = z; b = x; } } return b; }
+const cuCopie = S => ({ n: S.n, pos: S.pos.slice(), m: S.m.slice(), l: S.l.slice(), dort: S.dort.slice(), saute: S.saute.slice(), avant: S.avant.slice(), home: S.home.slice(), turn: S.turn, first: S.first, pile: S.pile, tours: 0, coups: 0, frais: S.frais, done: false });
+function cuAi(p) {
+    const S = CU.S, L = cuCoups(S, p); if (L.length === 1) return L[0];
+    const rnd = solRng((S.graine + S.coups * 7919 + p * 101 + S.m[p]) % 2147483629), niv = (TEST && TEST.cuNiv && TEST.cuNiv[p]) || CU.O.niv;
+    if (niv === 1) return cuVite(S, p, rnd, 2.5);
+    const A = L.map(x => ({ x, z: cuNote(S, p, x) })).sort((a, b) => a.z - b.z).slice(0, 7), N = (TEST && TEST.cuEssais) || 40;
+    if (A[0].z === -50) return A[0].x;
+    A.forEach(a => { a.s = 0; });
+    const t0 = Date.now(); let F = 0;
+    for (let k = 0; k < N && (TEST || k < 8 || Date.now() - t0 < 700); k++) { F++; for (const a of A) {
+        const W = cuCopie(S); W.pile = cuMelange(S.pile, rnd); cuJoue(W, p, a.x, rnd);
+        for (let g = 0; g < 260 && !W.done && !W.home.includes(p); g++) { const D = cuDebut(W, rnd); if (D.passe) continue; cuJoue(W, W.turn, cuVite(W, W.turn, rnd), rnd); }
+        a.s += W.home.includes(p) ? W.home.indexOf(p) + 1 : W.done ? S.n : cuRang(W, p);
+    } }
+    return A.reduce((a, b) => (b.s / F + b.z * 0.012 < a.s / F + a.z * 0.012 ? b : a)).x;
+}
+
+// --- Statistiques, enregistrement ---
+function cuStats() { return Object.assign({ parties: 0, gagnees: 0, places: 0, siestes: 0 }, loadJSON('guepard_stats', {})); }
+function cuStat(fn) { const s = cuStats(); fn(s); if (!(TEST && !TEST.cuSave)) saveJSON('guepard_stats', s); }
+function cuSave() {
+    if (TEST && !TEST.cuSave) return;
+    if (!CU.active || !CU.S) return;
+    saveJSON('guepard_game', { n: CU.n, O: CU.O, anim: CU.anim, S: CU.S, result: CU.result, dit: CU.dit || '' });
+}
+function cuTermine() {
+    const S = CU.S; CU.result = { ordre: S.ordre.slice(), m: S.m.slice(), l: S.l.slice(), pos: S.pos.slice(), home: S.home.slice(), tours: S.tours };
+    if (!(TEST && TEST.cuBots)) cuStat(s => { s.parties++; const k = S.ordre.indexOf(0); if (!k) s.gagnees++; s.places += k + 1; });
+    cuSave();
+}
+// =====================================================================
+// LE GUÉPARD ET LE PARESSEUX : les animaux, le plateau, le déroulement, les règles
+// =====================================================================
+const cuTete = (fond, bord, d) => `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="${fond}" stroke="${bord}" stroke-width="2"/>${d}</svg>`;
+const cuYeux = (y = 19, e = 5.5, r = 1.9) => `<circle cx="${20 - e}" cy="${y}" r="${r}" fill="#1b120a"/><circle cx="${20 + e}" cy="${y}" r="${r}" fill="#1b120a"/><circle cx="${20.6 - e}" cy="${y - .7}" r=".6" fill="#fff"/><circle cx="${20.6 + e}" cy="${y - .7}" r=".6" fill="#fff"/>`;
+const CU_ANIM = [
+    { nom: 'Guépard', le: 'le guépard', svg: cuTete('#fff', '#e08a00', `<circle cx="10.500" cy="10.500" r="4" fill="#e9a43a"/><circle cx="29.500" cy="10.500" r="4" fill="#e9a43a"/><ellipse cx="20" cy="21" rx="12.500" ry="12" fill="#f4b64c"/>${[[14, 12], [20, 10.8], [26, 12], [10.6, 17.5], [29.4, 17.5], [17, 14.5], [23, 14.5]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.200" fill="#4a2b06"/>`).join('')}<ellipse cx="20" cy="27" rx="6.500" ry="4.800" fill="#fff3da"/>${cuYeux()}<path d="M15 21.500C14.500 25 15 27.500 16.300 29.500M25 21.500C25.500 25 25 27.500 23.700 29.500" fill="none" stroke="#2a1704" stroke-width="1.500" stroke-linecap="round"/><path d="M18 24.200h4L20 26.600z" fill="#2a1704"/>`) },
+    { nom: 'Paresseux', le: 'le paresseux', svg: cuTete('#fff', '#3f8f3a', `<ellipse cx="20" cy="20.500" rx="13.500" ry="13" fill="#8c6f52"/><ellipse cx="20" cy="22" rx="10.500" ry="9" fill="#ead9bd"/><path d="M9.700 20.500C12 17 16.500 17 18 20.500 15.500 23.500 12 23.700 9.700 20.500zM30.300 20.500C28 17 23.500 17 22 20.500 24.500 23.500 28 23.700 30.300 20.500z" fill="#5a4029"/><path d="M12.500 20.500q2 1.500 4 0M23.500 20.500q2 1.500 4 0" stroke="#fff" stroke-width="1.300" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="24" rx="2.400" ry="1.700" fill="#2d1d10"/><path d="M15.500 27q4.500 3.300 9 0" fill="none" stroke="#2d1d10" stroke-width="1.300" stroke-linecap="round"/>`) },
+    { nom: 'Éléphant', le: 'l\'éléphant', svg: cuTete('#fff', '#4b6f9c', `<ellipse cx="8.800" cy="18" rx="6.300" ry="8.500" fill="#8ea6bf"/><ellipse cx="31.200" cy="18" rx="6.300" ry="8.500" fill="#8ea6bf"/><ellipse cx="20" cy="18" rx="9.500" ry="10" fill="#a9bed3"/><path d="M16.800 21h6.400c0 6 .500 8.500 3.300 9.500-.500 3-6 3.600-8-.500-1.300-2.700-1.700-5.500-1.700-9z" fill="#a9bed3" stroke="#6d87a3" stroke-width="1"/><path d="M17.200 24.500h5.800M17.700 27.300h5.500" stroke="#6d87a3" stroke-width=".9"/>${cuYeux(17, 5, 1.7)}`) },
+    { nom: 'Girafe', le: 'la girafe', svg: cuTete('#fff', '#b04a2f', `<path d="M15.500 11V5.500M24.500 11V5.500" stroke="#b9772f" stroke-width="2.200"/><circle cx="15.500" cy="5.500" r="2" fill="#5a3413"/><circle cx="24.500" cy="5.500" r="2" fill="#5a3413"/><path d="M8 13l6 1-2 4zM32 13l-6 1 2 4z" fill="#e6b865"/><path d="M12 13c2-4 14-4 16 0l-2 13c-1 7-11 7-12 0z" fill="#f2c96f"/><path d="M15 11.500l3-1 .500 3-2.500 1zM22.500 11l3 .800-.500 2.700-2.800-.800z" fill="#b9772f"/><ellipse cx="20" cy="28" rx="6.700" ry="4.800" fill="#fbe7b8"/><circle cx="17.800" cy="27" r=".9" fill="#5a3413"/><circle cx="22.200" cy="27" r=".9" fill="#5a3413"/>${cuYeux(18.500, 5, 1.8)}`) },
+    { nom: 'Toucan', le: 'le toucan', svg: cuTete('#fff', '#222', `<path d="M8 33C4 17 9 8 17 8c8 0 10 6 9 12-1 7-6 12-7 14z" fill="#22262d"/><path d="M12 22c0-5 4-9 9-8 3 2 3 8-1 12-3 3-8 2-8-4z" fill="#fff6d5"/><path d="M20 13c8-4 16 0 17 9-3-3-9-3-16-2z" fill="#ff8f1f"/><path d="M33.500 15.500c2.300 1.500 3.300 4 3.500 6.500-1.300-1.300-3-1.900-5-2.200z" fill="#22262d"/><circle cx="17" cy="16" r="3" fill="#39a6d8"/><circle cx="17.300" cy="16" r="1.600" fill="#111"/>`) },
+    { nom: 'Hippopotame', le: 'l\'hippopotame', svg: cuTete('#fff', '#7e4d9e', `<circle cx="11.500" cy="9.500" r="3" fill="#9a7fae"/><circle cx="28.500" cy="9.500" r="3" fill="#9a7fae"/><path d="M11 13c2-5 16-5 18 0l1.500 9h-21z" fill="#ab92be"/><ellipse cx="20" cy="26" rx="12.500" ry="8" fill="#c3aed3"/><ellipse cx="15.500" cy="23.500" rx="1.500" ry="1.900" fill="#5d4570"/><ellipse cx="24.500" cy="23.500" rx="1.500" ry="1.900" fill="#5d4570"/><path d="M11.500 28.500q8.500 5 17 0" fill="none" stroke="#5d4570" stroke-width="1.300" stroke-linecap="round"/><path d="M15 30.300v2.600h2.200v-1.800zM25 30.300v2.600h-2.200v-1.800z" fill="#fff"/>${cuYeux(15, 5, 1.7)}`) },
+];
+const cuVis = a => `<i class="cuv">${CU_ANIM[a].svg}</i>`;
+const CU_MG = '<i class="cumg"><svg viewBox="0 0 20 20"><path d="M12 4C17 5 19 10 16 14.500 13 19 5.500 19 3 14 .800 9 5 3 12 4z" fill="#ffa51f" stroke="#a85500" stroke-width="1"/><path d="M3.500 13C3 9 6 6 10 5.500 6 8 5 11 6 16c-1-.500-2-1.500-2.500-3z" fill="#e5532d" opacity=".75"/><path d="M12 4C12 1.500 14.500.500 18 1.500 17 4 14.500 5 12 4z" fill="#3f9b3a"/></svg></i>';
+const CU_IC = {
+    guepard: '<svg viewBox="0 0 40 40"><path d="M3 17c6-4 13-5 20-3l5-5 3 .500 1-2 2 3 3 2-1.500 3-5 1-4 6 7 5-1.500 2-9-4.500-9 1-5 6.500H5l5-8c-3-1-4-2.500-7-7.500z" fill="#e39019" stroke="#5a3200" stroke-width="1.200" stroke-linejoin="round"/><g fill="#5a3200"><circle cx="14" cy="17" r="1.100"/><circle cx="18" cy="18.500" r="1.100"/><circle cx="19" cy="15.500" r="1.100"/><circle cx="23" cy="17.500" r="1.100"/><circle cx="14" cy="21" r="1.100"/><circle cx="26" cy="14" r="1"/><circle cx="32.300" cy="11.500" r=".9"/></g><path d="M1 32h9M27 31h11M14 35h12" stroke="#8a5a10" stroke-width="1.400" stroke-linecap="round"/></svg>',
+    paresseux: '<svg viewBox="0 0 40 40"><path d="M1 8C12 5 28 11 39 6" stroke="#6b4522" stroke-width="3.500" fill="none" stroke-linecap="round"/><path d="M5 7c-3-4 0-6 3-5 1 3 0 5-3 5zM34 8c1-4 4-5 5-3 0 3-2 4-5 3z" fill="#2f7d32"/><path d="M11 8c-3 9 0 15 5 18M30 9c2 9-1 15-6 17" stroke="#7a5c3f" stroke-width="4.500" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="25" rx="11" ry="8.500" fill="#8c6f52"/><ellipse cx="20" cy="29" rx="7.500" ry="6.500" fill="#ead9bd"/><path d="M14 28.500q2.500-2 4.500 0M21.500 28.500q2-2 4.500 0" stroke="#4d3520" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="20" cy="31" rx="1.500" ry="1" fill="#2d1d10"/></svg>',
+    hamac: '<svg viewBox="0 0 40 40"><path d="M5 38V7M35 38V7" stroke="#7a4d22" stroke-width="3.500" stroke-linecap="round"/><path d="M0 8c2-6 9-6 11 0-3-1.500-8-1.500-11 0zM29 8c2-6 9-6 11 0-3-1.500-8-1.500-11 0z" fill="#2f8a3a"/><path d="M5 15C10 33 30 33 35 15 28 24 12 24 5 15z" fill="#e2503c" stroke="#7d1d12" stroke-width="1"/><path d="M12 22.500l2.500 5M20 21.700v7M28 22.500l-2.500 5" stroke="#ffe3a0" stroke-width="2"/><path d="M15 6h5l-5 6h5M23 9h3.500L23 13h3.500" stroke="#1c4f66" stroke-width="1.700" fill="none"/></svg>',
+    manguier: '<svg viewBox="0 0 40 40"><path d="M18 38c1-6 0-10-1-15h6c-1 5-1 9 1 15z" fill="#7a4d22"/><path d="M20 2C30 2 38 9 36 17c-1 7-9 9-16 9S5 24 4 17C2 9 10 2 20 2z" fill="#3b9446" stroke="#1d5c28" stroke-width="1.200"/><g fill="#ffa51f" stroke="#a85500" stroke-width=".9"><ellipse cx="12" cy="12" rx="3" ry="3.800"/><ellipse cx="22" cy="9" rx="3" ry="3.800"/><ellipse cx="29" cy="16" rx="3" ry="3.800"/><ellipse cx="18" cy="19" rx="3" ry="3.800"/></g></svg>',
+    depart: '<svg viewBox="0 0 40 40"><path d="M9 38V4" stroke="#5a3a18" stroke-width="3" stroke-linecap="round"/><path d="M10 5h24l-6 8 6 8H10z" fill="#2f8a3a"/></svg>',
+    arrivee: `<svg viewBox="0 0 40 40"><path d="M9 38V4" stroke="#5a3a18" stroke-width="3" stroke-linecap="round"/><path d="M10 4h26v18H10z" fill="#fff" stroke="#222"/>${[0, 1, 2, 3].map(x => [0, 1, 2].map(y => ((x + y) % 2 ? '' : `<path d="M${10 + x * 6.5} ${4 + y * 6}h6.500v6h-6.500z" fill="#222"/>`)).join('')).join('')}</svg>`,
+};
+const cuEme = r => (r === 1 ? '1er' : r + 'e');
+const cuRangs = r => (r === 1 && CU.n > 4 ? (CU.n === 6 ? '1·5·6' : '1·5') : cuEme(r));
+const cuMang = v => `${v} mangue${v > 1 ? 's' : ''}`;
+const cuNomP = p => (p === 0 ? 'Toi' : cuName(p));
+const CU_NOMC = { guepard: 'case guépard', paresseux: 'case paresseux', hamac: 'case hamac', manguier: 'case manguier', rang: 'case place', depart: 'départ', arrivee: 'arrivée' };
+// --- Le plateau : 66 cases en lacets, du bas vers le haut ; 6 colonnes en hauteur, 11 en largeur ---
+let CU_G = null;
+function cuGrille() { const b = $('cu-board'), w = b.clientWidth, h = b.clientHeight, C = w > h * 1.05 ? 11 : 6, R = 66 / C; return { w, h, C, R, cw: w / C, ch: h / R }; }
+function cuXY(c) { const G = CU_G, r = Math.floor(c / G.C), k = c % G.C, x = r % 2 ? G.C - 1 - k : k; return [x * G.cw, (G.R - 1 - r) * G.ch]; }
+function cuBuild() {
+    const G = CU_G = cuGrille(), S = CU.S, large = G.cw > G.ch * 1.15, ic = Math.round(large ? Math.min(G.ch - 12, G.cw * .52, 60) : Math.min(G.ch - 30, G.cw * .7, 60)); let s = ''; $('cu-board').className = large ? 'large' : 'haut';
+    CU_CASES.forEach((x, c) => {
+        const [X, Y] = cuXY(c), rg = x.t === 'rang' ? cuRangs(x.r) : '';
+        s += `<div class="cuc ${x.t}${x.r ? ' r' + x.r : ''}" data-c="${c}" style="left:${X + 2}px;top:${Y + 4}px;width:${G.cw - 4}px;height:${G.ch - 8}px"><span class="no">${c === 0 ? 'Départ' : c === CU_FIN ? 'Arrivée' : c}</span><span class="ic" style="${large ? 'left:auto;right:1px;' : ''}width:${ic}px;height:${ic}px${rg ? `;font-size:${Math.max(7, ic * (rg.length > 3 ? .3 : .42))}px` : ''}">${rg || CU_IC[x.t]}</span></div>`;
+        if (c < CU_FIN) { const [U, V] = cuXY(c + 1), up = V < Y, dr = U > X; s += up ? `<span class="cufl" style="left:${X + G.cw / 2 - 4}px;top:${Y - 6}px;border-width:6px;margin-left:-2px;border-bottom-color:#c62828"></span>` : `<span class="cufl" style="left:${dr ? X + G.cw - 3 : X - 5}px;top:${Y + G.ch / 2 - 4}px;border-${dr ? 'left' : 'right'}-color:#5a3200"></span>`; }
+    });
+    // la route : une haie entre deux rangées, ouverte seulement là où l'on tourne
+    for (let r = 1; r < G.R; r++) { const d = (r - 1) % 2 === 0; s += `<span class="cuhaie" style="left:${d ? -6 : G.cw + 1}px;width:${(G.C - 1) * G.cw + 5}px;top:${(G.R - r) * G.ch - 2.5}px"></span>`; }
+    const z = CU_G.z = Math.round(Math.min(G.ch * .66, G.cw * .62, 56));
+    s += S.pos.map((_, p) => `<div class="cup${p === 0 ? ' moi' : ''}" data-p="${p}" style="width:${z}px;height:${z}px">${CU_ANIM[CU.anim[p]].svg}</div>`).join('');
+    $('cu-board').innerHTML = s; CU_G.pour = S;
+}
+const cuPion = p => document.querySelector(`#cu-board .cup[data-p="${p}"]`);
+function cuMet(p, c) {
+    const S = CU.S, G = CU_G, [X, Y] = cuXY(c), e = cuPion(p); if (!e) return;
+    let x = X + G.cw - G.z - 3; const y = Y + G.ch - G.z - 3;
+    if (c === 0 || c === CU_FIN) { const L = S.pos.map((v, q) => (v === c || q === p ? q : -1)).filter(q => q >= 0), k = L.indexOf(p), l = G.cw - G.z - 6; x = L.length > 1 ? X + 3 + l * k / (L.length - 1) : x; }
+    e.style.transform = `translate(${x}px, ${y}px)`;
+}
+const cuTourMoi = () => CU.active && CU.S && !CU.S.done && !CU.busy && CU.S.turn === 0 && !CU.S.frais && cuIsHuman(0);
+function cuMsg(t, err = false) { const m = $('cu-msg'); m.innerHTML = `<div>${t}</div>`; m.className = err ? 'err' : ''; m.scrollTop = 0; }
+const cuCache = p => p !== 0 && !CU.O.vu && !CU.S.done;
+function cuRender() {
+    if (!CU.active || !CU.S) return;
+    const S = CU.S, moi = cuTourMoi();
+    $('cu-ibz').innerHTML = infoBtn('cu-ib');
+    $('cu-joueurs').className = S.n > 4 ? 'serre' : '';
+    $('cu-joueurs').innerHTML = S.pos.map((c, p) => `<div class="cuj${!S.done && S.turn === p ? ' turn' : ''}${c && cuRang(S, p) === 1 ? ' un' : ''}"><span>${cuVis(CU.anim[p])}<b>${S.home.includes(p) ? '🏁 ' : ''}${cuEme(cuRang(S, p))}</b></span><span class="nom">${p === 0 ? cuName(0) : cuName(p)}</span><span><b>${cuCache(p) ? '?' : S.m[p]}</b>${CU_MG} 💤${S.l[p]}</span></div>`).join('');
+    $('cu-moi').innerHTML = `${cuVis(CU.anim[0])}<span>${cuName(0)} : ${S.m[0]} ${CU_MG}</span><span>💤 ${S.l[0]} à faire</span><span>${S.home.includes(0) ? 'arrivé ' : ''}${cuEme(cuRang(S, 0))}</span>`;
+    const G = cuGrille();                                                              // après les textes : la place qui reste est la bonne
+    if (!CU_G || CU_G.pour !== S || G.w !== CU_G.w || G.h !== CU_G.h || !$('cu-board').firstChild) cuBuild();
+    const L = moi ? cuCoups(S, 0) : [];
+    document.querySelectorAll('#cu-board .cuc').forEach(e => {
+        const c = +e.dataset.c, x = L.find(y => y.to === c && (y.t === 'av' || y.t === 're')); let px = e.querySelector('.px');
+        e.classList.toggle('ok', !!x); e.classList.toggle('non', moi && !x && c !== S.pos[0]); e.classList.toggle('sel', moi && CU.sel === c);
+        if (px) px.remove(); if (x) { px = document.createElement('span'); px.className = 'px' + (x.t === 're' ? ' g' : ''); px.textContent = x.t === 're' ? '+' + 10 * (S.pos[0] - c) : '−' + cuCout(c - S.pos[0]); e.appendChild(px); }
+    });
+    S.pos.forEach((c, p) => cuMet(p, c));
+    const A = [], s = L.find(y => y.to === CU.sel && (y.t === 'av' || y.t === 're')), P = L.find(y => y.t === 'plus'), M = L.find(y => y.t === 'moins'), k = s ? Math.abs(s.to - S.pos[0]) : 0;
+    if (s) A.push(`<button class="act go" data-cu="joue">${s.to === CU_FIN ? 'Arriver !' : s.t === 're' ? `Reculer de ${k}` : `Avancer de ${k}`}<small>${s.t === 're' ? 'tu gagnes ' + cuMang(10 * k) : 'tu paies ' + cuMang(cuCout(k))}</small></button>`);
+    if (P) A.push(`<button class="act${s ? ' sec' : ''}" data-cu="plus">Rester<small>+10 mangues</small></button>`);
+    if (M) A.push(`<button class="act${s ? ' sec' : ''}" data-cu="moins">Rester<small>−10 mangues</small></button>`);
+    $('cu-acts').innerHTML = A.join('');
+    $('cu-hint').disabled = !moi;
+}
+// ce qui se passe sur la case c si j'y vais
+function cuDitCase(c, moi = true) {
+    const S = CU.S, x = CU_CASES[c], a = S.pos[0]; let r = 1; for (let q = 1; q < S.n; q++) if (S.pos[q] > c) r++;
+    if (x.t === 'rang') { const ok = cuBonRang(S, c, r); return `au prochain tour, +${10 * (x.r === 1 && r > 4 ? r : x.r)} si tu es ${x.r === 1 && S.n > 4 ? (S.n === 6 ? '1er, 5e ou 6e' : '1er ou 5e') : cuEme(x.r)}${moi && c !== a ? ` (tu serais ${cuEme(r)} pour l'instant${ok ? ' 👍' : ''})` : ''}.`; }
+    return { hamac: `au prochain tour, une sieste : +10 × ta place${moi && c !== a ? ` (+${10 * r} si rien ne change)` : ''}.`, manguier: 'aux tours suivants, tu peux y rester et prendre ou rendre 10 mangues.', guepard: CU.O.cartes === 'tournoi' ? 'au prochain tour, +10 si personne ne t\'a doublé, sinon −10 par animal passé devant.' : 'une carte surprise, tout de suite.', paresseux: 'on n\'y va qu\'en reculant, +10 mangues par case.', arrivee: `sans sieste à faire, et avec ${cuLimite(S)} mangues au plus.`, depart: '' }[x.t];
+}
+function cuInvite() {
+    const S = CU.S, c = CU.sel, x = c === null ? null : cuCoups(S, 0).find(y => y.to === c && (y.t === 'av' || y.t === 're'));
+    if (x) { cuMsg(x.t === 're' ? `Case ${c} : tu recules de ${S.pos[0] - c}, et tu gagnes ${cuMang(10 * (S.pos[0] - c))}.` : c === CU_FIN ? 'La ligne d\'arrivée t\'attend !' : `Case ${c}, ${CU_NOMC[CU_CASES[c].t].replace('case ', '')} : ${cuDitCase(c)}`); return; }
+    cuMsg(`${CU.dit ? CU.dit + '<br>' : ''}<b>À toi</b> : touche une case.${CU_CASES[S.pos[0]].t === 'manguier' ? ' Ou reste sous le manguier.' : ''}`);
+}
+const cuNon = (c, r) => ({
+    derriere: c === CU.S.pos[0] ? `Tu es ici : ${CU_NOMC[CU_CASES[c].t]}.` : CU_CASES[c].t === 'paresseux' ? 'On recule seulement jusqu\'à la case paresseux libre la plus proche derrière soi.' : 'On ne recule que sur une case paresseux (en vert).',
+    paresseux: `Case ${c}, paresseux : on n'y va qu'en reculant.`, prise: `Case ${c} : elle est occupée.`, hamac: 'Tu as fait toutes tes siestes : les hamacs te sont interdits.', cher: `Case ${c} : il te faudrait ${cuMang(cuCout(c - CU.S.pos[0]))}, tu en as ${CU.S.m[0]}.`,
+    siestes: `Pas encore : il te reste ${CU.S.l[0]} sieste${CU.S.l[0] > 1 ? 's' : ''} à faire dans un hamac.`, trop: `Il te resterait ${cuMang(CU.S.m[0] - cuCout(c - CU.S.pos[0]))} : c'est trop, il en faut ${cuLimite(CU.S)} au plus.`,
+}[r]);
+
+// --- Le déroulement ---
+const cuVu = g => g === CU.gen && CU.active && !HALTED;
+const cuEt = L => (L.length > 1 ? L.slice(0, -1).join(', ') + ' et ' + L[L.length - 1] : L[0] || '');
+function cuDit(e) {                                                                       // un événement, en français
+    const p = e.p, T = p === 0, N = T ? 'Tu' : cuName(p), a = (x, y) => (T ? x : y);
+    switch (e.e) {
+        case 'saute': return `${N} ${a('passes', 'passe')} ${a('ton', 'son')} tour.`;
+        case 'sieste': return `${N} ${a('fais', 'fait')} la sieste 💤 : ${cuEme(e.r)}, donc +${cuMang(e.v)}.`;
+        case 'rang': return e.ok ? `${N} ${a('es', 'est')} bien ${cuEme(e.r)} : +${cuMang(e.v)} !` : `${N} ${a('es', 'est')} ${cuEme(e.r)} : rien à gagner sur cette case.`;
+        case 'tranquille': return `Personne n'a doublé ${a('ton animal', cuName(p))} : +10 mangues.`;
+        case 'double': return `${cuEt(e.D.map(q => (q === 0 ? 'Toi' : cuName(q))))} ${e.D.length > 1 ? 'sont passés' : e.D[0] === 0 ? 'es passé' : 'est passé'} devant : ${N.toLowerCase() === 'tu' ? 'tu rends' : N + ' rend'} ${cuMang(e.v)}.`;
+        case 'ruine': return `${N} ne ${a('peux', 'peut')} pas payer : ${a('tu recules', 'il recule')} ${e.to ? `jusqu'à la case ${e.to}, +${cuMang(e.g)}` : 'au départ, avec 65 mangues'}.`;
+        case 'bloque': return `${N} ne ${a('peux', 'peut')} plus bouger : ${a('tu repars', 'il repart')} du départ avec 65 mangues.`;
+        case 'carte': return cuDitCarte(e);
+    }
+    return '';
+}
+const CU_TITRE = { donne: '🤝 On partage', place: '👀 Coup d\'œil en arrière', plein: '🧺 Panier de 65', siestes: '💤 Bien reposé', gratuit: '🌬️ Vent dans le dos', moitie: '🕳️ Panier percé', montre: '🔢 On compte', melange: '🔀 On mélange' };
+function cuDitCarte(e) {
+    const p = e.p, T = p === 0, N = T ? 'Tu' : cuName(p), a = (x, y) => (T ? x : y), k = e.v;
+    return `<b>${CU_TITRE[e.c]}</b> : ` + {
+        donne: () => (!e.D.length ? 'personne derrière, rien à donner.' : !k ? `${N} n'${a('as', 'a')} pas assez pour donner.` : `${N} ${a('donnes', 'donne')} ${cuMang(k)} à chacun de ceux qui sont derrière.`),
+        place: () => (e.d > 0 ? `plus de monde derrière que devant, ${a('tu passeras ton', 'il passera son')} prochain tour.` : e.d < 0 ? `plus de monde devant que derrière, ${a('tu rejoues', 'il rejoue')} !` : 'autant devant que derrière, rien ne se passe.'),
+        plein: () => `${N} ${a('as', 'a')} maintenant 65 mangues (${k >= 0 ? '+' : '−'}${Math.abs(k)}).`,
+        siestes: () => (k ? `+10 par sieste à faire, donc +${cuMang(k)}.` : `aucune sieste à faire, ${a('tu passeras ton', 'il passera son')} prochain tour.`),
+        gratuit: () => `ce trajet est gratuit, ${a('tu reprends tes', 'il reprend ses')} ${cuMang(k)}.`,
+        moitie: () => `${N} ${a('perds', 'perd')} la moitié de ${a('tes', 'ses')} mangues (−${k}).`,
+        montre: () => `${N} ${a('montres', 'montre')} ${a('ton', 'son')} panier : ${cuMang(k)}.`,
+        melange: () => `on mélange les cartes, et ${a('tu reçois', 'il reçoit')} 1 mangue de chacun (+${k}).`,
+    }[e.c]();
+}
+async function cuFait(p, x) {
+    const S = CU.S, g = CU.gen; CU.busy = true; CU.sel = null; CU.dit = '';
+    const from = S.pos[p], r = cuJoue(S, p, x, CU.rnd);
+    if (TEST && TEST.check) TEST.check(CU, r);
+    if (!r.ok) { CU.errs.push(['coup refusé', p, x]); return; }
+    if (S.done) cuTermine(); else cuSave();
+    const T = p === 0, N = T ? 'Tu' : cuName(p), a = (y, z) => (T ? y : z); let t;
+    if (r.t === 'av') t = r.to === CU_FIN ? `<b>${N} ${a('arrives', 'arrive')}</b> ${r.place === 1 ? 'en premier' : 'en ' + cuEme(r.place) + ' place'} ! 🏁` : `${N} ${a('avances', 'avance')} de ${r.k}, case ${r.to} (−${cuMang(r.v)}).`;
+    else if (r.t === 're') t = `${N} ${a('recules', 'recule')} de ${r.k}, case ${r.to} (+${cuMang(r.v)}).`;
+    else t = `${N} ${a('restes', 'reste')} sous le manguier (${r.t === 'plus' ? '+' : '−'}10 mangues).`;
+    CU.log.push(t);
+    $('cu-acts').innerHTML = ''; document.querySelectorAll('#cu-board .cuc').forEach(e => { e.classList.remove('ok', 'non', 'sel'); const y = e.querySelector('.px'); if (y) y.remove(); });
+    cuMsg(t);
+    if (!cuFast() && r.to !== from) {                                                     // l'animal court, case par case
+        const e = cuPion(p), d = r.to > from ? 1 : -1, q = Math.max(45, Math.min(150, cuSpeed() / 5 / Math.max(1, r.k / 6))); if (e) { e.classList.add('act'); e.style.transitionDuration = q + 'ms'; }
+        for (let c = from + d; ; c += d) { cuMet(p, c); await cuWait(q); if (!cuVu(g)) return; if (c === r.to) break; }
+        if (e) { e.classList.remove('act'); e.style.transitionDuration = ''; }
+    }
+    cuRender(); cuMsg(t);
+    for (const e of r.E) { const y = cuDit(e); CU.log.push(y); await cuWait(cuSpeed() * .5); if (!cuVu(g)) return; cuMsg(`${t}<br>${y}`); if (e.e === 'carte') flashBox(`🐆 ${T ? 'Ta carte' : cuName(p)}<br>${y}`, 2600); await cuWait(cuSpeed() * (T ? 2.6 : 2.2)); if (!cuVu(g)) return; cuRender(); t = y; }
+    if (r.place) { flashBox(t, 1900); await cuWait(cuSpeed() * 1.6); if (!cuVu(g)) return; }
+    if (S.done) { await cuWait(900); if (cuVu(g)) cuResultat(); return; }
+    await cuWait(cuSpeed() * (T ? .5 : 1)); if (!cuVu(g)) return;
+    if (r.rejoue && T) CU.dit = t;
+    cuTour();
+}
+async function cuTour() {
+    if (!CU.active || !CU.S) return;
+    const S = CU.S, g = CU.gen, p = S.turn; if (S.done) return;
+    CU.busy = true; CU.sel = null; cuRender();
+    const D = cuDebut(S, CU.rnd); if (TEST && TEST.check) TEST.check(CU, D);
+    cuSave();
+    const E = D.E.map(cuDit); E.forEach(t => CU.log.push(t));
+    if (D.E.length && (D.passe || !cuIsHuman(p))) { cuRender(); cuMsg(E.join('<br>')); await cuWait(cuSpeed() * (p === 0 ? 2.4 : 1.5)); if (!cuVu(g)) return; }
+    if (D.passe) { CU.busy = false; if (TEST && TEST.cuBots) setTimeout(cuTour, 0); else cuTour(); return; }
+    if (cuIsHuman(p)) { if (E.length) CU.dit = E.join(' '); CU.busy = false; cuSave(); cuRender(); cuInvite(); return; }
+    await cuWait(cuSpeed() * .35); if (!cuVu(g)) return;
+    cuFait(p, cuAi(p));
+}
+function cuResultat() {
+    const R = CU.result, S = CU.S; if (!R) return; cuRender();
+    if (TEST && TEST.cuBots) { hook('onGuepardFin', R, CU); setTimeout(() => { if (!(TEST.stop && TEST.stop())) cuPartie(); }, 0); return; }
+    const k = R.ordre.indexOf(0);
+    modal(`<div class="endgame"><div class="trophy">${k === 0 ? '🏆' : k < 3 ? ['', '🥈', '🥉'][k] : '🐾'}</div><h3>${k === 0 ? 'Tu as gagné la course !' : `${cuName(R.ordre[0])} a gagné, tu es ${cuEme(k + 1)}`}</h3><table class="sheet"><tr><th></th><th>Case</th><th>Mangues</th><th>Siestes à faire</th></tr>${R.ordre.map((p, i) => `<tr><td style="text-align:left;white-space:nowrap">${cuEme(i + 1)} <span style="display:inline-block;width:20px;height:20px;vertical-align:-5px">${CU_ANIM[CU.anim[p]].svg}</span> ${p === 0 ? `<b>${cuName(0)}</b>` : cuName(p)}</td><td>${R.home.includes(p) ? '🏁' : R.pos[p]}</td><td>${R.m[p]}</td><td>${R.l[p]}</td></tr>`).join('')}</table><div class="next">${R.tours} tours.</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => { if (v === 'new') cuPartie(); else { saveJSON('guepard_game', null); location.reload(); } });
+}
+// --- Au début : choisir son animal ---
+let cuBete = 0;
+const cuChoixHTML = () => `<div class="cuchoix">${CU_ANIM.map((a, i) => `<button data-cub="${i}" class="${i === cuBete ? 'sel' : ''}">${cuVis(i)}${a.nom}</button>`).join('')}</div>`;
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-cub]'); if (!b) return; cuBete = +b.dataset.cub; b.closest('.cubete').innerHTML = cuChoixHTML(); });
+async function cuPartie() {
+    const g = ++CU.gen; CU.busy = true; CU.result = null; CU.sel = null; CU.dit = ''; CU.log = [];
+    if (!TEST || TEST.tirage) {
+        cuBete = Math.max(0, Math.min(5, +loadJSON('guepard_moi', 0) || 0));
+        const v = await modal(`<div class="cubete">${cuChoixHTML()}</div><p style="font-size:13px;color:#555;margin:4px 0">C'est juste pour le plaisir : tous les animaux courent pareil.</p>`, [{ label: 'C\'est parti !', value: 'ok', top: true }], 2, 'Ton animal');
+        if (v !== 'ok' || g !== CU.gen) return;
+        saveJSON('guepard_moi', cuBete);
+    }
+    CU.rnd = TEST && TEST.seed !== undefined ? solRng(TEST.seed * 1000 + (CU.parties = (CU.parties || 0) + 1)) : Math.random;
+    CU.anim = [cuBete].concat([0, 1, 2, 3, 4, 5].filter(i => i !== cuBete)).slice(0, CU.n);
+    CU.S = cuNouvelle(CU.rnd); cuSave(); cuRender();
+    cuMsg(`${CU.S.first === 0 ? 'Tu commences' : cuName(CU.S.first) + ' commence'} (tiré au sort). Chacun a 65 mangues et 3 siestes à faire.`);
+    await cuWait(1800); if (cuVu(g)) cuTour();
+}
+// --- L'indice, les infos ---
+function cuIndice() {
+    if (!cuTourMoi()) return;
+    const S = CU.S, x = cuAi(0), a = S.pos[0], k = Math.abs(x.to - a), t = CU_CASES[x.to].t; let s;
+    if (x.t === 'plus' || x.t === 'moins') s = `Reste sous le manguier et ${x.t === 'plus' ? 'prends' : 'rends'} 10 mangues${x.t === 'moins' ? ' : tu en as trop pour finir' : ''}.`;
+    else {
+        CU.sel = x.to; cuRender(); cuInvite();
+        s = x.to === CU_FIN ? 'Fonce : tu peux arriver !' : x.t === 're' ? `Recule de ${k} : ${cuMang(10 * k)} pour ${k > 1 ? 'ces' : 'cette'} case${k > 1 ? 's' : ''}, tu repartiras avec de quoi courir.` : `Avance de ${k}, jusqu'à la case ${x.to} (${CU_NOMC[t]}), pour ${cuMang(cuCout(k))} : ${cuDitCase(x.to)}`;
+    }
+    hintBox(`<p>💡 ${s}</p>${CU.sel !== null ? '<p><small>Elle est choisie : touche le bouton pour jouer.</small></p>' : ''}`);
+}
+const cuTarif = n => `<div class="cutar">${Array.from({ length: n }, (_, i) => `<span>${i + 1} case${i ? 's' : ''} : <b>${cuCout(i + 1)}</b></span>`).join('')}</div>`;
+function cuInfos() {
+    const S = CU.S, R = CU_FIN - S.pos[0], O = S.pos.map((_, p) => p).sort((p, q) => cuRang(S, p) - cuRang(S, q)), h = CU_HAM.filter(c => c > S.pos[0]);
+    infoPage('Le Guépard et le Paresseux', [
+        { h: 'Où en est la course', html: O.map(p => `<div style="margin:3px 0">${cuEme(cuRang(S, p))} <b>${cuNomP(p)}</b> : ${S.home.includes(p) ? 'arrivé' : S.pos[p] ? 'case ' + S.pos[p] : 'au départ'}, ${cuCache(p) ? 'panier caché' : cuMang(S.m[p])}, ${S.l[p]} sieste${S.l[p] > 1 ? 's' : ''} à faire${S.saute[p] ? ', passe son prochain tour' : ''}</div>`).join('') },
+        ...(S.home.includes(0) ? [] : [{ h: 'Pour toi', html: `<div>Encore ${R} case${R > 1 ? 's' : ''} jusqu'à l'arrivée.${S.l[0] ? ` Hamacs devant toi : ${h.length ? h.map(c => 'case ' + c + (cuPris(S, c) ? ' (occupé)' : '')).join(', ') : '<b>aucun</b>, il faudra reculer'}.` : ' Toutes tes siestes sont faites.'}</div><div>À l'arrivée : ${cuLimite(S)} mangues au plus${CU.O.arrivee === 'place' ? ' pour le prochain arrivé' : ''}.</div>` }]),
+        { h: 'Le prix pour avancer', html: cuTarif(14) },
+        { h: 'Ce qui vient de se passer', html: CU.log.slice(-10).reverse().map(t => `<div style="margin:3px 0">${t}</div>`).join('') || '<div>La course commence.</div>' },
+    ]);
+}
+// --- Démarrage, menu, règles ---
+function cuStart(o) {
+    CU.active = true; CU.errs = []; $('guepard').hidden = false; CU_G = null;
+    const sv = o.resume ? loadJSON('guepard_game', null) : null;
+    if (sv && sv.S) {
+        Object.assign(CU, { n: sv.n, O: sv.O, anim: sv.anim, S: sv.S, result: sv.result, dit: sv.dit || '', busy: true, sel: null, rnd: Math.random, log: [] }); const g = ++CU.gen; cuRender();
+        if (CU.S.done) { cuResultat(); return; }
+        cuMsg('Partie reprise.'); cuWait(500).then(() => { if (cuVu(g)) cuTour(); }); return;
+    }
+    CU.n = Math.max(3, Math.min(6, (+o.nai || 3) + 1));
+    CU.O = { cartes: o.cartes === 'tournoi' ? 'tournoi' : 'cartes', arrivee: o.arrivee === 'vingt' ? 'vingt' : 'place', vu: o.vu !== false, fin: o.fin === 'un' ? 'un' : 'tous', niv: +o.niv === 1 ? 1 : 2 };
+    cuPartie();
+}
+async function cuMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Courses gagnées, place moyenne</small></button>
+        <button data-v="newp">🐆 Recommencer<small>Une nouvelle course</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`,
+        [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0; menuChoice = null;
+    if (v === 'stats') { const s = cuStats(); modal(`<h3>Statistiques du Guépard et du Paresseux</h3><table class="sheet"><tr><td>Courses finies</td><td>${s.parties}</td></tr><tr><td>Gagnées</td><td>${s.gagnees}${s.parties ? ` (${Math.round(100 * s.gagnees / s.parties)} %)` : ''}</td></tr><tr><td>Place moyenne</td><td>${s.parties ? (s.places / s.parties).toFixed(1).replace('.', ',') : '–'}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une nouvelle course ?')) cuPartie(); }
+    else if (v === 'home') { cuSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+const cuLeg = (t, txt, r) => `<div class="culeg"><i class="cuc ${t}${r ? ' r' + r : ''}"><span class="ic" style="width:25px;height:25px${r ? ';font-size:11px' : ''}">${r ? cuEme(r) : CU_IC[t]}</span></i><div>${txt}</div></div>`;
+function cuRulesHTML() {
+    const O = CU.O, n = CU.n;
+    return `<h3>Règles : Le Guépard et le Paresseux</h3>${originHTML('guepard')}
+    <h4>But</h4><p>Arriver le premier, après la case 64. Pas de dé : on <b>paie en mangues</b> pour avancer. Il faut avoir fait ses <b>3 siestes</b>, et arriver avec un panier presque vide.</p>
+    <h4>Le prix pour avancer</h4><p>Courir coûte cher : 1 mangue pour la première case, 2 de plus pour la deuxième, 3 de plus pour la troisième…</p>${cuTarif(12)}
+    <p>On part avec <b>65 mangues</b>. On ne s'arrête jamais sur une case occupée ; passer par-dessus est permis.</p>
+    <h4>Les cases</h4>
+    ${cuLeg('paresseux', '<b>Paresseux</b> : on n\'y va qu\'en <b>reculant</b>, jusqu\'à la case paresseux libre la plus proche derrière soi. C\'est gratuit, et on gagne <b>10 mangues par case</b> reculée. On peut recommencer au tour suivant.')}
+    ${cuLeg('rang', `<b>Place</b> : si, à ton tour suivant, ta place dans la course est le numéro de la case, tu gagnes <b>10 × ta place</b>. Si quelqu'un t'a doublé entre-temps, c'est perdu.${n > 4 ? ` La case « ${cuRangs(1)} » sert aussi au 5e${n === 6 ? ' et au 6e' : ''}.` : ''}`, 2)}
+    ${cuLeg('manguier', '<b>Manguier</b> : à tes tours suivants, tu peux y rester autant que tu veux, en prenant <b>ou</b> en rendant 10 mangues à chaque fois.')}
+    ${cuLeg('hamac', '<b>Hamac</b> : au tour suivant tu fais une sieste, et tu gagnes <b>10 × ta place</b>. Au tour d\'après, il faut partir. Une fois les 3 siestes faites, les hamacs sont interdits.')}
+    ${cuLeg('guepard', O.cartes === 'tournoi' ? '<b>Guépard</b> (option choisie : sans cartes) : au tour suivant, <b>+10</b> si personne ne t\'a doublé, sinon <b>−10</b> par animal passé devant. Si tu n\'as pas de quoi payer, tu donnes tout et tu recules à la case paresseux libre (au départ s\'il n\'y en a pas).' : '<b>Guépard</b> : une <b>carte surprise</b>, tout de suite. Mieux vaut être derrière que devant !')}
+    ${O.cartes === 'tournoi' ? '' : `<h4>Les 15 cartes surprise</h4><ul><li><b>${CU_TITRE.donne}</b> : donne 10 mangues à chacun de ceux qui sont derrière (5, ou 1, si tu n'as pas assez).</li><li><b>${CU_TITRE.place}</b> : plus de monde derrière que devant, tu passes ton prochain tour ; plus devant, tu rejoues.</li><li><b>${CU_TITRE.plein}</b> : ton panier revient à 65 mangues, en plus ou en moins.</li><li><b>${CU_TITRE.siestes}</b> : +10 par sieste qu'il te reste à faire. Aucune ? Tu passes ton prochain tour.</li><li><b>${CU_TITRE.gratuit}</b> : ton trajet est remboursé.</li><li><b>${CU_TITRE.moitie}</b> : tu perds la moitié de tes mangues.</li><li><b>${CU_TITRE.montre}</b> : tu montres ton panier.</li><li><b>${CU_TITRE.melange}</b> : on mélange, et chacun te donne 1 mangue.</li></ul><p>Il y en a deux de chaque, sauf « On mélange », toute seule.</p>`}
+    <h4>L'arrivée</h4><p>Il faut n'avoir <b>plus aucune sieste</b> à faire et, une fois le trajet payé, ${O.arrivee === 'vingt' ? '<b>20 mangues au plus</b> (option choisie, comme dans les premières éditions).' : '<b>10 mangues au plus</b> pour le premier, 20 pour le deuxième, 30 pour le troisième, et ainsi de suite.'} Les animaux arrivés comptent toujours comme devant.</p>
+    <p>${O.fin === 'un' ? 'Option choisie : la course s\'arrête dès le premier arrivé.' : 'On joue jusqu\'à ce qu\'il ne reste qu\'un animal en course.'}</p>
+    <h4>Bloqué ?</h4><p>Si aucun coup n'est possible, on retourne au départ avec 65 mangues, et on repart aussitôt. Les siestes déjà faites restent faites.</p>
+    <h4>Sur cet écran</h4><ul><li>Touche une case claire : le jeu dit ce qui s'y passe. Le <b>bouton</b> joue. Le petit chiffre orange est le prix, le vert ce que tu gagnes en reculant.</li><li>La route monte en lacets, du départ (en bas) jusqu'à l'arrivée : les haies vertes la bordent, et la flèche rouge montre où l'on tourne.</li><li>Touche une case sombre : le jeu dit pourquoi tu ne peux pas y aller.</li><li>En haut, pour chacun : sa place, ses mangues ${O.vu ? '' : '(cachées, option choisie) '}et ses siestes à faire 💤.</li><li>Ton animal est entouré de rouge.</li></ul>
+    <h4>Conseils</h4><ul><li>Beaucoup de petits pas coûtent bien moins cher qu'un grand bond.</li><li>Fais tes siestes tôt, et plutôt quand tu es dernier : la récompense est plus grosse.</li><li>Reculer n'est pas perdre : c'est souvent la meilleure façon de remplir son panier.</li><li>Vers la fin, compte : pour finir en un seul bond, il faut le prix exact, à ${O.arrivee === 'vingt' ? 20 : 10} mangues près.</li></ul>`;
+}
+$('cu-board').addEventListener('click', e => {
+    const b = e.target.closest('.cuc'); if (!b || !CU.S || !cuTourMoi()) return;
+    const c = +b.dataset.c, S = CU.S, L = cuCoups(S, 0), x = L.find(y => y.to === c && (y.t === 'av' || y.t === 're'));
+    if (!x) { CU.sel = null; cuRender(); if (c === S.pos[0]) cuInvite(); else cuMsg(cuNon(c, cuPeut(S, 0, c)), true); return; }
+    CU.sel = CU.sel === c ? null : c; cuRender(); cuInvite();
+});
+$('cu-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-cu]'); if (!b || !cuTourMoi()) return; const L = cuCoups(CU.S, 0), v = b.dataset.cu;
+    const x = v === 'joue' ? L.find(y => y.to === CU.sel && (y.t === 'av' || y.t === 're')) : L.find(y => y.t === v); if (x) cuFait(0, x);
+});
+$('cu-ibz').addEventListener('click', () => { if (CU.S) cuInfos(); });
+$('cu-hint').addEventListener('click', cuIndice);
+$('cu-rules').addEventListener('click', () => showHelp(cuRulesHTML()));
+$('cu-menu').addEventListener('click', cuMenu);
+window.addEventListener('resize', () => { if (CU.active && CU.S) { const m = $('cu-msg').innerHTML; cuRender(); $('cu-msg').innerHTML = m; } });
+document.addEventListener('visibilitychange', () => { if (CU.active) cuSave(); });
+window.guepard = { CU };
+// Le Guépard et le Paresseux : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'guepard',
+    pays: 'Royaume-Uni',
+    nom: 'Le Guépard et le Paresseux',
+    famille: 'societe',
+    sous: '3 à 6 joueurs, une course sans dé',
+    desc: 'Une course où tout se paie en mangues : courir coûte cher, reculer rapporte, et il faut faire trois siestes avant l\'arrivée. Le plus rapide n\'est pas toujours le premier !',
+    origine: `Inspiré de « Hare & Tortoise » (Le Lièvre et la Tortue), imaginé par l'Anglais David Parlett et paru en 1974, premier Spiel des Jahres en 1979. Les règles suivent celles de son auteur ; le nom, le parcours, les cartes et les dessins sont ceux de cette version.`,
+    actif: () => CU.active,
+    enregistrer: () => cuSave(),
+    partie: () => { const s = loadJSON('guepard_game', null); return s && s.S && !s.S.done ? s : null; },
+    reprise: s => `Reprendre Le Guépard et le Paresseux · ${s.S.pos[0] > 64 ? 'arrivé' : s.S.pos[0] ? 'case ' + s.S.pos[0] : 'au départ'}`,
+    enregistree: s => `Course enregistrée, au tour <b>${s.S.tours}</b>.`,
+    reprendre: () => cuStart({ resume: true }),
+    ordis: o => o.cuN,
+    reglages: [{
+        lignes: [
+            { titre: 'Le Guépard et le Paresseux : adversaires', cle: 'cuN', choix: [[2, '2'], [3, '3'], [4, '4'], [5, '5']], defaut: 3 },
+            { titre: 'Les cases guépard', cle: 'cuCartes', choix: [['cartes', 'Cartes surprise'], ['tournoi', 'Sans cartes']], defaut: 'cartes' },
+            { titre: 'Mangues permises à l\'arrivée', cle: 'cuArr', choix: [['place', '10, 20, 30… selon la place'], ['vingt', '20 pour tous']], defaut: 'place' },
+            { titre: 'La course s\'arrête', cle: 'cuFin', choix: [['tous', 'Quand il n\'en reste qu\'un'], ['un', 'Au premier arrivé']], defaut: 'tous' },
+            { titre: 'Les mangues des autres', cle: 'cuVu', choix: [['oui', 'Visibles'], ['non', 'Cachées']], defaut: 'oui' },
+            { titre: 'Les ordinateurs', cle: 'cuNiv', choix: [[1, 'Faciles'], [2, 'Réfléchissent']], defaut: 2 },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `64 cases, 65 mangues et 3 siestes pour chacun. ${o.cuN > 3 ? 'À 5 ou 6, la course est plus longue et plus bousculée.' : 'À 4, une vingtaine de tours.'}` + resultatsHTML({ manches: cuStats().parties, gagnees: cuStats().gagnees }, 'course'),
+    }],
+    lancer: o => cuStart({ nai: o.cuN, cartes: o.cuCartes, arrivee: o.cuArr, fin: o.cuFin, vu: o.cuVu !== 'non', niv: o.cuNiv }),
+    regles: o => avecTemp(CU, { n: o.cuN + 1, O: { cartes: o.cuCartes, arrivee: o.cuArr, fin: o.cuFin, vu: o.cuVu !== 'non', niv: o.cuNiv } }, cuRulesHTML),
+    test: T => cuStart({ nai: T.n || 3, cartes: T.cartes, arrivee: T.arrivee, fin: T.fin, vu: T.vu, niv: T.niv }),
 });
 // =====================================================================
 // LE YAMS : la grille se compose (colonnes, lignes, ordre, valeurs) et s'enregistre sous un nom.
