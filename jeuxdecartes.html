@@ -808,9 +808,9 @@
     #vingtneuf { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 58px; --ch: 84px; --tw: 50px; --th: 72px; --cg: 92px; }
     #vingtneuf[hidden] { display: none; }
     #vn-stats .chip { font-size: 12.5px; white-space: nowrap; }
-    #vn-info { display: flex; align-items: center; justify-content: center; gap: 5px; height: 42px; flex-shrink: 0; background: rgba(0,0,0,0.2); padding: 0 8px; cursor: pointer; }
+    #vn-info { display: flex; align-items: center; justify-content: center; gap: 5px; height: 50px; flex-shrink: 0; background: rgba(0,0,0,0.2); padding: 0 6px; cursor: pointer; }
     .vnt1 { flex: 1 1 0; max-width: 220px; min-width: 0; text-align: center; background: rgba(255,255,255,0.1); border-radius: 7px; padding: 1px 2px 2px; white-space: nowrap; } .vnt1 small { display: block; font-size: 11px; line-height: 14px; overflow: hidden; text-overflow: ellipsis; } .vnt1 b { display: block; font-size: 15px; line-height: 18px; } .vnt1.un { background: #ffd54f; color: #222; }
-    .vnat { flex: 0 0 74px; text-align: center; font-size: 11px; line-height: 14px; } .vnat span { display: inline-flex; align-items: center; justify-content: center; background: #fff; border-radius: 6px; width: 34px; height: 21px; font-size: 18px; } .vnat span.vide { background: rgba(255,255,255,0.18); }
+    .vnat { flex: 0 0 132px; display: flex; align-items: center; justify-content: center; gap: 6px; } .vnat span { display: inline-flex; align-items: center; justify-content: center; background: #fff; border-radius: 8px; width: 42px; height: 42px; font-size: 34px; flex-shrink: 0; line-height: 1; } .vnat div { min-width: 0; text-align: left; } .vnat b { display: block; font-size: 16px; line-height: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #ffd54f; } .vnat small { display: block; font-size: 13px; line-height: 16px; white-space: nowrap; } .vnat span.vide { background: rgba(255,255,255,0.18); }
     #vn-pts { display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; flex-shrink: 0; margin-top: 4px; white-space: nowrap; } #vn-pts > span { font-size: 11px; line-height: 13px; text-align: center; opacity: .85; }
     .vnc { display: flex; align-items: baseline; justify-content: center; gap: 6px; width: 132px; height: 38px; border-radius: 10px; background: #fff; color: #222; line-height: 38px; } .vnc small { font-size: 13px; font-weight: 700; } .vnc b { font-size: 27px; font-weight: 800; min-width: 32px; text-align: center; } .vnc i { font-style: normal; font-size: 12px; opacity: .75; min-width: 38px; } .vnc.ok { background: #ffd54f; }
     #vn-tab { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--cg) minmax(0, 1fr) var(--cg); align-content: center; justify-items: center; align-items: center; gap: 6px; padding: 6px; }
@@ -825,13 +825,13 @@
     #vn-msg { text-align: center; font-size: 14px; line-height: 1.3; padding: 2px 12px; height: 5.3em; display: flex; flex-direction: column; justify-content: center; overflow: hidden; } #vn-msg.err { color: #ffe082; } #vn-msg.petit { font-size: 12.5px; height: calc(14px * 5.3); line-height: 1.2; }
     #vn-acts { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 2px 8px; height: 44px; } #vn-acts .act { padding: 8px 12px; font-size: 14px; white-space: nowrap; } #vn-acts .act.go { background: #ffd54f; color: #222; } #vn-acts .act.at { background: #fff; color: #222; font-size: 23px; line-height: 1; padding: 6px 0; width: 50px; } #vn-acts .act.at.r { color: #d32f2f; } #vn-acts .act.at.sel { background: #ffd54f; box-shadow: 0 0 0 3px #fff; }
     #vn-acts .act.pm { width: 40px; padding: 7px 0; font-size: 18px; font-weight: 800; background: #fff; color: #222; } #vn-acts .act:disabled { opacity: 0.45; } #vn-acts .pr { min-width: 34px; text-align: center; font-size: 22px; font-weight: 800; color: #ffd54f; }
-    .vncase .l .dit { background: #fff; color: #222; border-radius: 8px; padding: 0 8px; font-weight: 700; } .vncase .l .dit.passe { background: rgba(255,255,255,0.25); color: inherit; }
+    .vncase .l .dit { background: #fff; color: #222; border-radius: 8px; padding: 0 8px; font-weight: 700; } .vncase .l .dit.pr { background: #ffd54f; } .vncase.turn .l .dit.pr { background: #fff; } .vncase .l .dit.passe { background: rgba(255,255,255,0.25); color: inherit; }
     #vn-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; white-space: nowrap; }
     #vn-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); height: var(--ch); box-sizing: content-box; } #vn-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; } #vn-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); } #vn-hand .card.no { filter: brightness(0.64) saturate(1.4); }
     #vn-hand .vndos { width: var(--cw); height: var(--ch); border-radius: 7px; background: repeating-linear-gradient(45deg, #2d6cdf 0 6px, #4f86ea 6px 12px); border: 3px solid #fff; box-sizing: border-box; flex-shrink: 0; }
     .vnpl { padding: 5px 0; border-bottom: 1px solid #e3e3e3; font-size: 14px; } .vnpl small { color: #666; } .vnpl .r { color: #c62828; } table.sheet.vnfin td:first-child { text-align: left; } table.sheet.vnfin tr.moi td { background: #fff3c4; }
     @media (min-width: 390px) and (min-height: 760px) { #vingtneuf { --tw: 60px; --th: 87px; --cg: 100px; --cw: 62px; --ch: 90px; } }
-    @media (max-width: 345px), (max-height: 600px) { #vn-pts { height: 32px; margin-top: 2px; } .vnc { height: 30px; line-height: 30px; width: 118px; } .vnc b { font-size: 22px; } #vingtneuf { --tw: 42px; --th: 61px; --cg: 82px; --cw: 48px; --ch: 69px; } #vn-info { height: 38px; } .vnat { flex-basis: 60px; font-size: 10.5px; } .vncase { font-size: 11.5px; } #vn-msg { font-size: 13px; height: 5.4em; } #vn-msg.petit { font-size: 11.8px; height: calc(13px * 5.4); } #vn-hand { padding: 17px 6px 6px; } #vn-tab { gap: 4px; padding: 4px; } #vn-acts .act { padding: 7px 9px; font-size: 13px; } #vn-acts .act.at { width: 44px; } }
+    @media (max-width: 345px), (max-height: 600px) { #vn-pts { height: 32px; margin-top: 2px; } .vnc { height: 30px; line-height: 30px; width: 118px; } .vnc b { font-size: 22px; } #vingtneuf { --tw: 42px; --th: 61px; --cg: 82px; --cw: 48px; --ch: 69px; } #vn-info { height: 42px; } .vnat { flex-basis: 112px; gap: 5px; } .vnat span { width: 36px; height: 36px; font-size: 29px; } .vnat b { font-size: 14.5px; line-height: 17px; } .vnat small { font-size: 12px; line-height: 14px; } .vncase { font-size: 11.5px; } #vn-msg { font-size: 13px; height: 5.4em; } #vn-msg.petit { font-size: 11.8px; height: calc(13px * 5.4); } #vn-hand { padding: 17px 6px 6px; } #vn-tab { gap: 4px; padding: 4px; } #vn-acts .act { padding: 7px 9px; font-size: 13px; } #vn-acts .act.at { width: 44px; } }
     @media (min-width: 700px) and (min-height: 700px) { #vingtneuf { --tw: 78px; --th: 112px; --cg: 180px; --cw: 80px; --ch: 115px; } #vn-tab { grid-template-columns: var(--cg) 330px var(--cg); justify-content: center; } }
     /* téléphone couché : la table à gauche, ta main à droite */
     @media (min-width: 560px) and (max-height: 500px) {
@@ -2750,7 +2750,7 @@
     .tgcase { min-width: 0; min-height: 0; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 3px 5px; font-size: 11.5px; line-height: 1.25; overflow: hidden; border: 2px solid transparent; box-sizing: border-box; display: flex; flex-direction: column; } .tgcase.turn { border-color: #ffd54f; }
     .tgcase .n { display: flex; justify-content: space-between; align-items: center; gap: 4px; height: 20px; flex-shrink: 0; white-space: nowrap; } .tgcase .n b { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; } .tgcase.turn .n b { background: #ffd54f; color: #222; border-radius: 8px; padding: 0 6px; } .tgcase .k { font-weight: 700; font-size: 12.5px; } .tgcase .k.peu { color: #ffb74d; } .tgcase .e { height: 15px; flex-shrink: 0; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tgser { flex: 1; min-height: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px 6px; overflow-y: auto; padding: 3px 1px; }
-    .tgser.petit { --mw: 19px; --pas: 14px; gap: 3px; }
+    .tgser.serre { --pas: calc(var(--mw) * .55); gap: 3px 5px; } .tgser.petit { --mw: 23px; --pas: 12.5px; gap: 2px 4px; }
     .tgm { display: flex; border-radius: 6px; cursor: pointer; padding: 1px; height: max-content; } .tgm .card { width: var(--mw); height: calc(var(--mw) * 1.4); --w: var(--mw); flex-shrink: 0; margin-right: calc(var(--pas) - var(--mw)); } .tgm .card:last-child { margin-right: 0; } .tgm .card .mid { display: none; } .tgm .card .rk { font-size: calc(var(--mw) * .5); line-height: 1.05; }
     .tgm.va { box-shadow: 0 0 0 2px #fff; } .tgm.cible { box-shadow: 0 0 0 3px #ff9800; background: #ff9800; } .tgm.neuf { box-shadow: 0 0 0 2px #4fc3f7; }
     #tg-cen { grid-column: 1 / 3; display: flex; justify-content: center; align-items: center; gap: 26px; padding: 2px 0; } .tgpile { position: relative; cursor: pointer; text-align: center; font-size: 11px; line-height: 14px; } .tgpile .card { width: var(--pw); height: calc(var(--pw) * 1.42); --w: var(--pw); margin: 0 auto; position: relative; } .tgpile .card.vide { background: transparent; border: 2px dashed rgba(255,255,255,.35); box-shadow: none; box-sizing: border-box; } .tgpile.glow .card { box-shadow: 0 0 0 3px #ffd54f, 0 2px 6px rgba(0,0,0,.4); }
@@ -2765,7 +2765,7 @@
     .tgex { display: inline-flex; vertical-align: middle; margin: 2px 7px 2px 0; } .tgex .card { width: 25px; height: 36px; --w: 25px; margin-right: -7px; flex-shrink: 0; } .tgex .card:last-child { margin-right: 0; } .tgex.lib { opacity: .92; border-bottom: 3px solid #c62828; } .tgex.ser { border-bottom: 3px solid #2e7d32; } table.sheet.tgcomb td { text-align: left !important; vertical-align: middle; font-size: 13px; }
     table.sheet.tgfin td, table.sheet.tgfin th { padding-left: 3px; padding-right: 3px; } table.sheet.tgfin td:first-child { text-align: left; } table.sheet.tgfin tr.moi td { background: #fff3c4; font-weight: 700; } .tgpaie { font-size: 13px; line-height: 1.45; text-align: left; width: fit-content; margin: 6px auto; } .tgmain { text-align: left; font-size: 13px; margin: 4px 0; }
     @media (min-width: 390px) and (min-height: 760px) { #tongits { --cw: 60px; --ch: 87px; --mw: 32px; --pas: 23px; --pw: 58px; } }
-    @media (max-width: 345px), (max-height: 600px) { #tongits { --cw: 46px; --ch: 66px; --mw: 23px; --pas: 16px; --pw: 38px; } #tg-info { height: 36px; } #tg-msg { font-size: 12.5px; height: 4.9em; } #tg-msg.petit { font-size: 11.2px; height: calc(12.5px * 4.9); line-height: 1.12; } #tg-acts { height: 40px; gap: 4px; } #tg-acts .act { padding: 8px 9px; font-size: 13px; } #tg-me { font-size: 12px; height: 24px; } .tgpile { font-size: 10.5px; line-height: 12px; } .tgcase { font-size: 11px; } .tgser { gap: 3px 4px; padding: 2px 1px; } table.sheet.tgfin td, table.sheet.tgfin th { font-size: 12px; } }
+    @media (max-width: 345px), (max-height: 600px) { #tongits { --cw: 46px; --ch: 66px; --mw: 24px; --pas: 16px; --pw: 38px; } #tg-info { height: 36px; } #tg-msg { font-size: 12.5px; height: 4.9em; } #tg-msg.petit { font-size: 11.2px; height: calc(12.5px * 4.9); line-height: 1.12; } #tg-acts { height: 40px; gap: 4px; } #tg-acts .act { padding: 8px 9px; font-size: 13px; } #tg-me { font-size: 12px; height: 24px; } .tgpile { font-size: 10.5px; line-height: 12px; } .tgcase { font-size: 11px; } .tgser { gap: 3px 4px; padding: 2px 1px; } table.sheet.tgfin td, table.sheet.tgfin th { font-size: 12px; } }
     @media (min-width: 700px) and (min-height: 700px) { #tongits { --cw: 78px; --ch: 113px; --mw: 44px; --pas: 31px; --pw: 70px; } #tg-msg { font-size: 15px; } .tgcase { font-size: 13px; } .tgcase .n { height: 24px; } .tgcase .e { height: 18px; } }
     /* téléphone couché : la table à gauche, ta main à droite */
     @media (min-width: 560px) and (max-height: 500px) {
@@ -3615,6 +3615,32 @@
     @media (max-width: 420px) { #cu-joueurs.serre .cumg { display: none; } }
     @media (max-width: 345px) { #cu-acts .act { font-size: 12.5px; padding: 3px 6px; } #cu-msg { font-size: 12px; } .cuj { font-size: 10px; } #cu-joueurs.serre b { font-size: 11px; } #cu-joueurs.serre .cuj > span { gap: 1px; } #cu-joueurs.serre .cuv { width: 16px; height: 16px; } }
     @media (min-width: 700px) and (min-height: 600px) { .cuc .no { font-size: 13px; } .cuc .px { font-size: 13px; } #cu-msg { font-size: 15px; height: 62px; } .cuj { font-size: 13px; height: 62px; } #cu-board.haut .px { top: 17px; } }
+    /* ===================== LES CINQ COURONNES DU DRAGON ===================== */
+    #couronnes { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 1000px; margin: 0 auto; } #couronnes[hidden] { display: none; }
+    #kr-joueurs { display: flex; gap: 3px; padding: 4px 4px 3px; justify-content: center; flex-shrink: 0; }
+    .krj { flex: 1 1 0; max-width: 170px; min-width: 0; height: 50px; box-sizing: border-box; padding: 2px; border-radius: 9px; background: rgba(0,0,0,.3); border: 2px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: space-between; line-height: 1.1; font-size: 11.5px; white-space: nowrap; overflow: hidden; cursor: pointer; } .krj.turn { background: #ffd54f; color: #222; }
+    .krj .nom { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-weight: 700; } .krj .fo { font-size: 11px; letter-spacing: 1px; } .krj .fo i { font-style: normal; opacity: .22; } .krj .tr { display: flex; gap: 2px; height: 14px; align-items: center; } .krj .tr small { opacity: .7; }
+    .krpt { display: inline-block; min-width: 13px; height: 13px; line-height: 13px; border-radius: 4px; text-align: center; font-size: 10.5px; font-weight: 800; box-sizing: border-box; box-shadow: 0 0 0 .5px rgba(0,0,0,.6); }
+    #kr-board { position: relative; flex: 1 1 0; min-height: 0; margin: 0 4px; border-radius: 10px; overflow: hidden; background: #2f6b35; } #kr-board > svg.fond { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .krc { position: absolute; box-sizing: border-box; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; } .krc > svg { width: 100%; height: 100%; display: block; } .krc .no { position: absolute; left: 3px; top: 1px; font-size: 8.5px; font-weight: 700; color: rgba(60,35,0,.6); line-height: 1.1; }
+    .krc.dos { background: #c99a3f; border: 1.5px solid #6d4a10; background-image: radial-gradient(circle at 50% 50%, rgba(255,240,190,.55) 0 22%, transparent 24%), repeating-linear-gradient(45deg, rgba(110,70,10,.16) 0 4px, transparent 4px 8px); } .krc.dos::after { content: '?'; font-weight: 800; color: #5b3b08; font-size: 13px; }
+    .krc.vue { background: #fff8e4; border: 1.5px solid #6d4a10; } .krc.epee { background: #dcebf7; } .krc.tresor { background: #fff0b8; } .krc.piege { background: #d9c3a5; } .krc.monstre { background: #f6cbc2; border-color: #a32012; } .krc.but { box-shadow: 0 0 0 3px #ff3d00; z-index: 3; }
+    .krpion { position: absolute; left: 0; top: 0; z-index: 4; transition: transform .15s linear; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); } .krpion svg { width: 100%; height: 100%; display: block; overflow: visible; } .krpion.act { z-index: 6; } .krpion.sel svg .corps { stroke: #ff3d00; stroke-width: 3; }
+    #kr-antre { position: absolute; z-index: 2; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; } #kr-des { background: rgba(20,12,4,.72); border-radius: 9px; padding: 4px 6px; display: flex; gap: 7px; align-items: center; color: #fff; font-size: 12px; font-weight: 700; margin-bottom: 4px; } #kr-des:empty { visibility: hidden; } .krde { text-align: center; line-height: 1.1; } .krde svg { width: 34px; height: 34px; display: block; margin: 0 auto 1px; } .krde small { font-size: 10px; font-weight: 600; white-space: nowrap; }
+    #kr-bas { flex-shrink: 0; width: 100%; max-width: 640px; margin: 0 auto; padding: 3px 4px calc(5px + env(safe-area-inset-bottom)); box-sizing: border-box; }
+    #kr-chev { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; height: 54px; } .krv { min-width: 0; position: relative; border: 2px solid transparent; border-radius: 9px; background: rgba(0,0,0,.3); color: #fff; padding: 1px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; font-size: 10.5px; line-height: 1.15; cursor: pointer; white-space: nowrap; overflow: hidden; } .krv .ro { position: absolute; left: 4px; top: 1px; font-size: 12px; font-weight: 800; color: #ffd54f; } .krv .et { position: absolute; right: 3px; top: 1px; font-size: 13px; line-height: 1.1; } .krv svg { width: 30px; height: 32px; overflow: visible; } .krv.peut { border-color: #fff; } .krv.sel { background: #ff3d00; border-color: #fff; } .krv.fini { background: rgba(255,255,255,.12); }
+    #kr-msg { height: 52px; font-size: 13px; line-height: 1.25; text-align: center; overflow-y: auto; display: flex; align-items: center; justify-content: center; } #kr-msg > div { max-height: 100%; } #kr-msg.err { color: #ffe082; } #kr-msg.petit { font-size: 11.8px; line-height: 1.2; }
+    #kr-acts { height: 46px; display: flex; justify-content: center; align-items: center; gap: 5px; } #kr-acts .act { min-height: 42px; padding: 3px 11px; font-size: 14px; line-height: 1.15; min-width: 0; white-space: nowrap; } #kr-acts .act.go { background: #ffd54f; color: #222; } #kr-acts .act.non { opacity: .55; } #kr-acts .act.de { padding: 2px; width: 42px; } #kr-acts .act.de svg { width: 34px; height: 34px; display: block; margin: 0 auto; } #kr-acts .act.de.sel { box-shadow: 0 0 0 3px #ff3d00; } #kr-acts .act.sorc { background: #6a2c91; color: #fff; font-weight: 800; }
+    .krleg { display: flex; align-items: center; gap: 9px; margin: 6px 0; } .krleg > i { position: relative; width: 44px; height: 36px; flex-shrink: 0; } .krleg > i .krc { inset: 0; } .krord { display: inline-flex; gap: 2px; vertical-align: middle; } .krord .krpt { min-width: 19px; height: 19px; line-height: 19px; font-size: 12px; } .krord .krpt.ok { box-shadow: 0 0 0 2px #2e7d32; } .krord .krpt.ko { opacity: .4; }
+    table.sheet.krfin td, table.sheet.krfin th { padding-left: 3px; padding-right: 3px; } table.sheet.krfin td:first-child { text-align: left; } table.sheet.krfin tr.moi td { background: #fff3c4; font-weight: 700; }
+    .krchoix { display: grid; gap: 6px; margin: 8px 0; } .krchoix button { border: 0; border-radius: 10px; padding: 8px; background: #f1ecdc; font-size: 14px; text-align: left; cursor: pointer; }
+    @media (max-width: 345px), (max-height: 600px) { #kr-chev { height: 50px; } .krv svg { width: 27px; height: 28px; } #kr-msg { font-size: 12px; height: 48px; } #kr-msg.petit { font-size: 11px; } #kr-acts { height: 42px; gap: 4px; } #kr-acts .act { font-size: 12.5px; padding: 3px 7px; min-height: 38px; } .krj { font-size: 10.5px; height: 48px; } .krj .tr { gap: 1px; } .krj .krpt { min-width: 10px; } .krde svg { width: 28px; height: 28px; } }
+    @media (min-width: 560px) and (max-height: 500px) {
+        #couronnes { display: grid; grid-template-columns: 1fr 250px; grid-template-rows: auto auto minmax(0, 1fr); max-width: none; } #couronnes[hidden] { display: none; } #couronnes header { grid-column: 1 / 3; }
+        #kr-board { grid-column: 1; grid-row: 2 / 4; margin: 3px; } #kr-joueurs { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px 4px 0 0; } #kr-joueurs.peu { grid-template-columns: repeat(2, 1fr); } .krj { height: 46px; } #kr-bas { grid-column: 2; grid-row: 3; padding: 3px 4px 4px 0; display: flex; flex-direction: column; min-height: 0; }
+        #kr-chev { flex-shrink: 0; height: 50px; } .krv { font-size: 9px; } #kr-msg, #kr-msg.petit { flex: 1; height: auto; min-height: 0; font-size: 12px; } #kr-msg.petit { font-size: 11px; } #kr-acts { height: auto; min-height: 42px; flex-wrap: wrap; flex-shrink: 0; } #kr-acts .act { min-height: 38px; padding: 2px 8px; font-size: 13px; } .krde svg { width: 28px; height: 28px; }
+    }
+    @media (min-width: 700px) and (min-height: 600px) { #kr-msg { font-size: 15px; } .krj { font-size: 13.5px; height: 58px; } .krj .fo { font-size: 13px; } .krpt { min-width: 16px; height: 16px; line-height: 16px; font-size: 12px; } .krc .no { font-size: 11px; } .krc.dos::after { font-size: 20px; } .krde svg { width: 48px; height: 48px; } .krde small { font-size: 13px; } }
     /* ===================== LE YAMS ===================== */
     #yams { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; } #yams[hidden] { display: none; }
     #ym-joueurs { display: flex; gap: 4px; padding: 4px 6px; justify-content: center; flex-shrink: 0; }
@@ -5064,6 +5090,19 @@
     <div id="cu-board"></div>
     <div id="cu-bas"><div id="cu-moi"></div><div id="cu-msg"></div><div id="cu-acts"></div></div>
 </div>
+<div id="couronnes" hidden>
+    <header>
+        <button class="top-btn" id="kr-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Les Cinq Couronnes</span>
+        <span style="flex:1"></span>
+        <span id="kr-ibz"></span>
+        <button class="top-btn" id="kr-hint" title="Indice">💡</button>
+        <button class="top-btn" id="kr-rules" title="Règles">?</button>
+    </header>
+    <div id="kr-joueurs"></div>
+    <div id="kr-board"></div>
+    <div id="kr-bas"><div id="kr-chev"></div><div id="kr-msg"></div><div id="kr-acts"></div></div>
+</div>
 <div id="yams" hidden>
     <header>
         <button class="top-btn" id="ym-menu" title="Menu : grille, statistiques, écran de départ">☰</button>
@@ -5268,7 +5307,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.75';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.77';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -12250,7 +12289,7 @@ function vnRender() {
     const can = vnPeut(), joue = S.ph === 'joue', ench = S.ph === 'enchere';
     $('vn-stats').innerHTML = joue ? `<span class="chip">donne ${VN.donne}</span>${S.contre ? `<span class="chip" style="background:#ffd54f;color:#222">× ${vnMise(S)}</span>` : ''}` : `<span class="chip">donne ${VN.donne}</span>`;
     const tete = VN.J[0] - VN.J[1], bo = e => `<div class="vnt1${(e ? -tete : tete) > 0 ? ' un' : ''}"><small>${e ? 'Eux' : 'Nous'} · total</small><b>${vnSg(VN.J[e])}</b></div>`, at = vnConnu();      // les totaux de la partie, toujours visibles
-    $('vn-info').innerHTML = bo(0) + `<div class="vnat"><span class="${at ? '' : 'vide'}">${at ? vnSy(S.at) : S.at >= 0 ? '🔒' : '?'}</span><div>${S.prix ? `${S.prix} · ${S.pren ? vnName(S.pren) : 'toi'}` : 'atout'}</div></div>` + bo(1) + infoBtn('vn-i');
+    $('vn-info').innerHTML = bo(0) + `<div class="vnat"><span class="${at ? '' : 'vide'}">${at ? vnSy(S.at) : S.at >= 0 ? '🔒' : '?'}</span><div>${S.prix ? `<b>${S.pren ? vnName(S.pren) : 'Toi'}</b><small>${ench ? 'annonce' : 'prend à'} ${S.prix}</small>` : '<small>atout</small>'}</div></div>` + bo(1) + infoBtn('vn-i');
     // les points de la donne, en grand : ce que chaque camp a déjà pris, et ce qu'il lui faut
     const camp = e => { const jeu = joue || S.over, but = vnBesoin(S), prend = S.pren % 2 === e, faut = prend ? but : (VN.O.dernier ? 29 : 28) - but + 1, x = S.pts[e]; return `<div class="vnc${jeu && x >= faut ? ' ok' : ''}"><small>${e ? 'Eux' : 'Nous'}</small><b>${jeu ? x : '–'}</b><i>${jeu ? `sur ${faut}` : ''}</i></div>`; };
     $('vn-pts').innerHTML = camp(0) + `<span>points<br>de la donne</span>` + camp(1);
@@ -12258,7 +12297,7 @@ function vnRender() {
     for (let p = 1; p < 4; p++) {
         const d = document.createElement('div'), x = S.ench.filter(y => y.p === p).pop();
         d.className = `vncase p${p}${!S.over && S.turn === p ? ' turn' : ''}${p === 2 ? ' ami' : ''}`;
-        const l2 = ench || S.ph === 'atout' ? (x ? `<span class="dit${x.v === null ? ' passe' : ''}">${x.v === null ? 'passe' : x.v}</span>` : '') : S.paire === p ? '👑 la paire' : S.cqui.includes(p) ? (S.cqui.indexOf(p) ? 'surcontre' : 'contre') : S.pren === p ? `a pris à ${S.prix}` : '';
+        const l2 = ench || S.ph === 'atout' ? (x ? `<span class="dit${x.v === null ? ' passe' : ''}">${x.v === null ? 'passe' : x.v}</span>` : '') : S.paire === p ? '👑 la paire' : S.cqui.includes(p) ? (S.cqui.indexOf(p) ? 'surcontre' : 'contre') : S.pren === p ? `<span class="dit pr">preneur</span>` : '';
         d.innerHTML = `<b class="n">${vnName(p)}${S.dealer === p ? ' <span class="potag d">D</span>' : ''}</b><span class="l">${l2}</span>`;
         T.appendChild(d);
     }
@@ -37400,8 +37439,8 @@ function tgRender() {
     $('tg-info').innerHTML = `<div class="tgt0">Total</div>${TG.J.map((x, p) => `<div class="tgt1${jeu && x === tete ? ' un' : ''}"><small>${tgName(p)}${TG.O.pot && TG.serie.p === p ? ' 🔥' : ''}</small><b>${tgSg(x)}</b></div>`).join('')}${TG.O.pot ? `<div class="tgt1 pot"><small>Cagnotte</small><b>${TG.pot}</b></div>` : ''}${infoBtn('tg-i')}`;
     tgCase(1); tgCase(2); $('tg-p0').innerHTML = tgSeriesH(0);
     document.querySelectorAll('#tg-tab .tgser').forEach(z => {                              // une longue suite se resserre, beaucoup de séries se font plus petites
-        const serre = () => z.querySelectorAll('.tgm').forEach(m => { const n = m.children.length, w = m.firstChild.offsetWidth, W = z.clientWidth - 4; if (m.offsetWidth > W && n > 1) m.style.setProperty('--pas', Math.floor((W - w - 2) / (n - 1)) + 'px'); });
-        serre(); if (z.scrollHeight > z.clientHeight + 3) { z.classList.add('petit'); serre(); }
+        const serre = () => z.querySelectorAll('.tgm').forEach(m => { m.style.removeProperty('--pas'); const n = m.children.length, w = m.firstChild.offsetWidth, W = z.clientWidth - 4; if (m.offsetWidth > W && n > 1) m.style.setProperty('--pas', Math.floor((W - w - 2) / (n - 1)) + 'px'); });
+        serre(); for (const k of ['serre', 'petit']) if (z.scrollHeight > z.clientHeight + 3) { z.classList.add(k); serre(); }      // d'abord on rapproche les cartes, sans les rapetisser
     });
     const h0 = tgHaut(S), can = tgPeut(), deb = can && S.phase === 'debut', prises = deb ? tgPrises(S, 0) : [];
     $('tg-cen').innerHTML = `<div class="tgpile${deb ? ' glow' : ''}" data-pile="pioche">${S.stock.length ? tgCarteH(null) : '<div class="card vide"></div>'}Pioche : ${S.stock.length}</div><div class="tgpile${prises.length ? ' glow' : ''}" data-pile="defausse">${h0 === null ? '<div class="card vide"></div>' : tgCarteH(h0)}Défausse</div>`;
@@ -49111,6 +49150,473 @@ declareJeu({
     lancer: o => cuStart({ nai: o.cuN, cartes: o.cuCartes, arrivee: o.cuArr, fin: o.cuFin, vu: o.cuVu !== 'non', niv: o.cuNiv }),
     regles: o => avecTemp(CU, { n: o.cuN + 1, O: { cartes: o.cuCartes, arrivee: o.cuArr, fin: o.cuFin, vu: o.cuVu !== 'non', niv: o.cuNiv } }, cuRulesHTML),
     test: T => cuStart({ nai: T.n || 3, cartes: T.cartes, arrivee: T.arrivee, fin: T.fin, vu: T.vu, niv: T.niv }),
+});
+// =====================================================================
+// LES CINQ COURONNES DU DRAGON : cinq chevaliers que tout le monde peut bouger vont prendre cinq couronnes au dragon et les rapportent ; chacun a un ordre d'arrivée secret.
+// D'après la règle du « Royaume des 5 Couronnes » de Max Gerchambeau (1987) ; le nom, le parcours et les dessins sont à nous.
+// Le chemin : case 0 le château, 1 à KR_D − 1 la forêt, KR_D l'antre du dragon. S.k[c] : l'avancée du chevalier c, de 0 à 2 × KR_D (au-delà de KR_D : il a sa couronne et il rentre).
+// S.car[case] : la carte posée { t: 'epee' | 'tresor' | 'piege' | 'monstre', vu, m (dessin du monstre) }, ou null.
+// =====================================================================
+const KR = { active: false, S: null, n: 4, O: { sorciere: 'crier', fin: 4, niv: 2 }, result: null, sel: null, de: 0, busy: false, gen: 0, errs: [], log: [] };
+const KR_D = 36, KR_FIN = 2 * KR_D, KR_PAQ = { epee: 15, monstre: 21, tresor: 15, piege: 9 };
+const krCase = k => (k <= KR_D ? k : KR_FIN - k);
+const krName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const krD6 = r => 1 + Math.floor(r() * 6), krD12 = r => 1 + Math.floor(r() * 12);
+function krMelange(L, rnd) { for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; }
+function krNouvelle(rnd = Math.random) {
+    const n = KR.n, P = []; for (const t in KR_PAQ) for (let i = 0; i < KR_PAQ[t]; i++) P.push({ t, m: i % 5 }); krMelange(P, rnd);
+    const ordres = []; while (ordres.length < n) { const o = krMelange([0, 1, 2, 3, 4], rnd); if (!ordres.some(x => x.join() === o.join())) ordres.push(o); }      // ordres[p][rang] : le chevalier voulu à ce rang
+    const S = { n, k: [0, 0, 0, 0, 0], arr: [], car: Array(KR_D + 1).fill(null), talon: P, rejet: [], pp: Array(n).fill(0), pt: Array.from({ length: n }, () => [0, 0, 0, 0, 0]), banque: [7, 7, 7, 7, 7], ordres, first: 0, turn: 0, tours: 1, phase: 'A', essai: false, duel: [], des: null, reste: [], bouge: [], sept: false, done: false };
+    for (let c = 1; c < KR_D; c++) S.car[c] = Object.assign(P.pop(), { vu: false });
+    S.first = S.turn = Math.floor(rnd() * n); return S;
+}
+const krRentre = (S, c) => S.arr.includes(c);
+const krObst = (S, c) => { const x = S.k[c] > 0 && S.k[c] < KR_FIN ? S.car[krCase(S.k[c])] : null; return x && x.vu && (x.t === 'piege' || x.t === 'monstre') ? x : null; };       // ce qui bloque le chevalier c
+const krSur = (S, q) => [0, 1, 2, 3, 4].filter(c => !krRentre(S, c) && krCase(S.k[c]) === q);
+const krLibres = S => [0, 1, 2, 3, 4].filter(c => !krRentre(S, c) && !krObst(S, c));
+function krPioche(S, rnd) { if (!S.talon.length) { S.talon = krMelange(S.rejet, rnd); S.rejet = []; } return S.talon.pop() || null; }
+function krQuitte(S, q, rnd) { if (q > 0 && q < KR_D && !S.car[q] && !krSur(S, q).length) { const x = krPioche(S, rnd); if (x) { x.vu = true; S.car[q] = x; } } }      // la case vide reçoit une nouvelle carte, visible
+function krJette(S, q) { const x = S.car[q]; if (x) { S.car[q] = null; S.rejet.push(x); } }
+function krPP(S, p, d) { const a = S.pp[p]; S.pp[p] = Math.max(0, Math.min(3, a + d)); return S.pp[p] - a; }
+const krDoit = S => S.phase === 'A' && !S.essai && !krLibres(S).length;                   // tous bloqués : il faut tenter quelque chose
+
+// --- Phase A : combattre un monstre, sortir d'un piège, ou provoquer un duel ---
+function krTente(S, c, rnd = Math.random) {
+    const p = S.turn, x = krObst(S, c); if (S.phase !== 'A' || !x || S.duel.length || S.done) return { ok: false };
+    const q = krCase(S.k[c]), r = { ok: true, q: 'tente', p, c, t: x.t, m: x.m, pp: S.pp[p], jets: [] }; let g;
+    if (x.t === 'piege') { const d = krD12(rnd); r.jets.push([d]); g = d + S.pp[p] >= 7; }
+    else for (;;) { const m = krD12(rnd), d = krD12(rnd); r.jets.push([d, m]); if (d + S.pp[p] !== m) { g = d + S.pp[p] > m; break; } }
+    r.gagne = g; const bloques = !krLibres(S).length; S.essai = true;
+    if (g) { krJette(S, q); r.dpp = krPP(S, p, 1); }
+    else if (!S.pp[p] || bloques) { r.dpp = krPP(S, p, -1); r.fini = true; krSuivant(S); }      // plus de force pour payer, ou aucun chevalier libre : le tour est fini
+    else { r.dpp = krPP(S, p, -1); S.phase = 'B'; r.versB = true; }
+    return r;
+}
+const krDuelNon = (S, p, a) => (S.phase !== 'A' || S.turn !== p ? 'Le duel se demande avant de lancer les dés.' : S.pp[p] < 3 ? 'Il faut avoir 3 points de force pour provoquer un duel.' : krDoit(S) ? 'Tous les chevaliers sont bloqués : essaie d\'abord d\'en libérer un.' : a !== undefined && S.duel.includes(a) ? 'Tu l\'as déjà affronté pendant ce tour.' : a !== undefined && !S.pt[a].some(x => x) ? 'Ce joueur n\'a aucun trésor.' : '');
+function krDuel(S, a, col, rnd = Math.random) {                                           // provoquer le joueur a, pour ses trésors de la couleur col
+    const p = S.turn; if (krDuelNon(S, p, a) || a === p || !S.pt[a][col] || S.done) return { ok: false };
+    const r = { ok: true, q: 'duel', p, a, col, pp: [S.pp[p], S.pp[a]], jets: [] }; let x, y;
+    do { x = krD12(rnd); y = krD12(rnd); r.jets.push([x, y]); } while (x + S.pp[p] === y + S.pp[a]);
+    S.duel.push(a); r.gagne = x + S.pp[p] > y + S.pp[a];
+    if (r.gagne) { r.v = S.pt[a][col]; S.pt[p][col] += r.v; S.pt[a][col] = 0; }
+    else { krPP(S, p, -1); r.dpp = krPP(S, a, 1); r.rend = krMieux(S, a, S.pt[p]); if (r.rend >= 0) { S.pt[p][r.rend]--; S.pt[a][r.rend]++; } r.fini = true; krSuivant(S); }
+    return r;
+}
+function krMieux(S, p, L) { let b = -1, bz = -1; for (let c = 0; c < 5; c++) if (L[c]) { const z = S.done ? 1 : 1 + krProba(S, p)[c]; if (z > bz) { bz = z; b = c; } } return b; }      // la couleur qui vaut le plus pour p
+
+// --- Phase B : les dés ---
+function krLance(S, rnd = Math.random) {
+    if (S.phase !== 'A' && S.phase !== 'B' || S.des || krDoit(S) || S.done) return { ok: false };
+    const p = S.turn, a = krD6(rnd), b = krD6(rnd); S.phase = 'B'; S.des = [a, b]; S.reste = a === b ? [2 * a] : [a, b]; S.bouge = []; S.sept = a + b === 7;
+    return { ok: true, q: 'des', p, des: [a, b], double: a === b, sept: S.sept };
+}
+function krSorciere(S, par, col = -1) {                                                   // on a crié « Sorcière ! » : un trésor, ou le tour passe
+    if (!S.sept || S.bouge.length || S.done) return { ok: false };
+    const p = S.turn, r = { ok: true, q: 'sorciere', p, par }; S.sept = false;
+    if (S.pt[p].some(x => x)) { const P = krProba(S, p); let b = col; if (b < 0 || !S.pt[p][b]) { b = -1; for (let c = 0; c < 5; c++) if (S.pt[p][c] && (b < 0 || P[c] < P[b])) b = c; } S.pt[p][b]--; S.banque[b]++; r.col = b; } else { r.passe = true; krSuivant(S); }
+    return r;
+}
+const krMobiles = S => (!S.des || S.done ? [] : S.des[0] === S.des[1] ? [0, 1, 2, 3, 4].filter(c => !krRentre(S, c)) : krLibres(S).filter(c => !S.bouge.includes(c)));
+function krVers(S, c, d, sens = 1) {                                                      // où irait-il ? (nombre, sans rien jouer)
+    const k = S.k[c]; if (sens < 0) return Math.max(k >= KR_D ? KR_D : 0, k - d);
+    if (k < KR_D) return Math.min(KR_D, k + d); return Math.min(KR_FIN, k + d);
+}
+function krBouge(S, c, d, sens = 1, rnd = Math.random) {
+    const dbl = S.des && S.des[0] === S.des[1], i = S.reste.indexOf(d); if (i < 0 || !krMobiles(S).includes(c) || (sens < 0 && !dbl)) return { ok: false };
+    const to = krVers(S, c, d, sens); if (to === S.k[c]) return { ok: false };
+    const p = S.turn, from = S.k[c], q0 = krCase(from), r = { ok: true, q: 'bouge', p, c, d, sens, from, to, E: [] };
+    S.sept = false; if (dbl && krObst(S, c)) { r.magie = S.car[q0].t; krJette(S, q0); }
+    S.reste.splice(i, 1); S.bouge.push(c); S.k[c] = to; krQuitte(S, q0, rnd);
+    if (from < KR_D && to === KR_D) {                                                     // l'antre : le combat, tout de suite ; à égalité on recommence
+        const e = { e: 'dragon', pp: S.pp[p], jets: [] }; let x, y; do { y = krD12(rnd); x = krD6(rnd); e.jets.push([x, y]); } while (x + S.pp[p] === y);
+        const z = x + S.pp[p] - y; e.gagne = z > 0; e.z = Math.abs(z); S.k[c] = KR_D + z; e.to = S.k[c]; r.E.push(e);
+    }
+    krArrive(S, p, c, r);
+    if (S.arr.length >= KR.O.fin) { krFin(S, rnd); r.fin = true; return r; }
+    if (!S.reste.length || !krMobiles(S).length) { r.fini = true; krSuivant(S); }
+    return r;
+}
+function krArrive(S, p, c, r) {
+    if (S.k[c] >= KR_FIN) { S.arr.push(c); r.E.push({ e: 'rentre', rang: S.arr.length }); return; }
+    const q = krCase(S.k[c]), x = S.car[q]; if (q === 0 || q === KR_D || !x) { r.E.push({ e: 'vide' }); return; }
+    const neuve = !x.vu; x.vu = true;
+    if (x.t === 'epee') { if (S.pp[p] < 3) { krPP(S, p, 1); krJette(S, q); r.E.push({ e: 'epee', neuve }); } else r.E.push({ e: 'epee', trop: true, neuve }); }
+    else if (x.t === 'tresor') { if (S.banque[c]) { S.banque[c]--; S.pt[p][c]++; krJette(S, q); r.E.push({ e: 'tresor', neuve }); } else r.E.push({ e: 'tresor', trop: true, neuve }); }
+    else r.E.push({ e: x.t, m: x.m, neuve });
+}
+function krSuivant(S) { S.turn = (S.turn + 1) % S.n; if (S.turn === S.first) S.tours++; S.phase = 'A'; S.essai = false; S.duel = []; S.des = null; S.reste = []; S.bouge = []; S.sept = false; }
+function krPoints(S, p) { const F = S.final, o = S.ordres[p], b = o.map((c, i) => F[i] === c); const cour = b.filter(x => x).length; let t2 = 0, t1 = 0; for (let c = 0; c < 5; c++) if (b[o.indexOf(c)]) t2 += S.pt[p][c]; else t1 += S.pt[p][c]; return { cour, t2, t1, tot: 4 * cour + 2 * t2 + t1 }; }
+function krFin(S, rnd) {                                                                  // le compte ; à égalité, un duel entre les premiers
+    S.done = true; S.phase = 'fin'; S.final = S.arr.concat([0, 1, 2, 3, 4].filter(c => !S.arr.includes(c)).sort((a, b) => S.k[b] - S.k[a])); S.pts = S.pp.map((_, p) => krPoints(S, p)); S.belle = [];
+    const m = Math.max(...S.pts.map(x => x.tot)); let E = S.pts.map((x, p) => p).filter(p => S.pts[p].tot === m);
+    while (E.length > 1) { const J = E.map(p => krD12(rnd) + S.pp[p]), h = Math.max(...J); S.belle.push(E.map((p, i) => [p, J[i]])); E = E.filter((_, i) => J[i] === h); }
+    S.w = E[0];
+}
+
+// --- L'ordinateur : il ne connaît que sa propre carte secrète. Il estime l'ordre d'arrivée probable, et ce que chaque coup y change. ---
+const KR_W = { bloc: 7, drag: 11, pp: 0.5, tr: 0.95, sig: 5, tour: 0.35, duel: 2.2 };
+function krTemps(S, c, bl) { const k = S.k[c]; return (KR_FIN - k) + (k < KR_D ? KR_W.drag : 0) + (bl === undefined ? (krObst(S, c) ? 1 : 0) : bl) * KR_W.bloc; }
+function krProba(S, p, B) {                                                               // pour chaque chevalier, la chance qu'il arrive à la place voulue par p
+    const T = [0, 1, 2, 3, 4].map(c => (krRentre(S, c) ? -1000 + S.arr.indexOf(c) : krTemps(S, c, B && B[c]))), R = [0, 0, 0, 0, 0], o = S.ordres[p];
+    for (let c = 0; c < 5; c++) {
+        if (T[c] < -900) { R[c] = o[S.arr.indexOf(c)] === c ? 1 : 0; continue; }
+        let L = [1]; for (let d = 0; d < 5; d++) if (d !== c) { const s = KR_W.sig + 0.16 * Math.max(0, Math.min(T[c], T[d] < -900 ? 0 : T[d])), a = T[d] < -900 ? 1 : 1 / (1 + Math.exp((T[d] - T[c]) / s)), N = Array(L.length + 1).fill(0); L.forEach((x, i) => { N[i] += x * (1 - a); N[i + 1] += x * a; }); L = N; }
+        R[c] = L[o.indexOf(c)];
+    }
+    return R;
+}
+function krVal(S, p, B) { const P = krProba(S, p, B); let v = KR_W.pp * S.pp[p]; for (let c = 0; c < 5; c++) v += 4 * P[c] + S.pt[p][c] * (1 + P[c]); return v; }
+function krArriveVal(S, p, B, c) {                                                        // ce que rapporte l'arrivée du chevalier c là où il est ; modifie B (chance d'être bloqué)
+    if (S.k[c] >= KR_FIN || S.k[c] === 0 || S.k[c] === KR_D) return 0;
+    const x = S.car[krCase(S.k[c])], R = { epee: 0.25, tresor: 0.25, piege: 0.15, monstre: 0.35 }; if (!x) return 0;
+    const f = t => (x.vu ? (x.t === t ? 1 : 0) : R[t]); B[c] = f('piege') * 0.8 + f('monstre'); return f('epee') * (S.pp[p] < 3 ? KR_W.pp : 0) + f('tresor') * (S.banque[c] ? KR_W.tr * 1.4 : 0);
+}
+function krEssai(S, p, L) {                                                               // la valeur d'une suite de déplacements [{ c, d, sens }]
+    const k = S.k.slice(), arr = S.arr.slice(), W = { k, arr, car: S.car, ordres: S.ordres, pp: S.pp, pt: S.pt, banque: S.banque }, B = [0, 1, 2, 3, 4].map(c => (!krRentre(S, c) && krObst(S, c) ? 1 : 0)); let v = 0;
+    for (const m of L) {
+        const from = k[m.c], to = krVers(W, m.c, m.d, m.sens); k[m.c] = to; B[m.c] = 0;
+        if (from < KR_D && to === KR_D) { const g = [0.21, 0.29, 0.38, 0.46][S.pp[p]]; k[m.c] = KR_D + (g * 3 - (1 - g) * 5); const T0 = k[m.c]; k[m.c] = Math.round(T0); if (k[m.c] >= KR_D) k[m.c] = KR_D - 1; }
+        else { if (to >= KR_FIN) arr.push(m.c); v += krArriveVal(W, p, B, m.c); }
+    }
+    return v + krVal(W, p, B);
+}
+function krPlans(S) {                                                                     // tous les déplacements possibles avec ces dés
+    const M = krMobiles(S), R = S.reste, P = [];
+    if (S.des[0] === S.des[1]) M.forEach(c => [1, -1].forEach(s => { if (krVers(S, c, R[0], s) !== S.k[c]) P.push([{ c, d: R[0], sens: s }]); }));
+    else if (R.length === 1 || M.length === 1) M.forEach(c => R.forEach(d => P.push([{ c, d, sens: 1 }])));
+    else M.forEach(a => M.forEach(b => { if (a !== b) P.push([{ c: a, d: R[0], sens: 1 }, { c: b, d: R[1], sens: 1 }]); }));
+    return P;
+}
+function krAi(p, rnd = Math.random) {                                                     // un coup : { q: 'tente', c } | { q: 'duel', a, col } | { q: 'lance' } | { q: 'bouge', c, d, sens }
+    const S = KR.S, sot = ((TEST && TEST.krNiv && TEST.krNiv[p]) || KR.O.niv) === 1;
+    if (S.des) { const P = krPlans(S); let b = null, bz = -1e9; for (const L of P) { const z = krEssai(S, p, L) + rnd() * (sot ? 3 : 0.02); if (z > bz) { bz = z; b = L; } } return Object.assign({ q: 'bouge' }, b[0]); }
+    if (S.phase === 'A' && !S.duel.length) {
+        const V = krVal(S, p), pp = S.pp[p], doit = krDoit(S), gm = [0.5, 0.58, 0.66, 0.73][pp], gp = [0.5, 0.58, 0.67, 0.75][pp], seul = !krLibres(S).length; let b = null, bz = doit ? -1e9 : 0;
+        for (let c = 0; c < 5; c++) if (!krRentre(S, c) && krObst(S, c)) {
+            const g = krObst(S, c).t === 'piege' ? gp : gm, B = [0, 1, 2, 3, 4].map(d => (!krRentre(S, d) && krObst(S, d) && krCase(S.k[d]) !== krCase(S.k[c]) ? 1 : 0));
+            const z = g * (krVal(S, p, B) - V + (pp < 3 ? KR_W.pp : 0)) - (1 - g) * (pp ? KR_W.pp + (seul ? KR_W.tour : 0) : KR_W.tour) + rnd() * (sot ? 0.6 : 0); if (z > bz) { bz = z; b = c; }
+        }
+        if (b !== null) return { q: 'tente', c: b };
+    }
+    if (S.phase === 'A' && S.pp[p] === 3 && !krDoit(S)) {
+        const P = krProba(S, p); let b = null, bz = KR_W.duel;
+        for (let a = 0; a < S.n; a++) if (a !== p && !S.duel.includes(a)) for (let c = 0; c < 5; c++) if (S.pt[a][c]) { const g = [0.72, 0.65, 0.58, 0.5][S.pp[a]], z = g * S.pt[a][c] * (1 + P[c]) - (1 - g) * (KR_W.pp + KR_W.tour + 1.2); if (z > bz) { bz = z; b = { q: 'duel', a, col: c }; } }
+        if (b && !(sot && rnd() < 0.7)) return b;
+    }
+    return { q: 'lance' };
+}
+// --- Réglages de l'écran, statistiques, enregistrement ---
+const krIsHuman = p => p === 0 && !(TEST && TEST.krBots);
+const krSpeed = () => ({ 'très lente': 2000, lente: 1300, normale: 850, rapide: 380 })[OPT.speed] || 850;
+const krFast = () => TEST && !TEST.realtime;
+const krWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, krFast() ? 0 : t));
+function krStats() { return Object.assign({ parties: 0, gagnees: 0, points: 0, couronnes: 0, sorcieres: 0 }, loadJSON('couronnes_stats', {})); }
+function krStat(fn) { const s = krStats(); fn(s); if (!(TEST && !TEST.krSave)) saveJSON('couronnes_stats', s); }
+function krSave() { if (TEST && !TEST.krSave) return; if (!KR.active || !KR.S) return; saveJSON('couronnes_game', { n: KR.n, O: KR.O, S: KR.S }); }
+function krFait(S, p, x, rnd) { return x.q === 'tente' ? krTente(S, x.c, rnd) : x.q === 'duel' ? krDuel(S, x.a, x.col, rnd) : x.q === 'lance' ? krLance(S, rnd) : krBouge(S, x.c, x.d, x.sens, rnd); }
+// =====================================================================
+// LES CINQ COURONNES DU DRAGON : les dessins, le plateau en spirale, le déroulement, les règles
+// =====================================================================
+const KR_COUL = [{ n: 'rouge', f: '#d92b2b', b: '#7d0f0f', t: '#fff', l: 'R' }, { n: 'bleu', f: '#2176d2', b: '#0c3a70', t: '#fff', l: 'B' }, { n: 'vert', f: '#2fa84a', b: '#0f5420', t: '#fff', l: 'V' }, { n: 'jaune', f: '#f7c623', b: '#86600a', t: '#222', l: 'J' }, { n: 'blanc', f: '#f7f7f2', b: '#666', t: '#222', l: 'Bl' }];
+const KR_ROM = ['I', 'II', 'III', 'IV', 'V'];
+const krPt = (c, t, cls = '') => `<span class="krpt ${cls}" style="background:${KR_COUL[c].f};color:${KR_COUL[c].t}">${t === undefined ? KR_COUL[c].l : t}</span>`;
+const krLe = c => `le <b>${KR_COUL[c].n}</b>`;
+const KR_COURONNE = c => `<path d="M9 9L7 0l5 4.500L16 -2l4 6.500L25 0l-2 9z" fill="${KR_COUL[c].f}" stroke="${KR_COUL[c].b}" stroke-width="1.300" stroke-linejoin="round"/><circle cx="16" cy="-2" r="1.500" fill="#ffd54f" stroke="#7a5200" stroke-width=".6"/>`;
+const krPionSvg = (c, cour) => { const k = KR_COUL[c]; return `<svg viewBox="0 0 32 36"><path class="corps" d="M5 35c0-9 3-13 6-14.500V12c0-5 10-5 10 0v8.500c3 1.500 6 5.500 6 14.500z" fill="${k.f}" stroke="${k.b}" stroke-width="1.500" stroke-linejoin="round"/><path d="M11 14c0-7 10-7 10 0v3.500H11z" fill="#c9d2da" stroke="#4a545c" stroke-width="1.200"/><path d="M12.500 13.700h7M16 14v3.500" stroke="#2b3238" stroke-width="1.300"/>${cour ? '' : `<path d="M16 8c1-4 6-5 8-2-2 0-4 2-8 2z" fill="${k.f}" stroke="${k.b}" stroke-width=".8"/>`}<path d="M10 22h12v5c0 4-6 6.500-6 6.500S10 31 10 27z" fill="#fff" stroke="${k.b}" stroke-width="1.200"/><text x="16" y="30.200" text-anchor="middle" font-size="${k.l.length > 1 ? 7 : 8.5}" font-weight="800" fill="#222" font-family="system-ui,sans-serif">${k.l}</text>${cour ? KR_COURONNE(c) : ''}</svg>`; };
+const krY = (x, y, r = 2.2) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#222" stroke-width=".7"/><circle cx="${x}" cy="${y + .3}" r="${r * .45}" fill="#111"/>`;
+const KR_MONSTRE = [
+    { n: 'l\'ogre', un: 'un ogre', d: `<path d="M8 36c-2-12 2-17 5-18-3-9 2-13 9-13s12 4 9 13c3 1 7 6 5 18z" fill="#8fae5a" stroke="#3d5220" stroke-width="1.300"/><path d="M13 8L9 3M31 8l4-5" stroke="#3d5220" stroke-width="2.500" stroke-linecap="round"/>${krY(18, 13)}${krY(26, 13)}<path d="M16 20q6 4 12 0" fill="#5a1c14" stroke="#3d2010"/><path d="M18 21v-3l1.500 3M26 21v-3l-1.500 3" fill="#fff" stroke="#555" stroke-width=".5"/>` },
+    { n: 'l\'araignée', un: 'une araignée géante', d: `<g fill="none" stroke="#2b1b33" stroke-width="2" stroke-linecap="round"><path d="M16 18C9 12 6 13 3 20M15 22c-7-2-10 1-11 8M17 26c-5 1-7 5-7 9M28 18c7-6 10-5 13 2M29 22c7-2 10 1 11 8M27 26c5 1 7 5 7 9"/></g><ellipse cx="22" cy="25" rx="9" ry="8" fill="#6a3d80" stroke="#2b1b33" stroke-width="1.200"/><circle cx="22" cy="14" r="6" fill="#835099" stroke="#2b1b33" stroke-width="1.200"/>${krY(19.5, 13, 1.7)}${krY(24.5, 13, 1.7)}<path d="M20 18l-1 3M24 18l1 3" stroke="#2b1b33" stroke-width="1.400"/>` },
+    { n: 'le serpent', un: 'un serpent', d: `<path d="M6 34c10 4 30 2 30-5s-22-3-22-10S30 17 30 11" fill="none" stroke="#1d5a52" stroke-width="8.500" stroke-linecap="round"/><path d="M6 34c10 4 30 2 30-5s-22-3-22-10S30 17 30 11" fill="none" stroke="#3fae9c" stroke-width="6" stroke-linecap="round"/><ellipse cx="29" cy="8.500" rx="7" ry="5.500" fill="#3fae9c" stroke="#1d5a52" stroke-width="1.200"/>${krY(27, 7, 1.7)}${krY(32, 7, 1.7)}<path d="M29 13.500v4l-2 2M29 17.500l2 2" stroke="#c62828" stroke-width="1.200" fill="none"/>` },
+    { n: 'la chauve-souris', un: 'une chauve-souris géante', d: `<path d="M22 14C17 6 8 6 2 14c5-1 6 2 6 5 3-2 6-1 7 3 2-2 4-1 7 3 3-4 5-5 7-3 1-4 4-5 7-3 0-3 1-6 6-5-6-8-15-8-20 0z" fill="#4d4a66" stroke="#201e30" stroke-width="1.200" stroke-linejoin="round"/><ellipse cx="22" cy="20" rx="6" ry="8" fill="#6b6788" stroke="#201e30" stroke-width="1.200"/><path d="M18 13l-1-5 4 3M26 13l1-5-4 3" fill="#6b6788" stroke="#201e30"/>${krY(19.7, 17, 1.7)}${krY(24.3, 17, 1.7)}<path d="M20 21.500h4l-1 2.500-1-1.500-1 1.500z" fill="#fff" stroke="#333" stroke-width=".4"/>` },
+    { n: 'le cyclope', un: 'un cyclope', d: `<path d="M9 36c-1-9 2-13 6-14-5-7-2-17 7-17s12 10 7 17c4 1 7 5 6 14z" fill="#d9925a" stroke="#6d3a14" stroke-width="1.300"/><path d="M22 5V0" stroke="#fff3d0" stroke-width="3.500" stroke-linecap="round"/><circle cx="22" cy="12.500" r="4.300" fill="#fff" stroke="#222"/><circle cx="22" cy="13" r="1.900" fill="#1565c0"/><path d="M17 20q5 3 10 0" stroke="#5a1c14" stroke-width="1.700" fill="none" stroke-linecap="round"/>` },
+];
+const KR_IC = {
+    epee: '<svg viewBox="0 0 44 40"><path d="M33 4l5 1 1 5-20 19-5-5z" fill="#dfe7ee" stroke="#49545e" stroke-width="1.300" stroke-linejoin="round"/><path d="M35.500 7.500L17.500 25.500" stroke="#8b99a5" stroke-width="1.200"/><path d="M10 20l12 12" stroke="#c08a1e" stroke-width="4" stroke-linecap="round"/><path d="M14 28l-7 7" stroke="#7a4a1c" stroke-width="4.500" stroke-linecap="round"/><circle cx="6.500" cy="35.500" r="2.800" fill="#ffd54f" stroke="#7a5200"/></svg>',
+    tresor: '<svg viewBox="0 0 44 40"><path d="M6 18c0-13 32-13 32 0z" fill="#a8641f" stroke="#4e2b08" stroke-width="1.400"/><path d="M8 19c3-6 25-6 28 0z" fill="#ffd54f" stroke="#8a6200"/><rect x="6" y="19" width="32" height="16" rx="2" fill="#8c5017" stroke="#4e2b08" stroke-width="1.400"/><path d="M12 19v16M32 19v16" stroke="#e0b040" stroke-width="2.500"/><rect x="18.500" y="18" width="7" height="8" rx="1.500" fill="#e0b040" stroke="#4e2b08"/><circle cx="22" cy="21.500" r="1.300" fill="#4e2b08"/><circle cx="17" cy="15" r="2" fill="#e53935"/><circle cx="26" cy="14.500" r="2" fill="#29b6f6"/></svg>',
+    piege: '<svg viewBox="0 0 44 40"><ellipse cx="22" cy="23" rx="19" ry="12" fill="#7a5632" stroke="#3f2a14" stroke-width="1.300"/><ellipse cx="22" cy="24" rx="15" ry="9" fill="#1d120a"/><path d="M12 28l2-7 2 8M19 31l2-8 2 8M27 30l2-8 2 7" fill="#c9b18a" stroke="#4a3218" stroke-width=".8"/><path d="M4 15l11 4M40 14l-10 5M20 8l2 8" stroke="#5f8a3a" stroke-width="2.500" stroke-linecap="round"/></svg>',
+};
+const krMonSvg = m => `<svg viewBox="0 0 44 40">${KR_MONSTRE[m].d}</svg>`;
+const krIcone = x => (x.t === 'monstre' ? krMonSvg(x.m) : KR_IC[x.t]);
+const krD12Svg = (v, f = '#7b1f2b') => `<svg viewBox="0 0 40 40"><path d="M20 1.500L37 9.500 38.500 26 28 38H12L1.500 26 3 9.500z" fill="${f}" stroke="#fff" stroke-width="1.300"/><path d="M20 8.500l11 8-4.200 13H13.200L9 16.500z" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.55)" stroke-width=".8"/><text x="20" y="25.500" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">${v}</text></svg>`;
+const KR_DRAGON = '<path d="M48 34C62 6 92 4 108 14 98 18 96 26 98 34 88 28 80 30 78 40z" fill="#2c7f9e" stroke="#0f3b4e" stroke-width="2"/><path d="M58 34L104 15M64 38L97 33" stroke="#0f3b4e" stroke-width="1.300"/><path d="M18 78c-14-6-8-28 10-26 6-22 30-24 40-10 12 2 34 10 32 28-2 14-20 16-30 12 10-1 18-6 16-13-3-8-16-6-22-2 0 12-14 20-46 11z" fill="#3aa3c9" stroke="#0f3b4e" stroke-width="2" stroke-linejoin="round"/><path d="M34 74c12 3 24-1 26-10-10-6-22-2-26 10z" fill="#bfe6ee" stroke="#0f3b4e"/><path d="M30 54C22 40 6 40 4 28c8 2 12 0 16-6 2 6 8 8 14 8 8 0 12 8 8 18z" fill="#3aa3c9" stroke="#0f3b4e" stroke-width="2" stroke-linejoin="round"/><path d="M20 22l-2-9 8 7M30 29l3-9 5 12" fill="#ffe08a" stroke="#0f3b4e" stroke-width="1.300"/><circle cx="21" cy="32" r="2.600" fill="#fff59d" stroke="#0f3b4e"/><circle cx="20.500" cy="32" r="1" fill="#111"/><path d="M4 30C-4 32-6 38-12 36c2 5 8 6 12 2-2 5-8 6-8 10 6 0 12-6 14-13z" fill="#ff7a1a" stroke="#b33a00" stroke-width="1.200"/>';
+const KR_CHATEAU = '<svg viewBox="0 0 44 40"><path d="M3 38V14h3v3h3v-3h4v3h3v-6L22 3l6 8v6h3v-3h4v3h3v-3h3v24z" fill="#d9d2c4" stroke="#5c5444" stroke-width="1.300" stroke-linejoin="round"/><path d="M16 11L22 3l6 8zM22 3V-1h6l-2 2 2 2h-6" fill="#c0392b" stroke="#5c1a12"/><path d="M17 38v-9c0-6 10-6 10 0v9z" fill="#5a3b1c" stroke="#33200c"/><path d="M8 24h3M33 24h3M20 17h4" stroke="#5c5444" stroke-width="2.500"/></svg>';
+// --- Le plateau : une spirale de 36 cases dans une grille de 6 × 8 (ou 8 × 6 couché) ; l'antre occupe le milieu ---
+let KR_G = null;
+const KR_SPI = (() => { const L = [], C = 6, R = 8; for (let a = 0; a < 2; a++) { const x1 = C - 1 - a, y1 = R - 1 - a; for (let x = a; x <= x1; x++) L.push([x, a]); for (let y = a + 1; y <= y1; y++) L.push([x1, y]); for (let x = x1 - 1; x >= a; x--) L.push([x, y1]); for (let y = y1 - 1; y > a; y--) L.push([a, y]); } return L.slice(0, KR_D); })();
+function krGrille() { const b = $('kr-board'), w = b.clientWidth, h = b.clientHeight, couche = w > h * 1.05, C = couche ? 8 : 6, R = couche ? 6 : 8; return { w, h, couche, cw: w / C, ch: h / R }; }
+const krXY = q => { const G = KR_G; if (q >= KR_D) return G.couche ? [4 * G.cw, 2.5 * G.ch] : [2.5 * G.cw, 3.4 * G.ch]; const [x, y] = KR_SPI[q]; return G.couche ? [(y + .5) * G.cw, (x + .5) * G.ch] : [(x + .5) * G.cw, (y + .5) * G.ch]; };      // le milieu d'une case
+function krBuild() {
+    const G = KR_G = krGrille(), P = KR_SPI.map((_, q) => krXY(q)), m = Math.min(G.cw, G.ch), A = G.couche ? [2 * G.cw, G.ch, 4 * G.cw, 3 * G.ch] : [G.cw, 2 * G.ch, 3 * G.cw, 4 * G.ch]; let s = '', a = 7;
+    const al = () => { a = (a * 1103515245 + 12345) % 2147483648; return a / 2147483648; }, chem = 'M' + P.concat([[P[KR_D - 1][0] + (G.couche ? -G.cw : 0), P[KR_D - 1][1] - (G.couche ? 0 : G.ch)]]).map(p => p.map(v => v.toFixed(1)).join(' ')).join('L');
+    for (let i = 0; i < 90; i++) { const x = al() * G.w, y = al() * G.h, r = 4 + al() * 5; s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="${['#1d5226', '#245f2d', '#3b7d3a'][i % 3]}"/>`; }      // la forêt
+    s += `<path d="${chem}" fill="none" stroke="#6b4a1c" stroke-width="${m * .9}" stroke-linejoin="round" stroke-linecap="round"/><path d="${chem}" fill="none" stroke="#ecd9a6" stroke-width="${m * .9 - 5}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const k = Math.min(A[2] / 128, A[3] / (G.couche ? 100 : 120));
+    s += `<rect x="${A[0] + 5}" y="${A[1] + 5}" width="${A[2] - 10}" height="${A[3] - 10}" rx="16" fill="#5e5148" stroke="#2f2722" stroke-width="3"/><rect x="${A[0] + 11}" y="${A[1] + 11}" width="${A[2] - 22}" height="${A[3] - 22}" rx="12" fill="#7d6d5f"/><g transform="translate(${A[0] + A[2] / 2 - 46 * k * .9} ${A[1] + (G.couche ? 4 : 12)}) scale(${k * .9})">${KR_DRAGON}</g>`;
+    let h = `<svg class="fond" viewBox="0 0 ${G.w} ${G.h}" preserveAspectRatio="none">${s}</svg>`;
+    P.forEach((p, q) => { const w = G.cw - 9, t = G.ch - 9; h += `<div class="krc" data-c="${q}" style="left:${p[0] - w / 2}px;top:${p[1] - t / 2}px;width:${w}px;height:${t}px"></div>`; });
+    G.z = Math.round(Math.min(G.ch * .82, G.cw * .7, 62));
+    h += `<div id="kr-antre" style="left:${A[0] + 11}px;top:${A[1] + 11}px;width:${A[2] - 22}px;height:${A[3] - 22}px"><div id="kr-des"></div></div>` + [0, 1, 2, 3, 4].map(c => `<div class="krpion" data-p="${c}" style="width:${G.z * 32 / 36}px;height:${G.z}px"></div>`).join('');
+    $('kr-board').innerHTML = h; G.pour = KR.S; krDes(KR.desH || '');
+}
+const krDes = h => { KR.desH = h; const e = $('kr-des'); if (e) e.innerHTML = h; };
+const krPionEl = c => document.querySelector(`#kr-board .krpion[data-p="${c}"]`);
+function krPose(c, k) {                                                                   // placer le chevalier c à l'avancée k ; à plusieurs sur une case, ils se serrent
+    const S = KR.S, G = KR_G, q = krCase(k), e = krPionEl(c); if (!e) return; const L = [0, 1, 2, 3, 4].filter(d => d === c || krCase(S.k[d]) === q), i = L.indexOf(c), n = L.length, [x, y] = krXY(q), w = G.z * 32 / 36, carte = q > 0 && q < KR_D && S.car[q];
+    const large = q >= KR_D ? 2 * G.cw : G.cw - 4, pas = n > 1 ? Math.min(w * .9, (large - w) / (n - 1)) : 0, dx = n > 1 ? (i - (n - 1) / 2) * pas : carte ? (G.cw - w) / 2 - 1 : 0;
+    e.style.transform = `translate(${(x + dx - w / 2).toFixed(1)}px, ${(y - G.z / 2 - 1).toFixed(1)}px)`;
+}
+const krTourMoi = () => KR.active && KR.S && !KR.S.done && !KR.busy && KR.S.turn === 0 && krIsHuman(0);
+function krMsg(t, err = false) { const m = $('kr-msg'); m.innerHTML = `<div>${t}</div>`; m.className = err ? 'err' : ''; if (m.firstChild.scrollHeight > m.clientHeight + 1) m.classList.add('petit'); m.scrollTop = 0; }
+const krForce = v => `⚔️${v}<i>/3</i>`;
+const krQue = (S, c) => { const x = krObst(S, c); return !x ? '' : x.t === 'piege' ? 'dans un piège' : `face à ${KR_MONSTRE[x.m].un}`; };
+function krEtat(S, c) { const k = S.k[c]; return krRentre(S, c) ? `arrivé ${KR_ROM[S.arr.indexOf(c)]}` : k === 0 ? 'château' : k >= KR_D ? `reste ${KR_FIN - k}` : `case ${k}`; }
+function krRender() {
+    if (!KR.active || !KR.S) return;
+    const S = KR.S, moi = krTourMoi(), P = [], o = S.ordres[0];
+    $('kr-ibz').innerHTML = infoBtn('kr-ib'); $('kr-joueurs').className = S.n < 5 ? 'peu' : '';
+    $('kr-joueurs').innerHTML = S.pp.map((v, p) => `<div class="krj${!S.done && S.turn === p ? ' turn' : ''}"><span class="nom">${krName(p)}</span><span class="fo">${krForce(v)}</span><span class="tr">${S.pt[p].map((x, c) => (x ? krPt(c, x) : '')).join('') || '<small>pas de trésor</small>'}</span></div>`).join('');
+    const mob = moi && S.des ? krMobiles(S) : [], bl = moi && S.phase === 'A' && !S.duel.length ? [0, 1, 2, 3, 4].filter(c => !krRentre(S, c) && krObst(S, c)) : [], peut = mob.concat(bl);
+    if (KR.sel !== null && !peut.includes(KR.sel)) KR.sel = null; const c0 = KR.sel, dbl = S.des && S.des[0] === S.des[1]; if (KR.de >= S.reste.length) KR.de = 0;
+    // mes chevaliers, rangés dans MON ordre secret : le I est celui que je veux voir rentrer le premier
+    $('kr-chev').innerHTML = o.map((c, i) => { const r = krRentre(S, c), x = krObst(S, c), bon = r && S.arr[i] === c; return `<button class="krv${peut.includes(c) ? ' peut' : ''}${c0 === c ? ' sel' : ''}${r ? ' fini' : ''}" data-v="${c}"><span class="ro">${KR_ROM[i]}</span><span class="et">${r ? (bon ? '✅' : '❌') : x ? (x.t === 'piege' ? '🕳️' : '👹') : ''}</span>${krPionSvg(c, S.k[c] >= KR_D)}<span>${krEtat(S, c)}</span></button>`; }).join('');
+    // les boutons
+    const b = (t, d, cls = '') => P.push(`<button class="act ${cls}" data-kr="${d}">${t}</button>`);
+    if (moi && S.des) {
+        if (!dbl && S.reste.length > 1) S.reste.forEach((d, i) => b(vpDeSvg(d), 'de' + i, 'de' + (KR.de === i ? ' sel' : '')));
+        if (c0 !== null) { const d = S.reste[KR.de]; if (dbl && krVers(S, c0, d, -1) !== S.k[c0]) b(`Reculer de ${d}`, 'recule'); if (krVers(S, c0, d) !== S.k[c0]) b(`Avancer le ${KR_COUL[c0].n} de ${d}`, 'avance', 'go'); }
+    } else if (moi) {
+        if (c0 !== null) b(krObst(S, c0).t === 'piege' ? '🕳️ Sortir du piège' : `⚔️ Combattre ${KR_MONSTRE[krObst(S, c0).m].n}`, 'tente', 'go');
+        if (S.pp[0] === 3 && S.phase === 'A' && !krDoit(S) && S.pt.some((x, a) => a && !krDuelNon(S, 0, a))) b('🤺 Duel', 'duel');
+        if (!krDoit(S)) b('🎲 Lancer', 'lance', c0 === null ? 'go' : '');
+    } else if (!S.done && S.turn !== 0 && KR.O.sorciere === 'crier' && krIsHuman(0)) b('🧙 Sorcière !', 'sorc', 'sorc');
+    $('kr-acts').innerHTML = P.join(''); $('kr-hint').disabled = !moi;
+    // le plateau
+    const G = krGrille(); if (!KR_G || KR_G.pour !== S || G.w !== KR_G.w || G.h !== KR_G.h || !$('kr-board').firstChild) krBuild();
+    const but = moi && S.des && c0 !== null ? [krCase(krVers(S, c0, S.reste[KR.de]))].concat(dbl ? [krCase(krVers(S, c0, S.reste[KR.de], -1))] : []) : [];
+    document.querySelectorAll('#kr-board .krc').forEach(e => { const q = +e.dataset.c, x = S.car[q], sig = q + (x ? x.t + x.m + x.vu : '-') + but.includes(q); if (e.dataset.s === sig) return; e.dataset.s = sig; e.className = 'krc' + (x ? (x.vu ? ' vue ' + x.t : ' dos') : '') + (but.includes(q) ? ' but' : ''); e.innerHTML = (q ? `<span class="no">${q}</span>` : KR_CHATEAU) + (x && x.vu ? krIcone(x) : ''); });
+    for (let c = 0; c < 5; c++) { const e = krPionEl(c), h = S.k[c] >= KR_D, g = c + '' + h; e.classList.toggle('sel', c0 === c); if (e.dataset.g !== g) { e.dataset.g = g; e.innerHTML = krPionSvg(c, h); } krPose(c, S.k[c]); }
+}
+// --- Dire ce qui se passe ---
+const krA = (p, x, y) => (p === 0 ? x : y), krQ = p => (p === 0 ? 'Tu' : krName(p));
+const krDuHtml = (v, t, d12 = true, f) => `<div class="krde">${d12 ? krD12Svg(v, f) : vpDeSvg(v)}<small>${t}</small></div>`;
+const krForceTxt = v => (v ? ` + ${v}` : '');
+const krDpp = (p, d) => (d > 0 ? ` +1 force.` : d < 0 ? ` −1 force.` : '');
+function krDitTente(r) {
+    const j = r.jets[r.jets.length - 1], tot = j[0] + r.pp, eg = r.jets.length > 1 ? ` (après ${r.jets.length - 1} égalité${r.jets.length > 2 ? 's' : ''})` : '', qui = krName(r.p);
+    krDes(krDuHtml(j[0], (r.p ? qui : 'Toi') + krForceTxt(r.pp)) + (r.t === 'piege' ? '<div class="krde">il faut<br>7 ou plus</div>' : krDuHtml(j[1], 'monstre', true, '#1f5a2b')));
+    const cal = r.pp ? `${j[0]} + ${r.pp} = ${tot}` : `${tot}`, D = krDpp(r.p, r.dpp), K = KR_COUL[r.c].n;
+    return r.t === 'piege' ? `${krA(r.p, '', qui + ', ')}${r.p ? 'p' : 'P'}iège, avec ${krLe(r.c)} : ${cal}, <b>${r.gagne ? 'il est sorti !' : 'raté</b> (il faut 7)<b>.'}</b>${D}` : `${krA(r.p, 'Tu fais', qui + ' fait')} ${cal}, ${KR_MONSTRE[r.m].n} ${j[1]}${eg} : <b>${r.gagne ? `le ${K} est libéré !` : `perdu, le ${K} reste bloqué.`}</b>${D}`;
+}
+function krDitDuel(r) {
+    const j = r.jets[r.jets.length - 1], N = krName(r.a); krDes(krDuHtml(j[0], (r.p ? krName(r.p) : 'Toi') + krForceTxt(r.pp[0])) + krDuHtml(j[1], (r.a ? N : 'Toi') + krForceTxt(r.pp[1]), true, '#1f3f7a'));
+    const t = `🤺 ${r.a ? `${krQ(r.p)} ${krA(r.p, 'provoques', 'provoque')} ${N}` : `${krName(r.p)} <b>te provoque</b>`} en duel : ${j[0] + r.pp[0]} contre ${j[1] + r.pp[1]}. `;
+    return t + (r.gagne ? `${krQ(r.p)} ${krA(r.p, 'gagnes', 'gagne')} ${krPt(r.col, r.v)} trésor${r.v > 1 ? 's' : ''} ${KR_COUL[r.col].n}${r.v > 1 ? 's' : ''}.` : `${krQ(r.p)} ${krA(r.p, 'perds', 'perd')} : 1 force${r.rend >= 0 ? ` et ${krPt(r.rend, 1)}` : ''} pour ${r.a ? N : 'toi'}.`);
+}
+function krDitArrive(p, r) {
+    const out = [];
+    for (const e of r.E) {
+        if (e.e === 'dragon') { const j = e.jets[e.jets.length - 1]; krDes(krDuHtml(j[0], (p ? krName(p) : 'Toi') + krForceTxt(e.pp), false) + krDuHtml(j[1], 'dragon', true, '#1d6f8d')); out.push(`🐉 ${j[0]}${krForceTxt(e.pp)} contre ${j[1]} : ${e.gagne ? `<b>le dragon est battu !</b> Il prend sa couronne 👑 et repart de ${e.z}` : `<b>le dragon gagne</b>, il recule de ${e.z}`}.`); }
+        else if (e.e === 'rentre') out.push(`🏰 <b>Le chevalier ${KR_COUL[r.c].n} rentre avec sa couronne : ${KR_ROM[e.rang - 1]} !</b>`);
+        else if (e.e === 'epee') out.push(e.trop ? `Une épée, mais ${krA(p, 'tu as', krName(p) + ' a')} déjà 3 de force.` : `Une épée : +1 force ⚔️.`);
+        else if (e.e === 'tresor') out.push(e.trop ? `Un trésor, mais il n'y en a plus de cette couleur.` : `Un trésor : ${krPt(r.c, 1)} pour ${krA(p, 'toi', 'lui')} !`);
+        else if (e.e === 'piege') out.push('🕳️ Il tombe dans un <b>piège</b>.'); else if (e.e === 'monstre') out.push(`👹 Il tombe sur <b>${KR_MONSTRE[e.m].un}</b>.`);
+    }
+    return out.filter(Boolean).join(' ');
+}
+const krVu = g => g === KR.gen && KR.active && !HALTED;
+const krNote = t => { KR.log.push(t); if (KR.log.length > 40) KR.log.shift(); };
+async function krJoueCoup(p, x) {
+    const S = KR.S, g = KR.gen; KR.busy = true; const from = x.q === 'bouge' ? S.k[x.c] : 0; let r, t;
+    if (x.q === 'bouge') { KR.sel = null; krRender(); }
+    // le chevalier marche d'abord, puis on découvre la case
+    if (x.q === 'bouge' && !krFast()) {
+        const to = krVers(S, x.c, x.d, x.sens), d = to > from ? 1 : -1, e = krPionEl(x.c), v = Math.max(70, Math.min(190, krSpeed() / 5)); krMsg(`${krQ(p)} ${krA(p, 'fais', 'fait')} ${x.sens < 0 ? 'reculer' : 'avancer'} ${krLe(x.c)} de ${x.d}.`);
+        if (e) { e.classList.add('act'); e.style.transitionDuration = v + 'ms'; } for (let k = from + d; ; k += d) { krPose(x.c, k); await krWait(v); if (!krVu(g)) return; if (k === to) break; } if (e) { e.classList.remove('act'); e.style.transitionDuration = ''; }
+    }
+    r = krFait(S, p, x, KR.rnd); if (TEST && TEST.check) TEST.check(KR, r); if (!r.ok) { KR.errs.push(['coup refusé', p, x]); KR.busy = false; return; }
+    if (S.done) krTermine(); else krSave();
+    if (r.q === 'tente') t = krDitTente(r) + (r.fini ? ` ${krA(p, 'Ton', 'Son')} tour est fini.` : '');
+    else if (r.q === 'duel') t = krDitDuel(r);
+    else if (r.q === 'des') { krDes(krDuHtml(r.des[0], '', false) + krDuHtml(r.des[1], '', false)); t = `🎲 ${krQ(p)} ${krA(p, 'lances', 'lance')} <b>${r.des[0]}</b> et <b>${r.des[1]}</b>${r.double ? ` : un <b>double</b>, un seul chevalier avance ou recule de ${2 * r.des[0]}` : ''}.`; }
+    else t = `${krQ(p)} ${krA(p, 'fais', 'fait')} ${r.sens < 0 ? 'reculer' : 'avancer'} ${krLe(r.c)} de ${r.d}.${r.magie ? ` ✨ Le double fait disparaître le ${r.magie === 'piege' ? 'piège' : 'monstre'} !` : ''} ${krDitArrive(p, r)}`;
+    krNote(t); krRender(); krMsg(t); const gros = r.E && r.E.some(e => e.e === 'dragon' || e.e === 'rentre'); if (gros) flashBox(krDitArrive(p, r), 2600); if (r.q === 'duel' && r.a === 0) flashBox(t, 2600);
+    if (S.done) { await krWait(krSpeed() * 2.6); if (krVu(g)) krResultat(); return; }
+    if (r.q === 'des' && r.sept) { await krSept(p, g); return; }
+    const lent = gros ? 2.8 : r.q === 'duel' ? 2.4 : r.q === 'tente' ? 2 : r.q === 'des' ? 1 : r.E && r.E.some(e => e.e !== 'vide') ? 1.7 : 1.1;
+    await krWait(krSpeed() * (p === 0 ? Math.max(.25, lent - 1 + (r.fini ? .6 : 0)) : lent)); if (!krVu(g)) return; KR.dit = p === 0 && !r.fini ? t : ''; krTour();
+}
+// un 7 : la sorcière… si quelqu'un le remarque à temps
+async function krSept(p, g) {
+    const S = KR.S; KR.crie = null; const auto = KR.O.sorciere === 'auto';
+    if (p === 0 && krIsHuman(0)) { krMsg(`${KR.log[KR.log.length - 1]} Un <b>7</b>… 🤫`); await krWait(krSpeed() * 1.3); }
+    else if (!auto && krIsHuman(0)) { const fin = Date.now() + (krFast() ? 0 : Math.max(1300, krSpeed() * 2.1)); while (Date.now() < fin && KR.crie === null) { await krWait(60); if (!krVu(g)) return; } }
+    else await krWait(krSpeed());
+    if (!krVu(g)) return;
+    let par = KR.crie; if (par === null) { const L = S.pp.map((_, q) => q).filter(q => q !== p && !krIsHuman(q)); par = auto ? -1 : L.find(() => KR.rnd() < (p === 0 ? .55 : .3)); if (par === undefined) par = null; }
+    if (par === null) { const t = p === 0 ? '🤫 Personne n\'a remarqué ton 7 : pas vu, pas pris !' : `🤫 ${krName(p)} avait fait <b>7</b> : personne n'a crié « Sorcière ! ». Pas vu, pas pris !`; S.sept = false; krNote(t); krMsg(t); await krWait(krSpeed() * 1.5); if (!krVu(g)) return; KR.dit = p === 0 ? t : ''; krSave(); krTour(); return; }
+    const r = krSorciere(S, par); if (TEST && TEST.check) TEST.check(KR, r); if (par === 0) krStat(s => { s.sorcieres++; });
+    const t = `🧙 <b>${par < 0 ? 'Un 7 : la sorcière !' : par === 0 ? 'Tu cries « Sorcière ! »' : krName(par) + ' crie « Sorcière ! »'}</b> ${r.passe ? `${krQ(p)} n'${krA(p, 'as', 'a')} aucun trésor à lui donner : ${krA(p, 'ton', 'son')} tour passe.` : `${krQ(p)} lui ${krA(p, 'donnes', 'donne')} ${krPt(r.col, 1)}.`}`;
+    krNote(t); krSave(); krRender(); krMsg(t); flashBox(t, 2200); await krWait(krSpeed() * 2.2); if (!krVu(g)) return; KR.dit = p === 0 && !r.passe ? t : ''; krTour();
+}
+async function krTour() {
+    if (!KR.active || !KR.S || KR.S.done) return; const S = KR.S, g = KR.gen, p = S.turn;
+    if (krIsHuman(p)) { KR.busy = false; if (S.des && KR.sel === null) { const M = krMobiles(S); if (M.length === 1) KR.sel = M[0]; } krRender(); krInvite(); return; }
+    KR.busy = true; KR.sel = null; krRender(); await krWait(krSpeed() * .45); if (!krVu(g)) return; const x = krAi(p, KR.rnd); if (TEST && TEST.krBots) setTimeout(() => { if (krVu(g)) krJoueCoup(p, x); }, 0); else krJoueCoup(p, x);
+}
+function krInvite() { krInvite1(); const m = $('kr-msg'); if (KR.dit && m.firstChild.scrollHeight > m.clientHeight + 1) { KR.dit = ''; krInvite1(); } }
+function krInvite1() {
+    const S = KR.S, c = KR.sel, d = KR.dit ? KR.dit + '<br>' : '';
+    if (S.des) {
+        const dbl = S.des[0] === S.des[1]; if (c === null) { krMsg(`${dbl ? '' : d}<b>${dbl ? `Un double : un seul chevalier, en avant ou en arrière, de ${S.reste[0]}.` : S.reste.length > 1 ? 'Choisis un dé et un chevalier.' : `Et un autre chevalier, de ${S.reste[0]}.`}</b>`); return; }
+        const v = S.reste[KR.de], to = krVers(S, c, v), q = krCase(to), x = S.car[q];
+        krMsg(to >= KR_FIN ? `Le ${KR_COUL[c].n} rentre au château !` : to === KR_D && S.k[c] < KR_D ? `Le ${KR_COUL[c].n} arrive chez le dragon : ton dé à 6 faces${krForceTxt(S.pp[0])} contre son dé à 12 faces.` : `Le ${KR_COUL[c].n} irait case ${q} : ${!x ? 'rien' : !x.vu ? 'une carte cachée' : { epee: 'une épée', tresor: 'un trésor', piege: 'un piège', monstre: KR_MONSTRE[x.m].un }[x.t]}.${dbl && krObst(S, c) ? ' Le double le libère.' : ''}`); return;
+    }
+    if (c !== null) { const x = krObst(S, c); krMsg(x.t === 'piege' ? `Dé à 12 faces${krForceTxt(S.pp[0])} : il faut 7 ou plus. Réussi : +1 force. Raté : −1 force${S.pp[0] ? '' : ', et sans force ton tour est fini'}.` : `Ton dé à 12 faces${krForceTxt(S.pp[0])} contre le sien. Gagné : +1 force. Perdu : −1 force${S.pp[0] ? '' : ', et sans force ton tour est fini'}.`); return; }
+    const bl = [0, 1, 2, 3, 4].some(z => !krRentre(S, z) && krObst(S, z));
+    krMsg(KR.dit && !krDoit(S) ? `${d}<b>${S.duel.length || !bl ? 'Lance les dés.' : 'Lance les dés, ou continue.'}</b>` : `${d}<b>À toi.</b> ${krDoit(S) ? 'Tous les chevaliers sont bloqués : touches-en un pour essayer de le libérer.' : S.duel.length ? 'Lance les dés.' : bl && S.phase === 'A' ? 'Lance les dés, ou touche un chevalier bloqué pour le libérer.' : 'Lance les dés.'}`);
+}
+function krTermine() { const S = KR.S; if (!(TEST && TEST.krBots)) krStat(s => { s.parties++; if (S.w === 0) s.gagnees++; s.points += S.pts[0].tot; s.couronnes += S.pts[0].cour; }); krSave(); }
+const krOrdH = (S, p) => `<span class="krord">${S.ordres[p].map((c, i) => krPt(c, undefined, S.final ? (S.final[i] === c ? 'ok' : 'ko') : '')).join('')}</span>`;
+function krResultat() {
+    const S = KR.S; if (!S || !S.done) return; krRender(); if (TEST && TEST.krBots) { hook('onCouronnesFin', S, KR); setTimeout(() => { if (!(TEST.stop && TEST.stop())) krPartie(); }, 0); return; }
+    const O = S.pts.map((_, p) => p).sort((a, b) => (b === S.w) - (a === S.w) || S.pts[b].tot - S.pts[a].tot), g = KR.gen;
+    modal(`<div class="endgame"><div class="trophy">${S.w === 0 ? '👑' : '🐉'}</div><h3>${S.w === 0 ? 'Le trône est à toi !' : krName(S.w) + ' monte sur le trône'}</h3><p style="margin:4px 0;font-size:14px">Ordre d'arrivée : <span class="krord">${S.final.map(c => krPt(c)).join('')}</span></p>
+        <table class="sheet krfin"><tr><th></th><th>Ordre secret</th><th>👑 ×4</th><th>Trésors</th><th>Total</th></tr>${O.map(p => `<tr class="${p ? '' : 'moi'}"><td>${p ? krName(p) : pname0(0) || 'Toi'}</td><td>${krOrdH(S, p)}</td><td>${4 * S.pts[p].cour}</td><td>${2 * S.pts[p].t2 + S.pts[p].t1}</td><td><b>${S.pts[p].tot}</b></td></tr>`).join('')}</table>
+        ${S.belle.length ? `<p style="font-size:13px;margin:4px 0">Égalité ! Duel final : ${S.belle.map(L => L.map(([p, v]) => `${p ? krName(p) : 'toi'} ${v}`).join(', ')).join(' ; puis ')}.</p>` : ''}<p style="font-size:12.5px;color:#666;margin:4px 0">4 points par couronne à la bonne place, 2 par trésor de sa couleur, 1 par autre trésor.</p><div class="next">${S.tours} tours.</div></div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => { if (g !== KR.gen) return; if (v === 'new') krPartie(); else { saveJSON('couronnes_game', null); location.reload(); } });
+}
+async function krPartie() {
+    const g = ++KR.gen; Object.assign(KR, { busy: true, sel: null, de: 0, log: [], dit: '', desH: '' }); KR.rnd = TEST && TEST.seed !== undefined ? solRng(TEST.seed * 1000 + (KR.parties = (KR.parties || 0) + 1)) : Math.random;
+    KR.S = krNouvelle(KR.rnd); hook('onCouronnesDebut', KR.S, KR); krSave(); krRender();
+    if (krIsHuman(0) && (!TEST || TEST.tirage)) await modal(`<div class="endgame"><h3>Ton ordre secret</h3><p style="font-size:14px;margin:4px 0">Le bouffon du roi te glisse sa carte. Voici l'ordre dans lequel tu voudrais voir rentrer les couronnes :</p><div style="display:flex;justify-content:center;gap:6px;margin:8px 0">${KR.S.ordres[0].map((c, i) => `<div style="text-align:center;font-weight:800">${KR_ROM[i]}<div style="width:44px;height:52px;padding-top:6px">${krPionSvg(c, true)}</div><small>${KR_COUL[c].n}</small></div>`).join('')}</div><p style="font-size:13px;color:#555;margin:4px 0">Il reste affiché en bas, sous le plateau. Les autres ne le connaissent pas.</p></div>`, [{ label: 'C\'est parti !', value: 'ok' }], 2);
+    if (g !== KR.gen) return; const t = `${KR.S.first === 0 ? 'Tu commences' : krName(KR.S.first) + ' commence'} (tiré au sort).`; krMsg(t); KR.dit = KR.S.first === 0 ? t : ''; await krWait(1500); if (krVu(g)) krTour();
+}
+// --- Le duel : contre qui, et pour quelle couleur ? ---
+async function krChoixDuel() {
+    const S = KR.S, g = KR.gen, P = krProba(S, 0), L = S.pt.flatMap((x, a) => (a && !krDuelNon(S, 0, a) ? x.map((v, c) => [a, c, v]).filter(z => z[2]) : [])); menuChoice = null;
+    const v0 = await modal(`<h3>🤺 Duel</h3><p style="font-size:13.5px;margin:4px 0">Chacun lance le dé à 12 faces et ajoute sa force. Gagné : tu prends tous ses trésors de la couleur choisie. Perdu : 1 force et 1 trésor pour lui, et ton tour est fini.</p><div class="menu-list">${L.map(([a, c, v]) => `<button data-v="${a},${c}">${krPt(c, v)} ${v} trésor${v > 1 ? 's' : ''} ${KR_COUL[c].n}${v > 1 ? 's' : ''} chez ${krName(a)}<small>sa force : ${S.pp[a]}, la tienne : ${S.pp[0]}</small></button>`).join('')}</div>`, [{ label: 'Non, pas de duel', value: 'non' }], 2), v = menuChoice || v0; menuChoice = null;
+    if (g !== KR.gen || !krTourMoi() || !/^\d,\d$/.test(v || '')) return; const [a, c] = v.split(',').map(Number); krJoueCoup(0, { q: 'duel', a, col: c });
+}
+function krIndice() {
+    if (!krTourMoi()) return; const S = KR.S, x = krAi(0), P = krProba(S, 0), o = S.ordres[0]; let t;
+    const veut = c => { const i = o.indexOf(c); return i < 2 ? `tu le veux ${KR_ROM[i]}, il doit rentrer tôt` : i > 2 ? `tu le veux ${KR_ROM[i]}, mais il faut bien bouger quelqu'un, ou prendre ce qu'il y a sur la case` : 'tu le veux au milieu'; };
+    if (x.q === 'lance') t = 'Lance les dés : libérer un chevalier maintenant ne t\'aide pas assez.'; if (x.q === 'lance' && ![0, 1, 2, 3, 4].some(c => !krRentre(S, c) && krObst(S, c))) t = 'Lance les dés.';
+    if (x.q === 'tente') { KR.sel = x.c; t = `Essaie de libérer ${krLe(x.c)} : ${veut(x.c)}${S.pp[0] < 3 ? '. Et une victoire donne 1 force' : ''}.`; }
+    if (x.q === 'duel') t = `Provoque ${krName(x.a)} en duel pour ses trésors ${KR_COUL[x.col].n}s : ta force de 3 te donne de bonnes chances.`;
+    if (x.q === 'bouge') { KR.sel = x.c; KR.de = Math.max(0, S.reste.indexOf(x.d)); t = x.sens < 0 ? `Fais reculer ${krLe(x.c)} : il est trop en avance pour ton ordre.` : `Avance ${krLe(x.c)} de ${x.d} : ${veut(x.c)}.`; }
+    KR.dit = ''; krRender(); krInvite(); hintBox(`<p>💡 ${t}</p>${KR.sel !== null ? '<p><small>C\'est choisi : touche le bouton pour jouer.</small></p>' : ''}`);
+}
+function krInfos() {
+    const S = KR.S, o = S.ordres[0], T = S.pt[0], v = krVisiteur(S);
+    infoPage('Les Cinq Couronnes du dragon', [
+        { h: 'Ton ordre secret', html: o.map((c, i) => `<div style="margin:3px 0"><b>${KR_ROM[i]}</b> ${krPt(c)} le ${KR_COUL[c].n} : ${krEtat(S, c)}${krQue(S, c) ? ', ' + krQue(S, c) : ''}${T[c] ? `. Tu as ${T[c]} trésor${T[c] > 1 ? 's' : ''} de cette couleur` : ''}</div>`).join('') },
+        { h: 'Arrivés au château', html: `<div>${S.arr.length ? S.arr.map((c, i) => `${KR_ROM[i]} ${krPt(c)}`).join(' · ') : 'Personne encore.'}</div>` },
+        { h: 'Trésors et force', html: `<table class="sheet"><tr><th></th>${KR_COUL.map((_, c) => `<th>${krPt(c)}</th>`).join('')}<th>⚔️</th></tr>${S.pp.map((f, p) => `<tr><td>${krName(p)}</td>${S.pt[p].map(x => `<td>${x || '·'}</td>`).join('')}<td>${f}</td></tr>`).join('')}<tr><td><small>reste</small></td>${S.banque.map(x => `<td><small>${x}</small></td>`).join('')}<td></td></tr></table>` },
+        { h: 'Les cartes', html: `<div>Sur le chemin : ${v.cache} encore cachée${v.cache > 1 ? 's' : ''}, ${v.epee} épée${v.epee > 1 ? 's' : ''}, ${v.tresor} trésor${v.tresor > 1 ? 's' : ''}, ${v.piege} piège${v.piege > 1 ? 's' : ''} et ${v.monstre} monstre${v.monstre > 1 ? 's' : ''} visibles.</div>` },
+        { h: 'Ce qui vient de se passer', html: KR.log.slice(-8).reverse().map(t => `<div style="margin:3px 0">${t}</div>`).join('') || '<div>La partie commence.</div>' },
+    ]);
+}
+const krVisiteur = S => { const r = { cache: 0, epee: 0, tresor: 0, piege: 0, monstre: 0 }; S.car.forEach(x => { if (x) r[x.vu ? x.t : 'cache']++; }); return r; };
+// --- Démarrage, menu, règles ---
+function krStart(o) {
+    KR.active = true; KR.errs = []; $('couronnes').hidden = false; KR_G = null; const sv = o.resume ? loadJSON('couronnes_game', null) : null;
+    if (sv && sv.S) { const g = ++KR.gen; Object.assign(KR, { n: sv.n, O: sv.O, S: sv.S, busy: true, sel: null, de: 0, log: [], dit: '', desH: '', rnd: Math.random }); if (KR.S.des) KR.desH = KR.S.des.map(v => krDuHtml(v, '', false)).join(''); krRender(); if (KR.S.done) { krResultat(); return; } krMsg('Partie reprise.'); krWait(600).then(() => { if (!krVu(g)) return; if (KR.S.sept) krSept(KR.S.turn, g); else krTour(); }); return; }
+    KR.n = Math.max(2, Math.min(5, (+o.nai || 3) + 1)); KR.O = { sorciere: o.sorciere === 'auto' ? 'auto' : 'crier', fin: +o.fin === 3 ? 3 : 4, niv: +o.niv === 1 ? 1 : 2 }; krPartie();
+}
+async function krMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Parties gagnées, points moyens</small></button>
+        <button data-v="newp">🐉 Recommencer<small>Une nouvelle partie</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0; menuChoice = null;
+    if (v === 'stats') { const s = krStats(), m = x => (s.parties ? (x / s.parties).toFixed(1).replace('.', ',') : '–'); modal(`<h3>Statistiques des Cinq Couronnes</h3><table class="sheet"><tr><td>Parties finies</td><td>${s.parties}</td></tr><tr><td>Gagnées</td><td>${s.gagnees}${s.parties ? ` (${Math.round(100 * s.gagnees / s.parties)} %)` : ''}</td></tr><tr><td>Points par partie</td><td>${m(s.points)}</td></tr><tr><td>Couronnes bien placées, par partie</td><td>${m(s.couronnes)}</td></tr><tr><td>« Sorcière ! » criés à temps</td><td>${s.sorcieres}</td></tr></table>`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie ?')) krPartie(); }
+    else if (v === 'home') { krSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+const krLeg = (x, t) => `<div class="krleg"><i><span class="krc ${x ? 'vue ' + x.t : 'dos'}">${x ? krIcone(x) : ''}</span></i><div>${t}</div></div>`;
+function krRulesHTML() {
+    const O = KR.O;
+    return `<h3>Règles : Les Cinq Couronnes du dragon</h3>${originHTML('couronnes')}
+    <h4>But</h4><p>Cinq chevaliers partent du château, prennent chacun leur couronne au dragon, et la rapportent. <b>Ils n'appartiennent à personne</b> : chacun bouge ceux qu'il veut. Mais chaque joueur a un <b>ordre d'arrivée secret</b>, et ramasse des trésors. Le plus de points monte sur le trône.</p>
+    <h4>Ton tour</h4><ol style="padding-left:20px"><li><b>Libérer</b>, si tu veux : un chevalier dans un piège ou face à un monstre ne bouge plus. Gagné : tu peux continuer. Raté : on passe aux dés. Si tous les chevaliers sont bloqués, tu dois essayer, et un échec finit ton tour.</li><li><b>Lancer les deux dés</b> : un chevalier avance du premier, un autre du second. S'il n'y a qu'un chevalier libre, tu choisis le dé. On peut passer ou s'arrêter sur la case d'un autre.</li><li><b>La case d'arrivée</b> : on retourne sa carte.</li></ol>
+    <h4>Les cartes du chemin</h4>
+    ${krLeg(null, '<b>Cachée</b> au début : 35 cartes, tirées parmi 60 (15 épées, 15 trésors, 9 pièges, 21 monstres). Une case vidée puis quittée reçoit une nouvelle carte, <b>visible</b>.')}
+    ${krLeg({ t: 'epee' }, '<b>Épée</b> : 1 point de <b>force</b> ⚔️ pour toi. Jamais plus de 3 : la carte reste alors là pour un autre.')}
+    ${krLeg({ t: 'tresor' }, '<b>Trésor</b> : il est de la couleur du <b>chevalier</b> qui le trouve, et il est à toi. Il y en a 7 de chaque couleur.')}
+    ${krLeg({ t: 'piege' }, '<b>Piège</b> : pour en sortir, il faut <b>7 ou plus</b> avec un dé à 12 faces, plus ta force.')}
+    ${krLeg({ t: 'monstre', m: 0 }, '<b>Monstre</b> : ton dé à 12 faces, plus ta force, contre le sien. À égalité, on recommence. Une victoire libère tous ceux de la case.')}
+    <p>Réussi : <b>+1 force</b>. Raté : <b>−1 force</b>. Raté sans aucune force : ton tour s'arrête là.</p>
+    <h4>🐉 Le dragon</h4><p>Le chevalier qui atteint l'antre se bat aussitôt, même si le dé fait plus : ton <b>dé à 6 faces</b> plus ta force, contre son <b>dé à 12</b>. Gagné : il prend sa couronne et repart d'autant de cases que la différence. Perdu : il recule d'autant. La force ne change pas. À égalité, on recommence.</p>
+    <h4>✨ Le double</h4><p>Un seul chevalier bouge, <b>en avant ou en arrière</b>, du total des deux dés. S'il était bloqué, le piège ou le monstre disparaît. Un chevalier couronné ne recule pas plus loin que l'antre, et ne se bat plus.</p>
+    <h4>🧙 Le 7 : la sorcière !</h4><p>Celui qui fait <b>7</b> avec les deux dés doit lui donner <b>un trésor</b> avant de bouger. S'il n'en a pas, son tour passe. ${O.sorciere === 'auto' ? 'Option choisie : elle ne rate jamais personne.' : 'Mais il faut que quelqu\'un le remarque : <b>touche « Sorcière ! »</b> avant que l\'ordinateur ne bouge. Sinon… pas vu, pas pris ! Les ordinateurs surveillent aussi, et eux aussi oublient parfois.'}</p>
+    <h4>🤺 Le duel</h4><p>Avec <b>3 de force</b>, avant de lancer les dés, tu peux provoquer un joueur : dé à 12 faces plus la force de chacun. Gagné : tu prends <b>tous ses trésors d'une couleur</b>, et tu peux en provoquer un autre. Perdu : tu lui donnes 1 force et 1 trésor, et ton tour est fini.</p>
+    <h4>La fin</h4><p>La partie s'arrête quand le <b>${O.fin === 3 ? '3ᵉ</b> chevalier rentre (option choisie) ; les deux derniers sont classés selon leur avance' : '4ᵉ</b> chevalier rentre ; le dernier prend la place V'}. On montre les ordres secrets :</p><ul><li><b>4 points</b> par couronne arrivée à la place voulue ;</li><li><b>2 points</b> par trésor de la couleur d'une couronne bien placée ;</li><li><b>1 point</b> par autre trésor.</li></ul><p>À égalité, un duel final.</p>
+    <h4>Sur cet écran</h4><ul><li>En bas, les cinq chevaliers rangés dans <b>ton ordre secret</b> : le I est celui que tu veux voir rentrer le premier. Touche-les là, ou sur le plateau.</li><li>Choisis un dé, un chevalier, puis le bouton. La case d'arrivée est cerclée de rouge.</li><li>En haut, la force et les trésors de chacun. Un chevalier avec sa couronne est sur le chemin du retour.</li><li>Quand il faut donner un trésor, le jeu choisit le moins utile.</li></ul>
+    <h4>Conseils</h4><ul><li>Fais avancer tes I et II, mais pas trop ouvertement.</li><li>Un chevalier qui te gêne est bloqué ? Laisse-le là.</li><li>Va voir le dragon avec 3 de force.</li></ul>`;
+}
+function krTouche(c) {
+    if (!krTourMoi()) return; const S = KR.S, M = S.des ? krMobiles(S) : [0, 1, 2, 3, 4].filter(z => !krRentre(S, z) && krObst(S, z) && S.phase === 'A' && !S.duel.length); KR.dit = '';
+    if (!M.includes(c)) { KR.sel = null; krRender(); krMsg(krRentre(S, c) ? `Le ${KR_COUL[c].n} est déjà rentré : ${KR_ROM[S.arr.indexOf(c)]}.` : S.des ? (S.bouge.includes(c) ? `Le ${KR_COUL[c].n} vient de bouger : choisis-en un autre.` : `Le ${KR_COUL[c].n} est bloqué, ${krQue(S, c)}. Seul un double le ferait bouger maintenant.`) : krObst(S, c) ? 'Pour ce tour, c\'est le moment de lancer les dés.' : `Le ${KR_COUL[c].n} est libre : lance d'abord les dés.`, true); return; }
+    KR.sel = KR.sel === c ? null : c; krRender(); krInvite();
+}
+$('kr-chev').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) krTouche(+b.dataset.v); });
+$('kr-board').addEventListener('click', e => {
+    const S = KR.S; if (!S || !KR_G || !krTourMoi()) return; const R = $('kr-board').getBoundingClientRect(), x = e.clientX - R.left, y = e.clientY - R.top; let b = -1, bd = 1e9;
+    for (let c = 0; c < 5; c++) if (!krRentre(S, c)) { const r = krPionEl(c).getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - R.left - x, r.top + r.height / 2 - R.top - y); if (d < bd) { bd = d; b = c; } }
+    if (bd < KR_G.z * .6) { krTouche(b); return; }
+    const q = e.target.closest('.krc'); if (q) { const n = +q.dataset.c, z = S.car[n]; krMsg(n === 0 ? 'Le château : le départ, et l\'arrivée.' : `Case ${n} : ${!z ? 'rien' : !z.vu ? 'une carte cachée' : { epee: 'une épée, 1 force', tresor: 'un trésor, de la couleur du chevalier qui s\'y arrête', piege: 'un piège, il faut 7 pour en sortir', monstre: z.t === 'monstre' ? KR_MONSTRE[z.m].un + ', à combattre' : '' }[z.t]}.`); }
+});
+$('kr-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-kr]'), S = KR.S; if (!b || !S) return; const d = b.dataset.kr;
+    if (d === 'sorc') { if (S.sept && S.turn !== 0 && !S.bouge.length) { KR.crie = 0; b.disabled = true; } else krMsg('Ce n\'est pas un 7 : la sorcière dort. 😴', true); return; }
+    if (!krTourMoi()) return;
+    if (d.startsWith('de')) { KR.de = +d.slice(2); KR.dit = ''; krRender(); krInvite(); }
+    else if (d === 'lance') { KR.sel = null; krJoueCoup(0, { q: 'lance' }); } else if (d === 'duel') krChoixDuel();
+    else if (d === 'tente' && KR.sel !== null) krJoueCoup(0, { q: 'tente', c: KR.sel });
+    else if (KR.sel !== null && (d === 'avance' || d === 'recule')) krJoueCoup(0, { q: 'bouge', c: KR.sel, d: S.reste[KR.de], sens: d === 'recule' ? -1 : 1 });
+});
+$('kr-ibz').addEventListener('click', () => { if (KR.S) krInfos(); });
+$('kr-joueurs').addEventListener('click', () => { if (KR.S) krInfos(); });
+$('kr-hint').addEventListener('click', krIndice);
+$('kr-rules').addEventListener('click', () => showHelp(krRulesHTML()));
+$('kr-menu').addEventListener('click', krMenu);
+window.addEventListener('resize', () => { if (KR.active && KR.S) krRender(); });
+document.addEventListener('visibilitychange', () => { if (KR.active) krSave(); });
+window.couronnes = { KR };
+// Les Cinq Couronnes du dragon : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'couronnes',
+    pays: 'France',
+    nom: 'Les Cinq Couronnes du dragon',
+    famille: 'societe',
+    sous: '2 à 5 joueurs, des dés et un ordre secret',
+    desc: 'Cinq chevaliers que tout le monde peut bouger, cinq couronnes chez le dragon, et un ordre d\'arrivée que toi seul connais. Des pièges, des monstres, des trésors… et si quelqu\'un fait 7, crie « Sorcière ! »',
+    origine: `Inspiré du « Royaume des 5 Couronnes » de Max Gerchambeau, paru chez Habourdin en 1987. Les règles suivent celles de la boîte ; le nom, le chemin et les dessins sont ceux de cette version.`,
+    actif: () => KR.active,
+    enregistrer: () => krSave(),
+    partie: () => { const s = loadJSON('couronnes_game', null); return s && s.S && !s.S.done ? s : null; },
+    reprise: s => `Reprendre Les Cinq Couronnes · ${s.S.arr.length} rentrée${s.S.arr.length > 1 ? 's' : ''} sur 5`,
+    enregistree: s => `Cinq Couronnes enregistrées, au tour <b>${s.S.tours}</b>.`,
+    reprendre: () => krStart({ resume: true }),
+    ordis: o => o.krN,
+    reglages: [{
+        lignes: [
+            { titre: 'Les Cinq Couronnes : adversaires', cle: 'krN', choix: [[1, '1'], [2, '2'], [3, '3'], [4, '4']], defaut: 3 },
+            { titre: 'La sorcière du 7', cle: 'krSorc', choix: [['crier', 'Il faut crier « Sorcière ! »'], ['auto', 'Elle voit tout']], defaut: 'crier' },
+            { titre: 'La partie s\'arrête', cle: 'krFin', choix: [[4, 'Au 4ᵉ chevalier rentré'], [3, 'Au 3ᵉ, plus court']], defaut: 4 },
+            { titre: 'Les ordinateurs', cle: 'krNiv', choix: [[1, 'Faciles'], [2, 'Réfléchissent']], defaut: 2 },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: () => 'Ton ordre secret reste affiché sous le plateau. L\'ordinateur ne le regarde pas.' + resultatsHTML({ manches: krStats().parties, gagnees: krStats().gagnees }, 'partie'),
+    }],
+    lancer: o => krStart({ nai: o.krN, sorciere: o.krSorc, fin: o.krFin, niv: o.krNiv }),
+    regles: o => avecTemp(KR, { n: o.krN + 1, O: { sorciere: o.krSorc, fin: o.krFin, niv: o.krNiv } }, krRulesHTML),
+    test: T => krStart({ nai: T.n || 3, sorciere: T.sorciere, fin: T.fin, niv: T.niv }),
 });
 // =====================================================================
 // LE YAMS : la grille se compose (colonnes, lignes, ordre, valeurs) et s'enregistre sous un nom.
