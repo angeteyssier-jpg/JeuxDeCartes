@@ -3644,6 +3644,26 @@
         #kr-chev { flex-shrink: 0; height: 50px; } .krv .etat { font-size: 9.5px; line-height: 13px; } .krv .etat i { display: none; } #kr-etapes { flex-shrink: 0; height: 17px; } #kr-etapes span { font-size: 10px; line-height: 17px; } #kr-msg, #kr-msg.petit { flex: 1; height: auto; min-height: 0; font-size: 12px; } #kr-msg.petit { font-size: 10.5px; line-height: 1.15; } #kr-acts { height: auto; min-height: 42px; flex-wrap: wrap; flex-shrink: 0; } #kr-acts .act { min-height: 38px; padding: 2px 8px; font-size: 13px; } .krde svg { width: 28px; height: 28px; }
     }
     @media (min-width: 700px) and (min-height: 600px) { #kr-msg { font-size: 15px; } .krj { font-size: 13.5px; height: 58px; } .krj .fo { font-size: 13px; } .krpt { min-width: 16px; height: 16px; line-height: 16px; font-size: 12px; } .krc .no { font-size: 11px; } .krc.dos::after { font-size: 20px; } .krde svg { width: 48px; height: 48px; } .krde small { font-size: 13px; } }
+    /* ===================== LA PARTITION EN CAVALE ===================== */
+    #cavale { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 1000px; margin: 0 auto; } #cavale[hidden] { display: none; }
+    #vl-loupe.on, #vl-aide.on { background: #ffd54f; }
+    #vl-haut { display: flex; gap: 3px; padding: 4px 4px 2px; flex-shrink: 0; justify-content: center; }
+    .vlj { flex: 1 1 0; max-width: 170px; min-width: 0; height: 42px; box-sizing: border-box; border-radius: 9px; border: 2px solid transparent; background: rgba(0,0,0,.3); padding: 1px 2px 2px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-size: 11.5px; line-height: 1.15; white-space: nowrap; overflow: hidden; cursor: pointer; } .vlj b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; } .vlj b i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1px solid #fff; margin-right: 3px; vertical-align: -1px; } .vlj.turn { background: #ffd54f; color: #222; } .vlj.sel { border-color: #ff3d00; } .vlj.fait { opacity: .6; }
+    .vlt { display: inline-flex; gap: 2px; } .vlt span { min-width: 15px; padding: 0 2px; height: 16px; line-height: 16px; border-radius: 4px; text-align: center; font-weight: 800; font-size: 11.5px; color: #222; box-shadow: 0 0 0 .5px rgba(0,0,0,.5); } .vlm { background: #f7d774; } .vlb { background: #6fd096; } .vlr { background: #f3978c; } .vlt .vln { background: #1c1c28; color: #fff; } .vlt .vld { background: #fff; } .vlt .zero { opacity: .4; }
+    #vl-log { display: flex; gap: 2px; padding: 1px 4px 2px; height: 32px; flex-shrink: 0; box-sizing: border-box; justify-content: center; cursor: pointer; } .vlc { flex: 1 1 0; max-width: 50px; min-width: 0; border-radius: 5px; background: rgba(0,0,0,.22); font-size: 9px; line-height: 10px; text-align: center; position: relative; color: #cfe3d4; display: flex; flex-direction: column; justify-content: center; overflow: hidden; } .vlc b { font-size: 13px; line-height: 15px; } .vlc.voit { box-shadow: inset 0 0 0 2px #ffd54f; } .vlc.f { color: #222; } .vlc.f.m { background: #f7d774; } .vlc.f.b { background: #6fd096; } .vlc.f.t { background: #f3978c; } .vlc.f.n { background: #1c1c28; color: #fff; } .vlc.d2::after { content: '×2'; position: absolute; right: 1px; top: 0; font-size: 7.5px; line-height: 9px; font-weight: 800; }
+    #vl-cadre { flex: 1 1 0; min-height: 0; margin: 2px 4px; border-radius: 10px; overflow: hidden; background: #e9dfc6; position: relative; } #vl-defile { position: absolute; inset: 0; overflow: auto; -webkit-overflow-scrolling: touch; } #vl-defile svg { display: block; } #vl-defile .st { cursor: pointer; } #vl-defile .pale { opacity: .38; } #vl-defile .flou { opacity: .3; } .vlmob { transition: transform .5s ease-in-out; }
+    .vlhalo { animation: vlhalo .9s ease-in-out infinite alternate; } @keyframes vlhalo { from { opacity: .45; } to { opacity: 1; } }
+    #vl-bas { flex-shrink: 0; width: 100%; max-width: 640px; margin: 0 auto; padding: 0 4px calc(5px + env(safe-area-inset-bottom)); box-sizing: border-box; }
+    #vl-msg { height: 42px; font-size: 13.500px; line-height: 1.25; text-align: center; display: flex; align-items: center; justify-content: center; overflow-y: auto; } #vl-msg > div { max-height: 100%; } #vl-msg.err { color: #ffe082; } #vl-msg.petit { font-size: 11.800px; line-height: 1.18; }
+    #vl-acts { height: 46px; display: flex; justify-content: center; align-items: center; gap: 5px; } #vl-acts .act { min-height: 42px; padding: 3px 11px; font-size: 14px; line-height: 1.12; white-space: nowrap; min-width: 0; color: #222; } #vl-acts .act small { display: block; font-size: 10.500px; font-weight: 600; opacity: .8; } #vl-acts .act.m { background: #f7d774; } #vl-acts .act.b { background: #6fd096; } #vl-acts .act.t { background: #f3978c; } #vl-acts .act.n { background: #1c1c28; color: #fff; } #vl-acts .act.on { box-shadow: 0 0 0 3px #ff3d00; }
+    .vlleg { display: flex; align-items: center; gap: 9px; margin: 6px 0; } .vlleg svg { width: 42px; height: 42px; flex-shrink: 0; background: #e9dfc6; border-radius: 8px; }
+    .vltraj { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: 6px 0; } .vltraj span { border-radius: 7px; padding: 2px 6px; font-size: 13px; font-weight: 700; color: #222; background: #eee; } .vltraj .m { background: #f7d774; } .vltraj .b { background: #6fd096; } .vltraj .t { background: #f3978c; } .vltraj .n { background: #1c1c28; color: #fff; }
+    @media (max-width: 345px), (max-height: 600px) { .vlj { height: 38px; font-size: 10px; padding: 1px 0 2px; } .vlj b i { width: 7px; height: 7px; margin-right: 2px; } .vlt span { min-width: 12px; padding: 0 1px; font-size: 10.500px; height: 14px; line-height: 14px; } #vl-log { height: 29px; } .vlc b { font-size: 12px; line-height: 13px; } #vl-msg { font-size: 12.200px; height: 38px; } #vl-msg.petit { font-size: 11px; } #vl-acts { height: 42px; } #vl-acts .act { min-height: 38px; font-size: 13px; padding: 2px 9px; } }
+    @media (min-width: 700px) and (min-height: 600px) { .vlj { height: 50px; font-size: 14px; } .vlt span { min-width: 20px; height: 20px; line-height: 20px; font-size: 13.500px; } #vl-log { height: 40px; } .vlc { font-size: 11px; line-height: 13px; } .vlc b { font-size: 17px; line-height: 19px; } #vl-msg { font-size: 15.500px; } }
+    @media (min-width: 560px) and (max-height: 500px) {
+        #cavale { display: grid; grid-template-columns: 1fr 238px; grid-template-rows: auto auto auto minmax(0, 1fr); max-width: none; } #cavale[hidden] { display: none; } #cavale header { grid-column: 1 / 3; } #vl-cadre { grid-column: 1; grid-row: 2 / 5; } #vl-haut { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px 4px 0 0; }
+        #vl-log { grid-column: 2; grid-row: 3; display: grid; grid-template-columns: repeat(8, 1fr); height: auto; padding: 3px 4px 0 0; } .vlc { height: 25px; } #vl-bas { grid-column: 2; grid-row: 4; display: flex; flex-direction: column; min-height: 0; padding: 0 4px 4px 0; } #vl-msg, #vl-msg.petit { flex: 1; height: auto; min-height: 0; } #vl-acts { height: auto; min-height: 42px; flex-wrap: wrap; flex-shrink: 0; }
+    }
     /* ===================== LE YAMS ===================== */
     #yams { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; } #yams[hidden] { display: none; }
     #ym-joueurs { display: flex; gap: 4px; padding: 4px 6px; justify-content: center; flex-shrink: 0; }
@@ -5106,6 +5126,22 @@
     <div id="kr-board"></div>
     <div id="kr-bas"><div id="kr-chev"></div><div id="kr-etapes"></div><div id="kr-msg"></div><div id="kr-acts"></div></div>
 </div>
+<div id="cavale" hidden>
+    <header>
+        <button class="top-btn" id="vl-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">En cavale</span>
+        <span style="flex:1"></span>
+        <button class="top-btn" id="vl-loupe" title="Agrandir la carte">🔍</button>
+        <button class="top-btn" id="vl-aide" title="Où peut-il être ?">🕵️</button>
+        <span id="vl-ibz"></span>
+        <button class="top-btn" id="vl-hint" title="Indice">💡</button>
+        <button class="top-btn" id="vl-rules" title="Règles">?</button>
+    </header>
+    <div id="vl-haut"></div>
+    <div id="vl-log"></div>
+    <div id="vl-cadre"><div id="vl-defile"></div></div>
+    <div id="vl-bas"><div id="vl-msg"></div><div id="vl-acts"></div></div>
+</div>
 <div id="yams" hidden>
     <header>
         <button class="top-btn" id="ym-menu" title="Menu : grille, statistiques, écran de départ">☰</button>
@@ -5310,7 +5346,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.80';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.81';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -49645,6 +49681,306 @@ declareJeu({
     lancer: o => krStart({ nai: o.krN, sorciere: o.krSorc, dragon: o.krDragon, antre: o.krAntre, fin: o.krFin, niv: o.krNiv }),
     regles: o => avecTemp(KR, { n: o.krN + 1, O: { sorciere: o.krSorc, dragon: o.krDragon, antre: o.krAntre, fin: o.krFin, niv: o.krNiv } }, krRulesHTML),
     test: T => krStart({ nai: T.n || 3, sorciere: T.sorciere, dragon: T.dragon, antre: T.antre, fin: T.fin, niv: T.niv }),
+});
+// =====================================================================
+// LA PARTITION EN CAVALE : le voleur de la partition fuit dans la ville, les choristes le poursuivent. On voit ses transports, pas où il va.
+// D'après les règles de « Scotland Yard » (Ravensburger), dans la durée de sa version de voyage : 13 tours. Le nom, la ville et les dessins sont à nous.
+// La ville : 63 stations (P), des rues, des lignes de bus et de tram [a, b, courbe], et le bateau, réservé au voleur.
+// S.v : la station du voleur ; S.d : celles des choristes ; S.log : ses trajets { m, to, vu } ; S.bel : la chance qu'il soit à chaque station, d'après ce que tout le monde a vu.
+// =====================================================================
+const VL_V = {"P":[[5.8,9.1],[18.1,6.4],[31.2,8.1],[45.3,8.5],[59.5,6],[76.6,7.3],[89.2,7.7],[7.3,21.6],[21.7,20.3],[39.2,19.6],[52.4,20.8],[64.7,18.0],[77.2,19.9],[94.2,19.3],[7.6,34.2],[20.1,32.8],[32.7,32.9],[46.2,31.7],[61.7,32.2],[75.3,33.1],[92.4,31.7],[9.1,46.7],[21.9,47.5],[38.6,45.9],[55.0,43.3],[67.6,44.2],[81.3,44.2],[93.9,44.3],[8.2,59.3],[21.6,60.3],[34.7,59.0],[48.9,54.3],[61.1,62.3],[74.4,60.6],[87.3,58.3],[8.6,73.6],[23.4,75.8],[37.7,72.8],[52.7,72.0],[68.1,72.8],[80.8,71.8],[93.4,69.4],[5.8,85.9],[18.3,87.3],[32.7,84.3],[45.5,82.7],[62.4,84.5],[75.1,83.2],[91.2,81.8],[9.0,98.1],[25.4,97.7],[37.8,95.8],[51.9,93.9],[64.2,97.0],[81.6,94.1],[94.0,95.8],[5.9,110.3],[18.4,108.1],[32.8,107.9],[48.2,105.9],[62.9,109.5],[75.0,105.9],[91.0,108.2]],"rues":[[0,1],[0,7],[0,8],[1,2],[1,8],[2,3],[2,9],[3,4],[3,9],[4,10],[4,11],[5,6],[5,11],[5,12],[6,12],[6,13],[7,8],[7,14],[8,15],[9,10],[9,17],[10,11],[10,17],[11,12],[12,13],[12,19],[13,20],[14,15],[14,21],[15,16],[16,17],[16,23],[18,19],[18,24],[18,25],[19,25],[19,26],[20,26],[20,27],[21,22],[21,28],[22,28],[22,29],[23,30],[23,31],[24,25],[24,31],[26,27],[28,29],[29,30],[30,31],[32,33],[32,38],[32,39],[33,34],[33,40],[34,41],[35,36],[35,42],[36,43],[36,44],[37,38],[37,44],[37,45],[38,45],[39,40],[39,46],[39,47],[40,41],[40,47],[40,48],[41,48],[42,43],[42,49],[43,50],[44,45],[44,51],[45,52],[46,47],[46,53],[47,54],[48,55],[49,56],[49,57],[50,51],[50,57],[50,58],[51,58],[51,59],[52,53],[52,59],[53,60],[54,55],[54,61],[54,62],[55,62],[56,57],[57,58],[59,60],[60,61],[61,62],[29,35],[31,32],[26,34]],"bus":[[0,2,14.4,14.7,23.1,14.4],[2,11,41.5,14.0,53.3,15.8],[6,11,73.6,16.5,81.4,11.9],[14,16,16.3,41.9,24.8,41.5],[16,24,40.1,36.3,47.6,39.9],[11,24,52.3,32.7,55.6,24.1],[0,14,14.6,16.8,15.2,25.3],[14,29,16.3,40.6,14.9,52.8],[29,42,18.4,70.0,13.0,78.7],[42,51,13.1,99.6,28.8,87.3],[6,19,86.6,17.2,81.9,25.8],[19,27,81.4,36.8,87.8,40.6],[27,33,87.5,49.7,80.8,55.2],[33,48,86.8,62.1,88.4,72.6],[48,61,78.0,84.5,72.5,92.7],[51,56,16.4,105.5,27.3,100.6],[51,60,47.2,98.4,55.7,103.0],[60,61,66.9,108.3,71.0,107.1],[24,29,32.6,54.7,44.0,48.9],[19,24,61.7,39.9,68.6,36.5],[38,51,48.3,91.4,53.4,83.3],[38,40,62.0,81.1,71.6,81.0],[40,48,84.2,75.1,87.8,78.5],[24,38,55.7,62.7,56.5,53.0]],"tram":[[2,14,11.3,21.9,19.3,13.0],[2,19,47.7,12.9,62.7,21.4],[19,46,54.3,45.9,50.0,63.3],[46,51,53.4,86.3,45.0,90.2],[14,30,22.3,36.0,31.6,44.5],[30,46,52.1,58.4,61.5,67.1],[46,62,70.0,94.6,79.7,102.6]],"bat":[[35,37],[37,32],[32,27]]};
+const VL = { active: false, S: null, O: { role: 'equipe', nb: 4, tours: 13, noir: 1, dbl: 1, niv: 2 }, sel: -1, but: -1, dbl: false, zoom: false, aide: false, busy: false, gen: 0, errs: [], log: [] };
+const VL_N = VL_V.P.length, VL_MODES = ['m', 'b', 't', 'n'], VL_VOIR = [3, 8, 13];
+const VL_ADJ = (() => { const A = { m: [], b: [], t: [], e: [] }; for (const [k, q] of [['m', 'rues'], ['b', 'bus'], ['t', 'tram'], ['e', 'bat']]) { for (let i = 0; i < VL_N; i++) A[k].push([]); VL_V[q].forEach(e => { A[k][e[0]].push(e[1]); A[k][e[1]].push(e[0]); }); } A.n = A.m.map((_, i) => [...new Set([].concat(A.m[i], A.b[i], A.t[i], A.e[i]))]); A.d = A.m.map((_, i) => [...new Set([].concat(A.m[i], A.b[i], A.t[i]))]); return A; })();
+const vlDist = A => A.map((_, a) => { const D = Array(VL_N).fill(99), F = [a]; D[a] = 0; for (let i = 0; i < F.length; i++) for (const v of A[F[i]]) if (D[v] === 99) { D[v] = D[F[i]] + 1; F.push(v); } return D; });
+const VL_DD = vlDist(VL_ADJ.d), VL_DM = vlDist(VL_ADJ.m);                              // distances en trajets (tous transports), et à pied
+const VL_DEP = { v: [2, 5, 11, 18, 22, 25, 33, 38, 40, 45, 50, 53, 58, 60], d: [0, 6, 14, 19, 28, 30, 42, 46, 48, 51, 56, 62] };      // les cartes de départ : du voleur, et des choristes
+const VL_TIX = { 13: [8, 5, 3], 22: [11, 8, 4] };
+const vlNom = i => (vlMoi(i) ? (pname0(0) || 'Toi') : aiNm(i + (VL.O.role === 'voleur' ? 1 : 0) + (VL.O.role === 'equipe' ? 1 : 0), ['Soprano', 'Alto', 'Ténor', 'Basse', 'Baryton'][i]));
+const vlMoi = i => VL.O.role === 'un' && i === 0;
+function vlNouvelle(rnd = Math.random) {
+    const O = VL.O, D = VL_DEP.d.slice(), d = []; while (d.length < O.nb) d.push(D.splice(Math.floor(rnd() * D.length), 1)[0]);
+    let L = VL_DEP.v.filter(v => d.every(x => VL_DD[x][v] >= 2)); if (!L.length) L = VL_DEP.v.filter(v => d.every(x => VL_DD[x][v] >= 1)); const v = L[Math.floor(rnd() * L.length)];
+    const S = { v, d, dep: v, dep0: d.slice(), tix: d.map(() => (VL_TIX[O.tours] || VL_TIX[13]).slice()), noir: O.noir, dbl: O.dbl, tour: 1, log: [], suivi: d.map(x => [x]), ph: 'voleur', reste: [], double: false, bel: Array(VL_N).fill(0), fini: false, w: null, graine: Math.floor(rnd() * 1e9) };
+    L.forEach(x => { S.bel[x] = 1 / L.length; }); return S;
+}
+const vlVoir = (S, n = S.log.length) => (VL.O.tours === 22 ? [3, 8, 13, 18, 24] : VL_VOIR).includes(n);
+const vlProchain = S => (VL.O.tours === 22 ? [3, 8, 13, 18, 24] : VL_VOIR).find(n => n > S.log.length) || 0;       // le prochain trajet où il se montre
+const vlVa = (S, a, m) => VL_ADJ[m][a].filter(x => !S.d.includes(x));
+function vlCoupsV(S) { const L = []; for (const m of VL_MODES) if (m !== 'n' || S.noir) vlVa(S, S.v, m).forEach(to => L.push({ m, to })); return L; }
+function vlCoupsD(S, i) { const L = []; ['m', 'b', 't'].forEach((m, k) => { if (S.tix[i][k]) VL_ADJ[m][S.d[i]].forEach(to => { if (!S.d.includes(to)) L.push({ m, to }); }); }); return L; }
+// ce que l'on sait : la chance qu'il soit à chaque station. Tout le monde peut faire ce calcul : ses transports, ses apparitions, et les choristes qui ne l'ont pas trouvé.
+function vlSuit(S, m) {
+    const B = Array(VL_N).fill(0);
+    for (let a = 0; a < VL_N; a++) if (S.bel[a]) { const L = vlVa(S, a, m), P = L.map(x => { const k = Math.min(...S.d.map(d => VL_DD[d][x])); return k <= 1 ? 0.3 : k === 2 ? 1 : 1.5; }), t = P.reduce((x, y) => x + y, 0); L.forEach((x, i) => { B[x] += S.bel[a] * P[i] / t; }); }
+    const t = B.reduce((x, y) => x + y, 0); return t ? B.map(x => x / t) : S.bel;
+}
+function vlJoueV(S, x, dbl = false) {                                                      // un trajet du voleur ; dbl : il joue son ticket double (deux trajets de suite)
+    if (S.fini || S.ph !== 'voleur' || !vlCoupsV(S).some(y => y.m === x.m && y.to === x.to) || (dbl && (!S.dbl || S.double))) return { ok: false };
+    const r = { ok: true, q: 'voleur', m: x.m, from: S.v, to: x.to, dbl }; if (dbl) { S.dbl--; S.double = 1; } else if (S.double === 1) S.double = 2;
+    S.bel = vlSuit(S, x.m); if (x.m === 'n') S.noir--; S.v = x.to; S.log.push({ m: x.m, to: x.to, vu: false, tour: S.tour, d: !!S.double }); r.vu = vlVoir(S); if (r.vu) { S.log[S.log.length - 1].vu = true; S.bel = S.bel.map((_, i) => (i === x.to ? 1 : 0)); }
+    if (dbl) { if (!vlCoupsV(S).length) vlFin(S, 'd', 'coince'); return r; }
+    S.double = false; S.ph = 'choristes'; S.reste = S.d.map((_, i) => i); vlPeuvent(S); if (S.ph === 'choristes' && !S.reste.length) vlTourFini(S, r); return r;
+}
+function vlPeuvent(S) { S.reste = S.reste.filter(i => { if (vlCoupsD(S, i).length) return true; return S.reste.length > 1 && VL_ADJ.d[S.d[i]].some(x => S.d.includes(x)) && S.reste.some(j => j !== i && vlCoupsD(S, j).length); }); }      // un choriste qui ne peut pas bouger passe son tour
+function vlJoueD(S, i, x) {
+    if (S.fini || S.ph !== 'choristes' || !S.reste.includes(i) || !vlCoupsD(S, i).some(y => y.m === x.m && y.to === x.to)) return { ok: false };
+    const r = { ok: true, q: 'choriste', i, m: x.m, from: S.d[i], to: x.to }; S.tix[i]['mbt'.indexOf(x.m)]--; S.d[i] = x.to; S.suivi[i].push(x.to); S.reste = S.reste.filter(j => j !== i);
+    if (x.to === S.v) { r.pris = true; vlFin(S, 'd', 'pris', i); return r; }
+    if (S.bel[x.to]) { S.bel[x.to] = 0; const t = S.bel.reduce((a, b) => a + b, 0); S.bel = S.bel.map(b => b / t); r.vide = true; }
+    vlPeuvent(S); if (!S.reste.length) vlTourFini(S, r); return r;
+}
+function vlTourFini(S, r) {
+    if (S.tour >= VL.O.tours) { vlFin(S, 'v', 'tours'); r.fin = true; return; }
+    if (!S.d.some((_, i) => vlCoupsD(S, i).length)) { vlFin(S, 'v', 'tickets'); r.fin = true; return; }
+    S.tour++; S.ph = 'voleur'; if (!vlCoupsV(S).length) { vlFin(S, 'd', 'coince'); r.fin = true; }
+}
+function vlFin(S, w, q, i = -1) { S.fini = true; S.ph = 'fin'; S.w = w; S.fin = q; S.par = i; }
+
+// --- Les ordinateurs. Les choristes ne regardent que S.bel, jamais S.v ; le voleur sait où il est, et ce que les choristes savent. ---
+const VL_W = { pris: 6, pres: 0.9, lib: 0.5, esp: 0.35, noir: 0.35, dbl: 0.6, cache: 0.8 };
+function vlLiberte(p, d) {                                                                // l'air qu'il reste au voleur en p : les stations voisines, plus ou moins loin des choristes
+    let s = 0; for (const u of VL_ADJ.d[p]) { let k = 9; for (const x of d) { const y = VL_DD[x][u]; if (y < k) k = y; } s += k <= 0 ? 0 : k === 1 ? 0.35 : k === 2 ? 1 : 1.4; } let m = 9; for (const x of d) { const y = VL_DD[x][p]; if (y < m) m = y; } return s * 0.22 + m * 0.9;
+}
+function vlNoteD(S, d, L) { let z = 0; for (const [p, b] of L) z += b * (d.includes(p) ? -VL_W.pris : vlLiberte(p, d)); return z; }
+function vlAiD(S, qui = S.reste, rnd = Math.random) {                                     // les choristes qui restent se mettent d'accord ; rend le prochain coup { i, m, to }
+    const L = S.bel.map((b, p) => [p, b]).filter(x => x[1] > 0.002), d = S.d.slice(), P = {}, facile = VL.O.niv === 1;
+    const prix = (i, m) => { const k = 'mbt'.indexOf(m), n = S.tix[i][k], r = VL.O.tours - S.tour; return k === 2 ? 0.05 + (n < 2 ? 0.06 : 0) : k === 1 ? 0.03 : n < r / 2 ? 0.03 : 0; };
+    qui.forEach(i => { P[i] = vlCoupsD(S, i); }); const Q = qui.filter(i => P[i].length), ch = {};
+    for (let t = 0; t < 3; t++) for (const i of Q) { let b = null, bz = 1e9; for (const x of P[i]) { if (d.some((y, j) => j !== i && y === x.to)) continue; const a = d[i]; d[i] = x.to; const z = vlNoteD(S, d, L) + prix(i, x.m) + rnd() * (facile ? 0.8 : 0.01); d[i] = a; if (z < bz) { bz = z; b = x; } } if (b) { ch[i] = b; d[i] = b.to; } }
+    // d'abord celui qui a le plus de chances de tomber dessus : les autres sauront
+    let best = null, bb = -1; for (const i of Q) if (ch[i] && !S.d.includes(ch[i].to)) { const z = S.bel[ch[i].to]; if (z > bb) { bb = z; best = i; } }
+    if (best === null) { const i = Q[0], x = P[i][0]; return { i, m: x.m, to: x.to }; } return Object.assign({ i: best }, ch[best]);
+}
+function vlDanger(S, B, u) {                                                              // la chance d'être pris en u au prochain tour, vu ce que les choristes savent
+    const L = B.map((b, p) => [p, b]).filter(x => x[1] > 0.004).sort((a, b) => b[1] - a[1]); let q = 0; for (let i = 0; i < S.d.length; i++) if (vlCoupsD(S, i).some(x => x.to === u)) { const pr = L.filter(x => VL_DD[S.d[i]][x[0]] === 1), t = pr.reduce((s, x) => s + x[1] ** 1.5, 0); q = 1 - (1 - q) * (1 - (t ? (B[u] ** 1.5) / t : 0)); } return Math.min(1, q);
+}
+function vlAiV(S, rnd = Math.random) {                                                    // le trajet du voleur : { m, to, dbl }
+    const C = vlCoupsV(S), W = VL_W, facile = VL.O.niv === 1, cache = {}; let b = null, bz = -1e9;
+    const juge = (T, m, to) => { const B = (cache[m] = cache[m] || vlSuit(T, m)), vu = vlVoir(T, T.log.length + 1), X = vu ? B.map((_, i) => (i === to ? 1 : 0)) : B, dg = vlDanger(T, X, to); let e = 0; if (!vu) X.forEach(x => { if (x > 0) e -= x * Math.log(x); }); return -W.pris * 1.6 * dg + vlLiberte(to, T.d) * W.lib * 2 + e * W.cache; };
+    for (const x of C) { const n = VL.O.tours - S.tour + 1, z = juge(S, x.m, x.to) - (x.m === 'n' ? W.noir * Math.min(1.5, n / Math.max(1, S.noir) / 3) : 0) + rnd() * (facile ? 2 : 0.15); if (z > bz) { bz = z; b = Object.assign({ dbl: false }, x); } }
+    if (S.dbl && !S.double && bz < W.dbl) {                                               // aucun bon coup : deux trajets de suite ?
+        let c = null, cz = -1e9; for (const x of C) { const T = Object.assign({}, S, { v: x.to, log: S.log.concat({}), noir: S.noir - (x.m === 'n' ? 1 : 0), bel: vlVoir(S, S.log.length + 1) ? S.bel.map((_, i) => (i === x.to ? 1 : 0)) : vlSuit(S, x.m) }); const k = {}; for (const y of vlCoupsV(T)) { const B = (k[y.m] = k[y.m] || vlSuit(T, y.m)), vu = vlVoir(T, T.log.length + 1), X = vu ? B.map((_, i) => (i === y.to ? 1 : 0)) : B; let e = 0; if (!vu) X.forEach(q => { if (q > 0) e -= q * Math.log(q); }); const z = -W.pris * 1.6 * vlDanger(T, X, y.to) + vlLiberte(y.to, T.d) * W.lib * 2 + e * W.cache - W.noir * ((x.m === 'n') + (y.m === 'n')); if (z > cz) { cz = z; c = Object.assign({}, x, { dbl: true }); } } }
+        if (c && cz > bz + 1.2) return c;
+    }
+    return b;
+}
+// --- Réglages de l'écran, statistiques, enregistrement ---
+const VL_COUL = ['#d3222a', '#1f6fd0', '#168a3c', '#e07b00', '#8a3fc0'];
+const vlFast = () => TEST && !TEST.realtime;
+const vlSpeed = () => ({ 'très lente': 2200, lente: 1500, normale: 1000, rapide: 450 })[OPT.speed] || 1000;
+const vlWait = t => new Promise(r => setTimeout(() => { if (!HALTED) r(); }, vlFast() ? 0 : t));
+const vlBots = () => !!(TEST && TEST.vlBots);
+const vlHumV = () => VL.O.role === 'voleur' && !vlBots(), vlHumD = i => !vlBots() && (VL.O.role === 'equipe' || (VL.O.role === 'un' && i === 0));
+function vlStats() { return Object.assign({ parties: 0, gagnees: 0, v: 0, vg: 0, d: 0, dg: 0 }, loadJSON('cavale_stats', {})); }
+function vlStat(fn) { const s = vlStats(); fn(s); if (!(TEST && !TEST.vlSave)) saveJSON('cavale_stats', s); }
+function vlSave() { if (TEST && !TEST.vlSave) return; if (!VL.active || !VL.S) return; saveJSON('cavale_game', { O: VL.O, S: VL.S }); }
+const VL_T = { m: ['🚶', 'à pied', 'À pied'], b: ['🚌', 'en bus', 'Bus'], t: ['🚊', 'en tram', 'Tram'], n: ['🎫', 'avec un ticket noir', 'Noir'] };
+const vlTixH = t => `<span class="vlt">${['vlm', 'vlb', 'vlr'].map((c, k) => `<span class="${c}${t[k] ? '' : ' zero'}">${t[k]}</span>`).join('')}</span>`;
+const vlVoitV = () => VL.O.role === 'voleur' || VL.S.fini;                              // est-ce que je vois le voleur ?
+const vlDernier = S => { for (let i = S.log.length - 1; i >= 0; i--) if (S.log[i].vu) return { n: i + 1, to: S.log[i].to }; return null; };
+const vlRiv = x => 60 + 9 * Math.sin(x / 100 * Math.PI * 1.7 + .4);
+const vlSlots = () => VL.O.tours + VL.O.dbl;
+
+// --- La carte ---
+const VL_BUS = new Set(VL_V.bus.flatMap(e => [e[0], e[1]])), VL_TRAM = new Set(VL_V.tram.flatMap(e => [e[0], e[1]])), VL_BAT = new Set(VL_V.bat.flat());
+const VL_FOND = {};
+function vlGeo() { const c = $('vl-cadre'), w = c.clientWidth, h = c.clientHeight, couche = w > h * 1.05, k = Math.max(1, Math.min(1.28, (couche ? w / h : h / w) * 100 / 116)), W = couche ? 116 * k : 100, H = couche ? 100 : 116 * k, u = Math.min(w / W, h / H) * (VL.zoom ? 1.9 : 1); return { w, h, couche, k, W, H, u, f: (x, y) => (couche ? [y * k, 100 - x] : [x, y * k]) }; }
+function vlFond(G) {                                                                      // les maisons, les jardins, la rivière : toujours pareils
+    const c = G.couche + G.k.toFixed(3); if (VL_FOND[c]) return VL_FOND[c]; const s = (...a) => G.f(...a).map(v => v.toFixed(1)).join(' '), eau = []; for (let x = -40; x <= 140; x += 4) eau.push(s(x, vlRiv(x))); let o = '', a = 11; const al = () => (a = (a * 1103515245 + 12345) % 2147483648) / 2147483648;
+    for (let i = 0; i < 230; i++) { const x = al() * 100, y = al() * 116, r = 1.6 + al() * 3, z = 1.4 + al() * 2.4; if (Math.abs(y - vlRiv(x)) < 6) continue; const [X, Y] = G.f(x, y); o += `<rect x="${(X - r / 2).toFixed(1)}" y="${(Y - z / 2).toFixed(1)}" width="${r.toFixed(1)}" height="${z.toFixed(1)}" rx=".4" fill="${['#ddcfae', '#e2d6b9', '#d8caa8'][i % 3]}"/>`; }
+    [[27, 20, 9, 6], [72, 92, 10, 6], [88, 20, 6, 8], [14, 100, 7, 5]].forEach(([x, y, r, q]) => { const [X, Y] = G.f(x, y); o += `<ellipse cx="${X}" cy="${Y}" rx="${G.couche ? q : r}" ry="${G.couche ? r : q}" fill="#bfd8a0"/>`; });
+    return VL_FOND[c] = o + `<path d="M${eau.join('L')}" fill="none" stroke="#7fb4d6" stroke-width="8.2" stroke-linejoin="round"/><path d="M${eau.join('L')}" fill="none" stroke="#9cc9e6" stroke-width="6.4" stroke-linejoin="round"/>`;
+}
+function vlLigne(G, m, e) {                                                               // le tracé d'un trajet
+    const s = (...a) => G.f(...a).map(v => v.toFixed(1)).join(' '), P = VL_V.P, A = P[e[0]], B = P[e[1]]; if (m === 'm') return `M${s(...A)}L${s(...B)}`; if (m !== 'e') return `M${s(...A)}C${s(e[2], e[3])} ${s(e[4], e[5])} ${s(...B)}`;
+    const L = [s(...A)]; for (let i = 0; i <= 10; i++) { const x = A[0] + (B[0] - A[0]) * (.08 + .84 * i / 10); L.push(s(x, vlRiv(x))); } return 'M' + L.concat(s(...B)).join('L');
+}
+const vlMasque = (r = 1) => `<g transform="scale(${r})"><path d="M-3.300-1.500C-2-2.400-.700-1.500 0-1.300 .700-1.500 2-2.400 3.300-1.500 3.200 1 1.700 1.900 0 .500-1.700 1.900-3.200 1-3.300-1.500z" fill="#111"/><circle cx="-1.500" cy="-.400" r=".620" fill="#fff"/><circle cx="1.500" cy="-.400" r=".620" fill="#fff"/></g>`;
+// une station : grand numéro au centre ; anneau vert = bus, petit bateau = ponton (le carré rouge du tram est posé dessous)
+const vlRond = (k, coul, va, masque, bus = VL_BUS.has(k), bat = VL_BAT.has(k)) => (bat ? `<g transform="translate(${k === 27 ? -4.7 : 4.7} 4.300)"><circle r="2.500" fill="#1c1c28" stroke="#fff" stroke-width=".5"/><path d="M-1.600 .500H1.600L1 1.400H-1zM-.100 .200V-1.600L1.200 .200z" fill="#fff"/></g>` : '') + (bus ? `<circle r="4.900" fill="#0f8a45" stroke="#fff" stroke-width=".4"/>` : '')
+    + (va ? `<circle r="${bus ? 5.3 : 4.5}" fill="none" stroke="#ff3d00" stroke-width="1.200"/>` : '') + `<circle r="${coul ? 4.5 : 3.8}" fill="${coul || '#fff'}" stroke="${coul ? '#fff' : '#4a3a18'}" stroke-width="${coul ? .8 : .45}"/><text y="${masque ? 3.4 : 1.7}" text-anchor="middle" font-size="${masque ? 3.4 : 4.8}" font-weight="800" fill="${coul ? '#fff' : '#000'}" font-family="system-ui,sans-serif">${k + 1}</text>`;
+function vlCarte() {
+    const S = VL.S, G = vlGeo(), d = $('vl-defile'), P = VL_V.P, sx = d.scrollLeft, sy = d.scrollTop, moi = vlMoiJoue(), aV = moi && S.ph === 'voleur', act = moi ? (aV ? S.v : S.d[VL.sel]) : -1, C = !moi ? [] : aV ? vlCoupsV(S) : VL.sel >= 0 ? vlCoupsD(S, VL.sel) : [], dest = {};
+    C.forEach(x => { (dest[x.to] = dest[x.to] || new Set()).add(x.m); }); const nr = aV && S.noir ? 'mbte' : aV ? 'mbt' : 'mbt', o = [vlFond(G)], vif = (m, e) => { if (!moi) return false; const v = e[0] === act ? e[1] : e[1] === act ? e[0] : -1; return v >= 0 && dest[v] && dest[v].has(m === 'e' ? 'n' : m); };
+    for (const e of VL_V.rues) { const v = vif('m', e), D = vlLigne(G, 'm', e), p = v ? '' : ' class="pale"'; o.push(`<path d="${D}" stroke="#7a6238" stroke-width="${v ? 2.4 : 1.5}"${p}/><path d="${D}" stroke="#f7d774" stroke-width="${v ? 1.6 : .9}"${p}/>`); }
+    for (const [m, col, l] of [['b', '#1f9d55', 1.3], ['t', '#d6342c', 1.7]]) for (const e of VL_V[m === 'b' ? 'bus' : 'tram']) { const v = vif(m, e), D = vlLigne(G, m, e), p = v ? '' : ' class="pale"'; o.push(`<path d="${D}" fill="none" stroke="#fff" stroke-width="${v ? l + 1.4 : l + .6}"${p}/><path d="${D}" fill="none" stroke="${col}" stroke-width="${v ? l + .6 : l}"${p}/>`); }
+    for (const e of VL_V.bat) { const v = nr.includes('e') && vif('e', e); o.push(`<path d="${vlLigne(G, 'e', e)}" fill="none" stroke="#1c1c28" stroke-width="${v ? 1.5 : .8}" stroke-dasharray="1.6 1.2"${v ? '' : ' class="pale"'}/>`); }
+    // à la fin : son trajet entier
+    const pas = {}; if (S.fini && VL.voir) { const T = [S.dep].concat(S.log.map(x => x.to)); T.forEach((k, i) => { (pas[k] = pas[k] || []).push(i); }); o.push(`<path d="M${T.map(k => G.f(...P[k]).map(v => v.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="#6a1b9a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>`); }
+    const der = !vlVoitV() ? vlDernier(S) : null, peut = VL.aide && !S.fini ? S.bel : null;
+    P.forEach((p, k) => {
+        const [x, y] = G.f(...p), va = dest[k], i = S.d.indexOf(k), vol = vlVoitV() && S.v === k, q = i >= 0 || vol; let g = `<circle r="6.300" fill="transparent"/>`;
+        if (peut && peut[k] > 0) g += '<circle r="5.800" fill="#8e24aa" opacity=".55"/>'; if (k === VL.but) g += '<circle r="6" fill="#ff3d00"/>'; if (moi && k === act) g += '<circle class="vlhalo" r="6.300" fill="#ffd54f" stroke="#7a5200" stroke-width=".5"/>';
+        if (der && der.to === k) g += '<circle r="5.900" fill="none" stroke="#111" stroke-width="1" stroke-dasharray="1.700 1.100"/>';
+        if (VL_TRAM.has(k)) g += '<rect x="-5.400" y="-5.400" width="10.800" height="10.800" rx="1.800" fill="#d6342c" stroke="#5e0f0a" stroke-width=".5"/>';
+        g += vlRond(k, vol ? '#1c1c28' : i >= 0 ? VL_COUL[i] : '', !!va, vol); if (vol) g += `<g transform="translate(0 -1.300)"><rect x="-3.700" y="-2.200" width="7.400" height="4" rx="1.800" fill="#fff"/>${vlMasque(.95)}</g>`;
+        if (pas[k]) g += `<g transform="translate(5 -4.600)"><rect x="${-1.3 - pas[k].join('·').length * .75}" y="-2" width="${2.6 + pas[k].join('·').length * 1.5}" height="4" rx="1.700" fill="#6a1b9a" stroke="#fff" stroke-width=".4"/><text y="1.050" text-anchor="middle" font-size="3" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">${pas[k].map(n => n || 'D').join('·')}</text></g>`;
+        o.push(`<g class="st${peut && !peut[k] && !q && !va ? ' flou' : ''}" data-k="${k}" transform="translate(${x} ${y})">${g}</g>`);
+    });
+    d.innerHTML = `<svg width="${G.W * G.u}" height="${G.H * G.u}" viewBox="0 0 ${G.W} ${G.H}" style="margin:${Math.max(0, (G.h - G.H * G.u) / 2)}px auto 0">${o.join('')}<g id="vl-mob"></g></svg>`; VL.G = G;
+    const c = VL.zoom + ':' + act; if (VL.zoom && VL.centre !== c && act >= 0) { const [x, y] = G.f(...P[act]); d.scrollLeft = x * G.u - G.w / 2; d.scrollTop = y * G.u - G.h / 2; } else { d.scrollLeft = sx; d.scrollTop = sy; } VL.centre = c;
+}
+const vlMoiJoue = () => { const S = VL.S; return VL.active && S && !S.fini && !VL.busy && (S.ph === 'voleur' ? vlHumV() : S.reste.some(vlHumD)); };
+const vlMiens = () => VL.S.reste.filter(vlHumD);
+function vlMsg(t, err = false) { const m = $('vl-msg'); m.innerHTML = `<div>${t}</div>`; m.className = err ? 'err' : ''; if (m.firstChild.scrollHeight > m.clientHeight + 1) m.classList.add('petit'); m.scrollTop = 0; }
+function vlRender() {
+    if (!VL.active || !VL.S) return; const S = VL.S, moi = vlMoiJoue(), aV = moi && S.ph === 'voleur', A = [];
+    if (moi && !aV) { const M = vlMiens(); if (!M.includes(VL.sel)) VL.sel = M[0]; } else VL.sel = -1;
+    $('vl-ibz').innerHTML = infoBtn('vl-ib'); $('vl-loupe').classList.toggle('on', VL.zoom); $('vl-aide').classList.toggle('on', VL.aide); $('vl-hint').disabled = !moi;
+    const pv = vlProchain(S);
+    $('vl-haut').innerHTML = `<div class="vlj${S.ph === 'voleur' ? ' turn' : ''}" data-j="v"><b>🎭 ${VL.O.role === 'voleur' ? (pname0(0) || 'Toi').slice(0, 7) : 'Voleur'}</b><span class="vlt"><span class="vln">🎫${S.noir}</span><span class="vld">×2:${S.dbl}</span></span></div>` + S.d.map((k, i) => `<div class="vlj${S.ph === 'choristes' && S.reste.includes(i) ? (VL.sel === i ? ' turn sel' : '') : S.ph === 'choristes' ? ' fait' : ''}" data-j="${i}"><b><i style="background:${VL_COUL[i]}"></i>${vlNom(i).length > 7 ? vlNom(i).slice(0, 6) + '.' : vlNom(i)}</b>${vlTixH(S.tix[i])}</div>`).join('');
+    const n = vlSlots(); $('vl-log').innerHTML = Array.from({ length: n }, (_, i) => { const x = S.log[i], v = vlVoir(S, i + 1); return `<div class="vlc${v ? ' voit' : ''}${x ? ` f ${x.m}${x.d ? ' d2' : ''}` : ''}">${x ? `<b>${VL_T[x.m][0]}</b>${x.vu || vlVoitV() ? x.to + 1 : ''}` : v ? '👁️<br>' + (i + 1) : i + 1}</div>`; }).join('');
+    const b = (t, d, cls = '') => A.push(`<button class="act ${cls}" data-vl="${d}">${t}</button>`);
+    if (S.fini && VL.voir) b('📋 Retour au résultat', 'resultat', 'go');
+    else if (moi && VL.but >= 0) { const L = (aV ? vlCoupsV(S) : vlCoupsD(S, VL.sel)).filter(x => x.to === VL.but); ['m', 'b', 't', 'n'].forEach(m => { if (L.some(x => x.m === m)) b(`${VL_T[m][0]} ${VL_T[m][2]}<small>${aV ? (m === 'n' ? `reste ${S.noir}` : 'ils le sauront') : `reste ${S.tix[VL.sel]['mbt'.indexOf(m)]}`}</small>`, 'va' + m, m); }); }
+    if (aV && S.dbl && !S.double && !(S.tour > VL.O.tours)) b(`×2<small>${VL.dbl ? 'oui' : 'double'}</small>`, 'double', VL.dbl ? 'on' : '');
+    $('vl-acts').innerHTML = A.join(''); vlCarte();
+}
+function vlInvite(d = '') {
+    const S = VL.S, k = VL.but; if (d) d += ' ';
+    if (S.ph === 'voleur') { const pv = vlProchain(S), n = pv - S.log.length; if (k >= 0) { const c = Math.min(...S.d.map(x => VL_DD[x][k])); vlMsg(`Station <b>${k + 1}</b> : ${c === 1 ? '⚠️ un choriste peut y venir juste après' : `le choriste le plus proche est à ${c} trajets`}.${vlVoir(S, S.log.length + 1) ? ' Ils te verront là !' : ''}`); return; } vlMsg(`${d}<b>${S.double ? 'Ton deuxième trajet.' : `Tour ${S.tour} sur ${VL.O.tours} : à toi de fuir.`}</b> ${n === 1 ? '👁️ Ce trajet, ils te verront.' : pv ? `Ils te verront dans ${n} trajets.` : ''}`); return; }
+    const q = vlMiens().length; if (k >= 0) { vlMsg(`${VL.O.role === 'equipe' ? vlNom(VL.sel) + ' : s' : 'S'}tation <b>${k + 1}</b>${VL.aide ? (S.bel[k] ? `, ${Math.round(100 * S.bel[k]) || 'moins de 1'} % de chances qu'il y soit` : ', il ne peut pas y être') : ''}.`); return; }
+    vlMsg(`${d}<b>${VL.O.role === 'equipe' ? `${vlNom(VL.sel)}, à toi.` : 'À toi.'}</b> ${q > 1 ? 'Touche une station cerclée de rouge, ou un autre choriste.' : 'Touche une station cerclée de rouge.'}`);
+}
+const vlVu = g => g === VL.gen && VL.active && !HALTED;
+const vlNote = t => { VL.log.push(t); if (VL.log.length > 60) VL.log.shift(); };
+async function vlGlisse(a, b, col, masque) {                                              // le pion va d'une station à l'autre
+    if (vlFast()) return; const G = VL.G, m = $('vl-mob'); if (!G || !m) return; const [x, y] = G.f(...VL_V.P[a]), [X, Y] = G.f(...VL_V.P[b]); m.innerHTML = `<g class="vlmob" style="transform:translate(${x}px,${y}px)"><circle r="5.300" fill="${col}" stroke="#fff" stroke-width="1"/>${masque ? `<rect x="-3.700" y="-2.200" width="7.400" height="4" rx="1.800" fill="#fff"/>${vlMasque(.95)}` : ''}</g>`;
+    void m.getBoundingClientRect(); const e = m.firstChild; await new Promise(r => requestAnimationFrame(() => r())); e.style.transform = `translate(${X}px,${Y}px)`; await vlWait(540); m.innerHTML = '';
+}
+async function vlFaitV(x, dbl) {
+    const S = VL.S, g = VL.gen, a = S.v; VL.busy = true; VL.but = -1; VL.dbl = false; const r = vlJoueV(S, x, dbl); if (TEST && TEST.check) TEST.check(VL, r); if (!r.ok) { VL.errs.push(['voleur', x]); VL.busy = false; return; }
+    if (S.fini) vlTermine(); else vlSave(); const moi = VL.O.role === 'voleur', N = moi ? 'Tu pars' : 'Le voleur part', t = `${dbl ? '<b>×2</b> ' : ''}${VL_T[x.m][0]} ${N} ${VL_T[x.m][1]}${r.vu ? `… et ${moi ? 'ils te voient' : 'il se montre'} : <b>station ${x.to + 1}</b> 👁️` : ''}.`; vlNote(t);
+    if (moi && !vlBots()) { $('vl-acts').innerHTML = ''; await vlGlisse(a, x.to, '#1c1c28', true); if (!vlVu(g)) return; }
+    vlRender(); vlMsg(t); if (r.vu && !moi) flashBox(`👁️ ${t}`, 2200); await vlWait(vlSpeed() * (moi ? .5 : r.vu ? 2.2 : 1.5)); if (vlVu(g)) vlTour();
+}
+async function vlFaitD(i, x) {
+    const S = VL.S, g = VL.gen, a = S.d[i], hum = vlHumD(i); VL.busy = true; VL.but = -1; const r = vlJoueD(S, i, x); if (TEST && TEST.check) TEST.check(VL, r); if (!r.ok) { VL.errs.push(['choriste', i, x]); VL.busy = false; return; }
+    if (S.fini) vlTermine(); else vlSave(); const T = vlMoi(i), t = `${T ? 'Tu vas' : vlNom(i) + ' va'} ${VL_T[x.m][1]} à la <b>${x.to + 1}</b>${r.pris ? ' : <b>le voleur est là !</b> 🎉' : hum || VL.O.role === 'un' ? ' : personne.' : '.'}`; vlNote(t);
+    $('vl-acts').innerHTML = ''; await vlGlisse(a, x.to, VL_COUL[i]); if (!vlVu(g)) return; vlRender(); vlMsg(t); if (r.pris) flashBox(VL.O.role === 'voleur' ? `😱 ${vlNom(i)} t'a trouvé !` : '🎉 Le voleur est pris !', 2200); await vlWait(vlSpeed() * (r.pris ? 2 : hum ? .3 : .55)); if (vlVu(g)) vlTour(hum ? t : '');
+}
+async function vlTour(d = '') {
+    if (!VL.active || !VL.S) return; const S = VL.S, g = VL.gen; if (S.fini) { VL.busy = true; vlRender(); await vlWait(700); if (vlVu(g)) vlResultat(); return; }
+    if (S.ph === 'voleur') { if (vlHumV()) { VL.busy = false; vlRender(); vlInvite(d); return; } VL.busy = true; vlRender(); if (!S.double) vlMsg(`Tour ${S.tour} sur ${VL.O.tours} : le voleur réfléchit…`); await vlWait(vlSpeed() * .8); if (!vlVu(g)) return; const x = vlAiV(S, VL.rnd); vlFaitV(x, x.dbl); return; }
+    if (vlMiens().length) { VL.busy = false; vlRender(); vlInvite(d); return; }
+    VL.busy = true; vlRender(); await vlWait(vlSpeed() * .25); if (!vlVu(g)) return; const x = vlAiD(S, S.reste, VL.rnd); if (vlBots()) setTimeout(() => { if (vlVu(g)) vlFaitD(x.i, x); }, 0); else vlFaitD(x.i, x);
+}
+function vlTermine() { const S = VL.S, vo = VL.O.role === 'voleur', g = (S.w === 'v') === vo; if (!vlBots()) vlStat(s => { s.parties++; if (g) s.gagnees++; s[vo ? 'v' : 'd']++; if (g) s[vo ? 'vg' : 'dg']++; }); vlSave(); }
+const vlTrajH = S => `<div class="vltraj"><span>départ ${S.dep + 1}</span>${S.log.map(x => `<span class="${x.m}">${VL_T[x.m][0]} ${x.to + 1}${x.vu ? ' 👁️' : ''}</span>`).join('')}</div>`;
+function vlResultat() {
+    const S = VL.S; if (!S || !S.fini) return; if (vlBots()) { hook('onCavaleFin', S, VL); setTimeout(() => { if (!(TEST.stop && TEST.stop())) vlPartie(); }, 0); return; }
+    const vo = VL.O.role === 'voleur', g = (S.w === 'v') === vo, G = VL.gen, qui = S.par >= 0 ? (vlMoi(S.par) ? 'Tu l\'as trouvé toi-même' : `${vlNom(S.par)} l'a trouvé`) : ''; VL.voir = false;
+    const h = { pris: vo ? `${vlNom(S.par)} t'a trouvé` : 'Le voleur est pris !', coince: vo ? 'Tu es encerclé' : 'Le voleur est encerclé !', tours: vo ? 'Tu t\'es échappé !' : 'Le voleur s\'est échappé', tickets: vo ? 'Ils n\'ont plus de tickets : tu t\'échappes !' : 'Plus personne ne peut bouger : il s\'échappe' }[S.fin];
+    modal(`<div class="endgame"><div class="trophy">${g ? '🏆' : S.w === 'v' ? '🎭' : '🎼'}</div><h3>${h}</h3><p style="font-size:14px;margin:4px 0">${S.fin === 'pris' ? `Station ${S.v + 1}, au tour ${S.tour} sur ${VL.O.tours}.${vo ? '' : ` ${qui}.`} La partition est retrouvée 🎼.` : S.fin === 'coince' ? `Plus aucune station libre autour de la ${S.v + 1}, au tour ${S.tour}. La partition est retrouvée 🎼.` : `${S.fin === 'tours' ? `Il a tenu les ${VL.O.tours} tours` : 'Les choristes sont à pied, sans tickets'}, et finit à la station ${S.v + 1}. Le concert se fera sans la partition…`.replace(/^Il a/, vo ? 'Tu as' : 'Il a')}</p><p style="font-size:13px;margin:6px 0 0">Son trajet :</p>${vlTrajH(S)}</div>`,
+        [{ label: 'Nouvelle partie', value: 'new' }, { label: '🗺️ Voir son trajet', value: 'voir', sec: true }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => { if (G !== VL.gen) return; if (v === 'new') vlPartie(); else if (v === 'voir') { VL.voir = true; vlRender(); vlMsg('Son trajet en violet, avec le numéro de chaque étape (D : le départ).'); } else { saveJSON('cavale_game', null); location.reload(); } });
+}
+function vlPartie() {
+    const g = ++VL.gen; Object.assign(VL, { busy: true, sel: -1, but: -1, dbl: false, voir: false, log: [], centre: '' }); VL.rnd = TEST && TEST.seed !== undefined ? solRng(TEST.seed * 1000 + (VL.parties = (VL.parties || 0) + 1)) : Math.random; const S = VL.S = vlNouvelle(VL.rnd); hook('onCavaleDebut', S, VL); vlSave(); vlRender();
+    vlMsg({ voleur: `Tu as volé la partition ! Tiens <b>${VL.O.tours} tours</b> sans te faire prendre.`, un: `Le voleur s'enfuit avec la partition ! Vous êtes ${VL.O.nb} à sa poursuite.`, equipe: `Le voleur s'enfuit avec la partition ! Tu diriges les ${VL.O.nb} choristes.` }[VL.O.role]); vlWait(2300).then(() => { if (vlVu(g)) vlTour(); });
+}
+// --- L'indice, les infos ---
+function vlIndice() {
+    if (!vlMoiJoue()) return; const S = VL.S; let t;
+    if (S.ph === 'voleur') { const x = vlAiV(S), c = Math.min(...S.d.map(d => VL_DD[d][x.to])); VL.but = x.to; VL.dbl = !!x.dbl; t = `Va à la <b>${x.to + 1}</b> ${VL_T[x.m][1]}${x.dbl ? ', en jouant ton <b>double</b> : il faut s\'éloigner vite' : ''}. ${c > 2 ? 'Les choristes en sont loin.' : c === 2 ? 'Aucun choriste ne peut y venir au prochain tour.' : 'C\'est risqué, mais ils ont beaucoup d\'endroits où te chercher.'}${x.m === 'n' ? ' Le ticket noir brouille ta piste.' : ''}`; }
+    else { const M = vlMiens(), x = vlAiD(S, S.reste), y = M.includes(x.i) ? x : vlAiD(S, M); VL.sel = y.i; VL.but = y.to; t = `${VL.O.role === 'equipe' ? vlNom(y.i) + ' : v' : 'V'}a à la <b>${y.to + 1}</b> ${VL_T[y.m][1]}. ${S.bel[y.to] > .15 ? 'Il y est peut-être !' : S.log.length ? 'Cela resserre le filet autour des endroits où il peut être.' : 'C\'est un bon carrefour pour attendre.'}`; }
+    vlRender(); vlInvite(); hintBox(`<p>💡 ${t}</p><p><small>C'est choisi sur la carte : touche le bouton du transport.</small></p>`);
+}
+function vlInfos() {
+    const S = VL.S, pv = vlProchain(S), der = vlDernier(S), n = S.bel.filter(x => x).length;
+    infoPage('La partition en cavale', [
+        { h: 'La poursuite', html: `<div>Tour <b>${Math.min(S.tour, VL.O.tours)}</b> sur ${VL.O.tours}. ${pv ? `Le voleur se montre après son trajet n° ${pv}, il en a fait ${S.log.length}.` : 'Il ne se montrera plus.'}</div>${der ? `<div>Vu pour la dernière fois à la station <b>${der.to + 1}</b>, trajet n° ${der.n}.</div>` : ''}<div>Il lui reste ${S.noir} ticket${S.noir > 1 ? 's' : ''} noir${S.noir > 1 ? 's' : ''} et ${S.dbl} double${S.dbl > 1 ? 's' : ''}.</div>${VL.O.role === 'voleur' || VL.aide ? `<div>${VL.O.role === 'voleur' ? 'Pour eux, tu peux' : 'Il peut'} être à <b>${n}</b> endroit${n > 1 ? 's' : ''}.</div>` : ''}` },
+        { h: 'Ses trajets', html: S.log.length ? `<div class="vltraj" style="justify-content:flex-start">${S.log.map((x, i) => `<span class="${x.m}">${i + 1}. ${VL_T[x.m][0]}${x.vu || vlVoitV() ? ' ' + (x.to + 1) : ''}${x.vu ? ' 👁️' : ''}</span>`).join('')}</div>` : '<div>Aucun encore.</div>' },
+        { h: 'Les choristes', html: S.d.map((k, i) => `<div style="margin:3px 0"><span style="color:${VL_COUL[i]}">●</span> <b>${vlNom(i)}</b>, station ${k + 1} : ${vlTixH(S.tix[i])}</div>`).join('') + '<div><small>Dans l\'ordre : à pied, bus, tram.</small></div>' },
+        { h: 'Ce qui vient de se passer', html: VL.log.slice(-8).reverse().map(t => `<div style="margin:3px 0">${t}</div>`).join('') || '<div>La poursuite commence.</div>' },
+    ]);
+}
+// --- Démarrage, menu, règles ---
+const vlReg = o => ({ role: ['voleur', 'un'].includes(o.role) ? o.role : 'equipe', nb: Math.max(3, Math.min(5, +o.nb || 4)), tours: 13, noir: o.noir === undefined ? 1 : Math.max(0, Math.min(4, +o.noir)), dbl: o.dbl === undefined ? 1 : Math.max(0, Math.min(2, +o.dbl)), niv: +o.niv === 1 ? 1 : 2 });
+function vlStart(o) {
+    VL.active = true; VL.errs = []; $('cavale').hidden = false; const sv = o.resume ? loadJSON('cavale_game', null) : null; Object.assign(VL, { zoom: false, aide: false, voir: false, but: -1, sel: -1, dbl: false, centre: '' });
+    if (sv && sv.S) { const g = ++VL.gen; Object.assign(VL, { O: sv.O, S: sv.S, busy: true, log: [], rnd: Math.random }); vlRender(); if (VL.S.fini) { vlResultat(); return; } vlMsg('Partie reprise.'); vlWait(600).then(() => { if (vlVu(g)) vlTour(); }); return; }
+    VL.O = vlReg(o); vlPartie();
+}
+async function vlMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="stats">📊 Statistiques<small>Parties gagnées, comme voleur et comme choriste</small></button>
+        <button data-v="newp">🎭 Recommencer<small>Une nouvelle poursuite</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0; menuChoice = null;
+    if (v === 'stats') { const s = vlStats(), l = (t, a, b) => `<tr><td>${t}</td><td>${a}</td><td>${b}${a ? ` (${Math.round(100 * b / a)} %)` : ''}</td></tr>`; modal(`<h3>Statistiques de la cavale</h3><table class="sheet"><tr><th></th><th>Parties</th><th>Gagnées</th></tr>${l('Comme voleur', s.v, s.vg)}${l('Comme choriste', s.d, s.dg)}${l('En tout', s.parties, s.gagnees)}</table>`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une nouvelle poursuite ?')) vlPartie(); }
+    else if (v === 'home') { vlSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function vlRulesHTML() {
+    const O = VL.O, T = VL_TIX[13], st = (x, t) => `<div class="vlleg"><svg viewBox="-7 -7 14 14">${x}</svg><div>${t}</div></div>`, c = (bus = false, bat = false) => vlRond(11, '', false, false, bus, bat);
+    return `<h3>Règles : La partition en cavale</h3>${originHTML('cavale')}
+    <h4>But</h4><p>Le voleur s'enfuit dans la ville avec la partition. ${O.nb} choristes le poursuivent. S'il tient <b>13 tours</b>, il s'échappe. S'il se fait prendre, le concert est sauvé. ${{ voleur: '<b>Tu es le voleur.</b>', un: `<b>Tu es un choriste</b>, les ordinateurs jouent les ${O.nb - 1} autres et le voleur.`, equipe: '<b>Tu diriges tous les choristes</b> ; l\'ordinateur est le voleur.' }[O.role]}</p>
+    <h4>Un tour</h4><ol style="padding-left:20px"><li><b>Le voleur</b> va à une station voisine. On voit <b>quel transport</b> il prend, pas où il va.</li><li><b>Les choristes</b> bougent ensuite, un par un, dans l'ordre qu'on veut. Celui qui arrive sur sa station <b>le prend</b>.</li></ol><p>Tout le monde bouge à chaque tour. Une station déjà occupée est interdite, et le voleur ne peut pas aller sur un choriste.</p>
+    <h4>👁️ Il se montre</h4><p>Après ses trajets <b>3, 8 et 13</b>, on voit où il est. Un cercle pointillé garde la marque de l'endroit.</p>
+    <h4>Les transports</h4>
+    ${st(c(), '🚶 <b>À pied</b>, en jaune : d\'une station à la voisine, partout.')}${st(c(1), '🚌 <b>Bus</b>, en vert : entre deux stations à anneau vert reliées par une ligne verte.')}${st(`<rect x="-5.400" y="-5.400" width="10.800" height="10.800" rx="1.800" fill="#d6342c"/>${c()}`, '🚊 <b>Tram</b>, en rouge : entre les stations sur un carré rouge. Il va loin.')}${st(c(0, 1), '⛴ <b>Bateau</b>, en pointillé : entre les pontons, marqués d\'un petit bateau. Pour le voleur seulement, avec un ticket noir.')}
+    <h4>Les tickets</h4><ul><li>Chaque choriste a <b>${T[0]}</b> trajets à pied, <b>${T[1]}</b> en bus et <b>${T[2]}</b> en tram. Celui qui ne peut plus bouger passe son tour.</li><li>Le voleur a tous les tickets qu'il veut, et en plus :<br>🎫 <b>${O.noir} ticket${O.noir > 1 ? 's' : ''} noir${O.noir > 1 ? 's' : ''}</b> : personne ne sait quel transport il a pris ;<br><b>×2 ${O.dbl} double${O.dbl > 1 ? 's' : ''}</b> : deux trajets de suite. Si le premier est un trajet où il se montre, on le voit là, puis il repart.</li></ul>
+    <h4>La fin</h4><ul><li><b>Les choristes gagnent</b> si l'un d'eux arrive sur la station du voleur, ou si le voleur n'a plus aucune station libre où aller.</li><li><b>Le voleur gagne</b> après 13 tours, ou si plus aucun choriste ne peut bouger.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>Les stations possibles sont cerclées de rouge. Touche-en une, puis le <b>bouton du transport</b>.</li><li>🔍 agrandit la carte autour de celui qui joue ; glisse-la avec le doigt.</li><li>🕵️ montre en violet les stations où il <b>peut</b> être, d'après ses transports. ${O.role === 'voleur' ? 'Pour toi, c\'est ce que les choristes savent.' : 'C\'est une aide : elle est fermée au départ.'}</li><li>En haut, les tickets de chacun, puis les trajets du voleur, un par case.</li><li>À la fin, « Voir son trajet » le dessine sur la carte.</li></ul>
+    <h4>Conseils</h4><ul><li>${O.role === 'voleur' ? 'Le tour d\'après une apparition est le plus dangereux : garde un ticket noir ou un double pour ce moment.' : 'Juste après une apparition, encerclez-le : un choriste de chaque côté vaut mieux que trois derrière.'}</li><li>Les stations de tram ouvrent beaucoup de chemins${O.role === 'voleur' ? ', mais elles se devinent facilement' : ' : gardez-en une à portée'}.</li></ul>`;
+}
+$('vl-defile').addEventListener('click', e => {
+    const q = e.target.closest('.st'), S = VL.S; if (!q || !S || !vlMoiJoue()) return; const k = +q.dataset.k, aV = S.ph === 'voleur';
+    if (!aV) { const i = S.d.indexOf(k); if (i >= 0 && vlMiens().includes(i) && i !== VL.sel) { VL.sel = i; VL.but = -1; vlRender(); vlInvite(); return; } if (i >= 0) { vlMsg(i === VL.sel ? `${vlNom(i)} est ici.` : S.reste.includes(i) ? `${vlNom(i)} joue après toi.` : `${vlNom(i)} a déjà bougé.`, true); return; } }
+    const L = aV ? vlCoupsV(S) : vlCoupsD(S, VL.sel); if (L.some(x => x.to === k)) { VL.but = VL.but === k ? -1 : k; vlRender(); vlInvite(); return; }
+    VL.but = -1; vlRender(); const a = aV ? S.v : S.d[VL.sel]; vlMsg(k === a ? 'Tu es ici : il faut bouger.' : aV && S.d.includes(k) ? 'Un choriste est sur cette station.' : !aV && VL_ADJ.d[a].includes(k) ? `Station ${k + 1} : plus de ticket pour y aller.` : aV && VL_ADJ.e[a].includes(k) ? 'Le bateau demande un ticket noir, et tu n\'en as plus.' : `Station ${k + 1} : trop loin pour un seul trajet.`, true);
+});
+$('vl-haut').addEventListener('click', e => { const j = e.target.closest('[data-j]'), S = VL.S; if (!j || !S) return; const i = +j.dataset.j; if (vlMoiJoue() && S.ph === 'choristes' && vlMiens().includes(i)) { VL.sel = i; VL.but = -1; vlRender(); vlInvite(); } else vlInfos(); });
+$('vl-log').addEventListener('click', () => { if (VL.S) vlInfos(); });
+$('vl-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-vl]'), S = VL.S; if (!b || !S) return; const d = b.dataset.vl; if (d === 'resultat') { vlResultat(); return; } if (!vlMoiJoue()) return;
+    if (d === 'double') { VL.dbl = !VL.dbl; vlRender(); if (VL.dbl) vlMsg('Double : tu feras <b>deux trajets de suite</b>. Choisis le premier.'); else vlInvite(); return; }
+    const x = { m: d.slice(2), to: VL.but }; if (VL.but < 0) return; if (S.ph === 'voleur') vlFaitV(x, VL.dbl); else vlFaitD(VL.sel, x);
+});
+$('vl-loupe').addEventListener('click', () => { if (!VL.S) return; VL.zoom = !VL.zoom; VL.centre = ''; vlRender(); });
+$('vl-aide').addEventListener('click', () => { if (!VL.S || VL.S.fini) return; VL.aide = !VL.aide; vlRender(); const n = VL.S.bel.filter(x => x).length; vlMsg(VL.aide ? `En violet, ${VL.O.role === 'voleur' ? 'les endroits où ils pensent que tu peux être' : 'les endroits où il peut être'} : <b>${n}</b> station${n > 1 ? 's' : ''}.` : 'Aide fermée.'); });
+$('vl-ibz').addEventListener('click', () => { if (VL.S) vlInfos(); });
+$('vl-hint').addEventListener('click', vlIndice);
+$('vl-rules').addEventListener('click', () => showHelp(vlRulesHTML()));
+$('vl-menu').addEventListener('click', vlMenu);
+window.addEventListener('resize', () => { if (VL.active && VL.S) { VL.centre = ''; vlRender(); } });
+document.addEventListener('visibilitychange', () => { if (VL.active) vlSave(); });
+window.cavale = { VL };
+// La partition en cavale : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, la reprendre, la tester
+declareJeu({
+    id: 'cavale',
+    pays: 'Allemagne',
+    nom: 'La partition en cavale',
+    famille: 'societe',
+    sous: 'une poursuite en ville : voleur ou choristes',
+    desc: 'Le voleur de la partition s\'enfuit à pied, en bus, en tram… On voit ses transports, pas où il va. Sois le voleur, un choriste, ou toute l\'équipe lancée à ses trousses !',
+    origine: 'Inspiré de « Scotland Yard », paru chez Ravensburger en 1983 et jeu de l\'année en Allemagne. Les règles suivent celles de l\'éditeur, dans la durée de la version de voyage : 13 tours. L\'histoire, la ville et les dessins sont ceux de cette version ; le voleur, lui, vient de « Qui a volé la partition ? ».',
+    actif: () => VL.active,
+    enregistrer: () => vlSave(),
+    partie: () => { const s = loadJSON('cavale_game', null); return s && s.S && !s.S.fini ? s : null; },
+    reprise: s => `Reprendre la cavale · tour ${s.S.tour} sur ${s.O.tours}, ${{ voleur: 'tu es le voleur', un: 'tu es un choriste', equipe: 'tu diriges les choristes' }[s.O.role]}`,
+    enregistree: s => `Partition en cavale enregistrée, au tour <b>${s.S.tour}</b>.`,
+    reprendre: () => vlStart({ resume: true }),
+    ordis: o => (o.vlRole === 'voleur' ? Math.min(4, o.vlNb) : o.vlRole === 'un' ? o.vlNb - 1 : 0),
+    reglages: [{
+        lignes: [
+            { titre: 'Tu joues', cle: 'vlRole', choix: [['equipe', 'Toute l\'équipe'], ['un', 'Un choriste'], ['voleur', 'Le voleur']], defaut: 'equipe' },
+            { titre: 'Choristes à la poursuite', cle: 'vlNb', choix: [[3, '3'], [4, '4'], [5, '5']], defaut: 4 },
+            { titre: 'Tickets noirs du voleur', cle: 'vlNoir', choix: [[1, '1'], [2, '2'], [3, '3']], defaut: 1 },
+            { titre: 'Tickets doubles du voleur', cle: 'vlDbl', choix: [[0, 'Aucun'], [1, '1'], [2, '2']], defaut: 1 },
+            { titre: 'Les ordinateurs', cle: 'vlNiv', choix: [[1, 'Faciles'], [2, 'Réfléchissent']], defaut: 2 },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `13 tours, 63 stations. ${{ 3: 'À 3 choristes, le voleur a l\'avantage.', 4: 'À 4 choristes, les chances sont égales.', 5: 'À 5 choristes, le voleur a la vie dure.' }[o.vlNb] || ''}` + resultatsHTML({ manches: vlStats().parties, gagnees: vlStats().gagnees }, 'partie'),
+    }],
+    lancer: o => vlStart({ role: o.vlRole, nb: o.vlNb, noir: o.vlNoir, dbl: o.vlDbl, niv: o.vlNiv }),
+    regles: o => avecTemp(VL, { O: vlReg({ role: o.vlRole, nb: o.vlNb, noir: o.vlNoir, dbl: o.vlDbl, niv: o.vlNiv }) }, vlRulesHTML),
+    test: T => vlStart(T),
 });
 // =====================================================================
 // LE YAMS : la grille se compose (colonnes, lignes, ordre, valeurs) et s'enregistre sous un nom.
