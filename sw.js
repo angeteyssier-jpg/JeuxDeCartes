@@ -9,8 +9,9 @@ self.addEventListener('install', e => {
     self.skipWaiting();
 });
 
+// On n'efface que les anciennes mémoires des jeux de cartes, jamais celles des autres applis du même site
 self.addEventListener('activate', e => {
-    e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))));
+    e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('jeuxdecartes-') && k !== CACHE).map(k => caches.delete(k)))));
     self.clients.claim();
 });
 
