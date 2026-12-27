@@ -3634,6 +3634,7 @@
     #kr-msg { height: 48px; font-size: 13px; line-height: 1.25; text-align: center; overflow-y: auto; display: flex; align-items: center; justify-content: center; } #kr-msg > div { max-height: 100%; } #kr-msg.err { color: #ffe082; } #kr-msg.petit { font-size: 11.8px; line-height: 1.2; }
     #kr-acts { height: 46px; display: flex; justify-content: center; align-items: center; gap: 5px; } #kr-acts .act { min-height: 42px; padding: 3px 11px; font-size: 14px; line-height: 1.15; min-width: 0; white-space: nowrap; } #kr-acts .act.go { background: #ffd54f; color: #222; } #kr-acts .act.non { opacity: .55; } #kr-acts .act.de { padding: 2px; width: 42px; } #kr-acts .act.de svg { width: 34px; height: 34px; display: block; margin: 0 auto; } #kr-acts .act.de.sel { box-shadow: 0 0 0 3px #ff3d00; } #kr-acts .act.sorc { background: #6a2c91; color: #fff; font-weight: 800; }
     .krleg { display: flex; align-items: center; gap: 9px; margin: 6px 0; } .krleg > i { position: relative; width: 44px; height: 36px; flex-shrink: 0; } .krleg > i .krc { inset: 0; } .krord { display: inline-flex; gap: 2px; vertical-align: middle; } .krord .krpt { min-width: 19px; height: 19px; line-height: 19px; font-size: 12px; } .krord .krpt.ok { box-shadow: 0 0 0 2px #2e7d32; } .krord .krpt.ko { opacity: .4; }
+    .krdu { display: flex; justify-content: center; gap: 26px; margin: 8px 0; } .krdu > div { display: flex; flex-direction: column; align-items: center; font-size: 14px; } .krdu svg { width: 62px; height: 62px; } .krdu small { font-size: 12.5px; }
     table.sheet.krfin td, table.sheet.krfin th { padding-left: 3px; padding-right: 3px; } table.sheet.krfin td:first-child { text-align: left; } table.sheet.krfin tr.moi td { background: #fff3c4; font-weight: 700; }
     .krchoix { display: grid; gap: 6px; margin: 8px 0; } .krchoix button { border: 0; border-radius: 10px; padding: 8px; background: #f1ecdc; font-size: 14px; text-align: left; cursor: pointer; }
     @media (max-width: 345px), (max-height: 600px) { .krv .etat { font-size: 9.8px; line-height: 13px; } #kr-etapes { height: 17px; margin-top: 2px; } #kr-etapes span { font-size: 10.5px; line-height: 17px; } #kr-chev { height: 50px; } .krv svg { width: 27px; height: 28px; } #kr-msg { font-size: 12px; height: 48px; } #kr-msg.petit { font-size: 11px; } #kr-acts { height: 42px; gap: 4px; } #kr-acts .act { font-size: 12.5px; padding: 3px 7px; min-height: 38px; } .krj { font-size: 10.5px; height: 48px; } .krj .tr { gap: 1px; } .krj .krpt { min-width: 10px; } .krde svg { width: 28px; height: 28px; } }
@@ -5309,7 +5310,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.78';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.80';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -49159,7 +49160,7 @@ declareJeu({
 // Le chemin : case 0 le château, 1 à KR_D − 1 la forêt, KR_D l'antre du dragon. S.k[c] : l'avancée du chevalier c, de 0 à 2 × KR_D (au-delà de KR_D : il a sa couronne et il rentre).
 // S.car[case] : la carte posée { t: 'epee' | 'tresor' | 'piege' | 'monstre', vu, m (dessin du monstre) }, ou null.
 // =====================================================================
-const KR = { active: false, S: null, n: 4, O: { sorciere: 'crier', fin: 4, niv: 2 }, result: null, sel: null, de: 0, busy: false, gen: 0, errs: [], log: [] };
+const KR = { active: false, S: null, n: 4, O: { sorciere: 'crier', dragon: 'regle', antre: 'depasse', fin: 4, niv: 2 }, result: null, sel: null, de: 0, busy: false, gen: 0, errs: [], log: [] };
 const KR_D = 36, KR_FIN = 2 * KR_D, KR_PAQ = { epee: 15, monstre: 21, tresor: 15, piege: 9 };
 const krCase = k => (k <= KR_D ? k : KR_FIN - k);
 const krName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
@@ -49180,6 +49181,7 @@ function krPioche(S, rnd) { if (!S.talon.length) { S.talon = krMelange(S.rejet, 
 function krQuitte(S, q, rnd) { if (q > 0 && q < KR_D && !S.car[q] && !krSur(S, q).length) { const x = krPioche(S, rnd); if (x) { x.vu = true; S.car[q] = x; } } }      // la case vide reçoit une nouvelle carte, visible
 function krJette(S, q) { const x = S.car[q]; if (x) { S.car[q] = null; S.rejet.push(x); } }
 function krPP(S, p, d) { const a = S.pp[p]; S.pp[p] = Math.max(0, Math.min(3, a + d)); return S.pp[p] - a; }
+const krArme = (S, p) => (KR.O.dragon === 'seul' ? 0 : S.pp[p]);                        // la force qui compte contre le dragon
 const krDoit = S => S.phase === 'A' && !S.essai && !krLibres(S).length;                   // tous bloqués : il faut tenter quelque chose
 
 // --- Phase A : combattre un monstre, sortir d'un piège, ou provoquer un duel ---
@@ -49221,17 +49223,17 @@ function krSorciere(S, par, col = -1) {                                         
 const krMobiles = S => (!S.des || S.done ? [] : S.des[0] === S.des[1] ? [0, 1, 2, 3, 4].filter(c => !krRentre(S, c)) : krLibres(S).filter(c => !S.bouge.includes(c)));
 function krVers(S, c, d, sens = 1) {                                                      // où irait-il ? (nombre, sans rien jouer)
     const k = S.k[c]; if (sens < 0) return Math.max(k >= KR_D ? KR_D : 0, k - d);
-    if (k < KR_D) return Math.min(KR_D, k + d); return Math.min(KR_FIN, k + d);
+    if (k < KR_D) return k + d > KR_D && KR.O.antre === 'pile' ? 2 * KR_D - k - d : Math.min(KR_D, k + d); return Math.min(KR_FIN, k + d);
 }
 function krBouge(S, c, d, sens = 1, rnd = Math.random) {
     const dbl = S.des && S.des[0] === S.des[1], i = S.reste.indexOf(d); if (i < 0 || !krMobiles(S).includes(c) || (sens < 0 && !dbl)) return { ok: false };
-    const to = krVers(S, c, d, sens); if (to === S.k[c]) return { ok: false };
-    const p = S.turn, from = S.k[c], q0 = krCase(from), r = { ok: true, q: 'bouge', p, c, d, sens, from, to, E: [] };
+    const to = krVers(S, c, d, sens); if (to === S.k[c] && sens < 0) return { ok: false };
+    const p = S.turn, from = S.k[c], q0 = krCase(from), r = { ok: true, q: 'bouge', p, c, d, sens, from, to, E: [] }; if (sens > 0 && from < KR_D && from + d > KR_D && to < KR_D) r.rebond = from + d - KR_D;
     S.sept = false; if (dbl && krObst(S, c)) { r.magie = S.car[q0].t; krJette(S, q0); }
     S.reste.splice(i, 1); S.bouge.push(c); S.k[c] = to; krQuitte(S, q0, rnd);
     if (from < KR_D && to === KR_D) {                                                     // l'antre : le combat, tout de suite ; à égalité on recommence
-        const e = { e: 'dragon', pp: S.pp[p], jets: [] }; let x, y; do { y = krD12(rnd); x = krD6(rnd); e.jets.push([x, y]); } while (x + S.pp[p] === y);
-        const z = x + S.pp[p] - y; e.gagne = z > 0; e.z = Math.abs(z); S.k[c] = KR_D + z; e.to = S.k[c]; r.E.push(e);
+        const f = krArme(S, p), e = { e: 'dragon', pp: f, jets: [] }; let x, y; do { y = krD12(rnd); x = krD6(rnd); e.jets.push([x, y]); } while (x + f === y);
+        const z = x + f - y; e.gagne = z > 0; if (z < 0 && KR.O.dragon === 'epuise') e.dpp = krPP(S, p, -3); e.z = Math.abs(z); S.k[c] = KR_D + z; e.to = S.k[c]; r.E.push(e);
     }
     krArrive(S, p, c, r);
     if (S.arr.length >= KR.O.fin) { krFin(S, rnd); r.fin = true; return r; }
@@ -49256,8 +49258,8 @@ function krFin(S, rnd) {                                                        
 }
 
 // --- L'ordinateur : il ne connaît que sa propre carte secrète. Il estime l'ordre d'arrivée probable, et ce que chaque coup y change. ---
-const KR_W = { bloc: 7, drag: 11, pp: 0.5, tr: 0.95, sig: 5, tour: 0.35, duel: 2.2 };
-function krTemps(S, c, bl) { const k = S.k[c]; return (KR_FIN - k) + (k < KR_D ? KR_W.drag : 0) + (bl === undefined ? (krObst(S, c) ? 1 : 0) : bl) * KR_W.bloc; }
+const KR_W = { bloc: 7, drag: 11, pp: 0.5, tr: 0.95, sig: 5, tour: 0.35, duel: 2.2, pile: 7 };
+function krTemps(S, c, bl) { const k = S.k[c]; return (KR_FIN - k) + (k < KR_D ? KR_W.drag + (KR.O.antre === 'pile' ? KR_W.pile : 0) : 0) + (bl === undefined ? (krObst(S, c) ? 1 : 0) : bl) * KR_W.bloc; }
 function krProba(S, p, B) {                                                               // pour chaque chevalier, la chance qu'il arrive à la place voulue par p
     const T = [0, 1, 2, 3, 4].map(c => (krRentre(S, c) ? -1000 + S.arr.indexOf(c) : krTemps(S, c, B && B[c]))), R = [0, 0, 0, 0, 0], o = S.ordres[p];
     for (let c = 0; c < 5; c++) {
@@ -49273,18 +49275,18 @@ function krArriveVal(S, p, B, c) {                                              
     const x = S.car[krCase(S.k[c])], R = { epee: 0.25, tresor: 0.25, piege: 0.15, monstre: 0.35 }; if (!x) return 0;
     const f = t => (x.vu ? (x.t === t ? 1 : 0) : R[t]); B[c] = f('piege') * 0.8 + f('monstre'); return f('epee') * (S.pp[p] < 3 ? KR_W.pp : 0) + f('tresor') * (S.banque[c] ? KR_W.tr * 1.4 : 0);
 }
-function krEssai(S, p, L) {                                                               // la valeur d'une suite de déplacements [{ c, d, sens }]
-    const k = S.k.slice(), arr = S.arr.slice(), W = { k, arr, car: S.car, ordres: S.ordres, pp: S.pp, pt: S.pt, banque: S.banque }, B = [0, 1, 2, 3, 4].map(c => (!krRentre(S, c) && krObst(S, c) ? 1 : 0)); let v = 0;
-    for (const m of L) {
-        const from = k[m.c], to = krVers(W, m.c, m.d, m.sens); k[m.c] = to; B[m.c] = 0;
-        if (from < KR_D && to === KR_D) { const g = [0.21, 0.29, 0.38, 0.46][S.pp[p]]; k[m.c] = KR_D + (g * 3 - (1 - g) * 5); const T0 = k[m.c]; k[m.c] = Math.round(T0); if (k[m.c] >= KR_D) k[m.c] = KR_D - 1; }
-        else { if (to >= KR_FIN) arr.push(m.c); v += krArriveVal(W, p, B, m.c); }
-    }
-    return v + krVal(W, p, B);
+function krEssai(S, p, L) {                                                               // la valeur d'une suite de déplacements [{ c, d, sens }] ; chez le dragon, on pèse les deux issues
+    const B0 = [0, 1, 2, 3, 4].map(c => (!krRentre(S, c) && krObst(S, c) ? 1 : 0)), G = [0.23, 0.32, 0.41, 0.5][krArme(S, p)];
+    const suite = (i, k, arr, B, v) => {
+        const W = { k, arr, car: S.car, ordres: S.ordres, pp: S.pp, pt: S.pt, banque: S.banque }; if (i === L.length) return v + krVal(W, p, B);
+        const m = L[i], from = k[m.c], to = krVers(W, m.c, m.d, m.sens), fait = (t, w) => { const k2 = k.slice(), a2 = arr.slice(), B2 = B.slice(), W2 = Object.assign({}, W, { k: k2, arr: a2 }); k2[m.c] = t; B2[m.c] = 0; if (t >= KR_FIN) a2.push(m.c); else w += krArriveVal(W2, p, B2, m.c); return suite(i + 1, k2, a2, B2, v + w); };
+        return from < KR_D && to === KR_D ? G * fait(KR_D + 3, 0) + (1 - G) * fait(KR_D - 4, KR.O.dragon === 'epuise' ? -KR_W.pp * S.pp[p] : 0) : fait(to, 0);
+    };
+    return suite(0, S.k, S.arr, B0, 0);
 }
 function krPlans(S) {                                                                     // tous les déplacements possibles avec ces dés
     const M = krMobiles(S), R = S.reste, P = [];
-    if (S.des[0] === S.des[1]) M.forEach(c => [1, -1].forEach(s => { if (krVers(S, c, R[0], s) !== S.k[c]) P.push([{ c, d: R[0], sens: s }]); }));
+    if (S.des[0] === S.des[1]) M.forEach(c => [1, -1].forEach(s => { if (s > 0 || krVers(S, c, R[0], s) !== S.k[c]) P.push([{ c, d: R[0], sens: s }]); }));
     else if (R.length === 1 || M.length === 1) M.forEach(c => R.forEach(d => P.push([{ c, d, sens: 1 }])));
     else M.forEach(a => M.forEach(b => { if (a !== b) P.push([{ c: a, d: R[0], sens: 1 }, { c: b, d: R[1], sens: 1 }]); }));
     return P;
@@ -49392,7 +49394,7 @@ function krRender() {
     const b = (t, d, cls = '') => P.push(`<button class="act ${cls}" data-kr="${d}">${t}</button>`);
     if (moi && S.des) {
         if (!dbl && S.reste.length > 1) S.reste.forEach((d, i) => b(vpDeSvg(d), 'de' + i, 'de' + (KR.de === i ? ' sel' : '')));
-        if (c0 !== null) { const d = S.reste[KR.de]; if (dbl && krVers(S, c0, d, -1) !== S.k[c0]) b(`Reculer de ${d}`, 'recule'); if (krVers(S, c0, d) !== S.k[c0]) b(`Avancer le ${KR_COUL[c0].n} de ${d}`, 'avance', 'go'); }
+        if (c0 !== null) { const d = S.reste[KR.de]; if (dbl && krVers(S, c0, d, -1) !== S.k[c0]) b(`Reculer de ${d}`, 'recule'); b(`Avancer le ${KR_COUL[c0].n} de ${d}`, 'avance', 'go'); }
     } else if (moi) {
         if (lib) {                                                                          // étape 1 : on ne peut pas lancer par erreur
             if (c0 !== null) b(krObst(S, c0).t === 'piege' ? '🕳️ Sortir du piège' : `⚔️ Combattre ${KR_MONSTRE[krObst(S, c0).m].n}`, 'tente', 'go');
@@ -49426,10 +49428,15 @@ function krDitDuel(r) {
     const t = `🤺 ${r.a ? `${krQ(r.p)} ${krA(r.p, 'provoques', 'provoque')} ${N}` : `${krName(r.p)} <b>te provoque</b>`} en duel : ${j[0] + r.pp[0]} contre ${j[1] + r.pp[1]}. `;
     return t + (r.gagne ? `${krQ(r.p)} ${krA(r.p, 'gagnes', 'gagne')} ${krPt(r.col, r.v)} trésor${r.v > 1 ? 's' : ''} ${KR_COUL[r.col].n}${r.v > 1 ? 's' : ''}.` : `${krQ(r.p)} ${krA(r.p, 'perds', 'perd')} : 1 force${r.rend >= 0 ? ` et ${krPt(r.rend, 1)}` : ''} pour ${r.a ? N : 'toi'}.`);
 }
+function krDuelHTML(r) {
+    const j = r.jets[r.jets.length - 1], N = krName(r.p), n = r.gagne ? r.v : 0;
+    return `<div class="endgame"><div class="trophy">🤺</div><h3>${N} te provoque en duel !</h3><p style="font-size:14px;margin:4px 0">Il voulait tes trésors ${krPt(r.col)} ${KR_COUL[r.col].n}s.</p><div class="krdu"><div>${krD12Svg(j[0])}<b>${N}</b><small>${j[0]} + ${r.pp[0]} de force = <b>${j[0] + r.pp[0]}</b></small></div><div>${krD12Svg(j[1], '#1f3f7a')}<b>Toi</b><small>${j[1]} + ${r.pp[1]} de force = <b>${j[1] + r.pp[1]}</b></small></div></div>${r.jets.length > 1 ? `<p style="font-size:12.5px;color:#666;margin:2px 0">Après ${r.jets.length - 1} égalité${r.jets.length > 2 ? 's' : ''}.</p>` : ''}
+        <p style="font-size:15px;margin:6px 0"><b>${r.gagne ? `Il gagne et te prend ${n} trésor${n > 1 ? 's' : ''} ${KR_COUL[r.col].n}${n > 1 ? 's' : ''}.` : `Tu gagnes !${r.dpp || r.rend >= 0 ? ` Il te donne ${[r.dpp ? '1 force' : '', r.rend >= 0 ? `1 trésor ${KR_COUL[r.rend].n}` : ''].filter(Boolean).join(' et ')}.` : ''}`}</b></p></div>`;
+}
 function krDitArrive(p, r) {
     const out = [];
     for (const e of r.E) {
-        if (e.e === 'dragon') { const j = e.jets[e.jets.length - 1]; krDes(krDuHtml(j[0], (p ? krName(p) : 'Toi') + krForceTxt(e.pp), false) + krDuHtml(j[1], 'dragon', true, '#1d6f8d')); out.push(`🐉 ${j[0]}${krForceTxt(e.pp)} contre ${j[1]} : ${e.gagne ? `<b>le dragon est battu !</b> Il prend sa couronne 👑 et repart de ${e.z}` : `<b>le dragon gagne</b>, il recule de ${e.z}`}.`); }
+        if (e.e === 'dragon') { const j = e.jets[e.jets.length - 1]; krDes(krDuHtml(j[0], (p ? krName(p) : 'Toi') + krForceTxt(e.pp), false) + krDuHtml(j[1], 'dragon', true, '#1d6f8d')); out.push(`🐉 ${j[0]}${krForceTxt(e.pp)} contre ${j[1]} : ${e.gagne ? `<b>le dragon est battu !</b> Il prend sa couronne 👑 et repart de ${e.z}` : `<b>le dragon gagne</b>, il recule de ${e.z}`}.${e.dpp ? ` −${-e.dpp} force.` : ''}`); }
         else if (e.e === 'rentre') out.push(`🏰 <b>Le chevalier ${KR_COUL[r.c].n} rentre avec sa couronne : ${KR_ROM[e.rang - 1]} !</b>`);
         else if (e.e === 'epee') out.push(e.trop ? `Une épée, mais ${krA(p, 'tu as', krName(p) + ' a')} déjà 3 de force.` : `Une épée : +1 force ⚔️.`);
         else if (e.e === 'tresor') out.push(e.trop ? `Un trésor, mais il n'y en a plus de cette couleur.` : `Un trésor : ${krPt(r.c, 1)} pour ${krA(p, 'toi', 'lui')} !`);
@@ -49445,17 +49452,21 @@ async function krJoueCoup(p, x) {
     // le chevalier marche d'abord, puis on découvre la case
     if (x.q === 'bouge' && !krFast()) {
         const to = krVers(S, x.c, x.d, x.sens), d = to > from ? 1 : -1, e = krPionEl(x.c), v = Math.max(70, Math.min(190, krSpeed() / 5)); krMsg(`${krQ(p)} ${krA(p, 'fais', 'fait')} ${x.sens < 0 ? 'reculer' : 'avancer'} ${krLe(x.c)} de ${x.d}.`);
-        if (e) { e.classList.add('act'); e.style.transitionDuration = v + 'ms'; } for (let k = from + d; ; k += d) { krPose(x.c, k); await krWait(v); if (!krVu(g)) return; if (k === to) break; } if (e) { e.classList.remove('act'); e.style.transitionDuration = ''; }
+        if (e) { e.classList.add('act'); e.style.transitionDuration = v + 'ms'; } const ch = []; if (x.sens > 0 && from < KR_D && from + x.d > KR_D && to < KR_D) { for (let k = from + 1; k <= KR_D; k++) ch.push(k); for (let k = KR_D - 1; k >= to; k--) ch.push(k); } else for (let k = from + d; ; k += d) { ch.push(k); if (k === to) break; }      // trop loin : il va jusqu'à l'antre et recule du dépassement
+        for (const k of ch) { krPose(x.c, k); await krWait(v); if (!krVu(g)) return; } if (e) { e.classList.remove('act'); e.style.transitionDuration = ''; }
     }
     r = krFait(S, p, x, KR.rnd); if (TEST && TEST.check) TEST.check(KR, r); if (!r.ok) { KR.errs.push(['coup refusé', p, x]); KR.busy = false; return; }
     if (S.done) krTermine(); else krSave();
     if (r.q === 'tente') t = krDitTente(r) + (r.fini ? ` ${krA(p, 'Ton', 'Son')} tour est fini.` : '');
     else if (r.q === 'duel') t = krDitDuel(r);
     else if (r.q === 'des') { krDes(krDuHtml(r.des[0], '', false) + krDuHtml(r.des[1], '', false)); t = `🎲 ${krQ(p)} ${krA(p, 'lances', 'lance')} <b>${r.des[0]}</b> et <b>${r.des[1]}</b>${r.double ? ` : un <b>double</b>, un seul chevalier avance ou recule de ${2 * r.des[0]}` : ''}.`; }
-    else t = `${krQ(p)} ${krA(p, 'fais', 'fait')} ${r.sens < 0 ? 'reculer' : 'avancer'} ${krLe(r.c)} de ${r.d}.${r.magie ? ` ✨ Le double fait disparaître le ${r.magie === 'piege' ? 'piège' : 'monstre'} !` : ''} ${krDitArrive(p, r)}`;
-    krNote(t); krRender(); krMsg(t); const gros = r.E && r.E.some(e => e.e === 'dragon' || e.e === 'rentre'); if (gros) flashBox(krDitArrive(p, r), 2600); if (r.q === 'duel' && r.a === 0) flashBox(t, 2600);
+    else t = `${krQ(p)} ${krA(p, 'fais', 'fait')} ${r.sens < 0 ? 'reculer' : 'avancer'} ${krLe(r.c)} de ${r.d}.${r.rebond ? ` ${r.rebond} de trop pour l'antre : il recule case ${krCase(r.to)}.` : ''}${r.magie ? ` ✨ Le double fait disparaître le ${r.magie === 'piege' ? 'piège' : 'monstre'} !` : ''} ${krDitArrive(p, r)}`;
+    krNote(t); krRender(); krMsg(t); const gros = r.E && r.E.some(e => e.e === 'dragon' || e.e === 'rentre'); if (gros) flashBox(krDitArrive(p, r), 2600);
     if (S.done) { await krWait(krSpeed() * 2.6); if (krVu(g)) krResultat(); return; }
     if (r.q === 'des' && r.sept) { await krSept(p, g); return; }
+    if (r.q === 'duel' && p !== 0 && krIsHuman(0)) {                                        // un ordinateur provoque un duel : on s'arrête pour que tu le voies
+        const moi = r.a === 0; if (moi) { if (!krFast() || TEST.tirage) await modal(krDuelHTML(r), [{ label: 'Continuer', value: 'ok' }], 2); } else { flashBox(t, 3600); await krWait(3400); } if (!krVu(g)) return; krTour(); return;
+    }
     const lent = gros ? 2.8 : r.q === 'duel' ? 2.4 : r.q === 'tente' ? 2 : r.q === 'des' ? 1 : r.E && r.E.some(e => e.e !== 'vide') ? 1.7 : 1.1;
     await krWait(krSpeed() * (p === 0 ? Math.max(.25, lent - 1 + (r.fini ? .6 : 0)) : lent)); if (!krVu(g)) return; KR.dit = p === 0 && !r.fini ? t : ''; krTour();
 }
@@ -49482,8 +49493,8 @@ function krInvite1() {
     const S = KR.S, c = KR.sel, d = KR.dit ? KR.dit + '<br>' : '';
     if (S.des) {
         const dbl = S.des[0] === S.des[1]; if (c === null) { krMsg(`${dbl ? '' : d}<b>${dbl ? `Un double : un seul chevalier, en avant ou en arrière, de ${S.reste[0]}.` : S.reste.length > 1 ? 'Choisis un dé et un chevalier.' : `Et un autre chevalier, de ${S.reste[0]}.`}</b>`); return; }
-        const v = S.reste[KR.de], to = krVers(S, c, v), q = krCase(to), x = S.car[q];
-        krMsg(to >= KR_FIN ? `Le ${KR_COUL[c].n} rentre au château !` : to === KR_D && S.k[c] < KR_D ? `Le ${KR_COUL[c].n} arrive chez le dragon : ton dé à 6 faces${krForceTxt(S.pp[0])} contre son dé à 12 faces.` : `Le ${KR_COUL[c].n} irait case ${q} : ${!x ? 'rien' : !x.vu ? 'une carte cachée' : { epee: 'une épée', tresor: 'un trésor', piege: 'un piège', monstre: KR_MONSTRE[x.m].un }[x.t]}.${dbl && krObst(S, c) ? ' Le double le libère.' : ''}`); return;
+        const v = S.reste[KR.de], to = krVers(S, c, v), q = krCase(to), x = S.car[q], reb = S.k[c] < KR_D && to < KR_D && S.k[c] + v > KR_D ? S.k[c] + v - KR_D : 0;
+        krMsg(to >= KR_FIN ? `Le ${KR_COUL[c].n} rentre au château !` : to === KR_D && S.k[c] < KR_D ? `Le ${KR_COUL[c].n} arrive chez le dragon : ton dé à 6 faces${krForceTxt(krArme(S, 0))} contre son dé à 12, tu as ${[23, 32, 41, 50][krArme(S, 0)]} % de chances.` : `${reb ? `Trop de ${reb} : le ${KR_COUL[c].n} reculerait case ${q}` : `Le ${KR_COUL[c].n} irait case ${q}`} : ${!x ? 'rien' : !x.vu ? 'une carte cachée' : { epee: 'une épée', tresor: 'un trésor', piege: 'un piège', monstre: KR_MONSTRE[x.m].un }[x.t]}.${dbl && krObst(S, c) ? ' Le double le libère.' : ''}`); return;
     }
     if (c !== null) { const x = krObst(S, c); krMsg(x.t === 'piege' ? `Dé à 12 faces${krForceTxt(S.pp[0])} : il faut 7 ou plus. Réussi : +1 force. Raté : −1 force${S.pp[0] ? '' : ', et sans force ton tour est fini'}.` : `Ton dé à 12 faces${krForceTxt(S.pp[0])} contre le sien. Gagné : +1 force. Perdu : −1 force${S.pp[0] ? '' : ', et sans force ton tour est fini'}.`); return; }
     const bl = [0, 1, 2, 3, 4].some(z => !krRentre(S, z) && krObst(S, z));
@@ -49536,7 +49547,7 @@ const krVisiteur = S => { const r = { cache: 0, epee: 0, tresor: 0, piege: 0, mo
 function krStart(o) {
     KR.active = true; KR.errs = []; $('couronnes').hidden = false; KR_G = null; const sv = o.resume ? loadJSON('couronnes_game', null) : null;
     if (sv && sv.S) { const g = ++KR.gen; Object.assign(KR, { n: sv.n, O: sv.O, S: sv.S, busy: true, sel: null, de: 0, log: [], dit: '', desH: '', pas: false, rnd: Math.random }); if (KR.S.des) KR.desH = KR.S.des.map(v => krDuHtml(v, '', false)).join(''); krRender(); if (KR.S.done) { krResultat(); return; } krMsg('Partie reprise.'); krWait(600).then(() => { if (!krVu(g)) return; if (KR.S.sept) krSept(KR.S.turn, g); else krTour(); }); return; }
-    KR.n = Math.max(2, Math.min(5, (+o.nai || 3) + 1)); KR.O = { sorciere: o.sorciere === 'auto' ? 'auto' : 'crier', fin: +o.fin === 3 ? 3 : 4, niv: +o.niv === 1 ? 1 : 2 }; krPartie();
+    KR.n = Math.max(2, Math.min(5, (+o.nai || 3) + 1)); KR.O = { sorciere: o.sorciere === 'auto' ? 'auto' : 'crier', dragon: ['epuise', 'seul'].includes(o.dragon) ? o.dragon : 'regle', antre: o.antre === 'pile' ? 'pile' : 'depasse', fin: +o.fin === 3 ? 3 : 4, niv: +o.niv === 1 ? 1 : 2 }; krPartie();
 }
 async function krMenu() {
     menuChoice = null;
@@ -49564,13 +49575,13 @@ function krRulesHTML() {
     ${krLeg({ t: 'piege' }, '<b>Piège</b> : pour en sortir, il faut <b>7 ou plus</b> avec un dé à 12 faces, plus ta force.')}
     ${krLeg({ t: 'monstre', m: 0 }, '<b>Monstre</b> : ton dé à 12 faces, plus ta force, contre le sien. À égalité, on recommence. Une victoire libère tous ceux de la case.')}
     <p>Réussi : <b>+1 force</b>. Raté : <b>−1 force</b>. Raté sans aucune force : ton tour s'arrête là.</p>
-    <h4>🐉 Le dragon</h4><p>Le chevalier qui atteint l'antre se bat aussitôt, même si le dé fait plus : ton <b>dé à 6 faces</b> plus ta force, contre son <b>dé à 12</b>. Gagné : il prend sa couronne et repart d'autant de cases que la différence. Perdu : il recule d'autant. La force ne change pas. À égalité, on recommence.</p>
+    <h4>🐉 Le dragon</h4><p>${O.antre === 'pile' ? 'Il faut tomber <b>pile</b> sur l\'antre (option choisie) : avec un dé trop grand, on <b>recule du dépassement</b>, comme au jeu de l\'oie. Arrivé pile, le chevalier se bat aussitôt :' : 'Le chevalier qui atteint l\'antre se bat aussitôt, même si le dé fait plus :'} ton <b>dé à 6 faces</b>${O.dragon === 'seul' ? ', <b>tout seul</b>' : ' plus ta force'}, contre son <b>dé à 12</b>. Gagné : il prend sa couronne et repart d'autant de cases que la différence. Perdu : il recule d'autant. ${O.dragon === 'seul' ? 'Ta force n\'y sert à rien (option choisie).' : O.dragon === 'epuise' ? 'Mais une défaite te prend <b>toute ta force</b> (option choisie).' : 'La force ne change pas.'} À égalité, on recommence.</p><p>${O.dragon === 'seul' ? 'Tes chances : 23 %.' : 'Tes chances : 23 % sans force, 32 % avec 1, 41 % avec 2, 50 % avec 3.'}</p>
     <h4>✨ Le double</h4><p>Un seul chevalier bouge, <b>en avant ou en arrière</b>, du total des deux dés. S'il était bloqué, le piège ou le monstre disparaît. Un chevalier couronné ne recule pas plus loin que l'antre, et ne se bat plus.</p>
     <h4>🧙 Le 7 : la sorcière !</h4><p>Celui qui fait <b>7</b> avec les deux dés doit lui donner <b>un trésor</b> avant de bouger. S'il n'en a pas, son tour passe. ${O.sorciere === 'auto' ? 'Option choisie : elle ne rate jamais personne.' : 'Mais il faut que quelqu\'un le remarque : <b>touche « Sorcière ! »</b> avant que l\'ordinateur ne bouge. Sinon… pas vu, pas pris ! Les ordinateurs surveillent aussi, et eux aussi oublient parfois.'}</p>
     <h4>🤺 Le duel</h4><p>Avec <b>3 de force</b>, avant de lancer les dés, tu peux provoquer un joueur : dé à 12 faces plus la force de chacun. Gagné : tu prends <b>tous ses trésors d'une couleur</b>, et tu peux en provoquer un autre. Perdu : tu lui donnes 1 force et 1 trésor, et ton tour est fini.</p>
     <h4>La fin</h4><p>La partie s'arrête quand le <b>${O.fin === 3 ? '3ᵉ</b> chevalier rentre (option choisie) ; les deux derniers sont classés selon leur avance' : '4ᵉ</b> chevalier rentre ; le dernier prend la place V'}. On montre les ordres secrets :</p><ul><li><b>4 points</b> par couronne arrivée à la place voulue ;</li><li><b>2 points</b> par trésor de la couleur d'une couronne bien placée ;</li><li><b>1 point</b> par autre trésor.</li></ul><p>À égalité, un duel final.</p>
     <h4>Sur cet écran</h4><ul><li>En bas, les cinq chevaliers rangés dans <b>ton ordre secret</b> : le I est celui que tu veux voir rentrer le premier. Touche-les là, ou sur le plateau. Chaque vignette dit sa case et son état : <b>libre</b>, <b>piège</b>, <b>monstre</b> ou <b>rentré</b>.</li><li>Quand un chevalier est bloqué, ton tour commence par l'étape <b>1. Libérer</b> ; « Passer aux dés » mène à l'étape 2, et « ↩ Libérer » en revient.</li><li>Choisis un dé, un chevalier, puis le bouton. La case d'arrivée est cerclée de rouge.</li><li>En haut, la force et les trésors de chacun. Un chevalier avec sa couronne est sur le chemin du retour.</li><li>Quand il faut donner un trésor, le jeu choisit le moins utile.</li></ul>
-    <h4>Conseils</h4><ul><li>Fais avancer tes I et II, mais pas trop ouvertement.</li><li>Un chevalier qui te gêne est bloqué ? Laisse-le là.</li><li>Va voir le dragon avec 3 de force.</li></ul>`;
+    <h4>Conseils</h4><ul><li>Fais avancer tes I et II, mais pas trop ouvertement.</li><li>Un chevalier qui te gêne est bloqué ? Laisse-le là.</li>${O.dragon === 'seul' ? '' : '<li>Va voir le dragon avec 3 de force.</li>'}</ul>`;
 }
 function krTouche(c) {
     if (!krTourMoi()) return; const S = KR.S, M = S.des ? krMobiles(S) : [0, 1, 2, 3, 4].filter(z => !krRentre(S, z) && krObst(S, z) && S.phase === 'A' && !S.duel.length); KR.dit = '';
@@ -49622,6 +49633,8 @@ declareJeu({
         lignes: [
             { titre: 'Les Cinq Couronnes : adversaires', cle: 'krN', choix: [[1, '1'], [2, '2'], [3, '3'], [4, '4']], defaut: 3 },
             { titre: 'La sorcière du 7', cle: 'krSorc', choix: [['crier', 'Il faut crier « Sorcière ! »'], ['auto', 'Elle voit tout']], defaut: 'crier' },
+            { titre: 'Pour entrer chez le dragon', cle: 'krAntre', choix: [['depasse', 'On peut dépasser (boîte)'], ['pile', 'Pile, sinon on recule']], defaut: 'depasse' },
+            { titre: 'Le dragon', cle: 'krDragon', choix: [['regle', 'Règle de la boîte'], ['epuise', 'Plus dur : perdre prend toute ta force'], ['seul', 'Terrible : ta force ne compte pas']], defaut: 'regle' },
             { titre: 'La partie s\'arrête', cle: 'krFin', choix: [[4, 'Au 4ᵉ chevalier rentré'], [3, 'Au 3ᵉ, plus court']], defaut: 4 },
             { titre: 'Les ordinateurs', cle: 'krNiv', choix: [[1, 'Faciles'], [2, 'Réfléchissent']], defaut: 2 },
             TON_NOM,
@@ -49629,9 +49642,9 @@ declareJeu({
         ],
         texte: () => 'Ton ordre secret reste affiché sous le plateau. L\'ordinateur ne le regarde pas.' + resultatsHTML({ manches: krStats().parties, gagnees: krStats().gagnees }, 'partie'),
     }],
-    lancer: o => krStart({ nai: o.krN, sorciere: o.krSorc, fin: o.krFin, niv: o.krNiv }),
-    regles: o => avecTemp(KR, { n: o.krN + 1, O: { sorciere: o.krSorc, fin: o.krFin, niv: o.krNiv } }, krRulesHTML),
-    test: T => krStart({ nai: T.n || 3, sorciere: T.sorciere, fin: T.fin, niv: T.niv }),
+    lancer: o => krStart({ nai: o.krN, sorciere: o.krSorc, dragon: o.krDragon, antre: o.krAntre, fin: o.krFin, niv: o.krNiv }),
+    regles: o => avecTemp(KR, { n: o.krN + 1, O: { sorciere: o.krSorc, dragon: o.krDragon, antre: o.krAntre, fin: o.krFin, niv: o.krNiv } }, krRulesHTML),
+    test: T => krStart({ nai: T.n || 3, sorciere: T.sorciere, dragon: T.dragon, antre: T.antre, fin: T.fin, niv: T.niv }),
 });
 // =====================================================================
 // LE YAMS : la grille se compose (colonnes, lignes, ordre, valeurs) et s'enregistre sous un nom.
