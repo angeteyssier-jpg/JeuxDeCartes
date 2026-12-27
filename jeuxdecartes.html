@@ -3629,16 +3629,18 @@
     #kr-antre { position: absolute; z-index: 2; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; } #kr-des { background: rgba(20,12,4,.72); border-radius: 9px; padding: 4px 6px; display: flex; gap: 7px; align-items: center; color: #fff; font-size: 12px; font-weight: 700; margin-bottom: 4px; } #kr-des:empty { visibility: hidden; } .krde { text-align: center; line-height: 1.1; } .krde svg { width: 34px; height: 34px; display: block; margin: 0 auto 1px; } .krde small { font-size: 10px; font-weight: 600; white-space: nowrap; }
     #kr-bas { flex-shrink: 0; width: 100%; max-width: 640px; margin: 0 auto; padding: 3px 4px calc(5px + env(safe-area-inset-bottom)); box-sizing: border-box; }
     #kr-chev { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; height: 54px; } .krv { min-width: 0; position: relative; border: 2px solid transparent; border-radius: 9px; background: rgba(0,0,0,.3); color: #fff; padding: 1px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; font-size: 10.5px; line-height: 1.15; cursor: pointer; white-space: nowrap; overflow: hidden; } .krv .ro { position: absolute; left: 4px; top: 1px; font-size: 12px; font-weight: 800; color: #ffd54f; } .krv .et { position: absolute; right: 3px; top: 1px; font-size: 13px; line-height: 1.1; } .krv svg { width: 30px; height: 32px; overflow: visible; } .krv.peut { border-color: #fff; } .krv.sel { background: #ff3d00; border-color: #fff; } .krv.fini { background: rgba(255,255,255,.12); }
-    #kr-msg { height: 52px; font-size: 13px; line-height: 1.25; text-align: center; overflow-y: auto; display: flex; align-items: center; justify-content: center; } #kr-msg > div { max-height: 100%; } #kr-msg.err { color: #ffe082; } #kr-msg.petit { font-size: 11.8px; line-height: 1.2; }
+    .krv .ca { position: absolute; right: 4px; top: 1px; font-size: 11.5px; font-weight: 700; opacity: .9; } .krv .etat { width: 100%; border-radius: 5px; font-weight: 800; font-size: 11px; line-height: 15px; } .etat.libre { background: #2e9e4a; } .etat.piege { background: #8a5a22; } .etat.monstre { background: #b3261e; } .etat.bouge { background: rgba(255,255,255,.22); } .etat.fin { background: none; font-size: 10px; } .krv .etat i { font-style: normal; } .krv.sel .etat { box-shadow: 0 0 0 1px #fff; }
+    #kr-etapes { display: flex; justify-content: center; gap: 4px; height: 20px; margin-top: 3px; } #kr-etapes span { flex: 1 1 0; max-width: 150px; text-align: center; border-radius: 10px; background: rgba(0,0,0,.25); font-size: 11.5px; line-height: 20px; white-space: nowrap; opacity: .6; } #kr-etapes span.la { background: #ffd54f; color: #222; font-weight: 800; opacity: 1; }
+    #kr-msg { height: 48px; font-size: 13px; line-height: 1.25; text-align: center; overflow-y: auto; display: flex; align-items: center; justify-content: center; } #kr-msg > div { max-height: 100%; } #kr-msg.err { color: #ffe082; } #kr-msg.petit { font-size: 11.8px; line-height: 1.2; }
     #kr-acts { height: 46px; display: flex; justify-content: center; align-items: center; gap: 5px; } #kr-acts .act { min-height: 42px; padding: 3px 11px; font-size: 14px; line-height: 1.15; min-width: 0; white-space: nowrap; } #kr-acts .act.go { background: #ffd54f; color: #222; } #kr-acts .act.non { opacity: .55; } #kr-acts .act.de { padding: 2px; width: 42px; } #kr-acts .act.de svg { width: 34px; height: 34px; display: block; margin: 0 auto; } #kr-acts .act.de.sel { box-shadow: 0 0 0 3px #ff3d00; } #kr-acts .act.sorc { background: #6a2c91; color: #fff; font-weight: 800; }
     .krleg { display: flex; align-items: center; gap: 9px; margin: 6px 0; } .krleg > i { position: relative; width: 44px; height: 36px; flex-shrink: 0; } .krleg > i .krc { inset: 0; } .krord { display: inline-flex; gap: 2px; vertical-align: middle; } .krord .krpt { min-width: 19px; height: 19px; line-height: 19px; font-size: 12px; } .krord .krpt.ok { box-shadow: 0 0 0 2px #2e7d32; } .krord .krpt.ko { opacity: .4; }
     table.sheet.krfin td, table.sheet.krfin th { padding-left: 3px; padding-right: 3px; } table.sheet.krfin td:first-child { text-align: left; } table.sheet.krfin tr.moi td { background: #fff3c4; font-weight: 700; }
     .krchoix { display: grid; gap: 6px; margin: 8px 0; } .krchoix button { border: 0; border-radius: 10px; padding: 8px; background: #f1ecdc; font-size: 14px; text-align: left; cursor: pointer; }
-    @media (max-width: 345px), (max-height: 600px) { #kr-chev { height: 50px; } .krv svg { width: 27px; height: 28px; } #kr-msg { font-size: 12px; height: 48px; } #kr-msg.petit { font-size: 11px; } #kr-acts { height: 42px; gap: 4px; } #kr-acts .act { font-size: 12.5px; padding: 3px 7px; min-height: 38px; } .krj { font-size: 10.5px; height: 48px; } .krj .tr { gap: 1px; } .krj .krpt { min-width: 10px; } .krde svg { width: 28px; height: 28px; } }
+    @media (max-width: 345px), (max-height: 600px) { .krv .etat { font-size: 9.8px; line-height: 13px; } #kr-etapes { height: 17px; margin-top: 2px; } #kr-etapes span { font-size: 10.5px; line-height: 17px; } #kr-chev { height: 50px; } .krv svg { width: 27px; height: 28px; } #kr-msg { font-size: 12px; height: 48px; } #kr-msg.petit { font-size: 11px; } #kr-acts { height: 42px; gap: 4px; } #kr-acts .act { font-size: 12.5px; padding: 3px 7px; min-height: 38px; } .krj { font-size: 10.5px; height: 48px; } .krj .tr { gap: 1px; } .krj .krpt { min-width: 10px; } .krde svg { width: 28px; height: 28px; } }
     @media (min-width: 560px) and (max-height: 500px) {
         #couronnes { display: grid; grid-template-columns: 1fr 250px; grid-template-rows: auto auto minmax(0, 1fr); max-width: none; } #couronnes[hidden] { display: none; } #couronnes header { grid-column: 1 / 3; }
         #kr-board { grid-column: 1; grid-row: 2 / 4; margin: 3px; } #kr-joueurs { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px 4px 0 0; } #kr-joueurs.peu { grid-template-columns: repeat(2, 1fr); } .krj { height: 46px; } #kr-bas { grid-column: 2; grid-row: 3; padding: 3px 4px 4px 0; display: flex; flex-direction: column; min-height: 0; }
-        #kr-chev { flex-shrink: 0; height: 50px; } .krv { font-size: 9px; } #kr-msg, #kr-msg.petit { flex: 1; height: auto; min-height: 0; font-size: 12px; } #kr-msg.petit { font-size: 11px; } #kr-acts { height: auto; min-height: 42px; flex-wrap: wrap; flex-shrink: 0; } #kr-acts .act { min-height: 38px; padding: 2px 8px; font-size: 13px; } .krde svg { width: 28px; height: 28px; }
+        #kr-chev { flex-shrink: 0; height: 50px; } .krv .etat { font-size: 9.5px; line-height: 13px; } .krv .etat i { display: none; } #kr-etapes { flex-shrink: 0; height: 17px; } #kr-etapes span { font-size: 10px; line-height: 17px; } #kr-msg, #kr-msg.petit { flex: 1; height: auto; min-height: 0; font-size: 12px; } #kr-msg.petit { font-size: 10.5px; line-height: 1.15; } #kr-acts { height: auto; min-height: 42px; flex-wrap: wrap; flex-shrink: 0; } #kr-acts .act { min-height: 38px; padding: 2px 8px; font-size: 13px; } .krde svg { width: 28px; height: 28px; }
     }
     @media (min-width: 700px) and (min-height: 600px) { #kr-msg { font-size: 15px; } .krj { font-size: 13.5px; height: 58px; } .krj .fo { font-size: 13px; } .krpt { min-width: 16px; height: 16px; line-height: 16px; font-size: 12px; } .krc .no { font-size: 11px; } .krc.dos::after { font-size: 20px; } .krde svg { width: 48px; height: 48px; } .krde small { font-size: 13px; } }
     /* ===================== LE YAMS ===================== */
@@ -5101,7 +5103,7 @@
     </header>
     <div id="kr-joueurs"></div>
     <div id="kr-board"></div>
-    <div id="kr-bas"><div id="kr-chev"></div><div id="kr-msg"></div><div id="kr-acts"></div></div>
+    <div id="kr-bas"><div id="kr-chev"></div><div id="kr-etapes"></div><div id="kr-msg"></div><div id="kr-acts"></div></div>
 </div>
 <div id="yams" hidden>
     <header>
@@ -5307,7 +5309,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.77';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.78';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -49379,16 +49381,27 @@ function krRender() {
     const mob = moi && S.des ? krMobiles(S) : [], bl = moi && S.phase === 'A' && !S.duel.length ? [0, 1, 2, 3, 4].filter(c => !krRentre(S, c) && krObst(S, c)) : [], peut = mob.concat(bl);
     if (KR.sel !== null && !peut.includes(KR.sel)) KR.sel = null; const c0 = KR.sel, dbl = S.des && S.des[0] === S.des[1]; if (KR.de >= S.reste.length) KR.de = 0;
     // mes chevaliers, rangés dans MON ordre secret : le I est celui que je veux voir rentrer le premier
-    $('kr-chev').innerHTML = o.map((c, i) => { const r = krRentre(S, c), x = krObst(S, c), bon = r && S.arr[i] === c; return `<button class="krv${peut.includes(c) ? ' peut' : ''}${c0 === c ? ' sel' : ''}${r ? ' fini' : ''}" data-v="${c}"><span class="ro">${KR_ROM[i]}</span><span class="et">${r ? (bon ? '✅' : '❌') : x ? (x.t === 'piege' ? '🕳️' : '👹') : ''}</span>${krPionSvg(c, S.k[c] >= KR_D)}<span>${krEtat(S, c)}</span></button>`; }).join('');
+    $('kr-chev').innerHTML = o.map((c, i) => {
+        const r = krRentre(S, c), x = krObst(S, c), bon = r && S.arr[i] === c, e = r ? ['fin', `${bon ? '✅' : '❌'}<i> rentré</i> ${KR_ROM[S.arr.indexOf(c)]}`] : x ? (x.t === 'piege' ? ['piege', '<i>🕳️ </i>piège'] : ['monstre', '<i>👹 </i>monstre']) : moi && S.des && S.bouge.includes(c) ? ['bouge', 'a bougé'] : ['libre', 'libre'];
+        return `<button class="krv${peut.includes(c) ? ' peut' : ''}${c0 === c ? ' sel' : ''}${r ? ' fini' : ''}" data-v="${c}"><span class="ro">${KR_ROM[i]}</span><span class="ca">${r || S.k[c] === 0 ? '🏰' : krCase(S.k[c]) === KR_D ? '🐉' : krCase(S.k[c])}</span>${krPionSvg(c, S.k[c] >= KR_D)}<span class="etat ${e[0]}">${e[1]}</span></button>`;
+    }).join('');
+    // les étapes du tour : 1 libérer, 2 lancer, 3 avancer
+    const lib = bl.length > 0 && !KR.pas, et = S.done ? 0 : S.des ? 3 : moi ? (lib ? 1 : 2) : S.phase === 'A' && [0, 1, 2, 3, 4].some(c => !krRentre(S, c) && krObst(S, c)) ? 1 : 2;
+    $('kr-etapes').innerHTML = ['Libérer', 'Lancer', 'Avancer'].map((t, i) => `<span class="${et === i + 1 ? 'la' : ''}">${i + 1}. ${t}</span>`).join('');
     // les boutons
     const b = (t, d, cls = '') => P.push(`<button class="act ${cls}" data-kr="${d}">${t}</button>`);
     if (moi && S.des) {
         if (!dbl && S.reste.length > 1) S.reste.forEach((d, i) => b(vpDeSvg(d), 'de' + i, 'de' + (KR.de === i ? ' sel' : '')));
         if (c0 !== null) { const d = S.reste[KR.de]; if (dbl && krVers(S, c0, d, -1) !== S.k[c0]) b(`Reculer de ${d}`, 'recule'); if (krVers(S, c0, d) !== S.k[c0]) b(`Avancer le ${KR_COUL[c0].n} de ${d}`, 'avance', 'go'); }
     } else if (moi) {
-        if (c0 !== null) b(krObst(S, c0).t === 'piege' ? '🕳️ Sortir du piège' : `⚔️ Combattre ${KR_MONSTRE[krObst(S, c0).m].n}`, 'tente', 'go');
-        if (S.pp[0] === 3 && S.phase === 'A' && !krDoit(S) && S.pt.some((x, a) => a && !krDuelNon(S, 0, a))) b('🤺 Duel', 'duel');
-        if (!krDoit(S)) b('🎲 Lancer', 'lance', c0 === null ? 'go' : '');
+        if (lib) {                                                                          // étape 1 : on ne peut pas lancer par erreur
+            if (c0 !== null) b(krObst(S, c0).t === 'piege' ? '🕳️ Sortir du piège' : `⚔️ Combattre ${KR_MONSTRE[krObst(S, c0).m].n}`, 'tente', 'go');
+            if (!krDoit(S)) b('Passer aux dés ➜', 'passer');
+        } else {                                                                            // étape 2
+            b('🎲 Lancer les dés', 'lance', 'go');
+            if (S.pp[0] === 3 && S.phase === 'A' && !krDoit(S) && S.pt.some((x, a) => a && !krDuelNon(S, 0, a))) b('🤺 Duel', 'duel');
+            if (bl.length) b('↩ Libérer', 'revient');
+        }
     } else if (!S.done && S.turn !== 0 && KR.O.sorciere === 'crier' && krIsHuman(0)) b('🧙 Sorcière !', 'sorc', 'sorc');
     $('kr-acts').innerHTML = P.join(''); $('kr-hint').disabled = !moi;
     // le plateau
@@ -49427,7 +49440,7 @@ function krDitArrive(p, r) {
 const krVu = g => g === KR.gen && KR.active && !HALTED;
 const krNote = t => { KR.log.push(t); if (KR.log.length > 40) KR.log.shift(); };
 async function krJoueCoup(p, x) {
-    const S = KR.S, g = KR.gen; KR.busy = true; const from = x.q === 'bouge' ? S.k[x.c] : 0; let r, t;
+    const S = KR.S, g = KR.gen; KR.busy = true; KR.pas = false; const from = x.q === 'bouge' ? S.k[x.c] : 0; let r, t;
     if (x.q === 'bouge') { KR.sel = null; krRender(); }
     // le chevalier marche d'abord, puis on découvre la case
     if (x.q === 'bouge' && !krFast()) {
@@ -49474,7 +49487,8 @@ function krInvite1() {
     }
     if (c !== null) { const x = krObst(S, c); krMsg(x.t === 'piege' ? `Dé à 12 faces${krForceTxt(S.pp[0])} : il faut 7 ou plus. Réussi : +1 force. Raté : −1 force${S.pp[0] ? '' : ', et sans force ton tour est fini'}.` : `Ton dé à 12 faces${krForceTxt(S.pp[0])} contre le sien. Gagné : +1 force. Perdu : −1 force${S.pp[0] ? '' : ', et sans force ton tour est fini'}.`); return; }
     const bl = [0, 1, 2, 3, 4].some(z => !krRentre(S, z) && krObst(S, z));
-    krMsg(KR.dit && !krDoit(S) ? `${d}<b>${S.duel.length || !bl ? 'Lance les dés.' : 'Lance les dés, ou continue.'}</b>` : `${d}<b>À toi.</b> ${krDoit(S) ? 'Tous les chevaliers sont bloqués : touches-en un pour essayer de le libérer.' : S.duel.length ? 'Lance les dés.' : bl && S.phase === 'A' ? 'Lance les dés, ou touche un chevalier bloqué pour le libérer.' : 'Lance les dés.'}`);
+    const e1 = bl && S.phase === 'A' && !S.duel.length && !KR.pas;
+    krMsg(`${d}<b>${krDoit(S) ? 'Tous sont bloqués : touche un chevalier à libérer.' : e1 ? 'Touche un chevalier bloqué pour le libérer, ou passe aux dés.' : KR.dit ? 'Lance les dés.' : 'À toi : lance les dés.'}</b>`);
 }
 function krTermine() { const S = KR.S; if (!(TEST && TEST.krBots)) krStat(s => { s.parties++; if (S.w === 0) s.gagnees++; s.points += S.pts[0].tot; s.couronnes += S.pts[0].cour; }); krSave(); }
 const krOrdH = (S, p) => `<span class="krord">${S.ordres[p].map((c, i) => krPt(c, undefined, S.final ? (S.final[i] === c ? 'ok' : 'ko') : '')).join('')}</span>`;
@@ -49487,7 +49501,7 @@ function krResultat() {
         [{ label: 'Nouvelle partie', value: 'new' }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => { if (g !== KR.gen) return; if (v === 'new') krPartie(); else { saveJSON('couronnes_game', null); location.reload(); } });
 }
 async function krPartie() {
-    const g = ++KR.gen; Object.assign(KR, { busy: true, sel: null, de: 0, log: [], dit: '', desH: '' }); KR.rnd = TEST && TEST.seed !== undefined ? solRng(TEST.seed * 1000 + (KR.parties = (KR.parties || 0) + 1)) : Math.random;
+    const g = ++KR.gen; Object.assign(KR, { busy: true, sel: null, de: 0, log: [], dit: '', desH: '', pas: false }); KR.rnd = TEST && TEST.seed !== undefined ? solRng(TEST.seed * 1000 + (KR.parties = (KR.parties || 0) + 1)) : Math.random;
     KR.S = krNouvelle(KR.rnd); hook('onCouronnesDebut', KR.S, KR); krSave(); krRender();
     if (krIsHuman(0) && (!TEST || TEST.tirage)) await modal(`<div class="endgame"><h3>Ton ordre secret</h3><p style="font-size:14px;margin:4px 0">Le bouffon du roi te glisse sa carte. Voici l'ordre dans lequel tu voudrais voir rentrer les couronnes :</p><div style="display:flex;justify-content:center;gap:6px;margin:8px 0">${KR.S.ordres[0].map((c, i) => `<div style="text-align:center;font-weight:800">${KR_ROM[i]}<div style="width:44px;height:52px;padding-top:6px">${krPionSvg(c, true)}</div><small>${KR_COUL[c].n}</small></div>`).join('')}</div><p style="font-size:13px;color:#555;margin:4px 0">Il reste affiché en bas, sous le plateau. Les autres ne le connaissent pas.</p></div>`, [{ label: 'C\'est parti !', value: 'ok' }], 2);
     if (g !== KR.gen) return; const t = `${KR.S.first === 0 ? 'Tu commences' : krName(KR.S.first) + ' commence'} (tiré au sort).`; krMsg(t); KR.dit = KR.S.first === 0 ? t : ''; await krWait(1500); if (krVu(g)) krTour();
@@ -49505,7 +49519,7 @@ function krIndice() {
     if (x.q === 'tente') { KR.sel = x.c; t = `Essaie de libérer ${krLe(x.c)} : ${veut(x.c)}${S.pp[0] < 3 ? '. Et une victoire donne 1 force' : ''}.`; }
     if (x.q === 'duel') t = `Provoque ${krName(x.a)} en duel pour ses trésors ${KR_COUL[x.col].n}s : ta force de 3 te donne de bonnes chances.`;
     if (x.q === 'bouge') { KR.sel = x.c; KR.de = Math.max(0, S.reste.indexOf(x.d)); t = x.sens < 0 ? `Fais reculer ${krLe(x.c)} : il est trop en avance pour ton ordre.` : `Avance ${krLe(x.c)} de ${x.d} : ${veut(x.c)}.`; }
-    KR.dit = ''; krRender(); krInvite(); hintBox(`<p>💡 ${t}</p>${KR.sel !== null ? '<p><small>C\'est choisi : touche le bouton pour jouer.</small></p>' : ''}`);
+    KR.pas = x.q === 'lance' || x.q === 'duel'; if (KR.pas) KR.sel = null; KR.dit = ''; krRender(); krInvite(); hintBox(`<p>💡 ${t}</p>${KR.sel !== null ? '<p><small>C\'est choisi : touche le bouton pour jouer.</small></p>' : ''}`);
 }
 function krInfos() {
     const S = KR.S, o = S.ordres[0], T = S.pt[0], v = krVisiteur(S);
@@ -49521,7 +49535,7 @@ const krVisiteur = S => { const r = { cache: 0, epee: 0, tresor: 0, piege: 0, mo
 // --- Démarrage, menu, règles ---
 function krStart(o) {
     KR.active = true; KR.errs = []; $('couronnes').hidden = false; KR_G = null; const sv = o.resume ? loadJSON('couronnes_game', null) : null;
-    if (sv && sv.S) { const g = ++KR.gen; Object.assign(KR, { n: sv.n, O: sv.O, S: sv.S, busy: true, sel: null, de: 0, log: [], dit: '', desH: '', rnd: Math.random }); if (KR.S.des) KR.desH = KR.S.des.map(v => krDuHtml(v, '', false)).join(''); krRender(); if (KR.S.done) { krResultat(); return; } krMsg('Partie reprise.'); krWait(600).then(() => { if (!krVu(g)) return; if (KR.S.sept) krSept(KR.S.turn, g); else krTour(); }); return; }
+    if (sv && sv.S) { const g = ++KR.gen; Object.assign(KR, { n: sv.n, O: sv.O, S: sv.S, busy: true, sel: null, de: 0, log: [], dit: '', desH: '', pas: false, rnd: Math.random }); if (KR.S.des) KR.desH = KR.S.des.map(v => krDuHtml(v, '', false)).join(''); krRender(); if (KR.S.done) { krResultat(); return; } krMsg('Partie reprise.'); krWait(600).then(() => { if (!krVu(g)) return; if (KR.S.sept) krSept(KR.S.turn, g); else krTour(); }); return; }
     KR.n = Math.max(2, Math.min(5, (+o.nai || 3) + 1)); KR.O = { sorciere: o.sorciere === 'auto' ? 'auto' : 'crier', fin: +o.fin === 3 ? 3 : 4, niv: +o.niv === 1 ? 1 : 2 }; krPartie();
 }
 async function krMenu() {
@@ -49555,13 +49569,13 @@ function krRulesHTML() {
     <h4>🧙 Le 7 : la sorcière !</h4><p>Celui qui fait <b>7</b> avec les deux dés doit lui donner <b>un trésor</b> avant de bouger. S'il n'en a pas, son tour passe. ${O.sorciere === 'auto' ? 'Option choisie : elle ne rate jamais personne.' : 'Mais il faut que quelqu\'un le remarque : <b>touche « Sorcière ! »</b> avant que l\'ordinateur ne bouge. Sinon… pas vu, pas pris ! Les ordinateurs surveillent aussi, et eux aussi oublient parfois.'}</p>
     <h4>🤺 Le duel</h4><p>Avec <b>3 de force</b>, avant de lancer les dés, tu peux provoquer un joueur : dé à 12 faces plus la force de chacun. Gagné : tu prends <b>tous ses trésors d'une couleur</b>, et tu peux en provoquer un autre. Perdu : tu lui donnes 1 force et 1 trésor, et ton tour est fini.</p>
     <h4>La fin</h4><p>La partie s'arrête quand le <b>${O.fin === 3 ? '3ᵉ</b> chevalier rentre (option choisie) ; les deux derniers sont classés selon leur avance' : '4ᵉ</b> chevalier rentre ; le dernier prend la place V'}. On montre les ordres secrets :</p><ul><li><b>4 points</b> par couronne arrivée à la place voulue ;</li><li><b>2 points</b> par trésor de la couleur d'une couronne bien placée ;</li><li><b>1 point</b> par autre trésor.</li></ul><p>À égalité, un duel final.</p>
-    <h4>Sur cet écran</h4><ul><li>En bas, les cinq chevaliers rangés dans <b>ton ordre secret</b> : le I est celui que tu veux voir rentrer le premier. Touche-les là, ou sur le plateau.</li><li>Choisis un dé, un chevalier, puis le bouton. La case d'arrivée est cerclée de rouge.</li><li>En haut, la force et les trésors de chacun. Un chevalier avec sa couronne est sur le chemin du retour.</li><li>Quand il faut donner un trésor, le jeu choisit le moins utile.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>En bas, les cinq chevaliers rangés dans <b>ton ordre secret</b> : le I est celui que tu veux voir rentrer le premier. Touche-les là, ou sur le plateau. Chaque vignette dit sa case et son état : <b>libre</b>, <b>piège</b>, <b>monstre</b> ou <b>rentré</b>.</li><li>Quand un chevalier est bloqué, ton tour commence par l'étape <b>1. Libérer</b> ; « Passer aux dés » mène à l'étape 2, et « ↩ Libérer » en revient.</li><li>Choisis un dé, un chevalier, puis le bouton. La case d'arrivée est cerclée de rouge.</li><li>En haut, la force et les trésors de chacun. Un chevalier avec sa couronne est sur le chemin du retour.</li><li>Quand il faut donner un trésor, le jeu choisit le moins utile.</li></ul>
     <h4>Conseils</h4><ul><li>Fais avancer tes I et II, mais pas trop ouvertement.</li><li>Un chevalier qui te gêne est bloqué ? Laisse-le là.</li><li>Va voir le dragon avec 3 de force.</li></ul>`;
 }
 function krTouche(c) {
     if (!krTourMoi()) return; const S = KR.S, M = S.des ? krMobiles(S) : [0, 1, 2, 3, 4].filter(z => !krRentre(S, z) && krObst(S, z) && S.phase === 'A' && !S.duel.length); KR.dit = '';
     if (!M.includes(c)) { KR.sel = null; krRender(); krMsg(krRentre(S, c) ? `Le ${KR_COUL[c].n} est déjà rentré : ${KR_ROM[S.arr.indexOf(c)]}.` : S.des ? (S.bouge.includes(c) ? `Le ${KR_COUL[c].n} vient de bouger : choisis-en un autre.` : `Le ${KR_COUL[c].n} est bloqué, ${krQue(S, c)}. Seul un double le ferait bouger maintenant.`) : krObst(S, c) ? 'Pour ce tour, c\'est le moment de lancer les dés.' : `Le ${KR_COUL[c].n} est libre : lance d'abord les dés.`, true); return; }
-    KR.sel = KR.sel === c ? null : c; krRender(); krInvite();
+    KR.pas = false; KR.sel = KR.sel === c ? null : c; krRender(); krInvite();
 }
 $('kr-chev').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) krTouche(+b.dataset.v); });
 $('kr-board').addEventListener('click', e => {
@@ -49574,7 +49588,8 @@ $('kr-acts').addEventListener('click', e => {
     const b = e.target.closest('[data-kr]'), S = KR.S; if (!b || !S) return; const d = b.dataset.kr;
     if (d === 'sorc') { if (S.sept && S.turn !== 0 && !S.bouge.length) { KR.crie = 0; b.disabled = true; } else krMsg('Ce n\'est pas un 7 : la sorcière dort. 😴', true); return; }
     if (!krTourMoi()) return;
-    if (d.startsWith('de')) { KR.de = +d.slice(2); KR.dit = ''; krRender(); krInvite(); }
+    if (d === 'passer' || d === 'revient') { KR.pas = d === 'passer'; KR.sel = null; KR.dit = ''; krRender(); krInvite(); }
+    else if (d.startsWith('de')) { KR.de = +d.slice(2); KR.dit = ''; krRender(); krInvite(); }
     else if (d === 'lance') { KR.sel = null; krJoueCoup(0, { q: 'lance' }); } else if (d === 'duel') krChoixDuel();
     else if (d === 'tente' && KR.sel !== null) krJoueCoup(0, { q: 'tente', c: KR.sel });
     else if (KR.sel !== null && (d === 'avance' || d === 'recule')) krJoueCoup(0, { q: 'bouge', c: KR.sel, d: S.reste[KR.de], sens: d === 'recule' ? -1 : 1 });
