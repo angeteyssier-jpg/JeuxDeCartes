@@ -3528,6 +3528,9 @@
     .vphist { font-size: 13.500px; border-bottom: 1px solid #e2dcc9; padding: 5px 0; line-height: 1.350; } .vphist .n { color: #888; font-size: 11.500px; } .vpres { display: flex; justify-content: center; gap: 8px; margin: 8px 0; } .vpres svg { width: 82px; display: block; }
     #overlay2 .tirc.img .vptir { width: 60px; height: 34px; display: flex; gap: 3px; align-items: center; justify-content: center; } #overlay2 .tirc.img .vptir svg { width: 27px; height: 27px; }
     .vphist .vpck { float: left; width: 26px; height: 26px; margin: 0 8px 2px 0; padding: 0; border: 2px solid #8a836f; border-radius: 6px; background: #fff; color: #0b5d2b; font-size: 16px; line-height: 20px; font-weight: 800; }
+    .vpvues { display: flex; gap: 5px; margin: 4px 0 8px; } .vpvues button { flex: 1; border: 2px solid #0b5d2b; border-radius: 9px; background: #fff; color: #0b5d2b; font-weight: 700; font-size: 13px; padding: 7px 3px; } .vpvues button.on { background: #0b5d2b; color: #fff; }
+    .vpcar [data-vpw] { cursor: pointer; font-weight: 800; font-size: 16px; } .vpcar td.lui, .vplg.lui { background: #ffb74d; color: #4a2600; } .vpcar td.moi, .vplg.moi { background: #90caf9; color: #0d2f55; } .vpcar td.pro { background: #f1eee4; color: #b9b1a0; } .vplg.faux { background: #ffe0b2; box-shadow: inset 0 0 0 2px #e65100; } .vplg { display: inline-block; width: 20px; text-align: center; font-weight: 800; border-radius: 4px; } .vpcar th.gag { background: #ffd54f; border-radius: 6px 6px 0 0; }
+    .vppas { border-left: 4px solid #0b5d2b; padding: 3px 0 5px 10px; margin: 8px 0; } .vppas .t { font-size: 15px; } .vppas .t span { color: #777; font-size: 12.500px; } .vprais { font-size: 13.500px; line-height: 1.45; text-align: left; } .vprais ul { margin: 3px 0; padding-left: 20px; } .vprais .vpno, .vpwr .vpno { white-space: nowrap; font-weight: 700; color: #0b5d2b; }
     .vpsep { border-top: 4px solid #0b5d2b; margin: 9px 0 3px; } .vpsep span { display: inline-block; background: #0b5d2b; color: #fff; font-size: 12px; font-weight: 700; border-radius: 0 0 7px 7px; padding: 1px 10px 2px; }
     .vphist { padding: 6px; border-radius: 6px; } .vphist.vu { background: #dddad0; color: #6d6858; } .vphist.vu .vpck { background: #eeebe0; } .vphist.vu .vpl3 span, .vphist.vu .vprien { opacity: 0.7; }
     .vpaide { text-align: center; padding: 6px 0; } .vpaide button { border: 2px solid #0b5d2b; border-radius: 10px; background: #fff; color: #0b5d2b; font-weight: 700; font-size: 14px; padding: 7px 14px; } .vpaide button.on { background: #0b5d2b; color: #fff; }
@@ -5167,7 +5170,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.71';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.72';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -46868,6 +46871,33 @@ function vpSait(v, niv) {
     }
     return M;
 }
+// Le même raisonnement, hypothèse après hypothèse, en gardant la raison de chaque chose : W[carte + q] = { k (su à l'hypothèse n° k, 0 : dès le début), r, i }
+// E[k] : ce qui peut encore être dans l'enveloppe après l'hypothèse n° k. Sert à la fin, pour montrer comment le gagnant a trouvé.
+function vpTrace(v, niv) {
+    const S = VP.S, n = VP.n, M = {}, W = {}, C = [], E = [], ids = VP_CARTES.map(c => c.id); let k = 0;
+    ids.forEach(c => { M[c] = Array(n + 1).fill(-1); });
+    const mets = (c, q, x, r, i) => { if (M[c][q] >= 0) return false; M[c][q] = x; W[c + q] = { k, r, i }; return true; };
+    const suite = () => {
+        for (let ch = true, g = 0; ch && g < 80; g++) {
+            ch = false;
+            for (const c of ids) { const L = M[c], i = L.indexOf(1); if (i >= 0) { for (let q = 0; q <= n; q++) if (mets(c, q, 0, 'ailleurs', i)) ch = true; } else if (L.filter(x => x < 0).length === 1) ch = mets(c, L.indexOf(-1), 1, 'seul') || ch; }
+            for (const G of [VP_QUI, VP_QUOI, VP_OU]) { const s = G.find(c => M[c][n] === 1), L = G.filter(c => M[c][n] < 0); if (s) L.forEach(c => { ch = mets(c, n, 0, 'trouve', s) || ch; }); else if (L.length === 1) ch = mets(L[0], n, 1, 'dernier') || ch; }
+            if (niv < 3) continue;
+            for (let q = 0; q < n; q++) { const a = ids.filter(c => M[c][q] === 1).length, L = ids.filter(c => M[c][q] < 0), t = S.hands[q].length; if (L.length && a === t) L.forEach(c => { ch = mets(c, q, 0, 'pleine') || ch; }); else if (L.length && a + L.length === t) L.forEach(c => { ch = mets(c, q, 1, 'compte') || ch; }); }
+            for (const [q, T, i] of C) { const L = T.filter(c => M[c][q] !== 0); if (L.length === 1) ch = mets(L[0], q, 1, 'une', i) || ch; }
+        }
+        E[k] = [VP_QUI, VP_QUOI, VP_OU].map(G => G.filter(c => M[c][n] !== 0));
+    };
+    ids.forEach(c => mets(c, v, S.hands[v].includes(c) ? 1 : 0, 'main')); suite();
+    S.hist.forEach((h, j) => {
+        const T = [h.qui, h.quoi, h.ou]; k = j + 1;
+        if (niv >= 2) h.non.forEach(q => T.forEach(c => mets(c, q, 0, 'non', k)));
+        if (h.m >= 0 && h.m !== v) { if (h.p === v) mets(h.c, h.m, 1, 'vue', k); else if (niv >= 3) C.push([h.m, T, k]); }
+        suite();
+    });
+    if (niv >= 3) { for (const a of S.acc) if (!a.juste) { const T = [a.qui, a.quoi, a.ou], L = T.filter(c => M[c][n] !== 1); if (L.length === 1) mets(L[0], n, 0, 'accuse'); } suite(); }
+    return { v, M, W, E };
+}
 const vpSol = (M, G) => G.find(c => M[c][VP.n] === 1);
 
 // ================= L'ordinateur =================
@@ -47204,14 +47234,79 @@ async function vpAiTurn() {
         vpFaitFin(p);
     } finally { if (gen === VP.gen) VP.aiRunning = false; }
 }
+// --- À la fin : comment le gagnant a trouvé, et son carnet à côté du tien ---
+const vpGagnant = () => { const R = VP.result; return R && R.w > 0 && !R.seul ? R.w : 0; };         // 0 : tu as gagné, ou personne n'a trouvé ; on montre alors ce que toi, tu pouvais déduire
+let vpTr = null, vpVue = 'compare';
+function vpSaTrace() { const w = vpGagnant(), cle = w + '/' + VP.S.hist.length + '/' + VP.S.graine + JSON.stringify(VP.S.sol) + VP.partie; if (!vpTr || vpTr.cle !== cle) { vpTr = vpTrace(w, w ? VP.niv : 3); vpTr.cle = cle; } return vpTr; }
+const vpToi = q => (q === 0 ? 'toi' : vpName(q)), vpEt = L => (L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' et ' + L[L.length - 1]), vpNo = i => `<span class="vpno">n° ${i}</span>`, vpCar = c => (VP_C[c].t === 'qui' ? VP_C[c].court : vpBas(c));
+function vpDitTrace(c, q) {                                                                // pourquoi il le savait
+    const T = vpSaTrace(), w = T.v, x = T.M[c][q], W = T.W[c + q], n = VP.n, ou = q === n ? 'dans l\'enveloppe' : q === w ? (w ? 'chez lui' : 'chez toi') : 'chez ' + vpToi(q), il = w ? 'il' : 'tu';
+    if (x < 0) return `<b>${vpNom(c)}</b> ${ou} : ${w ? vpName(w) + ' ne le savait' : 'on ne pouvait'} pas${w ? '' : ' le savoir'}.`;
+    const r = { main: () => (w ? 'il voit ses propres cartes' : 'tu vois tes propres cartes'), non: () => `hypothèse ${vpNo(W.i)}, ${vpToi(q)} ${q ? 'n\'a' : 'n\'as'} rien montré`, vue: () => `hypothèse ${vpNo(W.i)}, ${vpToi(q)} ${q ? '' : ''}${w ? `lui ${q ? 'a' : 'as'}` : 't\'a'} montré cette carte`,
+        une: () => `hypothèse ${vpNo(W.i)}, ${vpToi(q)} ${q ? 'a' : 'as'} montré une carte, et les deux autres étaient impossibles`, ailleurs: () => `cette carte est ${W.i === n ? 'dans l\'enveloppe' : W.i === w ? (w ? 'chez lui' : 'chez toi') : 'chez ' + vpToi(W.i)}`, seul: () => 'plus personne d\'autre ne pouvait l\'avoir',
+        trouve: () => `l'enveloppe contient ${vpCar(W.i)}, et une seule carte de chaque sorte`, dernier: () => 'toutes les autres cartes de cette sorte étaient déjà placées', pleine: () => `on connaissait déjà toutes les cartes de ${vpToi(q)}`, compte: () => `il fallait bien cette carte pour compléter la main de ${vpToi(q)}`, accuse: () => 'une accusation fausse l\'a écartée' }[W.r]();
+    return `${x ? '✓' : '✗'} <b>${vpNom(c)}</b> ${x ? '' : q === n ? 'n\'est pas ' : 'n\'est pas '}${ou} : ${r}.${W.k && !['non', 'vue'].includes(W.r) ? ` ${w ? 'Il le sait' : 'On pouvait le savoir'} depuis l'hypothèse ${vpNo(W.k)}.` : ''}`;
+}
+function vpEtape(c) {                                                                      // comment une carte de l'enveloppe a été trouvée
+    const T = vpSaTrace(), S = VP.S, w = T.v, n = VP.n, W = T.W[c + n], G = [VP_QUI, VP_QUOI, VP_OU].find(X => X.includes(c)), g = [VP_QUI, VP_QUOI, VP_OU].indexOf(G), il = w ? 'il' : 'tu', Il = w ? 'Il' : 'Tu', av = W.k ? T.E[W.k - 1][g] : [], L = [];
+    if (W.r === 'seul') {
+        const parNo = {}, autres = [];
+        for (let q = 0; q < n; q++) if (q !== w) { const z = T.W[c + q]; if (z.r === 'non') (parNo[z.i] = parNo[z.i] || []).push(q); else autres.push(q); }
+        L.push(`${Il} n'${w ? 'a' : 'as'} pas cette carte, et personne d'autre ne l'a :<ul>${Object.keys(parNo).map(Number).sort((a, b) => a - b).map(i => `<li>${vpNo(i)} : ${vpEt(parNo[i].map(q => `<b>${vpToi(q)}</b>`))} ${parNo[i].length > 1 ? 'ne montrent rien' : parNo[i][0] ? 'ne montre rien' : 'ne montres rien'}</li>`).join('')}${autres.map(q => `<li><b>${ucf(vpToi(q))}</b> : ${q ? 'ses' : 'tes'} cartes étaient déjà toutes connues</li>`).join('')}</ul>`);
+        const h = S.hist[W.k - 1], piege = h && h.p === w ? [h.qui, h.quoi, h.ou].filter(x => S.hands[w].includes(x)) : [];
+        if (piege.length) L.push(`Au ${vpNo(W.k)}, c'est ${w ? 'lui' : 'toi'} qui ${w ? 'propose' : 'proposes'}, avec <b>${vpEt(piege.map(vpCar))}</b> que ${il} ${w ? 'a' : 'as'} en main : si personne ne montre rien, la réponse porte sur le reste.`);
+        if (av.length > 1 && av.length < 5) L.push(`Juste avant, il restait ${av.map(vpCar).join(' ou ')}.`);
+    } else if (W.r === 'dernier') {
+        const o = G.filter(x => x !== c), P = {}; o.forEach(x => { const q = T.M[x].indexOf(1); (P[q] = P[q] || []).push(x); });
+        L.push(`${Il} ${w ? 'a' : 'as'} placé toutes les autres :<ul>${Object.keys(P).map(Number).map(q => `<li>${q < 0 ? 'écarté' : q === w ? (w ? 'dans sa main' : 'dans ta main') : 'chez <b>' + vpToi(q) + '</b>'} : ${vpEt(P[q].map(x => { const z = q < 0 ? null : T.W[x + q]; return vpCar(x) + (z && z.k ? ` (${vpNo(z.r === 'vue' ? z.i : z.k)})` : ''); }))}</li>`).join('')}</ul>`);
+    }
+    return L.join(' ');
+}
+function vpRaisonHTML() {
+    const T = vpSaTrace(), S = VP.S, w = T.v, n = VP.n, sol = [S.sol.qui, S.sol.quoi, S.sol.ou], su = sol.filter(c => T.M[c][n] === 1).sort((a, b) => T.W[a + n].k - T.W[b + n].k), pas = sol.filter(c => T.M[c][n] !== 1), k = c => T.W[c + n].k;
+    return su.map((c, i) => `<div class="vppas"><div class="t"><b>${i + 1}. ${vpNom(c)}</b> <span>${k(c) ? `trouvé à l'hypothèse ${vpNo(k(c))}` : 'dès le début'}</span></div>${vpEtape(c)}</div>`).join('') + pas.map(c => `<div class="vppas"><div class="t"><b>${vpNom(c)}</b> <span>pas encore trouvable</span></div>Il restait ${T.E[S.hist.length][['qui', 'quoi', 'ou'].indexOf(VP_C[c].t)].map(vpCar).join(' ou ')}.</div>`).join('');
+}
+function vpEtToiHTML() {                                                                   // où tu en étais, et ce que tu pouvais savoir
+    const S = VP.S, n = VP.n, N = vpNotes(), T = vpTrace(0, 3);
+    return [S.sol.qui, S.sol.quoi, S.sol.ou].map(c => { const ok = T.M[c][n] === 1, k = ok ? T.W[c + n].k : 0; return `<div>${N[c][n] === 'v' ? `✓ <b>${vpNom(c)}</b> : tu l'avais dans ton carnet${ok ? `, et c'était sûr à partir du ${vpNo(k)}` : ''}.` : ok ? `○ <b>${vpNom(c)}</b> : pas marqué dans ton carnet, mais tu pouvais le savoir au ${vpNo(k)}${k === S.hist.length ? ', la dernière hypothèse' : ''}.` : `○ <b>${vpNom(c)}</b> : tu ne pouvais pas encore le savoir.`}</div>`; }).join('');
+}
+function vpRaisonne() {
+    const w = vpGagnant(); VP.why = null; VP.aide = false; vpVue = 'compare';
+    return infoPage(w ? `Comment ${vpName(w)} a trouvé` : 'Ce que tu pouvais déduire', [
+        { h: '', html: `<div class="vprais">${w && VP.niv < 3 ? `<p>${VP.niv === 1 ? 'Au niveau facile, il ne retient que les cartes qu\'il a vues.' : 'Au niveau normal, il retient les cartes vues et ceux qui n\'ont rien montré.'}</p>` : ''}${vpRaisonHTML()}</div>` },
+        w && { h: 'Et toi ?', html: `<div class="vprais">${vpEtToiHTML()}</div>` },
+        { h: w ? 'Vos deux carnets' : 'Ton carnet, et tout ce qu\'on pouvait savoir', html: `<div class="vpcarn vplit">${vpCarnetHTML()}</div>` },
+        { h: 'Les hypothèses', html: `<div class="vplist">${vpListeHTML()}</div>` }]);
+}
+// le carnet une fois la partie finie : le tien, le sien, ou les deux ; en orange ce qu'il savait et pas toi, en bleu l'inverse
+function vpCompareHTML() {
+    const T = vpSaTrace(), w = T.v, S = VP.S, n = VP.n, N = vpNotes(), sg = ['✗', '✓'], lui = vpVue === 'sien'; let plus = 0, moins = 0;
+    const mien = (c, q) => ({ x: 0, v: 1 }[N[c][q]] ?? -1), main = (c, q) => (q === 0 && !w ? true : q === 0 || q === w || S.hands[0].includes(c) || S.hands[w].includes(c));      // ce qui vient de sa propre main n'est pas une déduction
+    const row = c => `<tr class="${S.sol[VP_C[c].t] === c ? 'sol' : ''}"><td>${VP_C[c].t === 'qui' ? `<span style="color:${VP_C[c].col}">●</span> ${VP_C[c].court} ${vpJoue(c)}` : vpNom(c)}</td>${T.M[c].map((x, q) => {
+        const m = mien(c, q), y = lui ? x : x >= 0 ? x : m; let k = y < 0 ? '' : 'xv'[y];
+        if (!lui && x !== m) { if (x >= 0 && m >= 0) k += ' faux'; else if (x >= 0) { if (!main(c, q)) { plus++; k += ' lui'; } else k += ' pro'; } else if (!main(c, q)) { moins++; k += ' moi'; } else k += ' pro'; }
+        return `<td data-vpw="${c}|${q}" class="${q === 0 || q === n ? 'bord ' : ''}${k}">${y < 0 ? '' : sg[y]}</td>`; }).join('')}</tr>${VP.why && VP.why[0] === c ? `<tr class="vpwr"><td colspan="${n + 2}">${vpDitTrace(...VP.why)}</td></tr>` : ''}`;
+    const bloc = (t, G) => `<tr class="vph"><td colspan="${n + 2}">${t}</td></tr>${G.map(row).join('')}`, nom = w ? vpName(w) : 'la déduction', tab = `<table class="vpcar"><tr><th></th>${[...Array(n).keys()].map(q => `<th class="${q ? '' : 'bord'}${w && q === w ? ' gag' : ''}">${vpCourt(q)}</th>`).join('')}<th class="bord">✉️</th></tr>${bloc('Qui ?', VP_QUI)}${bloc('Dans quoi ?', VP_QUOI)}${bloc('Où ?', VP_OU)}</table>`;
+    return tab + `<p style="font-size:12.500px">${lui ? `${w ? `Ce que ${nom} savait à la fin` : 'Tout ce qu\'on pouvait savoir avec tes cartes'}.` : `<span class="vplg lui">✗</span> ${w ? `${nom} le savait` : 'on pouvait le déduire'}, pas marqué dans ton carnet (${plus}). <span class="vplg moi">✗</span> marqué chez toi, ${w ? `mais ${nom} ne le savait pas` : 'mais pas encore sûr'} (${moins}).${tab.includes('faux') ? ' <span class="vplg faux">✗</span> ta marque dit le contraire.' : ''}${w ? ' En gris clair, ce qui vient de vos propres mains.' : ''}`} <b>Touche une case : tu sauras pourquoi.</b></p>`;
+}
+function vpBarre() {                                                                       // les trois vues du carnet, seulement quand la partie est finie
+    if (!VP.S.done || !VP.result) return '';
+    const w = vpGagnant(), b = (v, t) => `<button data-vpvue="${v}" class="${vpVue === v ? 'on' : ''}">${t}</button>`;
+    return `<div class="vpvues">${b('mien', 'Mon carnet')}${b('sien', w ? `Celui d'${vpName(w)}`.replace(/d'(?![AEIOUYÉÈHaeiouyéèh])/, 'de ') : 'Tout déduit')}${b('compare', 'Comparer')}</div>`;
+}
+document.addEventListener('click', e => {
+    const t = e.target.closest ? e.target : null, b = t && t.closest('[data-vpvue]'), d = t && t.closest('[data-vpw]');
+    if (b) { vpVue = b.dataset.vpvue; VP.why = null; vpRefait(); }
+    if (d && VP.S) { const [c, q] = d.dataset.vpw.split('|'); VP.why = VP.why && VP.why[0] === c && VP.why[1] === +q ? null : [c, +q]; vpRefait(); }
+});
 function vpShowResult() {
     const R = VP.result;
     if (!R) return;
     if (TEST && TEST.vpBots) { hook('onPartitionFin', R, VP); setTimeout(() => { if (!(TEST.stop && TEST.stop())) vpNewPartie(); }, 0); return; }
     const moi = R.w === 0, t = R.w < 0 ? 'La solution' : moi ? (R.seul ? 'Il ne reste que toi !' : 'Tu as trouvé !') : R.seul ? `Il ne reste que ${vpName(R.w)}` : `${vpName(R.w)} a trouvé`;
     modal(`<div class="endgame"><div class="trophy">${moi ? '🏆' : '🎼'}</div><h3>${t}</h3><p>La partition était cachée <b>${VP_DANS[R.sol.quoi]}</b>, <b>${VP_A[R.sol.ou]}</b>, par <b>${vpNom(R.sol.qui)}</b> !</p><div class="vpres">${[R.sol.qui, R.sol.quoi, R.sol.ou].map(vpArt).join('')}</div><div class="next">${R.tours} tour${R.tours > 1 ? 's' : ''}, ${R.hypos} hypothèse${R.hypos > 1 ? 's' : ''}.${R.elim.length ? ' Accusation fausse : ' + R.elim.map(vpName).join(', ') + '.' : ''}</div></div>`,
-        [{ label: 'Nouvelle enquête', value: 'new' }, { label: '📓 Mon carnet', value: 'carnet', sec: true }, { label: '📤 Copier mon enquête', sec: true, action: () => vpCopie(3) }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
-        if (v === 'carnet') vpCarnet().then(vpShowResult);      // on le relit, puis on revient ici
+        [{ label: 'Nouvelle enquête', value: 'new' }, { label: vpGagnant() ? `🔎 Comment ${vpName(vpGagnant())} a trouvé` : '🔎 Ce que tu pouvais déduire', value: 'raison', sec: true }, { label: '📓 Mon carnet', value: 'carnet', sec: true }, { label: '📤 Copier mon enquête', sec: true, action: () => vpCopie(3) }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (v === 'raison') vpRaisonne().then(vpShowResult); else if (v === 'carnet') vpCarnet().then(vpShowResult);      // on le relit, puis on revient ici
         else if (v === 'new') vpNewPartie(); else { saveJSON('partition_game', null); location.reload(); }
     });
 }
@@ -47318,11 +47413,12 @@ function vpDitPourquoi(c, q) {
     return O.length ? `<b>${vpNom(c)}</b> ${ou} : ${/!/.test(O.join()) ? vpPourquoiOui(c, q) : `à l'hypothèse n° ${O.join(', ').replace(/\?/g, '')}, ${q === VP.n ? 'personne n\'a montré de carte' : 'il a montré celle-ci ou une autre'}`}.` : '';
 }
 function vpCarnetHTML() {
+    if (VP.S.done && VP.result && vpVue !== 'mien') return vpBarre() + vpCompareHTML();
     const A = vpAuto(), N = vpNotes(), n = VP.n, sg = { x: '✗', v: '✓', q: '?' }, O = vpNumeros(), R = new Set(), F = vpFausses(), faux = (c, q) => F.some(z => z[0] === c && z[1] === q);
     if (VP.carnet !== 'moi') VP.S.hist.forEach(h => h.non.forEach(q => { if (q) [h.qui, h.quoi, h.ou].forEach(c => R.add(c + q)); }));       // il n'a rien montré : ✗ rouge
     const row = c => `<tr class="${N[c][n] === 'v' ? 'sol' : N[c].slice(0, n).includes('v') ? 'ex' : ''}"><td>${VP_C[c].t === 'qui' ? `<span style="color:${VP_C[c].col}">●</span> ` : ''}${VP_C[c].t === 'qui' ? VP_C[c].court + ' ' + vpJoue(c) : vpNom(c)}</td>${N[c].map((x, q) => `<td data-vpn="${c}" data-q="${q}" class="${q === 0 || q === n ? 'bord ' : ''}${x}${x === 'x' && R.has(c + q) ? ' xr' : ''}${A[c][q] ? ' sur' : ''}${faux(c, q) ? ' faux' : ''}">${sg[x] || ''}${x !== 'x' && (x !== 'v' || !vpAide()) && O[c + q] ? `<small${/!/.test(O[c + q].join()) ? ' class="seul"' : ''}>${O[c + q].join(', ').replace(/!/g, '')}</small>` : ''}</td>`).join('')}</tr>${VP.why && VP.why[0] === c ? `<tr class="vpwr"><td colspan="${n + 2}">${vpDitPourquoi(...VP.why)}</td></tr>` : ''}`;
     const bloc = (t, G) => `<tr class="vph"><td colspan="${n + 2}">${t}</td></tr>${G.map(row).join('')}`;
-    return `${F.length ? `<p class="vpfaux">⚠ ${F.length > 1 ? 'Des marques sont impossibles' : 'Une marque est impossible'} : ${F.map(([c, q, m]) => `${VP_C[c].t === 'qui' ? VP_C[c].court : vpBas(c)} ${m} ${q === n ? 'dans l\'enveloppe' : 'chez ' + vpCourt(q)}`.replace(' v ', ' ✓ ').replace(' x ', ' ✗ ')).join(' ; ')}. Touche-la pour la changer.</p>` : ''}<table class="vpcar"><tr><th></th>${[...Array(n).keys()].map(q => `<th${q ? '' : ' class="bord"'}>${vpCourt(q)}</th>`).join('')}<th class="bord">✉️</th></tr>${bloc('Qui ?', VP_QUI)}${bloc('Dans quoi ?', VP_QUOI)}${bloc('Où ?', VP_OU)}</table><p style="font-size:12.500px"><b>Touche un ✓ ou un ✗ du jeu : il te dit pourquoi.</b> Touche une autre case pour la marquer : ✗ il ne l'a pas, ✓ il l'a, ? peut-être. ✉️ : l'enveloppe.${VP.carnet === 'moi' ? '' : ` <b style="color:#c62828">✗ rouge</b> : il n'a rien montré quand on a demandé cette carte. <b>Un petit numéro</b> renvoie à la liste : ce joueur y a montré une des ${vpAide() ? 'cartes qui portent ce numéro. <b style="color:#1f7a3a">En vert</b>, il ne reste qu\'elle : il l\'a, c\'est sûr' : 'trois cartes de cette hypothèse'}. Avec un « ? », sous ✉️ : personne n'a montré de carte.`}</p>`;
+    return vpBarre() + `${F.length ? `<p class="vpfaux">⚠ ${F.length > 1 ? 'Des marques sont impossibles' : 'Une marque est impossible'} : ${F.map(([c, q, m]) => `${VP_C[c].t === 'qui' ? VP_C[c].court : vpBas(c)} ${m} ${q === n ? 'dans l\'enveloppe' : 'chez ' + vpCourt(q)}`.replace(' v ', ' ✓ ').replace(' x ', ' ✗ ')).join(' ; ')}. Touche-la pour la changer.</p>` : ''}<table class="vpcar"><tr><th></th>${[...Array(n).keys()].map(q => `<th${q ? '' : ' class="bord"'}>${vpCourt(q)}</th>`).join('')}<th class="bord">✉️</th></tr>${bloc('Qui ?', VP_QUI)}${bloc('Dans quoi ?', VP_QUOI)}${bloc('Où ?', VP_OU)}</table><p style="font-size:12.500px"><b>Touche un ✓ ou un ✗ du jeu : il te dit pourquoi.</b> Touche une autre case pour la marquer : ✗ il ne l'a pas, ✓ il l'a, ? peut-être. ✉️ : l'enveloppe.${VP.carnet === 'moi' ? '' : ` <b style="color:#c62828">✗ rouge</b> : il n'a rien montré quand on a demandé cette carte. <b>Un petit numéro</b> renvoie à la liste : ce joueur y a montré une des ${vpAide() ? 'cartes qui portent ce numéro. <b style="color:#1f7a3a">En vert</b>, il ne reste qu\'elle : il l\'a, c\'est sûr' : 'trois cartes de cette hypothèse'}. Avec un « ? », sous ✉️ : personne n'a montré de carte.`}</p>`;
 }
 document.addEventListener('click', e => {
     const td = e.target.closest && e.target.closest('[data-vpn]'); if (!td || !VP.S) return;
@@ -47343,7 +47439,7 @@ function vpRefait() {
     document.querySelectorAll('.vpcarn').forEach(x => { x.innerHTML = vpCarnetHTML(); }); document.querySelectorAll('.vplist').forEach(x => { x.innerHTML = vpListeHTML(); });
     const R = vpOuEst(); document.querySelectorAll('[data-vpk]').forEach(b => { const t = R[b.dataset.vpk]; b.dataset.ou = t; b.classList.toggle('ex', !!t && t !== 'enveloppe'); b.classList.toggle('ouic', t === 'enveloppe'); });
 }
-const vpCarnet = () => (VP.why = null, VP.aide = false, 0) || infoPage('Mon carnet d\'enquête', [{ h: '', html: `<div class="vpcarn vplit">${vpCarnetHTML()}</div>` }, { h: 'Les hypothèses', html: `<div class="vplist">${vpListeHTML()}</div>` },
+const vpCarnet = () => (VP.why = null, VP.aide = false, vpVue = 'mien', 0) || infoPage('Mon carnet d\'enquête', [{ h: '', html: `<div class="vpcarn vplit">${vpCarnetHTML()}</div>` }, { h: 'Les hypothèses', html: `<div class="vplist">${vpListeHTML()}</div>` },
     VP.S.acc.some(a => !a.juste) ? { h: 'Les accusations fausses', html: VP.S.acc.filter(a => !a.juste).map(a => `<div>${vpName(a.p)} : ${vpPhrase(a)}</div>`).join('') } : null]);
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-vpnote]'); if (!b) return; b.dataset.vpnote.split(' ').forEach(x => { const [c, q] = x.split('|'); (VP.notes[c] = VP.notes[c] || {})[q] = 'v'; }); VP.coche[b.dataset.i] = true; vpSave(); vpRefait(); });
 document.addEventListener('click', e => {
@@ -47456,7 +47552,7 @@ function vpRulesHTML() {
         <li><b>Pourquoi ?</b> Touche un ✓ ou un ✗ mis par le jeu : il explique d'où ça vient. Avec l'aide, touche « Pourquoi ? » sous une conclusion.</li>
         <li>Le même chiffre à côté d'un ✓ : tu lui connais déjà cette carte, c'est peut-être elle qu'il a montrée. Les autres 7 ne prouvent alors plus rien.</li>
         <li>Avec l'aide, ⚠ : une de tes marques contredit ce qui est sûr. Touche-la pour la changer. Et les chiffres qui n'apprennent plus rien disparaissent.</li>`}</ul>
-    <h4>Les ordinateurs</h4><p>Ils ne trichent pas : ils ne connaissent que leurs cartes, celles qu'on leur montre et ce que tout le monde entend. Facile : ils ne retiennent que les cartes vues. Normal : aussi ceux qui disent non. Difficile : ils déduisent aussi quelle carte a été montrée aux autres.</p>
+    <h4>Les ordinateurs</h4><p>Ils ne trichent pas : ils ne connaissent que leurs cartes, celles qu'on leur montre et ce que tout le monde entend. Facile : ils ne retiennent que les cartes vues. Normal : aussi ceux qui disent non. Difficile : ils déduisent aussi quelle carte a été montrée aux autres.</p><p>À la fin, « 🔎 Comment il a trouvé » montre le raisonnement du gagnant. Et dans ton carnet, tu peux voir le sien, ou comparer les deux.</p>
     <h4>Conseils</h4><ul><li>Personne ne répond à ton hypothèse ? Les cartes que tu n'as pas toi-même sont dans l'enveloppe !</li><li>Nomme une de tes propres cartes (entourées de bleu dans la fenêtre d'hypothèse) : personne d'autre ne peut la montrer, et la réponse porte sur les deux autres.</li>
         <li>Quelqu'un montre une carte à un autre : c'est l'une des trois. Si tu sais que celui qui demande a déjà l'une d'elles, c'est l'une des deux autres. Si tu en élimines deux, c'est forcément la troisième.</li></ul>`;
 }
