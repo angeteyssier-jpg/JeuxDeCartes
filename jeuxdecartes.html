@@ -5117,7 +5117,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.68';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.69';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -46690,7 +46690,7 @@ function vpShowResult() {
     if (TEST && TEST.vpBots) { hook('onPartitionFin', R, VP); setTimeout(() => { if (!(TEST.stop && TEST.stop())) vpNewPartie(); }, 0); return; }
     const moi = R.w === 0, t = R.w < 0 ? 'La solution' : moi ? (R.seul ? 'Il ne reste que toi !' : 'Tu as trouvé !') : R.seul ? `Il ne reste que ${vpName(R.w)}` : `${vpName(R.w)} a trouvé`;
     modal(`<div class="endgame"><div class="trophy">${moi ? '🏆' : '🎼'}</div><h3>${t}</h3><p>La partition était cachée <b>${VP_DANS[R.sol.quoi]}</b>, <b>${VP_A[R.sol.ou]}</b>, par <b>${vpNom(R.sol.qui)}</b> !</p><div class="vpres">${[R.sol.qui, R.sol.quoi, R.sol.ou].map(vpArt).join('')}</div><div class="next">${R.tours} tour${R.tours > 1 ? 's' : ''}, ${R.hypos} hypothèse${R.hypos > 1 ? 's' : ''}.${R.elim.length ? ' Accusation fausse : ' + R.elim.map(vpName).join(', ') + '.' : ''}</div></div>`,
-        [{ label: 'Nouvelle enquête', value: 'new' }, { label: '📓 Mon carnet', value: 'carnet', sec: true }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        [{ label: 'Nouvelle enquête', value: 'new' }, { label: '📓 Mon carnet', value: 'carnet', sec: true }, { label: '📤 Copier mon enquête', sec: true, action: () => vpCopie(3) }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
         if (v === 'carnet') vpCarnet().then(vpShowResult);      // on le relit, puis on revient ici
         else if (v === 'new') vpNewPartie(); else { saveJSON('partition_game', null); location.reload(); }
     });
@@ -46878,10 +46878,10 @@ function vpStart(o) {
 }
 // l'enquête en cours, en un seul texte à coller dans une conversation ; brouillée, pour ne pas voir la solution par hasard
 function vpTexte() { const o = { version: VERSION }; for (const k of VP_SAVE) o[k] = VP[k]; return 'ENQUETE:' + btoa(unescape(encodeURIComponent(JSON.stringify(o)))) + ':FIN'; }
-async function vpCopie() {
+async function vpCopie(niveau = 2) {
     const t = vpTexte(); let ok = false;
     try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { ok = false; }
-    modal(`<h3>📤 Mon enquête</h3><p>${ok ? '<b>C\'est copié !</b> Colle ce texte dans la conversation avec Claude, et dis ce qui te semble faux.' : 'Touche le texte : il se sélectionne en entier. Copie-le, puis colle-le dans la conversation avec Claude.'}</p><textarea id="vp-txt" readonly style="width:100%;height:110px;box-sizing:border-box;font-size:11px">${t}</textarea><p><small>Le texte contient toute l'enquête, solution comprise, mais elle n'est pas lisible.</small></p>`, [{ label: 'Fermer', value: 1 }], 2);
+    modal(`<h3>📤 Mon enquête</h3><p>${ok ? '<b>C\'est copié !</b> Colle ce texte dans la conversation avec Claude, et dis ce qui te semble faux.' : 'Touche le texte : il se sélectionne en entier. Copie-le, puis colle-le dans la conversation avec Claude.'}</p><textarea id="vp-txt" readonly style="width:100%;height:110px;box-sizing:border-box;font-size:11px">${t}</textarea><p><small>Le texte contient toute l'enquête, solution comprise, mais elle n'est pas lisible.</small></p>`, [{ label: 'Fermer', value: 1 }], niveau);
     const x = $('vp-txt'); if (x) x.addEventListener('focus', () => x.select());
 }
 async function vpMenu() {
