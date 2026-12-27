@@ -804,6 +804,38 @@
         #courtpiece { display: grid; grid-template-columns: 1fr 48%; grid-template-rows: auto auto minmax(0, 1fr); --tw: 38px; --th: 55px; --cg: 80px; --cw: 48px; --ch: 69px; } #courtpiece[hidden] { display: none; }
         #courtpiece header, #cp-info { grid-column: 1 / 3; } #cp-bas { align-self: center; } #cp-tab { padding: 2px 4px; gap: 3px; } #cp-msg, #cp-msg.petit { height: 64px; font-size: 12px; line-height: 1.17; } #cp-msg.petit { font-size: 11.2px; } #cp-acts { gap: 5px; padding: 2px 3px; }
     }
+    /* ===================== LE 29 ===================== */
+    #vingtneuf { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 58px; --ch: 84px; --tw: 50px; --th: 72px; --cg: 92px; }
+    #vingtneuf[hidden] { display: none; }
+    #vn-stats .chip { font-size: 12.5px; white-space: nowrap; }
+    #vn-info { display: flex; align-items: center; justify-content: center; gap: 5px; height: 42px; flex-shrink: 0; background: rgba(0,0,0,0.2); padding: 0 8px; cursor: pointer; }
+    .vnt1 { flex: 1 1 0; max-width: 220px; min-width: 0; text-align: center; background: rgba(255,255,255,0.1); border-radius: 7px; padding: 1px 2px 2px; white-space: nowrap; } .vnt1 small { display: block; font-size: 11px; line-height: 14px; overflow: hidden; text-overflow: ellipsis; } .vnt1 b { display: block; font-size: 15px; line-height: 18px; } .vnt1.un { background: #ffd54f; color: #222; }
+    .vnat { flex: 0 0 74px; text-align: center; font-size: 11px; line-height: 14px; } .vnat span { display: inline-flex; align-items: center; justify-content: center; background: #fff; border-radius: 6px; width: 34px; height: 21px; font-size: 18px; } .vnat span.vide { background: rgba(255,255,255,0.18); }
+    #vn-tab { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--cg) minmax(0, 1fr) var(--cg); align-content: center; justify-items: center; align-items: center; gap: 6px; padding: 6px; }
+    .vncase { box-sizing: border-box; width: 100%; height: 76px; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 3px 4px; text-align: center; font-size: 12px; line-height: 17px; overflow: hidden; white-space: nowrap; }
+    .vncase b.n { display: block; font-size: 13.5px; line-height: 19px; overflow: hidden; text-overflow: ellipsis; } .vncase.turn { background: #ffd54f; color: #222; } .vncase.ami { box-shadow: inset 0 0 0 2px #8fd3ff; } .vncase .l { display: block; height: 17px; } #vingtneuf .potag.d { background: #fff; line-height: 13px; }
+    #vn-tab .p2 { grid-area: 1 / 1 / 2 / 4; width: 230px; height: 46px; } #vn-tab .p2 .l { display: inline-block; margin: 0 5px; } #vn-tab .p1 { grid-area: 2 / 1; } #vn-tab .p3 { grid-area: 2 / 3; }
+    #vn-pli { grid-area: 2 / 2; display: grid; justify-content: center; grid-template-areas: ". s2 ." "s1 . s3" ". s0 ."; gap: 0 2px; } .vn0 { grid-area: s0; } .vn1 { grid-area: s1; margin: calc(var(--th) * -0.32) 0; } .vn2 { grid-area: s2; } .vn3 { grid-area: s3; margin: calc(var(--th) * -0.32) 0; }
+    .vnslot { width: var(--tw); height: var(--th); } .vnslot .card { width: var(--tw); height: var(--th); --w: var(--tw); } .vnslot .vnvide { width: 100%; height: 100%; border: 2px dashed rgba(255,255,255,0.18); border-radius: 7px; box-sizing: border-box; }
+    .vnslot.fini .card { opacity: 0.72; } .vnslot.fini.win .card { opacity: 1; box-shadow: 0 0 0 4px #ffd54f, 0 4px 12px rgba(0,0,0,0.5); } .vnslot.maitre .card { box-shadow: 0 0 0 3px rgba(255,213,79,0.9); }
+    #vingtneuf .card.vna { background: #fff3c4; }
+    #vn-bas { flex-shrink: 0; display: flex; flex-direction: column; }
+    #vn-msg { text-align: center; font-size: 14px; line-height: 1.3; padding: 2px 12px; height: 5.3em; display: flex; flex-direction: column; justify-content: center; overflow: hidden; } #vn-msg.err { color: #ffe082; } #vn-msg.petit { font-size: 12.5px; height: calc(14px * 5.3); line-height: 1.2; }
+    #vn-acts { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 2px 8px; height: 44px; } #vn-acts .act { padding: 8px 12px; font-size: 14px; white-space: nowrap; } #vn-acts .act.go { background: #ffd54f; color: #222; } #vn-acts .act.at { background: #fff; color: #222; font-size: 23px; line-height: 1; padding: 6px 0; width: 50px; } #vn-acts .act.at.r { color: #d32f2f; } #vn-acts .act.at.sel { background: #ffd54f; box-shadow: 0 0 0 3px #fff; }
+    #vn-acts .act.pm { width: 40px; padding: 7px 0; font-size: 18px; font-weight: 800; background: #fff; color: #222; } #vn-acts .act:disabled { opacity: 0.45; } #vn-acts .pr { min-width: 34px; text-align: center; font-size: 22px; font-weight: 800; color: #ffd54f; }
+    .vncase .l .dit { background: #fff; color: #222; border-radius: 8px; padding: 0 8px; font-weight: 700; } .vncase .l .dit.passe { background: rgba(255,255,255,0.25); color: inherit; }
+    #vn-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; white-space: nowrap; }
+    #vn-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); height: var(--ch); box-sizing: content-box; } #vn-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; } #vn-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); } #vn-hand .card.no { filter: brightness(0.64) saturate(1.4); }
+    #vn-hand .vndos { width: var(--cw); height: var(--ch); border-radius: 7px; background: repeating-linear-gradient(45deg, #2d6cdf 0 6px, #4f86ea 6px 12px); border: 3px solid #fff; box-sizing: border-box; flex-shrink: 0; }
+    .vnpl { padding: 5px 0; border-bottom: 1px solid #e3e3e3; font-size: 14px; } .vnpl small { color: #666; } .vnpl .r { color: #c62828; } table.sheet.vnfin td:first-child { text-align: left; } table.sheet.vnfin tr.moi td { background: #fff3c4; }
+    @media (min-width: 390px) and (min-height: 760px) { #vingtneuf { --tw: 60px; --th: 87px; --cg: 100px; --cw: 62px; --ch: 90px; } }
+    @media (max-width: 345px), (max-height: 600px) { #vingtneuf { --tw: 42px; --th: 61px; --cg: 82px; --cw: 48px; --ch: 69px; } #vn-info { height: 38px; } .vnat { flex-basis: 60px; font-size: 10.5px; } .vncase { font-size: 11.5px; } #vn-msg { font-size: 13px; height: 5.4em; } #vn-msg.petit { font-size: 11.8px; height: calc(13px * 5.4); } #vn-hand { padding: 17px 6px 6px; } #vn-tab { gap: 4px; padding: 4px; } #vn-acts .act { padding: 7px 9px; font-size: 13px; } #vn-acts .act.at { width: 44px; } }
+    @media (min-width: 700px) and (min-height: 700px) { #vingtneuf { --tw: 78px; --th: 112px; --cg: 180px; --cw: 80px; --ch: 115px; } #vn-tab { grid-template-columns: var(--cg) 330px var(--cg); justify-content: center; } }
+    /* téléphone couché : la table à gauche, ta main à droite */
+    @media (min-width: 560px) and (max-height: 500px) {
+        #vingtneuf { display: grid; grid-template-columns: 1fr 48%; grid-template-rows: auto auto minmax(0, 1fr); --tw: 38px; --th: 55px; --cg: 80px; --cw: 48px; --ch: 69px; } #vingtneuf[hidden] { display: none; }
+        #vingtneuf header, #vn-info { grid-column: 1 / 3; } #vn-bas { align-self: center; } #vn-tab { padding: 2px 4px; gap: 3px; } #vn-msg, #vn-msg.petit { height: 64px; font-size: 12px; line-height: 1.17; } #vn-msg.petit { font-size: 11.2px; } #vn-acts { gap: 5px; padding: 2px 3px; }
+    }
     /* ===================== SPADES ===================== */
     #spades { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #spades[hidden] { display: none; }
@@ -3496,6 +3528,7 @@
     .vphist { font-size: 13.500px; border-bottom: 1px solid #e2dcc9; padding: 5px 0; line-height: 1.350; } .vphist .n { color: #888; font-size: 11.500px; } .vpres { display: flex; justify-content: center; gap: 8px; margin: 8px 0; } .vpres svg { width: 82px; display: block; }
     #overlay2 .tirc.img .vptir { width: 60px; height: 34px; display: flex; gap: 3px; align-items: center; justify-content: center; } #overlay2 .tirc.img .vptir svg { width: 27px; height: 27px; }
     .vphist .vpck { float: left; width: 26px; height: 26px; margin: 0 8px 2px 0; padding: 0; border: 2px solid #8a836f; border-radius: 6px; background: #fff; color: #0b5d2b; font-size: 16px; line-height: 20px; font-weight: 800; }
+    .vpsep { border-top: 4px solid #0b5d2b; margin: 9px 0 3px; } .vpsep span { display: inline-block; background: #0b5d2b; color: #fff; font-size: 12px; font-weight: 700; border-radius: 0 0 7px 7px; padding: 1px 10px 2px; }
     .vphist { padding: 6px; border-radius: 6px; } .vphist.vu { background: #dddad0; color: #6d6858; } .vphist.vu .vpck { background: #eeebe0; } .vphist.vu .vpl3 span, .vphist.vu .vprien { opacity: 0.7; }
     .vpaide { text-align: center; padding: 6px 0; } .vpaide button { border: 2px solid #0b5d2b; border-radius: 10px; background: #fff; color: #0b5d2b; font-weight: 700; font-size: 14px; padding: 7px 14px; } .vpaide button.on { background: #0b5d2b; color: #fff; }
     @media (max-width: 345px) { #vp-acts { gap: 4px; padding-left: 4px; padding-right: 4px; } #vp-acts button { padding: 4px 6px; font-size: 13px; min-width: 0; } #vp-acts button small { font-size: 10px; } }
@@ -4064,6 +4097,23 @@
         <div id="cp-acts"></div>
         <span id="cp-me" class="pname t0"></span>
         <div id="cp-hand"></div>
+    </div>
+</div>
+<div id="vingtneuf" hidden>
+    <header>
+        <button class="top-btn" id="vn-menu" title="Menu : les donnes, statistiques, écran de départ">☰</button>
+        <span class="title">Le 29</span>
+        <div id="vn-stats" style="flex:1;display:flex;gap:6px;min-width:0;overflow:hidden"></div>
+        <button class="top-btn" id="vn-hint" title="Indice">💡</button>
+        <button class="top-btn" id="vn-rules" title="Règles">?</button>
+    </header>
+    <div id="vn-info"></div>
+    <div id="vn-tab"></div>
+    <div id="vn-bas">
+        <div id="vn-msg"></div>
+        <div id="vn-acts"></div>
+        <span id="vn-me" class="pname t0"></span>
+        <div id="vn-hand"></div>
     </div>
 </div>
 <div id="spades" hidden>
@@ -5117,7 +5167,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.69';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.71';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -11890,6 +11940,476 @@ declareJeu({
     lancer: o => cpStart({ jeu: o.cpJeu, compte: o.cpCompte, but: o.cpBut, passe: o.cpPasse, redonne: o.cpRedonne, debut: o.cpDebut, deuxas: o.cpAs }),
     regles: o => avecTemp(CP, { O: cpReg({ jeu: o.cpJeu, compte: o.cpCompte, but: o.cpBut, passe: o.cpPasse, redonne: o.cpRedonne, debut: o.cpDebut, deuxas: o.cpAs }) }, cpRulesHTML),
     test: T => cpStart(T),
+});
+// =====================================================================
+// LE 29 (Inde du Nord, Bangladesh, Népal) : 32 cartes, à 4 en équipes. On annonce les points à faire avec ses 4 premières cartes ; l'atout du preneur reste caché
+// jusqu'à ce qu'un joueur ne puisse pas fournir. Le Valet est la plus forte carte.
+// Places : 0 toi, 1 Ouest, 2 Nord, 3 Est, dans le sens des aiguilles d'une montre ; équipes : 0 nous (0 et 2), 1 eux (1 et 3).
+// Cartes : un nombre de 0 à 31 : couleur × 8 + force ; couleurs 0 ♠, 1 ♥, 2 ♦, 3 ♣ ; force 0 à 7 : 7, 8, Dame, Roi, 10, As, 9, Valet.
+// =====================================================================
+const VN = { active: false, S: null, O: { min: 15, dernier: false, contre: false, gros: false, but: 6 }, J: [0, 0], dealer: 0, donne: 0, history: [], over: false, sel: null, occupe: false, gen: 0, errs: [], log: [] };
+const vnS = c => c >> 3, vnF = c => c & 7, vnP = c => [0, 0, 0, 0, 1, 1, 2, 3][c & 7], vnCoul = c => 'SHDC'[vnS(c)], vnNext = p => (p + 1) % 4;
+const vnL = c => ['7', '8', 'D', 'R', '10', 'A', '9', 'V'][vnF(c)];
+const vnName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, PLACES[p]));
+const vnArt = c => `${['le 7', 'le 8', 'la Dame', 'le Roi', 'le 10', 'l\'As', 'le 9', 'le Valet'][vnF(c)]} de ${SUIT_NAME[vnCoul(c)]}`;
+const vnMax = () => (VN.O.dernier ? 29 : 28);
+
+function vnNouvelle(rnd = Math.random) {
+    const d = Array.from({ length: 32 }, (_, i) => i), H = [[], [], [], []], un = vnNext(VN.dealer);
+    for (let i = 31; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    d.forEach((c, i) => H[(un + i) % 4].push(c));                                         // une par une ; on n'en regarde que 4 pour les enchères
+    return { dealer: VN.dealer, dist: H, hands: H.map(h => h.slice(0, 4)), ph: 'enchere', turn: un, ench: [], prix: 0, pren: -1, force: false, at: -1, montre: false, demande: -1, contre: 0, cqui: [], trick: [], last: null, log: [], pts: [0, 0], nj: [0, 0, 0, 0], paire: -1, over: false };
+}
+// --- Les enchères : v un nombre, ou null pour passer ---
+const vnMini = S => (S.prix ? S.prix + 1 : VN.O.min);
+function vnEnchere(S, p, v) {
+    if (S.ph !== 'enchere' || S.turn !== p || (v !== null && (v < vnMini(S) || v > vnMax()))) return false;
+    S.ench.push({ p, v });
+    if (v !== null) { S.prix = v; S.pren = p; }
+    const n = S.ench.length, trois = n > 2 && S.ench.slice(-3).every(x => x.v === null);
+    if (v === vnMax() || (trois && (S.prix || n === 3))) {
+        if (!S.prix) { S.prix = VN.O.min; S.pren = S.dealer; S.force = true; }             // les trois premiers ont passé : le donneur est obligé de prendre
+        S.ph = 'atout'; S.turn = S.pren;
+    } else S.turn = vnNext(p);
+    return true;
+}
+function vnAtout(S, s) {
+    if (S.ph !== 'atout' || !(s >= 0 && s < 4)) return false;
+    S.at = s;
+    if (VN.O.contre) { S.ph = 'contre'; S.turn = vnNext(S.pren); } else vnCommence(S);
+    return true;
+}
+function vnContre(S, p, oui) {                                                            // réglage : contrer (les deux adversaires du preneur), puis surcontrer (le preneur et son partenaire)
+    if ((S.ph !== 'contre' && S.ph !== 'surcontre') || S.turn !== p) return false;
+    const c = S.ph === 'contre';
+    if (oui) { S.contre = c ? 1 : 2; S.cqui.push(p); }
+    if (oui && c) { S.ph = 'surcontre'; S.turn = S.pren; }
+    else if (oui) vnCommence(S);
+    else { const q = (p + 2) % 4; if (p === (c ? vnNext(S.pren) : S.pren)) S.turn = q; else vnCommence(S); }
+    return true;
+}
+function vnCommence(S) { S.hands = S.dist.map(h => h.slice()); S.ph = 'joue'; S.turn = vnNext(S.dealer); }
+
+// --- Le jeu ---
+const vnFournit = (S, p) => S.hands[p].filter(c => vnS(c) === vnS(S.trick[0].c));
+const vnDoit = (S, p) => S.ph === 'joue' && !S.montre && S.trick.length > 0 && !vnFournit(S, p).length;      // il ne peut pas fournir et l'atout est caché : il doit le faire montrer
+function vnDemande(S, p) { if (S.over || S.turn !== p || !vnDoit(S, p)) return false; S.montre = true; S.demande = p; return true; }
+function vnLegales(S, p) { if (!S.trick.length) return S.hands[p]; const F = vnFournit(S, p); return F.length ? F : S.hands[p]; }
+const vnMaitre = (T, at) => T.reduce((w, x) => (!w || (vnS(x.c) === vnS(w.c) ? x.c > w.c : vnS(x.c) === at) ? x : w), null);      // at : −1 tant que l'atout est caché
+const vnVu = S => (S.montre ? S.at : -1);
+function vnPose(S, p, c) {
+    const H = S.hands[p]; H.splice(H.indexOf(c), 1); S.trick.push({ p, c });
+    if (S.trick.length < 4) { S.turn = vnNext(p); return null; }
+    const w = vnMaitre(S.trick, vnVu(S)).p, der = !H.length, v = S.trick.reduce((t, x) => t + vnP(x.c), 0) + (der && VN.O.dernier ? 1 : 0);
+    S.pts[w % 2] += v; S.nj[w]++; S.turn = w; S.trick = [];
+    let paire = -1;
+    if (S.montre && S.paire < 0) for (const q of [w, (w + 2) % 4]) if (S.hands[q].includes(S.at * 8 + 2) && S.hands[q].includes(S.at * 8 + 3)) { S.paire = paire = q; break; }      // Roi et Dame d'atout en main, son équipe vient de prendre un pli
+    return { w, v, paire };
+}
+function vnBesoin(S) {                                                                    // les points que l'équipe du preneur doit faire
+    if (S.paire < 0) return S.prix;
+    return S.paire % 2 === S.pren % 2 ? Math.max(VN.O.min, S.prix - 4) : Math.min(vnMax(), S.prix + 4);
+}
+function vnJoue(S, p, c) {
+    if (S.over || S.ph !== 'joue' || S.turn !== p || vnDoit(S, p) || !S.hands[p].includes(c) || !vnLegales(S, p).includes(c)) return null;
+    const T = S.trick, av = vnBesoin(S), f = vnPose(S, p, c), r = { p, c };
+    if (!f) return r;
+    Object.assign(r, f); S.last = { trick: T, w: f.w, v: f.v }; S.log.push(S.last);
+    if (f.paire >= 0) { r.avant = av; r.apres = vnBesoin(S); }
+    if (!S.hands[p].length) { S.over = true; r.fin = true; }
+    return r;
+}
+const vnMise = S => Math.min(4, (VN.O.gros && S.prix > 20 ? 2 : 1) * [1, 2, 4][S.contre]);
+function vnCompte(S) {
+    const e = S.pren % 2, R = { e, nul: !S.montre, besoin: vnBesoin(S), pts: S.pts.slice(), ok: false, v: 0 };
+    if (!R.nul) { R.ok = S.pts[e] >= R.besoin; R.v = (R.ok ? 1 : -1) * vnMise(S); VN.J[e] += R.v; VN.dealer = vnNext(S.dealer); }      // atout jamais montré : donne annulée, le même redonne
+    R.total = VN.J.slice(); VN.over = Math.abs(VN.J[e]) >= VN.O.but; R.gagne = VN.over ? (VN.J[e] > 0 ? e : 1 - e) : -1;
+    return R;
+}
+
+// --- L'ordinateur ---
+// Il ne connaît que sa main, les cartes jouées, et l'atout seulement s'il est montré (ou si c'est le sien). Il imagine les mains cachées, devine l'atout, et joue chaque donne jusqu'au bout.
+const vnForce = H => { const F = [0, 1, 2, 3].map(s => { const L = H.filter(c => vnS(c) === s); return L.length * 2 + L.reduce((t, c) => t + [0, 0, 0.4, 0.5, 0.6, 0.8, 2, 3][vnF(c)], 0); }); return F.indexOf(Math.max(...F)); };
+function vnSuivis(S) {                                                                    // ce que tout le monde a vu : cartes tombées, couleurs qui manquent
+    const vues = new Uint8Array(32), V = [0, 1, 2, 3].map(() => [false, false, false, false]);
+    for (const T of S.log.map(x => x.trick).concat([S.trick])) for (const x of T) { vues[x.c] = 1; if (vnS(x.c) !== vnS(T[0].c)) V[x.p][vnS(T[0].c)] = true; }
+    if (S.demande >= 0 && S.trick.length && S.turn === S.demande && S.montre) V[S.demande][vnS(S.trick[0].c)] = true;
+    return { vues, V };
+}
+function vnMonde(S, p, K, rnd) {
+    const H = S.hands.map((h, q) => (q === p ? h.slice() : [])), R = []; let essais = 0;
+    for (let c = 0; c < 32; c++) if (!K.vues[c] && !H[p].includes(c)) R.push(c);
+    for (let i = R.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [R[i], R[j]] = [R[j], R[i]]; }
+    const nv = s => K.V.filter((v, q) => q !== p && v[s]).length; R.sort((a, b) => nv(vnS(b)) - nv(vnS(a)));
+    const place = i => {
+        if (i === R.length) return true;
+        if (++essais > 2000) return false;
+        const Q = []; for (let q = 0; q < 4; q++) if (q !== p && !K.V[q][vnS(R[i])]) for (let k = S.hands[q].length - H[q].length; k > 0; k--) Q.push(q);
+        const vu = new Set();
+        while (Q.length) { const q = Q.splice(Math.floor(rnd() * Q.length), 1)[0]; if (vu.has(q)) continue; vu.add(q); H[q].push(R[i]); if (place(i + 1)) return true; H[q].pop(); }
+        return false;
+    };
+    return place(0) ? H : null;
+}
+function vnDevine(S, H, rnd) {                                                            // l'atout probable du preneur : la couleur forte de 4 cartes au hasard parmi celles qu'il a eues
+    const L = H[S.pren].concat(S.log.flatMap(t => t.trick).concat(S.trick).filter(x => x.p === S.pren).map(x => x.c)), A = [];
+    while (A.length < 4 && L.length) A.push(L.splice(Math.floor(rnd() * L.length), 1)[0]);
+    return vnForce(A);
+}
+function vnSimple(W, p, vues) {                                                           // un joueur raisonnable, sans calcul
+    const L = vnLegales(W, p); if (L.length === 1) return L[0];
+    const H = W.hands[p], T = W.trick, vu = vnVu(W), at = W.montre || p === W.pren ? W.at : -1, hors = c => { let n = 0; for (let x = c + 1; x < vnS(c) * 8 + 8; x++) if (!vues[x] && !H.includes(x)) n++; return n; };
+    const min = A => A.reduce((a, c) => (vnP(c) * 10 + vnF(c) + (vnS(c) === at ? 8 : 0) < vnP(a) * 10 + vnF(a) + (vnS(a) === at ? 8 : 0) ? c : a)), max = A => A.reduce((a, c) => (vnP(c) * 10 - vnF(c) - (vnS(c) === at ? 25 : 0) > vnP(a) * 10 - vnF(a) - (vnS(a) === at ? 25 : 0) ? c : a));
+    if (!T.length) {
+        let b = L[0], bs = -99;
+        for (const c of L) { const h = hors(c), n = H.filter(x => vnS(x) === vnS(c)).length; let z = !h ? 10 - n + (vnS(c) === at ? (W.montre ? 3 : -4) : 0) : -vnP(c) * 4 - n * 0.4 - (vnS(c) === at ? 2 : 0) - vnF(c) * 0.05; if (z > bs) { bs = z; b = c; } }
+        return b;
+    }
+    const m = vnMaitre(T, vu), ami = m.p % 2 === p % 2, der = T.length === 3, bat = c => (vnS(c) === vnS(m.c) ? c > m.c : vnS(c) === vu), G = L.filter(bat), sur = der || !hors(m.c), pl = T.reduce((t, x) => t + vnP(x.c), 0);
+    if (ami && sur) return max(L);
+    if (vnS(L[0]) === vnS(T[0].c)) {
+        if (!G.length) return min(L);
+        if (der) return max(G);
+        const h = G.reduce((a, c) => (c > a ? c : a)); return !hors(h) ? h : min(L);
+    }
+    if (G.length && !(ami && pl < 2)) { const g = min(G); return pl || der || !ami ? g : min(L); }
+    const D = L.filter(c => vnS(c) !== at); return min(D.length ? D : L);
+}
+const vnCopie = (S, H, at) => ({ hands: H.map(h => h.slice()), at, montre: S.montre, pren: S.pren, prix: S.prix, turn: S.turn, trick: S.trick.slice(), pts: S.pts.slice(), nj: [0, 0, 0, 0], paire: S.paire, ph: 'joue' });
+function vnFinit(W, vues) { while (W.hands[W.turn].length) { const p = W.turn; if (vnDoit(W, p)) W.montre = true; const c = vnSimple(W, p, vues); vues[c] = 1; vnPose(W, p, c); } }
+function vnUtil(W, e) { if (!W.montre) return 0; const f = W.pren % 2, d = W.pts[f] - vnBesoin(W); return ((d >= 0 ? 1 : -1) + Math.max(-6, Math.min(6, d)) * 0.015) * (f === e ? 1 : -1); }
+const vnRnd = (S, p) => solRng(S.hands[p].reduce((t, c) => (t * 37 + c + 1) % 2147483629, S.log.length * 4 + S.trick.length + 11));
+const vnBetes = p => TEST && TEST.vnSimple && TEST.vnSimple.includes(p);
+function vnAi(p) {
+    const S = VN.S, L = vnLegales(S, p), K = vnSuivis(S);
+    if (L.length === 1) return L[0];
+    if (vnBetes(p)) return vnSimple(S, p, K.vues);
+    const sait = S.montre || p === S.pren, som = L.map(() => 0), N = (TEST && TEST.vnEssais) || 80, rnd = vnRnd(S, p);
+    for (let k = 0; k < N; k++) {
+        const H = vnMonde(S, p, K, rnd); if (!H) continue;
+        const at = sait ? S.at : vnDevine(S, H, rnd);
+        L.forEach((c, i) => { const W = vnCopie(S, H, at), v = K.vues.slice(); v[c] = 1; vnPose(W, p, c); vnFinit(W, v); som[i] += vnUtil(W, p % 2); });
+    }
+    let b = 0; som.forEach((v, i) => { if (v > som[b] + 1e-9 || (Math.abs(v - som[b]) < 1e-9 && vnP(L[i]) < vnP(L[b]))) b = i; });
+    return L[b];
+}
+// Les enchères : avec ses 4 cartes et chaque atout possible, combien de points fait son équipe dans des donnes imaginées ?
+let vnCache = { cle: '', R: null };
+function vnEstime(p) {
+    const S = VN.S, H = S.dist[p].slice(0, 4), cle = H.join() + '/' + S.dealer + '/' + p + VN.O.dernier; if (vnCache.cle === cle) return vnCache.R;
+    const rnd = solRng(H.reduce((t, c) => t * 37 + c + 1, 3)), R = []; for (let c = 0; c < 32; c++) if (!H.includes(c)) R.push(c);
+    const P = [[], [], [], []], N = (TEST && TEST.vnEssais ? TEST.vnEssais * 2 : 150);
+    for (let k = 0; k < N; k++) {
+        for (let i = R.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [R[i], R[j]] = [R[j], R[i]]; }
+        const D = [0, 1, 2, 3].map(q => { const i = (q - p + 4) % 4; return i ? R.slice(4 + (i - 1) * 8, 4 + i * 8) : H.concat(R.slice(0, 4)); });
+        for (let s = 0; s < 4; s++) { if (!H.some(c => vnS(c) === s)) { P[s].push(0); continue; } const W = { hands: D.map(h => h.slice()), at: s, montre: false, pren: p, prix: 20, turn: vnNext(S.dealer), trick: [], pts: [0, 0], nj: [0, 0, 0, 0], paire: -1, ph: 'joue' }; vnFinit(W, new Uint8Array(32)); P[s].push(W.montre ? W.pts[p % 2] + (W.paire < 0 ? 0 : W.paire % 2 === p % 2 ? 4 : -4) : 0); }
+    }
+    const chance = (s, v) => P[s].filter(x => x >= v).length / N, res = { chance, s: 0, v: 0 };
+    for (let s = 0; s < 4; s++) for (let v = VN.O.min; v <= vnMax(); v++) if (chance(s, v) >= VN_SEUIL) { if (v > res.v || (v === res.v && chance(s, v) > chance(res.s, v))) { res.v = v; res.s = s; } }
+    if (!res.v) res.s = [0, 1, 2, 3].reduce((a, s) => (chance(s, VN.O.min) > chance(a, VN.O.min) ? s : a), 0);
+    vnCache = { cle, R: res }; return res;                                                // v : la plus haute annonce raisonnable (0 : aucune), avec l'atout s
+}
+let VN_SEUIL = 0.5;
+function vnAiEnchere(p) { const S = VN.S, m = vnMini(S), E = vnEstime(p), ami = S.pren >= 0 && S.pren % 2 === p % 2; return m <= vnMax() && E.v >= m + (ami ? 2 : 0) ? m : null; }      // il ne monte sur son partenaire que s'il a bien mieux
+function vnAiAtout(p) { const S = VN.S, E = vnEstime(p); return [0, 1, 2, 3].reduce((a, s) => (E.chance(s, S.prix) > E.chance(a, S.prix) + 1e-9 ? s : a), E.s); }
+function vnAiContre(p) {
+    const S = VN.S, H = S.dist[p].slice(0, 4), f = H.reduce((t, c) => t + vnP(c), 0);
+    if (S.ph === 'contre') return f >= 6 && S.prix > 16 || f >= 8;
+    return p === S.pren ? vnEstime(p).chance(S.at, S.prix) > 0.75 : f >= 6;
+}
+// --- Affichage ---
+const vnRouge = s => s === 1 || s === 2, VN_EQ = ['Nous', 'Eux'], vnPl = (n, t) => `${n} ${t}${n > 1 ? 's' : ''}`, vnSg = v => (v > 0 ? '+' + v : v < 0 ? '−' + -v : '0');
+const vnSy = s => `<span style="color:${vnRouge(s) ? '#d32f2f' : '#222'}">${SYM['SHDC'[s]]}</span>`, vnCourt = c => `<span class="${vnRouge(vnS(c)) ? 'r' : ''}">${vnL(c)}${SYM[vnCoul(c)]}</span>`, vnSuit = s => SUIT_NAME['SHDC'[s]];
+const vnHumain = p => p === 0 && !(TEST && TEST.vnBots);
+const vnPeut = () => VN.active && VN.S && !VN.S.over && !VN.occupe && vnHumain(0) && VN.S.turn === 0;
+const vnConnu = () => { const S = VN.S; return S.at >= 0 && (S.montre || S.over || (S.pren === 0 && vnHumain(0))); };      // ce que tu as le droit de savoir de l'atout
+const vnTrie = H => { const o = [0, 1, 3, 2]; return H.slice().sort((a, b) => o.indexOf(vnS(a)) - o.indexOf(vnS(b)) || b - a); };
+function vnCardEl(c, cls = '') {
+    const d = document.createElement('div'), s = vnCoul(c);
+    d.className = `card ${RED[s] ? 'red' : ''} ${VN.S && vnConnu() && VN.S.at === vnS(c) ? 'vna' : ''} ${cls}`; d.dataset.id = c; d.title = vnArt(c);
+    d.innerHTML = `<div class="rk">${vnL(c)}<span>${SUI(s)}</span></div><div class="mid">${SUI(s)}</div>`;
+    return d;
+}
+function vnSlot(p) {
+    const S = VN.S, viv = S.trick.length, T = viv ? S.trick : S.last ? S.last.trick : [], x = T.find(y => y.p === p), d = document.createElement('div');
+    d.className = `vnslot vn${p}` + (viv ? (vnMaitre(S.trick, vnVu(S)).p === p ? ' maitre' : '') : S.last ? ' fini' + (S.last.w === p ? ' win' : '') : '');
+    d.appendChild(x ? vnCardEl(x.c) : Object.assign(document.createElement('div'), { className: 'vnvide' }));
+    return d;
+}
+function vnBut(e) {                                                                       // ce que l'équipe e doit faire
+    const S = VN.S; if (S.pren < 0 || S.ph === 'enchere') return VN_EQ[e];
+    const b = vnBesoin(S); return `${VN_EQ[e]} · but ${S.pren % 2 === e ? b : vnMax() + 1 - b}`;
+}
+function vnRender() {
+    const S = VN.S;
+    if (!VN.active || !S) return;
+    const can = vnPeut(), joue = S.ph === 'joue', ench = S.ph === 'enchere';
+    $('vn-stats').innerHTML = joue ? `<span class="chip">points <b>${S.pts[0]}</b> – <b>${S.pts[1]}</b></span>${S.contre ? `<span class="chip" style="background:#ffd54f;color:#222">× ${vnMise(S)}</span>` : ''}` : `<span class="chip">donne ${VN.donne}</span>`;
+    const tete = VN.J[0] - VN.J[1], bo = e => `<div class="vnt1${(e ? -tete : tete) > 0 ? ' un' : ''}"><small>${vnBut(e)}</small><b>${vnSg(VN.J[e])}</b></div>`, at = vnConnu();      // les totaux de la partie, toujours visibles
+    $('vn-info').innerHTML = bo(0) + `<div class="vnat"><span class="${at ? '' : 'vide'}">${at ? vnSy(S.at) : S.at >= 0 ? '🔒' : '?'}</span><div>${S.prix ? `${S.prix} · ${S.pren ? vnName(S.pren) : 'toi'}` : 'atout'}</div></div>` + bo(1) + infoBtn('vn-i');
+    const T = $('vn-tab'); T.innerHTML = '';
+    for (let p = 1; p < 4; p++) {
+        const d = document.createElement('div'), x = S.ench.filter(y => y.p === p).pop();
+        d.className = `vncase p${p}${!S.over && S.turn === p ? ' turn' : ''}${p === 2 ? ' ami' : ''}`;
+        const l2 = ench || S.ph === 'atout' ? (x ? `<span class="dit${x.v === null ? ' passe' : ''}">${x.v === null ? 'passe' : x.v}</span>` : '') : S.paire === p ? '👑 la paire' : S.cqui.includes(p) ? (S.cqui.indexOf(p) ? 'surcontre' : 'contre') : S.pren === p ? `a pris à ${S.prix}` : '';
+        d.innerHTML = `<b class="n">${vnName(p)}${S.dealer === p ? ' <span class="potag d">D</span>' : ''}</b><span class="l">${joue ? vnPl(S.nj[p], 'pli') : ''}</span><span class="l">${l2}</span>`;
+        T.appendChild(d);
+    }
+    const c = document.createElement('div'); c.id = 'vn-pli'; for (let p = 0; p < 4; p++) c.appendChild(vnSlot(p)); T.appendChild(c);
+    const A = $('vn-acts'), b = (t, d, cls = '', off = false) => A.insertAdjacentHTML('beforeend', `<button class="act ${cls}" data-vn="${d}"${off ? ' disabled' : ''}>${t}</button>`);
+    A.innerHTML = '';
+    if (can && ench) { const m = vnMini(S); VN.v = Math.max(m, Math.min(vnMax(), VN.v || m)); b('Passer', 'passe'); b('−', 'moins', 'pm', VN.v <= m); b(`Annoncer ${VN.v}`, 'annonce', 'go'); b('+', 'plus', 'pm', VN.v >= vnMax()); }
+    else if (can && S.ph === 'atout') { [0, 1, 3, 2].forEach(s => b(SYM['SHDC'[s]], 'at' + s, 'at' + (vnRouge(s) ? ' r' : '') + (VN.sel === 'at' + s ? ' sel' : ''))); b('🔒 Cacher', 'cache', 'go', typeof VN.sel !== 'string'); }
+    else if (can && S.ph !== 'joue') { b(S.ph === 'contre' ? 'Contrer (× 2)' : 'Surcontrer (× 4)', 'contre'); b('Non, on joue', 'non', 'go'); }
+    else if (can && vnDoit(S, 0)) b(S.pren === 0 ? '🔓 Montrer mon atout' : '🔓 Demander l\'atout', 'demande', 'go');
+    else if (can && VN.sel !== null) b(`Jouer ${vnArt(VN.sel)}`, 'joue', 'go');
+    $('vn-hint').disabled = !can;
+    const me = $('vn-me'), moi = S.ench.filter(y => y.p === 0).pop();
+    me.className = 'pname t0' + (can ? ' turn' : '');
+    me.innerHTML = `${vnName(0)}${S.dealer === 0 ? ' <span class="potag d">D</span>' : ''}${joue ? ` · ${vnPl(S.nj[0], 'pli')} · nous <b>${S.pts[0]}</b>, eux <b>${S.pts[1]}</b>` : moi ? ` · ${moi.v === null ? 'passe' : `<b>${moi.v}</b>`}` : ''}${S.paire === 0 ? ' · 👑' : ''} · total <b>${vnSg(VN.J[0])}</b>`;
+    const h = $('vn-hand'), L = can && joue ? (vnDoit(S, 0) ? [] : vnLegales(S, 0)) : null; h.innerHTML = '';
+    vnTrie(S.hands[0]).forEach(x => h.appendChild(vnCardEl(x, (VN.sel === x ? 'sel ' : '') + (L && !L.includes(x) ? 'no' : ''))));
+    const w = h.firstChild ? h.firstChild.offsetWidth : 50, W = h.clientWidth - 12, k = h.children.length, pas = k > 1 ? Math.min(w + 4, (W - w) / (k - 1)) : w;
+    [...h.children].forEach((e, i) => { e.style.marginLeft = i ? pas - w + 'px' : 0; });
+}
+function vnMsg(t, err = false) { const m = $('vn-msg'); m.innerHTML = `<div>${t}</div>`; m.className = err ? 'err' : ''; if (m.firstChild.offsetHeight > m.clientHeight) m.classList.add('petit'); }
+const vnQ = p => (p === 0 ? 'Tu' : vnName(p));
+const vnLong = () => $('vn-msg').firstChild.offsetHeight > $('vn-msg').clientHeight;
+function vnJournal(m, fin = '') {                                                         // les dernières nouvelles, puis ce qu'on attend de toi
+    if (m) VN.log.push(m); if (VN.log.length > 3) VN.log.shift();
+    const T = () => vnMsg(VN.log.join('<br>') + (fin ? `${VN.log.length ? '<br>' : ''}<b>${fin}</b>` : '')); T(); while (VN.log.length > 1 && vnLong()) { VN.log.shift(); T(); }
+}
+function vnDire(r) {
+    const S = VN.S;
+    if (r.w === undefined) return `${vnQ(r.p)} joue${r.p ? '' : 's'} ${vnArt(r.c)}.`;
+    const tu = !r.w, m = S.last.trick.find(x => x.p === r.w).c;
+    let t = `<b>${vnQ(r.w)} prend${tu ? 's' : ''} le pli</b> avec ${vnArt(m)}${r.v ? ` : ${vnPl(r.v, 'point')}${r.fin && VN.O.dernier ? ', dont 1 pour le dernier pli' : ''}` : ', sans aucun point'}.`;
+    if (r.paire >= 0) { const e = S.pren % 2; t += ` 👑 <b>${vnQ(r.paire)} ${r.paire ? 'montre' : 'montres'} la paire</b>, Roi et Dame d'atout : ${r.avant === r.apres ? `${e ? 'il leur' : 'il vous'} faut toujours ${r.apres}` : `${e ? 'il leur' : 'il vous'} faut ${r.apres} au lieu de ${r.avant}`}.`; }
+    return t;
+}
+function vnATon() {
+    const S = VN.S, ami = S.pren % 2 === 0;
+    if (S.ph === 'enchere') return S.prix ? `${S.prix} pour ${S.pren ? vnName(S.pren) : 'toi'}. Tu montes, ou tu passes ?` : `Avec ces 4 cartes, combien de points ferez-vous, sur ${vnMax()} ?`;
+    if (S.ph === 'atout') return `${S.force ? `Tout le monde a passé : le donneur doit prendre à ${S.prix}. ` : `Tu prends à ${S.prix}. `}Choisis ton atout, en secret.`;
+    if (S.ph === 'contre') return `${ami ? '' : vnName(S.pren) + ' a pris à ' + S.prix + '. '}Tu penses qu'ils n'y arriveront pas ? Contre : la donne compte double.`;
+    if (S.ph === 'surcontre') return 'On vous contre ! Si tu es sûr de toi, surcontre : la donne compte quatre fois.';
+    if (vnDoit(S, 0)) return S.pren ? `Tu n'as pas de ${vnSuit(vnS(S.trick[0].c))} : demande l'atout, il est obligé de le montrer.` : `Tu n'as pas de ${vnSuit(vnS(S.trick[0].c))} : tu dois montrer ton atout.`;
+    if (!S.trick.length) return 'À toi d\'entamer.';
+    return vnFournit(S, 0).length ? `À toi : on demande ${vnSuit(vnS(S.trick[0].c))}.` : `Tu n'as pas de ${vnSuit(vnS(S.trick[0].c))} : joue ce que tu veux. L'atout est ${vnSuit(S.at)}.`;
+}
+const vnVit = () => ({ 'très lente': 1900, lente: 1150, normale: 750, rapide: 280 })[OPT.speed] || 750;
+function vnSuite(m, pause) {
+    const S = VN.S;
+    VN.sel = null; VN.v = 0; vnSave();
+    if (S.over) { VN.occupe = true; vnRender(); vnJournal(m); const g = VN.gen; setTimeout(() => { if (!HALTED && g === VN.gen) { VN.occupe = false; vnTermine(); } }, ms(1600)); return; }
+    if (vnHumain(S.turn)) { VN.occupe = false; vnRender(); if (S.ph === 'joue') VN.log = []; vnJournal(m, vnATon()); return; }
+    vnRender(); if (S.ph === 'joue') VN.log = []; vnJournal(m); vnOrdi(pause);
+}
+async function vnOrdi(pause) {
+    const S = VN.S, p = S.turn, g = VN.gen;
+    VN.occupe = true; vnRender();
+    await sleep(vnVit() * (pause ? 2 : S.ph === 'joue' ? 1 : 1.2));
+    if (HALTED || !VN.active || g !== VN.gen) return;
+    VN.occupe = false;
+    if (S.ph === 'enchere') vnFaitEnchere(vnAiEnchere(p));
+    else if (S.ph === 'atout') vnFaitAtout(vnAiAtout(p));
+    else if (S.ph !== 'joue') vnFaitContre(vnAiContre(p));
+    else if (vnDoit(S, p)) vnFaitDemande();
+    else { const r = vnJoue(S, p, vnAi(p)); if (!r) { VN.errs.push('coup refusé'); return; } hook('onVnCoup', r, VN); vnSuite(vnDire(r), r.w !== undefined); }
+}
+function vnFaitEnchere(v) {
+    const S = VN.S, p = S.turn;
+    if (!vnEnchere(S, p, v)) { VN.errs.push('enchère refusée ' + v); return; }
+    hook('onVnEnchere', p, v, S, VN);
+    vnSuite(`${vnQ(p)} ${v === null ? `passe${p ? '' : 's'}` : `annonce${p ? '' : 's'} <b>${v}</b>`}.${S.ph === 'atout' && S.pren ? ` ${S.force ? `Personne n'a pris : ${vnName(S.pren)}, le donneur, est obligé, à ${S.prix}` : `<b>${vnName(S.pren)} prend à ${S.prix}</b>`} et choisit son atout en secret.` : ''}`);
+}
+function vnFaitAtout(s) {
+    const S = VN.S, p = S.turn;
+    if (!vnAtout(S, s)) { VN.errs.push('atout refusé'); return; }
+    hook('onVnAtout', s, S, VN); VN.log = [];
+    vnSuite(`🔒 ${p ? `${vnName(p)} a choisi son atout, et le cache` : `Ton atout est ${vnSuit(s)} : toi seul le sais`}.${S.ph === 'joue' ? ' On donne les 4 autres cartes.' : ''}`, true);
+}
+function vnFaitContre(oui) {
+    const S = VN.S, p = S.turn, c = S.ph === 'contre';
+    if (!vnContre(S, p, oui)) { VN.errs.push('contre refusé'); return; }
+    hook('onVnContre', p, oui, S, VN);
+    vnSuite(`${oui ? `<b>${vnQ(p)} ${c ? 'contre' : 'surcontre'}${p ? '' : 's'} !</b> La donne vaut ${vnMise(S)}.` : `${vnQ(p)} ne ${c ? 'contre' : 'surcontre'}${p ? '' : 's'} pas.`}${S.ph === 'joue' ? ' On donne les 4 autres cartes.' : ''}`, oui);
+}
+function vnFaitDemande() {
+    const S = VN.S, p = S.turn;
+    if (!vnDemande(S, p)) { VN.errs.push('demande refusée'); return; }
+    hook('onVnDemande', p, S, VN);
+    vnSuite(`🔓 ${vnQ(p)} n'${p ? 'a' : 'as'} pas de ${vnSuit(vnS(S.trick[0].c))} ${p === S.pren ? `et montre${p ? '' : 's'} ${p ? 'son' : 'ton'} atout` : `et demande${p ? '' : 's'} l'atout`} : <b>c'est ${vnSuit(S.at)}</b> ${SYM['SHDC'[S.at]]}.`, true);
+}
+
+// --- La donne ---
+function vnDonne() {
+    VN.gen++; VN.donne++; VN.sel = null; VN.occupe = false; VN.log = [];
+    const seed = TEST && TEST.seed !== undefined ? TEST.seed * 1000 + (VN.k = (VN.k || 0) + 1) : undefined, S = VN.S = vnNouvelle(seed === undefined ? Math.random : solRng(seed)), av = VN.refait || ''; VN.refait = '';
+    hook('onVnDonne', S, VN);
+    vnSuite(`${av}<b>Donne ${VN.donne}.</b> ${S.dealer ? vnName(S.dealer) + ' donne' : 'Tu donnes'} 4 cartes à chacun. ${S.turn ? vnName(S.turn) + ' parle' : 'Tu parles'} le premier.`);
+}
+function vnTermine() {
+    const S = VN.S;
+    if (!S.fini) {
+        S.fini = vnCompte(S); const F = S.fini;
+        VN.history.push({ d: VN.donne, p: S.pren, prix: S.prix, pts: F.pts, v: F.v, e: F.e, nul: F.nul, t: F.total });
+        if (F.nul) VN.refait = 'Donne annulée : on redonne. ';
+        if (vnHumain(0) && !F.nul) vnStat(s => { s.manches++; const bien = F.ok === (F.e === 0); if (bien) s.gagnees++; if (S.pren === 0) { s.prises++; if (F.ok) s.tenues++; } if (VN.over) { s.parties++; if (F.gagne === 0) s.partiesGagnees++; } });
+        vnSave();
+    }
+    vnRender();
+    hook('onVnFin', S, VN);
+    if (!vnHumain(0)) { setTimeout(() => { if (!(TEST.stop && TEST.stop())) (VN.over ? vnPartie() : vnDonne()); }, 0); return; }
+    vnResultat();
+}
+function vnResultat() {
+    const S = VN.S, F = S.fini, g = VN.gen, nous = F.e === 0, bien = F.ok === nous, qui = S.pren ? vnName(S.pren) : 'Toi', L = [];
+    L.push(`${qui}${S.pren ? ' a' : ', tu as'} pris à <b>${S.prix}</b>${S.force ? ' (obligé)' : ''}, atout <b>${vnSuit(S.at)}</b> ${SYM['SHDC'[S.at]]}.`);
+    if (S.paire >= 0) L.push(`👑 La paire de ${S.paire ? vnName(S.paire) : 'toi'} : il fallait <b>${F.besoin}</b> au lieu de ${S.prix}.`);
+    if (F.nul) L.push('Personne n\'a eu besoin de demander l\'atout : la donne est <b>annulée</b>.');
+    else { L.push(`${nous ? 'Vous avez' : 'Ils ont'} fait <b>${F.pts[F.e]}</b> sur ${F.besoin} : ${F.ok ? 'c\'est réussi' : 'c\'est raté'}.`); const m = vnMise(S); if (m > 1) L.push(`La donne valait <b>${m}</b>${S.contre ? (S.contre > 1 ? ' (surcontrée)' : ' (contrée)') : ''}${VN.O.gros && S.prix > 20 ? ' (21 ou plus)' : ''}.`); }
+    const nd = VN.dealer, li = e => `<tr class="${e ? '' : 'moi'}"><td><b>${VN_EQ[e]}</b> <small>${e ? `${vnName(1)} et ${vnName(3)}` : `toi et ${vnName(2)}`}</small></td><td>${F.pts[e]}</td><td>${F.e === e ? vnSg(F.v) : '0'}</td><td><b>${vnSg(F.total[e])}</b></td></tr>`;
+    modal(`<div class="endgame"><div class="trophy">${VN.over ? (F.gagne ? '🃏' : '🏆') : F.nul ? '🔒' : bien ? '🥇' : '🃏'}</div><h3>${VN.over ? (F.gagne ? 'Ils gagnent la partie' : 'Vous gagnez la partie !') : F.nul ? 'Donne annulée' : nous ? (F.ok ? 'Vous réussissez !' : 'Vous ratez') : F.ok ? 'Ils réussissent' : 'Ils ratent !'}</h3>
+        <table class="sheet vnfin"><tr><th></th><th>Points</th><th>Donne</th><th>Total</th></tr>${li(0)}${li(1)}</table><p style="font-size:14px;margin:8px 0">${L.join('<br>')}</p>
+        ${VN.over ? `<div class="next">${Math.abs(F.total[F.e]) >= VN.O.but ? `${VN_EQ[F.e]} : ${vnSg(F.total[F.e])}, la partie est finie.` : ''}</div>` : `<div class="next">${nd ? vnName(nd) + ' donnera' : 'Tu donneras'}, ${vnNext(nd) ? vnName(vnNext(nd)) + ' parlera' : 'tu parleras'} le premier.</div>`}</div>`,
+    [VN.over ? { label: 'Nouvelle partie', value: 'new' } : { label: 'Donne suivante', value: 'next' }, { label: 'Voir les plis', sec: true, action: vnPlis }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => { if (g !== VN.gen) return; if (v === 'next') vnDonne(); else if (v === 'new') vnPartie(); else { vnSave(); location.reload(); } });
+}
+function vnPlis() {
+    const S = VN.S;
+    modal('<h3>Les plis de la donne</h3>' + (S.log.length ? S.log.map((t, i) => `<div class="vnpl"><b>${i + 1}.</b> ${t.trick.map(x => `${x.p === t.w ? '<b>' : ''}${vnName(x.p)} ${vnCourt(x.c)}${x.p === t.w ? '</b>' : ''}`).join(', ')} <small>→ ${vnName(t.w)}, ${vnPl(t.v, 'point')}</small></div>`).join('') : '<p>Aucun pli pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 3);
+}
+const vnFeuille = () => `<table class="sheet"><tr><th>#</th><th>Preneur</th><th>Points</th><th>Donne</th><th>Nous</th><th>Eux</th></tr>${VN.history.map(h => `<tr><td>${h.d}</td><td>${vnName(h.p)} ${h.prix}</td><td>${h.pts[h.e]}</td><td>${h.nul ? 'annulée' : vnSg(h.v)}</td><td><b>${vnSg(h.t[0])}</b></td><td><b>${vnSg(h.t[1])}</b></td></tr>`).join('')}</table>`;
+const vnEnchTxt = S => S.ench.map(x => `${ucf(x.p ? vnName(x.p) : 'toi')} : ${x.v === null ? 'passe' : `<b>${x.v}</b>`}`).join(' · ');
+function vnInfo() {
+    const S = VN.S, vues = new Set(S.log.flatMap(t => t.trick).concat(S.trick).map(x => x.c)), mine = new Set(S.hands[0]);
+    infoPage('Le 29', [
+        { h: 'De la plus forte à la plus faible', html: '<p><b>Valet</b> (3 points), <b>9</b> (2), <b>As</b> (1), <b>10</b> (1), puis Roi, Dame, 8 et 7, qui ne valent rien.</p>' },
+        { h: 'L\'atout', html: `<p>${S.at < 0 ? 'Pas encore choisi.' : vnConnu() ? `<b>${ucf(vnSuit(S.at))}</b>${S.montre ? '' : ' : toi seul le sais'}.` : `🔒 Caché par ${vnName(S.pren)}. Il le montrera dès qu'un joueur ne pourra pas fournir.`}</p>` },
+        S.ench.length && { h: 'Les enchères', html: `<p>${vnEnchTxt(S)}.</p>` },
+        { h: 'Les cartes', html: [0, 1, 2, 3].map(s => infoRow(`<span style="${vnRouge(s) ? 'color:#c62828' : ''}">${SYM['SHDC'[s]]}</span>`, infoSuit(Array.from({ length: 8 }, (_, i) => ({ id: s * 8 + 7 - i })), vues, mine, x => vnL(x.id)))).join('') + INFO_LEG },
+        S.last && { h: 'Le dernier pli', html: infoTrick(S.last.trick.map(x => ({ who: vnName(x.p), h: vnCourt(x.c), w: x.p === S.last.w })), `${vnPl(S.last.v, 'point')} pour ${vnName(S.last.w)}.`) },
+        VN.history.length && { h: 'Les donnes', html: vnFeuille() },
+    ]);
+}
+
+// --- Le joueur ---
+function vnTouche(c) {
+    const S = VN.S;
+    if (!vnPeut() || !S.hands[0].includes(c)) return;
+    if (S.ph === 'atout') { VN.sel = 'at' + vnS(c); vnRender(); vnDireSel(); return; }      // toucher une carte choisit sa couleur
+    if (S.ph !== 'joue') return;
+    if (vnDoit(S, 0)) { vnMsg(`<b>${vnATon()}</b>`); return; }
+    if (!vnLegales(S, 0).includes(c)) { vnMsg(`❌ Il faut fournir à ${vnSuit(vnS(S.trick[0].c))} : tu en as.`, true); return; }
+    VN.sel = VN.sel === c ? null : c; vnRender(); vnMsg(`<b>${vnATon()}</b>`);
+}
+function vnDireSel() { const a = VN.sel; vnMsg(a === null ? `<b>${vnATon()}</b>` : `Atout <b>${vnSuit(+a[2])}</b> : tu en as ${VN.S.hands[0].filter(c => vnS(c) === +a[2]).length || 'zéro'} sur 4. Touche «&nbsp;Cacher&nbsp;» : personne ne le saura.`); }
+function vnIndice() {
+    if (!vnPeut()) return;
+    const S = VN.S, pc = x => Math.round(100 * x) + ' %';
+    if (S.ph === 'enchere') { const v = vnAiEnchere(0), E = vnEstime(0), m = vnMini(S), ami = S.pren === 2; if (v !== null) { VN.v = v; vnRender(); } vnMsg(`💡 ${v !== null ? `Annonce <b>${v}</b> : avec ${vnSuit(E.s)} en atout, vous y arrivez à peu près ${pc(E.chance(E.s, v))} du temps. Je n'irais pas plus haut que ${E.v}` : ami ? 'Passe : ton partenaire a déjà l\'enchère' : `Passe : ${m} points, vous n'y arriveriez qu'à peu près ${pc(Math.max(...[0, 1, 2, 3].map(s => E.chance(s, m))))} du temps`}.`); return; }
+    if (S.ph === 'atout') { const s = vnAiAtout(0); VN.sel = 'at' + s; vnRender(); vnMsg(`💡 Choisis ${vnSuit(s)} : dans les donnes imaginées, c'est l'atout qui réussit le mieux avec tes 4 cartes.`); return; }
+    if (S.ph !== 'joue') { vnMsg(`💡 ${vnAiContre(0) ? (S.ph === 'contre' ? 'Contre : tu as de quoi les gêner' : 'Surcontre : vous êtes bien partis') : 'Non : c\'est trop risqué'}.`); return; }
+    if (vnDoit(S, 0)) { vnMsg(`💡 ${vnATon()}`); return; }
+    const c = vnAi(0), m = S.trick.length ? vnMaitre(S.trick, vnVu(S)) : null, prend = m && vnMaitre(S.trick.concat({ p: 0, c }), vnVu(S)).p === 0;
+    VN.sel = c; vnRender();
+    vnMsg(`💡 Joue ${vnArt(c)} : ${!m ? 'c\'est l\'entame qui réussit le mieux dans les donnes imaginées' : prend ? (vnS(c) !== vnS(S.trick[0].c) ? 'coupe !' : 'c\'est le moment de prendre') : m.p === 2 ? (vnP(c) ? 'donne des points à ton partenaire' : 'ton partenaire tient le pli') : vnP(c) ? 'c\'est ce qui te coûte le moins' : 'ne leur donne pas de points'}.`);
+}
+
+// --- Démarrage, enregistrement ---
+function vnPartie() { Object.assign(VN, { J: [0, 0], donne: 0, dealer: TEST && TEST.seed !== undefined ? TEST.seed % 4 : Math.floor(Math.random() * 4), history: [], over: false, refait: '' }); vnDonne(); }
+const vnReg = o => ({ min: +o.min === 16 ? 16 : 15, dernier: o.dernier === true, contre: o.contre === true, gros: o.gros === true, but: +o.but === 3 ? 3 : 6 });
+function vnStart(o) {
+    VN.active = true; VN.gen++; VN.occupe = false; VN.sel = null; VN.log = [];
+    $('vingtneuf').hidden = false;
+    const s = o.resume ? loadJSON('vingtneuf_game', null) : null;
+    if (s && s.S) { Object.assign(VN, s); vnRender(); if (VN.S.over) vnTermine(); else vnSuite('Partie reprise.'); return; }
+    VN.O = vnReg(o); vnPartie();
+}
+function vnSave() { if (TEST && !TEST.vnSave) return; const { S, O, J, dealer, donne, history, over } = VN; saveJSON('vingtneuf_game', { S, O, J, dealer, donne, history, over }); }
+const vnStats = () => Object.assign({ manches: 0, gagnees: 0, prises: 0, tenues: 0, parties: 0, partiesGagnees: 0 }, loadJSON('vingtneuf_stats', {}));
+function vnStat(f) { const s = vnStats(); f(s); if (!TEST || TEST.vnSave) saveJSON('vingtneuf_stats', s); }
+async function vnMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Les donnes<small>Les enchères et les totaux</small></button>
+        <button data-v="plis">👀 Les plis de la donne<small>Ce qui a déjà été joué</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les scores repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') modal('<h3>Les donnes</h3>' + (VN.history.length ? vnFeuille() : '<p>Aucune donne terminée pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 2);
+    else if (v === 'plis') vnPlis();
+    else if (v === 'stats') { const s = vnStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–'), li = (t, a, b) => `<tr><td>${t}</td><td>${a}</td><td>${b}</td><td>${pc(b, a)}</td></tr>`; modal(`<h3>Statistiques du 29</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr>${li('Donnes', s.manches, s.gagnees)}${li('Quand tu prends', s.prises, s.tenues)}${li('Parties', s.parties, s.partiesGagnees)}</table>`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie, scores à 0 ?')) vnPartie(); }
+    else if (v === 'home') { vnSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function vnRulesHTML() {
+    const O = VN.O, M = vnMax();
+    return `<h3>Règles : le 29</h3>${originHTML('vingtneuf')}
+    <h4>En bref</h4><p>Toi et <b>Nord</b>, en face, contre <b>Ouest</b> et <b>Est</b>. 32 cartes, 8 chacun. Une équipe promet un nombre de points, avec un <b>atout que le preneur garde secret</b>. Elle réussit ? Elle marque. Elle rate ? Elle perd.</p>
+    <h4>Les cartes</h4><p>De la plus forte à la plus faible, dans toutes les couleurs :</p><table class="sheet"><tr>${['V', '9', 'A', '10', 'R', 'D', '8', '7'].map(x => `<th style="text-align:center">${x}</th>`).join('')}</tr><tr>${[3, 2, 1, 1, 0, 0, 0, 0].map(x => `<td style="text-align:center">${x || '–'}</td>`).join('')}</tr></table><p>Le <b>Valet</b> vaut 3 points, le <b>9</b> en vaut 2, l'As et le 10 un seul. Il y a 28 points en tout${O.dernier ? ', plus <b>1 pour le dernier pli</b> (option choisie) : 29' : '. Certains ajoutent 1 point pour le dernier pli, d\'où le nom du jeu (c\'est dans les réglages)'}.</p>
+    <h4>Les enchères</h4><ul><li>Chacun reçoit d'abord <b>4 cartes</b>. On tourne dans le sens des aiguilles d'une montre, en commençant à gauche du donneur (« D »).</li><li>À ton tour, annonce plus haut que la dernière enchère, ou passe. On part de <b>${O.min}</b>, et on ne dépasse pas ${M}.</li><li>Après trois « passe » de suite, le dernier qui a annoncé prend. Si les trois premiers passent, le <b>donneur est obligé</b> de prendre à ${O.min}.</li></ul>
+    <h4>🔒 L'atout secret</h4><ul><li>Le preneur choisit un atout et le <b>cache</b>.${O.contre ? '' : ' On donne ensuite les 4 autres cartes.'} Même son partenaire ne le connaît pas.</li><li>Tant qu'il est caché, l'atout <b>n'a aucun pouvoir</b> : la plus forte carte de la couleur demandée gagne.</li><li>🔓 Le premier qui <b>ne peut pas fournir</b> fait montrer l'atout. À partir de ce pli, l'atout bat tout.</li><li>Personne n'a eu à le demander ? La donne est <b>annulée</b>.</li></ul>
+    ${O.contre ? '<h4>Contrer (option choisie)</h4><ul><li>Une fois l\'atout caché, chaque adversaire du preneur peut <b>contrer</b> : la donne compte <b>2</b>.</li><li>Le preneur ou son partenaire peut alors <b>surcontrer</b> : elle compte <b>4</b>. On donne ensuite les 4 autres cartes.</li></ul>' : ''}
+    <h4>Le jeu</h4><ul><li>Le joueur à gauche du donneur entame.</li><li>Il faut <b>fournir</b> la couleur demandée. Sinon, on joue ce qu'on veut : couper n'est jamais obligatoire, même après avoir demandé l'atout.</li><li>Celui qui prend le pli entame le suivant.</li></ul>
+    <h4>👑 La paire</h4><ul><li>Le <b>Roi et la Dame d'atout</b> dans la même main. Une fois l'atout montré, ils s'annoncent dès que l'équipe prend un pli, si aucun des deux n'a été joué. Ici, c'est automatique.</li><li>Dans l'équipe du preneur : il lui faut <b>4 points de moins</b> (jamais moins de ${O.min}). Chez les adversaires : <b>4 de plus</b> (jamais plus de ${M}).</li></ul>
+    <h4>Le score</h4><ul><li>Seule l'équipe du preneur bouge : <b>+1</b> si elle réussit, <b>−1</b> si elle rate.${O.gros ? ' Une enchère de <b>21 ou plus</b> compte double (option choisie), et une donne ne dépasse jamais 4.' : ''}</li><li>Une équipe à <b>+${O.but}</b> gagne la partie ; une équipe à <b>−${O.but}</b> la perd${O.but === 3 ? ' (partie courte, option choisie)' : ''}.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>En haut : le total de chaque équipe, et son but pour cette donne. Au milieu, l'enchère, le preneur et l'atout (🔒 tant qu'il est caché). En jaune, l'équipe qui mène.</li><li>Pour enchérir, règle le nombre avec − et +, puis « Annoncer ». Pour jouer, touche une carte, puis « Jouer ».</li><li>ℹ️ montre les cartes tombées et les enchères ; 💡 donne un conseil et tes chances. L'ordinateur ne regarde ni ton jeu, ni ton atout.</li></ul>
+    <h4>Conseils</h4><ul><li>Un Valet et un 9 de la même couleur, c'est un bon début. Il faut plus de la moitié des points !</li><li>Joue tes Valets tôt, avant que l'atout soit montré : plus tard, on peut te les couper.</li><li>Ton partenaire est sûr de prendre ? Donne-lui des points : un As, un 10.</li></ul>`;
+}
+$('vn-hand').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) vnTouche(+c.dataset.id); });
+$('vn-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-vn]'), S = VN.S;
+    if (!b || b.disabled || !vnPeut()) return; const d = b.dataset.vn;
+    if (S.ph === 'enchere') { if (d === 'moins' || d === 'plus') { VN.v += d === 'plus' ? 1 : -1; vnRender(); } else vnFaitEnchere(d === 'passe' ? null : VN.v); return; }
+    if (S.ph === 'atout') { if (d === 'cache') vnFaitAtout(+VN.sel[2]); else { VN.sel = VN.sel === d ? null : d; vnRender(); vnDireSel(); } return; }
+    if (S.ph !== 'joue') { vnFaitContre(d === 'contre'); return; }
+    if (d === 'demande') { vnFaitDemande(); return; }
+    if (d === 'joue' && VN.sel !== null) { const r = vnJoue(S, 0, VN.sel); if (r) { hook('onVnCoup', r, VN); vnSuite(vnDire(r), r.w !== undefined); } }
+});
+$('vn-info').addEventListener('click', () => { if (VN.S) vnInfo(); });
+$('vn-hint').addEventListener('click', vnIndice);
+$('vn-rules').addEventListener('click', () => showHelp(vnRulesHTML()));
+$('vn-menu').addEventListener('click', vnMenu);
+window.addEventListener('resize', () => { if (VN.active) vnRender(); });
+document.addEventListener('visibilitychange', () => { if (VN.active && VN.S) vnSave(); });
+// Le 29 : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'vingtneuf',
+    pays: 'Inde, Bangladesh',
+    nom: 'Le 29',
+    nomOrigine: 'Twenty-Nine',
+    famille: 'plis',
+    sous: 'à 4 en équipes, enchères et atout secret',
+    desc: 'On enchérit avec 4 cartes, puis le preneur cache son atout : personne ne le connaît, pas même son partenaire, jusqu\'à ce qu\'un joueur ne puisse plus fournir ! Le Valet est la plus forte carte.',
+    origine: 'Joué dans le nord de l\'Inde, au Bangladesh et au Népal. Avec son Valet et son 9 en tête, c\'est un cousin lointain de la belote et du jass. Le nom vient des 28 points des cartes, plus un pour le dernier pli, que beaucoup ne comptent plus. Règles de Pagat, recoupées avec d\'autres textes ; les différences sont dans les réglages.',
+    actif: () => VN.active,
+    enregistrer: () => { if (VN.S) vnSave(); },
+    partie: () => { const s = loadJSON('vingtneuf_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le 29 · donne ${s.donne} · nous ${vnSg(s.J[0])}, eux ${vnSg(s.J[1])}`,
+    enregistree: s => `29 enregistré : donne ${s.donne}, nous <b>${vnSg(s.J[0])}</b>, eux <b>${vnSg(s.J[1])}</b>.`,
+    reprendre: () => vnStart({ resume: true }),
+    ordis: () => 3,
+    places: () => PLACES,
+    reglages: [{
+        lignes: [
+            { titre: 'La partie se gagne à', cle: 'vnBut', choix: [[6, '+6'], [3, '+3, partie courte']], defaut: 6 },
+            { titre: 'Les enchères partent de', cle: 'vnMin', choix: [[15, '15'], [16, '16']], defaut: 15 },
+            { titre: 'Le dernier pli', cle: 'vnDernier', choix: [[false, 'Ne rapporte rien : 28 points'], [true, 'Vaut 1 point : 29 points']], defaut: false },
+            { titre: 'Contrer et surcontrer', cle: 'vnContre', choix: [[false, 'Non'], [true, 'Permis']], defaut: false },
+            { titre: 'Les enchères de 21 ou plus', cle: 'vnGros', choix: [[false, 'Comptent 1'], [true, 'Comptent double']], defaut: false },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => 'Toi et Nord contre Ouest et Est. Valet 3 points, 9 deux points, As et 10 un point. La partie se gagne à +' + (o.vnBut || 6) + ', et se perd à −' + (o.vnBut || 6) + '.' + resultatsHTML(vnStats()),
+    }],
+    lancer: o => vnStart({ min: o.vnMin, dernier: o.vnDernier, contre: o.vnContre, gros: o.vnGros, but: o.vnBut }),
+    regles: o => avecTemp(VN, { O: vnReg({ min: o.vnMin, dernier: o.vnDernier, contre: o.vnContre, gros: o.vnGros, but: o.vnBut }) }, vnRulesHTML),
+    test: T => vnStart(T),
 });
 // =====================================================================
 // SPADES : toi (Sud) et ton partenaire Nord contre Ouest et Est ; 52 cartes, 13 chacun ; le pique est toujours l'atout.
@@ -46831,6 +47351,14 @@ document.addEventListener('click', e => {
     if (b) { VP.aide = !VP.aide; VP.why = null; vpRefait(); }
     if (k) { const i = +k.dataset.vpcoche; VP.coche[i] = !vpCochee(i); vpSave(); vpRefait(); }
 });
+// un trait juste au-dessus de ton tour, pour te repérer dans la liste (la plus récente est en haut) ; même si tu n'as rien proposé ce tour-là
+function vpSepare(i) {
+    const S = VP.S, h = S.hist[i], s = S.hist[i + 1], n = VP.n, rang = x => x.t * n + (x.p - S.first + n) % n, moi = t => t * n + (n - S.first) % n, trait = (t, x) => `<div class="vpsep"><span>▼ ton tour ${t}${x}</span></div>`;
+    if (h.p === 0) return trait(h.t, '');
+    if (!s || S.elim[0]) return '';
+    for (let t = s.t; t >= h.t; t--) if (moi(t) > rang(h) && moi(t) < rang(s)) return trait(t, ', sans hypothèse');
+    return '';
+}
 function vpListeHTML() {
     const S = VP.S, li = S.hist.map((h, i) => {
         const A = vpAide(), ck = vpCochee(i), D = A ? vpDeduit(h) : null, P = A ? vpPersonne(h) : null, T = [h.qui, h.quoi, h.ou], cl = c => (P ? (P.env.includes(c) ? 'env' : P.doute.includes(c) ? 'peut' : '') : h.p === 0 || h.m === 0 ? (h.c === c ? 'sur1' : '') : !D ? '' : D.non.includes(c) ? 'non' : D.sur === c ? 'sur1' : D.L.length < 3 ? 'peut' : '');
@@ -46839,7 +47367,7 @@ function vpListeHTML() {
         const rien = h.non.length ? `<div class="vprien">${h.non.map(q => `<span>✗ ${vpName(q)}</span>`).join('')} ${h.non.length > 1 ? 'n\'ont' : h.non[0] === 0 && !pname0(0) ? 'n\'as' : 'n\'a'} <b>aucune des trois</b></div>` : '';
         return `<div class="vphist${ck ? ' vu' : ''}"><button class="vpck" data-vpcoche="${i}" role="checkbox" aria-checked="${ck}" title="Rien de plus à en tirer">${ck ? '✓' : ''}</button><span class="n">n° ${i + 1}</span> <b>${vpName(h.p)}</b> ${h.p === 0 && !pname0(0) ? 'as' : 'a'} proposé :<div class="vpl3">${T.map(c => `<span class="${cl(c)}">${VP_C[c].t === 'qui' ? VP_C[c].court : vpNom(c)}</span>`).join('')}</div>${rien}${fin}${h.m < 0 ? '' : '.'}${D || P ? `<div class="ded">→ ${(D || P).txt}${note}${vpExplique((D || P).why || [])}</div>` : ''}</div>`.replace('<b>Toi</b> as proposé', '<b>Tu</b> as proposé');
     });
-    return (li.length && VP.carnet !== 'tout' ? `<div class="vpaide"><button data-vpaide="1" class="${VP.aide ? 'on' : ''}">🔍 ${VP.aide ? 'Cacher l\'aide' : 'Aide à la déduction'}</button></div>` : '') + (li.reverse().join('') || '<p>Aucune hypothèse pour l\'instant.</p>') + (li.length ? `<p style="font-size:12.500px">La case à gauche : coche une hypothèse quand il n'y a plus rien à en tirer, elle devient grise.${vpAide() ? ' <s>Barrée</s> : ce joueur ne peut pas l\'avoir, d\'après ton carnet. En jaune : il a montré l\'une de celles-là. En vert : c\'est celle-ci. En or : elle est dans l\'enveloppe.' : ''}</p>` : '');
+    return (li.length && VP.carnet !== 'tout' ? `<div class="vpaide"><button data-vpaide="1" class="${VP.aide ? 'on' : ''}">🔍 ${VP.aide ? 'Cacher l\'aide' : 'Aide à la déduction'}</button></div>` : '') + (li.map((x, i) => vpSepare(i) + x).reverse().join('') || '<p>Aucune hypothèse pour l\'instant.</p>') + (li.length ? `<p style="font-size:12.500px">La case à gauche : coche une hypothèse quand il n'y a plus rien à en tirer, elle devient grise.${vpAide() ? ' <s>Barrée</s> : ce joueur ne peut pas l\'avoir, d\'après ton carnet. En jaune : il a montré l\'une de celles-là. En vert : c\'est celle-ci. En or : elle est dans l\'enveloppe.' : ''}</p>` : '');
 }
 // l'indice : ce qu'on peut déduire de tout ce que tu as vu et entendu
 function vpHint() {
