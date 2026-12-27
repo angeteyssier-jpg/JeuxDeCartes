@@ -811,8 +811,10 @@
     #vn-info { display: flex; align-items: center; justify-content: center; gap: 5px; height: 42px; flex-shrink: 0; background: rgba(0,0,0,0.2); padding: 0 8px; cursor: pointer; }
     .vnt1 { flex: 1 1 0; max-width: 220px; min-width: 0; text-align: center; background: rgba(255,255,255,0.1); border-radius: 7px; padding: 1px 2px 2px; white-space: nowrap; } .vnt1 small { display: block; font-size: 11px; line-height: 14px; overflow: hidden; text-overflow: ellipsis; } .vnt1 b { display: block; font-size: 15px; line-height: 18px; } .vnt1.un { background: #ffd54f; color: #222; }
     .vnat { flex: 0 0 74px; text-align: center; font-size: 11px; line-height: 14px; } .vnat span { display: inline-flex; align-items: center; justify-content: center; background: #fff; border-radius: 6px; width: 34px; height: 21px; font-size: 18px; } .vnat span.vide { background: rgba(255,255,255,0.18); }
+    #vn-pts { display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; flex-shrink: 0; margin-top: 4px; white-space: nowrap; } #vn-pts > span { font-size: 11px; line-height: 13px; text-align: center; opacity: .85; }
+    .vnc { display: flex; align-items: baseline; justify-content: center; gap: 6px; width: 132px; height: 38px; border-radius: 10px; background: #fff; color: #222; line-height: 38px; } .vnc small { font-size: 13px; font-weight: 700; } .vnc b { font-size: 27px; font-weight: 800; min-width: 32px; text-align: center; } .vnc i { font-style: normal; font-size: 12px; opacity: .75; min-width: 38px; } .vnc.ok { background: #ffd54f; }
     #vn-tab { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--cg) minmax(0, 1fr) var(--cg); align-content: center; justify-items: center; align-items: center; gap: 6px; padding: 6px; }
-    .vncase { box-sizing: border-box; width: 100%; height: 76px; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 3px 4px; text-align: center; font-size: 12px; line-height: 17px; overflow: hidden; white-space: nowrap; }
+    .vncase { box-sizing: border-box; width: 100%; height: 58px; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 3px 4px; text-align: center; font-size: 12px; line-height: 17px; overflow: hidden; white-space: nowrap; }
     .vncase b.n { display: block; font-size: 13.5px; line-height: 19px; overflow: hidden; text-overflow: ellipsis; } .vncase.turn { background: #ffd54f; color: #222; } .vncase.ami { box-shadow: inset 0 0 0 2px #8fd3ff; } .vncase .l { display: block; height: 17px; } #vingtneuf .potag.d { background: #fff; line-height: 13px; }
     #vn-tab .p2 { grid-area: 1 / 1 / 2 / 4; width: 230px; height: 46px; } #vn-tab .p2 .l { display: inline-block; margin: 0 5px; } #vn-tab .p1 { grid-area: 2 / 1; } #vn-tab .p3 { grid-area: 2 / 3; }
     #vn-pli { grid-area: 2 / 2; display: grid; justify-content: center; grid-template-areas: ". s2 ." "s1 . s3" ". s0 ."; gap: 0 2px; } .vn0 { grid-area: s0; } .vn1 { grid-area: s1; margin: calc(var(--th) * -0.32) 0; } .vn2 { grid-area: s2; } .vn3 { grid-area: s3; margin: calc(var(--th) * -0.32) 0; }
@@ -829,12 +831,12 @@
     #vn-hand .vndos { width: var(--cw); height: var(--ch); border-radius: 7px; background: repeating-linear-gradient(45deg, #2d6cdf 0 6px, #4f86ea 6px 12px); border: 3px solid #fff; box-sizing: border-box; flex-shrink: 0; }
     .vnpl { padding: 5px 0; border-bottom: 1px solid #e3e3e3; font-size: 14px; } .vnpl small { color: #666; } .vnpl .r { color: #c62828; } table.sheet.vnfin td:first-child { text-align: left; } table.sheet.vnfin tr.moi td { background: #fff3c4; }
     @media (min-width: 390px) and (min-height: 760px) { #vingtneuf { --tw: 60px; --th: 87px; --cg: 100px; --cw: 62px; --ch: 90px; } }
-    @media (max-width: 345px), (max-height: 600px) { #vingtneuf { --tw: 42px; --th: 61px; --cg: 82px; --cw: 48px; --ch: 69px; } #vn-info { height: 38px; } .vnat { flex-basis: 60px; font-size: 10.5px; } .vncase { font-size: 11.5px; } #vn-msg { font-size: 13px; height: 5.4em; } #vn-msg.petit { font-size: 11.8px; height: calc(13px * 5.4); } #vn-hand { padding: 17px 6px 6px; } #vn-tab { gap: 4px; padding: 4px; } #vn-acts .act { padding: 7px 9px; font-size: 13px; } #vn-acts .act.at { width: 44px; } }
+    @media (max-width: 345px), (max-height: 600px) { #vn-pts { height: 32px; margin-top: 2px; } .vnc { height: 30px; line-height: 30px; width: 118px; } .vnc b { font-size: 22px; } #vingtneuf { --tw: 42px; --th: 61px; --cg: 82px; --cw: 48px; --ch: 69px; } #vn-info { height: 38px; } .vnat { flex-basis: 60px; font-size: 10.5px; } .vncase { font-size: 11.5px; } #vn-msg { font-size: 13px; height: 5.4em; } #vn-msg.petit { font-size: 11.8px; height: calc(13px * 5.4); } #vn-hand { padding: 17px 6px 6px; } #vn-tab { gap: 4px; padding: 4px; } #vn-acts .act { padding: 7px 9px; font-size: 13px; } #vn-acts .act.at { width: 44px; } }
     @media (min-width: 700px) and (min-height: 700px) { #vingtneuf { --tw: 78px; --th: 112px; --cg: 180px; --cw: 80px; --ch: 115px; } #vn-tab { grid-template-columns: var(--cg) 330px var(--cg); justify-content: center; } }
     /* téléphone couché : la table à gauche, ta main à droite */
     @media (min-width: 560px) and (max-height: 500px) {
-        #vingtneuf { display: grid; grid-template-columns: 1fr 48%; grid-template-rows: auto auto minmax(0, 1fr); --tw: 38px; --th: 55px; --cg: 80px; --cw: 48px; --ch: 69px; } #vingtneuf[hidden] { display: none; }
-        #vingtneuf header, #vn-info { grid-column: 1 / 3; } #vn-bas { align-self: center; } #vn-tab { padding: 2px 4px; gap: 3px; } #vn-msg, #vn-msg.petit { height: 64px; font-size: 12px; line-height: 1.17; } #vn-msg.petit { font-size: 11.2px; } #vn-acts { gap: 5px; padding: 2px 3px; }
+        #vingtneuf { display: grid; grid-template-columns: 1fr 48%; grid-template-rows: auto auto auto minmax(0, 1fr); --tw: 38px; --th: 55px; --cg: 80px; --cw: 48px; --ch: 69px; } #vingtneuf[hidden] { display: none; }
+        #vn-pts { grid-column: 1 / 3; margin: 1px 0 0; } #vingtneuf header, #vn-info { grid-column: 1 / 3; } #vn-bas { align-self: center; } #vn-tab { padding: 2px 4px; gap: 3px; } #vn-msg, #vn-msg.petit { height: 64px; font-size: 12px; line-height: 1.17; } #vn-msg.petit { font-size: 11.2px; } #vn-acts { gap: 5px; padding: 2px 3px; }
     }
     /* ===================== SPADES ===================== */
     #spades { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
@@ -4145,6 +4147,7 @@
         <button class="top-btn" id="vn-rules" title="Règles">?</button>
     </header>
     <div id="vn-info"></div>
+    <div id="vn-pts"></div>
     <div id="vn-tab"></div>
     <div id="vn-bas">
         <div id="vn-msg"></div>
@@ -5217,7 +5220,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.73';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.74';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -12186,23 +12189,22 @@ function vnSlot(p) {
     d.appendChild(x ? vnCardEl(x.c) : Object.assign(document.createElement('div'), { className: 'vnvide' }));
     return d;
 }
-function vnBut(e) {                                                                       // ce que l'équipe e doit faire
-    const S = VN.S; if (S.pren < 0 || S.ph === 'enchere') return VN_EQ[e];
-    const b = vnBesoin(S); return `${VN_EQ[e]} · but ${S.pren % 2 === e ? b : vnMax() + 1 - b}`;
-}
 function vnRender() {
     const S = VN.S;
     if (!VN.active || !S) return;
     const can = vnPeut(), joue = S.ph === 'joue', ench = S.ph === 'enchere';
-    $('vn-stats').innerHTML = joue ? `<span class="chip">points <b>${S.pts[0]}</b> – <b>${S.pts[1]}</b></span>${S.contre ? `<span class="chip" style="background:#ffd54f;color:#222">× ${vnMise(S)}</span>` : ''}` : `<span class="chip">donne ${VN.donne}</span>`;
-    const tete = VN.J[0] - VN.J[1], bo = e => `<div class="vnt1${(e ? -tete : tete) > 0 ? ' un' : ''}"><small>${vnBut(e)}</small><b>${vnSg(VN.J[e])}</b></div>`, at = vnConnu();      // les totaux de la partie, toujours visibles
+    $('vn-stats').innerHTML = joue ? `<span class="chip">donne ${VN.donne}</span>${S.contre ? `<span class="chip" style="background:#ffd54f;color:#222">× ${vnMise(S)}</span>` : ''}` : `<span class="chip">donne ${VN.donne}</span>`;
+    const tete = VN.J[0] - VN.J[1], bo = e => `<div class="vnt1${(e ? -tete : tete) > 0 ? ' un' : ''}"><small>${e ? 'Eux' : 'Nous'} · total</small><b>${vnSg(VN.J[e])}</b></div>`, at = vnConnu();      // les totaux de la partie, toujours visibles
     $('vn-info').innerHTML = bo(0) + `<div class="vnat"><span class="${at ? '' : 'vide'}">${at ? vnSy(S.at) : S.at >= 0 ? '🔒' : '?'}</span><div>${S.prix ? `${S.prix} · ${S.pren ? vnName(S.pren) : 'toi'}` : 'atout'}</div></div>` + bo(1) + infoBtn('vn-i');
+    // les points de la donne, en grand : ce que chaque camp a déjà pris, et ce qu'il lui faut
+    const camp = e => { const jeu = joue || S.over, but = vnBesoin(S), prend = S.pren % 2 === e, faut = prend ? but : (VN.O.dernier ? 29 : 28) - but + 1, x = S.pts[e]; return `<div class="vnc${jeu && x >= faut ? ' ok' : ''}"><small>${e ? 'Eux' : 'Nous'}</small><b>${jeu ? x : '–'}</b><i>${jeu ? `sur ${faut}` : ''}</i></div>`; };
+    $('vn-pts').innerHTML = camp(0) + `<span>points<br>de la donne</span>` + camp(1);
     const T = $('vn-tab'); T.innerHTML = '';
     for (let p = 1; p < 4; p++) {
         const d = document.createElement('div'), x = S.ench.filter(y => y.p === p).pop();
         d.className = `vncase p${p}${!S.over && S.turn === p ? ' turn' : ''}${p === 2 ? ' ami' : ''}`;
         const l2 = ench || S.ph === 'atout' ? (x ? `<span class="dit${x.v === null ? ' passe' : ''}">${x.v === null ? 'passe' : x.v}</span>` : '') : S.paire === p ? '👑 la paire' : S.cqui.includes(p) ? (S.cqui.indexOf(p) ? 'surcontre' : 'contre') : S.pren === p ? `a pris à ${S.prix}` : '';
-        d.innerHTML = `<b class="n">${vnName(p)}${S.dealer === p ? ' <span class="potag d">D</span>' : ''}</b><span class="l">${joue ? vnPl(S.nj[p], 'pli') : ''}</span><span class="l">${l2}</span>`;
+        d.innerHTML = `<b class="n">${vnName(p)}${S.dealer === p ? ' <span class="potag d">D</span>' : ''}</b><span class="l">${l2}</span>`;
         T.appendChild(d);
     }
     const c = document.createElement('div'); c.id = 'vn-pli'; for (let p = 0; p < 4; p++) c.appendChild(vnSlot(p)); T.appendChild(c);
@@ -12216,7 +12218,7 @@ function vnRender() {
     $('vn-hint').disabled = !can;
     const me = $('vn-me'), moi = S.ench.filter(y => y.p === 0).pop();
     me.className = 'pname t0' + (can ? ' turn' : '');
-    me.innerHTML = `${vnName(0)}${S.dealer === 0 ? ' <span class="potag d">D</span>' : ''}${joue ? ` · ${vnPl(S.nj[0], 'pli')} · nous <b>${S.pts[0]}</b>, eux <b>${S.pts[1]}</b>` : moi ? ` · ${moi.v === null ? 'passe' : `<b>${moi.v}</b>`}` : ''}${S.paire === 0 ? ' · 👑' : ''} · total <b>${vnSg(VN.J[0])}</b>`;
+    me.innerHTML = `${vnName(0)}${S.dealer === 0 ? ' <span class="potag d">D</span>' : ''}${joue ? '' : moi ? ` · ${moi.v === null ? 'passe' : `<b>${moi.v}</b>`}` : ''}${S.paire === 0 ? ' · 👑' : ''} · total <b>${vnSg(VN.J[0])}</b>`;
     const h = $('vn-hand'), L = can && joue ? (vnDoit(S, 0) ? [] : vnLegales(S, 0)) : null; h.innerHTML = '';
     vnTrie(S.hands[0]).forEach(x => h.appendChild(vnCardEl(x, (VN.sel === x ? 'sel ' : '') + (L && !L.includes(x) ? 'no' : ''))));
     const w = h.firstChild ? h.firstChild.offsetWidth : 50, W = h.clientWidth - 12, k = h.children.length, pas = k > 1 ? Math.min(w + 4, (W - w) / (k - 1)) : w;
@@ -12408,7 +12410,7 @@ function vnRulesHTML() {
     <h4>Le jeu</h4><ul><li>Le joueur à gauche du donneur entame.</li><li>Il faut <b>fournir</b> la couleur demandée. Sinon, on joue ce qu'on veut : couper n'est jamais obligatoire, même après avoir demandé l'atout.</li><li>Celui qui prend le pli entame le suivant.</li></ul>
     <h4>👑 La paire</h4><ul><li>Le <b>Roi et la Dame d'atout</b> dans la même main. Une fois l'atout montré, ils s'annoncent dès que l'équipe prend un pli, si aucun des deux n'a été joué. Ici, c'est automatique.</li><li>Dans l'équipe du preneur : il lui faut <b>4 points de moins</b> (jamais moins de ${O.min}). Chez les adversaires : <b>4 de plus</b> (jamais plus de ${M}).</li></ul>
     <h4>Le score</h4><ul><li>Seule l'équipe du preneur bouge : <b>+1</b> si elle réussit, <b>−1</b> si elle rate.${O.gros ? ' Une enchère de <b>21 ou plus</b> compte double (option choisie), et une donne ne dépasse jamais 4.' : ''}</li><li>Une équipe à <b>+${O.but}</b> gagne la partie ; une équipe à <b>−${O.but}</b> la perd${O.but === 3 ? ' (partie courte, option choisie)' : ''}.</li></ul>
-    <h4>Sur cet écran</h4><ul><li>En haut : le total de chaque équipe, et son but pour cette donne. Au milieu, l'enchère, le preneur et l'atout (🔒 tant qu'il est caché). En jaune, l'équipe qui mène.</li><li>Pour enchérir, règle le nombre avec − et +, puis « Annoncer ». Pour jouer, touche une carte, puis « Jouer ».</li><li>ℹ️ montre les cartes tombées et les enchères ; 💡 donne un conseil et tes chances. L'ordinateur ne regarde ni ton jeu, ni ton atout.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>En haut, le total de chaque équipe. Juste en dessous, en grand, les <b>points de la donne</b> : ceux que chaque équipe a déjà pris, et ce qu'il lui faut. La case passe en jaune quand c'est gagné. Au milieu, l'enchère, le preneur et l'atout (🔒 tant qu'il est caché). En jaune, l'équipe qui mène.</li><li>Pour enchérir, règle le nombre avec − et +, puis « Annoncer ». Pour jouer, touche une carte, puis « Jouer ».</li><li>ℹ️ montre les cartes tombées et les enchères ; 💡 donne un conseil et tes chances. L'ordinateur ne regarde ni ton jeu, ni ton atout.</li></ul>
     <h4>Conseils</h4><ul><li>Un Valet et un 9 de la même couleur, c'est un bon début. Il faut plus de la moitié des points !</li><li>Joue tes Valets tôt, avant que l'atout soit montré : plus tard, on peut te les couper.</li><li>Ton partenaire est sûr de prendre ? Donne-lui des points : un As, un 10.</li></ul>`;
 }
 $('vn-hand').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) vnTouche(+c.dataset.id); });
