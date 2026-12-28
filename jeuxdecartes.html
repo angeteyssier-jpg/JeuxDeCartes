@@ -61,28 +61,36 @@
     #start h1 { margin: 0; font-size: 28px; letter-spacing: 1px; }
     #start .suits { font-size: 20px; letter-spacing: 6px; }
     #start .suits .r { color: #ff6b6b; }
-    /* les jeux : petites tuiles rangées par famille ; la description du jeu choisi s'affiche en dessous */
-    .games { display: flex; flex-wrap: wrap; gap: 10px 22px; width: 100%; }
-    .gfam { min-width: 0; max-width: 100%; }
-    .gfam-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; opacity: 0.75; margin: 0 0 5px 3px; }
-    .gfam-grid { display: flex; flex-wrap: wrap; gap: 7px; }
-    .game-card { width: min(122px, calc((100vw - 46px) / 3));
-        background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.22); color: #fff;
-        border-radius: 12px; padding: 7px 9px; text-align: left; font-size: 11px; line-height: 1.25; min-height: 50px;
-    }
-    .game-card b { display: block; font-size: 14.5px; margin-bottom: 2px; }
-    .game-card small { font-size: 11px; opacity: 0.8; }
-    .game-panel { width: 100%; background: rgba(255,255,255,0.1); border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 4px; }
-    #gp-name { font-size: 19px; color: #ffd54f; }
-    #gp-desc { font-size: 13px; line-height: 1.4; }
-    .game-panel .resume-btn { margin-top: 6px; background: #fff; color: #0b5d2b; font-weight: 700; }
-    .game-panel .resume-btn[hidden] { display: none; }
-    .start-bar { position: sticky; bottom: -16px; z-index: 3; width: 100vw; margin: 0 calc(50% - 50vw); display: flex; gap: 10px; justify-content: center;
-        padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(8,67,31,0), rgba(8,67,31,0.94) 28%); }
-    .start-bar .start-btn { flex: 0 1 200px; }
-    .start-bar .resume-btn { flex: 0 1 150px; }
-    .game-card.sel { background: #fff; color: #0b5d2b; border-color: #ffd54f; box-shadow: 0 0 0 3px #ffd54f; }
-    .game-card.sel small { opacity: 0.9; }
+    /* trois zones : favoris, derniers joués, styles ; la fiche du jeu choisi s'ouvre sous le jeu */
+    .dzone { width: 100%; } .dzone[hidden], .dzone:empty { display: none; }
+    .dtitre { font-size: 14px; font-weight: 800; margin: 0 0 6px 2px; } .dtitre small { font-weight: 600; opacity: 0.7; }
+    .dgrille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .game-card { min-width: 0; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.22); color: #fff; border-radius: 12px; padding: 7px 10px; text-align: left; line-height: 1.25; min-height: 50px; }
+    .game-card b { display: block; font-size: 15px; } .game-card small { display: block; font-size: 12px; opacity: 0.85; font-weight: 500; } .game-card .encours { font-style: normal; color: #ffd54f; font-weight: 700; }
+    .dgrille .game-card b, .dgrille .game-card small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .game-card.vide { border-style: dashed; background: none; text-align: center; opacity: 0.6; } .game-card.vide b { font-size: 17px; }
+    .game-card.sel { background: #fff; color: #0b5d2b; border-color: #ffd54f; box-shadow: 0 0 0 2px #ffd54f; } .game-card.sel .encours { color: #b26a00; }
+    .style { background: rgba(0,0,0,0.2); border-radius: 12px; margin-bottom: 7px; }
+    .stete { width: 100%; display: flex; align-items: center; gap: 10px; background: none; border: none; color: #fff; text-align: left; padding: 9px 12px; min-height: 54px; scroll-margin-top: 8px; }
+    .sic { font-size: 24px; width: 30px; text-align: center; flex-shrink: 0; } .stx { flex: 1; min-width: 0; } .stx b { display: block; font-size: 16px; } .stx b small { font-size: 12.5px; opacity: 0.75; background: rgba(255,255,255,0.16); border-radius: 9px; padding: 0 7px; margin-left: 3px; } .stx > span { display: block; font-size: 12.5px; opacity: 0.85; line-height: 1.25; } .sfl { font-size: 20px; color: #ffd54f; flex-shrink: 0; }
+    .style.ouvert { background: rgba(0,0,0,0.3); } .style.ouvert .stx b { color: #ffd54f; }
+    .jliste { display: flex; flex-direction: column; gap: 6px; } .style .jliste { padding: 0 7px 8px; }
+    .jrang { display: flex; gap: 5px; align-items: stretch; } .jlig { flex: 1; } .jlig b { font-size: 16px; } .jlig b i { font-weight: 500; font-size: 13px; opacity: 0.8; } .jlig .acc { display: block; font-size: 13.5px; line-height: 1.3; margin: 1px 0 2px; } .jlig small { font-size: 11.5px; opacity: 0.7; }
+    .etoile { flex: 0 0 44px; background: rgba(255,255,255,0.08); border: none; border-radius: 12px; color: #fff; font-size: 23px; padding: 0; } .etoile.on { color: #ffd54f; }
+    .fiche { background: #fff; color: #222; border-radius: 14px; padding: 11px 12px; margin: 7px 0 3px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 0 0 2px #ffd54f, 0 5px 16px rgba(0,0,0,0.35); scroll-margin: 10px; }
+    #gp-name { font-size: 20px; color: #0b5d2b; line-height: 1.15; } .jliste #gp-name, .jliste #gp-sous { display: none; }
+    #gp-desc { font-size: 14.5px; line-height: 1.4; } #gp-sous { font-size: 12.5px; color: #666; margin-top: -3px; }
+    .fbar button { scroll-margin-top: 10px; } .fbar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .fbar button { background: #e8f5e9; color: #0b5d2b; border: 2px solid transparent; border-radius: 11px; padding: 6px 3px; font-size: 14px; font-weight: 800; line-height: 1.2; } .fbar small { display: block; font-size: 11px; font-weight: 600; opacity: 0.8; } .fbar button.on { background: #fff8e1; border-color: #ffd54f; }
+    #gp-choix { font-size: 12.5px; line-height: 1.4; color: #444; background: #f5f5f5; border-radius: 9px; padding: 5px 9px; } #gp-choix:empty { display: none; }
+    #fiche-reglages { background: #0b5d2b; color: #fff; border-radius: 12px; padding: 9px; display: flex; flex-direction: column; gap: 9px; } #fiche-reglages[hidden] { display: none; }
+    .fnote { margin: 0; font-size: 13px; line-height: 1.35; color: #ffe082; }
+    .fiche #btn-resume { background: #ffd54f; color: #222; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,0.25); } .fiche #btn-resume[hidden] { display: none; }
+    .start-bar { position: sticky; bottom: -16px; z-index: 3; margin: 0 -12px -11px; padding: 8px 12px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(255,255,255,0), #fff 25%); border-radius: 0 0 14px 14px; display: flex; justify-content: center; gap: 8px; }
+    .start-bar #btn-resume { flex: 2; padding: 9px 8px; line-height: 1.25; }
+    .start-bar .start-btn { flex: 1; max-width: 320px; padding: 11px 10px; } .start-btn.second { background: #e8f5e9; color: #0b5d2b; font-size: 14px; line-height: 1.2; padding: 6px; } #reglages .seg button { min-width: 0; overflow-wrap: anywhere; }
+    .box .regnote { background: #fff8e1; border-left: 4px solid #ffb300; border-radius: 6px; padding: 7px 10px; margin: 0 0 10px; font-size: 13.5px; line-height: 1.4; } .box .regnote small { color: #555; font-size: 12.5px; }
+    @media (min-width: 620px) { .dgrille { grid-template-columns: repeat(4, minmax(0, 1fr)); } .start-inner { max-width: 680px !important; } }
     .goals { display: flex; gap: 8px; align-items: center; font-size: 14px; }
     .goal-btn { background: rgba(255,255,255,0.12); color: #fff; border: 2px solid transparent; border-radius: 10px; padding: 7px 12px; font-size: 15px; font-weight: 700; }
     .goal-btn.sel { background: #fff; color: #0b5d2b; border-color: #ffd54f; }
@@ -108,13 +116,9 @@
     .vals b { color: #ffd54f; }
     .vals label { display: flex; gap: 6px; align-items: center; margin-top: 6px; font-size: 13px; font-weight: 600; }
 
-    /* recherche et familles */
+    /* recherche */
     #jeu-cherche { width: 100%; font-size: 15px; padding: 9px 12px; border-radius: 12px; border: 2px solid transparent; background: rgba(255,255,255,0.92); color: #222; }
     #jeu-cherche:focus { border-color: #ffd54f; outline: none; }
-    .fam-chips { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-top: -4px; }
-    .fam-chips button { background: rgba(255,255,255,0.12); color: #fff; border: 2px solid transparent; border-radius: 16px; padding: 4px 11px; font-size: 13px; font-weight: 700; }
-    .fam-chips button small { font-size: 11px; opacity: 0.7; font-weight: 600; }
-    .fam-chips button.sel { background: #fff; color: #0b5d2b; border-color: #ffd54f; }
     .gnone { width: 100%; text-align: center; font-size: 14px; opacity: 0.85; margin: 6px 0; }
     #btn-install-help { font-size: 13px; padding: 8px 14px; }
     /* l'aide à l'installation */
@@ -1348,6 +1352,55 @@
         #gongzhu header, #gz-info { grid-column: 1 / 3; } #gz-bas { align-self: center; } #gz-tab { padding: 2px 4px; gap: 3px; } .gzcase { height: 80px; font-size: 11.5px; line-height: 17px; } .gzcase .l { height: 17px; } .n4 .p2 { height: 46px; }
     }
     @media (min-width: 560px) and (max-height: 350px) { #gz-msg { height: 5.9em; line-height: 1.2; padding: 0 6px; } #gz-msg.petit { font-size: 11.5px; height: calc(13px * 5.9); line-height: 1.15; } #gz-me { font-size: 12px; padding-left: 7px; padding-right: 7px; } }
+    /* ===================== TRIX ===================== */
+    #trix { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; --cw: 58px; --ch: 84px; --tw: 48px; --th: 69px; --cg: 90px; }
+    #trix[hidden] { display: none; }
+    #trix .chip.tchip { background: #ffd54f; color: #222; }
+    #tx-info { display: flex; align-items: center; justify-content: center; gap: 6px; height: 34px; flex-shrink: 0; font-size: 13px; white-space: nowrap; background: rgba(0,0,0,0.2); padding: 0 8px; }
+    #tx-info .v { background: rgba(255,255,255,0.14); border-radius: 8px; padding: 1px 6px; } #tx-info .v.x2 { background: #ffd54f; color: #222; font-weight: 800; } #tx-info .v.pris { opacity: 0.45; text-decoration: line-through; }
+    #tx-tab { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--cg) minmax(0, 1fr) var(--cg); align-content: center; justify-items: center; align-items: center; gap: 6px; padding: 6px; }
+    .txcase { box-sizing: border-box; width: 100%; height: 88px; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 3px 4px; text-align: center; font-size: 12px; line-height: 18px; overflow: hidden; }
+    .txcase b.n { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .txcase.turn { background: #ffd54f; color: #222; } .txcase .d { font-weight: 800; }
+    .txcase .l { display: block; height: 18px; white-space: nowrap; }
+    .txpr { font-size: 13px; letter-spacing: -0.5px; } .txmo { display: inline-block; background: #fff; color: #222; border-radius: 5px; padding: 0 4px; margin: 0 1px; font-weight: 800; font-size: 11.5px; line-height: 16px; } .txmo.r { color: #d32f2f; }
+    #tx-tab.n4 .p2 { grid-area: 1 / 1 / 2 / 4; width: min(100%, 300px); height: 52px; position: relative; } #tx-tab.n4 .p1 { grid-area: 2 / 1; } #tx-tab.n4 .p3 { grid-area: 2 / 3; }
+    #tx-tab.n4 .p2 .l { display: inline-block; margin: 0 4px; } 
+    #tx-pli { display: grid; justify-content: center; } #tx-tab.n4 #tx-pli { grid-area: 2 / 2; grid-template-areas: ". s2 ." "s1 . s3" ". s0 ."; gap: 0 2px; }
+    .tx0 { grid-area: s0; } .tx1 { grid-area: s1; } .tx2 { grid-area: s2; } .tx3 { grid-area: s3; }
+    #tx-tab.n4 .tx1, #tx-tab.n4 .tx3 { margin: calc(var(--th) * -0.32) 0; }
+    .txslot { width: var(--tw); height: var(--th); } .txslot .card { width: var(--tw); height: var(--th); --w: var(--tw); }
+    .txslot .txvide { width: 100%; height: 100%; border: 2px dashed rgba(255,255,255,0.18); border-radius: 7px; box-sizing: border-box; }
+    .txslot.fini .card { opacity: 0.72; } .txslot.fini.win .card { opacity: 1; box-shadow: 0 0 0 4px #ffd54f, 0 4px 12px rgba(0,0,0,0.5); } .txslot.maitre .card { box-shadow: 0 0 0 3px rgba(255,213,79,0.9); }
+    #trix .card.txx { background: #fff3c4; } #trix .card .txi { position: absolute; right: 1px; bottom: 1px; font-size: calc(var(--w, var(--cw)) * 0.26); line-height: 1.15; }
+    #tx-bas { flex-shrink: 0; display: flex; flex-direction: column; }
+    #tx-msg { text-align: center; font-size: 14px; line-height: 1.3; padding: 2px 12px; height: 5.3em; display: flex; flex-direction: column; justify-content: center; overflow: hidden; } #tx-msg.err { color: #ffe082; } #tx-msg .r { color: #ff8a80; }
+    #tx-msg.petit { font-size: 12.5px; height: calc(14px * 5.3); line-height: 1.22; }
+    #tx-acts { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 2px 8px; height: 42px; } #tx-acts .act { padding: 8px 12px; font-size: 14px; white-space: nowrap; } #tx-acts .act.go { background: #ffd54f; color: #222; }
+    #tx-me { display: block; width: max-content; max-width: 96%; margin: 4px auto 0; white-space: nowrap; }
+    #tx-hand { display: flex; justify-content: center; padding: 20px 6px calc(10px + env(safe-area-inset-bottom)); height: var(--ch); box-sizing: content-box; }
+    #tx-hand .card { transition: transform 0.12s; cursor: pointer; flex-shrink: 0; } #tx-hand .card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px #ffd54f, 0 3px 8px rgba(0,0,0,0.4); } #tx-hand .card.no { filter: brightness(0.64) saturate(1.4); }
+    .txpl { padding: 5px 0; border-bottom: 1px solid #e3e3e3; font-size: 14px; } .txpl .r, .txres .r, .txval .r { color: #c62828; } .txpl small { color: #666; } .txres { font-size: 13px; line-height: 1.5; } .txres td { vertical-align: top; }
+    @media (min-width: 390px) and (min-height: 760px) { #trix { --tw: 56px; --th: 81px; --cg: 92px; --cw: 62px; --ch: 90px; } }
+    @media (max-width: 345px), (max-height: 600px) { #trix { --tw: 40px; --th: 58px; --cg: 90px; --cw: 48px; --ch: 69px; } .txcase { height: 82px; font-size: 11.5px; line-height: 17px; } .txcase .l { height: 17px; } #tx-msg { font-size: 13px; height: 5.4em; } #tx-msg.petit { font-size: 12px; height: calc(13px * 5.4); } #tx-hand { padding: 17px 6px 6px; } #tx-tab { gap: 4px; padding: 4px; } #tx-info { font-size: 12px; gap: 4px; } }
+    @media (min-width: 700px) and (min-height: 700px) { #trix { --tw: 78px; --th: 112px; --cg: 180px; --cw: 80px; --ch: 115px; } #tx-tab { grid-template-columns: var(--cg) 330px var(--cg); justify-content: center; } }
+    /* téléphone couché : la table à gauche, ta main à droite */
+    @media (min-width: 560px) and (max-height: 500px) {
+        #trix { display: grid; grid-template-columns: 1fr 46%; grid-template-rows: auto auto minmax(0, 1fr); --tw: 38px; --th: 55px; --cg: 88px; --cw: 48px; --ch: 69px; } #trix[hidden] { display: none; }
+        #trix header, #tx-info { grid-column: 1 / 3; } #tx-bas { align-self: center; } #tx-tab { padding: 2px 4px; gap: 3px; } .txcase { height: 80px; font-size: 11.5px; line-height: 17px; } .txcase .l { height: 17px; } #tx-tab.n4 .p2 { height: 46px; }
+    }
+    @media (min-width: 560px) and (max-height: 350px) { #tx-msg { height: 5.9em; line-height: 1.2; padding: 0 6px; } #tx-msg.petit { font-size: 11.5px; height: calc(13px * 5.9); line-height: 1.15; } #tx-me { font-size: 12px; padding-left: 7px; padding-right: 7px; } }
+    #trix .txcase .r { color: #ff8a80; } #trix .txcase.turn .r { color: #c62828; } #trix .txcase .txmo.r { color: #d32f2f; }
+    #tx-choix { grid-area: 2 / 2; display: flex; flex-direction: column; gap: 5px; width: 100%; max-width: 210px; } .txc { font: inherit; font-size: 14px; font-weight: 800; color: #fff; background: rgba(255,255,255,0.14); border: 2px solid rgba(255,255,255,0.3); border-radius: 10px; padding: 0 4px; height: 36px; white-space: nowrap; } .txc.sel { background: #ffd54f; color: #222; border-color: #fff; } .txc:disabled { opacity: 0.3; text-decoration: line-through; }
+    /* la course : les trois autres en haut, puis une rangée par couleur, du 2 à l'As */
+    #tx-tab.course { grid-template-columns: repeat(3, minmax(0, 1fr)); } .course .p1 { grid-area: 1 / 1; } .course .p2 { grid-area: 1 / 2; } .course .p3 { grid-area: 1 / 3; } #tx-dom { grid-area: 2 / 1 / 3 / 4; width: 100%; }
+    .txrang { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 2px; margin-bottom: 5px; }
+    .txk { height: var(--kh, 46px); border-radius: 5px; border: 1.5px dashed rgba(255,255,255,0.2); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; color: rgba(255,255,255,0.3); line-height: 1; font-size: 14px; } .txk i { font-style: normal; font-size: 14px; } .txk b { letter-spacing: -1px; }
+    .txk.la { background: #fff; color: #222; border: 1.5px solid #fff; } .txk.la.r { color: #d32f2f; } .txk.der { box-shadow: 0 0 0 2px #4fc3f7; } .txk.peut { border: 2px solid #ffd54f; color: #ffd54f; cursor: pointer; } .txk.sel { background: #ffd54f; color: #222; }
+    @media (min-width: 390px) and (min-height: 760px) { #trix { --kh: 58px; } .txk, .txk i { font-size: 16px; } .txc { height: 42px; } }
+    @media (max-width: 345px), (max-height: 600px) { #trix { --kh: 34px; } .txk, .txk i { font-size: 12px; } .txrang { margin-bottom: 3px; gap: 1px; } .txc { height: 29px; font-size: 13px; } #tx-choix { gap: 3px; } }
+    @media (min-width: 700px) and (min-height: 700px) { #trix { --kh: 72px; } .txk, .txk i { font-size: 22px; } .txc { height: 50px; font-size: 17px; } #tx-choix { gap: 8px; } }
+    @media (min-width: 560px) and (max-height: 500px) { #tx-tab.course { gap: 2px; } .course .txcase { height: 62px; } .course .txcase .txpr { position: absolute; right: 2px; bottom: 0; } .course .txcase { position: relative; } #trix { --kh: 30px; } }
+    .txpr.serre { font-size: 11px; letter-spacing: -1px; } .txpr.serre .txmo { font-size: 10px; padding: 0 2px; margin: 0; }
     /* ===================== SKAT ===================== */
     #skat { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #skat[hidden] { display: none; }
@@ -4122,16 +4175,26 @@
     <h1>Jeux de cartes</h1>
     <div class="suits"><span class="r">♥</span>♠<span class="r">♦</span>♣</div>
     <input type="search" id="jeu-cherche" placeholder="🔍 Chercher un jeu : nom, pays, type…" autocomplete="off">
-    <div class="fam-chips" id="fam-chips"></div>
-    <div class="games" id="games"></div>
-    <div class="game-panel" id="game-panel"><b id="gp-name"></b><span id="gp-desc"></span>
-        <button class="resume-btn" id="btn-resume" hidden></button></div>
-    <div class="opt-block" id="ainames-block">
-        <div class="seg-title">Prénoms des ordinateurs <small style="font-weight:400">(vide : « Ordi 1 », « Ordinateur »…)</small></div>
-        <div class="names-grid" style="grid-template-columns:1fr 1fr"><input data-ai="1" maxlength="12" placeholder="Ordi 1"><input data-ai="2" maxlength="12" placeholder="Ordi 2"><input data-ai="3" maxlength="12" placeholder="Ordi 3"><input data-ai="4" maxlength="12" placeholder="Ordi 4"></div>
+    <div id="zone-favoris" class="dzone"></div>
+    <div id="zone-recents" class="dzone"></div>
+    <div id="zone-styles" class="dzone"></div>
+    <div id="fiche-attente" hidden>
+        <!-- la fiche du jeu choisi : elle se place sous le jeu qu'on touche -->
+        <div class="fiche" id="fiche">
+            <b id="gp-name"></b><span id="gp-desc"></span><small id="gp-sous"></small>
+            <div class="fbar"><button id="btn-start-rules">📖 Règles<small>selon tes réglages</small></button><button id="btn-reglages">⚙️ Réglages<small></small></button><button id="btn-favori"></button></div>
+            <div id="gp-choix"></div>
+            <div id="fiche-reglages" hidden>
+                <p class="fnote">📖 Les règles du jeu suivent ces réglages : change un réglage, et la page des règles change aussi.</p>
+                <div id="reglages"></div>
+                <div class="opt-block" id="ainames-block">
+                    <div class="seg-title">Prénoms des ordinateurs <small style="font-weight:400">(vide : « Ordi 1 », « Ordinateur »…)</small></div>
+                    <div class="names-grid" style="grid-template-columns:1fr 1fr"><input data-ai="1" maxlength="12" placeholder="Ordi 1"><input data-ai="2" maxlength="12" placeholder="Ordi 2"><input data-ai="3" maxlength="12" placeholder="Ordi 3"><input data-ai="4" maxlength="12" placeholder="Ordi 4"></div>
+                </div>
+            </div>
+            <div class="start-bar"><button class="resume-btn" id="btn-resume" hidden></button><button class="start-btn" id="btn-start">▶ Jouer</button></div>
+        </div>
     </div>
-    <div id="reglages"></div>
-    <div class="start-bar"><button class="start-btn" id="btn-start">▶ Jouer</button><button class="resume-btn" id="btn-start-rules">📖 Règles</button></div>
     <button class="resume-btn" id="btn-quit-start">Quitter</button>
     <button class="resume-btn" id="btn-install" hidden>📲 Installer comme une appli</button>
     <button class="resume-btn" id="btn-install-help">📲 Installer l'appli : mode d'emploi</button>
@@ -4433,6 +4496,23 @@
         <div id="gz-acts"></div>
         <span id="gz-me" class="pname t0"></span>
         <div id="gz-hand"></div>
+    </div>
+</div>
+<div id="trix" hidden>
+    <header>
+        <button class="top-btn" id="tx-menu" title="Menu : feuille de marque, statistiques, écran de départ">☰</button>
+        <span class="title">Trix</span>
+        <div id="tx-stats" style="flex:1;display:flex;gap:6px;flex-wrap:wrap;min-width:0"></div>
+        <button class="top-btn" id="tx-hint" title="Indice">💡</button>
+        <button class="top-btn" id="tx-rules" title="Règles">?</button>
+    </header>
+    <div id="tx-info"></div>
+    <div id="tx-tab"></div>
+    <div id="tx-bas">
+        <div id="tx-msg"></div>
+        <div id="tx-acts"></div>
+        <span id="tx-me" class="pname t0"></span>
+        <div id="tx-hand"></div>
     </div>
 </div>
 <div id="skat" hidden>
@@ -5380,7 +5460,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.84';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.86';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -5433,6 +5513,7 @@ const RNAME = { A: 'As', '10': '10', R: 'Roi', D: 'Dame', V: 'Valet', '9': '9', 
 //   pays           d'où il vient (pour la recherche sur l'écran de départ)
 //   sous           la petite ligne sous son nom ('à 3, 4 ou 5')
 //   desc           sa description sur l'écran de départ
+//                  (et sa phrase qui donne envie : dans commun/accroches.js)
 //   origine        d'où vient le jeu (en tête de ses règles)
 //   actif()        vrai pendant une partie de ce jeu
 //   enregistrer()  enregistre la partie en cours (quand on quitte)
@@ -5568,9 +5649,11 @@ function vitesseMenu(box) {
 
 // Règles d'un jeu : le titre et « Fermer » restent en haut
 let HELP_LAYER = 2;
-function showHelp(html) {
-    const m = html.match(/^\s*<h3>([\s\S]*?)<\/h3>/);
-    return modal(m ? html.slice(m[0].length) : html, [{ label: '✕ Fermer', value: 1, top: true }], HELP_LAYER, m ? m[1] : 'Aide');
+// Les règles affichées sont toujours celles des réglages choisis : c'est dit en tête (note : le texte de l'écran de départ, avec la liste des réglages)
+function showHelp(html, note) {
+    const m = html.match(/^\s*<h3>([\s\S]*?)<\/h3>/), regles = m && /^Règles/.test(m[1]);
+    const tete = regles ? `<p class="regnote">${note || '<b>⚙️ Ces règles sont celles de ta partie</b>, avec les réglages choisis sur l\'écran de départ. D\'autres réglages, d\'autres règles.'}</p>` : '';
+    return modal(tete + (m ? html.slice(m[0].length) : html), [{ label: '✕ Fermer', value: 1, top: true }], HELP_LAYER, m ? m[1] : 'Aide');
 }
 // « 📖 Règles » dans une fenêtre de résultat : les règles du jeu en cours (son bouton « ? »), par-dessus le résultat
 function reglesDessus() {
@@ -5994,6 +6077,103 @@ function showInstallHelp() {
     };
 }
 $('btn-install-help').addEventListener('click', showInstallHelp);
+// Écran de départ : la phrase qui donne envie, pour chaque style (icône, phrase) et pour chaque jeu.
+// Un jeu sans phrase ici montre le début de sa description (desc, dans sa déclaration).
+const STYLES = {
+    plis: ['🃏', 'Fournir, couper, compter les atouts : le cœur des jeux de cartes'],
+    bluff: ['😏', 'Miser, relancer, et garder un visage de marbre'],
+    casino: ['🎰', 'Toi contre la banque, sans risquer un sou'],
+    defausse: ['🧩', 'Assembler, poser, et vider sa main avant les autres'],
+    societe: ['🎲', 'Dés, plateaux et enquêtes, pour toute la famille'],
+    peche: ['🎣', 'Une carte bien choisie, et la table est à toi'],
+    attaque: ['⚔️', 'Bats la carte… ou ramasse tout'],
+    duel: ['🤺', 'Face à face, sans pitié'],
+    reussite: ['🧘', 'Seul avec les cartes, à ton rythme'],
+};
+const ACCROCHES = {
+    classique: 'Le jeu de cartes préféré des Français. Je prends, ou je passe ?',
+    coinche: 'La belote avec des enchères : vise haut, et coinche ceux qui rêvent !',
+    tarot: 'Garde sans ou garde contre ? Sauve ton Petit et mène le Bout du jeu.',
+    bridge: 'Le roi des jeux de cartes, avec chaque enchère expliquée en clair.',
+    whist: 'Le grand-père du bridge : zéro enchère, que du beau jeu.',
+    courtpiece: 'Choisis l\'atout en ne voyant que 5 cartes. Oseras-tu viser sept donnes de suite ?',
+    vingtneuf: 'Un atout secret, et le Valet plus fort que l\'As : le suspense à l\'indienne.',
+    spades: 'Annonce tes levées, tiens parole… ou tente le Nil, zéro levée !',
+    euchre: 'Cinq cartes, trois plis à faire : rapide, nerveux, et parfois en solitaire.',
+    pinochle: 'Deux cartes de chaque, des mariages et de grosses enchères : l\'Amérique en famille.',
+    rook: 'Quatre couleurs, des numéros, et un oiseau plus fort que tout.',
+    manille: 'Le jeu de Marius et de César : ici, c\'est le 10 le patron.',
+    jass: 'Glands, roses, écussons et grelots : la passion des Suisses.',
+    klaverjas: 'La belote des Néerlandais : trop gourmand, et tu es « nat » !',
+    baloot: 'La belote de Riyad, où un seul « gahwa » peut décider de la partie.',
+    tressette: 'Pas d\'atout, mais trois signes pour parler à ton partenaire.',
+    hearts: 'Ici, il faut perdre ! Et surtout ne pas ramasser la Dame…',
+    gongzhu: 'Fuis le cochon, attrape le mouton, et gare au 10 de trèfle.',
+    trix: 'Sois roi, choisis ton contrat, puis lance la course : cinq jeux en un.',
+    skat: 'Seul contre deux : le jeu qui passionne l\'Allemagne.',
+    schafkopf: 'Appelle un As : son propriétaire est ton allié… mais qui est-ce ?',
+    doppelkopf: 'Ton partenaire est à la table. À toi de deviner lequel.',
+    zole: 'Prends le talon, ou joue sans lui, seul contre deux.',
+    ganjifa: 'Des cartes rondes venues des palais de l\'Inde.',
+    brusquembille: 'Un jeu de 1718, toujours aussi malin.',
+    bourre: 'Partir ou passer ? Zéro pli, et c\'est toi qui remplis le pot.',
+    briscola: 'Trois cartes, un atout, et des grimaces à son partenaire.',
+    brisca: 'Trois cartes en main, 61 points à prendre : simple et redoutable.',
+    spar: 'Cinq plis, mais seul le dernier compte. Garde ta carte !',
+    aluette: 'Monsieur, Madame, le Borgne et la Vache : le jeu des mimiques.',
+    tute: 'Chante tes mariages, et réunis les quatre Rois pour tout gagner.',
+    mus: 'Quatre cartes, zéro pli, et l\'órdago : toute la partie sur un coup de bluff.',
+    poker: 'Bluff, sang-froid et tapis : le Texas Hold\'em, avec des jetons pour rire.',
+    teenpatti: 'Mise sans regarder tes cartes : tu paieras moitié moins !',
+    chinois: 'Treize cartes, trois mains à bâtir : le poker en casse-tête.',
+    blackjack: 'Encore une carte ? 21 n\'est peut-être pas loin…',
+    truc: 'Trois cartes, un cri, « Truc ! ». Ont-ils vraiment du jeu ?',
+    truco: 'Le bluff à l\'argentine : crie plus fort que tes cartes.',
+    rami: 'Suites, brelans et jokers : 51 points pour ouvrir, et c\'est parti.',
+    canasta: 'Sept cartes pour une canasta, et toute la défausse à rafler.',
+    chinchon: 'Ferme avant les autres, ou réussis les sept à la suite : ¡Chinchón!',
+    gin: 'Frapper tout de suite, ou attendre le gin parfait ?',
+    tongits: 'Bloque, défie, et surtout ne finis pas brûlé.',
+    cribbage: 'Quinze, une paire, une suite : chaque carte fait avancer ta cheville.',
+    bataille: 'Rien à calculer, tout à espérer : bataille !',
+    durak: 'Personne ne gagne, mais quelqu\'un sera « l\'idiot ». Pas toi, j\'espère.',
+    paska: 'Brûle le tas avec un 10, ou ramasse tout et râle en finnois.',
+    skit: 'D\'abord on ramasse, ensuite on se débarrasse. Bien ramasser, tout est là !',
+    yaniv: 'Garde peu de points, annonce « Yaniv ! »… et prie pour ne pas être battu.',
+    maumau: 'Un 7, et le voisin pioche. Un Valet, et tu changes tout.',
+    huit: 'L\'ancêtre du jeu de cartes de toutes les vacances : le 8 fait la loi.',
+    whot: 'Cercles, croix et étoiles : la star des tables du Nigeria.',
+    kadi: 'Questions, réponses, pénalités… et n\'oublie pas de dire « Niko Kadi ! »',
+    sjuan: 'Un domino de cartes où bloquer les autres est tout un art.',
+    doudizhu: 'Seul contre deux, avec des bombes et une fusée.',
+    guandan: '27 cartes, des bombes et un partenaire : la folie du moment en Chine.',
+    tienlen: 'Le 2 règne… jusqu\'à ce qu\'une bombe lui tombe dessus.',
+    president: 'Président ou Trou du cul ? Tout peut basculer à la manche suivante.',
+    nainjaune: '« Dame qui prend ! » : ramasse les jetons avant que la table se vide.',
+    grandroute: 'Mille kilomètres, des feux rouges, des pannes… et le coup fourré !',
+    partition: 'La partition a disparu le soir du concert. Qui, où, et avec quelle cachette ?',
+    chevaux: 'Un 6 pour sortir, un cheval à croquer : les souvenirs d\'enfance.',
+    guepard: 'Courir coûte des mangues : le plus pressé n\'est pas toujours le premier.',
+    couronnes: 'Un dragon, cinq couronnes, un ordre secret… et la sorcière du 7 !',
+    cavale: 'Tu vois son bus, pas son arrêt. Rattrape-le, ou sois le voleur !',
+    cannele: 'Achète Bordeaux rue par rue, et fais payer tes amis.',
+    yams: 'Cinq dés et ta propre grille : compose, lance, et vise le yam.',
+    pokerdas: 'Trois lancers pour un poker d\'as : le comptoir n\'attend que toi.',
+    dominos: 'Compte ce qui est sorti, bloque les autres, et crie « Domino ! »',
+    chkobba: 'Le jeu des cafés de Tunis : vide la table, et savoure.',
+    escoba: 'Fais 15, ramasse, et passe le balai sur la table !',
+    scopa: 'Un coup de balai à l\'italienne : la table vide, un point de plus.',
+    scopone: 'La Scopa à quatre : ton partenaire compte sur toi.',
+    koikoi: 'Fleurs, lune et saké : t\'arrêter… ou tout risquer d\'un « koi-koi ! »',
+    gostop: 'Go pour plus de points, Stop pour les garder. Le vertige coréen.',
+    hanaawase: 'Les cartes à fleurs du Japon, en douceur et en beauté.',
+    ronda: 'Prends la carte qu\'il vient de poser : ¡caída !',
+    crapette: 'Un duel de patiences où l\'on encombre joyeusement l\'autre.',
+    solitaire: 'Le grand classique : encore une, et j\'arrête. Promis.',
+    spider: 'Dix colonnes, deux jeux mêlés : tisse tes suites sans te coincer.',
+};
+const colle = t => t.replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');      // pas de « : » ou de « ! » seul en début de ligne
+const accroche = d => colle(ACCROCHES[d.id] || (d.desc || '').split(/(?<=[.!?]) /)[0]);
 // ---------------- Écran de départ ----------------
 // Les réglages de chaque jeu sont dans sa déclaration (reglages : des blocs de lignes ; voir commun/jeux.js).
 // Lignes toutes faites, communes à beaucoup de jeux :
@@ -6012,29 +6192,62 @@ function showStart() {
     c4sel();
     const st = $('start');
     let game = OPT.game in JEUX ? OPT.game : 'classique';
-    // la liste des jeux : une famille ou toutes (avec les derniers joués en tête), ou ce qu'on cherche
-    let fam = 'tous', cherche = '';
+    // Trois zones : les favoris (4 au plus, choisis par le joueur), les 4 derniers joués, et les styles qui se déplient.
+    // La fiche du jeu choisi (description, règles, réglages, favori, jouer) est un seul bloc, posé sous le jeu qu'on touche.
+    let ouvert = '', cherche = '', ou = '';                                // le style déplié ; ce qu'on cherche ; la zone où la fiche est ouverte ('' : fermée)
     const norm = t => String(t || '').replace(/<[^>]+>/g, ' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae');   // « coeur » trouve « cœur »
     const famDe = f => FAMILLES.find(x => x[0] === f) || [];
-    const tuile = d => `<button class="game-card${d.id === game ? ' sel' : ''}" data-game="${d.id}"><b>${d.nom}</b><small>${d.nomOrigine ? `<i>${d.nomOrigine}</i> · ` : ''}${d.sous}</small></button>`;
-    const groupe = (titre, jeux) => jeux.length ? `<div class="gfam"><div class="gfam-title">${titre}</div><div class="gfam-grid">${jeux.map(tuile).join('')}</div></div>` : '';
-    const tous = Object.values(JEUX);
-    const listeJeux = () => {
+    const tous = Object.values(JEUX).sort((a, b) => a.nom.localeCompare(b.nom, 'fr', { numeric: true }));
+    const favoris = () => (OPT.favoris || []).filter(k => k in JEUX).slice(0, 4);
+    const recents = () => (OPT.recents || []).filter(k => k in JEUX).slice(0, 4);
+    const enCours = d => { try { return !!d.partie(); } catch (e) { return false; } };
+    const etoile = k => `<button class="etoile${favoris().includes(k) ? ' on' : ''}" data-fav="${k}" title="${favoris().includes(k) ? 'Enlever des favoris' : 'Mettre en favori'}">${favoris().includes(k) ? '★' : '☆'}</button>`;
+    const tuile = d => `<button class="game-card" data-game="${d.id}"><b>${d.nom}</b><small>${enCours(d) ? '<i class="encours">▶ partie en cours</i>' : d.sous}</small></button>`;
+    const rangee = d => `<div class="jrang"><button class="game-card jlig" data-game="${d.id}"><b>${d.nom}${d.nomOrigine ? ` <i>${d.nomOrigine}</i>` : ''}</b><span class="acc">${accroche(d)}</span><small>${enCours(d) ? '<i class="encours">▶ partie en cours</i> · ' : ''}${d.sous} · ${d.pays}</small></button>${etoile(d.id)}</div>`;
+    const attente = $('fiche-attente'), fiche = $('fiche');
+    const dessine = () => {
+        attente.appendChild(fiche);                                         // la fiche est mise de côté pendant qu'on redessine
         let q = norm(cherche).trim();
         if (q.length > 4) q = q.replace(/(es|e|s)$/, '');                  // « espagne » trouve aussi « espagnol »
-        $('fam-chips').innerHTML = [['tous', 'Tous']].concat(FAMILLES.filter(([f]) => tous.some(d => d.famille === f)))
-            .map(([f, t, court]) => `<button data-fam="${f}"${f === fam && !q ? ' class="sel"' : ''}>${court || t}${f === 'tous' ? '' : ` <small>${tous.filter(d => d.famille === f).length}</small>`}</button>`).join('');
+        const F = favoris(), R = recents();
+        $('zone-favoris').hidden = $('zone-recents').hidden = !!q;
+        $('zone-favoris').innerHTML = `<div class="dtitre">⭐ Mes favoris</div><div class="dgrille">${F.map(k => tuile(JEUX[k])).join('')}${'<button class="game-card vide" data-vide="1"><b>☆</b><small>à choisir</small></button>'.repeat(4 - F.length)}</div>`;
+        $('zone-recents').innerHTML = R.length ? `<div class="dtitre">🕘 Derniers joués</div><div class="dgrille">${R.map(k => tuile(JEUX[k])).join('')}</div>` : '';
         if (q) {
-            const L = tous.filter(d => norm([d.nom, d.nomOrigine, d.sous, d.desc, d.origine, d.pays, famDe(d.famille)[1], famDe(d.famille)[3]].join(' ')).includes(q));
-            $('games').innerHTML = L.length ? groupe(`${L.length} jeu${L.length > 1 ? 'x' : ''} pour « ${cherche.trim().replace(/[<>&]/g, '')} »`, L)
-                : `<p class="gnone">Aucun jeu ne correspond à « ${cherche.trim().replace(/[<>&]/g, '')} ».</p>`;
-        } else if (fam === 'tous') {
-            const recents = (OPT.recents || []).filter(k => k in JEUX).slice(0, 4).map(k => JEUX[k]);
-            $('games').innerHTML = groupe('Derniers joués', recents) + FAMILLES.map(([f, t]) => groupe(t, tous.filter(d => d.famille === f))).join('');
-        } else $('games').innerHTML = groupe(famDe(fam)[1], tous.filter(d => d.famille === fam));
+            const L = tous.filter(d => norm([d.nom, d.nomOrigine, d.sous, d.desc, d.origine, d.pays, accroche(d), famDe(d.famille)[1], famDe(d.famille)[3]].join(' ')).includes(q)), t = cherche.trim().replace(/[<>&]/g, '');
+            $('zone-styles').innerHTML = L.length ? `<div class="dtitre">${L.length} jeu${L.length > 1 ? 'x' : ''} pour « ${t} »</div><div class="jliste">${L.map(rangee).join('')}</div>` : `<p class="gnone">Aucun jeu ne correspond à « ${t} ».</p>`;
+        } else $('zone-styles').innerHTML = `<div class="dtitre">🗂️ Tous les jeux, par style <small>(${tous.length})</small></div>` + FAMILLES.filter(([f]) => tous.some(d => d.famille === f)).map(([f, t]) => {
+            const L = tous.filter(d => d.famille === f), I = STYLES[f] || ['🃏', ''];
+            return `<div class="style${ouvert === f ? ' ouvert' : ''}"><button class="stete" data-style="${f}" aria-expanded="${ouvert === f}"><span class="sic">${I[0]}</span><span class="stx"><b>${t} <small>${L.length}</small></b><span>${I[1]}</span></span><span class="sfl">${ouvert === f ? '▴' : '▾'}</span></button>${ouvert === f ? `<div class="jliste">${L.map(rangee).join('')}</div>` : ''}</div>`;
+        }).join('');
+        const z = ou && $('zone-' + ou), c = z && !z.hidden && z.querySelector(`.game-card[data-game="${game}"]`);
+        st.querySelectorAll('.game-card').forEach(b => b.classList.toggle('sel', b === c));
+        if (c) (c.closest('.jrang') || c.closest('.dgrille')).after(fiche);
     };
-    $('fam-chips').addEventListener('click', e => { const b = e.target.closest('[data-fam]'); if (!b) return; fam = b.dataset.fam; cherche = $('jeu-cherche').value = ''; listeJeux(); });
-    $('jeu-cherche').addEventListener('input', () => { cherche = $('jeu-cherche').value; listeJeux(); });
+    const visible = el => { const r = el.getBoundingClientRect(); if (r.top < 8 || r.bottom > innerHeight - 8) el.scrollIntoView({ block: r.height > innerHeight - 16 || r.top < 8 ? 'start' : 'nearest', behavior: TEST ? 'auto' : 'smooth' }); };
+    // choisir un jeu dans une zone ; le toucher à nouveau referme sa fiche
+    const choisir = (k, zone) => {
+        if (k === game && ou === zone) ou = ''; else { if (k !== game) { delete E.speed; $('fiche-reglages').hidden = true; } game = k; ou = zone; }
+        dessine(); refresh();
+        if (ou) visible(fiche);
+    };
+    window.choisirJeu = k => { cherche = $('jeu-cherche').value = ''; ouvert = JEUX[k].famille; ou = ''; choisir(k, 'styles'); $('fiche-reglages').hidden = false; refresh(); };      // ouvrir la fiche d'un jeu et ses réglages directement (essais automatiques)
+    // les favoris : 4 au plus ; au cinquième, on demande lequel remplacer
+    const garde = L => { OPT = Object.assign({}, OPT, { favoris: L }); saveJSON('belote_options', OPT); dessine(); refresh(); };
+    const favori = k => {
+        const L = favoris();
+        if (L.includes(k)) { if (ou === 'favoris' && game === k) ou = ''; garde(L.filter(x => x !== k)); return; }
+        if (L.length < 4) { garde(L.concat(k)); return; }
+        modal(`<h3>⭐ Quatre favoris au plus</h3><p>Lequel laisse sa place à <b>${JEUX[k].nom}</b> ?</p>`, L.map(x => ({ label: JEUX[x].nom, value: x })).concat({ label: 'Annuler', value: '', sec: true }), 2).then(x => { if (x) garde(L.map(y => (y === x ? k : y))); });
+    };
+    st.addEventListener('click', e => {
+        const f = e.target.closest('[data-fav]'), s = e.target.closest('[data-style]'), c = e.target.closest('.game-card[data-game]');
+        if (f) { favori(f.dataset.fav); return; }
+        if (e.target.closest('[data-vide]')) { modal('<h3>⭐ Mes favoris</h3><p>Déplie un style, puis touche l\'étoile ☆ à côté d\'un jeu : il viendra se ranger ici. Tu peux en choisir quatre, et en changer quand tu veux.</p>', [{ label: 'D\'accord', value: 1 }], 2); return; }
+        if (s) { ouvert = ouvert === s.dataset.style ? '' : s.dataset.style; if (ou === 'styles') ou = ''; dessine(); if (ouvert) { const h = st.querySelector(`[data-style="${ouvert}"]`); if (h.getBoundingClientRect().top < 0 || h.getBoundingClientRect().top > innerHeight * 0.5) h.scrollIntoView({ block: 'start', behavior: TEST ? 'auto' : 'smooth' }); } return; }
+        if (c) choisir(c.dataset.game, c.closest('.dzone').id.slice(5));
+    });
+    $('jeu-cherche').addEventListener('input', () => { cherche = $('jeu-cherche').value; if (ou) ou = ''; dessine(); });
     // les réglages choisis : une valeur par clé (les noms sont partagés par tous les jeux ; la vitesse est propre à chacun)
     const E = {};
     const lignes = d => (d.reglages || []).flatMap(b => [...(b.lignes || []), ...(b.cles || [])]);
@@ -6057,12 +6270,19 @@ function showStart() {
     };
     const blocHTML = (b, o) => (b.visible && !b.visible(o) ? '' : b.html ? b.html(o) :
         '<div class="opt-block">' + b.lignes.map((r, i) => ligneHTML(r, i, o)).join('') + (b.texte ? `<div class="vals">${b.texte(o)}</div>` : '') + '</div>');
+    // les réglages choisis, en clair : [titre, choix] ; ni la vitesse ni les noms, qui ne changent pas les règles
+    const choixFaits = (d, o) => (d.reglages || []).filter(b => !b.visible || b.visible(o)).flatMap(b => b.lignes || []).filter(l => l.choix && l !== VITESSE && (!l.visible || l.visible(o))).map(l => { const c = l.choix.find(x => x[0] === o[l.cle]); return c && [l.titre || '', String(typeof c[1] === 'function' ? c[1](o) : c[1]).replace(/<small[\s\S]*?<\/small>/g, '')]; }).filter(Boolean);
     const resume = $('btn-resume');
     const refresh = () => {
         const d = JEUX[game], o = etat(d);
         $('gp-name').textContent = jeuTitre(d.id);
-        $('gp-desc').textContent = d.desc || '';
-        st.querySelectorAll('.game-card').forEach(b => b.classList.toggle('sel', b.dataset.game === game));
+        $('gp-desc').textContent = colle(d.desc || '');
+        $('gp-sous').textContent = `${d.sous} · ${d.pays}`;
+        const fav = favoris().includes(d.id);
+        $('btn-favori').className = fav ? 'on' : ''; $('btn-favori').innerHTML = fav ? '★ Favori<small>toucher pour enlever</small>' : '☆ Favori<small>l\'ajouter en haut</small>';
+        $('btn-reglages').classList.toggle('on', !$('fiche-reglages').hidden); $('btn-reglages').querySelector('small').textContent = $('fiche-reglages').hidden ? 'les changer' : 'les refermer';
+        const ch = choixFaits(d, o);
+        $('gp-choix').innerHTML = ch.length ? `<b>Réglages choisis</b> : ${ch.map(([t, c]) => (t && /^(oui|non)\b|^[−+\d]([−+\d ]|et|ou)*$/i.test(c.trim()) ? `${t} : ${c}` : c)).join(' · ')}` : '';
         $('reglages').innerHTML = (d.reglages || []).map(b => blocHTML(b, o)).join('');
         // les noms : ce qui est enregistré
         st.querySelectorAll('#reglages [data-name]').forEach(inp => { inp.value = pname0(+inp.dataset.name); });
@@ -6074,15 +6294,11 @@ function showStart() {
         // bouton « Reprendre » : la partie enregistrée du jeu choisi
         const part = d.partie();
         resume.hidden = !part;
-        if (part) resume.textContent = d.reprise(part);
+        if (part) resume.textContent = '▶ ' + d.reprise(part);
+        $('btn-start').textContent = part ? '🃏 Nouvelle partie' : '▶ Jouer'; $('btn-start').classList.toggle('second', !!part);
     };
-    $('games').addEventListener('click', e => {
-        const b = e.target.closest('.game-card');
-        if (!b) return;
-        game = b.dataset.game; delete E.speed; refresh();
-        const r = $('game-panel').getBoundingClientRect();                 // la description du jeu choisi doit être visible
-        if (r.top > innerHeight - 160) $('game-panel').scrollIntoView({ block: 'center', behavior: 'smooth' });
-    });
+    $('btn-reglages').addEventListener('click', () => { const f = $('fiche-reglages'); f.hidden = !f.hidden; refresh(); if (!f.hidden) $('btn-reglages').scrollIntoView({ block: 'start', behavior: TEST ? 'auto' : 'smooth' }); });
+    $('btn-favori').addEventListener('click', () => favori(game));
     // un réglage touché : bouton (data-r + data-i : la ligne et le choix ; data-v : une valeur écrite telle quelle) ou case à cocher
     $('reglages').addEventListener('click', e => {
         const b = e.target.closest('button[data-r]');
@@ -6112,7 +6328,8 @@ function showStart() {
     });
     $('btn-start-rules').addEventListener('click', () => {
         const d = JEUX[game];
-        showHelp(d.regles(etat(d)) + '<p style="font-size:12px;color:#777">Ces règles tiennent compte des options choisies sur l\'écran de départ.</p>');
+        const o = etat(d), ch = choixFaits(d, o);
+        showHelp(d.regles(o), `<b>⚙️ Ces règles suivent les réglages que tu as choisis.</b> Change un réglage, et cette page change aussi.${ch.length ? `<br><small>${ch.map(([t, c]) => (t ? t + ' : ' : '') + `<b>${c}</b>`).join(' · ')}</small>` : ''}`);
     });
     resume.addEventListener('click', () => {
         st.hidden = true;
@@ -6132,8 +6349,8 @@ function showStart() {
         st.hidden = true;
         d.lancer(o);
     });
-    listeJeux();
-    refresh();
+    if (recents().length) { game = recents()[0]; ou = 'recents'; }          // le dernier jeu joué est ouvert : il n'y a plus qu'à toucher « Jouer » ou « Reprendre »
+    dessine(); refresh();
     st.hidden = false;
 }
 const recentsAvec = k => [k].concat((OPT.recents || []).filter(x => x !== k)).slice(0, 8);
@@ -20311,6 +20528,613 @@ declareJeu({
     lancer: o => gzStart({ n: o.gzN, but: o.gzBut, montre: o.gzMontre, grand: o.gzGrand, haut: o.gzHaut }),
     regles: o => avecTemp(GZ, { n: o.gzN, O: gzReg({ but: o.gzBut, montre: o.gzMontre, grand: o.gzGrand, haut: o.gzHaut }) }, gzRulesHTML),
     test: T => gzStart(T),
+});
+// =====================================================================
+// LE TRIX (تركس, Liban, Syrie, Jordanie, Palestine) : 52 cartes, à 4, chacun pour soi ou 2 contre 2.
+// Quatre « royaumes » de cinq donnes : le roi du moment choisit chaque fois un contrat qu'il n'a pas encore joué.
+//   roi      ne pas ramasser le Roi de cœur (−75)          dames  ne pas ramasser les Dames (−25 chacune)
+//   carreaux ne pas ramasser les carreaux (−10 chacun)     plis   ne pas faire de plis (−15 chacun)
+//   trix     la course : on pose à partir des Valets, +200, +150, +100, +50
+//   complexe les quatre premiers contrats en une seule donne (la formule courte)
+// Places : 0 toi, 1 Ouest, 2 Nord, 3 Est ; on joue vers la droite : 0 → 3 → 2 → 1 → 0.
+// Cartes : un nombre de 0 à 51 : couleur × 13 + (force − 2) ; couleurs 0 ♠, 1 ♥, 2 ♦, 3 ♣ ; force 2 à 14 (l'As).
+// =====================================================================
+const TX = { active: false, S: null, O: { equipes: false, formule: 'royaumes', double: true, coeur: false, force: false, val: 'normal', ordre: 'libre' }, J: [0, 0, 0, 0], roi: -1, faits: [[], [], [], []], donne: 1, history: [], over: false, sel: null, msel: [], occupe: false, gen: 0, errs: [] };
+const TX_ROI = 24, TX_DAMES = [10, 23, 36, 49], TX_PLACES = [200, 150, 100, 50];
+const txS = c => (c / 13) | 0, txV = c => c % 13 + 2, txNext = p => (p + 3) % 4, txPart = p => (p + 2) % 4;
+const txListe = O => (O.formule === 'complexe' ? (O.ordre === 'jordanie' ? ['trix', 'complexe'] : ['complexe', 'trix']) : O.ordre === 'jordanie' ? ['trix', 'dames', 'roi', 'carreaux', 'plis'] : ['roi', 'dames', 'carreaux', 'plis', 'trix']);
+const txNbDonnes = O => 4 * txListe(O).length;
+const txDoublables = k => (k === 'roi' ? [TX_ROI] : k === 'dames' ? TX_DAMES : k === 'complexe' ? [TX_ROI].concat(TX_DAMES) : []);
+// ce que coûte une carte (ou un pli) dans un contrat
+const txCarreau = O => (O.val === 'echange' ? 15 : 10), txPli = O => (O.val === 'echange' ? 10 : 15);
+function txCout(k, c, O) {
+    const C = k === 'complexe';
+    return ((k === 'roi' || C) && c === TX_ROI ? 75 : 0) + ((k === 'dames' || C) && c % 13 === 10 ? 25 : 0) + ((k === 'carreaux' || C) && txS(c) === 2 ? txCarreau(O) : 0);
+}
+const txCoutPli = (k, O) => (k === 'plis' || k === 'complexe' ? txPli(O) : 0);
+
+function txNouvelle(roi, rnd = Math.random) {
+    const d = Array.from({ length: 52 }, (_, c) => c);
+    for (let i = 51; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    const hands = [[], [], [], []], r = roi >= 0 ? roi : 0;
+    d.forEach((c, i) => hands[(r + 3 * (i + 1)) % 4].push(c));
+    const t = roi >= 0 ? roi : hands.findIndex(h => h.includes(18));                       // première donne : le 7 de cœur fait le premier roi
+    return { hands, dist: hands.map(h => h.slice()), ph: 'choix', k: null, roi: t, ex: {}, turn: t, lead: t, trick: [], last: null, log: [], pris: [[], [], [], []], np: [0, 0, 0, 0], pts: [0, 0, 0, 0], reste: 0, pos: [null, null, null, null], sortis: [], sans: [[], [], [], []], joues: 0, dernier: null, over: false };
+}
+// quatre 2, ou trois 2 et le 3 de la quatrième couleur : au Trix, on peut demander une nouvelle donne
+function txMainNulle(H) { const D = [0, 1, 2, 3].filter(s => H.includes(s * 13)); return D.length === 4 || (D.length === 3 && H.includes([0, 1, 2, 3].find(s => !D.includes(s)) * 13 + 1)); }
+function txCommence(S, k) {
+    S.k = k; S.ex = {}; S.turn = S.lead = S.roi; S.ph = k === 'trix' ? 'trix' : 'joue';
+    S.reste = k === 'roi' ? 1 : k === 'dames' ? 4 : k === 'carreaux' ? 13 : 99;               // combien de cartes qui coûtent sont encore en jeu : à zéro, la donne s'arrête
+}
+const txMontrables = (S, p) => S.hands[p].filter(c => txDoublables(S.k).includes(c));
+// --- Les plis ---
+function txLegales(S, p, O) {
+    const H = S.hands[p];
+    if (!S.trick.length) { if (S.k === 'roi' && !O.coeur) { const N = H.filter(c => txS(c) !== 1); if (N.length) return N; } return H; }
+    const s = txS(S.trick[0].c), F = H.filter(c => txS(c) === s);
+    if (F.length) return F;
+    if (O.force && S.k !== 'complexe') { const P = H.filter(c => txCout(S.k, c, O)); if (P.length) return P; }
+    return H;
+}
+const txMaitre = T => T.reduce((w, x) => (!w || (txS(x.c) === txS(w.c) && x.c > w.c) ? x : w), null);
+function txPose(S, p, c, O) {                                                             // sans vérifier : l'ordinateur s'en sert aussi pour imaginer la suite
+    const H = S.hands[p]; H.splice(H.indexOf(c), 1);
+    S.trick.push({ p, c });
+    if (S.trick.length < 4) { S.turn = txNext(p); return -1; }
+    const w = txMaitre(S.trick).p, l = S.trick[0].p;
+    S.pts[w] -= txCoutPli(S.k, O); S.np[w]++;
+    for (const x of S.trick) {
+        const v = txCout(S.k, x.c, O);
+        if (!v) continue;
+        S.reste--; S.pris[w].push(x.c);
+        if (S.ex[x.c] === undefined) { S.pts[w] -= v; continue; }
+        const e = x.c === TX_ROI ? 75 : 25, h = S.ex[x.c];                                  // montrée : le double pour qui la prend, et autant de gagné pour celui qui l'avait
+        S.pts[w] -= v - e;                                                                  // (la Dame de carreau, dans le « complexe » : le carreau reste simple)
+        if (h !== w) { S.pts[w] -= 2 * e; S.pts[h] += e; } else if (l === h) S.pts[w] -= e; else { S.pts[w] -= 2 * e; S.pts[l] += e; }
+    }
+    S.turn = S.lead = w;
+    return w;
+}
+const txFini = S => S.reste <= 0 || !S.hands[S.turn].length;
+function txJoue(S, p, c, O) {
+    if (S.over || S.ph !== 'joue' || S.turn !== p || !S.hands[p].includes(c) || !txLegales(S, p, O).includes(c)) return null;
+    const avant = S.pts.slice(), w = txPose(S, p, c, O), r = { p, c };
+    if (w < 0) return r;
+    r.w = w; r.pris = S.trick.map(x => x.c).filter(x => txCout(S.k, x, O)); r.d = S.pts.map((x, q) => x - avant[q]);
+    S.last = { trick: S.trick, w, d: r.d }; S.log.push(S.last); S.trick = [];
+    if (txFini(S)) { S.over = true; r.fin = true; }
+    return r;
+}
+// --- La course (Trix) : pos[couleur] = [la plus basse, la plus haute] déjà posées ---
+const txPosable = (S, c) => { const z = S.pos[txS(c)], v = c % 13; return z ? v === z[0] - 1 || v === z[1] + 1 : v === 9; };
+const txPosables = (S, p) => S.hands[p].filter(c => txPosable(S, c));
+function txAvance(S, p) { let q = p; do q = txNext(q); while (S.sortis.includes(q)); S.turn = q; }
+function txMet(S, p, c) {                                                                 // c = −1 : il passe
+    S.joues++;
+    if (c >= 0) {
+        const H = S.hands[p], s = txS(c), v = c % 13, z = S.pos[s];
+        H.splice(H.indexOf(c), 1);
+        if (!z) S.pos[s] = [v, v]; else if (v < z[0]) z[0] = v; else z[1] = v;
+        if (!H.length) { S.pts[p] = TX_PLACES[S.sortis.length]; S.sortis.push(p); if (S.sortis.length === 3) { const d = [0, 1, 2, 3].find(q => !S.sortis.includes(q)); S.sortis.push(d); S.pts[d] = 50; return; } }
+    }
+    txAvance(S, p);
+}
+function txCourse(S, p, c) {
+    if (S.over || S.ph !== 'trix' || S.turn !== p) return null;
+    const L = txPosables(S, p);
+    if (c < 0 ? L.length : !L.includes(c)) return null;
+    if (c < 0) for (let x = 0; x < 52; x++) if (txPosable(S, x) && !S.sans[p].includes(x)) S.sans[p].push(x);      // il a passé : tout le monde sait qu'il n'a pas ces cartes-là
+    txMet(S, p, c);
+    const r = { p, c }; S.log.push(r); S.dernier = r;
+    if (S.sortis.length === 4) { S.over = true; r.fin = true; }
+    return r;
+}
+const txDeuxVus = (S, O) => O.equipes && S.k === 'trix' && S.joues >= 4;                     // 2 contre 2 : après le premier tour, chacun montre ses 2
+
+// --- L'ordinateur ---
+// Il ne connaît que sa main, les cartes montrées et ce qui a été joué. Il imagine les mains cachées, finit la donne avec des règles simples, et garde ce qui réussit le mieux.
+function txSait(S, O) {                                                                   // vues : déjà jouées ; vide[q][couleur] : q n'a pas fourni ; lieu[carte] : on sait qui l'a
+    const vues = new Uint8Array(52), vide = S.hands.map(() => [false, false, false, false]), lieu = {};
+    if (S.k === 'trix') { for (const x of S.log) if (x.c >= 0) vues[x.c] = 1; if (txDeuxVus(S, O)) S.hands.forEach((h, q) => h.forEach(c => { if (c % 13 === 0) lieu[c] = q; })); }
+    else for (const T of S.log.map(x => x.trick).concat([S.trick])) for (const x of T) { vues[x.c] = 1; if (txS(x.c) !== txS(T[0].c)) vide[x.p][txS(T[0].c)] = true; }
+    for (const c in S.ex) if (!vues[c]) lieu[c] = S.ex[c];
+    return { vues, vide, lieu };
+}
+function txMonde(S, p, K, rnd = Math.random) {
+    const H = S.hands.map((h, q) => (q === p ? h.slice() : [])), R = [], non = (q, c) => K.vide[q][txS(c)] || S.sans[q].includes(c);
+    for (let c = 0; c < 52; c++) { if (K.vues[c] || H[p].includes(c)) continue; if (K.lieu[c] !== undefined) H[K.lieu[c]].push(c); else R.push(c); }
+    for (let i = R.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [R[i], R[j]] = [R[j], R[i]]; }
+    const nv = c => [0, 1, 2, 3].filter(q => q !== p && non(q, c)).length, N = {}; for (const c of R) N[c] = nv(c); R.sort((a, b) => N[b] - N[a]);      // d'abord les cartes qui ont le moins de places possibles
+    let essais = 0;
+    const place = i => {
+        if (i === R.length) return true;
+        if (++essais > 3000) return false;
+        const Q = []; for (let q = 0; q < 4; q++) if (q !== p && !non(q, R[i])) for (let k = S.hands[q].length - H[q].length; k > 0; k--) Q.push(q);
+        const vu = new Set();
+        while (Q.length) { const q = Q.splice(Math.floor(rnd() * Q.length), 1)[0]; if (vu.has(q)) continue; vu.add(q); H[q].push(R[i]); if (place(i + 1)) return true; H[q].pop(); }
+        return false;
+    };
+    return place(0) ? H : null;
+}
+const txCopie = (S, H) => ({ k: S.k, ph: S.ph, roi: S.roi, hands: H.map(h => h.slice()), ex: S.ex, turn: S.turn, lead: S.lead, trick: S.trick.slice(), pris: [[], [], [], []], np: S.np.slice(), pts: S.pts.slice(), reste: S.reste, pos: S.pos.map(z => z && z.slice()), sortis: S.sortis.slice(), joues: S.joues });
+function txSimple(W, p, L, vues, O) {                                                     // un joueur raisonnable, sans calcul : ne pas prendre ce qui coûte
+    if (L.length === 1) return L[0];
+    const H = W.hands[p], T = W.trick, k = W.k, dehors = c => !vues[c] && !H.includes(c), prix = c => txCout(k, c, O) * (W.ex[c] !== undefined ? 2 : 1);
+    const danger = c => {                                                                   // une carte au-dessus d'une carte qui coûte, encore cachée chez un autre
+        const s = txS(c), dame = s * 13 + 10;
+        return ((k === 'roi' || k === 'complexe') && c === 25 && dehors(TX_ROI) ? 60 : 0) + ((k === 'dames' || k === 'complexe') && c > dame && dehors(dame) ? 25 : 0);
+    };
+    let best = L[0], bs = Infinity;
+    if (!T.length) {
+        for (const c of L) {
+            const s = txS(c), v = txV(c); let hi = 0, lo = 0;
+            for (let x = s * 13; x < s * 13 + 13; x++) if (dehors(x)) { if (x > c) hi++; else lo++; }
+            let z = v - 2 * hi;
+            if (!(hi + lo)) z = 40 + v; else if (!hi) z = 25 + v;
+            z += danger(c) + (k === 'carreaux' && s === 2 ? 6 : 0) + (prix(c) >= 25 ? (hi ? 15 : 60) : 0);
+            if ((k === 'dames' || k === 'roi') && hi && !H.some(x => txS(x) === s && prix(x)) && dehors(k === 'roi' ? TX_ROI : s * 13 + 10) && (k === 'dames' || s === 1)) z -= 6;      // faire sortir la carte qui coûte
+            if (z < bs) { bs = z; best = c; }
+        }
+        return best;
+    }
+    const s = txS(T[0].c), m = txMaitre(T), der = T.length === 3; let tv = txCoutPli(k, O); for (const x of T) tv += prix(x.c);
+    if (txS(L[0]) !== s) {                                                                 // défausse
+        const ami = O.equipes && m.p === txPart(p) ? -1 : 1;
+        for (const c of L) { const z = (prix(c) ? 200 + 10 * prix(c) : 0) * ami + danger(c) * 6 + txV(c) * 4 + (H.filter(x => txS(x) === txS(c)).length < 3 ? 12 : 0); if (-z < bs) { bs = -z; best = c; } }
+        return best;
+    }
+    const F = L.slice().sort((a, b) => a - b), sous = F.filter(c => c < m.c), sur = F.filter(c => c > m.c), sain = sur.filter(c => !prix(c) || prix(c) < 25);
+    if (sous.length) {
+        const P = sous.filter(c => prix(c) >= 25); if (P.length && !(O.equipes && m.p === txPart(p))) return P[P.length - 1];
+        if (der && !tv && sain.length && txV(sain[sain.length - 1]) > 10) return sain[sain.length - 1];       // le dernier, un pli gratuit : une grosse carte de moins
+        return sous[sous.length - 1];
+    }
+    if (sain.length) return der || (!tv && !sain.some(danger)) ? sain[sain.length - 1] : sain[0];
+    return F[0];
+}
+function txSimpleT(W, p, L, vues) {                                                       // la course : ouvrir la route à ses propres cartes, pas à celles des autres
+    if (L.length === 1) return L[0];
+    const H = W.hands[p]; let best = L[0], bs = -Infinity;
+    for (const c of L) {
+        const s = txS(c) * 13, v = c % 13; let z = 0;
+        if (v >= 9) for (let x = v + 1; x < 13; x++) if (!vues[s + x]) z += H.includes(s + x) ? 4 : -1;
+        if (v <= 9) for (let x = v - 1; x >= 0; x--) if (!vues[s + x]) z += H.includes(s + x) ? 4 : -1;
+        if (z > bs) { bs = z; best = c; }
+    }
+    return best;
+}
+function txFinit(W, vues, O) {                                                            // la donne jusqu'au bout, avec des joueurs raisonnables
+    if (W.ph === 'trix') { while (W.sortis.length < 4) { const p = W.turn, L = txPosables(W, p), c = L.length ? txSimpleT(W, p, L, vues) : -1; if (c >= 0) vues[c] = 1; txMet(W, p, c); } }
+    else while (!txFini(W)) { const p = W.turn, c = txSimple(W, p, txLegales(W, p, O), vues, O); vues[c] = 1; if (txPose(W, p, c, O) >= 0) W.trick = []; }
+    return W.pts;
+}
+const txEcart = (P, p, O) => (O.equipes ? (P[p] + P[txPart(p)] - P[(p + 1) % 4] - P[(p + 3) % 4]) / 2 : P[p] - (P[0] + P[1] + P[2] + P[3] - P[p]) / 3);
+const txEssais = o => (o && o.essais) || (TEST && TEST.txEssais) || 60;
+const txNaif = p => !!(TEST && TEST.txSimple && TEST.txSimple.includes(p));
+function txAi(p, o = {}) {                                                                // quelle carte jouer (ou poser) ?
+    const S = TX.S, O = TX.O, T = S.ph === 'trix', L = T ? txPosables(S, p) : txLegales(S, p, O), K = txSait(S, O);
+    if (!L.length) return -1;
+    if (L.length === 1) return L[0];
+    if (txNaif(p)) return T ? txSimpleT(S, p, L, K.vues) : txSimple(S, p, L, K.vues, O);
+    const som = L.map(() => 0), N = txEssais(o), t0 = Date.now();
+    for (let k = 0; k < N && (k < 10 || Date.now() - t0 < 450); k++) {
+        const H = txMonde(S, p, K);
+        if (!H) continue;
+        L.forEach((c, i) => { const W = txCopie(S, H), v = K.vues.slice(); v[c] = 1; if (T) txMet(W, p, c); else if (txPose(W, p, c, O) >= 0) W.trick = []; som[i] += txEcart(txFinit(W, v, O), p, O); });
+    }
+    return L[som.indexOf(Math.max(...som))];
+}
+// Que choisir ? Chaque contrat est joué en imagination avec cette main. On compte l'écart avec les autres joueurs : une main moyenne donne environ 0 pour tous les contrats, même le Trix.
+function txEstime(p, C, o = {}) {
+    const S = TX.S, O = TX.O, K = txSait(S, O), som = C.map(() => 0), N = txEssais(o), t0 = Date.now(); let nb = 0;
+    for (let k = 0; k < N && (k < 12 || Date.now() - t0 < 600); k++, nb++) {
+        const H = txMonde(S, p, K);
+        C.forEach((x, i) => { const W = txCopie(S, H); txCommence(W, x); som[i] += txEcart(txFinit(W, new Uint8Array(52), O), p, O); });
+    }
+    return som.map(x => x / nb);
+}
+const txReste = p => { const L = txListe(TX.O).filter(k => !TX.faits[p].includes(k)); return TX.O.ordre === 'jordanie' ? L.slice(0, 1) : L; };
+function txAiChoix(p, o) {
+    const C = txReste(p);
+    if (C.length === 1) return C[0];
+    if (txNaif(p)) return C[0];
+    const E = txEstime(p, C, o);
+    return C[E.indexOf(Math.max(...E))];
+}
+// Quelles cartes montrer ? Chacune est essayée seule, avec et sans : il la montre si ça lui rapporte.
+function txAiMontre(p, o) {
+    const S = TX.S, O = TX.O, E = txMontrables(S, p);
+    if (!E.length || txNaif(p)) return [];
+    const K = txSait(S, O), som = E.map(() => 0), N = txEssais(o), t0 = Date.now(); let nb = 0;
+    const joue = (H, ex) => { const W = txCopie(S, H); txCommence(W, S.k); W.ex = ex; return txEcart(txFinit(W, new Uint8Array(52), O), p, O); };
+    for (let k = 0; k < N && (k < 12 || Date.now() - t0 < 450); k++, nb++) { const H = txMonde(S, p, K), z = joue(H, {}); E.forEach((c, i) => { som[i] += joue(H, { [c]: p }) - z; }); }
+    return E.filter((c, i) => som[i] / nb > (c === TX_ROI ? 10 : 14));
+}
+// --- Les contrats, en clair : [nom, mot arabe, signe, ce qu'il faut faire] ---
+const TX_K = {
+    roi: ['Roi de cœur', 'Cheikh el-koubba', '👑', () => 'ne ramasse pas le Roi de cœur : −75'],
+    dames: ['Dames', 'Banat, « les filles »', '👸', () => 'ne ramasse pas les Dames : −25 chacune'],
+    carreaux: ['Carreaux', 'Dinari', '♦', O => `ne ramasse pas les carreaux : −${txCarreau(O)} chacun`],
+    plis: ['Plis', 'Ltoosh, « les claques »', '🖐️', O => `ne fais pas de plis : −${txPli(O)} chacun`],
+    trix: ['Trix', 'Trix', '🏃', () => 'pose toutes tes cartes à partir des Valets : +200, +150, +100, +50'],
+    complexe: ['Complexe', 'Complexe', '🌪️', O => `tout coûte : Roi de cœur −75, Dames −25, carreaux −${txCarreau(O)}, plis −${txPli(O)}`],
+};
+const txKN = k => TX_K[k][0];
+const txName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, PLACES[p]));
+const txQ = p => (p === 0 ? 'Tu' : txName(p));
+const txL = c => ({ 11: 'V', 12: 'D', 13: 'R', 14: 'A' })[txV(c)] || String(txV(c));
+const txCoul = c => 'SHDC'[txS(c)], txRouge = c => txS(c) === 1 || txS(c) === 2;
+const txArt = c => `${({ 11: 'le Valet', 12: 'la Dame', 13: 'le Roi', 14: 'l\'As' })[txV(c)] || 'le ' + txV(c)} de ${SUIT_NAME[txCoul(c)]}`;
+const txCourt = c => `<span class="${txRouge(c) ? 'r' : ''}">${txL(c)}${SYM[txCoul(c)]}</span>`;
+const txSg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+const txHumain = p => p === 0 && !(TEST && TEST.txBots);
+const txPeut = () => TX.active && TX.S && !TX.S.over && !TX.occupe && (TX.S.ph === 'choix' ? txHumain(TX.S.roi) : TX.S.ph === 'montre' || TX.S.ph === 'redonne' ? txHumain(0) : txHumain(TX.S.turn));
+const txTrie = H => H.slice().sort((a, b) => [0, 1, 3, 2].indexOf(txS(a)) - [0, 1, 3, 2].indexOf(txS(b)) || b - a);      // ♠ ♥ ♣ ♦ : couleurs alternées
+const txEq = (J, p) => J[p] + J[txPart(p)];
+const txTot = p => (TX.O.equipes ? txEq(TX.J, p) : TX.J[p]);
+const txDe = p => (p ? deNm(txName(p)) : 'de toi'), txRoyaume = p => (p ? `royaume ${txDe(p)}` : 'ton royaume');
+
+// --- Affichage ---
+function txCardEl(c, cls = '') {
+    const d = document.createElement('div'), s = txCoul(c), S = TX.S;
+    d.className = `card ${RED[s] ? 'red' : ''} ${S.ex[c] !== undefined ? 'txx' : ''} ${cls}`; d.dataset.id = c;
+    d.innerHTML = `<div class="rk">${txL(c)}<span>${SUI(s)}</span></div><div class="mid">${SUI(s)}</div>`;
+    return d;
+}
+function txSlot(p) {
+    const S = TX.S, viv = S.trick.length, T = viv ? S.trick : S.last ? S.last.trick : [], x = T.find(y => y.p === p), d = document.createElement('div');
+    d.className = `txslot tx${p}` + (viv ? (txMaitre(S.trick).p === p ? ' maitre' : '') : S.last ? ' fini' + (S.last.w === p ? ' win' : '') : '');
+    d.appendChild(x ? txCardEl(x.c) : Object.assign(document.createElement('div'), { className: 'txvide' }));
+    return d;
+}
+function txPrisT(S, p) {                                                                   // ce qu'il a ramassé, en court
+    const L = S.pris[p], t = [], nd = L.filter(c => c % 13 === 10).length, nc = L.filter(c => txS(c) === 2).length, k = S.k, C = k === 'complexe';
+    if (L.includes(TX_ROI)) t.push('👑');
+    if (nd && (C || k === 'dames')) t.push(`👸${nd > 1 ? nd : ''}`);
+    if (nc && (C || k === 'carreaux')) t.push(`<span class="r">♦</span>${nc}`);
+    if (S.np[p] && k === 'plis') t.push(`🖐️${S.np[p]}`);
+    return t.join(' ');
+}
+const txMontrees = p => Object.keys(TX.S.ex).map(Number).filter(c => TX.S.ex[c] === p && TX.S.hands[p].includes(c));
+const txMini = c => `<span class="txmo${txRouge(c) ? ' r' : ''}">${txL(c)}${SYM[txCoul(c)]}</span>`;
+function txCase(p) {
+    const S = TX.S, course = S.ph === 'trix' || S.k === 'trix', i = S.sortis.indexOf(p), d = document.createElement('div');
+    const a = S.ph === 'choix' ? S.roi === p : S.ph === 'joue' || S.ph === 'trix' ? S.turn === p : false;
+    d.className = `txcase p${p}${a && !S.over ? ' turn' : ''}`;
+    const bas = course ? (i >= 0 ? `<b>sorti ${i + 1}${i ? 'e' : 'er'}</b>` : `🂠 ${S.hands[p].length}`) : txPrisT(S, p);
+    const mo = course ? (txDeuxVus(S, TX.O) ? S.hands[p].filter(c => c % 13 === 0) : []) : txMontrees(p);
+    const passe = course && S.log.length && !S.over ? (S.log.slice(-3).find(x => x.p === p && x.c < 0) ? '<small>passe</small>' : '') : '';
+    d.innerHTML = `<b class="n">${S.roi === p ? '👑 ' : ''}${txName(p)}</b><span class="l">total <b>${txSg(TX.J[p]) || 0}</b></span><span class="l">${course ? bas : `${S.k === 'complexe' ? `🖐️${S.np[p]} ·` : 'donne'} <span class="d">${txSg(S.pts[p]) || 0}</span>`}</span><span class="l txpr${mo.length > 1 ? ' serre' : ''}">${course ? (mo.map(txMini).join('') || passe) : mo.map(txMini).join('') + ' ' + bas}</span>`;
+    return d;
+}
+function txRender() {
+    const S = TX.S, O = TX.O;
+    if (!TX.active || !S) return;
+    const can = txPeut(), moi = !S.over && ((S.ph === 'choix' && S.roi === 0) || ((S.ph === 'joue' || S.ph === 'trix') && S.turn === 0));
+    $('tx-stats').innerHTML = O.equipes ? `<span class="chip${moi ? ' tchip' : ''}">Nous <b>${txSg(txEq(TX.J, 0)) || 0}</b></span><span class="chip">Eux <b>${txSg(txEq(TX.J, 1)) || 0}</b></span>` : `<span class="chip${moi ? ' tchip' : ''}">Toi <b>${txSg(TX.J[0]) || 0}</b></span>`;
+    $('tx-info').innerHTML = `<span class="v">donne ${TX.donne}/${txNbDonnes(O)}</span><span class="v">👑 ${S.roi ? txName(S.roi) : 'toi'}</span>` + (S.k ? `<span class="v x2">${TX_K[S.k][2]} ${txKN(S.k)}</span>` : '<span class="v">contrat ?</span>') + infoBtn('tx-i');
+    const T = $('tx-tab'), course = S.k === 'trix' && S.ph !== 'redonne';
+    T.className = course ? 'course' : 'n4'; T.innerHTML = '';
+    for (let p = 1; p < 4; p++) T.appendChild(txCase(p));
+    const c = document.createElement('div');
+    if (course) {
+        c.id = 'tx-dom';
+        const L = can && S.ph === 'trix' ? txPosables(S, 0) : [];
+        c.innerHTML = [0, 1, 3, 2].map(s => `<div class="txrang">${Array.from({ length: 13 }, (_, v) => { const x = s * 13 + v, z = S.pos[s], la = z && v >= z[0] && v <= z[1], peut = L.includes(x);
+            return `<span class="txk${la ? ' la' : ''}${peut ? ' peut' : ''}${TX.sel === x ? ' sel' : ''}${S.dernier && S.dernier.c === x ? ' der' : ''}${txRouge(x) ? ' r' : ''}"${peut ? ` data-id="${x}"` : ''}><b>${txL(x)}</b><i>${SYM[txCoul(x)]}</i></span>`; }).join('')}</div>`).join('');
+    } else if (can && S.ph === 'choix') {
+        c.id = 'tx-choix';
+        const R = txReste(0);
+        c.innerHTML = txListe(O).map(k => `<button class="txc${TX.sel === k ? ' sel' : ''}" data-k="${k}"${R.includes(k) ? '' : ' disabled'}>${TX_K[k][2]} ${txKN(k)}</button>`).join('');
+    } else { c.id = 'tx-pli'; for (let p = 0; p < 4; p++) c.appendChild(txSlot(p)); }
+    T.appendChild(c);
+    const A = $('tx-acts'), b = (t, d, cls = '') => A.insertAdjacentHTML('beforeend', `<button class="act ${cls}" data-tx="${d}">${t}</button>`);
+    A.innerHTML = '';
+    if (can && S.ph === 'choix') { if (TX.sel) b(`Choisir : ${txKN(TX.sel)}`, 'choix', 'go'); }
+    else if (can && S.ph === 'redonne') { b('🔀 Nouvelle donne', 'redonne', 'go'); b('Jouer quand même', 'garde'); }
+    else if (can && S.ph === 'montre') b(TX.msel.length ? `Montrer ${TX.msel.map(x => txL(x) + SYM[txCoul(x)]).join(' ')}` : 'Ne rien montrer', 'montre', 'go');
+    else if (can && TX.sel !== null) b(`${S.ph === 'trix' ? 'Poser' : 'Jouer'} ${txArt(TX.sel)}`, 'joue', 'go');
+    $('tx-hint').disabled = !can;
+    const me = $('tx-me'), i0 = S.sortis.indexOf(0), pr = txPrisT(S, 0);
+    me.className = 'pname t0' + (moi ? ' turn' : '');
+    me.innerHTML = `${S.roi === 0 ? '👑 ' : ''}${txName(0)}` + (S.k === 'trix' ? (i0 >= 0 ? ` · sorti ${i0 + 1}${i0 ? 'e' : 'er'}` : '') : S.k ? ` · donne <b>${txSg(S.pts[0]) || 0}</b>${S.k === 'complexe' && S.np[0] ? ` · 🖐️${S.np[0]}` : ''}${pr ? ' · ' + pr : ''}` : '') + (S.k === 'complexe' ? '' : ` · total <b>${txSg(TX.J[0]) || 0}</b>`);
+    const h = $('tx-hand'), L = !can || S.ph === 'choix' || S.ph === 'redonne' ? null : S.ph === 'montre' ? txMontrables(S, 0) : S.ph === 'trix' ? txPosables(S, 0) : txLegales(S, 0, O);
+    h.innerHTML = '';
+    txTrie(S.hands[0]).forEach(x => h.appendChild(txCardEl(x, (TX.sel === x || TX.msel.includes(x) ? 'sel ' : '') + (L && !L.includes(x) ? 'no' : ''))));
+    const w = h.firstChild ? h.firstChild.offsetWidth : 50, W = h.clientWidth - 12, k2 = h.children.length, pas = k2 > 1 ? Math.min(w + 4, (W - w) / (k2 - 1)) : w;
+    [...h.children].forEach((e, i) => { e.style.marginLeft = i ? pas - w + 'px' : 0; });
+}
+function txMsg(t, err = false) { const m = $('tx-msg'); m.innerHTML = `<div>${t}</div>`; m.className = err ? 'err' : ''; if (m.firstChild.offsetHeight > m.clientHeight) m.classList.add('petit'); }
+function txDire(r) {
+    const S = TX.S, O = TX.O;
+    if (S.k === 'trix') { const i = r.c >= 0 ? S.sortis.indexOf(r.p) : -1; return r.c < 0 ? `${txQ(r.p)} ne peu${r.p ? 't' : 'x'} rien poser : ${r.p ? 'il passe' : 'tu passes'}.` : `${txQ(r.p)} pose${r.p ? '' : 's'} ${txArt(r.c)}${i >= 0 && i < 3 ? `, et <b>sor${r.p ? 't' : 's'} ${i + 1}${i ? 'e' : 'er'} : +${TX_PLACES[i]} !</b>` : '.'}`; }
+    if (r.w === undefined) return `${txQ(r.p)} joue${r.p ? '' : 's'} ${txArt(r.c)}.`;
+    const D = r.d.map((v, p) => [v, p]).filter(x => x[0]), g = D.filter(x => x[0] > 0);
+    return `<b>${txQ(r.w)} ramasse${r.w ? '' : 's'} le pli</b>${r.d[r.w] ? ` : <b class="r">${txSg(r.d[r.w])}</b>` : ', sans rien dedans'}${g.length ? `, et ${g.map(([v, p]) => `${p ? txName(p) : 'toi'} <b>+${v}</b>`).join(', ')}` : ''}.`;
+}
+const txATon = () => { const S = TX.S; return S.ph === 'trix' ? 'À toi : pose un Valet, ou une carte qui touche une rangée.' : S.trick.length ? `À toi : on demande ${SUIT_NAME[txCoul(S.trick[0].c)]}.` : 'À toi d\'entamer.'; };
+const txVit = () => ({ 'très lente': 1900, lente: 1100, normale: 700, rapide: 280 })[OPT.speed] || 700;
+function txSuite(m, pause) {
+    const S = TX.S;
+    TX.sel = null; txSave(); txRender();
+    if (S.over) { txMsg(m); TX.occupe = true; const g = TX.gen; setTimeout(() => { if (!HALTED && g === TX.gen) { TX.occupe = false; txTermine(); } }, ms(1600)); return; }
+    if (txHumain(S.turn) && !(S.ph === 'trix' && !txPosables(S, 0).length)) { txMsg(m + `<br><b>${txATon()}</b>`); return; }
+    txMsg(m); txOrdi(pause);
+}
+async function txOrdi(pause) {                                                             // un ordinateur joue (ou toi, quand tu ne peux que passer)
+    const g = TX.gen, S = TX.S, p = S.turn, t0 = Date.now();
+    TX.occupe = true; txRender();
+    await sleep(40); if (HALTED || !TX.active || g !== TX.gen) return;
+    const c = txAi(p);
+    await sleep(Math.max(0, txVit() * (pause ? 2 : 1) - (Date.now() - t0)));
+    if (HALTED || !TX.active || g !== TX.gen) return;
+    TX.occupe = false;
+    txCoup(p, c);
+}
+function txCoup(p, c) {
+    const S = TX.S, r = S.ph === 'trix' ? txCourse(S, p, c) : txJoue(S, p, c, TX.O);
+    if (!r) { TX.errs.push('coup refusé'); return; }
+    hook('onTxCoup', r, TX);
+    txSuite(txDire(r), r.w !== undefined || (S.k === 'trix' && S.sortis.includes(p)));
+}
+
+// --- La donne, le choix du contrat ---
+function txDonne(refaite) {
+    TX.gen++; TX.sel = null; TX.msel = []; TX.occupe = false;
+    const seed = TEST && TEST.seed !== undefined ? TEST.seed * 1000 + (TX.tirees = (TX.tirees || 0) + 1) : undefined;
+    const S = TX.S = txNouvelle(TX.roi, seed === undefined ? Math.random : solRng(seed)), neuf = TX.roi < 0;
+    TX.roi = S.roi;
+    hook('onTxDonne0', S, TX);
+    txSave(); txRender();
+    const d = refaite || (neuf ? `${S.roi ? txName(S.roi) + ' a' : 'Tu as'} le 7 de cœur : ${S.roi ? 'c\'est le premier roi' : 'tu es le premier roi'}. ` : !TX.faits[S.roi].length ? `Un nouveau royaume : ${S.roi ? txName(S.roi) + ' est roi' : 'tu es roi'}. ` : '');
+    if (txHumain(S.roi)) { txMsg(txInvite(d)); return; }
+    txMsg(`${d}${txQ(S.roi)} choisit un contrat…`);
+    const g = TX.gen; TX.occupe = true;
+    (async () => {
+        await sleep(40); if (HALTED || g !== TX.gen) return;
+        const t0 = Date.now(), k = txAiChoix(S.roi);
+        await sleep(Math.max(0, txVit() * 1.6 - (Date.now() - t0))); if (HALTED || g !== TX.gen) return;
+        TX.occupe = false; txChoisit(k);
+    })();
+}
+const txInvite = (d = '') => { const R = txReste(0); return R.length === 1 ? `${d}<b>${TX.O.ordre === 'jordanie' ? 'L\'ordre est imposé' : 'Il ne te reste qu\'un contrat'} : ${txKN(R[0])}.</b>` : `${d}<b>Tu es roi : regarde ta main et choisis un contrat.</b> Chacun ne se joue qu'une fois dans ton royaume.`; };
+function txChoisit(k) {
+    const S = TX.S;
+    if (S.ph !== 'choix' || !txReste(S.roi).includes(k)) { TX.errs.push('contrat refusé'); return; }
+    TX.sel = null; S.k = k;
+    const t = `<b>${txQ(S.roi)} choisi${S.roi ? 't' : 's'} : ${txKN(k)}</b>${TX_K[k][1] !== txKN(k) ? ` (${TX_K[k][1]})` : ''} : ${TX_K[k][3](TX.O)}.`;
+    if (k === 'trix') {
+        const q = [0, 3, 2, 1].map(i => (S.roi + i) % 4).find(p => txMainNulle(S.dist[p]));
+        if (q !== undefined) {
+            if (!txHumain(q)) { txRedonne(q); return; }
+            S.ph = 'redonne'; txSave(); txRender(); txMsg(`${t}<br>Tu as ${[0, 13, 26, 39].every(c => S.dist[0].includes(c)) ? 'les quatre 2' : 'trois 2 et le 3 de l\'autre couleur'} : tu peux demander une nouvelle donne.`); return;
+        }
+    }
+    txLance(t);
+}
+function txRedonne(q) { hook('onTxRedonne', q, TX); txDonne(`${txQ(q)} ${q ? 'a' : 'as'} trop de 2 : on redonne, et ${TX.S.roi ? txName(TX.S.roi) + ' choisit' : 'tu choisis'} de nouveau. `); }
+function txLance(t) {
+    const S = TX.S, O = TX.O, k = S.k;
+    if (O.double && txDoublables(k).length) {
+        S.ph = 'montre'; txSave(); txRender();
+        if (txHumain(0) && txMontrables(S, 0).length) { txMsg(`${t}<br>${txInviteM()}`); return; }
+        txMontrer(txHumain(0) ? [] : txAiMontre(0), t); return;
+    }
+    txCommence(S, k); hook('onTxDebut', S, TX); txSuite(t, true);
+}
+const txInviteM = () => { const E = txMontrables(TX.S, 0); return `Tu as ${E.length > 1 ? E.map(txCourt).join(' ') : txArt(E[0])} : ${E.length > 1 ? 'tu peux en montrer pour les doubler' : 'tu peux la montrer pour la doubler'}.`.replace('le Roi de cœur : tu peux la montrer pour la doubler', 'le Roi de cœur : tu peux le montrer pour le doubler'); };
+function txMontrer(moi, t = '') {
+    const S = TX.S, L = S.hands.map((_, p) => (p ? txAiMontre(p) : moi));                       // tout le monde décide en même temps
+    if (L.some((x, p) => x.some(c => !txMontrables(S, p).includes(c)))) { TX.errs.push('montre refusée'); return; }
+    txCommence(S, S.k); L.forEach((x, p) => x.forEach(c => { S.ex[c] = p; }));
+    TX.msel = []; hook('onTxDebut', S, TX);
+    const nb = L.flat().length, M = L.map((x, p) => (x.length ? `${p ? txName(p) + ' montre' : 'Tu montres'} ${x.length > 1 || nb > 1 ? x.map(txCourt).join(' ') : txArt(x[0])}` : '')).filter(Boolean);
+    txSuite(`${t && nb < 2 ? t + '<br>' : ''}${M.length ? `<b>${M.join('. ')} : ça compte double !</b>` : 'Personne ne montre de carte.'}`, true);
+}
+
+// --- Fin de la donne, de la partie ---
+function txTermine() {
+    const S = TX.S, O = TX.O;
+    if (!S.fini) {
+        S.fini = { pts: S.pts.slice() };
+        TX.J = TX.J.map((x, p) => x + S.pts[p]); TX.faits[S.roi].push(S.k);
+        TX.history.push({ d: TX.donne, roi: S.roi, k: S.k, pts: S.pts.slice(), J: TX.J.slice() });
+        TX.over = TX.donne >= txNbDonnes(O);
+        if (TX.over) { const T = [0, 1, 2, 3].map(txTot), hi = Math.max(...T); S.fini.gagne = [0, 1, 2, 3].filter(p => T[p] === hi); }
+        else { TX.donne++; if (TX.faits[S.roi].length === txListe(O).length) TX.roi = txNext(S.roi); }
+        if (txHumain(0)) txStat(s => { s.manches++; if (S.pts[0] === Math.max(...S.pts)) s.gagnees++; if (TX.over) { s.parties++; if (S.fini.gagne.includes(0)) s.partiesGagnees++; if (s.record === null || TX.J[0] > s.record) s.record = TX.J[0]; } });
+        txSave(); txRender();
+    }
+    hook('onTxFin', S, TX);
+    if (!txHumain(0)) { setTimeout(() => { if (!(TEST.stop && TEST.stop())) (TX.over ? txPartie() : txDonne()); }, 0); return; }
+    txResultat();
+}
+function txDetail(S, p) {                                                                  // d'où viennent les points d'un joueur, en clair
+    if (S.k === 'trix') { const i = S.sortis.indexOf(p); return `sorti ${i + 1}${i ? 'e' : 'er'}`; }
+    const L = S.pris[p], t = [], k = S.k, C = k === 'complexe', nd = L.filter(c => c % 13 === 10).length, nc = L.filter(c => txS(c) === 2).length;
+    if (L.includes(TX_ROI)) t.push(`Roi de cœur${S.ex[TX_ROI] !== undefined ? ' doublé' : ''}`);
+    if (nd && (C || k === 'dames')) { const n2 = L.filter(c => c % 13 === 10 && S.ex[c] !== undefined).length; t.push(`${nd} Dame${nd > 1 ? 's' : ''}${n2 ? ` (${n2} doublée${n2 > 1 ? 's' : ''})` : ''}`); }
+    if (nc && (C || k === 'carreaux')) t.push(`${nc} carreau${nc > 1 ? 'x' : ''}`);
+    if (S.np[p] && (C || k === 'plis')) t.push(`${S.np[p]} pli${S.np[p] > 1 ? 's' : ''}`);
+    let bon = 0; for (const x of S.log) for (const y of x.trick) if (S.ex[y.c] !== undefined && x.w !== p && (S.ex[y.c] === p || (S.ex[y.c] === x.w && x.trick[0].p === p))) bon += y.c === TX_ROI ? 75 : 25;
+    if (bon) t.push(`+${bon} pour une carte doublée`);
+    return t.join(', ') || 'rien pris';
+}
+function txResultat() {
+    const S = TX.S, O = TX.O, me = S.pts[0], F = S.fini, rg = [0, 1, 2, 3].sort((a, b) => txTot(b) - txTot(a) || TX.J[b] - TX.J[a]), g = TX.gen, gagne = TX.over && F.gagne.includes(0);
+    const qui = TX.over ? (O.equipes ? (F.gagne.length > 2 ? 'Égalité !' : gagne ? 'Nous gagnons la partie !' : `${txName(3)} et ${txName(1)} gagnent la partie`) : gagne ? (F.gagne.length > 1 ? 'Tu gagnes, à égalité !' : 'Tu gagnes la partie !') : `${F.gagne.map(txName).join(' et ')} gagne${F.gagne.length > 1 ? 'nt' : ''} la partie`) : me > 0 ? `Tu gagnes ${me} points` : me < 0 ? `Tu perds ${-me} points` : 'Zéro point pour toi';
+    const suite = TX.over ? '' : `<div class="next">Donne ${TX.donne} sur ${txNbDonnes(O)} : ${TX.roi === S.roi ? `${txRoyaume(TX.roi)}, il reste ${txReste(TX.roi).length > 1 && O.ordre !== 'jordanie' ? 'à choisir ' : ''}${txListe(O).filter(k => !TX.faits[TX.roi].includes(k)).map(txKN).join(', ')}` : `${TX.roi ? txName(TX.roi) + ' devient roi' : 'c\'est à toi d\'être roi'}`}.</div>`;
+    modal(`<div class="endgame"><div class="trophy">${TX.over ? (gagne ? '🏆' : '🃏') : TX_K[S.k][2] === '♦' ? '<span style="color:#d32f2f">♦</span>' : TX_K[S.k][2]}</div><h3>${qui}</h3><p style="margin:0 0 6px;font-size:13px;color:#555">${txKN(S.k)}, ${txRoyaume(S.roi)}${!TX.over && S.reste <= 0 ? ' : plus rien à ramasser, la donne s\'arrête' : ''}</p>
+        <table class="sheet txres"><tr><th></th><th></th><th>Donne</th><th>Total</th></tr>${rg.map(p => `<tr><td style="text-align:left">${TX.over && F.gagne.includes(p) ? '🏆 ' : ''}<b>${txName(p)}</b></td><td>${txDetail(S, p)}</td><td><b>${txSg(S.pts[p]) || 0}</b></td><td><b>${txSg(TX.J[p]) || 0}</b></td></tr>`).join('')}</table>
+        ${O.equipes ? `<p style="margin:6px 0 0"><b>Nous ${txSg(txEq(TX.J, 0)) || 0}</b> · Eux ${txSg(txEq(TX.J, 1)) || 0}</p>` : ''}${suite}</div>`,
+    [TX.over ? { label: 'Nouvelle partie', value: 'new' } : { label: 'Donne suivante', value: 'next' }, { label: S.k === 'trix' ? 'Voir les coups' : 'Voir les plis', sec: true, action: txPlis }, { label: '👀 Voir les jeux', sec: true, action: txJeux }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (g !== TX.gen) return;
+        if (v === 'next') txDonne(); else if (v === 'new') txPartie(); else { txSave(); location.reload(); }
+    });
+}
+function txPlis() {
+    const S = TX.S;
+    modal(S.k === 'trix' ? '<h3>Les coups de la donne</h3>' + (S.log.length ? S.log.map((x, i) => `<div class="txpl"><b>${i + 1}.</b> ${txName(x.p)} ${x.c < 0 ? '<small>passe</small>' : txCourt(x.c)}</div>`).join('') : '<p>Rien pour l\'instant.</p>')
+        : '<h3>Les plis de la donne</h3>' + (S.log.length ? S.log.map((t, i) => `<div class="txpl"><b>${i + 1}.</b> ${t.trick.map(x => `${x.p === t.w ? '<b>' : ''}${txName(x.p)} ${txCourt(x.c)}${x.p === t.w ? '</b>' : ''}`).join(', ')} <small>→ ${txName(t.w)}${t.d[t.w] ? ' ' + txSg(t.d[t.w]) : ''}</small></div>`).join('') : '<p>Aucun pli pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 3);
+}
+function txJeux() { const S = TX.S; modal('<h3>Les jeux de départ</h3>' + [0, 1, 2, 3].map(p => `<div class="txpl"><b>${txName(p)}</b><br>${txTrie(S.dist[p]).map(txCourt).join(' ')}</div>`).join(''), [{ label: 'Fermer', value: 1 }], 3); }
+function txTableau() {                                                                     // qui a déjà joué quoi
+    const K = txListe(TX.O);
+    return `<table class="sheet txres"><tr><th></th>${[0, 3, 2, 1].map(p => `<th>${TX.S && TX.S.roi === p ? '👑 ' : ''}${txName(p)}</th>`).join('')}</tr>${K.map(k => `<tr><td style="text-align:left">${txKN(k)}</td>${[0, 3, 2, 1].map(p => { const h = TX.history.find(x => x.roi === p && x.k === k); return `<td>${h ? txSg(h.pts[0]) || 0 : TX.S && TX.S.roi === p && TX.S.k === k ? '▶' : ''}</td>`; }).join('')}</tr>`).join('')}</table><p style="font-size:12.5px;color:#555;margin:4px 0">Une colonne par roi ; dans les cases, <b>tes</b> points.</p>`;
+}
+function txInfo() {
+    const S = TX.S, vues = new Set(S.k === 'trix' ? S.log.filter(x => x.c >= 0).map(x => x.c) : S.log.flatMap(t => t.trick).concat(S.trick).map(x => x.c)), mine = new Set(S.hands[0]), ex = Object.keys(S.ex).map(Number);
+    infoPage('Trix', [
+        { h: 'Le contrat', html: S.k ? `<p><b>${txKN(S.k)}</b> : ${TX_K[S.k][3](TX.O)}.</p>${ex.length ? `<p>Montrées, donc doublées : ${ex.map(c => `${txArt(c)} (${txName(S.ex[c])})`).join(', ')}.</p>` : ''}` : '<p>Pas encore choisi.</p>' },
+        { h: 'Les royaumes', html: txTableau() },
+        S.k && S.k !== 'trix' && { h: 'Les cartes', html: [0, 1, 2, 3].map(s => infoRow(`<span style="${s === 1 || s === 2 ? 'color:#c62828' : ''}">${SYM['SHDC'[s]]}</span>`, infoSuit(Array.from({ length: 13 }, (_, i) => ({ id: s * 13 + 12 - i })), vues, mine, x => txL(x.id)))).join('') + INFO_LEG },
+        S.last && { h: 'Le dernier pli', html: infoTrick(S.last.trick.map(x => ({ who: txName(x.p), h: txCourt(x.c), w: x.p === S.last.w })), `Pour ${S.last.w ? txName(S.last.w) : 'toi'}.`) },
+    ]);
+}
+
+// --- Le joueur ---
+function txPourquoi(c) {
+    const S = TX.S, s = S.trick.length ? txS(S.trick[0].c) : -1;
+    if (S.ph === 'trix') { const z = S.pos[txS(c)], n = SUIT_NAME[txCoul(c)]; return z ? `À ${n}, on attend ${[z[0] > 0 ? txArt(txS(c) * 13 + z[0] - 1) : '', z[1] < 12 ? txArt(txS(c) * 13 + z[1] + 1) : ''].filter(Boolean).join(' ou ')}.` : `Le Valet de ${n} n'est pas encore posé : c'est lui qui ouvre la rangée.`; }
+    if (s < 0) return 'Au Roi de cœur, on n\'entame pas à cœur, sauf si on n\'a plus que ça.';
+    if (S.hands[0].some(x => txS(x) === s)) return `Il faut fournir à ${SUIT_NAME['SHDC'[s]]} : tu en as.`;
+    return 'Tu ne peux pas fournir : il faut jeter une carte qui coûte, tu en as une (option choisie).';
+}
+function txTouche(c) {
+    const S = TX.S;
+    if (!txPeut() || !S.hands[0].includes(c)) return;
+    if (S.ph === 'choix') { txMsg(txInvite(), true); return; }
+    if (S.ph === 'redonne') return;
+    if (S.ph === 'montre') {
+        if (!txMontrables(S, 0).includes(c)) { txMsg(`❌ On ne peut montrer que ${S.k === 'roi' ? 'le Roi de cœur' : S.k === 'dames' ? 'les Dames' : 'le Roi de cœur et les Dames'}.`, true); return; }
+        TX.msel = TX.msel.includes(c) ? TX.msel.filter(x => x !== c) : TX.msel.concat(c); txRender();
+        txMsg(TX.msel.length ? `<b>Celui qui ${TX.msel.length > 1 ? 'les' : 'la'} ramasse perd le double</b>, et tu gagnes ${TX.msel.map(x => (x === TX_ROI ? 75 : 25)).reduce((a, b) => a + b)}. Mais si c'est toi, tu perds le double, et celui qui a entamé le pli gagne !` : txInviteM());
+        return;
+    }
+    const L = S.ph === 'trix' ? txPosables(S, 0) : txLegales(S, 0, TX.O);
+    if (!L.includes(c)) { txMsg('❌ ' + txPourquoi(c), true); return; }
+    TX.sel = TX.sel === c ? null : c; txRender(); txMsg(`<b>${txATon()}</b>`);
+}
+function txIndice() {
+    if (!txPeut()) return;
+    const S = TX.S;
+    if (S.ph === 'redonne') { txMsg('💡 Demande une nouvelle donne : au Trix, les 2 sortent en dernier.'); return; }
+    if (S.ph === 'choix') { const k = txAiChoix(0, { essais: 150 }); TX.sel = k; txRender(); txMsg(`💡 ${txKN(k)} : de tes contrats, c'est celui qui va le mieux à cette main.`); return; }
+    if (S.ph === 'montre') { TX.msel = txAiMontre(0, { essais: 150 }); txRender(); txMsg(TX.msel.length ? `💡 Montre ${TX.msel.map(txArt).join(' et ')} : un autre devrait ramasser.` : '💡 Ne montre rien : tu risques trop de ramasser toi-même.'); return; }
+    const c = txAi(0, { essais: 120 }), m = S.trick.length ? txMaitre(S.trick) : null, H = S.hands[0]; let pq;
+    if (S.ph === 'trix') { const s = txS(c) * 13, v = c % 13, a = H.some(x => txS(x) === txS(c) && (v >= 9 ? x > c : false)), b = H.some(x => txS(x) === txS(c) && (v <= 9 ? x < c : false)); pq = a || b ? 'elle ouvre la route à tes autres cartes' : v === 0 || v === 12 ? 'elle ne donne rien aux autres' : txPosables(S, 0).length > 1 ? 'garde les autres : elles bloquent les adversaires' : 'c\'est la seule possible'; }
+    else pq = !m ? 'c\'est l\'entame qui te réussit le mieux en moyenne' : txS(c) !== txS(m.c) ? (txCout(S.k, c, TX.O) ? 'débarrasse-toi de cette carte, elle est pour un autre !' : 'c\'est le moment de jeter une carte gênante') : c < m.c ? 'tu passes dessous' : txLegales(S, 0, TX.O).every(x => x > m.c) ? 'tu ne peux pas passer dessous' : 'prendre ce pli te coûte peu, et te débarrasse d\'une grosse carte';
+    TX.sel = c; txRender(); txMsg(`💡 ${S.ph === 'trix' ? 'Pose' : 'Joue'} ${txArt(c)} : ${pq}.`);
+}
+
+// --- Démarrage, enregistrement ---
+function txPartie() { Object.assign(TX, { J: [0, 0, 0, 0], roi: -1, faits: [[], [], [], []], donne: 1, history: [], over: false }); txDonne(); }
+const txReg = o => ({ equipes: o.equipes === true, formule: o.formule === 'complexe' ? 'complexe' : 'royaumes', double: o.double !== false, coeur: o.coeur === true, force: o.force === true, val: o.val === 'echange' ? 'echange' : 'normal', ordre: o.ordre === 'jordanie' ? 'jordanie' : 'libre' });
+function txStart(o) {
+    TX.active = true; TX.gen++; TX.occupe = false; TX.sel = null; TX.msel = [];
+    $('trix').hidden = false;
+    const s = o.resume ? loadJSON('trix_game', null) : null;
+    if (s && s.S) {
+        Object.assign(TX, s);
+        const S = TX.S; txRender();
+        if (S.over) txTermine();
+        else if (S.ph === 'choix') { if (txHumain(S.roi)) txMsg('Partie reprise. ' + txInvite()); else { TX.occupe = true; txMsg(`Partie reprise. ${txName(S.roi)} choisit un contrat…`); const g = TX.gen; setTimeout(() => { if (HALTED || g !== TX.gen) return; TX.occupe = false; txChoisit(txAiChoix(S.roi)); }, ms(900)); } }
+        else if (S.ph === 'redonne') txMsg('Partie reprise. Tu peux demander une nouvelle donne, ou jouer quand même.');
+        else if (S.ph === 'montre') { if (txMontrables(S, 0).length) txMsg('Partie reprise. ' + txInviteM()); else txMontrer([], 'Partie reprise.'); }
+        else txSuite('Partie reprise.', false);
+        return;
+    }
+    TX.O = txReg(o);
+    txPartie();
+}
+function txSave() { if (TEST && !TEST.txSave) return; const { S, O, J, roi, faits, donne, history, over } = TX; saveJSON('trix_game', { S, O, J, roi, faits, donne, history, over }); }
+const txStats = () => Object.assign({ manches: 0, gagnees: 0, parties: 0, partiesGagnees: 0, record: null }, loadJSON('trix_stats', {}));
+function txStat(f) { const s = txStats(); f(s); if (!TEST || TEST.txSave) saveJSON('trix_stats', s); }
+async function txMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="sheet">📋 Feuille de marque<small>Points de chaque donne</small></button>
+        <button data-v="plis">👀 Les coups de la donne<small>Ce qui a déjà été joué</small></button>
+        <button data-v="stats">📊 Statistiques<small>Donnes et parties gagnées</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les scores repartent à 0</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0;
+    menuChoice = null;
+    if (v === 'sheet') modal('<h3>Feuille de marque</h3>' + (TX.history.length ? `<table class="sheet txres"><tr><th>Contrat</th>${[0, 1, 2, 3].map(p => `<th>${txName(p)}</th>`).join('')}</tr>${TX.history.map((h, i) => `${!i || TX.history[i - 1].roi !== h.roi ? `<tr><td colspan="5" style="text-align:left;background:#fff8e1">👑 ${h.roi ? 'Royaume ' + txDe(h.roi) : 'Ton royaume'}</td></tr>` : ''}<tr><td style="text-align:left">${txKN(h.k)}</td>${h.pts.map((x, p) => `<td>${txSg(x) || 0}<br><b>${txSg(h.J[p]) || 0}</b></td>`).join('')}</tr>`).join('')}</table>` : '<p>Aucune donne terminée pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 2);
+    else if (v === 'plis') txPlis();
+    else if (v === 'stats') {
+        const s = txStats(), pc = (a, b) => (b ? Math.round(100 * a / b) + ' %' : '–');
+        modal(`<h3>Statistiques du Trix</h3><table class="sheet"><tr><th></th><th>Jouées</th><th>Gagnées</th><th>%</th></tr><tr><td>Donnes</td><td>${s.manches}</td><td>${s.gagnees}</td><td>${pc(s.gagnees, s.manches)}</td></tr><tr><td>Parties</td><td>${s.parties}</td><td>${s.partiesGagnees}</td><td>${pc(s.partiesGagnees, s.parties)}</td></tr></table>
+            <p style="font-size:12.5px;color:#777">Une donne est gagnée quand tu y fais le meilleur résultat.${s.record === null ? '' : ` Ton meilleur total : ${txSg(s.record) || 0}.`}</p>`, [{ label: 'Fermer', value: 1 }], 2);
+    } else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie, scores à 0 ?')) txPartie(); }
+    else if (v === 'home') { txSave(); location.reload(); }
+    else if (v === 'quit') quitGame(true);
+}
+function txRulesHTML() {
+    const O = TX.O, cx = O.formule === 'complexe', nb = txNbDonnes(O);
+    return `<h3>Règles : Trix</h3>${originHTML('trix')}
+    <h4>En bref</h4><p>4 joueurs, 13 cartes chacun, ${O.equipes ? '<b>2 contre 2</b> (toi et Nord) : on additionne les points des partenaires' : '<b>chacun pour soi</b>'}. Chacun est <b>roi</b> à son tour, pendant ${cx ? 'deux donnes' : 'cinq donnes'} : c'est son <b>royaume</b>. À chaque donne, le roi regarde sa main et choisit un contrat qu'il n'a pas encore joué${O.ordre === 'jordanie' ? ' (option choisie : l\'ordre est imposé)' : ''}. Au bout de ${nb} donnes, le plus haut total gagne.</p>
+    <h4>Les contrats</h4><ul>${txListe(O).map(k => `<li>${TX_K[k][2]} <b>${txKN(k)}</b>${TX_K[k][1] !== txKN(k) ? ` (${TX_K[k][1]})` : ''} : ${TX_K[k][3](O)}.</li>`).join('')}</ul><p>Ce qu'on perd ${cx ? 'au Complexe' : 'aux quatre premiers'} et ce qu'on gagne au Trix se compensent : 500 points de chaque côté dans un royaume.</p>
+    <h4>Les donnes à plis</h4><ul><li>Pas d'atout. Le roi entame. On tourne vers la droite.</li><li class="rappel">Il faut <b>fournir</b> la couleur demandée si on en a ; sinon, ${O.force && !cx ? 'il faut jeter une carte qui coûte si on en a une (option choisie)' : 'on jette ce qu\'on veut : c\'est le moment de donner une carte qui coûte !'}</li><li>La plus forte carte de la couleur demandée prend le pli : As, Roi, Dame, Valet, 10… jusqu'au 2. Son joueur entame le suivant.</li>${cx ? '' : `<li>${O.coeur ? 'Au Roi de cœur, on peut entamer à cœur (option choisie).' : 'Au contrat du Roi de cœur, on n\'entame pas à cœur, sauf si on n\'a plus que ça.'}</li><li>Dès que tout ce qui coûte est ramassé, la donne s'arrête.</li>`}</ul>
+    ${O.double ? `<h4>Montrer une carte pour la doubler</h4><ul><li>${cx ? 'Au Complexe' : 'Au Roi de cœur et aux Dames'}, avant l'entame, celui qui a le Roi de cœur ou une Dame peut la <b>montrer</b>.</li><li>Celui qui la ramasse perd <b>le double</b> (−150 pour le Roi, −50 pour une Dame), et celui qui l'avait montrée <b>gagne</b> 75 ou 25.</li><li>S'il la ramasse lui-même, il perd le double, et celui qui a entamé ce pli gagne 75 ou 25. S'il l'avait entamée lui-même, il perd seulement la valeur simple.</li></ul>` : '<p>Option choisie : on ne double pas.</p>'}
+    <h4>Le Trix, la course</h4><ul><li>Le roi commence. On pose un <b>Valet</b>, ou une carte qui suit une carte déjà posée dans sa couleur : du Valet vers l'As d'un côté, vers le 2 de l'autre.</li><li class="rappel">Si on peut poser, on doit poser. Sinon, on passe.</li><li>Le premier qui n'a plus de cartes gagne 200, puis 150, 100 et 50.</li><li>Celui qui a les quatre 2, ou trois 2 et le 3 de l'autre couleur, peut demander une nouvelle donne ; le roi choisit alors de nouveau.</li>${O.equipes ? '<li>Après le premier tour, chacun montre ses 2.</li>' : ''}</ul>
+    <h4>La partie</h4><ul><li>À la première donne, celui qui a le <b>7 de cœur</b> est le premier roi. Après ses ${cx ? 'deux' : 'cinq'} donnes, le royaume passe au joueur à sa droite.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte, puis « Jouer ». 👑 : le roi. En haut, le contrat ; ℹ️ montre les contrats déjà joués par chacun et les cartes tombées.</li><li>Au Trix, les cases jaunes sont les cartes que tu peux poser : tu peux aussi les toucher là.</li><li>💡 propose un contrat ou un coup. L'ordinateur ne regarde pas ton jeu.</li></ul>
+    <h4>Conseils</h4><ul><li>Tu as le Roi de cœur bien entouré de petits cœurs ? Choisis ce contrat, et montre-le !</li><li>Garde les Carreaux et les Plis pour une main de petites cartes.</li><li>Pour le Trix, il faut des Valets, des cartes qui se suivent, et peu de 2 et de 3.</li><li>À la course, garde le plus longtemps possible les cartes qui bloquent les autres.</li></ul>`;
+}
+$('tx-hand').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) txTouche(+c.dataset.id); });
+$('tx-tab').addEventListener('click', e => {
+    const k = e.target.closest('[data-k]'), c = e.target.closest('.txk[data-id]');
+    if (c) txTouche(+c.dataset.id);
+    if (k && txPeut() && !k.disabled) { TX.sel = TX.sel === k.dataset.k ? null : k.dataset.k; txRender(); txMsg(TX.sel ? `<b>${txKN(TX.sel)}</b>${TX_K[TX.sel][1] !== txKN(TX.sel) ? ` (${TX_K[TX.sel][1]})` : ''} : ${TX_K[TX.sel][3](TX.O)}.` : txInvite()); }
+});
+$('tx-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-tx]'), a = b && b.dataset.tx;
+    if (!b || !txPeut()) return;
+    if (a === 'choix') { if (TX.sel) txChoisit(TX.sel); } else if (a === 'redonne') txRedonne(0); else if (a === 'garde') txLance('Tu joues quand même.'); else if (a === 'montre') txMontrer(TX.msel.slice()); else if (TX.sel !== null) txCoup(0, TX.sel);
+});
+$('tx-info').addEventListener('click', () => { if (TX.S) txInfo(); });
+$('tx-hint').addEventListener('click', txIndice);
+$('tx-rules').addEventListener('click', () => showHelp(txRulesHTML()));
+$('tx-menu').addEventListener('click', txMenu);
+window.addEventListener('resize', () => { if (TX.active) txRender(); });
+document.addEventListener('visibilitychange', () => { if (TX.active && TX.S) txSave(); });
+// Le Trix : sa carte d'identité (nom, famille, origine…) et comment l'enregistrer, le reprendre, le tester
+declareJeu({
+    id: 'trix',
+    pays: 'Liban, Syrie, Jordanie, Palestine',
+    nom: 'Trix',
+    famille: 'plis',
+    sous: '4, royaumes et contrats',
+    desc: 'Chacun est roi à son tour et choisit son contrat : fuir le Roi de cœur, les Dames, les carreaux ou les plis… ou lancer la course du Trix, qui rapporte gros. Cinq jeux en un, et jamais deux donnes pareilles !',
+    origine: 'Le jeu de cartes des cafés et des soirées du Levant : Liban, Syrie, Jordanie, Palestine. On écrit aussi « Trex » ou « Tricks ». Chaque série de donnes s\'appelle un <b>royaume</b>, avec son roi. Il est de la famille du Barbu et du King : plusieurs petits jeux qui font une seule partie. Règles de Pagat, recoupées avec Wikipédia et Jawaker ; les différences sont dans les réglages.',
+    actif: () => TX.active,
+    enregistrer: () => { if (TX.S) txSave(); },
+    partie: () => { const s = loadJSON('trix_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre le Trix · donne ${s.donne} · tu as ${txSg(s.J[0]) || 0}`,
+    enregistree: s => `Trix enregistré : donne ${s.donne}, tu as <b>${txSg(s.J[0]) || 0}</b>.`,
+    reprendre: () => txStart({ resume: true }),
+    ordis: () => 3,
+    places: () => PLACES,
+    reglages: [{
+        lignes: [
+            { titre: 'Joueurs', cle: 'txEquipes', choix: [[false, 'Chacun pour soi'], [true, '2 contre 2']], defaut: false },
+            { titre: 'La partie', cle: 'txFormule', choix: [['royaumes', '20 donnes'], ['complexe', 'Courte : 8 donnes']], defaut: 'royaumes' },
+            { titre: 'Montrer le Roi ou les Dames pour doubler', cle: 'txDouble', choix: [[true, 'Oui'], [false, 'Non']], defaut: true },
+            { titre: 'Les contrats', cle: 'txOrdre', choix: [['libre', 'Le roi choisit'], ['jordanie', 'Ordre imposé']], defaut: 'libre' },
+            { titre: 'Entamer à cœur au contrat du Roi', cle: 'txCoeur', choix: [[false, 'Non'], [true, 'Oui']], defaut: false },
+            { titre: 'Quand on ne peut pas fournir', cle: 'txForce', choix: [[false, 'On jette ce qu\'on veut'], [true, 'Ce qui coûte d\'abord']], defaut: false },
+            { titre: 'Carreau et pli', cle: 'txVal', choix: [['normal', '−10 et −15'], ['echange', '−15 et −10']], defaut: 'normal' },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => (o.txFormule === 'complexe' ? 'Partie courte : chaque roi joue le Complexe (tout coûte à la fois) et le Trix.' : 'Chaque roi joue ses cinq contrats : Roi de cœur, Dames, carreaux, plis et Trix.') + ' Le plus haut total gagne.' + resultatsHTML(txStats()),
+    }],
+    lancer: o => txStart({ equipes: o.txEquipes, formule: o.txFormule, double: o.txDouble, ordre: o.txOrdre, coeur: o.txCoeur, force: o.txForce, val: o.txVal }),
+    regles: o => avecTemp(TX, { S: null, O: txReg({ equipes: o.txEquipes, formule: o.txFormule, double: o.txDouble, ordre: o.txOrdre, coeur: o.txCoeur, force: o.txForce, val: o.txVal }) }, txRulesHTML),
+    test: T => txStart(T),
 });
 // =====================================================================
 // SKAT : 32 cartes, toi contre 2 ordinateurs (règles officielles ISkO)
