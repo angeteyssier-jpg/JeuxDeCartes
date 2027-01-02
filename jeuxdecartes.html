@@ -1357,6 +1357,9 @@
     #trix[hidden] { display: none; }
     #trix .chip.tchip { background: #ffd54f; color: #222; }
     #tx-info { display: flex; align-items: center; justify-content: center; gap: 6px; height: 34px; flex-shrink: 0; font-size: 13px; white-space: nowrap; background: rgba(0,0,0,0.2); padding: 0 8px; }
+    #tx-tomb { height: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 13.5px; white-space: nowrap; background: rgba(0,0,0,0.12); overflow: hidden; } #tx-tomb[hidden] { display: none; } #tx-tomb span { opacity: 0.9; } #tx-tomb span.r { color: #ff8a80; }
+    #tx-tomb i { font-style: normal; font-weight: 800; background: #fff; color: #222; border-radius: 5px; padding: 0 4px; line-height: 19px; } #tx-tomb i.r { color: #d32f2f; } #tx-tomb i.dbl { box-shadow: 0 0 0 2px #ffd54f; } #tx-tomb i.tb { background: rgba(255,255,255,0.25); color: rgba(255,255,255,0.75); text-decoration: line-through; }
+    #tx-info .v.x2 small { font-weight: 600; font-size: 11px; opacity: 0.75; }
     #tx-info .v { background: rgba(255,255,255,0.14); border-radius: 8px; padding: 1px 6px; } #tx-info .v.x2 { background: #ffd54f; color: #222; font-weight: 800; } #tx-info .v.pris { opacity: 0.45; text-decoration: line-through; }
     #tx-tab { flex: 1; min-height: 0; display: grid; grid-template-columns: var(--cg) minmax(0, 1fr) var(--cg); align-content: center; justify-items: center; align-items: center; gap: 6px; padding: 6px; }
     .txcase { box-sizing: border-box; width: 100%; height: 88px; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 3px 4px; text-align: center; font-size: 12px; line-height: 18px; overflow: hidden; }
@@ -1386,7 +1389,7 @@
     /* téléphone couché : la table à gauche, ta main à droite */
     @media (min-width: 560px) and (max-height: 500px) {
         #trix { display: grid; grid-template-columns: 1fr 46%; grid-template-rows: auto auto minmax(0, 1fr); --tw: 38px; --th: 55px; --cg: 88px; --cw: 48px; --ch: 69px; } #trix[hidden] { display: none; }
-        #trix header, #tx-info { grid-column: 1 / 3; } #tx-bas { align-self: center; } #tx-tab { padding: 2px 4px; gap: 3px; } .txcase { height: 80px; font-size: 11.5px; line-height: 17px; } .txcase .l { height: 17px; } #tx-tab.n4 .p2 { height: 46px; }
+        #trix header { grid-column: 1 / 3; } #tx-info, #tx-tomb { grid-row: 2; height: 30px; } #tx-tomb { font-size: 12px; gap: 2px; background: rgba(0,0,0,0.2); } #tx-tomb i { padding: 0 2px; } #tx-tab { grid-area: 3 / 1; } #tx-bas { grid-area: 3 / 2; align-self: center; } #tx-tab { padding: 2px 4px; gap: 3px; } .txcase { height: 80px; font-size: 11.5px; line-height: 17px; } .txcase .l { height: 17px; } #tx-tab.n4 .p2 { height: 46px; }
     }
     @media (min-width: 560px) and (max-height: 350px) { #tx-msg { height: 5.9em; line-height: 1.2; padding: 0 6px; } #tx-msg.petit { font-size: 11.5px; height: calc(13px * 5.9); line-height: 1.15; } #tx-me { font-size: 12px; padding-left: 7px; padding-right: 7px; } }
     #trix .txcase .r { color: #ff8a80; } #trix .txcase.turn .r { color: #c62828; } #trix .txcase .txmo.r { color: #d32f2f; }
@@ -2814,6 +2817,7 @@
     #tg-me { display: flex; align-items: center; justify-content: center; gap: 6px; height: 26px; margin: 2px 6px 0; white-space: nowrap; font-size: 13px; } #tg-me .pname { margin: 0; overflow: hidden; text-overflow: ellipsis; } #tg-me button { flex-shrink: 0; font-size: 11.5px; padding: 3px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,.5); background: rgba(0,0,0,.2); color: #fff; }
     #tg-hand { position: relative; margin: 0 4px calc(8px + env(safe-area-inset-bottom)); height: calc(var(--ch) + 24px); }
     #tg-hand .card { position: absolute; top: 15px; cursor: pointer; transition: transform 0.1s; } #tg-hand .card.sel { transform: translateY(-13px); outline: 3px solid #ffd54f; outline-offset: -1px; } #tg-hand .card.neuve { box-shadow: 0 0 0 3px #4fc3f7, 0 0 10px 2px rgba(79,195,247,.7); }
+    .tget { font-size: 14px; font-weight: 800; align-self: center; } #tg-acts .act.mini { padding-left: 9px; padding-right: 9px; font-size: 14px; } #tg-acts .act .red { color: #c62828; }
     #tg-hand .tgbar { position: absolute; height: 4px; border-radius: 2px; bottom: 0; } .tgbar.b0 { background: #ffd54f; } .tgbar.b1 { background: #4fc3f7; } .tgbar.b2 { background: #f48fb1; } .tgbar.b3 { background: #aed581; }
     .tgex { display: inline-flex; vertical-align: middle; margin: 2px 7px 2px 0; } .tgex .card { width: 25px; height: 36px; --w: 25px; margin-right: -7px; flex-shrink: 0; } .tgex .card:last-child { margin-right: 0; } .tgex.lib { opacity: .92; border-bottom: 3px solid #c62828; } .tgex.ser { border-bottom: 3px solid #2e7d32; } table.sheet.tgcomb td { text-align: left !important; vertical-align: middle; font-size: 13px; }
     table.sheet.tgfin td, table.sheet.tgfin th { padding-left: 3px; padding-right: 3px; } table.sheet.tgfin td:first-child { text-align: left; } table.sheet.tgfin tr.moi td { background: #fff3c4; font-weight: 700; } .tgpaie { font-size: 13px; line-height: 1.45; text-align: left; width: fit-content; margin: 6px auto; } .tgmain { text-align: left; font-size: 13px; margin: 4px 0; }
@@ -2824,6 +2828,7 @@
     @media (min-width: 560px) and (max-height: 500px) {
         #tongits { display: grid; grid-template-columns: 1fr 51%; grid-template-rows: auto auto minmax(0, 1fr); max-width: none; } #tongits[hidden] { display: none; } #tongits header, #tg-info { grid-column: 1 / 3; } #tg-bas { align-self: center; } #tg-tab { padding: 3px 4px; gap: 3px 4px; } #tg-cen { padding: 0; }
     }
+    @media (max-width: 600px) and (max-height: 350px) { .tget { font-size: 12.5px; } #tg-acts .act, #tg-acts .act.mini { padding-left: 6px; padding-right: 6px; font-size: 12.5px; } }
     /* ===================== CRIBBAGE ===================== */
     #cribbage { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; }
     #cribbage[hidden] { display: none; }
@@ -3739,6 +3744,48 @@
     @media (min-width: 560px) { #bx-ce { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.150fr); grid-template-rows: auto minmax(0, 1fr) auto; } #bx-mid { grid-column: 1; grid-row: 1 / 4; } #bx-js { grid-column: 2; grid-row: 1; } #bx-msg { grid-column: 2; grid-row: 2; min-height: 0; overflow-y: auto; } #bx-acts { grid-column: 2; grid-row: 3; } }
     @media (min-width: 560px) and (max-height: 500px) { .bxj { font-size: 14px; padding: 0 5px; line-height: 1.2; } .bxj b { font-size: 15px; } #bx-msg { font-size: 14.500px; line-height: 1.15; padding: 2px 5px; } #bx-acts { min-height: 0; gap: 4px; } #bx-acts button { min-height: 36px; font-size: 14.500px; flex-basis: 30%; } #bx-acts button small { display: inline; font-size: 12px; margin-left: 5px; } #bx-acts button.go { flex-basis: 30%; } }
     @media (min-width: 900px) and (min-height: 600px) { #bx-ce { padding: 14px; gap: 10px; } .bxj { font-size: 20px; } .bxj b { font-size: 22px; } #bx-msg { font-size: 21px; } #bx-acts button { font-size: 20px; min-height: 56px; } #bx-carte { font-size: 19px; } #bx-carte .t b { font-size: 26px; } #bx-carte .lo, #bx-carte .px { font-size: 18px; } #bx-carte { width: min(100%, 400px); } }
+    /* ===================== TOURNÉE GÉNÉRALE ===================== */
+    #tournee { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b4f4a; max-width: 900px; margin: 0 auto; --de: 50px; --tc: 84px; }
+    #tournee[hidden] { display: none; }
+    #tq-j { display: flex; gap: 5px; padding: 5px 6px 0; flex-shrink: 0; }
+    .tqj { flex: 1; min-width: 0; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 3px 6px 4px; font-size: 13px; line-height: 18px; text-align: center; border-top: 4px solid var(--c); } .tqj.turn { background: #ffd54f; color: #222; }
+    .tqj b.n { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tqj .s { font-size: 17px; font-weight: 800; } .tqj .s small { font-size: 11.5px; font-weight: 600; opacity: 0.8; } .tqj .v { font-size: 12px; white-space: nowrap; letter-spacing: 1px; }
+    .tqv { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--c); border: 2px solid #fff; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,0.5); } .tqj .v i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); border: 1px solid #fff; box-sizing: border-box; } .tqj .v i.non { background: none; border-color: currentColor; opacity: 0.35; }
+    #tq-tab { flex: 1; min-height: 0; overflow: hidden; padding: 5px 0; display: grid; grid-template-columns: repeat(4, var(--tc)); grid-auto-rows: var(--tc); gap: 4px; align-content: center; justify-content: center; }
+    .tqs { position: relative; box-sizing: border-box; border-radius: 16px; border: 3px solid var(--b); background: radial-gradient(circle at 50% 42%, var(--a) 0 52%, var(--b) 54%); color: #fff; text-align: center; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding-top: calc(var(--tc) * 0.06); line-height: 1.05; }
+    .tqs.vert { --a: #2e7d32; --b: #1b5e20; } .tqs.bleu { --a: #1976d2; --b: #0d47a1; } .tqs.rouge { --a: #ad1457; --b: #6a0f3c; }
+    .tqs .t { font-weight: 800; font-size: calc(var(--tc) * 0.158); line-height: 1; padding: 0; } .tqs .s { font-size: calc(var(--tc) * 0.135); opacity: 0.9; margin-top: 1px; } .tqs .m { display: flex; gap: 2px; margin-top: 2px; } .tqs .m svg { width: calc(var(--tc) * 0.24); height: calc(var(--tc) * 0.24); }
+    .tqs .p { position: absolute; left: 0; right: 0; bottom: 3px; display: flex; justify-content: center; gap: 5px; } .tqs .p span { width: calc(var(--tc) * 0.32); height: calc(var(--tc) * 0.32); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: calc(var(--tc) * 0.2); box-sizing: border-box; } .tqs .p .lib { border: 2px dashed rgba(255,255,255,0.75); color: #ffe082; background: rgba(0,0,0,0.25); } .tqs .p .tqv { font-size: calc(var(--tc) * 0.2); }
+    .tqs.peut { border-color: #ffd54f; box-shadow: 0 0 0 2px #ffd54f; cursor: pointer; } .tqs.sel { border-color: #fff; box-shadow: 0 0 0 4px #ffd54f; transform: scale(1.03); z-index: 2; } .tqs.der { box-shadow: 0 0 0 3px #4fc3f7; } .tqs.pris { filter: saturate(0.55) brightness(0.8); } .tqs.pris .p { filter: brightness(1.25); } .tqs.gagne { border-color: #fff; box-shadow: 0 0 0 4px #ffeb3b, 0 0 18px #ffeb3b; z-index: 2; } .tqs.cible { border-color: #ffab91; box-shadow: 0 0 0 2px #ffab91; cursor: pointer; }
+    #tq-bas { flex-shrink: 0; } #tq-des { height: calc(var(--de) + 20px); display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .tqd { width: var(--de); height: var(--de); border-radius: 11px; border: none; padding: 0; background: none; transition: transform .12s; } .tqd svg { width: 100%; height: 100%; display: block; } .tqd.g { transform: translateY(-7px); } .tqd.g svg .f { stroke: #ffd54f; stroke-width: 9; } .tqd.vide { opacity: 0.25; } .tqd.roule { animation: tqr .28s linear; } @keyframes tqr { from { transform: rotate(-90deg) scale(.7); } to { transform: none; } }
+    #tq-msg { height: 4.2em; padding: 0 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 15px; line-height: 1.3; overflow: hidden; } #tq-msg.petit { font-size: 13px; height: calc(15px * 4.2); line-height: 1.18; } #tq-msg.err { color: #ffcc80; }
+    #tq-acts { height: 48px; display: flex; gap: 8px; align-items: center; justify-content: center; padding-bottom: 6px; } #tq-acts .act { white-space: nowrap; font-size: 15px; } #tq-acts .act.go { background: #ffd54f; color: #222; }
+    @media (max-height: 700px) { #tournee { --de: 42px; } #tq-des { height: calc(var(--de) + 14px); } }
+    @media (max-width: 345px), (max-height: 600px) { #tournee { --de: 36px; } #tq-msg { font-size: 13px; height: 3.7em; } #tq-msg.petit { font-size: 11.5px; height: calc(13px * 3.7); } #tq-acts { height: 40px; } #tq-acts .act { font-size: 13.5px; padding: 7px 11px; } .tqj { line-height: 15px; font-size: 12px; } .tqj .s { font-size: 15px; } #tq-tab { gap: 3px; } }
+    @media (min-width: 700px) and (min-height: 760px) { #tournee { --de: 58px; } #tq-msg { font-size: 18px; } .tqj { font-size: 15px; line-height: 21px; } }
+    @media (min-width: 560px) and (max-height: 500px) {
+        #tournee { display: grid; grid-template-columns: min(50vw, calc(100vh - 46px)) 1fr; grid-template-rows: auto auto minmax(0, 1fr); max-width: none; } #tournee[hidden] { display: none; } #tournee header { grid-column: 1 / 3; } #tq-tab { grid-area: 2 / 1 / 4 / 2; } #tq-j { grid-area: 2 / 2; } #tq-bas { grid-area: 3 / 2; align-self: center; }
+    }
+    /* ===================== MOINS QUE RIEN ===================== */
+    #moins { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: linear-gradient(#263a5e, #16233c); max-width: 900px; margin: 0 auto; --oc: 60px; --mc: 20px; --tas: 74px; }
+    #moins[hidden] { display: none; }
+    .mqc { position: relative; box-sizing: border-box; border-radius: calc(var(--w) * 0.14); width: var(--w); height: calc(var(--w) * 1.22); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: calc(var(--w) * 0.56); color: #14202f; background: var(--f); border: max(1px, calc(var(--w) * 0.05)) solid #fff; flex-shrink: 0; padding: 0; line-height: 1; }
+    .mqc .k { position: absolute; top: 5%; left: 9%; font-size: calc(var(--w) * 0.23); } .mqc .k.b { top: auto; left: auto; right: 9%; bottom: 5%; transform: rotate(180deg); }
+    .mqc.f0 { --f: #5c6bc0; color: #fff; } .mqc.f1 { --f: #4fc3f7; } .mqc.f2 { --f: #81c784; } .mqc.f3 { --f: #fff176; } .mqc.f4 { --f: #ff8a65; }
+    .mqc.dos { background: repeating-linear-gradient(135deg, #8e24aa 0 12%, #6a1b9a 12% 24%); border-color: #e1bee7; color: #fff; } .mqc.dos::after { content: '?'; font-size: calc(var(--w) * 0.42); opacity: 0.75; } .mqc.vide { background: none; border: 1px dashed rgba(255,255,255,0.22); }
+    .mqc.sel { box-shadow: 0 0 0 4px #ffd54f; transform: scale(1.05); z-index: 2; } .mqc.der { box-shadow: 0 0 0 3px #4fc3f7; } .mqc.pair::before { content: ''; position: absolute; left: 50%; top: 100%; width: 4px; }
+    #mq-opp { flex-shrink: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 5px; padding: 5px 4px 0; }
+    .mqo { --w: var(--mc); background: rgba(0,0,0,0.25); border-radius: 9px; padding: 2px 5px 4px; box-sizing: border-box; } .mqo.turn { background: #ffd54f; color: #222; } .mqo.fin { outline: 3px solid #ff8a65; } .mqo .n { display: flex; justify-content: space-between; gap: 4px; font-size: 12.5px; line-height: 17px; font-weight: 700; white-space: nowrap; width: calc(var(--mc) * 4 + 6px); overflow: hidden; } .mqo .n span { overflow: hidden; text-overflow: ellipsis; } .mqo .g, #mq-moi .g { display: grid; grid-template-columns: repeat(4, var(--w)); gap: 2px; } .mqo .k { display: none; } .mqo .mqc { font-size: calc(var(--w) * 0.66); border-width: 1px; }
+    #mq-mil { flex-shrink: 0; } #mq-tas { height: calc(var(--tas) + 12px); display: flex; align-items: center; justify-content: center; gap: 12px; --w: calc(var(--tas) / 1.22); } .mqt { display: flex; align-items: center; gap: 6px; font-size: 12.5px; line-height: 15px; cursor: pointer; background: none; border: none; color: inherit; padding: 0; text-align: left; } .mqt span { min-width: 62px; } .mqt small { opacity: 0.75; white-space: nowrap; font-size: 11.5px; }
+    #mq-msg { height: 3.9em; padding: 0 10px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 15px; line-height: 1.28; overflow: hidden; } #mq-msg.petit { font-size: 12.5px; height: calc(15px * 3.9); line-height: 1.17; } #mq-msg.err { color: #ffcc80; }
+    #mq-acts { height: 44px; display: flex; gap: 8px; align-items: center; justify-content: center; } #mq-acts .act { white-space: nowrap; font-size: 14.5px; padding: 9px 12px; } #mq-acts .act.go { background: #ffd54f; color: #222; }
+    #mq-moi { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; --w: var(--oc); overflow: hidden; } #mq-moi .g { gap: 5px; padding: 4px; } #mq-moi .mqc { cursor: pointer; } #mq-moi .n { white-space: nowrap; font-size: 13.5px; line-height: 18px; background: rgba(0,0,0,0.3); border-radius: 12px; padding: 1px 12px; } #mq-moi .n.turn { background: #ffd54f; color: #222; }
+    @media (max-height: 700px) { #moins { --tas: 54px; } #mq-tas { height: calc(var(--tas) + 8px); } }
+    @media (max-width: 345px), (max-height: 600px) { #moins { --tas: 46px; } #mq-msg { font-size: 13px; height: 3.5em; } #mq-msg.petit { font-size: 11.2px; height: calc(13px * 3.5); } #mq-acts { height: 38px; } #mq-acts .act { font-size: 13px; padding: 7px 9px; } .mqo .n { font-size: 11.5px; line-height: 14px; } .mqt { font-size: 11.5px; line-height: 13px; } }
+    @media (min-width: 700px) and (min-height: 760px) { #moins { --tas: 92px; } #mq-msg { font-size: 18px; } .mqo .n { font-size: 15px; line-height: 20px; } }
+    @media (max-width: 400px) { #moins header .title { display: none; } }
+    @media (min-width: 560px) and (max-height: 500px) { #moins { display: grid; grid-template-columns: 34% 32% 34%; grid-template-rows: auto minmax(0, 1fr); max-width: none; } #moins[hidden] { display: none; } #moins header { grid-column: 1 / 4; } #mq-opp { align-content: center; } #mq-mil { align-self: center; } #mq-tas { gap: 8px; } .mqt { flex-direction: column; gap: 2px; text-align: center; } .mqt br, .mqt small { display: none; } #mq-tas { height: 84px; } #mq-msg, #mq-msg.petit { height: 92px; padding: 0 4px; } #mq-acts { height: 84px; flex-wrap: wrap; align-content: center; gap: 5px; } #mq-acts .act { padding: 7px 8px; font-size: 12.5px; } #mq-moi .n { font-size: 12.5px; padding: 1px 8px; } }
     /* ===================== LE YAMS ===================== */
     #yams { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; background: #0b5d2b; max-width: 900px; margin: 0 auto; } #yams[hidden] { display: none; }
     #ym-joueurs { display: flex; gap: 4px; padding: 4px 6px; justify-content: center; flex-shrink: 0; }
@@ -4506,7 +4553,7 @@
         <button class="top-btn" id="tx-hint" title="Indice">💡</button>
         <button class="top-btn" id="tx-rules" title="Règles">?</button>
     </header>
-    <div id="tx-info"></div>
+    <div id="tx-info"></div><div id="tx-tomb"></div>
     <div id="tx-tab"></div>
     <div id="tx-bas">
         <div id="tx-msg"></div>
@@ -5256,6 +5303,32 @@
     <div id="bx-pl"></div>
     <div id="bx-pan" hidden></div>
 </div>
+<!-- ============ TOURNÉE GÉNÉRALE ============ -->
+<div id="tournee" hidden>
+    <header>
+        <button class="top-btn" id="tq-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Tournée générale</span>
+        <div id="tq-stats" style="flex:1;display:flex;gap:6px;min-width:0"></div>
+        <button class="top-btn" id="tq-hint" title="Indice">💡</button>
+        <button class="top-btn" id="tq-rules" title="Règles">?</button>
+    </header>
+    <div id="tq-j"></div>
+    <div id="tq-tab"></div>
+    <div id="tq-bas"><div id="tq-des"></div><div id="tq-msg"></div><div id="tq-acts"></div></div>
+</div>
+<!-- ============ MOINS QUE RIEN ============ -->
+<div id="moins" hidden>
+    <header>
+        <button class="top-btn" id="mq-menu" title="Menu : statistiques, écran de départ">☰</button>
+        <span class="title">Moins que rien</span>
+        <div id="mq-stats" style="flex:1;display:flex;gap:6px;min-width:0"></div>
+        <button class="top-btn" id="mq-hint" title="Indice">💡</button>
+        <button class="top-btn" id="mq-rules" title="Règles">?</button>
+    </header>
+    <div id="mq-opp"></div>
+    <div id="mq-mil"><div id="mq-tas"></div><div id="mq-msg"></div><div id="mq-acts"></div></div>
+    <div id="mq-moi"></div>
+</div>
 <div id="yams" hidden>
     <header>
         <button class="top-btn" id="ym-menu" title="Menu : grille, statistiques, écran de départ">☰</button>
@@ -5460,7 +5533,7 @@
 
 <script>
 'use strict';
-const VERSION = '6.86';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
+const VERSION = '6.90';            // à reporter dans jeuxdecartes-todo.md à chaque livraison
 /* =====================================================================
    BELOTE — d'après l'ancien programme Turbo Pascal BELOTE.PAS
    Joueurs 1 à 4 (internes 0 à 3), équipes 1/3 et 2/4, jeu dans le sens
@@ -6159,6 +6232,8 @@ const ACCROCHES = {
     cannele: 'Achète Bordeaux rue par rue, et fais payer tes amis.',
     yams: 'Cinq dés et ta propre grille : compose, lance, et vise le yam.',
     pokerdas: 'Trois lancers pour un poker d\'as : le comptoir n\'attend que toi.',
+    tournee: 'Cinq dés, six verres, et des voisins qui rapportent : santé !',
+    moins: 'Douze cartes cachées, et un seul but : valoir le moins possible.',
     dominos: 'Compte ce qui est sorti, bloque les autres, et crie « Domino ! »',
     chkobba: 'Le jeu des cafés de Tunis : vide la table, et savoure.',
     escoba: 'Fais 15, ramasse, et passe le balai sur la table !',
@@ -7061,6 +7136,13 @@ function aiFinale(p, legal) {
     return B.reduce((a, b) => (points(b) < points(a) ? b : a));                             // à valeur égale, la moins chère
 }
 
+// La chance que le joueur q, qui doit encore jouer, n'ait plus la couleur demandée et puisse couper (mains cachées imaginées d'après ce qui a été vu)
+function aiRisqueCoupe(p, q, s) {
+    const V = finVu(p), mine = new Set(G.hands[p].map(c => c.id)), U = makeDeck().filter(c => !G.played.has(c.id) && !mine.has(c.id) && !G.trick.some(e => e.card.id === c.id));
+    let n = 0, k = 0;
+    for (let i = 0; i < 40; i++) { const H = finMonde(p, V, U); if (!H) continue; n++; if (!H[q].some(c => c.s === s) && H[q].some(c => c.s === G.trump)) k++; }
+    return n ? k / n : 0;
+}
 function aiCard(p) {
     const hand = G.hands[p], T = G.trump, ai = G.ai;
     const ctm = G.trick.length ? trickWinner(G.trick) : null;
@@ -7080,7 +7162,7 @@ function aiCard(p) {
     // La défausse (ni la couleur demandée, ni atout) : on garde ses As et ses cartes maîtresses.
     // Pli sûr pour le partenaire : on le charge (un 10 pas maître, un Roi…) ; sinon on donne la carte qui vaut le moins.
     const winMate = ctm && team(ctm.p) === team(p);
-    const mateSafe = winMate && (posit === 4 || (ctm.wasMaster && (G.mode !== 'suit' || ctm.card.s === T || !(ai.cut[adv1][led] > 0))));
+    const mateSafe = winMate && (posit === 4 || (ctm.wasMaster && (G.mode !== 'suit' || ctm.card.s === T || (!(ai.cut[adv1][led] > 0) && !(posit === 3 && aiRisqueCoupe(p, adv1, led) > 0.15)))));
     const isDiscard = c => posit > 1 && c.s !== led && !(G.mode === 'suit' && c.s === T);
     const discScore = c => {
         const v = points(c), m = isMaster(c), same = hand.filter(x => x.s === c.s), n = same.length;
@@ -7121,7 +7203,7 @@ function aiCard(p) {
                 if (nbat === 0 || c.s === T ||
                     (c.s === led && ((team(ctm.p) === team(p) && ctm.card.s === T) || !advCut(led)))) pts += 50 - h;
                 else pts += -30 + h;
-            } else if (team(ctm.p) === team(p) && ctm.wasMaster) pts += 30 - h;   // partenaire a joué maître : charger
+            } else if (team(ctm.p) === team(p) && ctm.wasMaster && (mateSafe || points(c) < 10)) pts += 30 - h;   // partenaire a joué maître : charger (un 10, seulement si le dernier joueur ne risque pas de couper)
             else pts += -30 + h;
         }
         // partenaire maître avec une carte maîtresse, et le dernier joueur ne peut pas couper : ne pas couper son partenaire
@@ -20796,6 +20878,15 @@ function txPrisT(S, p) {                                                        
     if (S.np[p] && k === 'plis') t.push(`🖐️${S.np[p]}`);
     return t.join(' ');
 }
+function txTombees(S) {                                                                    // sous le contrat : les cartes qui coûtent, barrées quand elles sont tombées
+    const T = new Set(S.pris.flat().concat(S.trick.map(x => x.c))), f = (c, t) => `<i class="${T.has(c) ? 'tb' : ''}${txRouge(c) ? ' r' : ''}${S.ex[c] !== undefined ? ' dbl' : ''}">${t || txL(c) + SYM[txCoul(c)]}</i>`, k = S.k, D = [10, 23, 49, 36], n = S.log.length, nc = [...T].filter(c => txS(c) === 2).length;
+    if (!k) return `<span>${S.roi ? 'Il lui reste' : 'Il te reste'} :</span> ${txReste(S.roi).map(x => (x === 'roi' ? 'Roi' : txKN(x))).join(', ')}`;
+    if (k === 'roi') return `${f(TX_ROI, 'Roi de ♥')}<span>${T.has(TX_ROI) ? 'tombé' : 'encore en jeu'}</span>`;
+    if (k === 'dames') return `<span>Dames</span>${D.map(c => f(c)).join('')}`;
+    if (k === 'carreaux') return `<span class="r">♦</span>${Array.from({ length: 13 }, (_, i) => f(38 - i, txL(38 - i))).join('')}`;
+    if (k === 'plis') return `<span>Plis joués : <b>${n}</b> sur 13</span>`;
+    return k === 'complexe' ? `${f(TX_ROI)}${D.map(c => f(c)).join('')}<span>♦ ${nc}/13 · pli ${Math.min(13, n + 1)}</span>` : '';
+}
 const txMontrees = p => Object.keys(TX.S.ex).map(Number).filter(c => TX.S.ex[c] === p && TX.S.hands[p].includes(c));
 const txMini = c => `<span class="txmo${txRouge(c) ? ' r' : ''}">${txL(c)}${SYM[txCoul(c)]}</span>`;
 function txCase(p) {
@@ -20813,7 +20904,8 @@ function txRender() {
     if (!TX.active || !S) return;
     const can = txPeut(), moi = !S.over && ((S.ph === 'choix' && S.roi === 0) || ((S.ph === 'joue' || S.ph === 'trix') && S.turn === 0));
     $('tx-stats').innerHTML = O.equipes ? `<span class="chip${moi ? ' tchip' : ''}">Nous <b>${txSg(txEq(TX.J, 0)) || 0}</b></span><span class="chip">Eux <b>${txSg(txEq(TX.J, 1)) || 0}</b></span>` : `<span class="chip${moi ? ' tchip' : ''}">Toi <b>${txSg(TX.J[0]) || 0}</b></span>`;
-    $('tx-info').innerHTML = `<span class="v">donne ${TX.donne}/${txNbDonnes(O)}</span><span class="v">👑 ${S.roi ? txName(S.roi) : 'toi'}</span>` + (S.k ? `<span class="v x2">${TX_K[S.k][2]} ${txKN(S.k)}</span>` : '<span class="v">contrat ?</span>') + infoBtn('tx-i');
+    $('tx-info').innerHTML = `<span class="v">${TX.donne}/${txNbDonnes(O)}</span><span class="v">👑 ${S.roi ? txName(S.roi) : 'toi'}</span>` + (S.k ? `<span class="v x2"><small>Contrat</small> ${TX_K[S.k][2]} ${txKN(S.k)}</span>` : '<span class="v">contrat à choisir</span>') + infoBtn('tx-i');
+    $('tx-tomb').innerHTML = txTombees(S); $('tx-tomb').hidden = S.k === 'trix' && S.ph !== 'redonne';
     const T = $('tx-tab'), course = S.k === 'trix' && S.ph !== 'redonne';
     T.className = course ? 'course' : 'n4'; T.innerHTML = '';
     for (let p = 1; p < 4; p++) T.appendChild(txCase(p));
@@ -21081,7 +21173,7 @@ function txRulesHTML() {
     ${O.double ? `<h4>Montrer une carte pour la doubler</h4><ul><li>${cx ? 'Au Complexe' : 'Au Roi de cœur et aux Dames'}, avant l'entame, celui qui a le Roi de cœur ou une Dame peut la <b>montrer</b>.</li><li>Celui qui la ramasse perd <b>le double</b> (−150 pour le Roi, −50 pour une Dame), et celui qui l'avait montrée <b>gagne</b> 75 ou 25.</li><li>S'il la ramasse lui-même, il perd le double, et celui qui a entamé ce pli gagne 75 ou 25. S'il l'avait entamée lui-même, il perd seulement la valeur simple.</li></ul>` : '<p>Option choisie : on ne double pas.</p>'}
     <h4>Le Trix, la course</h4><ul><li>Le roi commence. On pose un <b>Valet</b>, ou une carte qui suit une carte déjà posée dans sa couleur : du Valet vers l'As d'un côté, vers le 2 de l'autre.</li><li class="rappel">Si on peut poser, on doit poser. Sinon, on passe.</li><li>Le premier qui n'a plus de cartes gagne 200, puis 150, 100 et 50.</li><li>Celui qui a les quatre 2, ou trois 2 et le 3 de l'autre couleur, peut demander une nouvelle donne ; le roi choisit alors de nouveau.</li>${O.equipes ? '<li>Après le premier tour, chacun montre ses 2.</li>' : ''}</ul>
     <h4>La partie</h4><ul><li>À la première donne, celui qui a le <b>7 de cœur</b> est le premier roi. Après ses ${cx ? 'deux' : 'cinq'} donnes, le royaume passe au joueur à sa droite.</li></ul>
-    <h4>Sur cet écran</h4><ul><li>Touche une carte, puis « Jouer ». 👑 : le roi. En haut, le contrat ; ℹ️ montre les contrats déjà joués par chacun et les cartes tombées.</li><li>Au Trix, les cases jaunes sont les cartes que tu peux poser : tu peux aussi les toucher là.</li><li>💡 propose un contrat ou un coup. L'ordinateur ne regarde pas ton jeu.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>Touche une carte, puis « Jouer ». 👑 : le roi. En haut, le contrat, et dessous les cartes qui coûtent : barrées quand elles sont tombées ; ℹ️ montre les contrats déjà joués par chacun et les cartes tombées.</li><li>Au Trix, les cases jaunes sont les cartes que tu peux poser : tu peux aussi les toucher là.</li><li>💡 propose un contrat ou un coup. L'ordinateur ne regarde pas ton jeu.</li></ul>
     <h4>Conseils</h4><ul><li>Tu as le Roi de cœur bien entouré de petits cœurs ? Choisis ce contrat, et montre-le !</li><li>Garde les Carreaux et les Plis pour une main de petites cartes.</li><li>Pour le Trix, il faut des Valets, des cartes qui se suivent, et peu de 2 et de 3.</li><li>À la course, garde le plus longtemps possible les cartes qui bloquent les autres.</li></ul>`;
 }
 $('tx-hand').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) txTouche(+c.dataset.id); });
@@ -38308,6 +38400,7 @@ const tgL = r => ({ 1: 'A', 11: 'V', 12: 'D', 13: 'R' })[r] || String(r), tgPl =
 const tgSym = s => `<span class="${s > 1 ? 'red' : ''}">${SYM[TG_SY[s]]}</span>`, tgCn = c => tgL(tgR(c)) + tgSym(tgC(c));
 const tgArt = c => { const r = tgR(c); return `${r === 1 ? 'l\'As' : r === 12 ? 'la Dame' : r === 11 ? 'le Valet' : r === 13 ? 'le Roi' : 'le ' + r} de ${['pique', 'trèfle', 'carreau', 'cœur'][tgC(c)]}`; };
 const tgNomS = (L, t = tgSerie(L)) => { const T = tgTri(L); return t === 'brelan' ? `${L.length === 4 ? 'un carré' : 'un brelan'} ${tgR(T[0]) === 1 ? 'd\'' : 'de '}${tgPl(tgR(T[0]))}` : `une suite ${tgL(tgR(T[0]))}-${T.length > 3 ? '…-' : tgL(tgR(T[1])) + '-'}${tgCn(T[T.length - 1])}`; };
+const tgCourtS = L => { const T = tgTri(L); return tgSerie(L) === 'brelan' ? T.map(c => tgL(tgR(c))).join(' ') : `${tgL(tgR(T[0]))}-${T.length === 3 ? tgL(tgR(T[1])) : '…'}-${tgCn(T[T.length - 1])}`; };      // « 8 8 8 », « 4-5-6♥ »
 function tgCardEl(c, cls = '') {
     const d = document.createElement('div'); if (c === null) { d.className = 'card back ' + cls; return d; }
     const s = TG_SY[tgC(c)]; d.dataset.id = c; d.className = `card ${RED[s] ? 'red' : ''} ${cls}`; d.title = tgArt(c);
@@ -38346,6 +38439,11 @@ function tgRender() {
     else if (can && S.phase === 'reponse') { b(`⚔️ Défier (${tgPt(tgBest(S.hands[0]).pts)})`, 'defie', 'go'); b('Se coucher', 'couche'); }
     else if (can) {
         if (!sel.length && tgTout(S, S.hands[0])) b('🎉 Tongits !', 'tongits', 'gros');
+        else if (!sel.length) {                                                            // rien de choisi : les séries toutes faites s'étalent en un clic, une par une ou toutes
+            const M = tgBest(S.hands[0]).series;
+            if (M.length === 1) b(`Étaler ${tgCourtS(M[0])}`, 'serie0', 'go');
+            else if (M.length) { A.insertAdjacentHTML('beforeend', '<span class="tget">Étaler</span>'); M.forEach((m, i) => b(tgCourtS(m), 'serie' + i, 'mini')); b(M.length === 2 ? 'les deux' : 'tout', 'series', 'go mini'); }
+        }
         const t = tgSerie(sel); if (t) { b('Étaler', 'etale', 'go'); if (t === 'brelan' && sel.length === 4) b('Poser caché', 'cache', 'go'); }
         if (TG.cible >= 0) b('Ajouter', 'ajoute', 'go');
         if (sel.length === 1) { if (tgTout(S, S.hands[0].filter(c => c !== sel[0]))) b('🎉 Tongits !', 'tongits', 'gros'); else b('Jeter', 'jette', t || TG.cible >= 0 ? '' : 'go'); }
@@ -38467,6 +38565,10 @@ function tgVoirSel() {
     if (B.length) tgMsg(B.join(' ')); else tgMsg(L.length === 2 ? 'Encore une carte ? Une série en demande au moins 3.' : 'Ces cartes ne font ni un brelan, ni une suite de la même couleur.', true);
 }
 function tgTouche(c) { const S = TG.S; if (!S || S.over || !S.hands[0].includes(c) || !tgHumain(0)) return; TG.sel = TG.sel.includes(c) ? TG.sel.filter(x => x !== c) : TG.sel.concat(c); TG.cible = -1; tgRender(); if (tgPeut()) tgVoirSel(); }
+function tgEtaleTout(i) {                                                                  // étaler la série i de ta main, ou toutes (null) ; un carré se pose caché : il rapporte plus
+    const S = TG.S, M = tgBest(S.hands[0]).series, L = i === null ? M : M.slice(i, i + 1); TG.sel = [];
+    L.forEach((m, k) => { const r = tgEtale(S, 0, m, tgSerie(m) === 'brelan' && m.length === 4); if (!r.ok) { tgMsg(r.non, true); return; } if (k === L.length - 1) tgApres(r); else { tgDire(r); hook('onTgCoup', r, TG); } });
+}
 function tgToucheDefausse() {
     const S = TG.S, h = tgHaut(S); if (!tgPeut() || S.phase !== 'debut') return; if (h === null) { tgMsg('La défausse est vide : pioche.', true); return; }
     const P = tgPrises(S, 0); if (!P.length) { tgMsg(`${ucf(tgArt(h))} ne fait aucune série avec ta main : tu ne peux pas ${tgR(h) === 12 ? 'la' : 'le'} prendre. Pioche.`, true); return; }
@@ -38526,7 +38628,7 @@ function tgRulesHTML() {
     <h4>🔥 Brûlé</h4><p>Celui qui n'a <b>rien étalé</b> quand la donne finit est brûlé : il ne peut ni défier ni gagner, et paie 1 jeton de plus.${O.carre === 'oui' ? ' Un carré gardé en main l\'en protège (option choisie).' : ''}</p>
     <h4>Les jetons</h4><p>Le gagnant reçoit de chacun des deux autres :</p><ul><li><b>1</b> pour la donne ; <b>${K}</b> à la place pour un Tongits ;</li><li>${O.defi === 'plus' ? `<b>${K} de plus</b>` : `<b>${K}</b> au lieu de 1 (option choisie)`} pour un Draw défié, payé par ceux qui ont comparé leurs cartes ; celui qui s'est couché ne paie que 1 ;</li><li><b>1 par As</b> du gagnant, en main ou dans ses séries ;</li><li><b>1</b> si le perdant est brûlé ;</li><li><b>${K}</b> par carré du gagnant, posé caché ou resté en main.</li>${O.suite5 ? '<li><b>3</b> par suite de 5 cartes ou plus du gagnant (option choisie).</li>' : ''}</ul>
     ${O.pot ? '<h4>💰 La cagnotte</h4><p>Avant chaque donne, chacun y met <b>2 jetons</b>. Pour la prendre, il faut gagner <b>deux donnes de suite</b>. Le 🔥 en haut marque celui qui a gagné la dernière. S\'il en reste à la fin de la partie, on la partage.</p>' : ''}
-    <h4>Sur cet écran</h4><ul><li>Touche des cartes : le message dit ce qu'elles font, et les <b>boutons</b> jouent.</li><li>La défausse <b>brille</b> quand tu peux la prendre : touche-la, le jeu choisit les cartes qui vont avec. Touche encore pour une autre façon.</li><li>Une série cerclée de blanc accepte la carte choisie ; en orange, celle où elle ira.</li><li>Sous ta main, un trait de couleur marque chaque série toute faite. « trier » change le rangement.</li><li>🔒 : ce joueur ne pourra pas demander le Draw à son prochain tour.</li></ul>
+    <h4>Sur cet écran</h4><ul><li>Touche des cartes : le message dit ce qu'elles font, et les <b>boutons</b> jouent.</li><li>La défausse <b>brille</b> quand tu peux la prendre : touche-la, le jeu choisit les cartes qui vont avec. Touche encore pour une autre façon.</li><li>Tes séries toutes faites s'<b>étalent en un clic</b> : un bouton par série, et un pour toutes (un carré est posé caché). Une série étalée ne se reprend pas.</li><li>Une série cerclée de blanc accepte la carte choisie ; en orange, celle où elle ira.</li><li>Sous ta main, un trait de couleur marque chaque série toute faite. « trier » change le rangement.</li><li>🔒 : ce joueur ne pourra pas demander le Draw à son prochain tour.</li></ul>
     <h4>Conseils</h4><ul><li>Étale vite une première série, pour ne pas être brûlé, et garde les autres cachées.</li><li>Débarrasse-toi des grosses cartes libres.</li><li>Un adversaire a peu de cartes ? Ajoute une carte sur sa série : il ne pourra pas demander le Draw.</li></ul>`;
 }
 $('tg-hand').addEventListener('click', e => { const c = e.target.closest('.card'); if (c) tgTouche(+c.dataset.id); });
@@ -38539,6 +38641,7 @@ $('tg-bas').addEventListener('click', e => {
     const b = e.target.closest('[data-tg]'), S = TG.S; if (!b || !S) return; const d = b.dataset.tg, L = TG.sel;
     if (d === 'tri') { TG.tri = { series: 'valeur', valeur: 'couleur' }[TG.tri] || 'series'; if (!TEST || TEST.tgSave) saveJSON('tongits_tri', TG.tri); tgRender(); return; }
     if (!tgPeut()) return;
+    if (/^serie/.test(d)) { tgEtaleTout(d === 'series' ? null : +d.slice(5)); return; }
     const r = d === 'pioche' ? tgPioche(S, 0) : d === 'prend' ? tgPrend(S, 0, L) : d === 'draw' ? tgAppelle(S, 0) : d === 'defie' || d === 'couche' ? tgRepond(S, 0, d === 'defie') : d === 'etale' || d === 'cache' ? tgEtale(S, 0, L, d === 'cache') : d === 'ajoute' ? tgAjoute(S, 0, L, TG.cible) : d === 'tongits' ? tgTongits(S, 0, L.length ? L[0] : null) : tgJette(S, 0, L[0]);
     if (!r.ok) { tgMsg(r.non, true); return; }
     if (d === 'pioche') TG.sel = []; tgApres(r);
@@ -48688,7 +48791,7 @@ async function vpReponses() {
         if (vpIsHuman(q) && vpPeutMontrer(S, q).length) {
             const L = vpPeutMontrer(S, q); VP.busy = false; VP.sel = L.length === 1 ? L[0] : null;
             vpRender(); vpHypPanel();
-            vpMsg(L.length === 1 ? `Tu dois montrer <b>${vpNom(L[0])}</b> à ${vpName(S.h.p)}.` : `Choisis la carte à montrer à ${vpName(S.h.p)}, puis touche « Montrer ». Lui seul la verra.`);
+            vpMsg(L.length === 1 ? `Tu dois montrer <b>${vpNom(L[0])}</b> à ${vpName(S.h.p)}.` : `Choisis la carte à montrer à ${vpName(S.h.p)}, puis touche « Montrer ». Lui seul la verra.${(d => (d.length ? ` Il a déjà vu <b>${d.map(vpNom).join(', ')}</b> : tu peux la lui remontrer.` : ''))(L.filter(c => S.hist.some(h => h.m === 0 && h.p === S.h.p && h.c === c)))}`);
             return;
         }
         await vpWait(vpSpeed() * 0.900); if (!vpVu(gen)) return;
@@ -48785,12 +48888,12 @@ function vpDitTrace(c, q) {                                                     
         trouve: () => `l'enveloppe contient ${vpCar(W.i)}, et une seule carte de chaque sorte`, dernier: () => 'toutes les autres cartes de cette sorte étaient déjà placées', pleine: () => `on connaissait déjà toutes les cartes de ${vpToi(q)}`, compte: () => `il fallait bien cette carte pour compléter la main de ${vpToi(q)}`, accuse: () => 'une accusation fausse l\'a écartée' }[W.r]();
     return `${x ? '✓' : '✗'} <b>${vpNom(c)}</b> ${x ? '' : q === n ? 'n\'est pas ' : 'n\'est pas '}${ou} : ${r}.${W.k && !['non', 'vue'].includes(W.r) ? ` ${w ? 'Il le sait' : 'On pouvait le savoir'} depuis l'hypothèse ${vpNo(W.k)}.` : ''}`;
 }
-function vpEtape(c) {                                                                      // comment une carte de l'enveloppe a été trouvée
-    const T = vpSaTrace(), S = VP.S, w = T.v, n = VP.n, W = T.W[c + n], G = [VP_QUI, VP_QUOI, VP_OU].find(X => X.includes(c)), g = [VP_QUI, VP_QUOI, VP_OU].indexOf(G), il = w ? 'il' : 'tu', Il = w ? 'Il' : 'Tu', av = W.k ? T.E[W.k - 1][g] : [], L = [];
+function vpEtape(c, T = vpSaTrace()) {                                                     // comment une carte de l'enveloppe a été trouvée
+    const S = VP.S, w = T.v, n = VP.n, W = T.W[c + n], G = [VP_QUI, VP_QUOI, VP_OU].find(X => X.includes(c)), g = [VP_QUI, VP_QUOI, VP_OU].indexOf(G), il = w ? 'il' : 'tu', Il = w ? 'Il' : 'Tu', av = W.k ? T.E[W.k - 1][g] : [], L = [];
     if (W.r === 'seul') {
         const parNo = {}, autres = [];
         for (let q = 0; q < n; q++) if (q !== w) { const z = T.W[c + q]; if (z.r === 'non') (parNo[z.i] = parNo[z.i] || []).push(q); else autres.push(q); }
-        L.push(`${Il} n'${w ? 'a' : 'as'} pas cette carte, et personne d'autre ne l'a :<ul>${Object.keys(parNo).map(Number).sort((a, b) => a - b).map(i => `<li>${vpNo(i)} : ${vpEt(parNo[i].map(q => `<b>${vpToi(q)}</b>`))} ${parNo[i].length > 1 ? 'ne montrent rien' : parNo[i][0] ? 'ne montre rien' : 'ne montres rien'}</li>`).join('')}${autres.map(q => `<li><b>${ucf(vpToi(q))}</b> : ${q ? 'ses' : 'tes'} cartes étaient déjà toutes connues</li>`).join('')}</ul>`);
+        L.push(`${Il} n'${w ? 'a' : 'as'} pas cette carte, et personne d'autre ne l'a :<ul>${Object.keys(parNo).map(Number).sort((a, b) => a - b).map(i => `<li>${vpNo(i)} : ${vpEt(parNo[i].map(q => `<b>${vpToi(q)}</b>`))} ${parNo[i].length > 1 ? 'ne montrent rien' : parNo[i][0] ? 'ne montre rien' : 'ne montres rien'}</li>`).join('')}${autres.map(q => `<li><b>${ucf(vpToi(q))}</b> : ${q ? 'ses' : 'tes'} ${S.hands[q].length} cartes étaient déjà toutes connues${(X => (X.length === S.hands[q].length && X.every(x => T.W[x + q].k) ? ` (${X.map(x => `${vpCar(x)}, ${vpNo(T.W[x + q].k)}`).join(' ; ')})` : ''))(Object.keys(T.M).filter(x => T.M[x][q] === 1 && T.W[x + q].k <= W.k).sort((a, b) => T.W[a + q].k - T.W[b + q].k))}</li>`).join('')}</ul>`);
         const h = S.hist[W.k - 1], piege = h && h.p === w ? [h.qui, h.quoi, h.ou].filter(x => S.hands[w].includes(x)) : [];
         if (piege.length) L.push(`Au ${vpNo(W.k)}, c'est ${w ? 'lui' : 'toi'} qui ${w ? 'propose' : 'proposes'}, avec <b>${vpEt(piege.map(vpCar))}</b> que ${il} ${w ? 'a' : 'as'} en main : si personne ne montre rien, la réponse porte sur le reste.`);
         if (av.length > 1 && av.length < 5) L.push(`Juste avant, il restait ${av.map(vpCar).join(' ou ')}.`);
@@ -48806,7 +48909,7 @@ function vpRaisonHTML() {
 }
 function vpEtToiHTML() {                                                                   // où tu en étais, et ce que tu pouvais savoir
     const S = VP.S, n = VP.n, N = vpNotes(), T = vpTrace(0, 3);
-    return [S.sol.qui, S.sol.quoi, S.sol.ou].map(c => { const ok = T.M[c][n] === 1, k = ok ? T.W[c + n].k : 0; return `<div>${N[c][n] === 'v' ? `✓ <b>${vpNom(c)}</b> : tu l'avais dans ton carnet${ok ? `, et c'était sûr à partir du ${vpNo(k)}` : ''}.` : ok ? `○ <b>${vpNom(c)}</b> : pas marqué dans ton carnet, mais tu pouvais le savoir au ${vpNo(k)}${k === S.hist.length ? ', la dernière hypothèse' : ''}.` : `○ <b>${vpNom(c)}</b> : tu ne pouvais pas encore le savoir.`}</div>`; }).join('');
+    return [S.sol.qui, S.sol.quoi, S.sol.ou].map(c => { const ok = T.M[c][n] === 1, k = ok ? T.W[c + n].k : 0; return `<div>${N[c][n] === 'v' ? `✓ <b>${vpNom(c)}</b> : tu l'avais dans ton carnet${ok ? `, et c'était sûr à partir du ${vpNo(k)}` : ''}.` : ok && k === S.hist.length && S.hist[k - 1].p ? `○ <b>${vpNom(c)}</b> : la preuve n'est arrivée qu'avec la toute dernière hypothèse (${vpNo(k)}). Trop tard : pas le temps d'y réfléchir, et il fallait attendre ton tour pour accuser.` : ok ? `○ <b>${vpNom(c)}</b> : pas marqué dans ton carnet, mais tu pouvais le savoir au ${vpNo(k)}. <b>Voici comment</b> : ${vpEtape(c, T)}` : `○ <b>${vpNom(c)}</b> : tu ne pouvais pas encore le savoir.`}</div>`; }).join('');
 }
 function vpRaisonne() {
     const w = vpGagnant(); VP.why = null; VP.aide = false; vpVue = 'compare';
@@ -48962,7 +49065,7 @@ document.addEventListener('click', e => {
     const td = e.target.closest && e.target.closest('[data-vpn]'); if (!td || !VP.S) return;
     const c = td.dataset.vpn, q = +td.dataset.q; if (vpAuto()[c][q]) { VP.why = VP.why && VP.why[0] === c && VP.why[1] === q ? null : [c, q]; vpRefait(); return; }      // ce que tu as vu ne s'efface pas : on dit pourquoi
     VP.why = vpNumeros()[c + q] ? [c, q] : null;
-    const o = VP.notes[c] = VP.notes[c] || {}, s = { '': 'x', x: 'v', v: 'q', q: '' }[o[q] || '']; if (s) o[q] = s; else delete o[q];
+    const o = VP.notes[c] = VP.notes[c] || {}, s = { '': 'x', x: 'q', q: 'v', v: '' }[o[q] || '']; if (s) o[q] = s; else delete o[q];
     vpSave();
     vpRefait();
 });
@@ -49075,9 +49178,9 @@ function vpRulesHTML() {
     <h4>L'hypothèse</h4><ul><li>Dans un lieu, tu nommes un choriste et une cachette, <b>toujours avec le lieu où tu es</b>. Le pion et l'objet nommés sont amenés avec toi.</li>
         <li><b>Amener un joueur</b> : chaque joueur est l'un des six choristes (la couleur de son pion). Nommer un choriste fait venir son pion dans ton lieu, même si un autre joueur le joue : il quitte l'endroit où il était. À son tour, ce joueur peut y rester pour faire une hypothèse sans lancer les dés, ou repartir de là.</li>
         <li>Exemple : tu es à la buvette, et Ordi 2 joue Prosper. Tu proposes « Prosper, dans le panier, à la buvette » : le pion d'Ordi 2 arrive à la buvette. Cela ne veut pas dire qu'il est coupable, et cela peut l'éloigner du lieu où il allait.</li>
-        <li>Les autres répondent dans l'ordre. Celui qui n'a aucune des trois cartes dit non. Le premier qui en a une <b>te la montre en secret</b>, une seule, et on s'arrête là.</li></ul>
+        <li>Les autres répondent dans l'ordre. Celui qui n'a aucune des trois cartes dit non. Le premier qui en a une <b>te la montre en secret</b>, une seule, et on s'arrête là.</li><li>S'il en a plusieurs, il choisit librement. Il a même le droit de remontrer une carte que tu as déjà vue : rien ne l'oblige à en montrer une autre.</li></ul>
     <h4>L'accusation</h4><ul><li>Quand tu es sûr, à ton tour, accuse : les trois cartes de ton choix, où que tu sois.</li><li class="rappel"><b>Une seule fois !</b> Si c'est faux, tu ne joues plus, mais tu réponds encore aux autres. S'il ne reste qu'un joueur, il gagne.</li></ul>
-    <h4>Sur cet écran</h4><ul><li>Après les dés, touche une case bleue ou un lieu entouré, puis « J'y vais ».</li><li><b>📓 Le carnet</b> : ${VP.carnet === 'auto' ? 'le jeu y note tes cartes, celles qu\'on t\'a montrées et ceux qui ont dit non. Les déductions sont pour toi' : VP.carnet === 'tout' ? 'option choisie : le jeu y note aussi toutes les déductions sûres' : 'option choisie : tu notes tout toi-même, sauf tes propres cartes'}. Touche une case pour la marquer. Il est aussi sous tes yeux quand tu fais une hypothèse, tu peux le relire à la fin de l'enquête, et chaque carte y porte une étiquette quand on sait où elle est : « à toi », « chez O2 », « enveloppe ».</li>
+    <h4>Sur cet écran</h4><ul><li>Après les dés, touche une case bleue ou un lieu entouré, puis « J'y vais ».</li><li><b>📓 Le carnet</b> : ${VP.carnet === 'auto' ? 'le jeu y note tes cartes, celles qu\'on t\'a montrées et ceux qui ont dit non. Les déductions sont pour toi' : VP.carnet === 'tout' ? 'option choisie : le jeu y note aussi toutes les déductions sûres' : 'option choisie : tu notes tout toi-même, sauf tes propres cartes'}. Touche une case pour la marquer : ✗, puis ?, puis ✓, puis rien. Il est aussi sous tes yeux quand tu fais une hypothèse, tu peux le relire à la fin de l'enquête, et chaque carte y porte une étiquette quand on sait où elle est : « à toi », « chez O2 », « enveloppe ».</li>
         <li><b>Les hypothèses</b>, sous le tableau du carnet : tout ce qui a été dit, numéroté : qui n'a rien, qui a montré une carte. Les ordinateurs attendent pendant que tu lis.</li><li><b>La case à cocher</b> : coche une hypothèse quand il n'y a plus rien à en tirer, son fond devient gris.${VP.carnet === 'moi' ? '' : ' Le jeu coche déjà celles où tu sais quelle carte a été montrée ; touche la case pour changer.'}</li>${VP.carnet === 'tout' ? '' : '<li><b>🔍 Aide à la déduction</b> : ce bouton, au-dessus de la liste, te dit ce que l\'ordinateur en conclut : les cartes impossibles sont barrées, et « Noter » met la carte trouvée dans ton carnet et coche l\'hypothèse. Sans ce bouton, le jeu ne déduit rien à ta place.</li>'}<li><b>💡</b> : une déduction que tu peux faire avec ce que tu sais.</li></ul>
     <h4>Lire le carnet</h4><ul><li>✓ : il l'a. ✗ : il ne l'a pas. ? : ta marque « peut-être ». La colonne ✉️ est l'enveloppe. Des traits épais entourent la tienne et l'enveloppe : entre les deux, les ordinateurs. À côté de chaque choriste, le nom du joueur qui le joue, s'il y en a un : pratique pour savoir qui tu déplaces en le nommant.</li>
         ${VP.carnet === 'moi' ? '<li>Option choisie : tu notes tout toi-même. Avec les autres réglages du carnet, le jeu met aussi des ✗ rouges et des petits chiffres, expliqués ici.</li>' : `<li><b style="color:#c62828">✗ rouge</b> : ce joueur n'a rien montré quand on a demandé cette carte. ✗ gris : tu sais que la carte est ailleurs.</li>
@@ -51210,6 +51313,608 @@ declareJeu({
     test: T => bxStart(T),
 });
 // =====================================================================
+// TOURNÉE GÉNÉRALE : cinq dés, 16 sous-verres sur 25, six verres par joueur. Même genre que le « Piña Coladice » de Yann Dupont (Iello) ;
+// nom, dessins et textes à nous. Règles lues sur la notice de la boîte.
+// Trois lancers, puis un verre sur un sous-verre dont on a la combinaison : ses points, plus 1 par verre à soi juste à côté (diagonales comprises).
+// 20 points ou six verres posés : on finit le tour de table. Quatre sous-verres alignés : gagné tout de suite.
+// =====================================================================
+const TQ = { active: false, S: null, n: 2, O: { patron: false, niv: 2 }, over: false, garde: [], sel: -1, occupe: false, gen: 0, errs: [], J: null };
+// id, famille de couleur, nom court, nom dans une phrase, points : 1er et 2e verre (à une seule place, c'est le 2e chiffre)
+const TQ_V = [];
+[1, 2, 3, 4, 5, 6].forEach(k => TQ_V.push({ id: 'p' + k, f: 'vert', t: 'Paire', d: [k, k], nom: `la paire de ${k}`, v: [1, 1] }));
+[1, 2, 3, 4, 5, 6].forEach(k => TQ_V.push({ id: 'b' + k, f: 'bleu', t: 'Brelan', d: [k, k, k], nom: `le brelan de ${k}`, v: [2, 1] }));
+TQ_V.push({ id: 'pp', f: 'vert', t: 'Deux paires', nom: 'les deux paires', v: [3, 2] }, { id: 'ps', f: 'rouge', t: 'Petite suite', s: '4 dés', nom: 'la petite suite', v: [3, 2] }, { id: 'gs', f: 'rouge', t: 'Grande suite', s: '5 dés', nom: 'la grande suite', v: [4, 3] },
+    { id: 'ca', f: 'rouge', t: 'Carré', s: '4 pareils', nom: 'le carré', v: [3, 3] }, { id: 'fu', f: 'rouge', t: 'Full', s: '3 + 2', nom: 'le full', v: [4, 3] }, { id: 'ya', f: 'rouge', t: 'Yam', s: '5 pareils', nom: 'le yam', v: [6, 4] },
+    { id: 'di', f: 'rouge', t: 'Tous différents', s: '', nom: 'les cinq dés différents', v: [3, 3] }, { id: 'pa', f: 'rouge', t: 'Tous pairs', s: '2 4 6', nom: 'les dés pairs', v: [3, 2] }, { id: 'im', f: 'rouge', t: 'Tous impairs', s: '1 3 5', nom: 'les dés impairs', v: [3, 2] },
+    { id: 's9', f: 'rouge', t: '9 ou moins', s: 'somme', nom: 'la somme de 9 ou moins', v: [4, 3] }, { id: 's13', f: 'rouge', t: '12 13 14', s: 'somme', nom: 'la somme de 12 à 14', v: [3, 2] }, { id: 's22', f: 'rouge', t: '21 22 23', s: 'somme', nom: 'la somme de 21 à 23', v: [3, 2] }, { id: 's26', f: 'rouge', t: '26 ou plus', s: 'somme', nom: 'la somme de 26 ou plus', v: [4, 3] });
+const TQ_LIGNES = [];
+for (let i = 0; i < 4; i++) { TQ_LIGNES.push([0, 1, 2, 3].map(j => i * 4 + j), [0, 1, 2, 3].map(j => j * 4 + i)); }
+TQ_LIGNES.push([0, 5, 10, 15], [3, 6, 9, 12]);
+const TQ_VOIS = Array.from({ length: 16 }, (_, a) => Array.from({ length: 16 }, (_, b) => b).filter(b => b !== a && Math.abs((a >> 2) - (b >> 2)) < 2 && Math.abs((a & 3) - (b & 3)) < 2));
+const TQ_LDE = Array.from({ length: 16 }, (_, a) => TQ_LIGNES.filter(l => l.includes(a)));
+// les dés D font-ils la combinaison v ?
+function tqOk(v, D) {
+    const n = [0, 0, 0, 0, 0, 0, 0]; let som = 0; D.forEach(d => { n[d]++; som += d; }); const k = Math.max(...n), i = v.id, q = (a, b) => { for (let x = a; x <= b; x++) if (!n[x]) return false; return true; };
+    if (v.d) return n[v.d[0]] >= v.d.length;
+    return i === 'pp' ? k >= 4 || n.filter(x => x > 1).length > 1 : i === 'ps' ? q(1, 4) || q(2, 5) || q(3, 6) : i === 'gs' ? q(1, 5) || q(2, 6) : i === 'ca' ? k >= 4 : i === 'fu' ? k === 5 || (n.includes(3) && n.includes(2)) : i === 'ya' ? k === 5
+        : i === 'di' ? k === 1 : i === 'pa' ? !(n[1] + n[3] + n[5]) : i === 'im' ? !(n[2] + n[4] + n[6]) : i === 's9' ? som <= 9 : i === 's13' ? som >= 12 && som <= 14 : i === 's22' ? som >= 21 && som <= 23 : som >= 26;
+}
+function tqNouvelle(n, O, rnd = Math.random) {
+    const d = TQ_V.map((_, i) => i); for (let i = 24; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    const un = Math.floor(rnd() * n), pl = i => (n === 2 ? 1 : n === 4 ? 2 : TQ_LIGNES[8].includes(i) || TQ_LIGNES[9].includes(i) ? 2 : 1);      // à 3 : deux places sur les diagonales
+    return { n, T: d.slice(0, 16).map((v, i) => ({ v, pl: pl(i), q: Array(pl(i)).fill(-1) })), pts: Array.from({ length: n }, (_, p) => (p - un + n) % n + 1), res: Array(n).fill(6), un, turn: un, ph: 'lance', D: null, jet: 0, fin: -1, dernier: -1, tour: 1, patron: null, over: false, w: null, log: [] };
+}
+const tqVal = (S, i, k) => { const t = S.T[i], v = TQ_V[t.v].v; return t.pl === 2 ? v[k] : v[1]; };
+const tqA = (S, p, i) => S.T[i].q.includes(p);
+const tqLibre = (S, p, i) => !tqA(S, p, i) && S.T[i].q.includes(-1);
+const tqAdj = (S, p, i) => TQ_VOIS[i].filter(j => tqA(S, p, j)).length;
+const tqGain = (S, p, i) => tqVal(S, i, S.T[i].q.indexOf(-1)) + tqAdj(S, p, i);
+const tqPoses = (S, p, D) => [...Array(16).keys()].filter(i => tqLibre(S, p, i) && tqOk(TQ_V[S.T[i].v], D));
+const tqAligne = (S, p) => TQ_LIGNES.find(l => l.every(i => tqA(S, p, i)));
+function tqLance(S, p, garde, rnd = Math.random) {                                          // garde : les numéros des dés qu'on ne relance pas
+    if (S.over || S.ph !== 'lance' || S.turn !== p || S.jet > 2 || (S.jet && garde.length > 4)) return null;
+    S.D = Array.from({ length: 5 }, (_, i) => (S.jet && garde.includes(i) ? S.D[i] : 1 + Math.floor(rnd() * 6))); S.jet++;
+    return { p, q: 'lance', jet: S.jet, D: S.D.slice() };
+}
+function tqPose(S, p, i) {
+    if (S.over || S.ph !== 'lance' || S.turn !== p || !S.jet || !tqPoses(S, p, S.D).includes(i)) return null;
+    const k = S.T[i].q.indexOf(-1), v = tqVal(S, i, k), a = tqAdj(S, p, i);
+    S.T[i].q[k] = p; S.res[p]--; S.pts[p] += v + a; S.dernier = p;
+    return tqSuite(S, { p, q: 'pose', i, v, a });
+}
+function tqPasse(S, p, O, rnd = Math.random) {                                              // rien à poser après les trois lancers
+    if (S.over || S.ph !== 'lance' || S.turn !== p || S.jet < 3 || tqPoses(S, p, S.D).length) return null;
+    if (!O.patron) return tqSuite(S, { p, q: 'passe' });
+    const d = S.patron = 1 + Math.floor(rnd() * 6), r = { p, q: 'patron', d };
+    if (d === 1) S.pts[p] = Math.max(0, S.pts[p] - 3); else if (d === 3) S.pts = S.pts.map((x, q) => (q === p ? x : x + 1)); else if (d === 6) S.pts[p] += 4;
+    else if (tqPatronChoix(S, p).length) { S.ph = 'patron'; return r; } else r.rien = true;
+    return tqSuite(S, r);
+}
+// les effets 2, 4 et 5 demandent un choix : [sous-verre, joueur, arrivée]
+function tqPatronChoix(S, p) {
+    const R = [], d = S.patron;
+    if (d === 2) S.T.forEach((t, i) => { if (t.q.includes(p)) R.push([i, p, -1]); });
+    if (d === 4) S.T.forEach((t, i) => t.q.forEach(q => { if (q >= 0 && q !== p) S.T.forEach((_, j) => { if (j !== i && tqLibre(S, q, j)) R.push([i, q, j]); }); }));
+    if (d === 5) S.T.forEach((_, i) => R.push([i, -1, -1]));
+    return R;
+}
+function tqPatron(S, p, c) {
+    if (S.ph !== 'patron' || S.turn !== p || !tqPatronChoix(S, p).some(x => x.join() === c.join())) return null;
+    const [i, q, j] = c, r = { p, q: 'effet', d: S.patron, c };
+    if (S.patron === 2) { S.T[i].q[S.T[i].q.indexOf(p)] = -1; S.res[p]++; }
+    else if (S.patron === 4) { S.T[i].q[S.T[i].q.indexOf(q)] = -1; S.T[j].q[S.T[j].q.indexOf(-1)] = q; }
+    else { S.T[i].q.forEach(x => { if (x >= 0) S.res[x]++; }); S.T[i].pl = 3 - S.T[i].pl; S.T[i].q = Array(S.T[i].pl).fill(-1); }
+    S.ph = 'lance'; return tqSuite(S, r);
+}
+function tqSuite(S, r) {
+    S.log.push(r); S.patron = null;
+    for (let k = 0; k < S.n; k++) { const q = (r.p + k) % S.n, l = tqAligne(S, q); if (l) { S.over = true; S.w = [q]; S.ligne = l; r.ligne = l; return r; } }
+    if (S.fin < 0 && (S.pts[r.p] >= 20 || !S.res[r.p])) { S.fin = r.p; r.declenche = true; }
+    const n = (r.p + 1) % S.n;
+    if (n === S.un) {
+        if (S.fin >= 0) { S.over = true; const m = Math.max(...S.pts), E = S.pts.map((_, p) => p).filter(p => S.pts[p] === m); S.w = E.length > 1 ? tqDepart(S, E) : E; return r; }
+        S.tour++;
+    }
+    S.turn = n; S.D = null; S.jet = 0; return r;
+}
+function tqDepart(S, E) { for (let k = S.log.length - 1; k >= 0; k--) if (S.log[k].q === 'pose' && E.includes(S.log[k].p)) return [S.log[k].p]; return E; }      // à égalité : le dernier à avoir posé un verre
+
+// --- L'ordinateur : la valeur de chaque sous-verre, puis le meilleur tri de dés, calculé exactement ---
+const TQ_DES = (() => {                                                                    // les 252 lancers possibles, les 462 façons de garder, et ce que chacune peut donner
+    const E = [], iE = {}, K = [], iK = {}, rec = (a, m, n, f) => { if (a.length === n) { f(a); return; } for (let d = m; d < 7; d++) rec(a.concat(d), d, n, f); };
+    rec([], 1, 5, a => { iE[a.join('')] = E.length; E.push(a); }); for (let n = 0; n < 6; n++) rec([], 1, n, a => { iK[a.join('')] = K.length; K.push(a); });
+    const fact = [1, 1, 2, 6, 24, 120], P = K.map(k => { const n = 5 - k.length, R = []; rec([], 1, n, a => { const c = [0, 0, 0, 0, 0, 0, 0]; a.forEach(d => c[d]++); R.push([iE[k.concat(a).sort().join('')], fact[n] / c.reduce((x, y) => x * fact[y], 1) / 6 ** n]); }); return R; });
+    const G = E.map(e => { const s = new Set(); for (let m = 0; m < 32; m++) s.add(iK[e.filter((_, i) => m >> i & 1).join('')]); return [...s]; });
+    return { E, iE, K, P, G };
+})();
+function tqEnvies(S, p, niv = 2) {                                                          // ce que vaut, pour p, chaque sous-verre encore libre
+    return S.T.map((t, i) => {
+        if (!tqLibre(S, p, i)) return -1;
+        let u = tqGain(S, p, i); if (niv < 2) return u;
+        for (const l of TQ_LDE[i]) {
+            const m = l.filter(j => tqA(S, p, j)).length, vivant = l.every(j => j === i || tqA(S, p, j) || tqLibre(S, p, j));
+            if (m === 3) u += 1000; else if (vivant) u += [0.15, 0.7, 2.6][m];
+            if (t.q.filter(x => x < 0).length === 1) for (let q = 0; q < S.n; q++) if (q !== p && tqLibre(S, q, i)) { const z = l.filter(j => tqA(S, q, j)).length; if (z === 3) u += 7; else if (z === 2 && l.every(j => j === i || tqA(S, q, j) || tqLibre(S, q, j))) u += 1; }      // prendre la dernière place bloque les autres
+        }
+        const moi = S.pts[p] + tqGain(S, p, i), aut = Math.max(...S.pts.filter((_, q) => q !== p)), dernier = (p + 1) % S.n === S.un;
+        if (S.fin >= 0 || (dernier && (moi >= 20 || S.res[p] === 1))) u += moi > aut ? (dernier ? 60 : 8) : 0;
+        else if ((moi >= 20 || S.res[p] === 1) && moi <= aut) u -= 3;                          // ne pas finir la partie en étant derrière
+        return u;
+    });
+}
+function tqPlan(S, p, U) {                                                                 // V[reste][lancer] : ce qu'on peut espérer ; B : ce qu'il faut garder (−1 : s'arrêter)
+    const X = TQ_DES, best = X.E.map(e => { let b = 0, c = -1; for (const i of tqPoses(S, p, e)) if (U[i] > b || c < 0) { b = U[i]; c = i; } return [b, c]; });
+    const V = [best.map(x => x[0])], B = [X.E.map(() => -1)];
+    for (let r = 1; r < 3; r++) { const W = X.P.map(L => L.reduce((s, [e, q]) => s + q * V[r - 1][e], 0)), v = [], b = []; X.E.forEach((e, i) => { let m = V[0][i], k = -1; for (const g of X.G[i]) if (W[g] > m + 1e-9) { m = W[g]; k = g; } v.push(m); b.push(k); }); V.push(v); B.push(b); }
+    return { V, B, best };
+}
+function tqButs(S, p, plan, e, r, M = {}, q = 1) {                                          // en suivant ce plan, sur quels sous-verres finit-on, et avec quelle chance ?
+    const g = r ? plan.B[r][e] : -1; if (g < 0) { const c = plan.best[e][1]; M[c] = (M[c] || 0) + q; return M; }
+    for (const [x, z] of TQ_DES.P[g]) tqButs(S, p, plan, x, r - 1, M, q * z); return M;
+}
+function tqAi(p) {                                                                         // { q: 'lance', garde } ou { q: 'pose', i } ou { q: 'passe' }
+    const S = TQ.S, niv = TEST && TEST.tqNiv ? TEST.tqNiv[p] : TQ.O.niv; if (!S.jet) return { q: 'lance', garde: [] };
+    const U = tqEnvies(S, p, niv), plan = tqPlan(S, p, U), tri = S.D.slice().sort().join(''), e = TQ_DES.iE[tri], r = 3 - S.jet, g = r ? plan.B[r][e] : -1;
+    if (g >= 0) { const K = TQ_DES.K[g].slice(), garde = []; S.D.forEach((d, i) => { const k = K.indexOf(d); if (k >= 0) { K.splice(k, 1); garde.push(i); } }); return { q: 'lance', garde, buts: tqButs(S, p, plan, e, r) }; }
+    if (plan.best[e][1] >= 0) return { q: 'pose', i: plan.best[e][1] };
+    return r ? { q: 'lance', garde: [] } : { q: 'passe' };
+}
+function tqAiPatron(p) {
+    const S = TQ.S, C = tqPatronChoix(S, p), note = Z => { let s = 0; for (let q = 0; q < Z.n; q++) { let z = Z.pts[q] * 0.5; for (const l of TQ_LIGNES) { const m = l.filter(i => tqA(Z, q, i)).length; if (l.every(i => tqA(Z, q, i) || tqLibre(Z, q, i))) z += [0, 0.5, 2, 6, 500][m]; } s += q === p ? z * 1.2 : -z; } return s; };
+    let b = C[0], bz = -1e9; for (const c of C) { const Z = JSON.parse(JSON.stringify(S)); tqPatron(Z, p, c); const z = note(Z) + (S.patron === 2 ? tqVal(S, c[0], 0) * -0.3 : 0); if (z > bz) { bz = z; b = c; } } return b;
+}
+// --- Affichage ---
+const TQ_COL = ['#ff9800', '#7b1fa2', '#00acc1', '#8bc34a'], TQ_VERRE = ['🍹', '🍷', '🍺', '🥤'];
+const TQ_PAT = { 1: 'Perds 3 points', 2: 'Reprends un de tes verres (sans perdre de points)', 3: 'Tous les autres gagnent 1 point', 4: 'Déplace le verre d\'un autre joueur', 5: 'Retourne un sous-verre : une ou deux places, les verres posés dessus sont rendus', 6: 'Gagne 4 points' };
+const tqName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const tqQ = p => (p === 0 ? 'Tu' : tqName(p));
+const tqHumain = p => p === 0 && !(TEST && TEST.tqBots);
+const tqPeut = () => TQ.active && TQ.S && !TQ.S.over && !TQ.occupe && tqHumain(TQ.S.turn);
+const tqPt = v => `${v} point${v > 1 ? 's' : ''}`;
+function tqDeSvg(d) {
+    const P = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[26, 26], [50, 50], [74, 74]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]], 5: [[27, 27], [73, 27], [50, 50], [27, 73], [73, 73]], 6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]] }[d] || [];
+    return `<svg viewBox="0 0 100 100"><rect class="f" x="5" y="5" width="90" height="90" rx="20" fill="#fffdf5" stroke="#5d4037" stroke-width="4"/>${P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="#3e2723"/>`).join('')}</svg>`;
+}
+const tqPion = p => `<span class="tqv" style="--c:${TQ_COL[p]}">${TQ_VERRE[p]}</span>`;
+function tqTuile(i, L) {
+    const S = TQ.S, t = S.T[i], v = TQ_V[t.v], pat = S.ph === 'patron' && tqPeut() ? tqPatronChoix(S, 0).filter(c => (TQ.src ? c[0] === TQ.src[0] && c[1] === TQ.src[1] && c[2] === i : c[0] === i)) : [], d = S.log[S.log.length - 1];
+    const cls = ['tqs', v.f, S.ligne && S.ligne.includes(i) ? 'gagne' : '', L.includes(i) ? 'peut' : '', pat.length ? 'cible' : '', TQ.sel === i ? 'sel' : '', !S.jet && d && d.q === 'pose' && d.i === i && !S.over ? 'der' : '', tqA(S, 0, i) || tqLibre(S, 0, i) ? '' : 'pris'].filter(Boolean).join(' ');
+    return `<div class="${cls}" data-i="${i}" title="${ucf(v.nom)}"><span class="t">${v.t}</span>${v.d ? `<span class="m">${v.d.map(tqDeSvg).join('')}</span>` : v.s ? `<span class="s">${v.s}</span>` : ''}<span class="p">${t.q.map((q, k) => (q >= 0 ? tqPion(q) : `<span class="lib">${tqVal(S, i, k)}</span>`)).join('')}</span></div>`;
+}
+function tqTaille() { const t = $('tq-tab'), v = Math.floor(Math.min(118, (t.clientWidth - 24) / 4, (t.clientHeight - 24) / 4)) + 'px'; if (v !== TQ.tc && t.clientWidth) { TQ.tc = v; $('tournee').style.setProperty('--tc', v); } }      // les sous-verres prennent toute la place
+function tqRender(roule) {
+    const S = TQ.S; if (!TQ.active || !S) return;
+    const can = tqPeut(), L = can && S.ph === 'lance' && S.jet ? tqPoses(S, 0, S.D) : [];
+    if (S.ph === 'lance' && !L.includes(TQ.sel)) TQ.sel = -1;
+    $('tq-stats').innerHTML = `<span class="chip">tour ${S.tour}${S.fin >= 0 && !S.over ? ' · le dernier' : ''}</span>`;
+    $('tq-j').innerHTML = [...Array(S.n).keys()].map(p => `<div class="tqj${S.turn === p && !S.over ? ' turn' : ''}" style="--c:${TQ_COL[p]}"><b class="n">${TQ_VERRE[p]} ${tqName(p)}</b><div class="s">${S.pts[p]}<small> / 20</small></div><div class="v">${Array.from({ length: 6 }, (_, k) => `<i class="${k < S.res[p] ? '' : 'non'}"></i>`).join('')}</div></div>`).join('');
+    $('tq-tab').innerHTML = S.T.map((_, i) => tqTuile(i, L)).join('');
+    $('tq-des').innerHTML = [0, 1, 2, 3, 4].map(i => `<button class="tqd${S.D ? '' : ' vide'}${TQ.garde.includes(i) ? ' g' : ''}${roule && roule.includes(i) ? ' roule' : ''}" data-d="${i}">${tqDeSvg(S.D ? S.D[i] : 0)}</button>`).join('');
+    const A = $('tq-acts'), b = (t, d, cls = '') => A.insertAdjacentHTML('beforeend', `<button class="act ${cls}" data-tq="${d}">${t}</button>`); A.innerHTML = '';
+    if (can && S.ph === 'lance') {
+        if (!S.jet) b('🎲 Lancer les dés', 'lance', 'go');
+        else {
+            if (TQ.sel >= 0) b(`Poser ici : +${tqGain(S, 0, TQ.sel)}`, 'pose', 'go');
+            const k = 5 - TQ.garde.length; if (S.jet < 3 && k) b(`🎲 Relancer ${k === 5 ? 'tout' : k > 1 ? k + ' dés' : '1 dé'}`, 'lance', TQ.sel >= 0 ? '' : 'go');
+            if (S.jet > 2 && !L.length) b(TQ.O.patron ? 'Le coup du patron 🎲' : 'Passer', 'passe', 'go');
+        }
+    } else if (can && S.ph === 'patron') { if (TQ.choix) b('Valider', 'patron', 'go'); if (TQ.src) b('Changer', 'annule'); }
+    $('tq-hint').disabled = !can; tqTaille();
+}
+function tqMsg(t, err = false) { const m = $('tq-msg'); m.innerHTML = `<div>${t}</div>`; m.className = err ? 'err' : ''; if (m.firstChild.offsetHeight > m.clientHeight) m.classList.add('petit'); }
+function tqDire(r) {
+    const tu = r.p === 0, v = i => TQ_V[TQ.S.T[i].v].nom;
+    if (r.q === 'pose') return `${tqQ(r.p)} pose${tu ? 's' : ''} un verre sur <b>${v(r.i)}</b> : +${r.v}${r.a ? ` et +${r.a} pour ${r.a > 1 ? 'ses voisins' : 'son voisin'}`.replace('ses', tu ? 'tes' : 'ses').replace('son', tu ? 'ton' : 'son') : ''}.`;
+    if (r.q === 'passe') return `${tqQ(r.p)} n'${tu ? 'as' : 'a'} aucune combinaison libre : ${tu ? 'tu passes' : 'au suivant'}.`;
+    if (r.q === 'patron') return `Rien à poser : le patron lance un dé pour ${tu ? 'toi' : tqName(r.p)}. <b>${r.d} : ${TQ_PAT[r.d].toLowerCase()}</b>.${r.rien ? ' Impossible : on continue.' : ''}`;
+    return r.d === 2 ? `${tqQ(r.p)} repren${tu ? 'ds' : 'd'} un verre sur ${v(r.c[0])}.` : r.d === 4 ? `${tqQ(r.p)} déplace${tu ? 's' : ''} le verre ${r.c[1] ? deNm(tqName(r.c[1])) : 'à toi'} de ${v(r.c[0])} vers ${v(r.c[2])}.` : `${tqQ(r.p)} retourne${tu ? 's' : ''} ${v(r.c[0])}.`;
+}
+function tqATon() {
+    const S = TQ.S, L = S.jet ? tqPoses(S, 0, S.D) : [];
+    if (S.ph === 'patron') return `<b>${S.patron} : ${TQ_PAT[S.patron]}.</b> ${S.patron === 4 && TQ.src ? 'Où va-t-il ?' : 'Touche ' + (S.patron === 5 ? 'un sous-verre.' : S.patron === 4 ? 'le verre à déplacer.' : 'un de tes verres.')}`;
+    if (!S.jet) return '<b>À toi : lance les dés.</b>';
+    if (S.jet > 2) return L.length ? `<b>Dernier lancer :</b> pose un verre sur un sous-verre qui brille.` : 'Aucune combinaison libre avec ces dés.';
+    return `<b>Lancer ${S.jet} sur 3.</b> Touche les dés à garder et relance${L.length ? ', ou pose un verre là où ça brille' : ''}.`;
+}
+const tqVit = () => ({ 'très lente': 2000, lente: 1250, normale: 800, rapide: 300 })[OPT.speed] || 800;
+function tqApres(r) {                                                                      // après un coup accepté
+    const S = TQ.S; if (!r) { TQ.errs.push('refusé'); return; }
+    hook('onTqCoup', r, TQ); TQ.garde = []; TQ.sel = -1; TQ.src = null; TQ.choix = null; tqSave(); tqRender();
+    const t = tqDire(r) + (r.declenche && !S.over ? ` <b>${S.pts[r.p] >= 20 ? 'Vingt points' : 'Six verres posés'} : dernier tour de table !</b>` : '');
+    if (S.over) { tqMsg(t + (S.ligne ? ` <b>Quatre à la suite : Tournée générale !</b>` : '')); TQ.occupe = true; const g = TQ.gen; setTimeout(() => { if (!HALTED && g === TQ.gen) { TQ.occupe = false; tqTermine(); } }, ms(S.ligne ? 2400 : 1700)); return; }
+    if (S.ph === 'patron' && tqHumain(S.turn)) { tqMsg(tqATon()); return; }
+    if (tqHumain(S.turn) && S.ph === 'lance') { tqMsg(`${t}<br>${tqATon()}`); return; }
+    tqMsg(t); tqOrdi();
+}
+async function tqOrdi() {
+    const g = TQ.gen, S = TQ.S, p = S.turn, ok = () => !HALTED && TQ.active && g === TQ.gen; TQ.occupe = true; tqRender();
+    await sleep(tqVit() * 1.3); if (!ok()) return;
+    if (S.ph === 'patron') { TQ.occupe = false; tqApres(tqPatron(S, p, tqAiPatron(p))); return; }
+    for (;;) {
+        const a = tqAi(p);
+        if (a.q === 'lance') {
+            if (S.jet) { TQ.garde = a.garde; tqRender(); tqMsg(a.garde.length ? `${tqName(p)} garde ${a.garde.map(i => S.D[i]).sort().join(' ')}.` : `${tqName(p)} relance tout.`); await sleep(tqVit()); if (!ok()) return; }
+            const gr = a.garde, r = tqLance(S, p, gr); if (!r) { TQ.errs.push('lancer refusé'); return; }
+            hook('onTqLance', r, TQ, gr); TQ.garde = []; tqRender([0, 1, 2, 3, 4].filter(i => !gr.includes(i) || S.jet === 1)); tqMsg(`${tqName(p)}, lancer ${S.jet} sur 3.`); await sleep(tqVit()); if (!ok()) return;
+        } else { TQ.occupe = false; tqApres(a.q === 'pose' ? tqPose(S, p, a.i) : tqPasse(S, p, TQ.O)); return; }
+    }
+}
+
+// --- La partie ---
+function tqPartie() {
+    TQ.gen++; TQ.occupe = false; TQ.garde = []; TQ.sel = -1; TQ.src = null; TQ.choix = null; TQ.over = false;
+    const seed = TEST && TEST.seed !== undefined ? TEST.seed * 1000 + (TQ.tirees = (TQ.tirees || 0) + 1) : undefined;
+    const S = TQ.S = tqNouvelle(TQ.n, TQ.O, seed === undefined ? Math.random : solRng(seed)); hook('onTqDebut', S, TQ); tqSave(); tqRender();
+    const t = `${S.un ? tqName(S.un) + ' commence' : 'Tu commences'} (tiré au sort), avec 1 point, le suivant avec 2${S.n > 2 ? '…' : ''}.`;
+    if (tqHumain(S.turn)) tqMsg(`${t}<br>${tqATon()}`); else { tqMsg(t); tqOrdi(); }
+}
+function tqTermine() {
+    const S = TQ.S;
+    if (!TQ.over) { TQ.over = true; if (tqHumain(0)) tqStat(s => { s.parties++; if (S.w.includes(0)) { s.gagnees++; if (S.ligne) s.tournees++; } }); tqSave(); }
+    hook('onTqFin', S, TQ); if (!tqHumain(0)) { setTimeout(() => { if (!(TEST.stop && TEST.stop())) tqPartie(); }, 0); return; }
+    const moi = S.w.includes(0), g = TQ.gen, R = [...Array(S.n).keys()].sort((a, b) => S.w.includes(b) - S.w.includes(a) || S.pts[b] - S.pts[a]), m = Math.max(...S.pts), eg = !S.ligne && S.pts.filter(x => x === m).length > 1;
+    modal(`<div class="endgame"><div class="trophy">${moi ? '🏆' : TQ_VERRE[S.w[0]]}</div><h3>${moi ? (S.w.length > 1 ? 'Égalité !' : 'Tu gagnes !') : tqName(S.w[0]) + ' gagne'}</h3>
+        <p style="margin:0 0 6px;font-size:14px;color:#444">${S.ligne ? `<b>Tournée générale !</b> Quatre sous-verres alignés : ${S.ligne.map(i => TQ_V[S.T[i].v].nom).join(', ')}.` : eg ? 'À égalité, c\'est le dernier à avoir posé un verre qui gagne.' : 'Le plus de points à la fin du tour de table.'}</p>
+        <table class="sheet"><tr><th></th><th>Points</th><th>Verres posés</th></tr>${R.map(p => `<tr><td style="text-align:left">${S.w.includes(p) ? '🏆 ' : ''}<b>${tqName(p)}</b></td><td><b>${S.pts[p]}</b></td><td>${6 - S.res[p]}</td></tr>`).join('')}</table></div>`,
+    [{ label: 'Nouvelle partie', value: 'new' }, { label: 'Voir la table', value: 'voir', sec: true }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (g !== TQ.gen) return;
+        if (v === 'new') tqPartie(); else if (v === 'home') { tqSave(); location.reload(); } else { tqRender(); tqMsg('La partie est finie.'); $('tq-acts').innerHTML = '<button class="act go" data-tq="fin">Résultat</button>'; }
+    });
+}
+
+// --- Le joueur ---
+function tqTouche(i) {
+    const S = TQ.S, v = TQ_V[S.T[i].v]; if (!tqPeut()) return;
+    if (S.ph === 'patron') {
+        const C = tqPatronChoix(S, 0), c = TQ.src ? C.find(x => x[0] === TQ.src[0] && x[1] === TQ.src[1] && x[2] === i) : null;
+        if (c) { TQ.choix = c; TQ.sel = i; tqRender(); return; }
+        const X = C.filter(x => x[0] === i); if (!X.length) { tqMsg('❌ ' + tqATon(), true); return; }
+        if (S.patron === 4) { const Q = [...new Set(X.map(x => x[1]))], q = TQ.src && TQ.src[0] === i ? Q[(Q.indexOf(TQ.src[1]) + 1) % Q.length] : Q[0]; TQ.src = [i, q]; TQ.choix = null; TQ.sel = i; tqRender(); tqMsg(`Le verre ${deNm(tqName(q))}, sur ${v.nom}. <b>Touche l'arrivée.</b>${Q.length > 1 ? ' (Touche encore pour prendre l\'autre verre.)' : ''}`); return; }
+        TQ.choix = X[0]; TQ.sel = i; tqRender(); tqMsg(S.patron === 2 ? `Tu reprends ton verre sur ${v.nom} ?` : `Tu retournes ${v.nom} ? Il aura ${3 - S.T[i].pl} place${S.T[i].pl === 1 ? 's' : ''}.`); return;
+    }
+    if (!S.jet) { tqMsg(`${ucf(v.nom)} : ${S.T[i].pl === 2 ? `${v.v[0]} pour le premier verre, ${v.v[1]} pour le second` : tqPt(v.v[1]) + ', une seule place'}.<br>${tqATon()}`); return; }
+    if (!tqPoses(S, 0, S.D).includes(i)) { tqMsg(`❌ ${tqA(S, 0, i) ? `Tu as déjà un verre sur ${v.nom} : un seul par sous-verre.` : !tqLibre(S, 0, i) ? `Plus de place sur ${v.nom}.` : `Tes dés ne font pas ${v.nom}.`}`, true); return; }
+    TQ.sel = TQ.sel === i ? -1 : i; tqRender(); const a = tqAdj(S, 0, i), x = tqVal(S, i, S.T[i].q.indexOf(-1)); tqMsg(TQ.sel < 0 ? tqATon() : `<b>${ucf(v.nom)}</b> : ${tqPt(x)}${a ? `, et +${a} pour ${a > 1 ? 'tes ' + a + ' verres' : 'ton verre'} juste à côté` : ''}.`);
+}
+function tqDe(i) { const S = TQ.S; if (!tqPeut() || S.ph !== 'lance' || !S.jet) return; if (S.jet > 2) { tqMsg('C\'était le dernier lancer. ' + tqATon(), true); return; } TQ.garde = TQ.garde.includes(i) ? TQ.garde.filter(x => x !== i) : TQ.garde.concat(i); tqRender(); tqMsg(tqATon()); }
+function tqIndice() {
+    const S = TQ.S; if (!tqPeut()) return;
+    if (S.ph === 'patron') { const c = tqAiPatron(0); TQ.choix = c; TQ.src = S.patron === 4 ? [c[0], c[1]] : null; TQ.sel = S.patron === 4 ? c[2] : c[0]; tqRender(); tqMsg(`💡 ${S.patron === 4 ? `Déplace le verre ${deNm(tqName(c[1]))} de ${TQ_V[S.T[c[0]].v].nom} vers ${TQ_V[S.T[c[2]].v].nom}` : ucf(TQ_V[S.T[c[0]].v].nom)}.`); return; }
+    const a = tqAi(0), nom = i => TQ_V[S.T[i].v].nom;
+    if (!S.jet) { tqMsg('💡 Lance d\'abord les dés !'); return; }
+    if (a.q === 'pose') { TQ.sel = a.i; tqRender(); tqMsg(`💡 Pose sur <b>${nom(a.i)}</b>${S.jet < 3 ? ' : relancer risque de faire moins bien' : ''}.`); return; }
+    if (a.q === 'passe') { tqMsg('💡 Rien à poser cette fois.'); return; }
+    TQ.garde = a.garde; TQ.sel = -1; tqRender(); const B = Object.entries(a.buts || {}).filter(x => +x[0] >= 0).sort((x, y) => y[1] - x[1]).slice(0, 3);
+    tqMsg(`💡 ${a.garde.length ? `Garde <b>${a.garde.map(i => S.D[i]).sort().join(' ')}</b>` : 'Relance tout'}. Tes meilleures chances : ${B.map(([i, q]) => `${nom(+i)} ${Math.round(q * 100)} %`).join(', ')}.`);
+}
+
+// --- Démarrage, enregistrement ---
+const tqReg = o => ({ patron: o.patron === true, niv: o.niv === 1 ? 1 : 2 });
+function tqStart(o) {
+    TQ.active = true; TQ.gen++; TQ.occupe = false; TQ.sel = -1; TQ.garde = []; TQ.src = TQ.choix = null; $('tournee').hidden = false;
+    const s = o.resume ? loadJSON('tournee_game', null) : null;
+    if (s && s.S) { Object.assign(TQ, s); tqRender(); if (TQ.S.over) tqTermine(); else if (tqHumain(TQ.S.turn)) tqMsg('Partie reprise. ' + tqATon()); else { tqMsg('Partie reprise.'); tqOrdi(); } return; }
+    TQ.n = [2, 3, 4].includes(o.n) ? o.n : 2; TQ.O = tqReg(o); tqPartie();
+}
+function tqSave() { if (TEST && !TEST.tqSave) return; const { S, O, n, over } = TQ; saveJSON('tournee_game', { S, O, n, over }); }
+const tqStats = () => Object.assign({ parties: 0, gagnees: 0, tournees: 0 }, loadJSON('tournee_stats', {}));
+function tqStat(f) { const s = tqStats(); f(s); if (!TEST || TEST.tqSave) saveJSON('tournee_stats', s); }
+async function tqMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="coups">📋 Les coups de la partie<small>Qui a posé quoi</small></button>
+        <button data-v="stats">📊 Statistiques<small>Parties gagnées</small></button>
+        <button data-v="newp">🍹 Nouvelle partie<small>On change les sous-verres</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0; menuChoice = null;
+    if (v === 'coups') modal('<h3>Les coups de la partie</h3>' + (TQ.S.log.length ? TQ.S.log.map((r, i) => `<div style="padding:3px 0;font-size:14px"><b>${i + 1}.</b> ${tqDire(r)}</div>`).join('') : '<p>Rien pour l\'instant.</p>'), [{ label: 'Fermer', value: 1 }], 2);
+    else if (v === 'stats') { const s = tqStats(); modal(`<h3>Statistiques</h3><p><b>${s.parties}</b> partie${s.parties > 1 ? 's' : ''} jouée${s.parties > 1 ? 's' : ''}, <b>${s.gagnees}</b> gagnée${s.gagnees > 1 ? 's' : ''}${s.parties ? ` (${Math.round(100 * s.gagnees / s.parties)} %)` : ''}, dont <b>${s.tournees}</b> par une Tournée générale.</p>`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie ?')) tqPartie(); }
+    else if (v === 'home') { tqSave(); location.reload(); } else if (v === 'quit') quitGame(true);
+}
+function tqRulesHTML() {
+    const O = TQ.O, n = TQ.n, l = (v) => `<tr><td style="text-align:left"><b>${v.t}</b>${v.d ? ' (de 1 à 6)' : ''}</td><td style="text-align:left">${({ p1: '2 dés de la valeur écrite', b1: '3 dés de la valeur écrite', pp: 'deux fois 2 dés pareils ; 4 dés pareils comptent', ps: '4 dés qui se suivent', gs: '5 dés qui se suivent', ca: '4 dés pareils', fu: '3 pareils et 2 pareils ; le yam compte', ya: '5 dés pareils', di: '5 dés tous différents', pa: 'rien que des 2, 4, 6', im: 'rien que des 1, 3, 5', s9: 'les 5 dés font 9 au plus', s13: 'les 5 dés font 12, 13 ou 14', s22: 'les 5 dés font 21, 22 ou 23', s26: 'les 5 dés font 26 au moins' })[v.id]}</td><td>${n === 2 ? v.v[1] : v.v.join(' puis ')}</td></tr>`;
+    return `<h3>Règles : Tournée générale</h3>${originHTML('tournee')}
+    <h4>En bref</h4><p>${n} joueurs, cinq dés, 16 sous-verres tirés parmi 25, et six verres chacun. À ton tour, tu lances les dés jusqu'à trois fois pour faire une combinaison de la table, et tu y poses un verre.</p>
+    <h4>À ton tour</h4><ol style="padding-left:20px"><li><b>Lance les dés</b>, trois fois au plus. Après chaque lancer, garde ceux que tu veux ; tu peux aussi relancer un dé gardé avant. Tu peux t'arrêter quand tu veux.</li><li><b>Pose un verre</b> sur un sous-verre dont tes dés font la combinaison : un seul verre par tour, et un seul à toi par sous-verre. ${n === 2 ? 'À deux, chaque sous-verre n\'a qu\'<b>une place</b>.' : n === 3 ? 'À trois, les sous-verres des deux diagonales ont <b>deux places</b>, les autres une seule.' : 'À quatre, chaque sous-verre a <b>deux places</b>.'}</li><li><b>Marque</b> les points de la place${n > 2 ? ' (la première vaut souvent plus)' : ''}, <b>plus 1 point par verre à toi juste à côté</b>, en diagonale aussi.</li></ol><p class="rappel">Si tu peux poser un verre, tu dois le faire. ${O.patron ? 'Sinon, c\'est le coup du patron.' : 'Sinon, tu passes.'}</p>
+    <h4>La fin</h4><ul><li>🥂 <b>Tournée générale !</b> Quatre sous-verres à toi alignés (ligne, colonne ou diagonale) : tu gagnes <b>tout de suite</b>.</li><li>Un joueur arrive à <b>20 points</b>, ou pose son <b>sixième verre</b> : on finit le tour de table, et le plus de points gagne. À égalité, c'est le dernier à avoir posé un verre.</li><li>Le premier joueur, tiré au sort, part avec 1 point, le deuxième avec 2${n > 2 ? ', et ainsi de suite' : ''}.</li></ul>
+    ${O.patron ? `<h4>Le coup du patron (option choisie)</h4><p>Rien à poser après trois lancers ? Le patron lance un dé :</p><ul>${[1, 2, 3, 4, 5, 6].map(d => `<li><b>${d}</b> : ${TQ_PAT[d]}.</li>`).join('')}</ul><p>Un verre déplacé ne rapporte rien, mais il peut faire une Tournée générale.</p>` : ''}
+    <h4>Les combinaisons</h4><table class="sheet" style="font-size:13px"><tr><th></th><th></th><th>Points</th></tr>${TQ_V.filter(v => !v.d || v.d[0] === 1).map(l).join('')}</table><p>Vert : les paires. Bleu : les brelans. Rouge : tout ce qui est plus difficile, et rapporte plus.</p>
+    <h4>Sur cet écran</h4><ul><li>Touche un dé : il monte, tu le gardes. Les sous-verres qui brillent sont ceux où tu peux poser.</li><li>Les ronds sous chaque nom sont les verres qui lui restent. Un cercle bleu marque le dernier verre posé.</li><li>💡 calcule tes vraies chances avec les dés.</li></ul>
+    <h4>Conseils</h4><ul><li>Pose tes verres côte à côté : les points des voisins font vite la différence.</li><li>Deux verres alignés ? Surveille les combinaisons qui manquent… et bloque celles des autres.</li><li>Ne déclenche pas la fin si tu es derrière.</li></ul>`.replace('côte à côté', 'côte à côte');
+}
+$('tq-tab').addEventListener('click', e => { const c = e.target.closest('[data-i]'); if (c) tqTouche(+c.dataset.i); });
+$('tq-des').addEventListener('click', e => { const c = e.target.closest('[data-d]'); if (c) tqDe(+c.dataset.d); });
+$('tq-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-tq]'), a = b && b.dataset.tq, S = TQ.S; if (!b) return; if (a === 'fin') { tqTermine(); return; } if (!tqPeut()) return;
+    if (a === 'lance') { const gr = S.jet ? TQ.garde.slice() : [], r = tqLance(S, 0, gr); if (!r) { TQ.errs.push('lancer'); return; } hook('onTqLance', r, TQ, gr); tqSave(); tqRender([0, 1, 2, 3, 4].filter(i => !gr.includes(i))); tqMsg(tqATon()); }
+    else if (a === 'pose') tqApres(tqPose(S, 0, TQ.sel)); else if (a === 'passe') tqApres(tqPasse(S, 0, TQ.O)); else if (a === 'patron') tqApres(tqPatron(S, 0, TQ.choix)); else if (a === 'annule') { TQ.src = TQ.choix = null; TQ.sel = -1; tqRender(); tqMsg(tqATon()); }
+});
+$('tq-hint').addEventListener('click', tqIndice);
+$('tq-rules').addEventListener('click', () => showHelp(tqRulesHTML()));
+$('tq-menu').addEventListener('click', tqMenu);
+addEventListener('resize', () => { if (TQ.active) tqTaille(); });
+document.addEventListener('visibilitychange', () => { if (TQ.active && TQ.S) tqSave(); });
+// Tournée générale : sa carte d'identité
+declareJeu({
+    id: 'tournee',
+    pays: 'France',
+    nom: 'Tournée générale',
+    famille: 'societe',
+    sous: '2 à 4, des dés et des sous-verres',
+    desc: 'Cinq dés, seize sous-verres, six verres à poser. Fais la combinaison, pose ton verre, et fais grandir ta bande de voisins… ou aligne quatre verres et gagne d\'un coup !',
+    origine: 'Un jeu de dés et d\'alignement, du même genre que le <b>Piña Coladice</b> de Yann Dupont (illustré par Crocotame, édité par Iello en 2024), d\'après la règle de sa boîte. Le nom, les dessins et les textes d\'ici sont à nous. Si le jeu te plaît, le vrai est superbe autour d\'une table !',
+    actif: () => TQ.active,
+    enregistrer: () => { if (TQ.S) tqSave(); },
+    partie: () => { const s = loadJSON('tournee_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre Tournée générale · tour ${s.S.tour} · tu as ${s.S.pts[0]}`,
+    enregistree: s => `Tournée générale enregistrée : tour ${s.S.tour}, tu as <b>${s.S.pts[0]}</b> sur 20.`,
+    reprendre: () => tqStart({ resume: true }),
+    ordis: o => (o && o.tqN ? o.tqN - 1 : 1),
+    reglages: [{
+        lignes: [
+            { titre: 'Joueurs', cle: 'tqN', choix: [[2, 'À 2'], [3, 'À 3'], [4, 'À 4']], defaut: 2 },
+            { titre: 'Le coup du patron, quand on ne peut rien poser', cle: 'tqPatron', choix: [[false, 'Non'], [true, 'Oui']], defaut: false },
+            { titre: 'Les ordinateurs', cle: 'tqNiv', choix: [[2, 'Malins'], [1, 'Faciles']], defaut: 2 },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `${o.tqPatron ? 'Avec le coup du patron : un dé décide d\'une surprise, bonne ou mauvaise. ' : ''}Vingt points, six verres posés, ou quatre alignés : la partie dure une dizaine de minutes.` + (() => { const s = tqStats(); return s.parties ? `<br><b>Tes résultats</b> : ${s.gagnees} gagnée${s.gagnees > 1 ? 's' : ''} sur ${s.parties}.` : ''; })(),
+    }],
+    lancer: o => tqStart({ n: o.tqN, patron: o.tqPatron, niv: o.tqNiv }),
+    regles: o => avecTemp(TQ, { S: null, n: o.tqN, O: tqReg({ patron: o.tqPatron, niv: o.tqNiv }) }, tqRulesHTML),
+    test: T => tqStart(T),
+});
+// =====================================================================
+// MOINS QUE RIEN : douze cartes cachées, le moins de points possible. Même genre que le « Skyjo » d'Alexander Bernhardt (Magilano) ; nom, dessins
+// et textes à nous. 150 cartes : −2 ×5, −1 ×10, 0 ×15, 1 à 12 ×10.
+// On échange une de ses cartes contre la défausse ou la pioche ; trois pareilles dans une colonne s'en vont ; qui retourne tout finit la manche
+// (et double ses points s'il n'est pas tout seul le plus bas).
+// =====================================================================
+const MQ = { active: false, S: null, J: null, n: 4, O: { lim: 100, double: true, colonne: true, niv: 2 }, manche: 0, debut: -1, over: false, sel: -1, deux: [], occupe: false, gen: 0, errs: [], feuille: [] };
+const MQ_PAQ = []; for (let v = -2; v < 13; v++) for (let k = 0; k < (v === -2 ? 5 : v ? 10 : 15); k++) MQ_PAQ.push(v);
+const mqMele = (a, rnd) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// une main : douze cases { v, vis } ou null quand la carte est partie ; la case i est dans la colonne i % 4
+function mqDonne(n, deb, rnd = Math.random) {
+    const P = mqMele(MQ_PAQ.slice(), rnd), H = Array.from({ length: n }, () => Array.from({ length: 12 }, () => ({ v: P.pop(), vis: false })));
+    return { n, H, def: [P.pop()], pio: P, ph: 'debut', deb, turn: -1, main: null, fin: -1, over: false, log: [], coups: 0 };
+}
+function mqDebut(S, D) {                                                                   // D : les deux cartes que chacun retourne
+    if (S.ph !== 'debut' || D.length !== S.n || D.some(d => d.length !== 2 || d[0] === d[1])) return false;
+    D.forEach((d, p) => d.forEach(i => { S.H[p][i].vis = true; }));
+    if (S.deb < 0) { const T = D.map((d, p) => S.H[p][d[0]].v + S.H[p][d[1]].v); S.deb = T.indexOf(Math.max(...T)); S.tire = T; }      // première manche : le plus gros total commence
+    S.turn = S.deb; S.ph = 'joue'; return true;
+}
+const mqTop = S => S.def[S.def.length - 1];
+function mqPioche(S, p, rnd = Math.random) {
+    if (S.over || S.ph !== 'joue' || S.turn !== p || S.main !== null) return null;
+    if (!S.pio.length) { const t = S.def.pop(); S.pio = mqMele(S.def, rnd); S.def = [t]; }
+    S.main = S.pio.pop(); return { p, q: 'pioche', v: S.main };
+}
+// q : 'prend' (la défausse contre la carte i), 'echange' (la carte piochée contre la carte i), 'jette' (on jette la carte piochée et on retourne i)
+function mqJoue(S, p, q, i, O) {
+    const c = S.H[p][i]; if (S.over || S.ph !== 'joue' || S.turn !== p || !c || (q === 'prend') !== (S.main === null) || (q === 'jette' && c.vis)) return null;
+    const r = { p, q, i, av: c.v, vis: c.vis };
+    if (q === 'jette') { r.v = S.main; S.def.push(S.main); c.vis = true; } else { r.v = q === 'prend' ? S.def.pop() : S.main; S.def.push(c.v); S.H[p][i] = { v: r.v, vis: true }; }
+    S.main = null; if (O.colonne) r.col = mqColonne(S, p, i % 4);
+    S.coups++; if (S.fin < 0 && S.H[p].every(x => !x || x.vis)) { S.fin = p; r.fini = true; }
+    S.log.push(r); if (S.log.length > 60) S.log.shift();
+    const s = (p + 1) % S.n; if (s === S.fin) { r.stop = true; mqCompte(S, O); } else S.turn = s;
+    return r;
+}
+function mqColonne(S, p, k) {
+    const C = [k, k + 4, k + 8], X = C.map(i => S.H[p][i]); if (X.some(x => !x || !x.vis || x.v !== X[0].v)) return undefined;
+    C.forEach(i => { S.def.push(S.H[p][i].v); S.H[p][i] = null; }); return X[0].v;
+}
+function mqCompte(S, O) {                                                                  // tout le monde montre tout
+    S.over = true; S.restes = S.H.map(h => h.map(c => !!c && !c.vis)); S.parties = S.H.map(() => []);
+    S.H.forEach((h, p) => { h.forEach(c => { if (c) c.vis = true; }); if (O.colonne) for (let k = 0; k < 4; k++) { const v = mqColonne(S, p, k); if (v !== undefined) S.parties[p].push(v); } });
+    S.brut = S.H.map(h => h.reduce((s, c) => s + (c ? c.v : 0), 0)); S.pts = S.brut.slice(); const f = S.fin;
+    if (O.double && S.brut[f] > 0 && S.brut.some((x, p) => p !== f && x <= S.brut[f])) { S.pts[f] *= 2; S.doublee = true; }
+}
+
+// --- L'ordinateur : il ne regarde que les cartes visibles ---
+const MQ_P = { haut: 0.35, cache: 0.6, paire: 0.35, finir: 3, prog: 2.5 };
+function mqReste(S, p) { const n = {}; MQ_PAQ.forEach(v => { n[v] = (n[v] || 0) + 1; }); const moins = v => { n[v]--; }; S.def.forEach(moins); S.H.forEach(h => h.forEach(c => { if (c && c.vis) moins(c.v); })); if (S.main !== null) moins(S.main); let t = 0, s = 0; for (const v in n) { t += n[v]; s += n[v] * v; } return { n, t, mu: t ? s / t : 5 }; }
+// (après un remélange, les cartes sorties avant sont retournées dans la pioche : S.def ne les contient plus, le compte reste juste)
+function mqVal(h, R, fini, W) {                                                            // ce que vaut une main pour la suite (le plus petit est le mieux)
+    let t = 0; const e = c => (!c.vis ? R.mu - (fini ? 0 : W.cache) : fini || c.v <= R.mu ? c.v : R.mu + (c.v - R.mu) * (1 - W.haut));
+    for (let k = 0; k < 4; k++) {
+        const C = [h[k], h[k + 4], h[k + 8]].filter(Boolean); let s = 0; C.forEach(c => { s += e(c); });
+        if (W.col && C.length === 3) { const V = C.filter(c => c.vis).map(c => c.v), d = V.length === 3 && V[0] === V[1] && V[1] === V[2] ? 3 : V.length > 1 && V.some((v, i) => V.indexOf(v) !== i) ? 2 : 0; if (d === 3) s = 0; else if (d === 2) { const v = V.find((x, i) => V.indexOf(x) !== i), q = Math.min(1, R.n[v] / 6); if (v > 0) { const u = (fini ? R.n[v] / Math.max(1, R.t) * (V.length === 2 ? 1 : 0) : W.paire * q); s -= u * s; } } }
+        t += s;
+    }
+    return t;
+}
+function mqNote(S, p, h, R, W) {                                                           // la main, et l'affaire de finir ou non
+    const reste = h.some(c => c && !c.vis), dernier = S.fin >= 0; if (dernier) return mqVal(h, R, true, W); if (reste) return mqVal(h, R, false, W);
+    let M = 0; for (let k = 0; k < 4; k++) { const C = [h[k], h[k + 4], h[k + 8]]; if (!(W.col && C[0] && C[1] && C[2] && C[0].v === C[1].v && C[1].v === C[2].v)) C.forEach(c => { if (c) M += c.v; }); }
+    let seul = 1; S.H.forEach((g, q) => { if (q === p) return; const m = mqVal(g, R, true, W) - W.prog, s = 1.5 + 3.4 * Math.sqrt(g.filter(c => c && !c.vis).length); seul *= 1 / (1 + Math.exp(-1.7 * (m - M - 0.5) / s)); });
+    return M + (W.double ? (1 - seul) * Math.max(M, 0) : (1 - seul) * 2) - W.finir * (2 * seul - 1);
+}
+function mqOptions(S, p, v, R, W, pioche) {                                                 // le mieux à faire avec la carte v
+    let b = { z: 1e9 }; const h = S.H[p];
+    for (let i = 0; i < 12; i++) {
+        const c = h[i]; if (!c) continue; h[i] = { v, vis: true }; let z = mqNote(S, p, h, R, W) + i * 1e-6; if (z < b.z) b = { z, q: pioche ? 'echange' : 'prend', i };
+        if (pioche && !c.vis) { h[i] = { v: R.mu, vis: true }; z = (S.fin < 0 && h.every(x => !x || x.vis) ? mqNote(S, p, h, R, W) : mqNote(S, p, Object.assign(h.slice(), { [i]: { v: 0, vis: false } }), R, W) + (S.fin < 0 ? W.cache * 0.6 : 0)) + i * 1e-6; if (z < b.z) b = { z, q: 'jette', i }; }
+        h[i] = c;
+    }
+    return b;
+}
+function mqAi(p) {                                                                         // { q: 'pioche' } ou { q, i }
+    const S = MQ.S, niv = TEST && TEST.mqNiv ? TEST.mqNiv[p] : MQ.O.niv, W = Object.assign({ col: MQ.O.colonne, double: MQ.O.double }, MQ_P, TEST && TEST.mqP ? TEST.mqP[p] : null, niv < 2 ? { haut: 0, cache: 0, paire: 0, finir: 1, prog: 0 } : null), R = mqReste(S, p), t = Math.max(0, S.coups / S.n - 8);
+    W.finir += t * 0.5; W.cache -= t * 0.25;                                                  // plus la manche dure, moins on traîne
+    if (S.main !== null) return mqOptions(S, p, S.main, R, W, true);
+    const d = mqOptions(S, p, mqTop(S), R, W, false); let e = 0;
+    for (const v in R.n) if (R.n[v]) { R.n[v]--; e += (R.n[v] + 1) / R.t * mqOptions(S, p, +v, R, W, true).z; R.n[v]++; }
+    d.esp = e; return d.z < e - 0.01 ? d : { q: 'pioche', z: e, autre: d };
+}
+const mqAiDebut = (p, rnd = Math.random) => mqMele([...Array(12).keys()], rnd).slice(0, 2);
+// --- Affichage ---
+const mqName = p => (p === 0 ? (pname0(0) || 'Toi') : aiNm(p, 'Ordi ' + p));
+const mqQ = p => (p === 0 ? 'Tu' : mqName(p));
+const mqHumain = p => p === 0 && !(TEST && TEST.mqBots);
+const mqPeut = () => MQ.active && MQ.S && !MQ.S.over && !MQ.occupe && (MQ.S.ph === 'debut' ? mqHumain(0) : mqHumain(MQ.S.turn));
+const mqN = v => (v < 0 ? '−' + -v : '' + v);
+const mqF = v => (v < 0 ? 0 : v === 0 ? 1 : v < 5 ? 2 : v < 9 ? 3 : 4);
+const mqCarte = (v, cls = '', att = '') => `<div class="mqc f${mqF(v)} ${cls}" ${att}><span class="k">${mqN(v)}</span>${mqN(v)}<span class="k b">${mqN(v)}</span></div>`;
+const mqMini = v => `<span class="mqc f${mqF(v)}" style="--w:20px;display:inline-flex;vertical-align:middle;font-size:12px">${mqN(v)}</span>`;
+const mqVu = (S, p) => S.H[p].reduce((s, c) => s + (c && c.vis ? c.v : 0), 0);
+const mqCachees = (S, p) => S.H[p].filter(c => c && !c.vis).length;
+function mqGrille(p) {
+    const S = MQ.S, d = S.log[S.log.length - 1], der = d && d.p === p && !S.over && (p || S.turn !== 0 || true) ? d.i : -1;
+    return `<div class="g">${S.H[p].map((c, i) => { const cl = (p === 0 && (MQ.sel === i || MQ.deux.includes(i)) ? 'sel ' : '') + (i === der && S.ph === 'joue' ? 'der' : ''); return !c ? `<div class="mqc vide"></div>` : c.vis ? mqCarte(c.v, cl, `data-i="${i}"`) : `<div class="mqc dos ${cl}" data-i="${i}"></div>`; }).join('')}</div>`;
+}
+function mqTaille() {                                                                      // toute la place pour ses cartes ; les autres se serrent en haut
+    const el = $('moins'), W = el.clientWidth, H = el.clientHeight; if (!W) return; const k = MQ.S.n - 1, pay = W >= 560 && H <= 500, lar = pay ? W * 0.34 : W, par = pay ? (k > 4 ? 3 : k > 2 ? 2 : 1) : Math.min(k, 4), ran = Math.ceil(k / par), haut = pay ? H - 54 : H * (ran > 1 ? 0.3 : 0.2);
+    const mc = Math.floor(Math.min(40, ((lar - 8) / par - 21) / 4, ((haut - 5) / ran - 32) / 3 / 1.22)), v = Math.max(11, mc) + 'px'; if (v !== MQ.mc) { MQ.mc = v; el.style.setProperty('--mc', v); }
+    const z = $('mq-moi'), oc = Math.floor(Math.min(96, (z.clientWidth - 40) / 4, (z.clientHeight - 48) / 3 / 1.22)) + 'px'; if (oc !== MQ.oc) { MQ.oc = oc; el.style.setProperty('--oc', oc); }
+}
+function mqRender() {
+    const S = MQ.S; if (!MQ.active || !S) return; const can = mqPeut(), J = MQ.J;
+    $('mq-stats').innerHTML = `<span class="chip">manche ${MQ.manche}</span><span class="chip">toi ${mqN(J[0])} / ${MQ.O.lim}</span>`;
+    $('mq-opp').innerHTML = [...Array(S.n - 1).keys()].map(q => { const p = q + 1; return `<div class="mqo${S.turn === p && !S.over ? ' turn' : ''}${S.fin === p ? ' fin' : ''}"><div class="n"><span>${mqName(p)}</span><b>${mqN(J[p])}</b></div>${mqGrille(p)}</div>`; }).join('');
+    $('mq-tas').innerHTML = `<button class="mqt" data-t="pioche"><div class="mqc dos"></div><span>Pioche<br><small>${S.pio.length} carte${S.pio.length > 1 ? 's' : ''}</small></span></button><button class="mqt" data-t="def">${mqCarte(mqTop(S), S.main === null && can && S.ph === 'joue' && MQ.sel >= 0 ? 'sel' : '')}<span>Défausse</span></button><div class="mqt">${S.main !== null ? mqCarte(S.main, 'sel') : '<div class="mqc vide"></div>'}</div>`;
+    const r = mqCachees(S, 0); $('mq-moi').innerHTML = `${mqGrille(0)}<div class="n${S.turn === 0 && !S.over ? ' turn' : ''}">${mqName(0)} · visible <b>${mqN(mqVu(S, 0))}</b>${r ? ` · ${r} cachée${r > 1 ? 's' : ''}` : ''}</div>`;
+    const A = $('mq-acts'), b = (t, d, cls = '') => A.insertAdjacentHTML('beforeend', `<button class="act ${cls}" data-mq="${d}">${t}</button>`); A.innerHTML = '';
+    if (can && S.ph === 'debut') { if (MQ.deux.length === 2) b('Retourner ces deux cartes', 'debut', 'go'); }
+    else if (can) {
+        const c = MQ.sel >= 0 ? S.H[0][MQ.sel] : null;
+        if (S.main === null) { if (c) b(`Mettre le ${mqN(mqTop(S))} ici`, 'prend', 'go'); b('Piocher', 'pioche', c ? '' : 'go'); }
+        else if (c) { b(`Mettre le ${mqN(S.main)} ici`, 'echange', 'go'); if (!c.vis) b(`Jeter le ${mqN(S.main)}, la retourner`, 'jette', 'go'); }
+    }
+    $('mq-hint').disabled = !can; mqTaille();
+}
+function mqMsg(t, err = false) { const m = $('mq-msg'); m.innerHTML = `<div>${t}</div>`; m.className = err ? 'err' : ''; if (m.firstChild.offsetHeight > m.clientHeight) m.classList.add('petit'); }
+function mqDire(r) {
+    const tu = r.p === 0, s = tu ? 's' : '', c = r.vis ? `le ${mqN(r.av)}` : 'une carte cachée';
+    return (r.q === 'prend' ? `${mqQ(r.p)} pren${tu ? 'ds' : 'd'} le <b>${mqN(r.v)}</b> de la défausse à la place d'${r.vis ? 'un ' + mqN(r.av) : 'une cachée : c\'était un ' + mqN(r.av)}.` : r.q === 'echange' ? `${mqQ(r.p)} pioche${s} un <b>${mqN(r.v)}</b>, à la place d'${r.vis ? 'un ' + mqN(r.av) : 'une cachée : c\'était un ' + mqN(r.av)}.` : `${mqQ(r.p)} pioche${s} et jette${s} un ${mqN(r.v)}, puis retourne${s} un <b>${mqN(r.av)}</b>.`)
+        + (r.col !== undefined ? ` <b>Trois ${mqN(r.col)} : la colonne s'en va !</b>` : '') + (r.fini ? ` <b>${tu ? 'Tu as' : mqName(r.p) + ' a'} tout retourné !</b>` : '');
+}
+function mqATon() {
+    const S = MQ.S; if (S.ph === 'debut') return '<b>Touche deux de tes cartes</b> pour les retourner.';
+    const f = S.fin >= 0 ? 'Dernier tour. ' : '';
+    return S.main === null ? `<b>${f}À toi :</b> touche ta carte à remplacer par le ${mqN(mqTop(S))}, ou pioche.` : `<b>Tu as pioché un ${mqN(S.main)}.</b> Touche la carte à remplacer${mqCachees(S, 0) ? ', ou une carte cachée à retourner' : ''}.`;
+}
+const mqVit = () => ({ 'très lente': 2200, lente: 1400, normale: 900, rapide: 320 })[OPT.speed] || 900;
+function mqApres(r) {
+    const S = MQ.S; if (!r) { MQ.errs.push('refusé'); return; } hook('onMqCoup', r, MQ); MQ.sel = -1; if (S.over) mqMancheFinie();
+    mqSave(); mqRender(); const t = mqDire(r);
+    if (S.over) { mqMsg(t + ' <b>On retourne tout.</b>'); MQ.occupe = true; const g = MQ.gen; setTimeout(() => { if (!HALTED && g === MQ.gen) { MQ.occupe = false; mqResultat(); } }, ms(OPT.speed === 'rapide' ? 1300 : 2600)); return; }
+    if (mqHumain(S.turn)) mqMsg(`${t}<br>${mqATon()}`); else { mqMsg(t); mqOrdi(); }
+}
+async function mqOrdi() {
+    const g = MQ.gen, S = MQ.S, p = S.turn, ok = () => !HALTED && MQ.active && g === MQ.gen; MQ.occupe = true; mqRender(); await sleep(mqVit()); if (!ok()) return;
+    let a = mqAi(p); if (a.q === 'pioche') { if (S.main === null) { const r = mqPioche(S, p); hook('onMqPioche', r, MQ); } mqRender(); mqMsg(`${mqName(p)} pioche un ${mqN(S.main)}.`); await sleep(mqVit() * 0.8); if (!ok()) return; a = mqAi(p); }
+    MQ.occupe = false; mqApres(mqJoue(S, p, a.q, a.i, MQ.O));
+}
+
+// --- Les manches ---
+function mqManche() {
+    MQ.gen++; MQ.occupe = false; MQ.sel = -1; MQ.deux = []; MQ.manche++;
+    const seed = TEST && TEST.seed !== undefined ? TEST.seed * 1000 + (MQ.tirees = (MQ.tirees || 0) + 1) : undefined; MQ.S = mqDonne(MQ.n, MQ.debut, seed === undefined ? Math.random : solRng(seed)); hook('onMqDonne', MQ.S, MQ);
+    mqSave(); mqRender(); if (mqHumain(0)) mqMsg(`Manche ${MQ.manche}. ${mqATon()}`); else mqLancer(mqAiDebut(0));
+}
+function mqLancer(d) {
+    const S = MQ.S, D = S.H.map((_, p) => (p ? mqAiDebut(p) : d)); if (!mqDebut(S, D)) { MQ.errs.push('début'); return; } hook('onMqDebut', D, MQ); MQ.deux = []; mqSave(); mqRender();
+    const t = S.tire ? `${mqHumain(S.deb) ? 'Tu as' : mqName(S.deb) + ' a'} le plus gros total (${mqN(S.tire[S.deb])}) et commence${mqHumain(S.deb) ? 's' : ''}.` : `${mqHumain(S.deb) ? 'Tu as fini la manche d\'avant : tu commences' : mqName(S.deb) + ' a fini la manche d\'avant, et commence'}.`;
+    if (mqHumain(S.turn)) mqMsg(`${t}<br>${mqATon()}`); else { mqMsg(t); mqOrdi(); }
+}
+function mqMancheFinie() {
+    const S = MQ.S; S.pts.forEach((x, p) => { MQ.J[p] += x; }); MQ.feuille.push(S.pts.slice()); MQ.debut = S.fin; MQ.over = Math.max(...MQ.J) >= MQ.O.lim; hook('onMqManche', S, MQ);
+    if (MQ.over && mqHumain(0)) mqStat(s => { s.parties++; if (MQ.J[0] === Math.min(...MQ.J)) s.gagnees++; if (s.record === null || MQ.J[0] < s.record) s.record = MQ.J[0]; });
+}
+function mqResultat() {
+    const S = MQ.S, J = MQ.J, g = MQ.gen; if (!mqHumain(0)) { setTimeout(() => { if (TEST.stop && TEST.stop()) return; if (MQ.over) mqPartie(); else mqManche(); }, 0); return; }
+    const R = [...Array(S.n).keys()].sort((a, b) => J[a] - J[b]), V = R.filter(p => J[p] === J[R[0]]), moi = V.includes(0), f = S.fin;
+    modal(`<div class="endgame">${MQ.over ? `<div class="trophy">${moi ? '🏆' : '🃏'}</div><h3>${V.length > 1 ? 'Égalité : ' + V.map(mqName).join(' et ') : moi ? 'Tu gagnes la partie !' : mqName(V[0]) + ' gagne la partie'}</h3>` : `<h3>Fin de la manche ${MQ.manche}</h3>`}
+        <p style="margin:0 0 6px;font-size:14px;color:#444">${f ? mqName(f) + ' a' : 'Tu as'} tout retourné en premier${!MQ.O.double ? '.' : S.doublee ? `, mais quelqu'un fait aussi bien ou mieux : <b>${f ? 'ses' : 'tes'} points doublent</b>.` : S.brut[f] > 0 || S.brut.every((x, p) => p === f || x > S.brut[f]) ? ', avec le plus petit total : bien joué !' : ', et son total n\'est pas positif : rien ne double.'.replace('son', f ? 'son' : 'ton')}</p>
+        <table class="sheet"><tr><th></th><th>Manche</th><th>Total</th></tr>${R.map(p => `<tr><td style="text-align:left">${MQ.over && V.includes(p) ? '🏆 ' : ''}<b>${mqName(p)}</b></td><td>${S.pts[p] !== S.brut[p] ? `${S.brut[p]} × 2 = <b>${S.pts[p]}</b>` : mqN(S.pts[p])}</td><td><b>${mqN(J[p])}</b></td></tr>`).join('')}</table>
+        <p style="margin:6px 0 0;font-size:13px;color:#666">${MQ.over ? `Un joueur a atteint ${MQ.O.lim} : le plus petit total gagne.` : `La partie s'arrête quand un joueur arrive à ${MQ.O.lim}.`}</p></div>`,
+    [{ label: MQ.over ? 'Nouvelle partie' : 'Manche suivante', value: 'new' }, { label: 'Voir la table', value: 'voir', sec: true }, { label: '🏠 Écran de départ', value: 'home', sec: true }], 2).then(v => {
+        if (g !== MQ.gen) return; if (v === 'new') { if (MQ.over) mqPartie(); else mqManche(); } else if (v === 'home') { mqSave(); location.reload(); } else { mqRender(); mqMsg('Toutes les cartes sont retournées.'); $('mq-acts').innerHTML = '<button class="act go" data-mq="res">Résultat</button>'; }
+    });
+}
+function mqPartie() { MQ.J = Array(MQ.n).fill(0); MQ.manche = 0; MQ.debut = -1; MQ.over = false; MQ.feuille = []; mqManche(); }
+
+// --- Le joueur ---
+function mqTouche(i) {
+    const S = MQ.S; if (!mqPeut()) return; if (S.ph === 'debut') { MQ.deux = MQ.deux.includes(i) ? MQ.deux.filter(x => x !== i) : MQ.deux.concat(i).slice(-2); mqRender(); return; }
+    MQ.sel = MQ.sel === i ? -1 : i; mqRender(); if (MQ.sel < 0) { mqMsg(mqATon()); return; }
+    const c = S.H[0][i], v = S.main === null ? mqTop(S) : S.main, C = [0, 4, 8].map(k => i % 4 + k).filter(x => x !== i).map(x => S.H[0][x]), trois = MQ.O.colonne && C.every(x => x && x.vis && x.v === v);
+    mqMsg(`${c.vis ? `Ton ${mqN(c.v)}` : 'Ta carte cachée'} part à la défausse, et le <b>${mqN(v)}</b> prend sa place${trois ? ` : <b>trois ${mqN(v)}, la colonne s'en va !</b>` : '.'}${S.main !== null && !c.vis ? ' Ou jette ta pioche et retourne celle-ci.' : ''}`);
+}
+function mqIndice() {
+    const S = MQ.S; if (!mqPeut()) return; if (S.ph === 'debut') { MQ.deux = mqAiDebut(0); mqRender(); mqMsg('💡 Au début, toutes les cartes cachées se valent : prends celles que tu veux.'); return; }
+    const a = mqAi(0), R = mqReste(S, 0), ou = i => { const c = S.H[0][i]; return c.vis ? `ton ${mqN(c.v)}` : 'une carte cachée'; }, moy = `en moyenne, une carte cachée vaut ${R.mu.toFixed(1).replace('.', ',')}`;
+    if (a.q === 'pioche') { MQ.sel = -1; mqRender(); mqMsg(`💡 <b>Pioche</b> : le ${mqN(mqTop(S))} n'apporte pas assez (${moy}).`); return; }
+    MQ.sel = a.i; mqRender(); mqMsg(a.q === 'jette' ? `💡 <b>Jette le ${mqN(S.main)}</b> et retourne cette carte (${moy}).` : `💡 Mets le <b>${mqN(a.q === 'prend' ? mqTop(S) : S.main)}</b> à la place d${a.i >= 0 && S.H[0][a.i].vis ? 'e ' + ou(a.i) : '\'' + ou(a.i)}.`);
+}
+
+// --- Démarrage, enregistrement ---
+const mqReg = o => ({ lim: [50, 100].includes(o.lim) ? o.lim : 100, double: o.double !== false, colonne: o.colonne !== false, niv: o.niv === 1 ? 1 : 2 });
+function mqStart(o) {
+    MQ.active = true; MQ.gen++; MQ.occupe = false; MQ.sel = -1; MQ.deux = []; $('moins').hidden = false;
+    const s = o.resume ? loadJSON('moins_game', null) : null;
+    if (s && s.S) { Object.assign(MQ, s); mqRender(); if (MQ.S.over) mqResultat(); else if (MQ.S.ph === 'debut' || mqHumain(MQ.S.turn)) mqMsg('Partie reprise. ' + mqATon()); else { mqMsg('Partie reprise.'); mqOrdi(); } return; }
+    MQ.n = o.n >= 2 && o.n <= 8 ? o.n : 4; MQ.O = mqReg(o); mqPartie();
+}
+function mqSave() { if (TEST && !TEST.mqSave) return; const { S, J, O, n, manche, debut, over, feuille } = MQ; saveJSON('moins_game', { S, J, O, n, manche, debut, over, feuille }); }
+const mqStats = () => Object.assign({ parties: 0, gagnees: 0, record: null }, loadJSON('moins_stats', {}));
+function mqStat(f) { const s = mqStats(); f(s); if (!TEST || TEST.mqSave) saveJSON('moins_stats', s); }
+async function mqMenu() {
+    menuChoice = null;
+    const v0 = await modal(`<h3>Menu <small style="font-size:12px;color:#777;font-weight:400">version ${VERSION}</small></h3><div class="menu-list">
+        <button data-v="feuille">📝 La feuille de points<small>Manche par manche</small></button>
+        <button data-v="stats">📊 Statistiques<small>Parties gagnées, meilleur total</small></button>
+        <button data-v="newp">🃏 Nouvelle partie<small>Les points repartent à zéro</small></button>
+        <button data-v="home">🏠 Écran de départ<small>La partie est enregistrée</small></button>
+        <button data-v="quit" class="quit">⏻ Quitter<small>La partie est enregistrée</small></button></div>`, [{ label: 'Continuer', value: 'back' }], 2);
+    const v = menuChoice || v0; menuChoice = null;
+    if (v === 'feuille') modal(`<h3>La feuille de points</h3><div style="overflow-x:auto"><table class="sheet" style="font-size:13px"><tr><th></th>${MQ.J.map((_, p) => `<th>${mqName(p)}</th>`).join('')}</tr>${MQ.feuille.map((l, i) => `<tr><td>${i + 1}</td>${l.map(x => `<td>${mqN(x)}</td>`).join('')}</tr>`).join('')}<tr><td><b>Total</b></td>${MQ.J.map(x => `<td><b>${mqN(x)}</b></td>`).join('')}</tr></table></div>`, [{ label: 'Fermer', value: 1 }], 2);
+    else if (v === 'stats') { const s = mqStats(); modal(`<h3>Statistiques</h3><p><b>${s.parties}</b> partie${s.parties > 1 ? 's' : ''} jouée${s.parties > 1 ? 's' : ''}, <b>${s.gagnees}</b> gagnée${s.gagnees > 1 ? 's' : ''}${s.parties ? ` (${Math.round(100 * s.gagnees / s.parties)} %)` : ''}.${s.record !== null ? ` Ton plus petit total : <b>${mqN(s.record)}</b>.` : ''}</p>`, [{ label: 'Fermer', value: 1 }], 2); }
+    else if (v === 'newp') { if (confirm('Recommencer une nouvelle partie ?')) mqPartie(); }
+    else if (v === 'home') { mqSave(); location.reload(); } else if (v === 'quit') quitGame(true);
+}
+function mqRulesHTML() {
+    const O = MQ.O, n = MQ.n;
+    return `<h3>Règles : Moins que rien</h3>${originHTML('moins')}
+    <h4>En bref</h4><p>${n} joueurs. Chacun a douze cartes cachées, en quatre colonnes de trois. À chaque tour, on remplace ou on retourne une carte. Le but : <b>avoir le moins de points possible</b>.</p>
+    <h4>Les cartes</h4><p>150 cartes, qui valent leur chiffre : ${[-2, -1, 0, 1, 5, 9, 12].map(mqMini).join(' ')}. Il y a 5 cartes −2, 10 cartes −1, 15 zéros, et 10 cartes de chaque valeur de 1 à 12. Plus la couleur est froide, mieux c'est.</p>
+    <h4>Au début</h4><p>Chacun retourne deux de ses cartes, au choix. Le plus gros total des deux commence la première manche. Ensuite, c'est celui qui a fini la manche d'avant.</p>
+    <h4>À ton tour</h4><ul><li><b>Prends la carte de la défausse</b> et mets-la à la place d'une des tiennes, cachée ou visible ;</li><li>ou <b>pioche</b> : mets la carte piochée à la place d'une des tiennes, <b>ou</b> jette-la et <b>retourne une de tes cartes cachées</b>.</li></ul><p>La carte remplacée part à la défausse, face visible. On ne regarde pas une carte cachée avant de la remplacer.</p>
+    ${O.colonne ? `<h4>Trois pareilles</h4><p class="rappel">Trois cartes visibles de même valeur dans une colonne : elles partent à la défausse, et ne comptent plus. Même avec des −1 ou des −2 : dans ce cas, c'est dommage ! Cela marche aussi quand on retourne tout à la fin.</p>` : '<p>Sans les colonnes (réglage choisi) : trois cartes pareilles restent en place.</p>'}
+    <h4>La fin de la manche</h4><p>Dès qu'un joueur n'a plus de carte cachée, chaque autre joueur joue <b>encore un tour</b>. Puis on retourne tout et on compte.</p>
+    ${O.double ? `<p class="rappel"><b>Attention :</b> celui qui a fini la manche doit avoir <b>le plus petit total, tout seul</b>. Sinon, ses points <b>doublent</b> (sauf s'ils sont négatifs ou nuls). Exemple : il finit avec 10, un autre a 10 aussi : il marque 20.</p>` : '<p>Finir la manche sans avoir le plus petit total ne coûte rien (réglage choisi).</p>'}
+    <h4>La fin de la partie</h4><p>Quand un joueur arrive à <b>${O.lim} points</b>, c'est fini : le plus petit total gagne.</p>
+    <h4>Sur cet écran</h4><ul><li>Touche une de tes cartes : le bouton dit ce qui va se passer. Rien n'est joué avant le bouton.</li><li>À côté de chaque nom, son total de la partie. Un cadre orange : il a tout retourné, c'est le dernier tour.</li><li>Un contour bleu marque la dernière carte jouée par chacun.</li></ul>
+    <h4>Conseils</h4><ul><li>Une carte cachée vaut 5 en moyenne : pose tes petites cartes sur des grosses visibles, ou sur des cachées.</li><li>Deux pareilles dans une colonne ? Cherche la troisième, même si c'est un 12.</li><li>Avant de retourner ta dernière carte, compare ton total avec ceux des autres.</li></ul>`;
+}
+$('mq-moi').addEventListener('click', e => { const c = e.target.closest('[data-i]'); if (c) mqTouche(+c.dataset.i); });
+$('mq-tas').addEventListener('click', e => { const c = e.target.closest('[data-t]'); if (c && mqPeut() && MQ.S.ph === 'joue') mqMsg(MQ.S.main !== null ? mqATon() : c.dataset.t === 'def' ? `Pour prendre le ${mqN(mqTop(MQ.S))}, <b>touche ta carte à remplacer</b>.` : 'Le bouton <b>Piocher</b> retourne la première carte de la pioche.'); });
+$('mq-acts').addEventListener('click', e => {
+    const b = e.target.closest('[data-mq]'), a = b && b.dataset.mq, S = MQ.S; if (!b) return; if (a === 'res') { mqResultat(); return; } if (!mqPeut()) return;
+    if (a === 'debut') mqLancer(MQ.deux.slice()); else if (a === 'pioche') { const r = mqPioche(S, 0); hook('onMqPioche', r, MQ); MQ.sel = -1; mqSave(); mqRender(); mqMsg(mqATon()); } else mqApres(mqJoue(S, 0, a, MQ.sel, MQ.O));
+});
+$('mq-hint').addEventListener('click', mqIndice);
+$('mq-rules').addEventListener('click', () => showHelp(mqRulesHTML()));
+$('mq-menu').addEventListener('click', mqMenu);
+addEventListener('resize', () => { if (MQ.active && MQ.S) mqTaille(); });
+document.addEventListener('visibilitychange', () => { if (MQ.active && MQ.S) mqSave(); });
+// Moins que rien : sa carte d'identité
+declareJeu({
+    id: 'moins',
+    pays: 'Allemagne',
+    nom: 'Moins que rien',
+    famille: 'societe',
+    sous: '2 à 8, douze cartes cachées',
+    desc: 'Douze cartes face cachée : échange les grosses, garde les petites, fais disparaître des colonnes entières… et finis la manche au bon moment, ou tes points doublent !',
+    origine: 'Un jeu d\'échange de cartes, du même genre que le <b>Skyjo</b> d\'Alexander Bernhardt (Magilano), d\'après sa règle. Le nom, les dessins et les textes d\'ici sont à nous. L\'idée est aussi celle du <b>Golf</b>, un vieux jeu de cartes américain : vider sa grille de ses gros points sans tout voir.',
+    actif: () => MQ.active,
+    enregistrer: () => { if (MQ.S) mqSave(); },
+    partie: () => { const s = loadJSON('moins_game', null); return s && s.S && !s.over ? s : null; },
+    reprise: s => `Reprendre Moins que rien · manche ${s.manche} · tu as ${mqN(s.J[0])}`,
+    enregistree: s => `Moins que rien enregistré : manche ${s.manche}, tu as <b>${mqN(s.J[0])}</b> (fin à ${s.O.lim}).`,
+    reprendre: () => mqStart({ resume: true }),
+    ordis: o => (o && o.mqN ? o.mqN - 1 : 3),
+    reglages: [{
+        lignes: [
+            { titre: 'Joueurs', cle: 'mqN', choix: [[2, '2'], [3, '3'], [4, '4'], [5, '5'], [6, '6'], [7, '7'], [8, '8']], defaut: 4 },
+            { titre: 'La partie s\'arrête à', cle: 'mqLim', choix: [[50, '50 points'], [100, '100 points']], defaut: 100 },
+            { titre: 'Finir sans avoir le plus petit total', cle: 'mqDouble', choix: [[true, 'Points doublés'], [false, 'Rien']], defaut: true },
+            { titre: 'Trois pareilles dans une colonne', cle: 'mqCol', choix: [[true, 'Elles s\'en vont'], [false, 'Elles restent']], defaut: true },
+            { titre: 'Les ordinateurs', cle: 'mqNiv', choix: [[2, 'Malins'], [1, 'Faciles']], defaut: 2 },
+            TON_NOM,
+            VITESSE,
+        ],
+        texte: o => `Le plus petit total gagne. ${o.mqLim === 50 ? 'À 50 points, la partie est courte : deux ou trois manches.' : 'À 100 points, compte quatre ou cinq manches.'}` + (() => { const s = mqStats(); return s.parties ? `<br><b>Tes résultats</b> : ${s.gagnees} gagnée${s.gagnees > 1 ? 's' : ''} sur ${s.parties}.` : ''; })(),
+    }],
+    lancer: o => mqStart({ n: o.mqN, lim: o.mqLim, double: o.mqDouble, colonne: o.mqCol, niv: o.mqNiv }),
+    regles: o => avecTemp(MQ, { S: null, n: o.mqN, O: mqReg({ lim: o.mqLim, double: o.mqDouble, colonne: o.mqCol, niv: o.mqNiv }) }, mqRulesHTML),
+    test: T => mqStart(T),
+});
+// =====================================================================
 // LE YAMS : la grille se compose (colonnes, lignes, ordre, valeurs) et s'enregistre sous un nom.
 // Règles du Yams d'Ange Teyssier (Windows, 2010) ; règles avancées de Jean-Luc Chevalier et Frédéric Aurin.
 // =====================================================================
@@ -51990,7 +52695,7 @@ async function ymMenu() {
 function ymRulesHTML() {
     const F = YM.F, C = ymCols(F), on = l => !F.off.includes(l), pts = x => `<b>${x} points</b>`, m = l => { const v = F.v[l], k = (YM_LIG[l].modes || []).find(z => z[0] === v); return k ? `<b>${k[1]}</b>` : pts(v); }, a = (...L) => L.some(c => C.includes(c));
     const dit = { plus: `la somme des dés, la plus grande possible.`, moins: `la somme des dés, la plus petite possible. Il doit rester plus petit que le +, sinon ${F.pm === 'diff' ? 'la case vaut 0, et le calcul des deux aussi' : 'la case vaut 0'}.`,
-        su: `1 2 3 4 5 ou 2 3 4 5 6 : ${m('su')}.`, sc: `cinq dés différents avec un trou, comme 1 3 4 5 6 : ${m('sc')}.`, ps: `${F.sq === '4' ? 'quatre dés qui se suivent' : '1 2 3 4 5'} : ${m('ps')}.`, gs: `${F.sq === '4' ? 'cinq dés qui se suivent' : '2 3 4 5 6'} : ${m('gs')}.`,
+        su: `1 2 3 4 5 ou 2 3 4 5 6 : ${m('su')}.`, sc: `cinq dés différents avec un trou, comme 1 3 4 5 6 : ${m('sc')}.`, ps: `${F.sq === '4' ? 'quatre dés qui se suivent, dans n\'importe quel ordre ; le cinquième ne compte pas. 3 2 1 1 4 en est une (1-2-3-4)' : '1 2 3 4 5'} : ${m('ps')}.`, gs: `${F.sq === '4' ? 'cinq dés qui se suivent' : '2 3 4 5 6'} : ${m('gs')}.`,
         dp: `deux paires différentes : ${m('dp')}. Un full compte (le 5e dé est alors un des trois pareils), pas un carré.`, br: `trois dés pareils : ${m('br')}. ${F.v.br === 'x3' ? 'Avec 4 4 4 et 2 6 : (2 + 6) × 3 = 24. ' : ''}Un carré peut servir de brelan${F.yb ? ', un yam aussi' : ', pas un yam'}.`,
         fu: `trois dés pareils et deux autres pareils : ${m('fu')}. Un yam ${F.yf ? 'peut servir de full' : F.yj ? 'ne compte pas, sauf un yam de plus (voir plus bas)' : 'ne compte pas'}.`, ca: `quatre dés pareils : ${m('ca')}. Un yam peut servir de carré.`, ya: `cinq dés pareils : ${m('ya')}.`, jo: `n'importe quels dés : ${m('jo')}.` };
     return `<h3>Règles : Yams</h3>${originHTML('yams')}<p>Ces règles sont celles de la grille <b>${ymEsc(F.nom)}</b>.</p>${YM.n > 1 || ymJoueurs().length > 1 ? '<h4>L\'ordre des joueurs</h4><p>On le tire aux dés : le plus fort joue en premier, puis les autres relancent pour la 2<sup>e</sup> place, et ainsi de suite. À égalité, on relance entre ex æquo. Sur l\'écran de départ, on peut aussi garder l\'ordre de la liste.</p>' : ''}
